@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""
+SAMIZDAT CLI - Autonomous Cybernetic Zine Generator & Publisher
+Linework: Whole Earth Catalog (1968) ⨂ Radical Software (1970) ⨂ Edice Petlice (1972)
+"""
+
+import os
+import sys
+import argparse
+from datetime import datetime, timedelta
+
+# Ensure src/samizdat root is in sys.path (resolve symlinks)
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from lib.generator import build_issue_w44
+from lib.renderer import render_markdown, render_html, render_ascii, render_latex
+
+def get_next_friday_deadline():
+    now = datetime.now()
+    # Friday is weekday 4 (0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri, 5=Sat, 6=Sun)
+    days_until_friday = (4 - now.weekday()) % 7
+    deadline = now.replace(hour=16, minute=0, second=0, microsecond=0) + timedelta(days=days_until_friday)
+    if deadline < now:
+        deadline += timedelta(days=7)
+    delta = deadline - now
+    days = delta.days
+    hours, remainder = divmod(delta.seconds, 3600)
+    minutes, _ = divmod(remainder, 60)
+    return deadline, f"{days}d {hours}h {minutes}m"
+
+def cmd_build(args):
+    issue_id = args.issue or "W44"
+    print(f"[*] Compiling Samizdat Issue {issue_id}...")
+    
+    issue = build_issue_w44()
+    issues_dir = os.path.join(REPO_ROOT, "issues", issue_id)
+    os.makedirs(issues_dir, exist_ok=True)
+    
+    md_path = os.path.join(issues_dir, "issue.md")
+    html_path = os.path.join(issues_dir, "issue.html")
+    txt_path = os.path.join(issues_dir, "issue.txt")
+    tex_path = os.path.join(issues_dir, "issue.tex")
+    
+    render_markdown(issue, md_path)
+    print(f"  [+] Markdown       -> {md_path}")
+    render_html(issue, html_path)
+    print(f"  [+] HTML Web       -> {html_path}")
+    render_ascii(issue, txt_path)
+    print(f"  [+] ASCII Terminal -> {txt_path}")
+    pdf_path = render_latex(issue, tex_path)
+    print(f"  [+] XeLaTeX Source -> {tex_path}")
+    print(f"  [+] XeLaTeX PDF    -> {pdf_path}")
+    
+    print(f"[✓] Issue {issue_id} successfully compiled across all 5 formats.")
+    return issues_dir
+
+def cmd_mail(args):
+    import smtplib
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+    from email.mime.base import MIMEBase
+    from email import encoders
+    import subprocess
+    
+    issue_id = args.issue or "W44"
+    to_email = args.email or "krystof.pesek@gmail.com"
+    issues_dir = os.path.join(REPO_ROOT, "issues", issue_id)
+    pdf_path = os.path.join(issues_dir, "issue.pdf")
+    txt_path = os.path.join(issues_dir, "issue.txt")
+    
+    if not os.path.exists(pdf_path):
+        print(f"[-] Issue PDF not found at {pdf_path}. Building now...")
+        cmd_build(args)
+        
+    print(f"[*] Dispatching Samizdat Issue {issue_id} to {to_email} via msmtp...")
+    
+    msg = MIMEMultipart()
+    msg['From'] = "krystof.pesek@gmail.com"
+    msg['To'] = to_email
+    msg['Subject'] = f"THE OBSERVATOŘ SAMIZDAT {issue_id} // 1-Bit Xerox Broadsheet & Radical Software"
+    
+    # Body
+    body_text = (
+        f"Depeše ze samizdatové redakce Observatoře ({issue_id} / 2026).\n\n"
+        f"V příloze zasíláme čerstvý tiskový arch sestavený pomocí XeLaTeXu a IBM Plex Mono typografie.\n"
+        f"Uzávěrka každého vydání: každý pátek v 16:00 CET.\n"
+        f"Licence: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 Universal).\n\n"
+        f"--- Redakční rada Observatoře ---\n"
+    )
+    if os.path.exists(txt_path):
+        with open(txt_path, "r", encoding="utf-8") as f:
+            full_txt = f.read()
+            # Include first 120 lines in text body
+            body_text += "\n" + "="*60 + "\nASCII BROADSHEET PREVIEW:\n" + "="*60 + "\n"
+            body_text += "\n".join(full_txt.splitlines()[:120]) + "\n\n[... plné znění v přiloženém PDF ...]\n"
+            
+    msg.attach(MIMEText(body_text, 'plain', 'utf-8'))
+    
+    # PDF Attachment
+    if os.path.exists(pdf_path):
+        with open(pdf_path, 'rb') as f:
+            part = MIMEBase('application', 'pdf')
+            part.set_payload(f.read())
+            encoders.encode_base64(part)
+            part.add_header('Content-Disposition', f'attachment; filename="samizdat_{issue_id}.pdf"')
+            msg.attach(part)
+            print(f"  [+] Attached PDF: {pdf_path} ({os.path.getsize(pdf_path)} bytes)")
+            
+    # Send via msmtp subprocess
+    try:
+        proc = subprocess.Popen(["msmtp", "-t"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = proc.communicate(input=msg.as_bytes())
+        if proc.returncode == 0:
+            print(f"[✓] Email successfully dispatched to {to_email} via msmtp.")
+        else:
+            print(f"[-] msmtp failed with code {proc.returncode}: {stderr.decode('utf-8', errors='ignore')}")
+    except Exception as e:
+        print(f"[-] Error invoking msmtp: {e}")
+
+def cmd_view(args):
+    issue_id = args.issue or "W44"
+    txt_path = os.path.join(REPO_ROOT, "issues", issue_id, "issue.txt")
+    if not os.path.exists(txt_path):
+        print(f"[-] Issue {issue_id} not built yet. Running build first...")
+        cmd_build(args)
+    
+    if os.path.exists(txt_path):
+        with open(txt_path, "r", encoding="utf-8") as f:
+            print(f.read())
+
+def cmd_status(args):
+    deadline, remaining = get_next_friday_deadline()
+    print("=" * 68)
+    print("  THE OBSERVATOŘ SAMIZDAT // PUBLICATION & FLEET STATUS")
+    print("=" * 68)
+    print(f"  Current Local Time : {datetime.now().strftime('%Y-%m-%d %H:%M:%S %Z')}")
+    print(f"  Next Release Cutoff: Every Friday 16:00 CET ({deadline.strftime('%Y-%m-%d %H:%M')})")
+    print(f"  Time Remaining     : {remaining}")
+    
+    # Moonphase
+    try:
+        sys.path.insert(0, os.path.expanduser("~/bin"))
+        import moonphase
+        if hasattr(moonphase, 'get_moon_metrics'):
+            m = moonphase.get_moon_metrics()
+            print(f"  Lunar Phase Status : {m['summary']}")
+    except Exception as e:
+        print(f"  Lunar Phase Status : [unreachable: {e}]")
+        
+    print(f"  Git Remote Origin  : boxC:/home/kof/repos/samizdat.git")
+    print(f"  Local Repository   : {REPO_ROOT}")
+    print(f"  Printer Stencil    : Brother DCP-J4120DW (CUPS queue DCPJ4120DW)")
+    print(f"  License            : ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL)")
+    print("=" * 68)
+
+def cmd_print(args):
+    issue_id = args.issue or "W44"
+    txt_path = os.path.join(REPO_ROOT, "issues", issue_id, "issue.txt")
+    if not os.path.exists(txt_path):
+        cmd_build(args)
+        
+    print(f"[*] Submitting Issue {issue_id} to Brother DCP-J4120DW queue...")
+    cmd = f"lp -d DCPJ4120DW -o media=A4 '{txt_path}'"
+    print(f"  Command: {cmd}")
+    res = os.system(cmd)
+    if res == 0:
+        print("[✓] Print job successfully queued.")
+    else:
+        print(f"[-] Print command returned code {res}.")
+
+def main():
+    parser = argparse.ArgumentParser(description="Samizdat Zine CLI")
+    subparsers = parser.add_subparsers(dest="subcommand", help="Subcommand to run")
+    
+    build_p = subparsers.add_parser("build", help="Build issue formats (MD, HTML, TXT)")
+    build_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    
+    view_p = subparsers.add_parser("view", help="View ASCII terminal broadsheet")
+    view_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    
+    subparsers.add_parser("status", help="Show deadline countdown and lunar status")
+    
+    print_p = subparsers.add_parser("print", help="Send issue to printer queue")
+    print_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    
+    mail_p = subparsers.add_parser("mail", help="Send issue via email with PDF attached")
+    mail_p.add_argument("email", nargs="?", default="krystof.pesek@gmail.com", help="Recipient email")
+    mail_p.add_argument("--issue", default="W44", help="Issue code (e.g. W44)")
+    
+    args = parser.parse_args()
+    if args.subcommand == "build":
+        cmd_build(args)
+    elif args.subcommand == "view":
+        cmd_view(args)
+    elif args.subcommand == "status":
+        cmd_status(args)
+    elif args.subcommand == "print":
+        cmd_print(args)
+    elif args.subcommand == "mail":
+        cmd_mail(args)
+    else:
+        cmd_status(args)
+
+if __name__ == "__main__":
+    main()
