@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
 ║  UZÁVĚRKA: DEADLINE FOR EACH RELEASE: EVERY FRIDAY 16:00 CET [UZÁVĚRKA: PÁT ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6038 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6042 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // ANTI-COPYRIGHT  ║
 ║  CENA: Kč 0.00 / 1 BAR OF 60/40 ROSIN-CORE SOLDER // FREE FOR REVOLUTIONARY ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -285,11 +285,14 @@ ZÁVĚR REDAKCE: Všechny sokly zabavit a nařezat na poličky na nářadí; gra
 ## XII.B. ČERNÁ KRONIKA & IN MEMORIAM // ODCHODY DUŠÍ ZE SÍTĚ
 **VZPOMÍNKA NA UMĚLCE, BÁSNÍKY A STRÁŽCE ČISTÉHO TÓNU (TÝDEN 44 // 2026)**
 
-### VRÁŤA BRABENEC (1943–2026) — *Básník, zahradník, altsaxofonista The Plastic People of the Universe*
-Zemřel Vráťa Brabenec. Člověk, který dokázal do jednoho dechu saxofonu vtisknout veškerou bolest, vzdor i něhu české krajiny a podzemí. Když v sedmdesátých letech foukl do nástroje na utajených koncertech v Bojanovicích nebo u Havla na Hrádečku, padala z lidí malost a strach. Vráťa nehrál noty z papíru; hrál svobodu jako fyzikální stav hmoty. Naučil nás, že svobodný člověk nepotřebuje povolení vrchnosti, aby dýchal, psal básně a sázel stromy. Ať jeho divoký saxofonový tón navždy zní v korunách stromů kolem Vltavy a ruší spánek všem cenzorům a algoritmickým dohlížitelům.
+### REDAKČNÍ OPRAVA & OSLAVA: VRÁŤA BRABENEC ŽIJE! — *Živoucí legenda, básník a altsaxofonista The Plastic People of the Universe*
+ZPRÁVA Z REDAKCE S VELKOU ÚLEVOU: Náš noční sazeč, omámen výpary olovnatého cínu a noční kávou, včera zmateně zaměnil jména v podzemních kronikách. VRÁŤA BRABENEC SAMOZŘEJMĚ ŽIJE! Je zdráv, sází stromy, píše břitké básně a do saxofonu fouká s takovou silou, že z toho praskají algoritmické stěny moderního světa. Vráťovi se hluboce omlouváme, připíjíme na jeho neutuchající dech a přejeme dalších padesát let svobodného pískání proti větru! Jak sám říká: 'Když do toho foukneš, musí v tom bejt cejtit člověk, ne kompjútr.'
 
-### STRÁŽCI ANALOGOVÉHO SVĚDOMÍ & ZVUKOVÍ REBELOVÉ — *Steve Albini, Phill Niblock & bezejmenní mistři temných komor*
-Vzpomínáme na všechny umělce a zvukaře, kteří odešli v uplynulém období, ale zanechali po sobě nesmazatelnou stopu v materiálu: Steve Albini, který do posledního dechu odmítal digitální vyhlazování a nahrával živé kapely na magnetofonový pás bez kompromisů; Phill Niblock, který učil svět poslouchat nekonečné mikrotonální drony trvající hodiny; a staří mistři z Barrandova a ČST, kteří uměli seřídit optický zvuk na 35mm filmu podle sluchu. Jejich duše nezanikly—jsou přítomny v každém šumu pásku a v každém harmonickém kmitu našich osciloskopů.
+### PAVEL ZAJÍČEK (1951–2024) // IN MEMORIAM — *Básník, výtvarník, spoluzakladatel a hlas legendárních DG 307*
+Vzpomínáme na Pavla Zajíčka. Hlas, který v sedmdesátých a osmdesátých letech drtil normalizační šeď surovu recitací a údery železných tyčí o plechy a traverzy. 'Dar stínum... a ticho před bouří.' Pavel Zajíček učil underground, že slovo musí mít váhu balvanu a zvuk nesmí být kompromisem. Jeho neústupná poezie a rituální hluk DG 307 navždy rezonují v podkrovích a sklepech naší kultury.
+
+### STRÁŽCI ANALOGOVÉHO SVĚDOMÍ: STEVE ALBINI & PHILL NIBLOCK — *Mistři nezávislého páskového zvuku a nekonečných mikrotonálních dronů*
+Steve Albini (1962–2024), který do posledního dechu odmítal digitální vyhlazování a nahrával kapely na analogový magnetofonový pás bez kompromisů a bez korporátních poplatků; a Phill Niblock (1933–2024), který učil svět poslouchat monumentální vícekanálové akustické drony trvající věčnost. Jejich duše nezanikly—jsou přítomny v každém šumu pásku a v každém čistém kmitu našich osciloskopů.
 
 ## XII.C. STAROMĚSTSKÝ ASTROLAB KYBERNETIKY // ESOTERIC ORLOJ RUBRIC
 **STEREOGRAFICKÁ PROJEKCE KŘEMÍKU, BABYLÓNSKÉ HODINY A MECHANICKÉ ALLEGORIE (LUNACE #313)**
@@ -299,7 +302,7 @@ Když mistr Mikuláš z Kadaně a Jan Šindel v roce 1410 konstruovali Staroměs
 Dnešní digitální čas je tyranií unifikovaného křemenu: nanotikající atomové hodiny v datacentrech UTC nutí všechny stroje světa k poslušnosti. V Observatoři kalibrujeme svůj čas zpět na Orloj: náš systémový čas se neřídí kalifornským NTP serverem, nýbrž úhlem stínu vrhaného Týnským chrámem a fázovým posunem 50 Hertzů v zásuvce.
 
 AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 // 29. 10. 2026):
-• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6038 | Illumination: 89.7% stojí nad noční Prahou.
+• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6042 | Illumination: 89.7% stojí nad noční Prahou.
 • Staročeský čas (Italické hodiny): Od západu slunce uplynulo 7 hodin a 38 minut; temnota je v plné síle.
 • Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu a Plejád z podkroví t520.
 
