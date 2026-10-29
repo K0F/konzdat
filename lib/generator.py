@@ -259,6 +259,28 @@ def build_issue_w44():
                 )
             },
             {
+                "tag": "SLOUPEK LIDOVÝCH NOVIN // EDITORIAL ŽIŽKOV (ŘÍJEN 2026)",
+                "title": "O ZKORUMPOVANÉ VLÁDĚ, KTERÁ NEROZUMÍ GRUNTU TÉTO REPUBLIKY",
+                "author": "Redakční rada Observatoře & duch Karla Čapka",
+                "body": (
+                    "Sedí v čalouněných ministerských křeslech na Malé Straně, obklopeni předraženými píáristy a poradci "
+                    "z nadnárodních agentur, a mluví jazykem, kterému nerozumí ani jejich vlastní babičky na vsi. "
+                    "Podepisují stamilionové zakázky s cizími cloudovými korporacemi, klaní se před zámořskými oligarchy "
+                    "a domnívají se, že řídit stát znamená pronajímat cizí servery a přeprodávat data vlastních občanů jako levný hnůj.\n\n"
+                    "Tato zkorumpovaná a vyprázdněná kasta vůbec, ale vůbec nerozumí gruntu této republiky.\n\n"
+                    "Tato země nevznikla před 108 lety z ministerských směrnic, ani z podplacených poradenských posudků! "
+                    "Jejím gruntem byla vždycky poctivá práce rukou a hlavy: soustružník v ČKD, který dokázal vypilovat součástku "
+                    "na setinu milimetru; tiskař na Hellichovce sázející olověná písmena; sedlák pečující o půdu bez chemických berliček; "
+                    "básník píšící pravdu přes pět průklepáků na psacím stroji Consul; a generace českých bastlířů a radioamatérů, kteří si z vyřazených "
+                    "elektronek a odporů postavili vlastní rádio, i když jim to c. k. policejní ředitelství nebo normalizační aparát přísně zakazovaly.\n\n"
+                    "Grunt republiky je v soběstačnosti, v hrdé lidské důstojnosti a v umění poradit si bez cizí milosti a bez cizích licencí. "
+                    "Zkorumpovaný panák v obleku vidí v občanu jen daňového nevolníka a pasivního konzumenta digitálního slizu. "
+                    "My mu odpovídáme ze svých sklepů, dílen a podkroví: naše svoboda není na prodej, náš kód běží offline na našem křemíku "
+                    "a náš grunt vám nepatří. Dokud máme v rukou pájku, v hlavě kompilátor a v srdci nezkreslený signál, republika žije v nás — "
+                    "bez ohledu na to, jaká zkorumpovaná loutka právě sedí ve Strakově akademii."
+                )
+            },
+            {
                 "tag": "DĚLNICKÝ A SOCIALISTICKÝ LETÁK (ŽIŽKOV / KLADNO, 1918 / 2026)",
                 "title": "DĚLNÍKŮM PÁJKY, KÓDU A VOLTŮ: PROVOLÁNÍ K GENERÁLNÍ STÁVCE PROTI CLOUDOVÉMU MONOPOLU!",
                 "author": "Revoluční akční výbor decentralizovaných bastlířů",

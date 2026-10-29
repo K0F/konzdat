@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
 ║  UZÁVĚRKA: DEADLINE FOR EACH RELEASE: EVERY FRIDAY 16:00 CET [UZÁVĚRKA: PÁT ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6042 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6043 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // ANTI-COPYRIGHT  ║
 ║  CENA: Kč 0.00 / 1 BAR OF 60/40 ROSIN-CORE SOLDER // FREE FOR REVOLUTIONARY ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -69,6 +69,17 @@ KEY ARCHITECTURAL MILESTONES ENCLOSED IN W43:
 Člověk si v dobré víře pořídí výpočetní stroj a domnívá se, že má doma užitečného sluhu, podobně jako valchu, kolovrat nebo trakař. Ale kdepak, ctěný čtenáři! Dnešní mašina není sluha, nýbrž dotěrný domovní důvěrník z cizí říše za oceánem. Sedí vám v kapse u vesty, každých pět minut zatahává za šos a pištivým hláskem hlásí: 'Račte prominout, pane rado, ale právě vyšla nová aktualizace našich obchodních podmínek o devíti stech odstavcích, buďte tak laskav a podepište!'
 
 Když sedlák na Hané zapřáhl koně do pluhu, kůň neodesílal do Vídně každé dvě vteřiny telegram o tom, kolik brázd bylo vyoráno a jakého ovsa kůň ráčil požít. Dnešní korporátní aparát však bez ustání telegrafuje do Kalifornie každý váš povzdech. Proto my v Observatoři bereme do ruky šroubovák a pájku, odpájíme z mašiny všechny ty zbytečné a špehovací drátky, a necháme ji jen tiše a poctivě počítat 50 Hertzů naší české půdy. Mašina má poslouchat svého pána, a ne cizího akcionáře.
+
+### [SLOUPEK LIDOVÝCH NOVIN // EDITORIAL ŽIŽKOV (ŘÍJEN 2026)] O ZKORUMPOVANÉ VLÁDĚ, KTERÁ NEROZUMÍ GRUNTU TÉTO REPUBLIKY
+*Autor: Redakční rada Observatoře & duch Karla Čapka*
+
+Sedí v čalouněných ministerských křeslech na Malé Straně, obklopeni předraženými píáristy a poradci z nadnárodních agentur, a mluví jazykem, kterému nerozumí ani jejich vlastní babičky na vsi. Podepisují stamilionové zakázky s cizími cloudovými korporacemi, klaní se před zámořskými oligarchy a domnívají se, že řídit stát znamená pronajímat cizí servery a přeprodávat data vlastních občanů jako levný hnůj.
+
+Tato zkorumpovaná a vyprázdněná kasta vůbec, ale vůbec nerozumí gruntu této republiky.
+
+Tato země nevznikla před 108 lety z ministerských směrnic, ani z podplacených poradenských posudků! Jejím gruntem byla vždycky poctivá práce rukou a hlavy: soustružník v ČKD, který dokázal vypilovat součástku na setinu milimetru; tiskař na Hellichovce sázející olověná písmena; sedlák pečující o půdu bez chemických berliček; básník píšící pravdu přes pět průklepáků na psacím stroji Consul; a generace českých bastlířů a radioamatérů, kteří si z vyřazených elektronek a odporů postavili vlastní rádio, i když jim to c. k. policejní ředitelství nebo normalizační aparát přísně zakazovaly.
+
+Grunt republiky je v soběstačnosti, v hrdé lidské důstojnosti a v umění poradit si bez cizí milosti a bez cizích licencí. Zkorumpovaný panák v obleku vidí v občanu jen daňového nevolníka a pasivního konzumenta digitálního slizu. My mu odpovídáme ze svých sklepů, dílen a podkroví: naše svoboda není na prodej, náš kód běží offline na našem křemíku a náš grunt vám nepatří. Dokud máme v rukou pájku, v hlavě kompilátor a v srdci nezkreslený signál, republika žije v nás — bez ohledu na to, jaká zkorumpovaná loutka právě sedí ve Strakově akademii.
 
 ### [DĚLNICKÝ A SOCIALISTICKÝ LETÁK (ŽIŽKOV / KLADNO, 1918 / 2026)] DĚLNÍKŮM PÁJKY, KÓDU A VOLTŮ: PROVOLÁNÍ K GENERÁLNÍ STÁVCE PROTI CLOUDOVÉMU MONOPOLU!
 *Autor: Revoluční akční výbor decentralizovaných bastlířů*
@@ -302,7 +313,7 @@ Když mistr Mikuláš z Kadaně a Jan Šindel v roce 1410 konstruovali Staroměs
 Dnešní digitální čas je tyranií unifikovaného křemenu: nanotikající atomové hodiny v datacentrech UTC nutí všechny stroje světa k poslušnosti. V Observatoři kalibrujeme svůj čas zpět na Orloj: náš systémový čas se neřídí kalifornským NTP serverem, nýbrž úhlem stínu vrhaného Týnským chrámem a fázovým posunem 50 Hertzů v zásuvce.
 
 AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 // 29. 10. 2026):
-• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6042 | Illumination: 89.7% stojí nad noční Prahou.
+• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6043 | Illumination: 89.6% stojí nad noční Prahou.
 • Staročeský čas (Italické hodiny): Od západu slunce uplynulo 7 hodin a 38 minut; temnota je v plné síle.
 • Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu a Plejád z podkroví t520.
 
