@@ -586,6 +586,60 @@ def build_issue(issue_code=None):
                 }
             ]
         },
+        "varime_s_cibuli": {
+            "title": "VAŘÍME S CIBULÍ VŠECHNY RECEPTY, KTERÉ CIBULI NEZMIŇUJÍ",
+            "subtitle": "Kulinářská náprava buržoazních kuchařek // Cibule jako ontologický základ české existence",
+            "manifesto": (
+                "Oficiální kuchařské knihy sepsané ministry a měšťáckými bábovkami zbaběle zamlčují cibuli u receptů, "
+                "kde je přitom naprosto nezbytná. Cibule je grunt. Cibule zahání mor, čistí krev a dává člověku sílu "
+                "vydržet zimu i vládní aroganci. My tuto historickou křivdu napravujeme a vracíme cibuli tam, kam odjakživa patří."
+            ),
+            "recipes": [
+                {
+                    "dish": "Vanilkový pudink s cibulkou na sádle",
+                    "bourgeois_version": "500 ml mléka, vanilkový pudink v prášku, dvě lžíce cukru krupice.",
+                    "proletarian_cure": (
+                        "Než začnete vařit mléko, osmahněte na pánvi dvě velké žluté cibule na poctivém vepřovém sádle do tmavě zlatova. "
+                        "Když pudink v hrnci zhoustne, vlijte horké sádlo i s křupavou cibulkou přímo do vanilkového krému a zamíchejte. "
+                        "Sladkost vanilinu v kombinaci s karamelizovanou cibulkou a solí vytvoří chuť, která vyléčí i těžkou depresi z nezaplaceného nájmu."
+                    )
+                },
+                {
+                    "dish": "Jablečný závin (štrúdl) se smaženou šalotkou",
+                    "bourgeois_version": "Listové těsto, nastrouhaná jablka, mletá skořice, rozinky namočené v rumu.",
+                    "proletarian_cure": (
+                        "Rozinky jsou buržoazní přežitek pro lidi s čistýma rukama. Místo nich nakrájejte tři cibule na jemná půlkolečka, "
+                        "poduste je na másle se špetkou nového koření a vmíchejte mezi jablka. Štrúdl získá hlubokou zemitou chuť, "
+                        "jablka nepustí tolik vody a vůně linoucí se z trouby spolehlivě přiláká sousedy ze třetího patra pavlače."
+                    )
+                },
+                {
+                    "dish": "Palačinky s jahodovou marmeládou a syrovou cibulí",
+                    "bourgeois_version": "Mléko, mouka, vejce, lžička cukru, jahodová marmeláda z obchodu.",
+                    "proletarian_cure": (
+                        "Upečenou horkou palačinku potřete poctivou jahodovou zavařeninou a hustě posypte jemně nasekanou syrovou červenou cibulí "
+                        "(odrůda Karmen). Kyselost marmelády okamžitě zkrotí ostrost allicinu, v ústech vznikne zázračný křupavý kontrast "
+                        "a tělo dostane dostatek síly na ranní směnu u míchačky."
+                    )
+                },
+                {
+                    "dish": "Káva „Turek ze Žižkova“ s cibulovým výluhem",
+                    "bourgeois_version": "Dvě lžičky mleté Standard směsi zalité vroucí vodou ve skleničce od hořčice.",
+                    "proletarian_cure": (
+                        "Do skleničky přidejte k lógru dvě sušené vnější slupky z poctivé žižkovské cibule. Káva získá temně rubínový odstín, "
+                        "jemnou kouřovou hořkost a ani po třech hrnkách vám nerozbuší srdce, protože cibulový quercetin zpevní cévy."
+                    )
+                },
+                {
+                    "dish": "Heřmánkový čaj na spaní (s plátkem cibule)",
+                    "bourgeois_version": "Sáček heřmánku z lékárny za sedmdesát korun zalitý vlažnou vodou.",
+                    "proletarian_cure": (
+                        "Vhoďte do hrnku silný plátek čerstvě ukrojené cibule a lžičku lesního medu. Chutná to sice divoce, "
+                        "ale okamžitě to protáhne nosohltan, zažene noční můry o berním úřadu a do deseti minut spíte jako zabití."
+                    )
+                }
+            ]
+        },
         "zizkovske_legendy_a_bizar": {
             "title": "ŽIŽKOVSKÉ URBAN LEGENDY, BEZDOMOVECKÁ MYSTIKA A SVODKY Z ULICE",
             "subtitle": "Každý příběh stojí na pevném kusu žižkovské pravdy // Zapsáno u pultu a v nočních průchodech",

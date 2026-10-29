@@ -5,14 +5,14 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6055 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6369 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
 ## PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES
-> PEREX ČÍSLA W44 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 29. 10. 2026]:
+> PEREX ČÍSLA W44 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
 
 Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých se dá dotknout rukama. Zapisujeme do kroniky naší dílny a života:
 
@@ -265,6 +265,31 @@ Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u ma
 
 ### [6] Oživení vyschlého lihového fixu a čisté brýle na čtení
 Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.
+
+## XV.D.2. VAŘÍME S CIBULÍ VŠECHNY RECEPTY, KTERÉ CIBULI NEZMIŇUJÍ
+*Kulinářská náprava buržoazních kuchařek // Cibule jako ontologický základ české existence*
+
+> Oficiální kuchařské knihy sepsané ministry a měšťáckými bábovkami zbaběle zamlčují cibuli u receptů, kde je přitom naprosto nezbytná. Cibule je grunt. Cibule zahání mor, čistí krev a dává člověku sílu vydržet zimu i vládní aroganci. My tuto historickou křivdu napravujeme a vracíme cibuli tam, kam odjakživa patří.
+
+### 🧅 Vanilkový pudink s cibulkou na sádle
+- **Měšťácký omyl (bez cibule):** *500 ml mléka, vanilkový pudink v prášku, dvě lžíce cukru krupice.*
+- **Dělnická náprava:** Než začnete vařit mléko, osmahněte na pánvi dvě velké žluté cibule na poctivém vepřovém sádle do tmavě zlatova. Když pudink v hrnci zhoustne, vlijte horké sádlo i s křupavou cibulkou přímo do vanilkového krému a zamíchejte. Sladkost vanilinu v kombinaci s karamelizovanou cibulkou a solí vytvoří chuť, která vyléčí i těžkou depresi z nezaplaceného nájmu.
+
+### 🧅 Jablečný závin (štrúdl) se smaženou šalotkou
+- **Měšťácký omyl (bez cibule):** *Listové těsto, nastrouhaná jablka, mletá skořice, rozinky namočené v rumu.*
+- **Dělnická náprava:** Rozinky jsou buržoazní přežitek pro lidi s čistýma rukama. Místo nich nakrájejte tři cibule na jemná půlkolečka, poduste je na másle se špetkou nového koření a vmíchejte mezi jablka. Štrúdl získá hlubokou zemitou chuť, jablka nepustí tolik vody a vůně linoucí se z trouby spolehlivě přiláká sousedy ze třetího patra pavlače.
+
+### 🧅 Palačinky s jahodovou marmeládou a syrovou cibulí
+- **Měšťácký omyl (bez cibule):** *Mléko, mouka, vejce, lžička cukru, jahodová marmeláda z obchodu.*
+- **Dělnická náprava:** Upečenou horkou palačinku potřete poctivou jahodovou zavařeninou a hustě posypte jemně nasekanou syrovou červenou cibulí (odrůda Karmen). Kyselost marmelády okamžitě zkrotí ostrost allicinu, v ústech vznikne zázračný křupavý kontrast a tělo dostane dostatek síly na ranní směnu u míchačky.
+
+### 🧅 Káva „Turek ze Žižkova“ s cibulovým výluhem
+- **Měšťácký omyl (bez cibule):** *Dvě lžičky mleté Standard směsi zalité vroucí vodou ve skleničce od hořčice.*
+- **Dělnická náprava:** Do skleničky přidejte k lógru dvě sušené vnější slupky z poctivé žižkovské cibule. Káva získá temně rubínový odstín, jemnou kouřovou hořkost a ani po třech hrnkách vám nerozbuší srdce, protože cibulový quercetin zpevní cévy.
+
+### 🧅 Heřmánkový čaj na spaní (s plátkem cibule)
+- **Měšťácký omyl (bez cibule):** *Sáček heřmánku z lékárny za sedmdesát korun zalitý vlažnou vodou.*
+- **Dělnická náprava:** Vhoďte do hrnku silný plátek čerstvě ukrojené cibule a lžičku lesního medu. Chutná to sice divoce, ale okamžitě to protáhne nosohltan, zažene noční můry o berním úřadu a do deseti minut spíte jako zabití.
 
 ## XV.E. LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU
 **Platí od čtvrtka do vyprodání zásob na Hartigově a Ohradě // Ceny s DPH pro obyčejné lidi**

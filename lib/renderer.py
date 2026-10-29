@@ -40,6 +40,7 @@ def latex_escape(text):
     text = text.replace('🌗', '[LUNA]')
     text = text.replace('🌘', '[LUNA]')
     text = text.replace('•', r'\textbullet{} ')
+    text = text.replace('🧅', '[CIBULE] ')
     text = text.replace('—', '---')
     text = text.replace('–', '--')
     text = text.replace('„', ',,')
@@ -227,6 +228,17 @@ def render_markdown(issue, output_path):
         for idx, hk in enumerate(ulh.get('hacks', []), 1):
             md.append(f"### [{idx}] {hk['title']}")
             md.append(f"{hk['procedure']}\n")
+
+    # VAŘÍME S CIBULÍ: VŠECHNY RECEPTY, KTERÉ CIBULI NEZMIŇUJÍ
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        md.append(f"## XV.D.2. {vsc.get('title', 'VAŘÍME S CIBULÍ')}")
+        md.append(f"*{vsc.get('subtitle', '')}*\n")
+        md.append(f"> {vsc.get('manifesto', '')}\n")
+        for rec in vsc.get('recipes', []):
+            md.append(f"### 🧅 {rec['dish']}")
+            md.append(f"- **Měšťácký omyl (bez cibule):** *{rec['bourgeois_version']}*")
+            md.append(f"- **Dělnická náprava:** {rec['proletarian_cure']}\n")
 
     # LIDL TÝDEN: AKČNÍ LETÁK
     lwd = issue.get('lidl_week_discounts', {})
@@ -694,6 +706,19 @@ def render_html(issue, output_path):
             html.append(f"<p style='font-size:7.5pt; white-space: pre-line;'>{hk['procedure']}</p>")
         html.append("</div>")
 
+    # Vaříme s cibulí
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        html.append("<div class='box'>")
+        html.append(f"<h2>{vsc.get('title', 'VAŘÍME S CIBULÍ')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>{vsc.get('subtitle', '')}</div>")
+        html.append(f"<p style='font-size:7.5pt; font-style:italic;'>{vsc.get('manifesto', '')}</p>")
+        for rec in vsc.get('recipes', []):
+            html.append(f"<h3 style='margin-top:6px;'>🧅 {rec['dish']}</h3>")
+            html.append(f"<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> {rec['bourgeois_version']}</div>")
+            html.append(f"<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> {rec['proletarian_cure']}</div>")
+        html.append("</div>")
+
     # Lidl Week Discounts
     lwd = issue.get('lidl_week_discounts', {})
     if lwd:
@@ -924,6 +949,18 @@ def render_ascii(issue, output_path):
         for idx, hk in enumerate(ulh.get('hacks', []), 1):
             txt.append(f">> [{idx}] {hk['title']}")
             txt.append(f"   {hk['procedure']}\n")
+        txt.append("-" * 78)
+
+    # Vaříme s cibulí
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        txt.append(f"\n[XV.D.2. {vsc.get('title', 'VAŘÍME S CIBULÍ')}]\n")
+        txt.append(vsc.get('subtitle', '') + "\n")
+        txt.append(vsc.get('manifesto', '') + "\n\n")
+        for rec in vsc.get('recipes', []):
+            txt.append(f">> [CIBULE] {rec['dish']}")
+            txt.append(f"   OMYL: {rec['bourgeois_version']}")
+            txt.append(f"   NÁPRAVA: {rec['proletarian_cure']}\n")
         txt.append("-" * 78)
 
     # Lidl Week Discounts
@@ -1214,6 +1251,20 @@ def render_latex(issue, output_path):
             tex.append(r"{\scriptsize " + latex_escape(hk['procedure']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
         tex.append(r"}}")
         tex.append(r"\vspace{4pt}")
+
+    # Vaříme s cibulí
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(vsc.get('title', 'VAŘÍME S CIBULÍ')) + r"}\\[2pt]")
+        tex.append(r"\color{white}\scriptsize \textit{" + latex_escape(vsc.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        tex.append(r"{\scriptsize \textit{" + latex_escape(vsc.get('manifesto', '')) + r"}}\par\vspace{3pt}")
+        for rec in vsc.get('recipes', []):
+            tex.append(r"\textbf{" + latex_escape(rec['dish']) + r"}\\[1pt]")
+            tex.append(r"{\scriptsize \textbf{Bez cibule (omyl):} \textit{" + latex_escape(rec['bourgeois_version']) + r"}}\\[1pt]")
+            tex.append(r"{\small \textbf{Náprava s cibulí:} " + latex_escape(rec['proletarian_cure']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
 
     # Lidl Week Discounts
     lwd = issue.get('lidl_week_discounts', {})
