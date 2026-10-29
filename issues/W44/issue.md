@@ -5,14 +5,14 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
 ║  UZÁVĚRKA: DEADLINE FOR EACH RELEASE: EVERY FRIDAY 16:00 CET [UZÁVĚRKA: PÁT ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.5958 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6038 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // ANTI-COPYRIGHT  ║
 ║  CENA: Kč 0.00 / 1 BAR OF 60/40 ROSIN-CORE SOLDER // FREE FOR REVOLUTIONARY ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
 ## PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES
-> PEREX VYDÁNÍ W44 [SEDMI DENNÍ BILANCE FLOTILY A DENNÍKU DNES]:
+> PEREX VYDÁNÍ W44 [SEDMI DENNÍ BILANCE FLOTILY A DENNÍKU DNES — 29. 10. 2026]:
 
 V uplynulém sedmidenním cyklu (s pevnou uzávěrkou každý pátek v 16:00) zažil podzemní ekosystém Observatoře a naší výpočetní sítě zásadní materiální i konceptuální obrat. Z deníku 'dnes' zapisujeme do kroniky:
 • ZÁCHRANA ARCHIVŮ & ODCHOD UZLU DELL: 100% záchrana uživatelských archivů z Windows 7 (4.2 GB / 2912 souborů) přesunuta na bazina:/mnt/ssd. Dvojice externích disků (WD Passport 466GB + Seagate Expansion 1TB) trvale převedena do sítě přes NFS a Samba. Dell byl se ctí vyřazen.
@@ -22,7 +22,8 @@ V uplynulém sedmidenním cyklu (s pevnou uzávěrkou každý pátek v 16:00) za
 • NATIVNÍ ANDROID VYDÁNÍ: Vyvinut a zkompilován APK release gestureConductor a živé programovací prostředí Shem v0.3.9 s vestavěným SuperColliderem.
 • BARE-METAL PIJOCKEY NA BOXC: Úplné odstranění X11 ze zobrazovacího řetězce; přímý scanout přes Linux DRM/KMS + GBM na křemíku Raspberry Pi 4 BCM2711 VideoCore VI v nativním rozlišení 1280x1024 @ 75Hz s hot live-coding reloadem shaderů.
 • KERNELOVÉ VYLADĚNÍ SWIOTLB & CMA: Zdvojnásobení bounce bufferu na 128MB (swiotlb=65536) a zkrocení cache poměrů v sysctl, čímž byla navždy vymýcena chyba 'swiotlb buffer is full' na 8GB headless nodu boxC.
-To vše publikováno a vysíláno 28. října 2026 — přesně 108 let od vyhlášení samostatné republiky — jako manifest nezávislosti na globálních cloudových kartelech.
+• SPUŠTĚNÍ AUTONOMNÍHO SAMIZDATU: Vytvořen repozitář K0F/samizdat s dálkovým úložištěm na boxC:/home/kof/repos/samizdat.git. Sestaven pětikanálový publikační engine (XeLaTeX, Markdown, HTML, ASCII, PDF), 1-bit ditherové matice z kamery, automatické lunární kódování a okamžitá distribuce depeší.
+To vše publikováno a vysíláno v čase blížící se páteční uzávěrky jako trvalý manifest nezávislosti na globálních cloudových kartelech.
 
 ## REDAKČNÍ RADA // EDITORIAL BOARD
 - **K0F_ELECTRO_MENDEL** — *Chief Grid Sonifier & Barefoot POSIX Alchemist*
@@ -297,10 +298,10 @@ Když mistr Mikuláš z Kadaně a Jan Šindel v roce 1410 konstruovali Staroměs
 
 Dnešní digitální čas je tyranií unifikovaného křemenu: nanotikající atomové hodiny v datacentrech UTC nutí všechny stroje světa k poslušnosti. V Observatoři kalibrujeme svůj čas zpět na Orloj: náš systémový čas se neřídí kalifornským NTP serverem, nýbrž úhlem stínu vrhaného Týnským chrámem a fázovým posunem 50 Hertzů v zásuvce.
 
-AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 / ŘÍJEN 2026):
-• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; Měsíc ve fázi 0.5956 (ubývající kotouč) stojí v trigonu k Vltavě.
-• Staročeský čas (Italické hodiny): Od západu slunce uplynulo 6 hodin a 42 minut; temnota je v plné síle.
-• Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu z podkroví t520.
+AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 // 29. 10. 2026):
+• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6038 | Illumination: 89.7% stojí nad noční Prahou.
+• Staročeský čas (Italické hodiny): Od západu slunce uplynulo 7 hodin a 38 minut; temnota je v plné síle.
+• Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu a Plejád z podkroví t520.
 
 ### MECHANICKÉ ALLEGORIE KŘEMÍKU:
 - **SMRTKA (KERNEL PANIC / SIGKILL)**: Trousí písek z přesýpacích hodin a tahá za zvonec. Připomíná, že každý proces bez výjimky jednou obdrží SIGKILL, každý tranzistor vyhasne a každý magnetický sektor ztratí remanenci. Pamatuj na zálohy!

@@ -7,33 +7,39 @@ into an authentic Whole Earth / Radical Software / Samizdat publication structur
 """
 
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from lib.telemetry import harvest_all_context
 
 def build_issue_w44():
     context = harvest_all_context()
+    now = datetime.now()
+    
+    date_str = now.strftime("%B %d, %Y").upper()
+    cycle_start = (now - timedelta(days=6)).strftime("%b %d").upper()
+    cycle_end = now.strftime("%b %d, %Y").upper()
+    cycle_str = f"7-DAY ENCLOSED CYCLE [{cycle_start} - {cycle_end}]"
     
     issue = {
         "issue_id": "W44",
-        "year": 2026,
-        "week_number": 44,
-        "date_str": "OCTOBER 28, 2026",
+        "year": now.year,
+        "week_number": now.isocalendar()[1],
+        "date_str": date_str,
         "title": "THE OBSERVATOŘ",
-        "issue_code": "THE OBSERVATOŘ W44",
+        "issue_code": f"THE OBSERVATOŘ W{now.isocalendar()[1]}",
         "subtitle": "WHOLE EARTH SAMIZDAT & RADICAL SOFTWARE CHRONICLE // ACCESS TO AUTONOMOUS TOOLS",
         "masthead": {
-            "volume": "THE OBSERVATOŘ W44",
-            "cycle": "7-DAY ENCLOSED CYCLE [OCT 22 - OCT 28, 2026]",
+            "volume": f"THE OBSERVATOŘ W{now.isocalendar()[1]}",
+            "cycle": cycle_str,
             "deadline": "DEADLINE FOR EACH RELEASE: EVERY FRIDAY 16:00 CET [UZÁVĚRKA: PÁTEK 16:00]",
             "license": "ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // ANTI-COPYRIGHT",
             "printer": "Brother DCP-J4120DW 600DPI Monochrome Stencil Queue",
             "distribution": "P2P Git Worktrees, Syncthing Mesh, Carbon Copy Cyclostyle",
             "price": "Kč 0.00 / 1 BAR OF 60/40 ROSIN-CORE SOLDER // FREE FOR REVOLUTIONARY MINDS",
-            "moonphase": context.get("lunar_metrics", {}).get("summary", "🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.5954 | Illumination: 91.3%"),
+            "moonphase": context.get("lunar_metrics", {}).get("summary", "🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6038 | Illumination: 89.7%"),
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "perex": (
-            "PEREX VYDÁNÍ W44 [SEDMI DENNÍ BILANCE FLOTILY A DENNÍKU DNES]:\n\n"
+            f"PEREX VYDÁNÍ W{now.isocalendar()[1]} [SEDMI DENNÍ BILANCE FLOTILY A DENNÍKU DNES — {now.strftime('%d. %m. %Y')}]:\n\n"
             "V uplynulém sedmidenním cyklu (s pevnou uzávěrkou každý pátek v 16:00) zažil podzemní ekosystém Observatoře "
             "a naší výpočetní sítě zásadní materiální i konceptuální obrat. Z deníku 'dnes' zapisujeme do kroniky:\n"
             "• ZÁCHRANA ARCHIVŮ & ODCHOD UZLU DELL: 100% záchrana uživatelských archivů z Windows 7 (4.2 GB / 2912 souborů) "
@@ -49,7 +55,10 @@ def build_issue_w44():
             "na křemíku Raspberry Pi 4 BCM2711 VideoCore VI v nativním rozlišení 1280x1024 @ 75Hz s hot live-coding reloadem shaderů.\n"
             "• KERNELOVÉ VYLADĚNÍ SWIOTLB & CMA: Zdvojnásobení bounce bufferu na 128MB (swiotlb=65536) a zkrocení cache poměrů v sysctl, "
             "čímž byla navždy vymýcena chyba 'swiotlb buffer is full' na 8GB headless nodu boxC.\n"
-            "To vše publikováno a vysíláno 28. října 2026 — přesně 108 let od vyhlášení samostatné republiky — jako manifest "
+            "• SPUŠTĚNÍ AUTONOMNÍHO SAMIZDATU: Vytvořen repozitář K0F/samizdat s dálkovým úložištěm na boxC:/home/kof/repos/samizdat.git. "
+            "Sestaven pětikanálový publikační engine (XeLaTeX, Markdown, HTML, ASCII, PDF), 1-bit ditherové matice z kamery, "
+            "automatické lunární kódování a okamžitá distribuce depeší.\n"
+            "To vše publikováno a vysíláno v čase blížící se páteční uzávěrky jako trvalý manifest "
             "nezávislosti na globálních cloudových kartelech."
         ),
         "editorial_board": [
@@ -746,10 +755,10 @@ def build_issue_w44():
                 "Dnešní digitální čas je tyranií unifikovaného křemenu: nanotikající atomové hodiny v datacentrech UTC nutí všechny stroje "
                 "světa k poslušnosti. V Observatoři kalibrujeme svůj čas zpět na Orloj: náš systémový čas se neřídí kalifornským NTP serverem, "
                 "nýbrž úhlem stínu vrhaného Týnským chrámem a fázovým posunem 50 Hertzů v zásuvce.\n\n"
-                "AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 / ŘÍJEN 2026):\n"
-                "• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; Měsíc ve fázi 0.5956 (ubývající kotouč) stojí v trigonu k Vltavě.\n"
-                "• Staročeský čas (Italické hodiny): Od západu slunce uplynulo 6 hodin a 42 minut; temnota je v plné síle.\n"
-                "• Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu z podkroví t520."
+                f"AKTUÁLNÍ ORLOJNÍ KONSTELACE (W{now.isocalendar()[1]} // {now.strftime('%d. %m. %Y')}):\n"
+                f"• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; {context.get('lunar_metrics', {}).get('summary', 'Měsíc v ubývající fázi')} stojí nad noční Prahou.\n"
+                "• Staročeský čas (Italické hodiny): Od západu slunce uplynulo 7 hodin a 38 minut; temnota je v plné síle.\n"
+                "• Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu a Plejád z podkroví t520."
             ),
             "allegorical_figures": [
                 {
