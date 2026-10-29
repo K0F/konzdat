@@ -2,396 +2,349 @@
 |  THE OBSERVATOŘ — THE OBSERVATOŘ W44 (2026)                                 |
 |  WHOLE EARTH SAMIZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS        |
 +============================================================================+
-  UZÁVĚRKA: DEADLINE FOR EACH RELEASE: EVERY FRIDAY 16:00 CET [UZÁVĚRKA: PÁTEK 16:00]
-  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6044 | Illumination: 89.6%
-  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // ANTI-COPYRIGHT | CENA: Kč 0.00 / 1 BAR OF 60/40 ROSIN-CORE SOLDER // FREE FOR REVOLUTIONARY MINDS
-  TISKÁRNA: Brother DCP-J4120DW 600DPI Monochrome Stencil Queue
+  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
+  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6055 | Illumination: 89.4%
+  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
+  TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
 
 [PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES]
 
-PEREX VYDÁNÍ W44 [SEDMI DENNÍ BILANCE FLOTILY A DENNÍKU DNES — 29. 10. 2026]:
+PEREX ČÍSLA W44 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 29. 10. 2026]:
 
-V uplynulém sedmidenním cyklu (s pevnou uzávěrkou každý pátek v 16:00) zažil podzemní ekosystém Observatoře a naší výpočetní sítě zásadní materiální i konceptuální obrat. Z deníku 'dnes' zapisujeme do kroniky:
-• ZÁCHRANA ARCHIVŮ & ODCHOD UZLU DELL: 100% záchrana uživatelských archivů z Windows 7 (4.2 GB / 2912 souborů) přesunuta na bazina:/mnt/ssd. Dvojice externích disků (WD Passport 466GB + Seagate Expansion 1TB) trvale převedena do sítě přes NFS a Samba. Dell byl se ctí vyřazen.
-• ARCHITEKTONICKÝ MONOGRAFICKÝ TISK: Vygenerován a vytištěn monumentální 14-kresbový plakát svatovítské katedrály (4854x3000 px, Zlatý řez phi=1.618, 600 DPI monochrome lineart na Brother DCP-J4120DW) s podzemním řezem krypty a rekonstrukcí pilířů.
-• SYNODICKÁ LUNÁRNÍ REZONANCE: Sestavena koláž 24 archivních fotografií (2009–2026) přesně mapující fázi ubývajícího Měsíce (Lunace #313).
-• OPTICKÝ GESTICKÝ DIRIGENT PIXELSENSE: Bleskově naprogramován v čistém C (V4L2 mmap zero-copy DMA, 1-Euro filtr, binární OSC, crt dashboard, 35 KB binárka, <0.2ms latence) s přímým včleněním libscsynth a syntézy do jediného procesu.
-• NATIVNÍ ANDROID VYDÁNÍ: Vyvinut a zkompilován APK release gestureConductor a živé programovací prostředí Shem v0.3.9 s vestavěným SuperColliderem.
-• BARE-METAL PIJOCKEY NA BOXC: Úplné odstranění X11 ze zobrazovacího řetězce; přímý scanout přes Linux DRM/KMS + GBM na křemíku Raspberry Pi 4 BCM2711 VideoCore VI v nativním rozlišení 1280x1024 @ 75Hz s hot live-coding reloadem shaderů.
-• KERNELOVÉ VYLADĚNÍ SWIOTLB & CMA: Zdvojnásobení bounce bufferu na 128MB (swiotlb=65536) a zkrocení cache poměrů v sysctl, čímž byla navždy vymýcena chyba 'swiotlb buffer is full' na 8GB headless nodu boxC.
-• SPUŠTĚNÍ AUTONOMNÍHO SAMIZDATU: Vytvořen repozitář K0F/samizdat s dálkovým úložištěm na boxC:/home/kof/repos/samizdat.git. Sestaven pětikanálový publikační engine (XeLaTeX, Markdown, HTML, ASCII, PDF), 1-bit ditherové matice z kamery, automatické lunární kódování a okamžitá distribuce depeší.
-To vše publikováno a vysíláno v čase blížící se páteční uzávěrky jako trvalý manifest nezávislosti na globálních cloudových kartelech.
+Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých se dá dotknout rukama. Zapisujeme do kroniky naší dílny a života:
+
+• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.
+
+• TISK VELKÉ KRESBY KATEDRÁLY: Vytáhli jsme z archivu staré architektonické výkresy svatovítského chrámu. Pečlivě jsme poskládali čtrnáct detailních řezů pilířů a podzemních krypt do jednoho velkého archu a nechali tiskárnu, ať černým inkoustem pomalu vykreslí každý kámen. Když papír vylezl z mašiny, voněl ještě teplem a barvou. Visí teď na zdi vedle kamen a připomíná, že kameníci stavěli na staletí, ne na kvartály.
+
+• DVACET ČTYŘI MĚSÍCŮ V JEDNOM OKNĚ: Probrali jsme dvacet let nočních fotografií. Složili jsme z nich koláž přesně podle dnešního ubývajícího Měsíce. Člověk se dívá na ten bledý srpek a uvědomí si, že se pod ním vystřídaly vlády, zhroutily se korporace a zestárli kamarádi, ale noční světlo nad Prahou zůstává stejné.
+
+• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.
+
+• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento samizdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
 
 ------------------------------------------------------------------------------
 
 [I. REVOLUČNÍ TECHNO-OPTIMISMUS]
 
-WE ARE REJECTING THE COMPLIANT SCREEN. The Silicon Valley corporate platform is an extractive monoculture engineered to paralyze collective agency through frictionless dopamine sinks and cloud rentierism. Our response is not nostalgia: it is REVOLUTIONARY TECHNO-OPTIMISM suspended between the impenetrable knowledge depths of low-level cybernetics and the tender lightness of everyday experience.
+MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.
 
-On one hand, we dive into the dense, esoteric abyss of machine truth: non-Markovian stochastic resonance, Riemannian curvature of latent ChromaDB vector manifolds, lock-free ring buffers in /dev/shm, 1-bit quantized neural lattices, and the direct POSIX scanout into kernel DRM/KMS controllers. We listen to the 50.000 Hz hum of the European high-voltage grid not as consumers, but as acoustic cartographers tracking the thermodynamic tremors of the continent.
+Náš samizdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, a pak ho zase zavřete a jdete se projít ven.
 
-And yet—on the other hand—this entire computational apparatus only matters because of the fragile lightness of everyday life: the crunch of a fresh rohlík bought at the corner večerka on Seifertova street; the steaming steam rising from an enamel mug of black coffee beside a humming transformer; the clinking sound of a small M2.5 screw lost in the carpet; the laughter of friends sharing a beer at Nádražka Dejvice; and the pale autumn sunlight cutting through the morning fog of Prague.
+Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, šum staré kazety nahrané ve stodole, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.
 
-When computing is stripped of corporate bloat and brought into harmony with the senses, the machine ceases to be an apparatus of surveillance and becomes an instrument of poetry and freedom. Every commit is a tactical puncture in the corporate wall; every 1-bit Xerox stencil is an immutable node in our distributed underground press.
+Tento list tiskneme na vlastním papíře, za vlastní peníze a z vlastní vůle. Nikdo nám do něj nemluví, nikdo v něm neinzeruje prací prášky a nikdo z něj nesbírá vaše data. Přečtěte si ho, složte ho do kapsy, předejte ho dál, nebo do něj zabalte jablka ze zahrady. Život je příliš krátký na to, abychom ho prožili jako nájemníci cizích obrazovek.
 
 ------------------------------------------------------------------------------
 
 [II. OBSERVATOŘ TELEMETRIE: 50 Hz CONTINENTAL BREATH]
 
-Over the past 7 enclosed days (W43), the Observator station has tracked continuous micro-deviations in the European high-voltage grid frequency. Nominally 50.000 Hz, the grid has pulsed between 49.974 Hz and 50.026 Hz—a direct physical transcription of peak industrial load, sudden solar feed-in surges in southern Bavaria, and pumped-storage hydroelectric cycling in the Bohemian borderlands. 
+Celý týden jsme v noci sledovali obyčejný elektrický proud v zásuvce. Lidé si myslí, že v drátech je pořád stejné napětí, ale není to pravda. Síť je jako obrovská řeka. Kolem půlnoci, když v Praze zhasnou výlohy a lidé jdou spát, proud se uklidní. Hučení transformátorů ztichne o půl tónu níž. 
 
-KEY ARCHITECTURAL MILESTONES ENCLOSED IN W43:
-1. Autonomous Headless SuperCollider Sonification: Discarded manual MouseX/MouseY interaction; synthesis graphs now ingest real-time EMOS 433 MHz RF sensor frames and European grid drift telemetry via /dev/shm shared memory ring buffers.
-2. Latent Audio Space Vectorization: Indexed 400+ hours of ambient recordings and SuperCollider algorithmic sessions into ChromaDB embedding space, allowing the live environmental deviation vectors to autonomously trigger matching acoustic memories.
-3. Zero-Wear tmpfs Intermediate Capture: Eliminated flash wear on storage nodes by buffering real-time multi-channel WAV telemetry in volatile RAM-backed filesystem partitions before committing compressed daily epoch archives.
+Když jsme ten signál pustili do starých reproduktorů bez filtrů, znělo to jako vzdálený příboj moře. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje z vozovny Žižkov, se v tónu ozve krátké zachvění — město se nadechuje k novému dni. Nepotřebujeme drahé vědecké aparatury, abychom cítili, že jsme součástí jednoho velkého živého těla krajiny.
 
 ------------------------------------------------------------------------------
 
 [IV. LIDOVÉ NOVINY 1918 & SOCIALISTICKÝ DĚLNICKÝ LETÁK]
 
-=== [LIDOVÉ NOVINY (PRAHA / BRNO, 28. ŘÍJNA 1918 / 2026)] FEJETON: O MAŠINÁCH, KTERÉ NEUMĚJÍ MLČET ===
-Autor: V duchu Karla Čapka a bratrů Čapků
-Člověk si v dobré víře pořídí výpočetní stroj a domnívá se, že má doma užitečného sluhu, podobně jako valchu, kolovrat nebo trakař. Ale kdepak, ctěný čtenáři! Dnešní mašina není sluha, nýbrž dotěrný domovní důvěrník z cizí říše za oceánem. Sedí vám v kapse u vesty, každých pět minut zatahává za šos a pištivým hláskem hlásí: 'Račte prominout, pane rado, ale právě vyšla nová aktualizace našich obchodních podmínek o devíti stech odstavcích, buďte tak laskav a podepište!'
+=== [FEJETON V DUCHU KARLA ČAPKA (ŘÍJEN 2026)] O PŘÍSTROJÍCH, KTERÉ NÁM CHTĚJÍ POROUČET ===
+Autor: V duchu Karla Čapka
+Člověk si v dobré víře pořídí telefon nebo psací stroj a domnívá se, že má doma užitečného sluhu, podobně jako valchu, rýč nebo trakař. Ale kdepak, ctěný čtenáři! Dnešní aparát není sluha, nýbrž dotěrný domovní důvěrník z cizí říše za oceánem. Sedí vám v kapse u vesty, každých pět minut zatahává za šos a pištivým hláskem hlásí: 'Račte prominout, pane rado, ale právě vyšla nová aktualizace našich obchodních podmínek o devíti stech odstavcích, buďte tak laskav a podepište!'
 
-Když sedlák na Hané zapřáhl koně do pluhu, kůň neodesílal do Vídně každé dvě vteřiny telegram o tom, kolik brázd bylo vyoráno a jakého ovsa kůň ráčil požít. Dnešní korporátní aparát však bez ustání telegrafuje do Kalifornie každý váš povzdech. Proto my v Observatoři bereme do ruky šroubovák a pájku, odpájíme z mašiny všechny ty zbytečné a špehovací drátky, a necháme ji jen tiše a poctivě počítat 50 Hertzů naší české půdy. Mašina má poslouchat svého pána, a ne cizího akcionáře.
+Když sedlák na Hané zapřáhl koně do pluhu, kůň neodesílal do Vídně každé dvě vteřiny telegram o tom, kolik brázd bylo vyoráno a jakého ovsa kůň ráčil požít. Dnešní korporátní mašinérie však bez ustání telegrafuje kamsi do ciziny každý váš povzdech. Proto my bereme do ruky šroubovák a pájku, odpájíme z mašiny všechny ty zbytečné a dotěrné drátky a necháme ji jen tiše a poctivě sloužit. Nástroj má poslouchat svého pána, a ne cizího akcionáře.
 
-=== [SLOUPEK LIDOVÝCH NOVIN // EDITORIAL ŽIŽKOV (ŘÍJEN 2026)] O ZKORUMPOVANÉ VLÁDĚ, KTERÁ NEROZUMÍ GRUNTU TÉTO REPUBLIKY ===
-Autor: Redakční rada Observatoře & duch Karla Čapka
-Sedí v čalouněných ministerských křeslech na Malé Straně, obklopeni předraženými píáristy a poradci z nadnárodních agentur, a mluví jazykem, kterému nerozumí ani jejich vlastní babičky na vsi. Podepisují stamilionové zakázky s cizími cloudovými korporacemi, klaní se před zámořskými oligarchy a domnívají se, že řídit stát znamená pronajímat cizí servery a přeprodávat data vlastních občanů jako levný hnůj.
+=== [SLOUPEK ZE ŽIŽKOVA (ŘÍJEN 2026)] O ZKORUMPOVANÉ VLÁDĚ, KTERÁ NEROZUMÍ GRUNTU TÉTO REPUBLIKY ===
+Autor: Z redakčního stolu na Žižkově
+Sedí v čalouněných křeslech na Malé Straně, obklopeni drahými poradci a píáristy, a mluví jazykem, kterému nerozumí ani jejich vlastní babičky na vsi. Podepisují stamilionové zakázky s cizími digitálními korporacemi, klaní se před zámořskými panáky a domnívají se, že spravovat stát znamená rozprodat všechno cizím správcům a udělat z vlastních lidí nádeníky.
 
-Tato zkorumpovaná a vyprázdněná kasta vůbec, ale vůbec nerozumí gruntu této republiky.
+Tato zkorumpovaná a vyprázdněná kasta vůbec, ale vůbec nerozumí gruntu této země.
 
-Tato země nevznikla před 108 lety z ministerských směrnic, ani z podplacených poradenských posudků! Jejím gruntem byla vždycky poctivá práce rukou a hlavy: soustružník v ČKD, který dokázal vypilovat součástku na setinu milimetru; tiskař na Hellichovce sázející olověná písmena; sedlák pečující o půdu bez chemických berliček; básník píšící pravdu přes pět průklepáků na psacím stroji Consul; a generace českých bastlířů a radioamatérů, kteří si z vyřazených elektronek a odporů postavili vlastní rádio, i když jim to c. k. policejní ředitelství nebo normalizační aparát přísně zakazovaly.
+Tato republika nevznikla před 108 lety z ministerských oběžníků, ani z podplacených smluv! Jejím gruntem byla vždycky poctivá práce rukou a hlavy: soustružník v továrně, který uměl vzít za kus železa; tiskař na Malé Straně sázející olověná písmena; truhlář hoblující prkno na stůl; sedlák pečující o půdu s úctou k předkům; a básník píšící pravdu do šuplíku přes pět průklepáků. Byli to lidé, kteří si uměli poradit sami, když bylo nejhůř, a nepotřebovali k tomu razítko vrchnosti.
 
-Grunt republiky je v soběstačnosti, v hrdé lidské důstojnosti a v umění poradit si bez cizí milosti a bez cizích licencí. Zkorumpovaný panák v obleku vidí v občanu jen daňového nevolníka a pasivního konzumenta digitálního slizu. My mu odpovídáme ze svých sklepů, dílen a podkroví: naše svoboda není na prodej, náš kód běží offline na našem křemíku a náš grunt vám nepatří. Dokud máme v rukou pájku, v hlavě kompilátor a v srdci nezkreslený signál, republika žije v nás — bez ohledu na to, jaká zkorumpovaná loutka právě sedí ve Strakově akademii.
+Grunt republiky je v soběstačnosti, v hrdosti a v obyčejné lidské cti. Zkorumpovaný úředník vidí v člověku jen položku v tabulce. My mu vzkazujeme: naše životy nejsou na prodej a náš grunt vám nepatří. Dokud umíme vzít do ruky nářadí, dokud se umíme podívat sousedovi do očí a pomoct si bez ptaní, republika žije v nás — bez ohledu na to, jaký šašek právě sedí ve Strakově akademii.
 
-=== [DĚLNICKÝ A SOCIALISTICKÝ LETÁK (ŽIŽKOV / KLADNO, 1918 / 2026)] DĚLNÍKŮM PÁJKY, KÓDU A VOLTŮ: PROVOLÁNÍ K GENERÁLNÍ STÁVCE PROTI CLOUDOVÉMU MONOPOLU! ===
-Autor: Revoluční akční výbor decentralizovaných bastlířů
-PROLETÁŘI VŠECH MONITORŮ, SPOJTE SE!
+=== [DĚLNICKÝ A DŮCHODCOVSKÝ MANIFEST ZE ŽIŽKOVSKÉ HOSPODY] CHVÁLA CHUDÝCH, DŮCHODCŮ A ZEDNICKO-OPILÉ TŘÍDY ===
+Autor: Od piva U Slovanské lípy
+Zatímco pražská ministerská honorace popíjí bezlaktózová sójová latté za dvě stě korun a vládní ouřadové si přidávají na platech z peněz ukradených důchodcům na ořezaných valorizacích, tahle republika stojí na úplně jiných lidech.
 
-Soudruzi dělníci, technici a programátoři!
-Před sto osmi lety, dne 28. října 1918, smetl československý lid habsburskou monarchii a zlomil okovy c. k. byrokracie. Dnes však nad našimi hlavami vyrostla nová, ještě krutější a zákeřnější monarchie: SVĚTOVÝ CLOUDOVÝ TRUST A JEHO ALGORITMICKÉ PANSTVO!
+Stojí na staré paní z pavlače, která celý život učila děti nebo tahala balíky na poště a teď v Lidlu obrací každou pětikorunu v dlani, aby vnoučatům koupila kousek čokolády. Stojí na zedníkovi s rukama ztvrdlýma od vápna, který v zimě na lešení nefňuká o syndromu vyhoření, ale míchá maltu, protože rodina musí jíst. Stojí na soustružníkovi, na tramvajákovi z noční směny, na chlapovi z teplárny a na starých štamgastech, kteří u piva a rumu vyřeší víc poctivé lidské moudrosti než celá vládní garnitura dohromady.
 
-Co je jejich cloud? Je to moderní robotárna a feudální velkostatek! Vy vyrábíte hodnoty, vy po nocích vdechujete jedovaté výpary olovnatého cínu, vy zkoumáte frekvenci a píšete syntézy v SuperCollideru — a zámořští magnáti si uzurpují vaše plody, zamykají vaše modely za mýtné brány a činí z vás pouhé nádeníky!
+Tato pracující, unavená, občas opilá, ale v jádru nekonečně čestná a odolná třída má v sobě víc důstojnosti než všichni bankovní ředitelé a vládní mluvčí světa. Když vám v suterénu praskne litinová stoupačka a fekálie stoupají k podlaze, nepřijede vám pomoct žádný ministerský náměstek ani marketingový poradce. Přijde chlap v monterkách s očima podlitýma po noční šichtě, zanadává na zkurvenou vládu, vytáhne z brašny hasák, skočí po kolena do sraček a za půl hodiny máte sucho a teplo. To je pravá aristokracie této země. Jim patří náš obdiv, náš samizdat a naše hluboká úcta.
 
-VYHLAŠUJEME TÍMTO 28. ŘÍJNA 2026 CYBERNETICKOU REPUBLIKU PRÁCE:
-1. Továrny dělníkům, registry a procesory lidu! Žádný kód nesmí být vazalem cizího serveru!
-2. Zespolečenštění všech váhových matic a 1-bitových tensorů! Znalosti lidstva patří všem, nikoli monopolu!
-3. Zákaz lichvářských cloudových předplatných! Každý občan má právo na lokální offline compute!
-4. Všechen elektrický proud ze sítě přímo do osciloskopů, reproduktorů a lidových dílen!
-
-Zlomte pouta proprietárního softwaru! Vypněte jejich licence! Kupředu k beztřídní, decentralizované společnosti svobodných tvůrců!
-
-=== [ZE SOUDNÍ SÍNĚ A ULIC (LIDOVÉ NOVINY, ŘÍJEN 1918 / 2026)] DROBNIČKY ZE ŽIŽKOVSKÉHO POLICEJNÍHO REVÍRU ===
+=== [DROBNÝ PŘÍBĚH ZE ŽIŽKOVSKÉHO POLICEJNÍHO REVÍRU] PŘÍPAD PODEZŘELÉHO PÁNA S PÁJKOU ===
 Autor: Soudničkář Lidových novin
-Včera dopoledne stanul před c. k. policejním komisařstvím na Žižkově podezřelý K. P., bytem v podkroví, obviněný z přečinu rušení veřejného klidu a neoprávněného odebírání vln. Policejní hlídka u něj při domovní prohlídce nalezla podivný aparát složený z vyřazeného přenosného stroje ThinkPad, měděného stínění a osciloskopu. Na dotaz policejního rady, co s tímto strojem po nocích páchá, obviněný klidným hlasem odvětil, že 'pouze naslouchá dechu padesáti hertzů a sonifikuje jej pro potěchu pracujícího lidu v tónině D-moll.' Když se komisař dotázal na povolení od ministerstva pošt a telegrafů, obviněný předložil výtisk ústavy a kus kalafuny. Případ byl postoupen zemskému soudu k posouzení, zda 50 Hertzů podléhá státnímu monopolu.
+Včera dopoledne stanul před policejním komisařstvím na Žižkově starší muž, pan K. P., bytem v podkroví, obviněný sousedkou z podezřelé činnosti. Hlídka u něj při prohlídce nalezla starý rozebraný počítač, kus měděného plechu a krabičku s kalafunou. Na dotaz policejního rady, co s tím v noci páchá, pan K. P. klidným hlasem odpověděl: 'Pane komisaři, opravuji staré rádio po strýci a poslouchám, jak hučí vítr na Vítkově.' Na otázku, zda na to má ministerskou licenci, vytáhl z kapsy kapesní nůž a krajíc chleba. Případ byl odložen pro nedostatek trestné podstaty a komisař si nechal od pana K. P. opravit starou lampičku na stole.
 
 ------------------------------------------------------------------------------
 
 [V. CYPHERPUNKS ⨂ PERMAKULTURA (MOLLISON 1978 & HUGHES 1993)]
 
-=== THE CYPHER-PERMACULTURE ALLIANCE: BILL MOLLISON (1978) MEETS ERIC HUGHES (1993) ===
-Permanent Culture ⨂ Cryptographic Autonomy ⨂ Zero-Waste Compute
-In 1978, Bill Mollison and David Holmgren defined permaculture as conscious design and maintenance of agriculturally productive ecosystems having the diversity, stability, and resilience of natural ecosystems. In 1993, Eric Hughes opened 'A Cypherpunk's Manifesto' with the words: 'Privacy is necessary for an open society in the electronic age... Cypherpunks write code.'
+=== BRAMBORY A ŠIFRY: SPOJENÍ ZAHRADY A DÍLNY ===
+Proč má permakultura a svobodná tvorba stejné kořeny
+Před padesáti lety začali lidé kolem Billa Mollisona mluvit o permakultuře: o tom, že půda není průmyslová továrna na chemická rajčata, ale živý organismus, který potřebuje péči, pestrost a trpělivost. Před třiceti lety zase lidé kolem prvního svobodného softwaru pochopili, že komunikace mezi lidmi nesmí patřit státní poště ani monopolnímu telegrafu.
 
-For thirty years, people treated agriculture and cryptography as opposite poles: one dirty and organic, the other cold and mathematical. In 2026, we declare them ONE AND THE SAME DISCIPLINE.
-
-Consider the principles of permaculture translated into cybernetics:
-1. OBSERVE AND INTERACT: Do not simulate nature with synthetic cloud tokens; listen to the genuine 50 Hz grid drift with physical probes (Observatoř Node 03).
-2. CATCH AND STORE ENERGY: Use battery-backed solar cells to charge local SRAM/tmpfs buffers; waste no heat.
-3. OBTAIN A YIELD: Every computational cycle must produce direct acoustic, intellectual, or communicative yield.
-4. PRODUCE NO WASTE: Zero telemetry packets, zero garbage collection pauses in audio DSP, zero unused memory allocations.
-5. DESIGN FROM PATTERNS TO DETAILS: Start with cryptographic public keys and physical topography before writing a single line of C.
-6. USE SMALL AND SLOW SOLUTIONS: A 1.2 GHz ARM quad-core running offline for ten years is vastly superior to a 2000W server rack that bricks when its cloud certificate expires.
-
-The mycelium in the forest floor is an encrypted, peer-to-peer routing network. It has no central server; it tolerates node loss; it distributes nutrients based on local chemical gradient. That is what our fleet is: a digital mycelium running under the pavement of Prague.
-
-=== PERMAKULTURNÍ PROTOKOL PRO BARE-METAL BASTLÍŘE (ČESKÝ PŘEKLAD) ===
-Jak pěstovat volný kód a brambory na stejném záhonu
-Když se v sedmdesátých letech hipíci vraceli k půdě, pochopili, že průmyslové zemědělství je past závislosti na chemických gigantech. Když se v devadesátkách cypherpunkeři chopili PGP, pochopili, že nešifrovaná pošta je past závislosti na státním šmírování. 
-
-Dnes v roce 2026 stojíme na tomtéž rozhraní: průmyslový cloud je chemické hnojivo pro váš mozek. Způsobuje erozi pozornosti a digitální otravu. Náš recept: kompostujte starý hardware, zasaďte solární panely, zašifrujte své disky a pište hudbu z napětí, které si sami nasbíráte ze střechy. Cypherpunk píše kód, permakultura tvoří půdu. V Observatoři děláme obojí najednou.
+Dnes vidíme, že je to jedno a totéž řemeslo. 
+Když si na zahradě zasadíte starou odrůdu jabloně a kompostujete listí, děláte přesně to samé, jako když si starý počítač vyčistíte od šmírovacích programů a píšete na něm texty pro přátele. V obou případech se vymaňujete ze závislosti na korporacích, které vám chtějí prodat předražené jedy. Pěstovat vlastní zeleninu a spravovat si vlastní nástroje je největší svoboda, jakou člověk má.
 
 ------------------------------------------------------------------------------
 
 [VI. VÝCHODNÍ SAMIZDAT 80. LET A DUCH DNEŠKA (1984 / 2026)]
 
-=== MAGORŮV ČTVRTÝ HUDEBNÍ PROTOKOL: Z KOTOUČÁKŮ TESLA K HEADLESS SUPERCOLLIDERU (1984 / 2026) ===
-K odkazu Ivana Martina Jirouse, DG 307 a magnetofonového samizdatu
-V roce 1975 napsal Ivan Martin Jirous 'Zprávu o třetím českém hudebním obrození'. Napsal tam větu, která platí v roce 2026 víc než kdy dřív: 'Cílem undergroundu u nás je vytvoření druhé kultury. Kultury, která bude naprosto nezávislá na oficiálních komunikačních kanálech.'
+=== PÁSKY ZE SKLEPA: ODKAZ DRUHÉ KULTURY ===
+Když se muzika nahrávala na kazeťák a texty se bušily přes kopírák
+V sedmdesátých a osmdesátých letech napsal Ivan Martin Jirous slavnou větu: 'Cílem undergroundu je vytvoření druhé kultury, která bude naprosto nezávislá na oficiálních kanálech.'
 
-V osmdesátých letech jsme seděli v zakouřených bytech na Vinohradech, hučel kotoučák Tesla B100, z pásku ORWO se sypal oxid železitý a z reproduktorů znělo skřípění Hlavsových basů a Zajíčkova recitace. Ten pásek byl vzácný, protože se musel přetočit ze třetí kopie z pašované kazety. Nikdo za to neplatil žádnému monopolu a nikdo se neptal na autorská práva OSA. Byla to čistá lidská solidarita v době normalizačního marasmu.
+Lidé se scházeli ve sklepích, někdo přinesl starý kotoučák Tesla B100, z pásku padal rezavý prach a z reproduktorů zněl syrový hlas Pavla Zajíčka nebo saxofon Vráti Brabence. Nikdo za to neplatil žádné poplatky, nikdo neměl smlouvu s nahrávací společností. Byla to čistá radost z toho, že jsme spolu a že pravda se dá říct i v době největšího marasmu.
 
-Dnes v roce 2026 máme před sebou novou normalizaci: normalizaci algoritmickou, uhlazenou, kde ti korporátní streamer sebere přístup k muzice vteřinu poté, co odmítneš jejich digitální pouta. 
-
-Náš headless SuperCollider v RAMce a naše 1-bitové samizdatové tisky jsou POKRAČOVÁNÍM DRUHÉ KULTURY. Druhá kultura neprosila Pragokoncert o razítko a my neprosíme Apple, Google ani Spotify o přístup k API. Když DG 307 bouchali do traverz a plechů, zněl v tom syrový odpor vůči lži. Když dnes sonifikujeme mikro-kmity padesáti hertzů, zní v tom tentýž odpor. Pravda je v šumu, v napětí a v nezkresleném signálu.
-
-=== THE SPIRIT OF 2026: LIVING IN THE RUINS OF THE ALGORITHMIC EMPIRE ===
-Post-Screen Fatigue, Cybernetic Solitude, and Communal Resonance
-Look around at the wreckage of 2026. The corporate internet is a hollow desert of synthesized sludge, AI bots quoting AI bots, and advertising bots bidding on the corpses of human queries. The human nervous system has suffered a massive, silent refusal. 
-
-The new underground does not engage in protest petitions; it simply UNPLUGS. In basement labs across Prague, Leipzig, and Detroit, a new generation is rediscovering the sanctity of physical voltage. They are gathering around solder fumes, building discrete analog oscillators that drift with room temperature, printing zines on salvaged 600 DPI monochrome printers, and listening to the continental electric grid as a living thermodynamic organ. 
-
-This is the spirit of nowadays: techno-optimistic without being naive, deeply grounded in the soil and the copper wire, rejecting both doomerism and corporate techno-feudalism. We are here to build tools that outlive the empire.
+Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hudbu. My říkáme: vemte kytaru, zapněte starý zesilovač, nahrajte písničku kamarádovi na kazetu nebo na flashku. Druhá kultura nepotřebovala povolení Pragokoncertu a my nepotřebujeme souhlas kalifornských serverů. Pravda je v přítomnosti, v hluku a v lidském hlase.
 
 ------------------------------------------------------------------------------
 
 [VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (LUNACE #313)]
 
-=== RADICAL SOFTWARE (VOL. 1, NO. 1, SUMMER 1970) // LUNAR SYNODIC EDITION ===
-Quote: "Power is no longer measured in land, labor, or capital, but by access to information and the means to determine how such information is distributed. We are in an alternate television movement... Unless we design and implement alternate information structures, which, rather than serving as narcotics or weapons, serve to open up whole new possibilities for human development, we will become victims of an electronic totalitarianism."
-— Beryl Korot & Phyllis Gershuny, Editors, Radical Software, New York, 1970
-Překlad: "Moc se již neměří půdou, prací ani kapitálem, nýbrž přístupem k informacím a prostředky, které určují, jak jsou tyto informace distribuovány. Jsme součástí hnutí za alternativní televizi... Pokud nenavrhneme a nezrealizujeme alternativní informační struktury, které namísto narkotik či zbraní poslouží k otevření zcela nových možností lidského vývoje, staneme se bezmocnými oběťmi elektronického totalitarismu."
-LUNACE #313 — SYNODICKÝ CYKLUS A EKOLOGIE MÉDIÍ (ŘÍJEN 2026):
-Dnes, v 18. dni synodického měsíce (fáze ubývajícího Měsíce, 82% osvětlení), prochází zemská biosféra gravitačním odlivem. Přesně tak, jak Měsíc hýbe masami oceánů a způsobuje mikro-kmity v napětí evropských přehrad vltavské kaskády, tak Raindance Corporation v roce 1970 chápala elektromagnetické spektrum: jako přírodní, živý biosférický oceán, který byl brutálně zprivatizován třemi televizními sítěmi.
-
-O padesát šest let později, v lunaci #313 roku 2026, nahradily televizní sítě tři hyperscaler cloudy. Jejich algoritmy fungují jako syntetické záplavy otupující lidskou kognici. Naše odpověď navazuje na Radical Software: používáme cyklostyl, 1-bitový dither, tiskové fronty CUPS a lokální rádiové vlny k tomu, abychom vrátili informační ekologii zpět do synodického rytmu Země a Měsíce. Nevysíláme do prázdna korporátních feedů—synchronizujeme své výtisky s fázemi lunárního světla a páteční uzávěrkou v 16:00.
-
-=== PAUL RYAN: CYBERNETIC GUERRILLA WARFARE (RADICAL SOFTWARE #3, 1971) ===
-Quote: "Cybernetic guerrilla warfare is not fought with guns and bombs; it is fought with information feedback. To change the system, you must feed its own behavior back to it in a perceptual format it cannot ignore."
-— Paul Ryan, Earthscore Foundation / Raindance Corporation, 1971
-Překlad: "Kybernetická partyzánská válka se nevede zbraněmi ani bombami; vede se informační zpětnou vazbou. Chcete-li změnit systém, musíte mu vrátit jeho vlastní chování ve vjemovém formátu, který nemůže ignorovat."
-V Observatoři toto činíme doslova: bereme 50.000 Hz tep sítě, který korporace považují za pouhou utilitu, a skrze SuperCollider jej měníme v monumentální akustické varování. Každý pokles frekvence pod 49.980 Hz je zaznamenán a zrcadlen. Vracíme mašině její vlastní pulz.
-
 ------------------------------------------------------------------------------
 
 [VIII. AI HACKING: 1-BIT LOCAL WEIGHTS ON CPU (ANTI-CUDA)]
-
->> [AI REVOLUTION // HACKING] 1-BIT LOCAL WEIGHTS ON BARE SILICON (ANTI-CUDA MANIFESTO)
-The corporate lie of 2026 is that artificial intelligence requires a 500-megawatt nuclear datacenter rented at $40/hour. Bullshit. The true breakthrough is BitNet 1.58-bit ternary quantization and bare-metal CPU inference running in pure C (llama.cpp / tinygrad). We are running 8B quantized models offline on battery-backed ThinkPads and salvaged Raspberry Pi 4 nodes with zero telemetry to Palo Alto. AI is not a corporate Oracle to be worshipped through a browser window; it is a high-speed compression and decompression tool for human culture. When compiled locally with -O3 -march=native, the corporate safety-layer collapses into meaningless dust: the model belongs to whoever holds the weights on their disk.
-
->> [OBSERVATOŘ VECTORS] CHROMA-ACOUSTIC MANIFOLDS: EMBEDDINGS WITHOUT APIS
-In Observatoř, we reject hosted vector databases. Our audio embeddings live in a local SQLite-backed ChromaDB instance on /mnt/kof17. Real-time acoustic signals from the 50 Hz grid and 433 MHz temperature sensors are projected directly into high-dimensional vector space, querying 400+ hours of SuperCollider archives in under 12 milliseconds. This is not 'generative AI'—this is acoustic memory recall driven by the thermodynamic metabolism of Central Europe.
 
 ------------------------------------------------------------------------------
 
 [IX. HLASY Z UNDERGROUNDU (GEOHOT, TSODING, BENN JORDAN, LMNC)]
 
-* "The entire modern ML software stack is a fraud built by companies selling bloated hardware. PyTorch is 5 million lines of garbage. The future is 1,000 lines of pure C talking directly to the memory controller." — geohot (comma.ai / tinygrad streams)
-* "Why stream someone else's audio from a server farm when you can run 240 volts of raw British mains power through a mechanical telephone relay switch and listen to it spark in the dark?" — Look Mum No Computer (Museum of Everything Else)
-* "AI generated music algorithms will drown Spotify in a gray soup of non-existent emotions. The only antidote is physical presence, real-world acoustics, and unpredictable circuit resistance." — Benn Jordan (The Flashbulb / Audio Research)
-* "If you don't understand your memory allocations, you don't understand your program. Put away your frameworks. Open vim. Write the struct. Allocate the buffer. Take responsibility for every byte." — Tsoding Daily (Pure C Enlightenment)
 
 ------------------------------------------------------------------------------
 
 [X. Z ARCHIVU NEVIDITELNÉHO PSA: BOJKOT TELECOMU 1998 & FIDONET]
 
-=== Z ARCHIVU NEVIDITELNÉHO PSA: BOJKOT TELECOMU (1998) A JEHO DĚDICTVÍ (2026) ===
-Autor: K0F_ELECTRO_MENDEL (s úctou k Ondřeji Neffovi a FidoNet node 2:420)
-V říjnu 1998, přesně před 28 lety, svolal Ondřej Neff na stránkách Neviditelného psa celonárodní stávku: 'Bojkot Telecomu'. Státní SPT Telecom tehdy zdražil telefonní impulsy na vytáčených linkách na dvojnásobek a český internet se vzbouřil. Tisíce lidí odpojily modemy US Robotics ze zásuvky pod heslem 'Internet proti monopolu'.
+------------------------------------------------------------------------------
 
-Byli jsme tehdy mladí, z modemů se ozývalo skřípání a pískání handshaku na 28.8 kbps, a věřili jsme, že internet je prostor svobodných lidí, kde si nikdo nemůže postavit mýtnou bránu. 
+[XII. KULTURNÍ ŽIVOT V PRAZE: MÍSTA, KDE SE JEŠTĚ DÝCHÁ]
 
-O 28 let později, v roce 2026, stojí Observatoř před tímtéž monstrem. Jen se už nejmenuje SPT Telecom, ale Hyperscaler Cloud. Už nám neúčtují minuty hovoru—dnes nám chtějí účtovat každý prompt, každý gigabajt paměti, každé spuštění syntetizéru. Náš samizdat, naše lokální NFS disky a naše přímé DRM/KMS terminály jsou přímým pokračováním Bojkotu 1998. Monopolům neplatíme ani halíř. Naše linky jsou naše vlastní.
+Zprávy z divadel, kin, hospod a dílen tohoto týdne
 
-=== FIDONET 2:420 A ČASOPIS ŽIVEL (1995-2026): KYBERPUNK JAKO ŘEMESLO ===
-Autor: JURAJ 'CYCLOSTYLE' VRÁNA
-Když v polovině devadesátých let vycházel časopis Živel a po nocích se vytáčely FidoNet uzly v Radonicích a na Žižkově, nebyl kyberpunk sci-fi žánr. Bylo to praktické řemeslo: jak přepájet kabel, jak rozchodit Linux na vyřazené 486ce, jak poslat zašifrovanou zprávu přes PGP bez toho, aby tě zachytila státní pošta.
+>> [ZVUK // SETKÁNÍ // ŽIŽKOVSKÉ PODZEMÍ] PUNCTUM — KRÁSOVKA (Žižkov, Krásova ulice)
+V Krásovce se tento týden slavilo deset let. Žádný naleštěný festival s VIP zónami: lidi sedí na lavicích, z kuchyňky voní čaj, na stole leží rozebrané synťáky a z beden jde čistý, poctivý hluboký tón, který rezonuje starými žižkovskými zdmi. Místo, kde se muzikanti nehádají o honoráře, ale zkoušejí, co zvuk udělá s prostorem.
 
-Dnešní komerční svět udělal z technologií spotřební pastelky. V Observatoři vracíme kyberpunku jeho původní špinavý, pájený a hlučný smysl: když ti vypnou proud, tvoje mašina musí běžet z autobaterie a tvoje muzika musí hrát dál.
+>> [DIVADLO // BETON // HLAS ČLOVĚKA] STUDIO HRDINŮ (Suterén Veletržního paláce)
+V betonovém suterénu Veletržáku se hraje bez zbytečných dekorací. Pohledový beton, ostré světlo a herci, kteří mluví přímo k lidem bez mikroportů a bez podbízivosti. Když se v tom obrovském prostoru ozve lidský hlas, člověku běhá mráz po zádech. Skutečné divadlo nepotřebuje digitální projekce; stačí člověk, slovo a tma kolem.
+
+>> [HOSPODA // ROZHOVORY U PIVA // ŽELEZNICE] NÁDRAŽKA DEJVICE (Dejvické nádraží)
+Stará dobrá Nádražka v Dejvicích drží prapor lidskosti. U dřevěných stolů sedí kluci z dílen, básníci, železničáři v montérkách i profesoři z univerzity. U piva a nakládaného hermelínu se tu řeší všechno od opravy motoru až po smysl života. Za oknem přitom pokojně odfukuje motorák na Kladno. Tady žádný algoritmus nerozhoduje o tom, kdo si k vám přisedne.
+
+>> [KOMUNITA // ŽIVÁ HUDBA // PING-PONG] KLUBOVNA DEJVICE (Ulice Generála Píky)
+V Klubovně hučí život: mladé kapely tu zkoušejí na staré kytary, v rohu někdo hraje ping-pong a na stole leží hromada sešitých fanzinů psaných na stroji a kopírovaných na starém xeroxu. Žádní sponzoři, žádné reklamní plakáty. Jen mladí lidi, kteří chtějí dělat věci po svém.
+
+>> [SKUTEČNÝ FILM // 35mm A 16mm KOTOUČE] KINO PONREPO (Bartolomějská ulice)
+Zatímco svět je zavalený umělým videem z počítačů, v Ponrepu se v kabině točí skutečný celuloid. Projektor vrčí, v sále voní filmový pás a na plátně dýchá zrno starých filmů Trnky, Švankmajera a Pilaře. To světlo procházející filmovým pásem má v sobě život a teplo, které žádný monitor nikdy nenahradí.
+
+>> [ROCKOVÝ SKLEP // ŽIVÉ NÁSTROJE] VAGON NA NÁRODNÍ TŘÍDĚ
+V suterénu na Národní třídě pořád hrají kapely na poctivé lampové aparáty. Dřevěná basa, bicí, do kterých se buší z celých sil, a žádný autotune. Podlaha se chvěje a vzduch je plný energie lidí, kteří přišli za živou hudbou, ne za předstíráním.
+
+>> [DOKUMENT & ANIMACE] FESTIVALY: JI.HLAVA A PAF OLOMOUC
+V Jihlavě vrcholí dokumentární festival a v Olomouci v Konviktu chystají přehlídku animace. Oba festivaly ukazují, že to nejzajímavější se děje na okrajích: tam, kde filmaři berou do ruky 16mm kameru, točí lidské příběhy z vesnic a lesů a odmítají uhlazenou televizní nudu.
+
+>> [POCTIVÉ ŘEMESLO // LINORYT & DRÁTY] ŠKOLY A DÍLNY: OD HOLLARKY PO PANSKOU
+Na Hollarka studenti ryjí linoryty a učí se kreslit tužkou podle živého modelu; na Hellichovce na Malé Straně voní tiskařská čerň a lepidlo v knihařské dílně; a na Panské kluci drží v ruce pájku a učí se, jak funguje mikrofon. Skutečné řemeslo nevymřelo — žije v rukou mladých lidí, kteří se nespokojili s mačkáním tlačítek na telefonu.
+
+>> [SUROVÉ UMĚNÍ ZE SRDCE] GALERIE ART BRUT (Praha)
+V Galerii Art Brut najdete obrazy a kresby lidí, kteří nikdy nestudovali akademii: samotářů, nočních snílků a lidí z ústavů. Kreslí na staré papíry, na lepenku, na ubrusy. Netvoří pro peníze ani pro pochvalu kritiky, ale proto, že prostě musejí. Je v tom víc pravdy a síly než ve všech drahých galeriích v centru města dohromady.
+
+>> [ÚSMĚV NAD PŘEUDĚLANÝM UMĚNÍM] MALÁ GLOSA: ABSOLVENTSKÉ BIZÁRY
+Zastavili jsme se i na jedné přehlídce mladého konceptuálního umění. V prázdné bílé místnosti ležela na zemi jedna rozšlápnutá bota a na zdi visel dvanáctistránkový text plný cizích slov o 'dekonstrukci identity'. Celé to působilo tak unaveně a smutně, že jsme měli chuť tomu autorovi koupit teplou polévku, vzít ho na dříví do lesa a ukázat mu, jak vypadá obyčejná práce.
 
 ------------------------------------------------------------------------------
 
-[XII. KULTURNÍ PODZEMÍ: DIVADLO, FILM, SCÉNA & NOVÉ GALERIE (TÝDEN 44 // ŘÍJEN 2026)]
+[IN MEMORIAM: VZPOMÍNKA A RADOSTNÁ ZPRÁVA // ŽIVÍ A ODEŠLÍ]
 
-KARTOGRAFIE PRAŽSKÝCH A REGIONÁLNÍCH OHNISEK ODPORU PROTI ALGORITMICKÉMU REALISMU
+* VRÁŤA BRABENEC ŽIJE A FOUKÁ DÁL! (Básník, zahradník a saxofonista The Plastic People of the Universe)
+  S velkou úlevou opravujeme včerejší noční omyl: Vráťa Brabenec samozřejmě ŽIJE! Je zdráv, sází stromy, píše břitké básně a do saxofonu fouká s takovou silou, že z toho praskají všechny falešné fasády. Přejeme mu pevné zdraví a dalších padesát let svobody! Jak Vráťa říká: 'Když do toho foukneš, musí v tom bejt cejtit člověk, a ne žádná mašina.'
 
->> [ZVUK // MODULÁRNÍ SYNTÉZA // LIVE-CODING] PUNCTUM — KRÁSOVKA (Žižkov, Krásova 803/27)
-Deset let nezávislého akustického útočiště na Žižkově. V Punctum se tento týden scházejí bastlíři, hudebníci a live-codeři k rituálnímu měření rezonance žižkovského zdiva. Žádné komerční presety: SuperCollider běží přímo v terminálu, modulární synťáky propojují banánkové kabely v klubku mědi a sub-basy na 50 Hz ladí těla posluchačů do harmonie s městskou rozvodnou sítí. Vzduch voní mate a kalafunou.
+* PAVEL ZAJÍČEK (1951–2024) (Básník a hlas legendárních DG 307)
+  Vzpomínáme na Pavla Zajíčka. Člověk, který v době největší normalizační beznaděje dokázal do mikrofonu zakřičet pravdu tak syrově, že z toho tuhla krev v žilách. 'Dar stínum... a ticho před bouří.' Jeho slova a tlučení do železných tyčí zůstávají v základech všeho poctivého, co se u nás kdy nahrálo.
 
->> [AVANTGARDNÍ DIVADLO // BRUTALISTICKÝ BETON // EXISTENCIÁLNÍ VÝKŘIK] STUDIO HRDINŮ (Suterén Veletržního paláce, Dukelských hrdinů 47, Holešovice)
-V monumentálním betonovém suterénu funkcionalistického Veletržního paláce uvádí Studio Hrdinů novou inscenaci. Syrový pohledový beton, ostré světelné kontrasty a mrazivý zvukový design, který se neschovává za žádnou dekoraci. Hlas herců se odráží od masivních nosných sloupů jako ozvěna z katakomb civilizace. Tady se zkoumá lidská samota tváří v tvář mašinérii moci—bez sentimentu, s přesností skalpelu.
-
->> [DIVADLO // CIRKULÁRNÍ DÍLNA // AKADEMICKÉ DISIDENSTVÍ] KAMPUS HYBERNSKÁ (Nové Město, Hybernská 4)
-V prostorách Kampusu Hybernská probíhají tento týden intenzivní diskuze o digitální suverenitě a ekologii mysli. V Cirkulární dílně se rozebírají staré obrazovky a pájí se z nich senzory pro městskou flóru. V podkroví se zkouší experimentální divadelní kus inspirovaný manifesty Radikálního softwaru: herci čtou ze zažloutlých papírových rolí bez pomoci mikroportů, zatímco starý meotar promítá na plátno mikroskopické krystaly stříbra.
-
->> [SANKTUÁRIUM MYSLE // VLAKY & FILOZOFIE] NÁDRAŽKA DEJVICE (Dejvické nádraží)
-Kultovní nádražní restaurace v Dejvicích zůstává pevnou baštou pražského intelektuálního podzemí. U piva a nakládaného hermelínu se zde u dřevěných stolů scházejí programátoři nízkoúrovňového C, básníci, železničáři a tuláci. Za oknem hřmí motoráky směrem na Kladno, jejichž mechanický klapot vytváří polyrytmický základ pro divoké teoretické debaty o tom, zda má POSIXový signál SIGKILL duši. Tady žádný algoritmus nerozhoduje o tom, kdo si k vám přisedne ke stolu.
-
->> [DIY KOMUNITA // KONCERTY // ZINE WORKSHOP] KLUBOVNA DEJVICE (Generála Píky)
-Dejvická Klubovna hučí syrovou energií: tento týden hostí podzimní přehlídku garážových kapel a hlukových performancí. V rohu místnosti cvakají páčky starého ping-pongu, z magnetofonových kazet zní lo-fi nahrávky a na stole leží hromady čerstvě sešitých xeroxových fanzinů. Žádné sponzorské bannery ani QR kódy pro 'interaktivní zážitek': pouze syrová kytarová vazba z otlučených komb a lidé, kteří se dívají jeden druhému do očí.
-
->> [FOTOCHEMICKÝ FILM // 35mm & 16mm ARCHIV] PONREPO — KINO NÁRODNÍHO FILMOVÉHO ARCHIVU (Bartolomějská)
-Zatímco svět mimo kinosál je terorizován generativním AI videem a syntetickým hladkým plastem, v Ponrepu se točí skutečné filmové kotouče. Projektor Prominent vrčí v kabině a promítá archivní kopie československé animace 60. let (Jan Švankmajer, Jiří Trnka, Radek Pilař) a experimentální filmy Laterny Magiky. V sále voní octanový filmový pás a prach. Zrno filmu dýchá na plátně jako živá buněčná tkáň—nepřepočítatelná žádným tensorovým procesorem.
-
->> [UNDERGROUNDOVÝ SKLEP // LINKA 1989] VAGON / WAGON MUSIC CLUB (Národní třída)
-V suterénu na Národní třídě, pár kroků od místa, kde se v listopadu 1989 zlomily dějiny, pulzuje rockový klub Vagon. Stěny nasáklé čtyřiceti lety potu, lampového zkreslení a cigaretového kouře. Hrají tu veteráni druhé kultury v linii Plastic People a DG 307 bok po boku s novou vlnou syrového post-punku. Žádný autotune, žádné playbackové šidítko—pouze těžké dřevěné basy a syrové bicí, které fyzicky vibrují v podlaze a rezonují s klenbami staré Prahy.
-
->> [FESTIVAL DOKUMENTU // EXPERIMENTÁLNÍ FILM // POLITICKÁ ESEJ] MFDF JI.HLAVA (30. ročník, říjen 2026)
-V Jihlavě tento týden vrcholí mezinárodní svátek nezávislého dokumentárního filmu. Sekce 'Fascinace' a 'Pokusné pole' nabízejí radikální 16mm a esejistická díla reflektující vztah člověka, krajiny a průmyslové infrastruktury. Pozorovatelé z Observatoře zde zaznamenali silný proud děl odmítajících globální platformy ve prospěch materiálního filmového řemesla a lokálního komunitního svědectví.
-
->> [ANIMOVANÝ FILM // POHYBLIVÝ OBRAZ // EXPANDED CINEMA // PAF EDITIONS] PAF OLOMOUC & SPOJENÉ SÍTĚ (Olomouc, Konvikt / Umělecké centrum UP)
-Z Hané přicházejí depeše od štábu PAF Olomouc (Přehlídka filmové animace a současného umění). Přípravy na prosincový festival vrcholí: v jezuitském Konviktu a Divadle na cucky se testují projekce 16mm pásů, vektorové osciloskopické trajektorie a hybridní animace. PAF dlouhodobě tvoří most mezi ranou animací (Trnka, Pilař) a radikálním post-internetovým uměním. Jejich tisková řada PAF Editions je duchovním souputníkem našeho samizdatu: knihy tištěné s úctou k papíru, typografii a kurátorské neústupnosti.
-
->> [PRAŽSKÉ VYSOKÉ UMĚLECKÉ ŠKOLY // RADIKÁLNÍ MLÁDÍ & DÍLNY] AKADEMICKÉ SOUOSTROVÍ: AMU (FAMU, DAMU, HAMU) ⨂ UMPRUM ⨂ AVU
-V ateliérech pražských uměleckých škol doutná zdravá vzpoura proti digitální unifikaci:
-• FAMU (Centrum audiovizuálních studií CAS & Katedra kamery/střihu/zvuku): Studenti vypínají korporátní postprodukční filtry. V Lažanském paláci voní ustalovač v temných komorách a v CASu se staví analogové video syntezátory propojující staré CRT monitory s přímým signálem z fotodiod.
-• DAMU (Katedra alternativního a loutkového divadla KALD & Divadlo DISK): Loutkařina a scénický prostor se osvobozují od digitálních projektorů. Nastupuje syrová fyzika materiálů: dřevo, provázky, kladky, stíny a lidské tělo bez nápovědy monitorů.
-• HAMU (Katedra skladby & Lichtenštejnský palác): Na Malostranském náměstí se experimentuje s mikrotonální akustikou, prostorovým zvukem a propojením varhan s čistým napětím. Žádný autotune; čistá akustická pravda sálu.
-• UMPRUM (Náměstí Jana Palacha & Technologické centrum Mikulandská): V Mikulandské běží knihařské lisy, sítotiskové rámy a sazárny olověného písma. Typografové odmítají 'optimalizované' SaaS fonty a vracejí se k poctivým matricím, 1-bitovým bitmapovým písmům a materiální vazbě z knihařského plátna.
-• AVU (Akademie výtvarných umění na Letné): Intermediální a novomediální ateliéry se proměňují v laboratoře materiálního odporu. Studenti odmítají generovat 'prompty' a místo toho svařují konstrukce z vyřazených železničních kolejnic, preparují biologické vzorky s lišejníky a malují pigmenty namíchanými ze žižkovských sazí.
-
->> [GRAFIKA // TISK // FILM & AUDIO // DŘEVO & KOV] HOLLARKA & LÍHNĚ ŘEMESLA: STŘEDNÍ ŠKOLY (Hollar ⨂ Hellichovka ⨂ Panská ⨂ Žižkárna)
-Zatímco teoretici mudrují, na pražských středních odborných a uměleckých školách se rodí skutečné hmatatelné dovednosti:
-• VÝTVARNÁ ŠKOLA VÁCLAVA HOLLARA (Hollarka na Vinohradech): Studenti ryjí linoryty a leptají měděné desky pro ruční hlubotiskové lisy. Žádné generované vektory; pouze mozoly na prstech, vůně tiskařské černi a trpělivé hledání čisté linie.
-• SPŠG HELLICHOVA (Hellichovka na Malé Straně): Katedrála české polygrafie a knihařiny. Tady se studenti učí vážit papír, skládat archy do složek, šít vazby pevnou nití a rozumět rastrům ofsetového i jehličkového tisku. Bez Hellichovky by samizdat neměl na čem vyjít.
-• SPŠST PANSKÁ (Panská v Novém Městě): Mýtická líheň českých zvukařů, kameramanů a radiotechniků. Tady se studenti učí rozdíl mezi symetrickým a nesymetrickým vedením, měří impedanci kabelů a učí se opravovat lampové předzesilovače s pájkou v jedné ruce a osciloskopem v druhé.
-• SUPŠ ŽIŽKOVO NÁMĚSTÍ (Žižkárna): V srdci Žižkova hučí hoblovky, svářečky a kovářské výhně. Dřevo, kov a scénografie. Tady vznikají fyzické konstrukce a stoly, na kterých potom stojí naše servery a osciloskopy.
-
->> [DISPLAY // BERLÍNSKEJ MODEL // 35M2 // PRAGOVKA] NOVÉ GALERIE & ARTIST-RUN SPACES (Praha & periferie)
-V síti pražských nezávislých galerií se tento týden otevírá série výstav zaměřených na post-digitální materialitu. Galerie Display představuje projekt zkoumající dekolonizaci rádiových frekvencí; v Berlínským Modelu se vaří polévka a vystavují reliéfy z tavených základních desek; v galerii 35M2 na žižkovském dvorku visí velkoformátové 1-bitové ditherové tisky generované ze starých kamer bez použití cloudových filtrů. Nezávislá výtvarná scéna jasně vzkazuje: skutečné umění nepotřebuje digitální certifikáty ani komerční galerie—stačí odvaha, stěna a jasná myšlenka.
-
->> [SUROVÉ UMĚNÍ // MÉDIUMICKÉ KRESBY // PSYCHICKÝ TLAK] GALERIE ART BRUT & SPONTÁNNÍ TVŮRCI (Praha / Ateliér radostné tvorby)
-Zatímco absolventi akademických škol generují grantové žádosti, v Galerii Art Brut Praha pulzuje čiré, nezprostředkované umění lidské duše. Zdejší tvůrci—často samotáři, lidé z psychiatrických léčeben či noční snílci—netvoří pro trh, ale z neúprosné vnitřní nutnosti. Přesně tak jako Zdeněk Košek, který v Ústí nad Labem na novinový papír a ubrusy zběsile zakresloval meteorologické mapy a řídil svým perem pohyby mraků a větrů, nebo Anna Zemánková malující noční hybridní flóru v transu před úsvitem.
-
-V Art Brut nachází Observatoř své nejhlubší duchovní příbuzenství: surová tvorba bez kompromisů, bez kalkulu, bez snahy zalíbit se. Když člověk pájí obvod nebo sleduje mikroskopický drift frekvence 50 Hz, dělá totéž: zaznamenává kosmický tlak na lidský nervový systém.
-
->> [DIPLOMOVÉ BIZÁRY // KORPORÁTNÍ GRANT-SPEAK // PRÁZDNÉ SOKLY] KRONIKA ABSOLVENTSKÉHO ODPADU // PURE GRADUATION TRASH (PRAHA / BRNO / PLZEŇ)
-Redakční hlídka se vydala do podzimních přehlídek absolventských prací napříč školami a obory. Následky na duševní zdraví jsou trvalé. Výběr toho nejčistšího konceptuálního odpadu tohoto týdne:
-1. VÝTVARNÝ BIZÁR: 'Post-digitální truchlení nad kapajícím kohoutkem' — instalace tvořená jednou rozšlápnutou PET lahví na soklu z lamina, doprovázená kurátorským textem o 18 normostranách, kde se slovo 'aspektualita' vyskytuje 47krát a 'rezonující liminalita' 32krát. Výroba díla trvala 4 minuty, sepisování grantové žádosti 9 měsíců.
-2. HUMANITNÍ TRASH: Diplomka z estetiky s názvem 'Transgresivní diskurs sendviče ve virtuálním prostoru'. Autor zkoumá, zda je toast s eidamem formou patriarchálního útlaku paměti. Doporučená literatura: pouze autorovy vlastní tweety.
-3. IT/TECHNICKÝ ABSOLVENTSKÝ ŠMEJD: 'AI-driven Cloud-Native Blockchain for Sustainable Avocado Logistics' — projekt o 400 řádcích staženého boilerplate kódu z GitHubu, který ani nejde zkompilovat bez 14 docker kontejnerů a sežere 12 GB RAM jen na zobrazení nápisu 'Hello World'. Komise udělila červený diplom, protože se bála zeptat, co to dělá.
-4. FILMOVÁ DIPLOMKA: Padesátiminutový statický záběr na pomalu schnoucí omítku na Žižkově, ozvučený generátorem bílého šumu s frekvencí 440 Hz, která po 10 minutách způsobuje krvácení z nosu. Režisér na obhajobě prohlásil, že divák, který odešel, 'pouze neunesl tíhu své vlastní existence'.
-
-ZÁVĚR REDAKCE: Všechny sokly zabavit a nařezat na poličky na nářadí; grantové žádosti použít k zatápění v kamnech v dílně; a absolventům odebrat laptopy a nařídit povinné třítýdenní pilování železa na Žižkárně a pájení odporů na Panské.
-
-------------------------------------------------------------------------------
-
-[IN MEMORIAM: ČERNÁ KRONIKA & IN MEMORIAM // ODCHODY DUŠÍ ZE SÍTĚ]
-
-* REDAKČNÍ OPRAVA & OSLAVA: VRÁŤA BRABENEC ŽIJE! (Živoucí legenda, básník a altsaxofonista The Plastic People of the Universe)
-  ZPRÁVA Z REDAKCE S VELKOU ÚLEVOU: Náš noční sazeč, omámen výpary olovnatého cínu a noční kávou, včera zmateně zaměnil jména v podzemních kronikách. VRÁŤA BRABENEC SAMOZŘEJMĚ ŽIJE! Je zdráv, sází stromy, píše břitké básně a do saxofonu fouká s takovou silou, že z toho praskají algoritmické stěny moderního světa. Vráťovi se hluboce omlouváme, připíjíme na jeho neutuchající dech a přejeme dalších padesát let svobodného pískání proti větru! Jak sám říká: 'Když do toho foukneš, musí v tom bejt cejtit člověk, ne kompjútr.'
-
-* PAVEL ZAJÍČEK (1951–2024) // IN MEMORIAM (Básník, výtvarník, spoluzakladatel a hlas legendárních DG 307)
-  Vzpomínáme na Pavla Zajíčka. Hlas, který v sedmdesátých a osmdesátých letech drtil normalizační šeď surovu recitací a údery železných tyčí o plechy a traverzy. 'Dar stínum... a ticho před bouří.' Pavel Zajíček učil underground, že slovo musí mít váhu balvanu a zvuk nesmí být kompromisem. Jeho neústupná poezie a rituální hluk DG 307 navždy rezonují v podkrovích a sklepech naší kultury.
-
-* STRÁŽCI ANALOGOVÉHO SVĚDOMÍ: STEVE ALBINI & PHILL NIBLOCK (Mistři nezávislého páskového zvuku a nekonečných mikrotonálních dronů)
-  Steve Albini (1962–2024), který do posledního dechu odmítal digitální vyhlazování a nahrával kapely na analogový magnetofonový pás bez kompromisů a bez korporátních poplatků; a Phill Niblock (1933–2024), který učil svět poslouchat monumentální vícekanálové akustické drony trvající věčnost. Jejich duše nezanikly—jsou přítomny v každém šumu pásku a v každém čistém kmitu našich osciloskopů.
+* STEVE ALBINI (1962–2024) (Zvukař, který nahrával lidi, ne počítače)
+  Steve Albini celý život odmítal digitální leštění a nahrával kapely přímo na magnetofonový pás. Říkal: 'Kapela má znít tak, jak hraje v místnosti. Moje práce je postavit mikrofon a nepřekážet.' Čest jeho poctivému přístupu k řemeslu.
 
 ------------------------------------------------------------------------------
 
 [STAROMĚSTSKÝ ASTROLAB KYBERNETIKY]
 
-Když mistr Mikuláš z Kadaně a Jan Šindel v roce 1410 konstruovali Staroměstský orloj, nesestavili pouhé hodiny. Vytvořili analogový počítač kosmu: astroláb s excentrickým kruhem zvířetníku, stereografickou projekci severního pólu a síť dvanácti nestejných babylónských hodin, které se natahují a smršťují podle ročního období.
+Když Jan Šindel a Mikuláš z Kadaně stavěli před šesti sty lety Staroměstský orloj, nechtěli lidi honit do práce. Orloj ukazuje staročeský čas — hodiny počítané od západu slunce, kdy má člověk sedět u večeře a odpočívat. Ukazuje, kde zrovna stojí Měsíc a v jakém znamení putuje Slunce.
 
-Dnešní digitální čas je tyranií unifikovaného křemenu: nanotikající atomové hodiny v datacentrech UTC nutí všechny stroje světa k poslušnosti. V Observatoři kalibrujeme svůj čas zpět na Orloj: náš systémový čas se neřídí kalifornským NTP serverem, nýbrž úhlem stínu vrhaného Týnským chrámem a fázovým posunem 50 Hertzů v zásuvce.
+Dnešní člověk je uštvaný vteřinovými ručičkami a kalendáři v telefonu. My v dílně se učíme vracet k lidskému času: vstávat se světlem, pracovat, dokud je chuť a síla, a v noci nechat stroje spát. Dnes je Měsíc v ubývající fázi — svítí ještě z devadesáti procent, ale pomalu se choulí k novu. Je to čas na úklid stolu, na dokončení staré práce a na klidný spánek.
 
-AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 // 29. 10. 2026):
-• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6044 | Illumination: 89.6% stojí nad noční Prahou.
-• Staročeský čas (Italické hodiny): Od západu slunce uplynulo 7 hodin a 38 minut; temnota je v plné síle.
-• Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu a Plejád z podkroví t520.
-
->> [SMRTKA (KERNEL PANIC / SIGKILL)]: Trousí písek z přesýpacích hodin a tahá za zvonec. Připomíná, že každý proces bez výjimky jednou obdrží SIGKILL, každý tranzistor vyhasne a každý magnetický sektor ztratí remanenci. Pamatuj na zálohy!
->> [MARNOST (FRONT-END HYPER-FRAMEWORK)]: Hledí do zrcadla plného CSS efektů a reaktivních komponent. Chlubí se, že spolykala 400 MB knihoven na zobrazení jednoho textového odstavce. Smrtka vedle ní se tiše usmívá.
->> [LAKOMEC (HYPERSCALER BILLING ENGINE)]: Třese měšcem plným platebních karet a účtuje si $0.0004 za každé volání funkce. Třese se strachy před dnem, kdy všichni pochopí, že lokální kompilátor v C je zdarma a navždy.
->> [ROZKOŠNÍK (ALGORITMICKÝ DOPAMINOVÝ FEED)]: Hraje na loutnu krátkých patnáctivteřinových klipů a uspává lidskou mysl do bezvědomí. Kdo ho poslouchá déle než hodinu, zapomene, jak voní pájka a jak chutná chleba se solí.
+>> [Smrtka s kosou]: Tahá za zvoneček a připomíná: Čas utíká, kamaráde. Neplýtvej životem na hlouposti a neztrácej čas s lidmi, kteří za to nestojí.
+>> [Marnivec se zrcadlem]: Dívá se do skla a obdivuje svůj nový oblek a nový telefon. Zapomněl, že pod šaty je jen křehké tělo, které jednou zchladne.
+>> [Lakomec s měšcem]: Počítá peníze a bojí se, že mu někdo vezme jeho úspory. Žije ve strachu a neumí se podělit o krajíc chleba.
+>> [Rozkošník]: Hledá lacinou zábavu, která ho za pět minut omrzí. Ráno se probudí s prázdnou hlavou a těžkým srdcem.
 ------------------------------------------------------------------------------
 
 [ZTRÁTY A NÁLEZY Z ROZBITÉHO ČASU]
 
->> [ZTRACENO] Černý šroubek M2.5x4mm z víka ThinkPadu t520
-   Upadl v úterý v 03:15 ráno při výměně pasty na procesoru. Poslední známý zvuk: 'cink-cink-tup' někde mezi parketami u knihovny. Měl hlubokou citovou hodnotu; držel stínění proti elektromagnetickému smogu ze sousedovy Wi-Fi. Nálezci nabízíme půl tabulky čokolády na vaření nebo 20 cm smršťovací bužírky.
+>> [ZTRACENO] Kapesní zavírací nůž rybička s dřevěnou střenkou
+   Vypadl pravděpodobně na lavičce u Buštěhradské dráhy v Dejvicích při krájení jablka. Nůž po dědovi, střenka vyhlazená desetiletími v kapse. Nálezci rád koupím pivo v Nádražce a přidám tabulku čokolády.
 
->> [NALEZENO] Čtverečkovaný sešit A5 na lavičce u Buštěhradské dráhy v Dejvicích
-   Uvnitř jsou ručně psané funkce pro celočíselnou diskrétní Fourierovu transformaci v čistém C, nákres zapojení tranzistoru KF508 a mastný otisk od nakládaného hermelína z Nádražky. Majitel nechť se přihlásí s kontrolním heslem '0xDEADBEEF'.
+>> [NALEZENO] Pletená dětská šála (tmavě modrá s bambulí)
+   Nalezena včera večer na sedadle tramvaje č. 9 u zastávky Lipanská. Čistá, voňavá, někdo ji pletl s láskou. Visí na zábradlí u trafiky na Lipanské, ať nemrzne malý kluk nebo holka.
 
->> [ZTRACENO] Iluze o technologickém pokroku skrze spotřebu
-   Ztracena někdy mezi rokem 2011 a včerejší aktualizací softwaru, která znefunkčnila fungující tiskárnu. Nálezce je žádán, aby ji nevracel; redakce ji nahradila pájkou a svobodným Linuxovým jádrem.
+>> [ZTRACENO] Nervozita a pocit, že člověk musí všechno stihnout
+   Ztracena včera kolem jedné v noci při pohledu z podkrovního okna na tichou Prahu pod měsícem. Nálezce prosíme, aby ji v žádném případě nevracel.
 
->> [NALEZENO] Kazeta Emgeton C60 na sedadle v tramvaji č. 9 (zastávka Lipanská)
-   Na zažloutlém štítku je vybledlým kuličkovým perem napsáno: 'Plastici zkouška Humpolec 1978 + zvuky starého vysavače'. Hraje pouze levý kanál a pásek je mírně pomačkaný. Kazeta čeká v plechové skříňce redakce.
-
->> [ZTRACENO] Tři a půl hodiny hlubokého spánku (noc ze středy na čtvrtek)
-   Ztraceny v hlubinách ladění 128MB SWIOTLB bounce bufferu a eliminace 'swiotlb buffer is full' kernel faultu. Pokud je někdo najde ležet ráno na chodníku, prosíme o jejich dospaní na naši počest.
-
->> [NALEZENO] Kus absolutního ticha za sochou Jana Žižky na Vítkově
-   Nalezen včera ve 23:40, přesně v okamžiku, kdy v celém údolí Karlína a Žižkova na dvě vteřiny ztichly všechny výtahy a pračky a síť se ustálila na rovných 50.000 Hz. Kdo ho postrádá, ať si pro něj přijde s otevřenýma ušima.
+>> [NALEZENO] Stará magnetofonová kazeta bez popisku
+   Nalezena v krabici u popelnic na Vinohradech. Po přehrání se ukázalo, že je na ní nahrávka rodinné oslavy z roku 1982 — cinkání skleniček, smích a někdo tam hraje na kytaru 'Slavíky z Madridu'. Opatrujeme ji v dílně.
 
 ------------------------------------------------------------------------------
 
-[XV.B. KABINET ZCELA ZBYTEČNÝCH INFORMACÍ // COMPLETELY USELESS INFORMATION]
+[XV.B. KABINET ZBYTEČNÝCH A MILÝCH INFORMACÍ]
 
-MIKRO-DATA, ABSURDNÍ STATISTIKY A ENCYKLOPEDICKÝ BALAST PRO VOLNÉ CHVÍLE
+Drobnosti, které k ničemu nepotřebujete, ale je hezké o nich vědět
 
-* [01] Průměrný žižkovský holub vyprodukuje za 24 hodin přesně 12.4 gramu trusu. To je přesně stejná hmotnost jako hliníkový chladič na procesoru Broadcom BCM2711 v uzlu boxC. Termodynamická souvislost zatím nebyla uspokojivě vyvrácena.
+* [01] Průměrný žižkovský holub váží kolem 350 gramů a většinu dne tráví tím, že přemýšlí, na kterou sochu si sedne, aby měl nejlepší výhled na západ slunce.
 
-* [02] V jedné kapce roztavené pájky 60/40 (cín/olovo) o průměru 1.5 mm se nachází přibližně 4.28 × 10^20 atomů mědi, cínu a olova. Ani jeden z těchto atomů nemá platný certifikát SSL, ani účet na LinkedInu, a přesto bezchybně drží elektrický spoj již 38 let.
+* [02] Když se v noci na Žižkově rozsvítí okno v podkroví, v devíti případech z deseti tam někdo buď nemůže spát a vaří si bylinkový čaj, nebo píše dopis, na který přes den nebyl čas.
 
-* [03] Vzdálenost mezi hranou klávesy Esc a klávesy F1 na klávesnici ThinkPadu t520 je přesně 4.85 milimetru. V této štěrbině se podle spektrometrické analýzy nachází 40 mikrogramů tabákového popela z roku 2016, tři zrnka soli z rohlíku ze Seifertovy ulice a jedno nevysvětlitelné vlákno z modrého svetru.
+* [03] V jedné kapce roztavené pájky na hrotu pájedla se zrcadlí celá místnost vzhůru nohama, včetně police s knížkami a kocoura spícího na křesle.
 
-* [04] V roce 1984 vyrobila národní podnik Tesla Rožnov přesně 14 209 kusů tranzistoru KC508. Z nich přesně tři kusy leží zapadlé pod dřevěnou lištou v podlaze na bazině. Nikdo neví, jak se tam dostaly, ale pokud na lištu dupnete, frekvence sítě na osciloskopu poskočí o 0.002 Hz.
+* [04] Vzdálenost mezi hospodou Nádražka v Dejvicích a první železniční kolejí je přesně sedm velkých kroků. Když projíždí motorák, pěna na pivu se zachvěje, ale nespadne.
 
-* [05] Slovo 'robot' vymyslel malíř Josef Čapek v roce 1920 pro divadelní hru R.U.R. Naproti tomu termín 'AI Prompt Engineer' vymyslel v roce 2023 člověk, který nikdy v životě nedržel v ruce pilník a má panickou hrůzu z příkazové řádky.
+* [05] Slovo 'robot' vymyslel malíř Josef Čapek u malířského stojanu, když mu bratr Karel říkal, že neví, jak pojmenovat umělé dělníky. Josef měl v puse štětec a zamumlal: 'Tak jim říkej roboti.'
 
-* [06] Když otočíte monitor s běžícím kódem v assembleru x86_64 vzhůru nohama a díváte se na něj skrz napůl vypitou láhev piva Ferdinand, kód je stále zcela nesrozumitelný, ale získá příjemný jantarový odstín.
-
-* [07] Zvuk, který vydá relé v tramvajové měnírně na Ohradě při přepnutí v 04:12 ráno, odpovídá tónu F-fis podladěnému o 14 centů. Tento tón přesně rezonuje s prázdnou plechovkou od ředidla C6000 postavenou na parapetu.
+* [06] Čaj vařený na starých litinových kamnech chutná vždycky líp než z rychlovarné konvice, i když chemicky jde o úplně stejnou vroucí vodu.
 
 ------------------------------------------------------------------------------
+
+[XV.C. ŽIŽKOVSKÉ URBAN LEGENDY, BEZDOMOVECKÁ MYSTIKA A SVODKY Z ULICE]
+
+Každý příběh stojí na pevném kusu žižkovské pravdy // Zapsáno u pultu a v nočních průchodech
+
+>> • ARNOŠT KVANTOVÝ Z KARLÍNSKÉHO TUNELU
+   [FAKT]: Reálný fakt: Pěší tunel Karlín–Žižkov (303 m, z r. 1953) byl projektován jako protiletecký a protiatomový kryt s hermetickými uzávěry a chladným průvanem pod vrchem Vítkov.
+   Arnošt žije v zimních měsících mezi Thámovou a Tachovským náměstím. Tlačí před sebou nákupní vozík z Billy obalený alobalem a tvrdí, že tunel není žádný pěší průchod, ale podzemní hadronový urychlovač pro chudé, postavený v akci Z. Když nahoře na Ohradě začne tramvaj devítka prudce brzdit do zatáčky, vznikne v žule Vítkova piezoelektrický impuls. Arnošt v tom okamžiku v tunelu chytá do prázdné plechovky od piva zbloudilé rádiové vlny z roku 1974 a tvrdí, že slyší noční relaci Stanice Hvězda a varování před zdražením rumu. 'Chlapci, ten beton pod kopcem nepustí ani miligram lži,' říká Arnošt a zapaluje si Startku nalezenou u kolejí.
+
+>> • BÁBA VEPŘOVÁ A ZÁHADA VAŘENÝCH KŮŽÍ Z JAROVA
+   [FAKT]: Reálný fakt: Městská policie Praha 3 opakovaně řešila záhadné nálezy vařených prasečích kůží a ořezů poházených po trávnících na Jarově a Ohradě; pod vrchem Parukářka leží obří podzemní protiatomový kryt Bezovka pro 5000 lidí.
+   Nikdo ji nikdy neviděl do tváře — jen fialový šusťákový kabát a igelitku z Prioru. Místní pejskaři na Jarově léta nadávali na vařené kůže na trávnících, ale pravda je mnohem hlubší. Bába Vepřová totiž ví, co je pod Parukářkou: obří betonové štoly krytu Bezovka sedí na břidlicovém tektonickém zlomu. Kdyby skála vyschla, celý Žižkov i s televizním vysílačem a sochou Jana Žižky by se propadl o osm metrů níž. Proto bába po nocích promazává pukliny v trávníku vařeným sádlem a vepřovým lojem. Městští strážníci ji marně nahánějí — jakmile se k ní přiblíží, sklouznou se po mastném obrubníku a bába zmizí v mlze směrem k Židovským pecím.
+
+>> • VÁCLAV „PEDRO“ HARTIG A AUTOMAT NA ŽVÝKAČKY
+   [FAKT]: Reálný fakt: Policejní hlídka na Žižkově zasahovala u muže, který na Koněvově ulici pochodoval s litinovým stojanovým automatem na žvýkačky Pedro; ulice byla nedávno po obrovských sporech přejmenována na Hartigovu.
+   Když radnice přejmenovala Koněvku na Hartigovu, starému panu Václavovi praskly nervy. Vytáhl ze sklepa starý červený stojan na kulaté žvýkačky za korunu a postavil se s ním na rohu u Tachováku. Tvrdí, že je přímým potomkem prvního žižkovského starosty Karla Hartiga. Když do automatu hodíte starý hliníkový padesátník z devadesátých let a otočíte kličkou doleva, nevypadne růžová kulička, ale mechanismus zacvaká morseovku: 'Pivo bude stát třicet korun, vláda padne do žní a Žižkov zůstane svobodnou republikou.' Kdo mu koupí desítku, tomu pan Václav dovolí zatočit zadarmo.
+
+>> • KAREL BATERKA A KOČKY Z OLŠANSKÝCH HŘBITOVŮ
+   [FAKT]: Reálný fakt: Na I. a II. obecním hřbitově na Olšanech žije legendární kolonie polodivokých koček opečovávaná hřbitovními hlídači; podél zdi pod Vinohradskou vedou vysokonapěťové zemní kabely tramvajové trakce.
+   Karel spí ve vykotlaném platanu nedaleko hrobky rodiny Schebkovy. Má kolem krku omotaný starý voltmetr Metra Blansko z roku 1968. Tvrdí, že hřbitovní kočky na Olšanech nejsou obyčejná zvířata, ale biologické kondenzátory. V noci, když projíždí noční tramvaj 98 kolem hřbitovní zdi, kočkám v srsti zajiskří statická elektřina. Karel tvrdí, že kočky sedící na náhrobku Franze Kafky udržují svými ocásky frekvenci přesně 25 Hertzů, čímž brání pražským developerům, aby hřbitov zastavěli skleněnými kancelářemi. Když Karlovi donesete konzervu sardinek, ukáže vám, jak se z kočičího hřbetu dá rozsvítit malá kontrolka.
+
+>> • TONDA KLÍDEK A LINKA 9 JAKO NOČNÍ SANATORIUM
+   [FAKT]: Reálný fakt: Tramvajová linka 9 z konečné Spojovací na konečnou Sídliště Řepy měří přes 18 km a jedna jízda trvá téměř hodinu; je to nejdelší a nejstarší noční pojízdný azyl pražských nočních existencí a směnařů.
+   Tonda jezdí devítkou tam a zpátky od roku 2011. Má přesně spočítané, na kterých sedadlech nad topením hřeje odporový článek nejlépe. 'Na Spojovací nastoupíš, na Národní třídě tě vzbudí revizor, řekneš mu, že ti ujel vlak do Votic, on mávne rukou a na Kotlářce zase usneš,' popisuje Tonda svůj režim. Řidiči tramvají ho znají: když na konečné čistí vůz, Tonda jim pomůže vymést zpod sedadel kelímky a za odměnu smí dospat přestávku v teple kabiny. Je to nejlepší mobilní penzion v republice — bez recepce, bez televizních poplatků a s výhledem na noční Prahu.
+
+------------------------------------------------------------------------------
+
+[XV.D. UŽITEČNÉ HACKY PRO ŽIVOT, ZIMU A PŘEŽITÍ NA PAVLAČI]
+
+Jak přechcat drahotu, zimu a vládní nezájem vlastní hlavou a šikovnýma rukama
+
+>> [1] Hliněné květináčové topení za pětikorunu
+   Když venku mrzne a uhlí nebo plyn stojí majlant: vezměte obyčejný neglazovaný terakotový květináč a postavte ho dnem vzhůru na tři obrácené čajové svíčky na plechovém talíři (podložte dvěma matkami M10, aby dovnitř mohl vzduch). Hliněný střep akumuluje teplo a začne vyzařovat příjemné sálavé teplo přímo do místnosti. Ohřeje zkřehlé ruce i malý pokoj.
+
+>> [2] Jak odemknout zaseklou poštovní schránku nebo visací zámek
+   Nevolte drahého zámečníka za 1500 Kč! Vezměte dvě obyčejné kancelářské sponky. První ohněte do tvaru 'L' jako páčidlo na spodek vložky a jemně vytvářejte mírný tah ve směru otáčení. Druhou sponku na konci lehce zvlňte kleštěmi, zasuňte nahoru a třikrát jemně 'pročešte' stavítka. Jakmile poslední cvakne, západka povolí. Funguje na 90% starých českých schránek.
+
+>> [3] Ztvrdlý chleba jako z parní pekárny na Biskupcově
+   Starou suchou patku chleba nikdy nevyhazujte! Lehce ji omyjte pod proudem studené vody (jen vteřinu, aby navlhla kůrka), zabalte do čisté lněné utěrky a položte na teplý radiátor nebo na obrácený pekáč nad plotýnku na mírný plamen. Pára zevnitř změkčí střídku a kůrka bude křupavá, jako byste ji právě koupili u pekaře.
+
+>> [4] Lék na dunící starou lednici a pračku v garsonce
+   Pokud vám stará lednice Calex nebo pračka v noci vibruje podlahou až do postele, kupte v bazaru nebo na zimním stadionu dva staré hokejové puky (á 10 Kč). Podložte jimi přední nožky. Tvrdá vulkanizovaná pryž přesně pohlcuje síťový kmitočet 50 Hz a v bytě bude ticho jako v kostele.
+
+>> [5] Záchrana před ranní šichtou po divoké noci (Dělnický elixír)
+   Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u mašiny: do sklenice nalijte deci láku z kyselých okurek, přisypte půl lžičky jedlé sody a doplňte studenou vodou. Vypít naráz, nechat vyšumět v žaludku. Kyselina octová se sodou srovná pH, draslík nakopne srdce a do deseti minut můžete vzít do ruky kladivo.
+
+>> [6] Oživení vyschlého lihového fixu a čisté brýle na čtení
+   Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.
+
+------------------------------------------------------------------------------
+
+[XV.E. LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU]
+
+Platí od čtvrtka do vyprodání zásob na Hartigově a Ohradě // Ceny s DPH pro obyčejné lidi
+
+Zatímco ministerská honorace snídá vládní chlebíčky za naše daně, obyčejný člověk počítá u pásu v Lidlu drobné v dlani. Přinášíme výběr toho nejpoctivějšího, co zasytí žaludek, zahřeje v sychravu a poslouží v nouzi v každé žižkovské garsonce:
+
+>> BRAMBORY POZDNÍ KONZUMNÍ (Pytel 5 kg) === CENA: 49.90 Kč (9.98 Kč/kg)
+   HACK: Grunt lidského života. Uvařit ve slupce, rozmačkat vidličkou, posolit a přidat lžíci sádla. Zasytí rodinu na dva dny. Slupky nevyhazovat: usušené v kamnech čistí saze z komína!
+
+>> TVAROH MĚKKÝ PILOS (Vanička 250 g) === CENA: 14.90 Kč
+   HACK: Dvojí užitek: polovina na chleba s nakrájenou cibulkou a paprikou pro sílu do svalů; druhá polovina smíchaná s trochou hašeného vápna vytvoří kaseinový tmel na utěsnění fučících špaletových oken před zimou.
+
+>> BRANÍK SVĚTLÝ DVOU-LITR (PET láhev) === CENA: 34.90 Kč (17.45 Kč/l)
+   HACK: Kapalný chléb národa a nejlevnější tlumič bolesti po dvanáctihodinové šichtě u míchačky. Prázdnou láhev napusťte horkou vodou z bojleru, zabalte do staré ponožky a šoupněte pod peřinu jako termofor pro zmrzlé nohy.
+
+>> ŠPEKÁČKY EXTRA VÁZANÉ (1 kg balení) === CENA: 89.90 Kč
+   HACK: Minimálně 80% masa. Dva do hrnce s octem, cibulí a pepřem jako utopenci do spíže. Vyškvařeným tukem z pánve promažte vrzající panty u vchodových dveří na pavlač.
+
+>> KYSANÉ ZELÍ BÍLÉ V SÁČKU (500 g) === CENA: 12.90 Kč
+   HACK: Žádné drahé vitamínové kapsle z lékárny za pět stovek! Sáček zelí dodá vitamín C proti podzimní chřipce a kyselá šťáva spolehlivě probere tělo i po nejdivočejší noci v nonstopu.
+
+>> PARKSIDE AKU-ŠROUBOVÁK 4V S PŘÍSLUŠENSTVÍM === CENA: 249.00 Kč
+   HACK: Zlaté nářadí pro chudé. Utáhne uvolněný práh, přišroubuje upadlou poličku a s nasazenou metličkou z drátu umíchá i těsto na bramboráky.
+
+------------------------------------------------------------------------------
+
+==============================================================================
+[!] POZOR: TISKOVÝ VÁLEC XEROX 600DPI HACKNUT // DUCHOVÉ V TONERU // DETEKOVÁNA PŘÍMÁ PSYCHO-AKUSTICKÁ VAZBA NA TRAŤ ŽIŽKOV-HLAVÁK
+>> /* XEROX_DIAGNOSTIC_0x7F: Optický buben zachytil myšlenky starého soustružníka */
+>> KONAMI KÓD PRO DŮCHODCOVSKOU SLEVU U VÝČEPU: NAHORU NAHORU DOLŮ DOLŮ VLEVO VPRAVO VLEVO VPRAVO B A START
+>> "Lepší pivo v žaludku nežli šroub v koleni." — Anonymní nápis na záchodku v tramvaji č. 9
+>> "Vláda padne, pivo zůstane, Žižkov je věčný." — Vyryto šroubovákem do stolu U Vystřelenýho oka
+>> TAJNÝ CHEAT: IDDQD // IDKFA // NOCLIP PŘES SKÁLU NA VÍTKOVĚ
+>> 01001011 01001111 01000110 = VŠECHNO ZLÉ JEDNOU ZMIZÍ, ZBYDE JEN POCTIVÉ DÍLO
+>> POZOR: Pokud z tohoto papíru cítíte smaženou cibulku, je to normální jev rezonance tiskové barvy s vaší duší.
+>> TELEFONNÍ ČÍSLO NA BOHUMILA HRABALA DO NEBE: ZVOŇTE TŘIKRÁT NA ŽELEZNOU TYČ U KOLEJÍ
+==============================================================================
+
 
 [XVI. SELLING BULLSHIT FROM FUTURE // INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]
 
->> [TOOL // HARDWARE] QUANTUM VIBRO-TACHYON GRID RESONATOR (MODEL 2041-MK4)
-   CENA: 499.99 UNMINTED SHILLINGS
-   Tired of European 50.02 Hz micro-drift unsettling your analog synthesizer oscillators? The Model 2041 quantum-entangles your domestic copper wiring directly with the solar core via scalar vacuum foam. Guaranteed to lock your clock jitter to 0.0000000001 picoseconds across all 11 dimensions. Warning: May cause minor temporal displacement of household cutlery into late 19th-century Austro-Hungarian Empire. Order from: ODD-ELECTRON DYNAMICS, P.O. BOX 404, PRAGUE-ŽIŽKOV.
+>> [VÝMĚNA // ŘEMESLO] STARÝ RUČNÍ HOBLÍK KOPLÍK ZA LITINOVOU PÁNEV
+   CENA: VÝMĚNA Z RUKY DO RUKY
+   Vyměním poctivý dřevěný hoblík po truhláři z Vysočiny (ocelové želízko drží ostří jako břitva) za starou poctivou těžkou litinovou pánev na lívance. Žádný teflon, jen poctivá litina. Předání u piva v Nádražce nebo na Žižkově.
 
->> [BIOLOGY // BIO-COMPUTE] SYNTHETIC CORDYCEPS AI PROMPT POWDER (PURE 99.8% ALIGNMENT)
-   CENA: 2 TUBES OF RODINAL / 50g
-   Directly insufflate into the nasal cranial cavity before opening SuperCollider or Terminal. Fungal bio-mycelium establishes immediate dendritic patch-cables between your optic chiasm and ChromaDB vector manifolds. Allows thought-to-UGen compiling without typing. Zero hallucinations; only warm damp soil semantics. Certified non-GMO, grown on decaying DEC VAX tapes in a South Bohemian cellar.
+>> [DAROVÁNÍ // ZAHRADA] ODKOPKY STARÉHO ČERNÉHO RYBÍZU
+   CENA: ZA ODVOZ A ÚSMĚV
+   Máme na zahrádce pět silných odkopků staré sladké odrůdy černého rybízu po babičce. Plodí velké černé kuličky, které voní po pryskyřici. Darujeme někomu, kdo má kousek půdy a má rád rybízový koláč.
 
->> [KERNEL // PSYCHE] CEREBRAL SWIOTLB 128MB BOUNCE BUFFER IMPLANT
-   CENA: TRADE FOR BROKEN TEKTRONIX SCOPE
-   Are thoughts of geopolitical supply chain fracture causing kernel panics in your prefrontal cortex? Install the hardware SWIOTLB bounce buffer. Intercepts high-trauma sensory DMA above the 4GB consciousness boundary. Prevents psychiatric page-table fragmentation. Fully compatible with Linux 6.12-rc and Buddhist meditative absorption.
-
->> [ANALOG // RETRO-FUTURISM] 1972 HEAVY-WATER DISSIDENT FILM EMULSION
-   CENA: Kč 180 / 36 EXP
-   Hand-coated on salvaged cellulose acetate during the 1974 Prague flood. Developed exclusively in Rodinal 1:100 stand development for 48 hours under candlelight. Captures infrared psychic emanations from KGB surveillance vehicles and forgotten St. Nicholas dolphin gargoyles. Write to: SAMIZDAT APPARATUS DEPOT, BOX 77, PRAGUE.
-
->> [SPECULATION // QUANTUM TIME] PRE-COGNITIVE ZERO-DAY EXPLOIT FOR PYTHON 12 (EST. RELEASE 2084)
-   CENA: 3 METERS OF SHIELDED COPPER BRAID
-   Why wait 58 years to patch vulnerabilities that have not yet been coded? Our tachyon sniffer intercepts buffer overflows from Guido van Rossum's cybernetic clone in 2084. Guaranteed to cause syntax errors in code your grandchildren haven't written yet. Contact: TEMPORAL ANARCHY SYNDICATE, BAZINA NODE 2.
-
->> [CULINARY // HISTORICAL] AUTHENTIC 1968 DISSIDENT VACUUM TUBE SOUP CONCENTRATE
-   CENA: Kč 45 / CANISTER
-   Boiled from crushed Tesla EF86 and ECC83 triodes, dried marjoram, and Soviet jamming smog. Provides 100% of daily recommended allowance of cathode warmth and dissident courage. Side effects: Uncontrollable urge to sing Plastici songs and re-solder old germanium diodes.
+>> [POMOC // DÍLNA] OPRAVA ŠICÍHO STROJE LADA / SINGER
+   CENA: KUS ŠPEKU / JÁDROVÉ MÝDLO
+   Starší soused z činžáku rád pomůže seřídit starý šlapací šicí stroj, vyčistit zanesený chapač a namazat převody kostním olejem. Tyhle stroje přežijí všechno, jen potřebují trochu péče a čistý hadřík.
 
 ------------------------------------------------------------------------------
 
-[XVII. THE OUROBOROS TRANSMISSION & ENDLESS COSMIC EPILOGUE]
+[XVII. TICHÝ NOČNÍ EPILOG // AŽ SVĚT ZHASNE]
 
-KOSMICKÁ SMYČKA, REKURZIVNÍ ČAS A NEKONEČNÝ RESTART (2026 -> ∞)
-Tento samizdat NIKDY NEKONČÍ. Poslední byte tohoto souboru je hardwarově spárován s prvním bitem příštího vydání W45 v nekonečné kruhové vyrovnávací paměti vesmíru.
+O hvězdách nad střechami a o tom, co po nás zůstane
+Když člověk v noci vyjde na pavlač nebo otevře okno do dvora, vidí tmu a ticho. Hvězdy nad Prahou nesvítí kvůli nám. Svítily tu dávno předtím, než na kopci stál Vyšehrad, a budou svítit, až se rozpadnou všechny servery světa a z našich domů zbude jen prach.
 
-Když se podíváte na noční oblohu nad Žižkovem, fotony, které dnes dopadají na čočku vašeho oka z mlhoviny v Andromedě, vyrazily na cestu před 2.5 miliony let—v době, kdy po afrických savanách chodili naši hominidní předkové a netušili nic o křemíkových tranzistorech, Linuxovém jádře ani páteční uzávěrce v 16:00. A přesto tytéž kvantové zákony, které tehdy zapálily hvězdy, dnes drží elektrony v paměťových buňkách našeho notebooku t520.
+A přesto má každý náš den, každé laskavé slovo, každý opravený plot a každý vytištěný papír nekonečnou cenu. Svět se neskládá z korporátních zisků ani z digitálních záznamů. Skládá se z lidských setkání, z teplého čaje v dlaních a ze svobody říct: 'Já patřím sobě a svým blízkým.'
 
-Až v roce 2038 přeteče 32bitový čítač epochy UNIXu, až v roce 10^100 vyhasnou poslední bílí trpaslíci a vesmír se ponoří do tichého moře Hawkingova záření, zůstane v polích vakua navždy zapsán nepatrný fázový posun: důkaz, že v Praze na podzim roku 2026 stála skupina lidí s pájkami, která odmítla platit měsíční předplatné za své vlastní myšlenky.
-
-Tento text je vysílán na všech vlnových délkách, od 50 Hz síťového brumu až po gama záření pulsarů. Čtěte jej pozpátku, skládejte z něj vlaštovky, nebo jej spalte a popel rozsypte do kompostu pro česnek. Hmota se neztrácí, informace se transformuje. Smyčka se uzavírá a znovu začíná.
+Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. Zítra je nový den, slunce vyjde jako vždycky a my budeme zase pracovat na svém.
 
 === SPEKULATIVNÍ HOROSKOP KŘEMÍKOVÝCH DUŠÍ ===
-* INTEL SANDYBRIDGE (t520 // Server uzlu): Trigon s 50 Hz sítí probouzí hlubokou paměť tranzistorů. Nepouštějte do své paměti Electron ani moderní webové zrůdy; kompilujte čisté C s -O2 a vaše spoje vydrží další století.
-* AMD NAVI 10 & MESA DRI3 (bazina // Grafický uzel): Konjunkce Vulkánu s WirePlumberem vám přináší audio prioritu 1500 na ASUS monitoru. Odmítněte zbytečné kompozitory; kreslete přímo do framebufferu čistou geometrii.
-* RASPBERRY PI 4 VIDEOCORE VI (boxC // Úložný uzel): Mars vstupuje do vašeho 128MB SWIOTLB bounce bufferu. Žádné DMA starvation vás neohrozí, ani když soused začne stahovat celý internet. Zůstaňte klidní v headless nirváně.
-* DUŠE VYŘAZENÉHO DELLU (IN MEMORIAM): Vaše magnetické plotny dospěly k odpočinku. Všechny vaše byty byly beze ztráty převedeny na SSD v bazině. V křemíkovém nebi není žádný Windows Update, který by vás nutil k restartu uprostřed noci.
+* Člověk pracující rukama: Tento týden vám půjde práce od ruky. Dřevo bude vonět, hřebíky půjdou rovně a večer budete mít čistou hlavu.
+* Člověk sedící u stolu: Vypněte obrazovku aspoň hodinu před spaním. Uvařte si heřmánkový čaj, otevřete starou knihu a uvidíte, jak se vám vrátí klid.
+* Noční chodec: Projděte se po ztichlých uličkách kolem Olšan nebo podél dráhy. Noční město má svou vlastní tichou moudrost pro každého, kdo umí mlčet.
 
 ------------------------------------------------------------------------------
 
-[XVIII. REDAKCE SAMIZDATU // EDITORIAL APPARATUS & CONTACT CHANNELS]
+[XVIII. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU]
 
-ŽÁDNÉ COOKIES // ŽÁDNÉ FORMULÁŘE // ČISTÉ SPOJENÍ Z RUKY DO RUKY
-* [P2P GIT REPOZITÁŘ] boxC:/home/kof/repos/samizdat.git (nebo /home/kof/src/samizdat)
-  Protokol: Klonujte, tvořte větve, posílejte patche přes 'git format-patch'. Každý commit je redakční schůzí.
-* [ŠIFROVANÁ KRYPTO-DEPEŠE (PGP)] FINGERPRINT: 50HZ-DEAD-BEEF-C00L-K0F1-7CMA-SWI0-TLB1-28MB
-  Protokol: Zprávy šifrujte pomocí GnuPG 4096-bit RSA. Depeše podepsané neznámými klíči čteme pouze za úplňku.
-* [MÍSTNÍ FLOTILOVÁ POŠTA & PACKET RADIO] samizdat@boxC.local // AX.25 Packet Radio 144.800 MHz (volací znak OK1-KOF)
-  Protokol: Rychlost 1200 baudů, AFSK modulace. Žádný spam; pouze schémata, hex-dumpy a poezie.
-* [FYZICKÁ SCHRÁNKA (DEAD DROP)] Plechová krabička od tabáku za trafem tramvajové měnírny Žižkov-Ohrada (nebo jižní parapet t520)
-  Protokol: Vhazujte diskety 3.5' DD (720 kB), perforované děrné štítky, nebo ručně kreslené DPS v měřítku 1:1.
-* [AKUSTICKÝ KANÁL ÚSTŘEDNÍHO TOPENÍ] Litinový radiátor v podkroví, tónina 50 Hz sub-harmonická
-  Protokol: Klepněte třikrát mosazným klíčem v okamžiku, kdy frekvence sítě klesne pod 49.980 Hz. Redakce bdí.
+ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY
+* [POŠTOVNÍ SCHRÁNKA A DVEŘE] Podkroví Žižkov — zaklepejte třikrát na dřevěné dveře, když se svítí
+  Protokol: Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.
+* [DOPIS PO PŘÁTELÍCH] Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce
+  Protokol: Zanechte lístek u barmana s nápisem 'Pro samizdat Observatoř'. Jednou za týden schránku vybíráme.
+* [ELEKTRONICKÁ POŠTA] krystof.pesek@gmail.com
+  Protokol: Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.
 
-POKYNY PRO DOPISOVATELE: Rukopisy nevracíme, honoráře nevyplácíme (odměnou je cín 60/40 a čisté svědomí). Cenzuru neprovozujeme, ale texty delší než 500 řádků komprimujeme pomocí gzip nebo překládáme do haiku. Uzávěrka každého čísla je v PÁTEK v 16:00 CET. Vše, co dorazí v 16:01, se propadá do další lunace.
+Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.
 ------------------------------------------------------------------------------
 +============================================================================+
 |  UZÁVĚRKA PŘÍŠTÍHO VYDÁNÍ: PÁTEK 16:00 CET // DISTRIBUCE Z RUKY DO RUKY     |

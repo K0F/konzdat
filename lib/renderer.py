@@ -209,6 +209,44 @@ def render_markdown(issue, output_path):
             md.append(f"- **[{f['num']}]** {f['fact']}")
         md.append("")
 
+    # ŽIŽKOVSKÉ URBAN LEGENDY & MYSTIKA
+    zlb = issue.get('zizkovske_legendy_a_bizar', {})
+    if zlb:
+        md.append(f"## XV.C. {zlb.get('title', 'ŽIŽKOVSKÉ URBAN LEGENDY')}")
+        md.append(f"*{zlb.get('subtitle', '')}*\n")
+        for st in zlb.get('stories', []):
+            md.append(f"### • {st['figure']}")
+            md.append(f"> **Reálné ukotvení:** {st['grounding']}\n")
+            md.append(f"{st['story']}\n")
+
+    # UŽITEČNÉ HACKY PRO ŽIVOT
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        md.append(f"## XV.D. {ulh.get('title', 'UŽITEČNÉ HACKY PRO ŽIVOT')}")
+        md.append(f"**{ulh.get('subtitle', '')}**\n")
+        for idx, hk in enumerate(ulh.get('hacks', []), 1):
+            md.append(f"### [{idx}] {hk['title']}")
+            md.append(f"{hk['procedure']}\n")
+
+    # LIDL TÝDEN: AKČNÍ LETÁK
+    lwd = issue.get('lidl_week_discounts', {})
+    if lwd:
+        md.append(f"## XV.E. {lwd.get('title', 'LIDL TÝDEN: AKČNÍ LETÁK')}")
+        md.append(f"**{lwd.get('subtitle', '')}**\n")
+        md.append(f"> {lwd.get('intro', '')}\n")
+        for it in lwd.get('items', []):
+            md.append(f"### {it['name']} — `{it['price']}`")
+            md.append(f"- **Využití v praxi & hack:** {it['hack']}\n")
+
+    # TRASH PSY XEROX EASTER EGGS
+    eeg = issue.get('easter_eggs_and_glitches', {})
+    if eeg:
+        md.append("```")
+        md.append(f"[!] {eeg.get('hacked_machine_status', '')}")
+        for qe in eeg.get('quotes_and_eggs', []):
+            md.append(f">> {qe}")
+        md.append("```\n")
+
     # XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)
     md.append("## XVI. SELLING BULLSHIT FROM FUTURE // NEKONVENČNÍ INZERCE")
     md.append("*[WHOLE EARTH ACCESS CATALOG / INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]*\n")
@@ -633,6 +671,55 @@ def render_html(issue, output_path):
             html.append(f"<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[{f['num']}]</strong> {f['fact']}</div>")
         html.append("</div>")
 
+    # Žižkovské legendy a bizar
+    zlb = issue.get('zizkovske_legendy_a_bizar', {})
+    if zlb:
+        html.append("<div class='box-invert'>")
+        html.append(f"<h2>{zlb.get('title', 'ŽIŽKOVSKÉ URBAN LEGENDY')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-style:italic; margin-bottom:6px;'>{zlb.get('subtitle', '')}</div>")
+        for st in zlb.get('stories', []):
+            html.append(f"<h3 style='color:#fff;'>• {st['figure']}</h3>")
+            html.append(f"<div style='font-size:7pt; color:#ccc; margin-bottom:2px;'><strong>Fakt:</strong> {st['grounding']}</div>")
+            html.append(f"<p style='font-size:7.5pt; white-space: pre-line;'>{st['story']}</p>")
+        html.append("</div>")
+
+    # Useful Life Hacks
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        html.append("<div class='box'>")
+        html.append(f"<h2>{ulh.get('title', 'UŽITEČNÉ HACKY PRO ŽIVOT')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>{ulh.get('subtitle', '')}</div>")
+        for idx, hk in enumerate(ulh.get('hacks', []), 1):
+            html.append(f"<h3>[{idx}] {hk['title']}</h3>")
+            html.append(f"<p style='font-size:7.5pt; white-space: pre-line;'>{hk['procedure']}</p>")
+        html.append("</div>")
+
+    # Lidl Week Discounts
+    lwd = issue.get('lidl_week_discounts', {})
+    if lwd:
+        html.append("<div class='box'>")
+        html.append(f"<h2>{lwd.get('title', 'LIDL TÝDEN')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{lwd.get('subtitle', '')}</div>")
+        html.append(f"<p style='font-size:7.5pt; font-style:italic;'>{lwd.get('intro', '')}</p>")
+        for it in lwd.get('items', []):
+            html.append("<div class='ad-card'>")
+            html.append("<div class='ad-header'>")
+            html.append(f"<span>{it['name']}</span>")
+            html.append(f"<span class='ad-price'>{it['price']}</span>")
+            html.append("</div>")
+            html.append(f"<div class='ad-body'><strong>Využití & hack:</strong> {it['hack']}</div>")
+            html.append("</div>")
+        html.append("</div>")
+
+    # Trash Psy Xerox Easter Eggs
+    eeg = issue.get('easter_eggs_and_glitches', {})
+    if eeg:
+        html.append("<div class='box-invert'>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{eeg.get('hacked_machine_status', '')}</div>")
+        for qe in eeg.get('quotes_and_eggs', []):
+            html.append(f"<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; {qe}</div>")
+        html.append("</div>")
+
     # XVI. Fake Classifieds (Selling Bullshit from Future)
     html.append("<div class='box'>")
     html.append("<h2>XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)</h2>")
@@ -817,6 +904,47 @@ def render_ascii(issue, output_path):
         for f in cui.get('facts', []):
             txt.append(f"* [{f['num']}] {f['fact']}\n")
         txt.append("-" * 78)
+
+    # Žižkovské legendy a bizar
+    zlb = issue.get('zizkovske_legendy_a_bizar', {})
+    if zlb:
+        txt.append(f"\n[XV.C. {zlb.get('title', 'ŽIŽKOVSKÉ URBAN LEGENDY')}]\n")
+        txt.append(zlb.get('subtitle', '') + "\n")
+        for st in zlb.get('stories', []):
+            txt.append(f">> • {st['figure']}")
+            txt.append(f"   [FAKT]: {st['grounding']}")
+            txt.append(f"   {st['story']}\n")
+        txt.append("-" * 78)
+
+    # Useful Life Hacks
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        txt.append(f"\n[XV.D. {ulh.get('title', 'UŽITEČNÉ HACKY PRO ŽIVOT')}]\n")
+        txt.append(ulh.get('subtitle', '') + "\n")
+        for idx, hk in enumerate(ulh.get('hacks', []), 1):
+            txt.append(f">> [{idx}] {hk['title']}")
+            txt.append(f"   {hk['procedure']}\n")
+        txt.append("-" * 78)
+
+    # Lidl Week Discounts
+    lwd = issue.get('lidl_week_discounts', {})
+    if lwd:
+        txt.append(f"\n[XV.E. {lwd.get('title', 'LIDL TÝDEN: AKČNÍ LETÁK')}]\n")
+        txt.append(lwd.get('subtitle', '') + "\n")
+        txt.append(lwd.get('intro', '') + "\n")
+        for it in lwd.get('items', []):
+            txt.append(f">> {it['name']} === CENA: {it['price']}")
+            txt.append(f"   HACK: {it['hack']}\n")
+        txt.append("-" * 78)
+
+    # Trash Psy Xerox Easter Eggs
+    eeg = issue.get('easter_eggs_and_glitches', {})
+    if eeg:
+        txt.append("\n" + "="*78)
+        txt.append(f"[!] {eeg.get('hacked_machine_status', '')}")
+        for qe in eeg.get('quotes_and_eggs', []):
+            txt.append(f">> {qe}")
+        txt.append("="*78 + "\n")
 
     # XVI. SELLING BULLSHIT FROM FUTURE (ADS)
     txt.append("\n[XVI. SELLING BULLSHIT FROM FUTURE // INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]\n")
@@ -1060,6 +1188,56 @@ def render_latex(issue, output_path):
         tex.append(r"{\scriptsize \textbf{" + latex_escape(cui.get('subtitle', '')) + r"}}\\[2pt]")
         for f in cui.get('facts', []):
             tex.append(r"{\scriptsize \textbf{[" + latex_escape(f['num']) + r"]} " + latex_escape(f['fact']) + r"}\par\vspace{3pt}")
+
+    # Žižkovské urban legendy a bizar
+    zlb = issue.get('zizkovske_legendy_a_bizar', {})
+    if zlb:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(zlb.get('title', 'ŽIŽKOVSKÉ URBAN LEGENDY')) + r"}\\[2pt]")
+        tex.append(r"\color{white}\scriptsize \textit{" + latex_escape(zlb.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{4pt}")
+        for st in zlb.get('stories', []):
+            tex.append(r"\textbf{• " + latex_escape(st['figure']) + r"}\\[1pt]")
+            tex.append(r"{\scriptsize \textbf{Fakt:} \textit{" + latex_escape(st['grounding']) + r"}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(st['story']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+
+    # Useful Life Hacks
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\textbf{\large " + latex_escape(ulh.get('title', 'UŽITEČNÉ HACKY')) + r"}\\[2pt]")
+        tex.append(r"{\scriptsize \textbf{" + latex_escape(ulh.get('subtitle', '')) + r"}}\\[3pt]")
+        for idx, hk in enumerate(ulh.get('hacks', []), 1):
+            tex.append(r"\textbf{[" + str(idx) + r". " + latex_escape(hk['title']) + r"]}\\[1pt]")
+            tex.append(r"{\scriptsize " + latex_escape(hk['procedure']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{4pt}")
+
+    # Lidl Week Discounts
+    lwd = issue.get('lidl_week_discounts', {})
+    if lwd:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\textbf{\large " + latex_escape(lwd.get('title', 'LIDL TÝDEN')) + r"}\hfill \colorbox{black}{\color{white}\scriptsize AKCE}\\[2pt]")
+        tex.append(r"{\scriptsize \textbf{" + latex_escape(lwd.get('subtitle', '')) + r"}}\\[2pt]")
+        tex.append(r"{\scriptsize \textit{" + latex_escape(lwd.get('intro', '')) + r"}}\\[3pt]")
+        for it in lwd.get('items', []):
+            tex.append(r"\textbf{" + latex_escape(it['name']) + r"} \hfill \colorbox{black}{\color{white}\textbf{\scriptsize " + latex_escape(it['price']) + r"}}\\[1pt]")
+            tex.append(r"{\scriptsize \textbf{Využití \& hack:} " + latex_escape(it['hack']) + r"}\par\vspace{2pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{4pt}")
+
+    # Trash Psy Xerox Easter Eggs
+    eeg = issue.get('easter_eggs_and_glitches', {})
+    if eeg:
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\texttt{\scriptsize [XEROX HACK]: " + latex_escape(eeg.get('hacked_machine_status', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        for q in eeg.get('quotes_and_eggs', []):
+            tex.append(r"{\scriptsize \texttt{>> " + latex_escape(q) + r"}}\par\vspace{1pt}")
+        tex.append(r"\vspace{4pt}")
 
     # Classified Ads (Selling Bullshit from Future)
     tex.append(r"\hrule\vspace{3pt}")
