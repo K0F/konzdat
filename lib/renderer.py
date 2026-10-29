@@ -200,6 +200,15 @@ def render_markdown(issue, output_path):
         md.append(f"### {a['thinker']} — {a['concept']}")
         md.append(f"{a['reflection']}\n")
 
+    # XV.B. COMPLETELY USELESS INFORMATION
+    cui = issue.get('completely_useless_information', {})
+    if cui:
+        md.append(f"## XV.B. {cui.get('title', 'ZCELA ZBYTEČNÉ INFORMACE')}")
+        md.append(f"**{cui.get('subtitle', '')}**\n")
+        for f in cui.get('facts', []):
+            md.append(f"- **[{f['num']}]** {f['fact']}")
+        md.append("")
+
     # XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)
     md.append("## XVI. SELLING BULLSHIT FROM FUTURE // NEKONVENČNÍ INZERCE")
     md.append("*[WHOLE EARTH ACCESS CATALOG / INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]*\n")
@@ -614,6 +623,16 @@ def render_html(issue, output_path):
         html.append(f"<p style='font-size:8pt;'>{h['body']}</p>")
     html.append("</div>")
 
+    # Completely Useless Information
+    cui = issue.get('completely_useless_information', {})
+    if cui:
+        html.append("<div class='box'>")
+        html.append(f"<h2>XV.B. {cui.get('title', 'ZCELA ZBYTEČNÉ INFORMACE')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>{cui.get('subtitle', '')}</div>")
+        for f in cui.get('facts', []):
+            html.append(f"<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[{f['num']}]</strong> {f['fact']}</div>")
+        html.append("</div>")
+
     # XVI. Fake Classifieds (Selling Bullshit from Future)
     html.append("<div class='box'>")
     html.append("<h2>XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)</h2>")
@@ -788,6 +807,15 @@ def render_ascii(issue, output_path):
         for it in laf.get('items', []):
             txt.append(f">> [{it['type']}] {it['item']}")
             txt.append(f"   {it['details']}\n")
+        txt.append("-" * 78)
+
+    # Completely Useless Information
+    cui = issue.get('completely_useless_information', {})
+    if cui:
+        txt.append(f"\n[XV.B. {cui.get('title', 'ZCELA ZBYTEČNÉ INFORMACE')}]\n")
+        txt.append(cui.get('subtitle', '') + "\n")
+        for f in cui.get('facts', []):
+            txt.append(f"* [{f['num']}] {f['fact']}\n")
         txt.append("-" * 78)
 
     # XVI. SELLING BULLSHIT FROM FUTURE (ADS)
@@ -1023,6 +1051,15 @@ def render_latex(issue, output_path):
     for h in issue.get('distantly_related_hacks', []):
         tex.append(r"\textbf{" + latex_escape(h['title']) + r"} (\textit{" + latex_escape(h['author']) + r"})\\[1pt]")
         tex.append(r"{\small " + latex_escape(h['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+
+    # Completely Useless Information
+    cui = issue.get('completely_useless_information', {})
+    if cui:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large XV.B. " + latex_escape(cui.get('title', 'ZCELA ZBYTEČNÉ INFORMACE')) + r"}\\[2pt]")
+        tex.append(r"{\scriptsize \textbf{" + latex_escape(cui.get('subtitle', '')) + r"}}\\[2pt]")
+        for f in cui.get('facts', []):
+            tex.append(r"{\scriptsize \textbf{[" + latex_escape(f['num']) + r"]} " + latex_escape(f['fact']) + r"}\par\vspace{3pt}")
 
     # Classified Ads (Selling Bullshit from Future)
     tex.append(r"\hrule\vspace{3pt}")

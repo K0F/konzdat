@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
 ║  UZÁVĚRKA: DEADLINE FOR EACH RELEASE: EVERY FRIDAY 16:00 CET [UZÁVĚRKA: PÁT ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6043 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6044 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // ANTI-COPYRIGHT  ║
 ║  CENA: Kč 0.00 / 1 BAR OF 60/40 ROSIN-CORE SOLDER // FREE FOR REVOLUTIONARY ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -313,7 +313,7 @@ Když mistr Mikuláš z Kadaně a Jan Šindel v roce 1410 konstruovali Staroměs
 Dnešní digitální čas je tyranií unifikovaného křemenu: nanotikající atomové hodiny v datacentrech UTC nutí všechny stroje světa k poslušnosti. V Observatoři kalibrujeme svůj čas zpět na Orloj: náš systémový čas se neřídí kalifornským NTP serverem, nýbrž úhlem stínu vrhaného Týnským chrámem a fázovým posunem 50 Hertzů v zásuvce.
 
 AKTUÁLNÍ ORLOJNÍ KONSTELACE (W44 // 29. 10. 2026):
-• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6043 | Illumination: 89.6% stojí nad noční Prahou.
+• Zvířetník: Slunce vstupuje hluboko do znamení Štíra; 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6044 | Illumination: 89.6% stojí nad noční Prahou.
 • Staročeský čas (Italické hodiny): Od západu slunce uplynulo 7 hodin a 38 minut; temnota je v plné síle.
 • Hvězdný čas (Siderický): Ekliptika protíná poledník; přímá viditelnost mlhoviny v Orionu a Plejád z podkroví t520.
 
@@ -382,6 +382,17 @@ Any self-organizing system bounded by a Markov blanket must minimize variational
 
 ### Recent arXiv.org Spikes (quant-ph / stat.ML / eess.SY) — Non-Markovian Stochastic Resonance & Latent Manifold Topology
 arXiv:2610.14892 demonstrates that high-dimensional vector databases (ChromaDB) preserve Riemannian geodesic curvature under non-stationary acoustic drift. Meanwhile, arXiv:2610.09115 proves that micro-fluctuations in wide-area synchronous grids exhibit power-law scale invariance identical to neural avalanche dynamics.
+
+## XV.B. KABINET ZCELA ZBYTEČNÝCH INFORMACÍ // COMPLETELY USELESS INFORMATION
+**MIKRO-DATA, ABSURDNÍ STATISTIKY A ENCYKLOPEDICKÝ BALAST PRO VOLNÉ CHVÍLE**
+
+- **[01]** Průměrný žižkovský holub vyprodukuje za 24 hodin přesně 12.4 gramu trusu. To je přesně stejná hmotnost jako hliníkový chladič na procesoru Broadcom BCM2711 v uzlu boxC. Termodynamická souvislost zatím nebyla uspokojivě vyvrácena.
+- **[02]** V jedné kapce roztavené pájky 60/40 (cín/olovo) o průměru 1.5 mm se nachází přibližně 4.28 × 10^20 atomů mědi, cínu a olova. Ani jeden z těchto atomů nemá platný certifikát SSL, ani účet na LinkedInu, a přesto bezchybně drží elektrický spoj již 38 let.
+- **[03]** Vzdálenost mezi hranou klávesy Esc a klávesy F1 na klávesnici ThinkPadu t520 je přesně 4.85 milimetru. V této štěrbině se podle spektrometrické analýzy nachází 40 mikrogramů tabákového popela z roku 2016, tři zrnka soli z rohlíku ze Seifertovy ulice a jedno nevysvětlitelné vlákno z modrého svetru.
+- **[04]** V roce 1984 vyrobila národní podnik Tesla Rožnov přesně 14 209 kusů tranzistoru KC508. Z nich přesně tři kusy leží zapadlé pod dřevěnou lištou v podlaze na bazině. Nikdo neví, jak se tam dostaly, ale pokud na lištu dupnete, frekvence sítě na osciloskopu poskočí o 0.002 Hz.
+- **[05]** Slovo 'robot' vymyslel malíř Josef Čapek v roce 1920 pro divadelní hru R.U.R. Naproti tomu termín 'AI Prompt Engineer' vymyslel v roce 2023 člověk, který nikdy v životě nedržel v ruce pilník a má panickou hrůzu z příkazové řádky.
+- **[06]** Když otočíte monitor s běžícím kódem v assembleru x86_64 vzhůru nohama a díváte se na něj skrz napůl vypitou láhev piva Ferdinand, kód je stále zcela nesrozumitelný, ale získá příjemný jantarový odstín.
+- **[07]** Zvuk, který vydá relé v tramvajové měnírně na Ohradě při přepnutí v 04:12 ráno, odpovídá tónu F-fis podladěnému o 14 centů. Tento tón přesně rezonuje s prázdnou plechovkou od ředidla C6000 postavenou na parapetu.
 
 ## XVI. SELLING BULLSHIT FROM FUTURE // NEKONVENČNÍ INZERCE
 *[WHOLE EARTH ACCESS CATALOG / INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]*

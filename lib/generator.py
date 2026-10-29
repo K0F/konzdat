@@ -514,6 +514,66 @@ def build_issue_w44():
                 )
             }
         ],
+        "completely_useless_information": {
+            "title": "KABINET ZCELA ZBYTEČNÝCH INFORMACÍ // COMPLETELY USELESS INFORMATION",
+            "subtitle": "MIKRO-DATA, ABSURDNÍ STATISTIKY A ENCYKLOPEDICKÝ BALAST PRO VOLNÉ CHVÍLE",
+            "facts": [
+                {
+                    "num": "01",
+                    "fact": (
+                        "Průměrný žižkovský holub vyprodukuje za 24 hodin přesně 12.4 gramu trusu. "
+                        "To je přesně stejná hmotnost jako hliníkový chladič na procesoru Broadcom BCM2711 v uzlu boxC. "
+                        "Termodynamická souvislost zatím nebyla uspokojivě vyvrácena."
+                    )
+                },
+                {
+                    "num": "02",
+                    "fact": (
+                        "V jedné kapce roztavené pájky 60/40 (cín/olovo) o průměru 1.5 mm se nachází přibližně "
+                        "4.28 × 10^20 atomů mědi, cínu a olova. Ani jeden z těchto atomů nemá platný certifikát SSL, "
+                        "ani účet na LinkedInu, a přesto bezchybně drží elektrický spoj již 38 let."
+                    )
+                },
+                {
+                    "num": "03",
+                    "fact": (
+                        "Vzdálenost mezi hranou klávesy Esc a klávesy F1 na klávesnici ThinkPadu t520 je přesně 4.85 milimetru. "
+                        "V této štěrbině se podle spektrometrické analýzy nachází 40 mikrogramů tabákového popela z roku 2016, "
+                        "tři zrnka soli z rohlíku ze Seifertovy ulice a jedno nevysvětlitelné vlákno z modrého svetru."
+                    )
+                },
+                {
+                    "num": "04",
+                    "fact": (
+                        "V roce 1984 vyrobila národní podnik Tesla Rožnov přesně 14 209 kusů tranzistoru KC508. "
+                        "Z nich přesně tři kusy leží zapadlé pod dřevěnou lištou v podlaze na bazině. "
+                        "Nikdo neví, jak se tam dostaly, ale pokud na lištu dupnete, frekvence sítě na osciloskopu poskočí o 0.002 Hz."
+                    )
+                },
+                {
+                    "num": "05",
+                    "fact": (
+                        "Slovo 'robot' vymyslel malíř Josef Čapek v roce 1920 pro divadelní hru R.U.R. "
+                        "Naproti tomu termín 'AI Prompt Engineer' vymyslel v roce 2023 člověk, který nikdy v životě "
+                        "nedržel v ruce pilník a má panickou hrůzu z příkazové řádky."
+                    )
+                },
+                {
+                    "num": "06",
+                    "fact": (
+                        "Když otočíte monitor s běžícím kódem v assembleru x86_64 vzhůru nohama a díváte se na něj skrz "
+                        "napůl vypitou láhev piva Ferdinand, kód je stále zcela nesrozumitelný, ale získá příjemný jantarový odstín."
+                    )
+                },
+                {
+                    "num": "07",
+                    "fact": (
+                        "Zvuk, který vydá relé v tramvajové měnírně na Ohradě při přepnutí v 04:12 ráno, odpovídá tónu F-fis "
+                        "podladěnému o 14 centů. Tento tón přesně rezonuje s prázdnou plechovkou od ředidla C6000 postavenou na parapetu."
+                    )
+                }
+            ]
+        },
         "fake_classified_ads": [
             {
                 "tag": "TOOL // HARDWARE",
