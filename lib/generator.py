@@ -111,8 +111,9 @@ def build_issue(issue_code=None):
             "tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, "
             "a pak ho zase zavřete a jdete se projít ven.\n\n"
             "Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. "
-            "Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, šum staré kazety nahrané ve stodole, "
-            "kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.\n\n"
+            "Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, hluboké drnčení kvokocella nataženého ve stodole, "
+            "šum staré kazety nahrané mezi trámy, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře "
+            "a poctivá práce, za kterou se člověk nemusí stydět.\n\n"
             "Tento list tiskneme na vlastním papíře, za vlastní peníze a z vlastní vůle. "
             "Nikdo nám do něj nemluví, nikdo v něm neinzeruje prací prášky a nikdo z něj nesbírá vaše data. "
             "Přečtěte si ho, složte ho do kapsy, předejte ho dál, nebo do něj zabalte jablka ze zahrady. "
@@ -120,8 +121,25 @@ def build_issue(issue_code=None):
         ),
         "web10_manifestos": [
             {
+                "title": "O KUŘIMI, VESNICI A ABSENCI JÍ (A TICHÉM KVOKOCELLU)",
+                "origin": "Zápisník od kuřimské trati / mezi Vysočinou a fabrikou",
+                "body": (
+                    "Vyser se na pramať měst. Tahle země nikdy nestála na pražských kavárnách ani vládních palácích. "
+                    "Vždycky stála na Kuřimi, na ranních motorácích od Tišnova a Skalice, na lidech, "
+                    "co za úsvitu sjížděli k litinovým frézkám TOSu a večer se vraceli domů na záhumenek k bramborám, "
+                    "kamnům a slepicím.\n\n"
+                    "A hlavně stojí na té hluboké, prázdné absenci vesnice. Na tom, jak jsme se všichni nechali natlačit "
+                    "do panelových chodeb a digitálních pastí, ale v těle nám pořád zbyl starý pra-cit: paměť země, "
+                    "chladné bláto na botách, studna na dvoře a vůně suchého sena za stodolou.\n\n"
+                    "Když vyjdeš za fabriku do polí, slyšíš v dálce kvokat staré kvokocello — dřevní nástroj zbitý z trámů, "
+                    "staré rezonanční kobylky, rezavých drátů a litinové špony, na který hraje vítr z kopců. "
+                    "Ten tón drnčí hluboko v břiše a připomíná to jediné podstatné: vesnice sice mizí z mapy, "
+                    "ale její nepřítomnost je tak živá a hlasitá, že podle ní můžeme znova najít cestu k sobě."
+                )
+            },
+            {
                 "title": "TICHÝ POKOJ S OTEVŘENÝM OKNEM (O ČISTÉM TEXTU)",
-                "origin": "Zápisník ze Žižkova, podzim 2026",
+                "origin": "Zápisník ze starého stolu, podzim 2026",
                 "body": (
                     "Pamatujete si ještě, jaký byl internet v devadesátých letech? Nebyl to lunapark ani nákupní středisko. "
                     "Byl to tichý pokoj s otevřeným oknem. Člověk seděl v noci u stolu, na obrazovce svítil obyčejný zelený text "

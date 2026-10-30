@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6394 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6395 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -46,7 +46,7 @@ MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen 
 
 Náš konzdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, a pak ho zase zavřete a jdete se projít ven.
 
-Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, šum staré kazety nahrané ve stodole, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.
+Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, hluboké drnčení kvokocella nataženého ve stodole, šum staré kazety nahrané mezi trámy, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.
 
 Tento list tiskneme na vlastním papíře, za vlastní peníze a z vlastní vůle. Nikdo nám do něj nemluví, nikdo v něm neinzeruje prací prášky a nikdo z něj nesbírá vaše data. Přečtěte si ho, složte ho do kapsy, předejte ho dál, nebo do něj zabalte jablka ze zahrady. Život je příliš krátký na to, abychom ho prožili jako nájemníci cizích obrazovek.
 
@@ -134,8 +134,17 @@ Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hu
 ## IX. HLASY Z PODZEMNÍHO RADIOSPEKTRA (YT PODZEMÍ 2026)
 ## X. Z ARCHIVU NEVIDITELNÉHO PSA & DEVADESÁTKOVÝ UNDERGROUND
 ## XI. HLASY MALÉHO WEBU & BBS SAMIZDATU (BILINGUAL 2026)
+### O KUŘIMI, VESNICI A ABSENCI JÍ (A TICHÉM KVOKOCELLU)
+*Zápisník od kuřimské trati / mezi Vysočinou a fabrikou*
+
+Vyser se na pramať měst. Tahle země nikdy nestála na pražských kavárnách ani vládních palácích. Vždycky stála na Kuřimi, na ranních motorácích od Tišnova a Skalice, na lidech, co za úsvitu sjížděli k litinovým frézkám TOSu a večer se vraceli domů na záhumenek k bramborám, kamnům a slepicím.
+
+A hlavně stojí na té hluboké, prázdné absenci vesnice. Na tom, jak jsme se všichni nechali natlačit do panelových chodeb a digitálních pastí, ale v těle nám pořád zbyl starý pra-cit: paměť země, chladné bláto na botách, studna na dvoře a vůně suchého sena za stodolou.
+
+Když vyjdeš za fabriku do polí, slyšíš v dálce kvokat staré kvokocello — dřevní nástroj zbitý z trámů, staré rezonanční kobylky, rezavých drátů a litinové špony, na který hraje vítr z kopců. Ten tón drnčí hluboko v břiše a připomíná to jediné podstatné: vesnice sice mizí z mapy, ale její nepřítomnost je tak živá a hlasitá, že podle ní můžeme znova najít cestu k sobě.
+
 ### TICHÝ POKOJ S OTEVŘENÝM OKNEM (O ČISTÉM TEXTU)
-*Zápisník ze Žižkova, podzim 2026*
+*Zápisník ze starého stolu, podzim 2026*
 
 Pamatujete si ještě, jaký byl internet v devadesátých letech? Nebyl to lunapark ani nákupní středisko. Byl to tichý pokoj s otevřeným oknem. Člověk seděl v noci u stolu, na obrazovce svítil obyčejný zelený text a z druhé strany linky psal někdo z Austrálie nebo z Brna o tom, jakou knihu právě dočetl.
 
