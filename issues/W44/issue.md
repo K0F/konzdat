@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6369 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6375 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -266,30 +266,30 @@ Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u ma
 ### [6] Oživení vyschlého lihového fixu a čisté brýle na čtení
 Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.
 
-## XV.D.2. VAŘÍME S CIBULÍ VŠECHNY RECEPTY, KTERÉ CIBULI NEZMIŇUJÍ
-*Kulinářská náprava buržoazních kuchařek // Cibule jako ontologický základ české existence*
+## XV.D.2. VAŘME V RYTMU: RECEPTY S CIBULÍ, KTERÉ MUSÍ BEJT DOBRÝ
+*Kulinářská alchymie pro zedníky, jazzmany a noční chodce // Cibule jako skrytý génius chuti*
 
-> Oficiální kuchařské knihy sepsané ministry a měšťáckými bábovkami zbaběle zamlčují cibuli u receptů, kde je přitom naprosto nezbytná. Cibule je grunt. Cibule zahání mor, čistí krev a dává člověku sílu vydržet zimu i vládní aroganci. My tuto historickou křivdu napravujeme a vracíme cibuli tam, kam odjakživa patří.
+> Žádné nechutné schválnosti! Jídlo musí bejt kurva dobrý, jinak nemá smysl stát u plotny. Vaření je hudba: ostré ťukání nože o dubové prkénko (120 BPM allegro), syčení másla na litině (bílý šum) a pomalý kontrabas táhlého karamelizování. Všechny měšťácké kuchařky zbaběle vynechávají cibuli tam, kde je přitom tajným klíčem k dokonalosti. Když cibuli zkrotíte časem, teplem a správným rytmem, stane se z ní čisté kulinářské zlato. Tady jsou recepty, kde cibule oficiálně nemá co dělat, ale když je ochutnáte v rytmu, už nikdy nebudete vařit jinak.
 
-### 🧅 Vanilkový pudink s cibulkou na sádle
-- **Měšťácký omyl (bez cibule):** *500 ml mléka, vanilkový pudink v prášku, dvě lžíce cukru krupice.*
-- **Dělnická náprava:** Než začnete vařit mléko, osmahněte na pánvi dvě velké žluté cibule na poctivém vepřovém sádle do tmavě zlatova. Když pudink v hrnci zhoustne, vlijte horké sádlo i s křupavou cibulkou přímo do vanilkového krému a zamíchejte. Sladkost vanilinu v kombinaci s karamelizovanou cibulkou a solí vytvoří chuť, která vyléčí i těžkou depresi z nezaplaceného nájmu.
+### 🧅 Jablečno-šalotkový Tarte Tatin (Karamelový rytmus 75 BPM)
+- **Měšťácký omyl (bez cibule):** *Křehké těsto, jablka, cukr, máslo.*
+- **Dělnická náprava:** Šest podlouhlých šalotek nakrájejte na čtvrtky a pomalu opékejte na pánvi na másle s třtinovým cukrem a snítkou tymiánu přesně 12 minut (75 BPM), dokud nezesklovatí a nepustí přírodní sirup. Přidejte nakrájená kyselá jablka (Boskoop nebo Reneta). Přikryjte kruhem těsta a upečte dozlatova. Přírodní cibulové cukry se propojí s jablečným pektinem v neuvěřitelnou, máslově hlubokou karamelovou chuť. Sladko-slaný zázrak, který voní po celé pavlači.
 
-### 🧅 Jablečný závin (štrúdl) se smaženou šalotkou
-- **Měšťácký omyl (bez cibule):** *Listové těsto, nastrouhaná jablka, mletá skořice, rozinky namočené v rumu.*
-- **Dělnická náprava:** Rozinky jsou buržoazní přežitek pro lidi s čistýma rukama. Místo nich nakrájejte tři cibule na jemná půlkolečka, poduste je na másle se špetkou nového koření a vmíchejte mezi jablka. Štrúdl získá hlubokou zemitou chuť, jablka nepustí tolik vody a vůně linoucí se z trouby spolehlivě přiláká sousedy ze třetího patra pavlače.
+### 🧅 Pohankové galetky s cibulovým džemem a sýrem (120 BPM staccato)
+- **Měšťácký omyl (bez cibule):** *Suché palačinky potřené taveným sýrem.*
+- **Dělnická náprava:** Červená cibule krájená v ostrém rytmu nože (ťuk-ťuk-ťuk-ťuk). Půl kila cibule na tenká kolečka, dvě lžíce másla, lžíce medu, lžíce jablečného octa, špetka soli a drceného pepře. Dusit 25 minut na mírném plamenu do temně fialového marmeládového lesku. Do horké křupavé pohankové placky zabalte lžíci tohoto cibulového džemu a plátek zralého sýra nebo žižkovského tvarohu. Dokonalý kontrast sladkosti, kyselosti a křupavosti.
 
-### 🧅 Palačinky s jahodovou marmeládou a syrovou cibulí
-- **Měšťácký omyl (bez cibule):** *Mléko, mouka, vejce, lžička cukru, jahodová marmeláda z obchodu.*
-- **Dělnická náprava:** Upečenou horkou palačinku potřete poctivou jahodovou zavařeninou a hustě posypte jemně nasekanou syrovou červenou cibulí (odrůda Karmen). Kyselost marmelády okamžitě zkrotí ostrost allicinu, v ústech vznikne zázračný křupavý kontrast a tělo dostane dostatek síly na ranní směnu u míchačky.
+### 🧅 Hustá česnečka s cibulovým grilovaným chlebem (40 BPM largo)
+- **Měšťácký omyl (bez cibule):** *Voda z masoxu s plovoucím stroužkem česneku.*
+- **Dělnická náprava:** Základem dobré česnečky není jen česnek, ale dvě celé velké žluté cibule orestované na vepřovém sádle s drceným kmínem do tmavě oříškové barvy. Teprve pak zalijte bramborovým vývarem a utřený česnek přidejte až nakonec mimo var. Krajíc starého chleba potřete sádlem a opečte na pánvi s tenkými plátky cibule, dokud na střídce nezkřehne. Poctivé jídlo s hlubokou chutí, které postaví na nohy i polomrtvého zedníka.
 
-### 🧅 Káva „Turek ze Žižkova“ s cibulovým výluhem
-- **Měšťácký omyl (bez cibule):** *Dvě lžičky mleté Standard směsi zalité vroucí vodou ve skleničce od hořčice.*
-- **Dělnická náprava:** Do skleničky přidejte k lógru dvě sušené vnější slupky z poctivé žižkovské cibule. Káva získá temně rubínový odstín, jemnou kouřovou hořkost a ani po třech hrnkách vám nerozbuší srdce, protože cibulový quercetin zpevní cévy.
+### 🧅 Kakaový perník s konfitovanou cibulkou a čokoládou (90 BPM valčík)
+- **Měšťácký omyl (bez cibule):** *Suchá perníková buchta z krabice ze supermarketu.*
+- **Dělnická náprava:** Zní to nečekaně, ale v chuti je to naprostý triumf. Dvě cibule rozvařte doměkka s trochou jablečného moštu a švestkových povidel. Vmíchejte do těsta na perník s perníkovým kořením, žitnou moukou a hořkým kakaem. Cibule v těstě není chuťově poznat jako zelenina, ale dodá mu neuvěřitelnou šťavnatost a vláčnost, takže perník nevyschne ani po pěti dnech. Přelité 70% hořkou čokoládou chutná jako z prvotřídní vídeňské cukrárny.
 
-### 🧅 Heřmánkový čaj na spaní (s plátkem cibule)
-- **Měšťácký omyl (bez cibule):** *Sáček heřmánku z lékárny za sedmdesát korun zalitý vlažnou vodou.*
-- **Dělnická náprava:** Vhoďte do hrnku silný plátek čerstvě ukrojené cibule a lžičku lesního medu. Chutná to sice divoce, ale okamžitě to protáhne nosohltan, zažene noční můry o berním úřadu a do deseti minut spíte jako zabití.
+### 🧅 Žižkovský čaj s praženou cibulovou slupkou a mátou (60 BPM adagio)
+- **Měšťácký omyl (bez cibule):** *Vyčichlý ovocný čaj z papírového pytlíku.*
+- **Dělnická náprava:** Stará moudrost našich babiček: čisté vnější suché slupky z cibule zlehka opražte na suché pánvi (30 vteřin, dokud nerozvoní oříškově) a zalijte vroucí vodou společně s lístky máty a lžičkou lesního medu. Žádný zápach cibule: nálev získá rubínovou barvu starého koňaku, plné tělo a jemnou kouřovou linku. Balzám na hlasivky, bolavý krk a noční klid po celodenním shonu.
 
 ## XV.E. LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU
 **Platí od čtvrtka do vyprodání zásob na Hartigově a Ohradě // Ceny s DPH pro obyčejné lidi**
