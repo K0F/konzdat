@@ -88,8 +88,8 @@ def render_markdown(issue, output_path):
         md.append(f"![{ill['caption']}](../../{ill['file']})")
         md.append(f"*{ill['caption']}*\n")
 
-    # IV. LIDOVÉ NOVINY 1918 & SOCIALISTICKÝ LETÁK
-    md.append("## IV. LIDOVÉ NOVINY (1918/2026) & REVOLUČNÍ DĚLNICKÝ LETÁK")
+    # IV. ČAPKOVSKÝ FEJETON & ZÁPISNÍK Z TERÉNU
+    md.append("## IV. ČAPKOVSKÝ FEJETON & ZÁPISNÍK Z TERÉNU")
     for item in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
         md.append(f"### [{item.get('tag', '')}] {item['title']}")
         md.append(f"*Autor: {item.get('author', '')}*\n")
@@ -336,26 +336,26 @@ def render_html(issue, output_path):
         font-size: 9.5pt;
     }
     .page-border {
-        border: 2px solid #000;
-        padding: 14px;
+        border: 3px solid #000;
+        padding: 18px;
         position: relative;
         background: #fff;
-        box-shadow: 2px 2px 0px #000;
+        box-shadow: 4px 4px 0px #000;
     }
     .cross {
         position: absolute;
-        font-size: 14pt;
-        font-weight: bold;
+        font-size: 16pt;
+        font-weight: 900;
     }
-    .tl { top: 4px; left: 6px; }
-    .tr { top: 4px; right: 6px; }
-    .bl { bottom: 4px; left: 6px; }
-    .br { bottom: 4px; right: 6px; }
+    .tl { top: 4px; left: 8px; }
+    .tr { top: 4px; right: 8px; }
+    .bl { bottom: 4px; left: 8px; }
+    .br { bottom: 4px; right: 8px; }
 
     header {
-        border-bottom: 3px double #000;
+        border-bottom: 4px double #000;
         padding-bottom: 8px;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
         text-align: center;
     }
     h1 {
@@ -372,8 +372,8 @@ def render_html(issue, output_path):
         margin: 4px 0;
     }
     .masthead-bar {
-        border-top: 1px solid #000;
-        border-bottom: 1px solid #000;
+        border-top: 2px solid #000;
+        border-bottom: 2px solid #000;
         display: flex;
         justify-content: space-between;
         font-size: 8pt;
@@ -391,16 +391,19 @@ def render_html(issue, output_path):
         flex: 1;
     }
     .box {
-        border: 1px solid #000;
-        padding: 10px;
-        margin-bottom: 12px;
+        border: 2px solid #000;
+        padding: 12px;
+        margin-bottom: 14px;
         background: #fff;
+        box-shadow: 3px 3px 0px #000;
     }
     .box-invert {
         background: #000;
         color: #fff;
-        padding: 10px;
-        margin-bottom: 12px;
+        border: 2px solid #000;
+        padding: 12px;
+        margin-bottom: 14px;
+        box-shadow: 3px 3px 0px #444;
     }
     .box-invert h2, .box-invert h3, .box-invert p {
         color: #fff;
@@ -408,8 +411,8 @@ def render_html(issue, output_path):
     h2 {
         font-size: 11pt;
         text-transform: uppercase;
-        border-bottom: 1px solid #000;
-        padding-bottom: 3px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 4px;
         margin-top: 0;
         letter-spacing: 0.5px;
     }
@@ -419,12 +422,13 @@ def render_html(issue, output_path):
         margin: 8px 0 3px 0;
     }
     .quote {
-        border-left: 3px solid #000;
-        padding-left: 8px;
+        border: 2px solid #000;
+        border-left: 6px solid #000;
+        padding: 8px 12px;
         font-style: italic;
-        margin: 8px 0;
+        margin: 10px 0;
         font-size: 8.5pt;
-        background: #fbfbf9;
+        background: #f4f3ec;
     }
     .plate {
         text-align: center;
@@ -1122,6 +1126,8 @@ def render_latex(issue, output_path):
     tex.append(r"\setlength{\columnsep}{16pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
     tex.append(r"\setlength{\parskip}{4.5pt}")
+    tex.append(r"\setlength{\fboxrule}{1.5pt}")
+    tex.append(r"\setlength{\fboxsep}{5.5pt}")
     tex.append(r"\pagestyle{fancy}")
     tex.append(r"\fancyhf{}")
     tex.append(r"\renewcommand{\headrulewidth}{1.5pt}")
@@ -1206,16 +1212,19 @@ def render_latex(issue, output_path):
     # VI.B Chřtán archivu dokořán!
     cad = issue.get('chrtan_archivu_dokoran', {})
     if cad:
-        tex.append(r"\hrule height 1.5pt\vspace{3pt}")
-        tex.append(r"\textbf{\large VI.B " + latex_escape(cad.get('title', '')) + r"}\\[2pt]")
-        tex.append(r"{\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}}\\[2pt]")
-        tex.append(r"\noindent\colorbox{black}{\color{white}\scriptsize \texttt{" + latex_escape(cad.get('registry', '')) + r"}}\par\vspace{3pt}")
-        tex.append(r"{\scriptsize \textit{" + latex_escape(cad.get('context', '')) + r"}}\par\vspace{4pt}")
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(cad.get('title', '')) + r"}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        tex.append(r"{\tiny \texttt{[" + latex_escape(cad.get('registry', '')) + r"]}}\par\vspace{2pt}")
+        tex.append(r"{\scriptsize \textit{" + latex_escape(cad.get('context', '')) + r"}}\par\vspace{3pt}")
         for folio in cad.get('folios', []):
-            tex.append(r"\noindent\begin{tabular}{|p{\dimexpr\linewidth-2\tabcolsep-1.5pt}}")
-            tex.append(r"\textbf{\scriptsize " + latex_escape(folio['ref']) + r"}\\[2pt]")
-            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}")
-            tex.append(r"\end{tabular}\par\vspace{4pt}")
+            tex.append(r"\hrule height 1pt\vspace{3pt}")
+            tex.append(r"{\scriptsize \textbf{" + latex_escape(folio['ref']) + r"}}\par\vspace{2pt}")
+            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
 
     # VII. Radical Software Lunar
     tex.append(r"\hrule\vspace{3pt}")

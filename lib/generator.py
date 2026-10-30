@@ -248,45 +248,19 @@ def build_issue(issue_code=None):
                 )
             },
             {
-                "tag": "SLOUPEK ZE ŽIŽKOVA (ŘÍJEN 2026)",
-                "title": "O ZKORUMPOVANÉ VLÁDĚ, KTERÁ NEROZUMÍ GRUNTU TÉTO REPUBLIKY",
-                "author": "Z redakčního stolu na Žižkově",
+                "tag": "ZÁPISNÍK Z KUŘIMI (ŘÍJEN 2026)",
+                "title": "O RANNÍ SMĚNĚ, LITINĚ A TICHU ZA NÁDRAŽÍM",
+                "author": "Pozorovatel od trati",
                 "body": (
-                    "Sedí v čalouněných křeslech na Malé Straně, obklopeni drahými poradci a píáristy, "
-                    "a mluví jazykem, kterému nerozumí ani jejich vlastní babičky na vsi. "
-                    "Podepisují stamilionové zakázky s cizími digitálními korporacemi, klaní se před zámořskými panáky "
-                    "a domnívají se, že spravovat stát znamená rozprodat všechno cizím správcům a udělat z vlastních lidí nádeníky.\n\n"
-                    "Tato zkorumpovaná a vyprázdněná kasta vůbec, ale vůbec nerozumí gruntu této země.\n\n"
-                    "Tato republika nevznikla před 108 lety z ministerských oběžníků, ani z podplacených smluv! "
-                    "Jejím gruntem byla vždycky poctivá práce rukou a hlavy: soustružník v továrně, který uměl vzít za kus železa; "
-                    "tiskař na Malé Straně sázející olověná písmena; truhlář hoblující prkno na stůl; "
-                    "sedlák pečující o půdu s úctou k předkům; a básník píšící pravdu do šuplíku přes pět průklepáků. "
-                    "Byli to lidé, kteří si uměli poradit sami, když bylo nejhůř, a nepotřebovali k tomu razítko vrchnosti.\n\n"
-                    "Grunt republiky je v soběstačnosti, v hrdosti a v obyčejné lidské cti. "
-                    "Zkorumpovaný úředník vidí v člověku jen položku v tabulce. My mu vzkazujeme: "
-                    "naše životy nejsou na prodej a náš grunt vám nepatří. Dokud umíme vzít do ruky nářadí, "
-                    "dokud se umíme podívat sousedovi do očí a pomoct si bez ptaní, republika žije v nás — "
-                    "bez ohledu na to, jaký šašek právě sedí ve Strakově akademii."
-                )
-            },
-            {
-                "tag": "DĚLNICKÝ A DŮCHODCOVSKÝ MANIFEST ZE ŽIŽKOVSKÉ HOSPODY",
-                "title": "CHVÁLA CHUDÝCH, DŮCHODCŮ A ZEDNICKO-OPILÉ TŘÍDY",
-                "author": "Od piva U Slovanské lípy",
-                "body": (
-                    "Zatímco pražská ministerská honorace popíjí bezlaktózová sójová latté za dvě stě korun a vládní ouřadové "
-                    "si přidávají na platech z peněz ukradených důchodcům na ořezaných valorizacích, tahle republika stojí na úplně jiných lidech.\n\n"
-                    "Stojí na staré paní z pavlače, která celý život učila děti nebo tahala balíky na poště a teď v Lidlu obrací "
-                    "každou pětikorunu v dlani, aby vnoučatům koupila kousek čokolády. Stojí na zedníkovi s rukama ztvrdlýma od vápna, "
-                    "který v zimě na lešení nefňuká o syndromu vyhoření, ale míchá maltu, protože rodina musí jíst. "
-                    "Stojí na soustružníkovi, na tramvajákovi z noční směny, na chlapovi z teplárny a na starých štamgastech, "
-                    "kteří u piva a rumu vyřeší víc poctivé lidské moudrosti než celá vládní garnitura dohromady.\n\n"
-                    "Tato pracující, unavená, občas opilá, ale v jádru nekonečně čestná a odolná třída má v sobě víc důstojnosti "
-                    "než všichni bankovní ředitelé a vládní mluvčí světa. Když vám v suterénu praskne litinová stoupačka a fekálie "
-                    "stoupají k podlaze, nepřijede vám pomoct žádný ministerský náměstek ani marketingový poradce. "
-                    "Přijde chlap v monterkách s očima podlitýma po noční šichtě, zanadává na zkurvenou vládu, "
-                    "vytáhne z brašny hasák, skočí po kolena do sraček a za půl hodiny máte sucho a teplo. "
-                    "To je pravá aristokracie této země. Jim patří náš obdiv, náš konzdat a naše hluboká úcta."
+                    "Když v pět ráno vystoupíte na nádraží v Kuřimi, nepotkáte žádné ideologie ani politická hesla. "
+                    "Potkáte chladný ranní vzduch, vůni nafty z posunovacího motoráku a lidi, co v tichu jdou s kastrolem v brašně do fabriky. "
+                    "Ruce mají ztuhlé od podzimního chladu, na peróně padne pár klidných slov o tom, jestli o víkendu přijdou mrazíky "
+                    "a jak nejlíp uložit jablka ve sklepě.\n\n"
+                    "Zdejší litinové mašiny nepotřebují žádnou propagandu. Drží geometrii po celá desetiletí, "
+                    "protože ocel a lidský um nepodléhají volebním cyklům ani křiku z televize. "
+                    "Když vyjdete za fabriku směrem k polím, rozhostí se hluboké ticho. "
+                    "V tom tichu je víc poctivé pravdy než ve všech manifestech světa: země odpočívá, "
+                    "práce dává smysl a člověk má zůstat věrný svému gruntu a svým lidem."
                 )
             },
             {
