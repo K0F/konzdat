@@ -109,6 +109,17 @@ def render_markdown(issue, output_path):
         md.append(f"**{ec.get('subtitle', '')}**\n")
         md.append(f"{ec['text']}\n")
 
+    # VI.B CHŘTÁN ARCHIVU DOKOŘÁN!
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        md.append(f"## {cad.get('title', '')}")
+        md.append(f"**{cad.get('subtitle', '')}**\n")
+        md.append(f"`[{cad.get('registry', '')}]`\n")
+        md.append(f"> {cad.get('context', '')}\n")
+        for folio in cad.get('folios', []):
+            md.append(f"### {folio['ref']}\n")
+            md.append(f"{folio['text']}\n")
+
     # VII. RADICAL SOFTWARE V LUNÁRNÍM CYKLU
     md.append("## VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (SYNODICKÁ LUNACE #313)")
     for rs in issue.get('radical_software_lunar', []):
@@ -577,6 +588,21 @@ def render_html(issue, output_path):
         html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{ec['text']}</p>")
     html.append("</div>")
 
+    # VI.B Chřtán archivu dokořán!
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        html.append("<div class='box' style='border-left: 5px solid #000;'>")
+        html.append(f"<h2>{cad.get('title', '')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{cad.get('subtitle', '')}</div>")
+        html.append(f"<div style='font-size:7pt; font-family:monospace; background:#000; color:#fff; padding:2px 4px; margin:4px 0;'>[{cad.get('registry', '')}]</div>")
+        html.append(f"<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #000; padding-bottom:4px;'>{cad.get('context', '')}</p>")
+        for folio in cad.get('folios', []):
+            html.append("<div style='border-left:2px solid #000; padding-left:6px; margin:6px 0;'>")
+            html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{folio['ref']}</div>")
+            html.append(f"<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>{folio['text']}</p>")
+            html.append("</div>")
+        html.append("</div>")
+
     # VII. Radical Software Lunar
     html.append("<div class='box'>")
     html.append("<h2>VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU</h2>")
@@ -881,6 +907,18 @@ def render_ascii(issue, output_path):
         txt.append(ec['text'] + "\n")
     txt.append("-" * 78)
 
+    # VI.B CHŘTÁN ARCHIVU DOKOŘÁN!
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        txt.append(f"\n[VI.B {cad.get('title', '')}]\n")
+        txt.append(cad.get('subtitle', ''))
+        txt.append(f"REGISTRY: [{cad.get('registry', '')}]\n")
+        txt.append(cad.get('context', '') + "\n")
+        for folio in cad.get('folios', []):
+            txt.append(f"| {folio['ref']}")
+            txt.append(f"| {folio['text']}\n")
+        txt.append("-" * 78)
+
     # VII. RADICAL SOFTWARE LUNAR
     txt.append("\n[VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (LUNACE #313)]\n")
     for rs in issue.get('radical_software_lunar', []):
@@ -1164,6 +1202,20 @@ def render_latex(issue, output_path):
         tex.append(r"\textbf{" + latex_escape(ec['title']) + r"}\\")
         tex.append(r"{\scriptsize \textbf{" + latex_escape(ec.get('subtitle', '')) + r"}}\\[2pt]")
         tex.append(r"{\small " + latex_escape(ec['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+
+    # VI.B Chřtán archivu dokořán!
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        tex.append(r"\hrule height 1.5pt\vspace{3pt}")
+        tex.append(r"\textbf{\large VI.B " + latex_escape(cad.get('title', '')) + r"}\\[2pt]")
+        tex.append(r"{\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}}\\[2pt]")
+        tex.append(r"\noindent\colorbox{black}{\color{white}\scriptsize \texttt{" + latex_escape(cad.get('registry', '')) + r"}}\par\vspace{3pt}")
+        tex.append(r"{\scriptsize \textit{" + latex_escape(cad.get('context', '')) + r"}}\par\vspace{4pt}")
+        for folio in cad.get('folios', []):
+            tex.append(r"\noindent\begin{tabular}{|p{\dimexpr\linewidth-2\tabcolsep-1.5pt}}")
+            tex.append(r"\textbf{\scriptsize " + latex_escape(folio['ref']) + r"}\\[2pt]")
+            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}")
+            tex.append(r"\end{tabular}\par\vspace{4pt}")
 
     # VII. Radical Software Lunar
     tex.append(r"\hrule\vspace{3pt}")

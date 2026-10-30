@@ -339,6 +339,51 @@ def build_issue(issue_code=None):
                 )
             }
         ],
+        "chrtan_archivu_dokoran": {
+            "title": "CHŘTÁN ARCHIVU DOKOŘÁN!",
+            "subtitle": "KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)",
+            "registry": "OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21",
+            "context": (
+                "Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován "
+                "na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. "
+                "Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. "
+                "Následuje přesná textová transkripce klíčových částí bez komentáře."
+            ),
+            "folios": [
+                {
+                    "ref": "FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA",
+                    "text": (
+                        "Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. "
+                        "Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. "
+                        "Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...\n\n"
+                        "Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. "
+                        "Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. "
+                        "Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. "
+                        "Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. "
+                        "Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.\n\n"
+                        "Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. "
+                        "Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. "
+                        "Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. "
+                        "Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. "
+                        "Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc..."
+                    )
+                },
+                {
+                    "ref": "FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI",
+                    "text": (
+                        "Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. "
+                        "Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. "
+                        "Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. "
+                        "Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.\n\n"
+                        "Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. "
+                        "Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. "
+                        "Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. "
+                        "Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. "
+                        "Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi."
+                    )
+                }
+            ]
+        },
         "theatre_film_art_news": {
             "title": "KULTURNÍ ŽIVOT V PRAZE: MÍSTA, KDE SE JEŠTĚ DÝCHÁ",
             "subtitle": "Zprávy z divadel, kin, hospod a dílen tohoto týdne",
