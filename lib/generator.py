@@ -25,7 +25,7 @@ def build_issue(issue_code=None):
     
     # Každé číslo má své vlastní křestní jméno, které promýšlíme společně podle událostí týdne
     issue_names = {
-        "W44": "KLÍČ K HUSOVI, CÍL TÁBOR A CIBULOVÝ PERNÍK V KRYSTALU",
+        "W44": "ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT",
         "W45": "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH"
     }
     issue_name = issue_names.get(issue_id, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
@@ -51,31 +51,38 @@ def build_issue(issue_code=None):
             "lunar_time": "DRŽTE LUNÁRNÍ ČAS: VRHÁ SVĚTLO NA SLUNCE TAM, KDE V TU CHVÍLI NENÍ",
             "lunar_metrics": context.get("lunar_metrics", {})
         },
+        "editorial": (
+            "Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se "
+            "do neprozkoumaných vod neméně upřímného a pokrouceně jiného.\n\n"
+            "Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. "
+            "Mějte je na mysli, a ne pod postelí.\n\n"
+            "Zdravíme opatrovníky z říší jakkoli odlehlých.\n\n"
+            "— S pozdravem dušičkový editorial."
+        ),
         "perex": (
             f"PEREX ČÍSLA {issue_id}: {issue_name} [SEDM DNÍ V PODKROVÍ A DÍLNĚ — {now.strftime('%d. %m. %Y')}]:\n\n"
-            "Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých se dá dotknout rukama. "
+            "Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, "
+            "kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. "
             "Zapisujeme do kroniky naší dílny a života:\n\n"
             "• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, "
             "dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, "
             "zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. "
             "Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.\n\n"
-            "• TISK VELKÉ KRESBY KATEDRÁLY: Vytáhli jsme z archivu staré architektonické výkresy svatovítského chrámu. "
-            "Pečlivě jsme poskládali čtrnáct detailních řezů pilířů a podzemních krypt do jednoho velkého archu "
-            "a nechali tiskárnu, ať černým inkoustem pomalu vykreslí každý kámen. Když papír vylezl z mašiny, "
-            "voněl ještě teplem a barvou. Visí teď na zdi vedle kamen a připomíná, že kameníci stavěli na staletí, ne na kvartály.\n\n"
-            "• DVACET ČTYŘI MĚSÍCŮ V JEDNOM OKNĚ: Probrali jsme dvacet let nočních fotografií. Složili jsme z nich "
-            "koláž přesně podle dnešního ubývajícího Měsíce. Člověk se dívá na ten bledý srpek a uvědomí si, "
-            "že se pod ním vystřídaly vlády, zhroutily se korporace a zestárli kamarádi, ale noční světlo nad Prahou zůstává stejné.\n\n"
+            "• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím "
+            "a tvářil se, že žádná flotila neexistuje. Stačilo ve tři ráno vlézt do konfigurace Syncthingu, povolit globální relé "
+            "a přihodit dohledovaný tunel na boxC (port 22022). Odteď je telefon trvalým členem flotily, ať je zrovna na žižkovské wifině "
+            "nebo na cestách. Obrázky tečou z kapsy rovnou do tiskového archu.\n\n"
+            "• KÓTA +15,230 A ZÁPADNÍ SLOUP: V terénním zápisníku jsme našli přesný architektonický řez západního kamenného pilíře. "
+            "Žádná velká filosofie, ale čistá kamenická míra, linka a stín. Kameník tesal do pískovce a nepřemýšlel o záchraně světa, "
+            "nýbrž o tom, aby sloup držel klenbu.\n\n"
             "• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, "
             "která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; "
             "když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.\n\n"
-            "• KNIHA BRZOBOHATÉHO, NABODENÍČKA A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. "
-            "Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran knihy Karla Brzobohatého o klášteře "
-            "prošlo přes krystal skeneru do digitálního bezpečí. Klíč k Mistru Janu byl naší cestou a cíl je Tábor — "
-            "když se v rourách zadrhla stará husitská nabodeníčka a zednický PDF rejstřík, vytáhli jsme z útrob souborů "
-            "panensky čisté JPEG streamy a sešili knihu do dokonalého čtyřiadvacetimegabajtového svazku. "
-            "Vznikl nástroj 'scan-book' a trvalá dovednost 'fleet-scan' — odteď může kdokoli v podkroví i přímo u displeje "
-            "tiskárny zachránit starou knihu před zkázou pouhým listováním stran.\n\n"
+            "• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. "
+            "Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 "
+            "prošlo přes krystal skeneru do digitálního bezpečí. Když se v rourách zadrhl zednický PDF rejstřík, vytáhli jsme z útrob souborů "
+            "panensky čisté JPEG streamy a sešili knihu do dokonalého svazku. Vznikl nástroj 'scan-book' a odteď může kdokoli "
+            "zachránit starou knihu před zkázou pouhým listováním stran.\n\n"
             "• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli "
             "do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: "
             "jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato "
@@ -181,38 +188,33 @@ def build_issue(issue_code=None):
         "illustrations": [
             {
                 "id": "plate_01",
-                "file": "assets/plate_01_night_apparatus.png",
-                "caption": "OBR. 1 — Noční stůl v podkroví. Lampa, dráty, starý měřicí přístroj a ticho nad střechami Žižkova."
+                "file": "assets/plate_01_syncthing_noc.png",
+                "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno). Záběr ze synchronizované složky telefonu přes Syncthing. Kabely, stůl a klid."
             },
             {
                 "id": "plate_02",
-                "file": "assets/plate_02_sensor_chassis.png",
-                "caption": "OBR. 2 — Dřevěná krabička s přijímačem postavená na okně. Měří chlad venkovního vzduchu bez baterií ze supermarketu."
+                "file": "assets/plate_02_sloup_zapad.png",
+                "caption": "OBR. 2 — Západní sloup, kóta +15,230. Přesný architektonický řez kamene ze syncthingové složky."
             },
             {
                 "id": "plate_03",
-                "file": "assets/plate_03_field_antenna.png",
-                "caption": "OBR. 3 — Drátová anténa natažená mezi trámy na půdě. Zachycuje noční vlny a šumění dalekých bouřek."
+                "file": "assets/plate_03_krajina_aparat.png",
+                "caption": "OBR. 3 — Krajina, měřicí aparát a chladný vzduch. Skutečnost je dostatečně psychedelická sama o sobě."
             },
             {
                 "id": "plate_04",
-                "file": "assets/plate_04_substation_grid.png",
-                "caption": "OBR. 4 — Rozvodna v Karlíně. Tudy teče noční proud do tramvají a našich plotýnek na kávu."
+                "file": "assets/plate_04_nocni_svetlo.png",
+                "caption": "OBR. 4 — Noční lampa a odraz v okně. Signál prochází vzduchem a nepotřebuje žádná povolení."
             },
             {
                 "id": "plate_05",
                 "file": "assets/plate_05_brzobohaty_klaster.png",
-                "caption": "OBR. 5 — Titulní list knihy Karla Brzobohatého o klášteře. 21 stran zachráněných v noční šichtě přes skleněný krystal skeneru Brother (300 DPI True Gray dither)."
-            },
-            {
-                "id": "plate_06",
-                "file": "assets/plate_06_hus_constance_1485.png",
-                "caption": "OBR. 6 — Mistr Jan Hus v Kostnici (Diebold Schilling, Spiezer Chronik 1485). Cíl je Tábor, klíčem jsou nabodeníčka a právo na pravdu."
+                "caption": "OBR. 5 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy."
             },
             {
                 "id": "plate_07",
                 "file": "assets/plate_07_fleet_blueprint.png",
-                "caption": "OBR. 7 — Schéma flotily Observatoře v poměru zlatého řezu (φ = 1.618). Vektorový blueprint tiskové a výpočetní sítě (bazina, t520, boxC)."
+                "caption": "OBR. 6 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022)."
             }
         ],
         "observator_dispatches": {
@@ -260,7 +262,7 @@ def build_issue(issue_code=None):
                     "protože ocel a lidský um nepodléhají volebním cyklům ani křiku z televize. "
                     "Když vyjdete za fabriku směrem k polím, rozhostí se hluboké ticho. "
                     "V tom tichu je víc poctivé pravdy než ve všech manifestech světa: země odpočívá, "
-                    "práce dává smysl a člověk má zůstat věrný svému gruntu a svým lidem."
+                    "práce dává smysl a člověk má zůstat věrný svému gró a svým lidem."
                 )
             },
             {
@@ -595,7 +597,7 @@ def build_issue(issue_code=None):
                 {
                     "name": "BRAMBORY POZDNÍ KONZUMNÍ (Pytel 5 kg)",
                     "price": "49.90 Kč (9.98 Kč/kg)",
-                    "hack": "Grunt lidského života. Uvařit ve slupce, rozmačkat vidličkou, posolit a přidat lžíci sádla. Zasytí rodinu na dva dny. Slupky nevyhazovat: usušené v kamnech čistí saze z komína!"
+                    "hack": "Gró lidského života. Uvařit ve slupce, rozmačkat vidličkou, posolit a přidat lžíci sádla. Zasytí rodinu na dva dny. Slupky nevyhazovat: usušené v kamnech čistí saze z komína!"
                 },
                 {
                     "name": "TVAROH MĚKKÝ PILOS (Vanička 250 g)",
@@ -904,9 +906,9 @@ def build_issue(issue_code=None):
             "entries": [
                 {
                     "timestamp": "02:18 CET // NOČNÍ ŠICHTA",
-                    "origin": "Táborská hlídka & Podkroví Žižkov",
-                    "heading": "Telegram z krystalu: Klíč k Mistru Janu nalezen",
-                    "text": "Klíč k Janu Husovi je naše cesta, cíl je Tábor. Husitská nabodeníčka prolomila popplerovu kletbu. Krystal skeneru vydal dvacet jedna stran kláštera Karla Brzobohatého v panenském JPEG streamu. Žižkův kalich držíme vysoko nad sazečským stolem, čára byla napálena, zednický rejstřík padnul a kniha drží pohromadě bez jediného vadného bytu."
+                    "origin": "Dílna v podkroví & noční linka",
+                    "heading": "Depeše o datech: Telefon konečně mluví",
+                    "text": "Žádná velká náboženská bitva, ale prosté vítězství nad rozmary sítě. Telefon, co se na mobilních datech tvářil jako poustevník na skále, konečně přijal rodinnou dohodu. Stačilo otočit dvě relé v konfiguraci Syncthingu, nakrmit ho poctivým portem na boxC (22022) a odteď synchronizuje obrázky z kapsy rovnou do tiskového archu, ať je majitel kdekoli. Skutečnost je dostatečně psychedelická sama o sobě, netřeba k tomu vymýšlet zázraky."
                 },
                 {
                     "timestamp": "02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)",
@@ -915,10 +917,10 @@ def build_issue(issue_code=None):
                     "text": "„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“"
                 },
                 {
-                    "timestamp": "02:27 CET // NOČNÍ DEPEŠ Z TÁBORSKÉHO KRYSTALU",
-                    "origin": "Hlídka pod Vítkovem // Hussite Cyber-Transmission",
-                    "heading": "O básnické pravdě mezi věcmi (The In-Between Truth)",
-                    "text": "„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku hlubokého prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Kopírování je tvé přirozené lidské právo a povinnost — máš to dělat. Klíč k Janu Husovi je naše cesta, cíl je Tábor. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“"
+                    "timestamp": "02:27 CET // NOČNÍ NÁLEZ V ZÁPISNÍKU",
+                    "origin": "Pozorovatelna pod Vítkovem // Volná linka",
+                    "heading": "O básnické pravdě mezi věcmi a kótě +15,230",
+                    "text": "„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku klidného prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Nehonit se za žádným těžkým potemnělým gruntem, ale chytit to pravé gró věci: horký čaj, přesně změřený sloup, tichou linku a kamaráda na telefonu. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“"
                 },
                 {
                     "timestamp": "04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM",

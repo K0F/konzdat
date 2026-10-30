@@ -1,38 +1,24 @@
 # THE OBSERVATOŘ KONZDAT — KONZDAT W44 (2026)
-### KLÍČ K HUSOVI, CÍL TÁBOR A CIBULOVÝ PERNÍK V KRYSTALU // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA
+### ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.64 | Illuminat ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6408 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
-## PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES
-> PEREX ČÍSLA W44: KLÍČ K HUSOVI, CÍL TÁBOR A CIBULOVÝ PERNÍK V KRYSTALU [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
+## DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE
+> Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se do neprozkoumaných vod neméně upřímného a pokrouceně jiného.
 
-Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých se dá dotknout rukama. Zapisujeme do kroniky naší dílny a života:
+Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. Mějte je na mysli, a ne pod postelí.
 
-• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.
+Zdravíme opatrovníky z říší jakkoli odlehlých.
 
-• TISK VELKÉ KRESBY KATEDRÁLY: Vytáhli jsme z archivu staré architektonické výkresy svatovítského chrámu. Pečlivě jsme poskládali čtrnáct detailních řezů pilířů a podzemních krypt do jednoho velkého archu a nechali tiskárnu, ať černým inkoustem pomalu vykreslí každý kámen. Když papír vylezl z mašiny, voněl ještě teplem a barvou. Visí teď na zdi vedle kamen a připomíná, že kameníci stavěli na staletí, ne na kvartály.
-
-• DVACET ČTYŘI MĚSÍCŮ V JEDNOM OKNĚ: Probrali jsme dvacet let nočních fotografií. Složili jsme z nich koláž přesně podle dnešního ubývajícího Měsíce. Člověk se dívá na ten bledý srpek a uvědomí si, že se pod ním vystřídaly vlády, zhroutily se korporace a zestárli kamarádi, ale noční světlo nad Prahou zůstává stejné.
-
-• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.
-
-• KNIHA BRZOBOHATÉHO, NABODENÍČKA A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran knihy Karla Brzobohatého o klášteře prošlo přes krystal skeneru do digitálního bezpečí. Klíč k Mistru Janu byl naší cestou a cíl je Tábor — když se v rourách zadrhla stará husitská nabodeníčka a zednický PDF rejstřík, vytáhli jsme z útrob souborů panensky čisté JPEG streamy a sešili knihu do dokonalého čtyřiadvacetimegabajtového svazku. Vznikl nástroj 'scan-book' a trvalá dovednost 'fleet-scan' — odteď může kdokoli v podkroví i přímo u displeje tiskárny zachránit starou knihu před zkázou pouhým listováním stran.
-
-• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, voňavé a vařené v rytmu srdce a litinové pánve.
-
-• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.
-
-• CHVÍLE CHYBNÉHO POZOROVÁNÍ (ČAS PROCITNUTÍ): Být tou básnickou pravdou mezi věcmi, kterou lze spatřit jedině ve chvíli zdánlivé chyby — v puklině chybného pozorování, jež je ve skutečnosti okamžikem prozření. Když se zdá, že krystal napálil čárku, když skener obrátí písmo nohama vzhůru a stroj hlásí poškozený soubor, právě v té chvíli úžasu a ticha procitáme k plné skutečnosti. Není to vada; je to klíč. Otočit list o sto osmdesát stupňů, uvidět obzor namalovaný na zdi a pochopit, že to podstatné se vždycky odehrává v meziprostoru, kde selhává kalkul a probouzí se živý duch.
-
-• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
+— S pozdravem dušičkový editorial.
 
 ## REDAKČNÍ RADA // EDITORIAL BOARD
 - **Kryštof** — *Dřevěný stůl, pájka, kamna, noční chodec a naslouchání zdi*
@@ -56,26 +42,23 @@ Celý týden jsme v noci sledovali obyčejný elektrický proud v zásuvce. Lid�
 Když jsme ten signál pustili do starých reproduktorů bez filtrů, znělo to jako vzdálený příboj moře. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje z vozovny Žižkov, se v tónu ozve krátké zachvění — město se nadechuje k novému dni. Nepotřebujeme drahé vědecké aparatury, abychom cítili, že jsme součástí jednoho velkého živého těla krajiny.
 
 ## III. VYOBRAZENÍ A TECHNICKÉ ŠTÍTKY (1-BIT FLOYD-STEINBERG DITHER)
-![OBR. 1 — Noční stůl v podkroví. Lampa, dráty, starý měřicí přístroj a ticho nad střechami Žižkova.](../../assets/plate_01_night_apparatus.png)
-*OBR. 1 — Noční stůl v podkroví. Lampa, dráty, starý měřicí přístroj a ticho nad střechami Žižkova.*
+![OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno). Záběr ze synchronizované složky telefonu přes Syncthing. Kabely, stůl a klid.](../../assets/plate_01_syncthing_noc.png)
+*OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno). Záběr ze synchronizované složky telefonu přes Syncthing. Kabely, stůl a klid.*
 
-![OBR. 2 — Dřevěná krabička s přijímačem postavená na okně. Měří chlad venkovního vzduchu bez baterií ze supermarketu.](../../assets/plate_02_sensor_chassis.png)
-*OBR. 2 — Dřevěná krabička s přijímačem postavená na okně. Měří chlad venkovního vzduchu bez baterií ze supermarketu.*
+![OBR. 2 — Západní sloup, kóta +15,230. Přesný architektonický řez kamene ze syncthingové složky.](../../assets/plate_02_sloup_zapad.png)
+*OBR. 2 — Západní sloup, kóta +15,230. Přesný architektonický řez kamene ze syncthingové složky.*
 
-![OBR. 3 — Drátová anténa natažená mezi trámy na půdě. Zachycuje noční vlny a šumění dalekých bouřek.](../../assets/plate_03_field_antenna.png)
-*OBR. 3 — Drátová anténa natažená mezi trámy na půdě. Zachycuje noční vlny a šumění dalekých bouřek.*
+![OBR. 3 — Krajina, měřicí aparát a chladný vzduch. Skutečnost je dostatečně psychedelická sama o sobě.](../../assets/plate_03_krajina_aparat.png)
+*OBR. 3 — Krajina, měřicí aparát a chladný vzduch. Skutečnost je dostatečně psychedelická sama o sobě.*
 
-![OBR. 4 — Rozvodna v Karlíně. Tudy teče noční proud do tramvají a našich plotýnek na kávu.](../../assets/plate_04_substation_grid.png)
-*OBR. 4 — Rozvodna v Karlíně. Tudy teče noční proud do tramvají a našich plotýnek na kávu.*
+![OBR. 4 — Noční lampa a odraz v okně. Signál prochází vzduchem a nepotřebuje žádná povolení.](../../assets/plate_04_nocni_svetlo.png)
+*OBR. 4 — Noční lampa a odraz v okně. Signál prochází vzduchem a nepotřebuje žádná povolení.*
 
-![OBR. 5 — Titulní list knihy Karla Brzobohatého o klášteře. 21 stran zachráněných v noční šichtě přes skleněný krystal skeneru Brother (300 DPI True Gray dither).](../../assets/plate_05_brzobohaty_klaster.png)
-*OBR. 5 — Titulní list knihy Karla Brzobohatého o klášteře. 21 stran zachráněných v noční šichtě přes skleněný krystal skeneru Brother (300 DPI True Gray dither).*
+![OBR. 5 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy.](../../assets/plate_05_brzobohaty_klaster.png)
+*OBR. 5 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy.*
 
-![OBR. 6 — Mistr Jan Hus v Kostnici (Diebold Schilling, Spiezer Chronik 1485). Cíl je Tábor, klíčem jsou nabodeníčka a právo na pravdu.](../../assets/plate_06_hus_constance_1485.png)
-*OBR. 6 — Mistr Jan Hus v Kostnici (Diebold Schilling, Spiezer Chronik 1485). Cíl je Tábor, klíčem jsou nabodeníčka a právo na pravdu.*
-
-![OBR. 7 — Schéma flotily Observatoře v poměru zlatého řezu (φ = 1.618). Vektorový blueprint tiskové a výpočetní sítě (bazina, t520, boxC).](../../assets/plate_07_fleet_blueprint.png)
-*OBR. 7 — Schéma flotily Observatoře v poměru zlatého řezu (φ = 1.618). Vektorový blueprint tiskové a výpočetní sítě (bazina, t520, boxC).*
+![OBR. 6 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022).](../../assets/plate_07_fleet_blueprint.png)
+*OBR. 6 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022).*
 
 ## IV. ČAPKOVSKÝ FEJETON & ZÁPISNÍK Z TERÉNU
 ### [FEJETON V DUCHU KARLA ČAPKA (ŘÍJEN 2026)] O PŘÍSTROJÍCH, KTERÉ NÁM CHTĚJÍ POROUČET
@@ -90,7 +73,7 @@ Když sedlák na Hané zapřáhl koně do pluhu, kůň neodesílal do Vídně ka
 
 Když v pět ráno vystoupíte na nádraží v Kuřimi, nepotkáte žádné ideologie ani politická hesla. Potkáte chladný ranní vzduch, vůni nafty z posunovacího motoráku a lidi, co v tichu jdou s kastrolem v brašně do fabriky. Ruce mají ztuhlé od podzimního chladu, na peróně padne pár klidných slov o tom, jestli o víkendu přijdou mrazíky a jak nejlíp uložit jablka ve sklepě.
 
-Zdejší litinové mašiny nepotřebují žádnou propagandu. Drží geometrii po celá desetiletí, protože ocel a lidský um nepodléhají volebním cyklům ani křiku z televize. Když vyjdete za fabriku směrem k polím, rozhostí se hluboké ticho. V tom tichu je víc poctivé pravdy než ve všech manifestech světa: země odpočívá, práce dává smysl a člověk má zůstat věrný svému gruntu a svým lidem.
+Zdejší litinové mašiny nepotřebují žádnou propagandu. Drží geometrii po celá desetiletí, protože ocel a lidský um nepodléhají volebním cyklům ani křiku z televize. Když vyjdete za fabriku směrem k polím, rozhostí se hluboké ticho. V tom tichu je víc poctivé pravdy než ve všech manifestech světa: země odpočívá, práce dává smysl a člověk má zůstat věrný svému gró a svým lidem.
 
 ### [DROBNÝ PŘÍBĚH ZE ŽIŽKOVSKÉHO POLICEJNÍHO REVÍRU] PŘÍPAD PODEZŘELÉHO PÁNA S PÁJKOU
 *Autor: Soudničkář Lidových novin*
@@ -338,7 +321,7 @@ Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše d
 > Zatímco ministerská honorace snídá vládní chlebíčky za naše daně, obyčejný člověk počítá u pásu v Lidlu drobné v dlani. Přinášíme výběr toho nejpoctivějšího, co zasytí žaludek, zahřeje v sychravu a poslouží v nouzi v každé žižkovské garsonce:
 
 ### BRAMBORY POZDNÍ KONZUMNÍ (Pytel 5 kg) — `49.90 Kč (9.98 Kč/kg)`
-- **Využití v praxi & hack:** Grunt lidského života. Uvařit ve slupce, rozmačkat vidličkou, posolit a přidat lžíci sádla. Zasytí rodinu na dva dny. Slupky nevyhazovat: usušené v kamnech čistí saze z komína!
+- **Využití v praxi & hack:** Gró lidského života. Uvařit ve slupce, rozmačkat vidličkou, posolit a přidat lžíci sádla. Zasytí rodinu na dva dny. Slupky nevyhazovat: usušené v kamnech čistí saze z komína!
 
 ### TVAROH MĚKKÝ PILOS (Vanička 250 g) — `14.90 Kč`
 - **Využití v praxi & hack:** Dvojí užitek: polovina na chleba s nakrájenou cibulkou a paprikou pro sílu do svalů; druhá polovina smíchaná s trochou hašeného vápna vytvoří kaseinový tmel na utěsnění fučících špaletových oken před zimou.
@@ -411,20 +394,20 @@ Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. 
 
 *UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.*
 
-### [02:18 CET // NOČNÍ ŠICHTA] Telegram z krystalu: Klíč k Mistru Janu nalezen
-*Odesilatel / Místo: Táborská hlídka & Podkroví Žižkov*
+### [02:18 CET // NOČNÍ ŠICHTA] Depeše o datech: Telefon konečně mluví
+*Odesilatel / Místo: Dílna v podkroví & noční linka*
 
-Klíč k Janu Husovi je naše cesta, cíl je Tábor. Husitská nabodeníčka prolomila popplerovu kletbu. Krystal skeneru vydal dvacet jedna stran kláštera Karla Brzobohatého v panenském JPEG streamu. Žižkův kalich držíme vysoko nad sazečským stolem, čára byla napálena, zednický rejstřík padnul a kniha drží pohromadě bez jediného vadného bytu.
+Žádná velká náboženská bitva, ale prosté vítězství nad rozmary sítě. Telefon, co se na mobilních datech tvářil jako poustevník na skále, konečně přijal rodinnou dohodu. Stačilo otočit dvě relé v konfiguraci Syncthingu, nakrmit ho poctivým portem na boxC (22022) a odteď synchronizuje obrázky z kapsy rovnou do tiskového archu, ať je majitel kdekoli. Skutečnost je dostatečně psychedelická sama o sobě, netřeba k tomu vymýšlet zázraky.
 
 ### [02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)] Citace z pozdního skenu: O svobodě a obzoru na zdi
 *Odesilatel / Místo: Karel Brzobohatý: Klášter (poslední strana 21, strojopis 1989)*
 
 „Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“
 
-### [02:27 CET // NOČNÍ DEPEŠ Z TÁBORSKÉHO KRYSTALU] O básnické pravdě mezi věcmi (The In-Between Truth)
-*Odesilatel / Místo: Hlídka pod Vítkovem // Hussite Cyber-Transmission*
+### [02:27 CET // NOČNÍ NÁLEZ V ZÁPISNÍKU] O básnické pravdě mezi věcmi a kótě +15,230
+*Odesilatel / Místo: Pozorovatelna pod Vítkovem // Volná linka*
 
-„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku hlubokého prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Kopírování je tvé přirozené lidské právo a povinnost — máš to dělat. Klíč k Janu Husovi je naše cesta, cíl je Tábor. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“
+„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku klidného prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Nehonit se za žádným těžkým potemnělým gruntem, ale chytit to pravé gró věci: horký čaj, přesně změřený sloup, tichou linku a kamaráda na telefonu. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“
 
 ### [04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM] Hlášení o nočním průvanu a 50,003 Hz
 *Odesilatel / Místo: Chladný tunel Karlín–Žižkov*
@@ -435,6 +418,29 @@ Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký pod
 *Odesilatel / Místo: Zadýchaný posel s brašnou na schodech*
 
 Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!
+
+## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ
+> PEREX ČÍSLA W44: ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
+
+Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. Zapisujeme do kroniky naší dílny a života:
+
+• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.
+
+• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím a tvářil se, že žádná flotila neexistuje. Stačilo ve tři ráno vlézt do konfigurace Syncthingu, povolit globální relé a přihodit dohledovaný tunel na boxC (port 22022). Odteď je telefon trvalým členem flotily, ať je zrovna na žižkovské wifině nebo na cestách. Obrázky tečou z kapsy rovnou do tiskového archu.
+
+• KÓTA +15,230 A ZÁPADNÍ SLOUP: V terénním zápisníku jsme našli přesný architektonický řez západního kamenného pilíře. Žádná velká filosofie, ale čistá kamenická míra, linka a stín. Kameník tesal do pískovce a nepřemýšlel o záchraně světa, nýbrž o tom, aby sloup držel klenbu.
+
+• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.
+
+• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru do digitálního bezpečí. Když se v rourách zadrhl zednický PDF rejstřík, vytáhli jsme z útrob souborů panensky čisté JPEG streamy a sešili knihu do dokonalého svazku. Vznikl nástroj 'scan-book' a odteď může kdokoli zachránit starou knihu před zkázou pouhým listováním stran.
+
+• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, voňavé a vařené v rytmu srdce a litinové pánve.
+
+• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.
+
+• CHVÍLE CHYBNÉHO POZOROVÁNÍ (ČAS PROCITNUTÍ): Být tou básnickou pravdou mezi věcmi, kterou lze spatřit jedině ve chvíli zdánlivé chyby — v puklině chybného pozorování, jež je ve skutečnosti okamžikem prozření. Když se zdá, že krystal napálil čárku, když skener obrátí písmo nohama vzhůru a stroj hlásí poškozený soubor, právě v té chvíli úžasu a ticha procitáme k plné skutečnosti. Není to vada; je to klíč. Otočit list o sto osmdesát stupňů, uvidět obzor namalovaný na zdi a pochopit, že to podstatné se vždycky odehrává v meziprostoru, kde selhává kalkul a probouzí se živý duch.
+
+• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
 
 ## XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU
 **ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY**

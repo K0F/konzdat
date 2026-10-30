@@ -64,9 +64,9 @@ def render_markdown(issue, output_path):
     md.append("╚" + "═"*78 + "╝")
     md.append("```\n")
 
-    # PEREX
-    md.append("## PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES")
-    md.append(f"> {issue.get('perex', '')}\n")
+    # DUŠIČKOVÝ EDITORIAL
+    md.append("## DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE")
+    md.append(f"> {issue.get('editorial', '')}\n")
 
     # REDAKČNÍ RADA
     md.append("## REDAKČNÍ RADA // EDITORIAL BOARD")
@@ -301,6 +301,10 @@ def render_markdown(issue, output_path):
             md.append(f"*Odesilatel / Místo: {entry['origin']}*\n")
             md.append(f"{entry['text']}\n")
 
+    # ZÁVĚREČNÝ PEREX
+    md.append("## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ")
+    md.append(f"> {issue.get('perex', '')}\n")
+
     # XIX. KONTAKT NA REDAKCI
     rc = issue.get('redaction_contact', {})
     if rc:
@@ -322,18 +326,59 @@ def render_markdown(issue, output_path):
 
 def render_html(issue, output_path):
     css = """
+    @font-face {
+        font-family: 'GoudyBookletter';
+        src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
+    }
+    @font-face {
+        font-family: 'PosterBodoni';
+        src: url('assets/fonts/PosterBodoni.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'BodoniBT';
+        src: url('assets/fonts/BodoniBT.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'CenturySch';
+        src: url('assets/fonts/CenturySchTEE.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Regular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Italic.ttf') format('truetype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Bold.ttf') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Andron';
+        src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
+    }
     @page {
         size: A4 portrait;
         margin: 10mm;
     }
     body {
-        font-family: "IBM Plex Mono", "Courier New", Courier, monospace;
-        background-color: #f6f5ef;
+        font-family: 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', 'Century Old Style T EE', 'Charis SIL', Georgia, serif;
+        font-feature-settings: "liga" 1, "dlig" 1, "onum" 1, "kern" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        background-color: #f7f6f0;
         color: #050505;
         margin: 0;
         padding: 16px;
-        line-height: 1.35;
-        font-size: 9.5pt;
+        line-height: 1.45;
+        font-size: 10.5pt;
     }
     .page-border {
         border: 3px solid #000;
@@ -359,14 +404,16 @@ def render_html(issue, output_path):
         text-align: center;
     }
     h1 {
-        font-size: 26pt;
+        font-family: 'PosterBodoni', 'BodoniBT', 'Bauer Bodoni D EE', 'Bodoni MT', Didot, serif;
+        font-size: 32pt;
         letter-spacing: 2px;
-        margin: 4px 0;
+        margin: 6px 0;
         text-transform: uppercase;
         font-weight: 900;
     }
     .subtitle {
-        font-size: 9pt;
+        font-family: 'GoudyBookletter', 'CenturySch', serif;
+        font-size: 10.5pt;
         font-weight: bold;
         letter-spacing: 1px;
         margin: 4px 0;
@@ -396,6 +443,7 @@ def render_html(issue, output_path):
         margin-bottom: 14px;
         background: #fff;
         box-shadow: 3px 3px 0px #000;
+        position: relative;
     }
     .box-invert {
         background: #000;
@@ -404,6 +452,7 @@ def render_html(issue, output_path):
         padding: 12px;
         margin-bottom: 14px;
         box-shadow: 3px 3px 0px #444;
+        position: relative;
     }
     .box-invert h2, .box-invert h3, .box-invert p {
         color: #fff;
@@ -436,12 +485,13 @@ def render_html(issue, output_path):
         border: 1px dashed #000;
         padding: 6px;
         background: #fff;
+        position: relative;
     }
     .plate img {
         max-width: 100%;
         height: auto;
         image-rendering: pixelated;
-        filter: contrast(160%) grayscale(100%);
+        filter: contrast(140%) grayscale(100%);
     }
     .plate-caption {
         font-size: 7.5pt;
@@ -453,6 +503,7 @@ def render_html(issue, output_path):
         padding: 8px;
         margin-bottom: 10px;
         background: #fff;
+        position: relative;
     }
     .ad-header {
         display: flex;
@@ -491,9 +542,39 @@ def render_html(issue, output_path):
         justify-content: space-between;
         flex-wrap: wrap;
     }
+    #editor-bar {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        z-index: 99999;
+        background: #111;
+        color: #fff;
+        border: 2px solid #fff;
+        padding: 8px 12px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        box-shadow: 4px 4px 0px rgba(0,0,0,0.7);
+    }
+    #editor-bar button {
+        background: #fff;
+        color: #000;
+        border: 1px solid #000;
+        padding: 4px 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+    #editor-bar button:hover {
+        background: #ffeb3b;
+    }
     @media print {
         body { background: #fff; padding: 0; }
         .page-border { box-shadow: none; border-width: 1.5px; }
+        #editor-bar, .delete-block-btn { display: none !important; }
     }
     """
 
@@ -525,10 +606,10 @@ def render_html(issue, output_path):
     html.append("</div>")
     html.append("</header>")
 
-    # PEREX
-    html.append("<div class='box' style='border-width: 2px;'>")
-    html.append("<h2>PEREX // SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES</h2>")
-    html.append(f"<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>{issue.get('perex', '')}</div>")
+    # DUŠIČKOVÝ EDITORIAL
+    html.append("<div class='box' style='border: 2px solid #000; box-shadow: 3px 3px 0px #000; margin-bottom: 14px;'>")
+    html.append("<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>")
+    html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{issue.get('editorial', '')}</div>")
     html.append("</div>")
 
     # 2-column body
@@ -843,6 +924,12 @@ def render_html(issue, output_path):
     html.append("</div>") # End right column
     html.append("</div>") # End columns
 
+    # ZÁVĚREČNÝ PEREX
+    html.append("<div class='box' style='border: 3px solid #000; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>")
+    html.append("<h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>")
+    html.append(f"<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>{issue.get('perex', '')}</div>")
+    html.append("</div>")
+
     # Footer
     html.append("<footer>")
     html.append(f"<span>REDAKCE: {', '.join([e['pseudonym'] for e in issue.get('editorial_board', [])])}</span>")
@@ -851,6 +938,120 @@ def render_html(issue, output_path):
     html.append("</footer>")
 
     html.append("</div>") # End page border
+
+    # INTERACTIVE EDITOR BAR & SCRIPT (REMO SHIT BY HAND)
+    html.append("""
+    <div id="editor-bar">
+        <span style="font-weight:900; color:#ffeb3b; letter-spacing:1px;">KONZDAT EDIT:</span>
+        <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
+        <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
+        <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
+        <a href="admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
+    </div>
+
+    <script>
+    let isEditing = false;
+    function toggleEditMode() {
+        isEditing = !isEditing;
+        const page = document.querySelector('.page-border');
+        page.contentEditable = isEditing ? 'true' : 'false';
+        const btn = document.getElementById('btn-edit-toggle');
+        if (isEditing) {
+            btn.style.background = '#ffeb3b';
+            btn.style.color = '#000';
+            btn.innerText = '🔓 REŽIM ÚPRAV ZAPNUT (klikni a maž)';
+            page.style.outline = '3px dashed #e91e63';
+            showDeleteButtons();
+        } else {
+            btn.style.background = '#fff';
+            btn.style.color = '#000';
+            btn.innerText = '✏️ REŽIM ÚPRAV (Alt+E)';
+            page.style.outline = 'none';
+            removeDeleteButtons();
+        }
+    }
+
+    function showDeleteButtons() {
+        document.querySelectorAll('.box, .box-invert, .plate, .ad-card').forEach(box => {
+            if (!box.querySelector('.delete-block-btn')) {
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-block-btn';
+                delBtn.innerHTML = '✕ smazat tento blok';
+                delBtn.style.cssText = 'float:right; background:#c62828; color:#fff; border:1px solid #000; font-size:9px; padding:2px 6px; cursor:pointer; font-weight:bold; margin-bottom:4px;';
+                delBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (confirm('Smazat celý tento blok?')) {
+                        box.remove();
+                    }
+                };
+                box.insertBefore(delBtn, box.firstChild);
+            }
+        });
+    }
+
+    function removeDeleteButtons() {
+        document.querySelectorAll('.delete-block-btn').forEach(btn => btn.remove());
+    }
+
+    async function saveToServer() {
+        const status = document.getElementById('save-status');
+        status.style.color = '#ffeb3b';
+        status.innerText = 'Ukládám...';
+        
+        removeDeleteButtons();
+        const wasEditing = isEditing;
+        if (isEditing) toggleEditMode();
+
+        const fullHtml = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
+
+        if (wasEditing) toggleEditMode();
+
+        try {
+            const resp = await fetch('save.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ html: fullHtml })
+            });
+            const data = await resp.json();
+            if (data.status === 'ok') {
+                status.style.color = '#00e676';
+                status.innerText = '✅ Uloženo na disk v ' + new Date().toLocaleTimeString();
+                localStorage.setItem('konzdat_w44_html', fullHtml);
+            } else {
+                status.style.color = '#ff5252';
+                status.innerText = 'Chyba: ' + data.message;
+            }
+        } catch (err) {
+            status.style.color = '#ff9800';
+            status.innerText = 'Uloženo offline v prohlížeči';
+            localStorage.setItem('konzdat_w44_html', fullHtml);
+        }
+    }
+
+    function downloadCleanHTML() {
+        removeDeleteButtons();
+        const fullHtml = '<!DOCTYPE html>\\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'issue.html';
+        a.click();
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if ((e.altKey && e.key.toLowerCase() === 'e') || (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'e')) {
+            e.preventDefault();
+            toggleEditMode();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveToServer();
+        }
+    });
+    </script>
+    """)
+
     html.append("</body>")
     html.append("</html>")
 
@@ -871,10 +1072,10 @@ def render_ascii(issue, output_path):
     txt.append(f"  LICENCE: {mh['license']} | CENA: {mh['price']}")
     txt.append(f"  TISKÁRNA: {mh['printer']}")
     txt.append("=" * 78)
-    
-    # PEREX
-    txt.append("\n[PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES]\n")
-    txt.append(issue.get('perex', ''))
+
+    # DUŠIČKOVÝ EDITORIAL
+    txt.append("\n[DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE]\n")
+    txt.append(issue.get('editorial', ''))
     txt.append("\n" + "-" * 78)
 
     # I. MANIFEST
@@ -1096,6 +1297,11 @@ def render_ascii(issue, output_path):
         txt.append("\n" + rc.get('submission_rules', ''))
         txt.append("-" * 78)
 
+    # ZÁVĚREČNÝ PEREX
+    txt.append("\n[ZÁVĚREČNÝ PEREX: SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ]\n")
+    txt.append(issue.get('perex', ''))
+    txt.append("\n" + "=" * 78)
+
     txt.append("+" + "="*76 + "+")
     txt.append("|  UZÁVĚRKA PŘÍŠTÍHO VYDÁNÍ: PÁTEK 16:00 CET // DISTRIBUCE Z RUKY DO RUKY     |")
     txt.append("|  END OF TRANSMISSION // COPYLEFT CC0 UNIVERSAL // LOOP RESTARTS AT EPOCH   |")
@@ -1116,7 +1322,11 @@ def render_latex(issue, output_path):
     tex.append(r"\documentclass[a4paper,9pt]{article}")
     tex.append(r"\usepackage[a4paper,top=10mm,bottom=12mm,left=10mm,right=10mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
-    tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.92]")
+    tex.append(r"\setmainfont{Goudy Bookletter 1911}")
+    tex.append(r"\newfontfamily\headfont{PosterBodoni Win95BT}")
+    tex.append(r"\newfontfamily\vinohradyfont{Century Old Style T EE}")
+    tex.append(r"\newfontfamily\monofont{IBM Plex Mono}[Scale=0.90]")
+    tex.append(r"\newfontfamily\symbolfont{Andron Freefont LAT}")
     tex.append(r"\usepackage{multicol}")
     tex.append(r"\usepackage{graphicx}")
     tex.append(r"\usepackage{xcolor}")
@@ -1133,7 +1343,7 @@ def render_latex(issue, output_path):
     tex.append(r"\renewcommand{\headrulewidth}{1.5pt}")
     tex.append(r"\renewcommand{\footrulewidth}{1.5pt}")
     mh = issue['masthead']
-    tex.append(r"\fancyhead[L]{\textbf{THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
+    tex.append(r"\fancyhead[L]{\textbf{\headfont THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
     tex.append(r"\fancyhead[R]{\textbf{DEADLINE: FRI 16:00 CET | LUNA: " + latex_escape(mh.get('moonphase', '').split('|')[0].strip()) + r"}}")
     tex.append(r"\fancyfoot[L]{\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}")
     tex.append(r"\fancyfoot[R]{\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}")
@@ -1143,17 +1353,17 @@ def render_latex(issue, output_path):
     # Title Banner
     tex.append(r"\begin{center}")
     tex.append(r"\hrule height 2pt \vspace{3pt}")
-    tex.append(r"{\LARGE \textbf{" + latex_escape(issue['title']) + r" — " + latex_escape(issue['issue_code']) + r"}}\\[2pt]")
+    tex.append(r"{\LARGE \headfont \textbf{" + latex_escape(issue['title']) + r" — " + latex_escape(issue['issue_code']) + r"}}\\[3pt]")
     tex.append(r"{\small \textbf{" + latex_escape(issue['subtitle']) + r"}}\\[2pt]")
     tex.append(r"\hrule height 1pt \vspace{2pt}")
     tex.append(r"{\scriptsize \textbf{CYCLE: " + latex_escape(mh['cycle']) + r" | CENA: " + latex_escape(mh['price']) + r" | LUNA: " + latex_escape(mh.get('moonphase', '')) + r"}}\\[1pt]")
     tex.append(r"\hrule height 2pt")
     tex.append(r"\end{center}\vspace{4pt}")
 
-    # PEREX Box
-    tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{")
-    tex.append(r"\textbf{\large PEREX // SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES}\\[2pt]")
-    tex.append(r"\small " + latex_escape(issue.get('perex', '')).replace('\n', r'\par ') + r"}}")
+    # DUŠIČKOVÝ EDITORIAL Box
+    tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+    tex.append(r"\textbf{\large DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE}\\[2pt]")
+    tex.append(r"\textit{\small " + latex_escape(issue.get('editorial', '')).replace('\n', r'\par ') + r"}}}")
     tex.append(r"\vspace{6pt}")
 
     # Two columns start
@@ -1439,6 +1649,13 @@ def render_latex(issue, output_path):
         tex.append(r"}}")
 
     tex.append(r"\end{multicols}")
+
+    # ZÁVĚREČNÝ PEREX
+    tex.append(r"\vspace{6pt}\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+    tex.append(r"\textbf{\large ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ}\\[3pt]")
+    tex.append(r"\small " + latex_escape(issue.get('perex', '')).replace('\n', r'\par ') + r"}}")
+    tex.append(r"\vspace{4pt}")
+
     tex.append(r"\end{document}")
 
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
