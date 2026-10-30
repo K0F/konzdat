@@ -936,6 +936,7 @@ def build_issue(issue_code=None):
                 }
             ]
         },
+
         "redaction_contact": {
             "title": "JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU",
             "motto": "ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY",
@@ -962,6 +963,15 @@ def build_issue(issue_code=None):
             )
         }
     }
+    
+    # Automatické začlenění dokončených příspěvků ze schránky (inbox)
+    try:
+        from lib.inbox import get_finished_entries_for_issue
+        inbox_entries = get_finished_entries_for_issue(issue_id)
+        if inbox_entries:
+            issue["very_early_and_late_submissions"]["entries"].extend(inbox_entries)
+    except Exception as e:
+        pass
     
     return issue
 

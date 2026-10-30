@@ -3,26 +3,195 @@ header('Content-Type: text/html; charset=utf-8');
 
 $dir = __DIR__;
 $issue_file = $dir . '/issue.html';
+$index_file = $dir . '/index.html';
+$w44_file   = $dir . '/W44/issue.html';
+$inbox_dir  = $dir . '/inbox';
+
+if (!is_dir($inbox_dir)) {
+    @mkdir($inbox_dir, 0775, true);
+}
+
 $msg = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['action'])) {
-        if ($_POST['action'] === 'save' && isset($_POST['html_content'])) {
-            $content = $_POST['html_content'];
-            if (file_exists($issue_file)) {
-                copy($issue_file, $issue_file . '.bak');
+function sanitize_id($title) {
+    $slug = preg_replace('/[^a-zA-Z0-9]+/', '-', strtolower($title));
+    $slug = trim($slug, '-');
+    if (empty($slug)) $slug = "depeche";
+    return date("Ymd_His") . '_' . substr($slug, 0, 24);
+}
+
+function expand_draft_text($title, $raw_text, $author) {
+    $lines = array_filter(array_map('trim', explode("\n", $raw_text)));
+    if (count($lines) === 1 && mb_strlen($lines[0]) > 150) {
+        return [$title, $lines[0]];
+    }
+    $parts = [];
+    foreach ($lines as $line) {
+        $cleaned = preg_replace('/^[\-\*\•\d\.\)]\s*/u', '', $line);
+        if (!empty($cleaned)) {
+            if (!preg_match('/[\.\!\?;\…"“]$/u', $cleaned)) {
+                $cleaned .= '.';
             }
-            file_put_contents($issue_file, $content);
-            file_put_contents($dir . '/index.html', $content);
-            if (is_dir($dir . '/W44')) {
-                @file_put_contents($dir . '/W44/issue.html', $content);
-            }
-            $msg = '✅ Vydání bylo úspěšně uloženo na disk (' . strlen($content) . ' bytů).';
-        } elseif ($_POST['action'] === 'rebuild') {
-            $cmd = 'python3 /home/kof/src/konzdat/bin/samizdat build W44 2>&1';
-            $output = shell_exec($cmd);
-            $msg = '🔨 Rebuild dokončen:<br><pre style="background:#222;color:#0f0;padding:8px;font-size:11px;">' . htmlspecialchars($output) . '</pre>';
+            $parts[] = $cleaned;
         }
+    }
+    if (empty($parts)) {
+        $body = "Zápisník zaznamenal jen tichou stopu bez dalších podrobností. I v nedořečeném slovu je však někdy víc skutečnosti než v celém ranním vysílání.";
+    } else {
+        $body = implode(' ', $parts);
+    }
+    return [$title, $body];
+}
+
+function insert_into_html_file($html_file, $timestamp, $heading, $author, $text) {
+    if (!file_exists($html_file)) return false;
+    $content = file_get_contents($html_file);
+    
+    $block = "\n<!-- INBOX SUBMISSION: " . htmlspecialchars($heading) . " -->\n"
+           . "<div style='border-top:1px dotted #888; padding-top:4px; margin-top:4px;'>\n"
+           . "<div style='font-size:7pt; font-weight:bold;'>[" . htmlspecialchars($timestamp) . "] — " . htmlspecialchars($heading) . "</div>\n"
+           . "<div style='font-size:6.5pt; font-style:italic;'>Odesilatel / Místo: " . htmlspecialchars($author) . "</div>\n"
+           . "<div style='font-size:7.5pt; line-height:1.25; margin-top:2px;'>" . htmlspecialchars($text) . "</div>\n"
+           . "</div>\n";
+
+    // Pokusit se vložit do XVIII. sekce depeší
+    $pos = strpos($content, "XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY");
+    if ($pos !== false) {
+        $end_box = strpos($content, "</div>\n<div class='box'", $pos);
+        if ($end_box === false) {
+            $end_box = strpos($content, "</div>\n<!--", $pos);
+        }
+        if ($end_box !== false) {
+            $new_content = substr($content, 0, $end_box) . $block . substr($content, $end_box);
+            file_put_contents($html_file, $new_content);
+            return true;
+        }
+    }
+    
+    // Fallback: před uzavírací sloupec
+    $pos_col = strpos($content, "</div> <!-- End right column -->");
+    if ($pos_col === false) $pos_col = strpos($content, "</div><!-- End right column -->");
+    if ($pos_col !== false) {
+        $new_content = substr($content, 0, $pos_col) . "<div class='box' style='border:2px dashed #555555;'>" . $block . "</div>\n" . substr($content, $pos_col);
+        file_put_contents($html_file, $new_content);
+        return true;
+    }
+    
+    return false;
+}
+
+// Zpracování akcí
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    $action = $_POST['action'];
+    
+    // 1. ULOŽIT DRAFT NEBO INSTANTNĚ DOKONČIT
+    if ($action === 'draft_save' || $action === 'draft_instant') {
+        $title    = trim($_POST['title'] ?? '');
+        $author   = trim($_POST['author'] ?? 'Kof // Podkroví Žižkov');
+        $rubric   = trim($_POST['rubric'] ?? 'very_early_and_late_submissions');
+        $raw_text = trim($_POST['raw_text'] ?? '');
+        
+        if (empty($title)) {
+            $title = mb_substr($raw_text, 0, 30);
+            if (mb_strlen($raw_text) > 30) $title .= '...';
+        }
+        if (empty($title)) $title = "Depeše ze schránky";
+        
+        $draft_id = sanitize_id($title);
+        $file_path = $inbox_dir . '/' . $draft_id . '.json';
+        $now_str = date('Y-m-d H:i:s');
+        
+        $data = [
+            'id' => $draft_id,
+            'created_at' => $now_str,
+            'updated_at' => $now_str,
+            'title' => $title,
+            'author' => $author,
+            'rubric' => $rubric,
+            'issue' => 'W44',
+            'status' => ($action === 'draft_instant') ? 'finished' : 'pending',
+            'raw_text' => $raw_text,
+            'finished_heading' => '',
+            'finished_text' => ''
+        ];
+        
+        if ($action === 'draft_instant') {
+            list($h, $t) = expand_draft_text($title, $raw_text, $author);
+            $data['finished_heading'] = $h;
+            $data['finished_text'] = $t;
+            $ts = date('H:i') . ' CET // DEPEŠE ZE SCHRÁNKY';
+            insert_into_html_file($issue_file, $ts, $h, $author, $t);
+            insert_into_html_file($index_file, $ts, $h, $author, $t);
+            if (file_exists($w44_file)) {
+                insert_into_html_file($w44_file, $ts, $h, $author, $t);
+            }
+            $msg = "⚡ Příspěvek <strong>\"" . htmlspecialchars($title) . "\"</strong> byl okamžitě autorsky dokončen a zařazen do vydání W44!";
+        } else {
+            $msg = "📥 Koncept <strong>\"" . htmlspecialchars($title) . "\"</strong> byl bezpečně uložen do schránky (ID: <code>$draft_id</code>). Můžete jej nechat dokončit rovnou tlačítkem níže, nebo kdykoli zadat v chatu s asistentem: <code>dodělej koncept $draft_id</code>.";
+        }
+        
+        file_put_contents($file_path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+    }
+    
+    // 2. DOKONČIT EXISTUJÍCÍ KONCEPT ROVNOU
+    elseif ($action === 'draft_finish_existing' && isset($_POST['draft_id'])) {
+        $draft_id = basename($_POST['draft_id']);
+        $file_path = $inbox_dir . '/' . $draft_id . '.json';
+        if (file_exists($file_path)) {
+            $data = json_decode(file_get_contents($file_path), true);
+            list($h, $t) = expand_draft_text($data['title'], $data['raw_text'], $data['author']);
+            $data['finished_heading'] = $h;
+            $data['finished_text'] = $t;
+            $data['status'] = 'finished';
+            $data['updated_at'] = date('Y-m-d H:i:s');
+            file_put_contents($file_path, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+            
+            $ts = date('H:i') . ' CET // DEPEŠE ZE SCHRÁNKY';
+            insert_into_html_file($issue_file, $ts, $h, $data['author'], $t);
+            insert_into_html_file($index_file, $ts, $h, $data['author'], $t);
+            if (file_exists($w44_file)) {
+                insert_into_html_file($w44_file, $ts, $h, $data['author'], $t);
+            }
+            $msg = "⚡ Koncept <strong>\"" . htmlspecialchars($data['title']) . "\"</strong> byl dokončen a zařazen do čísla!";
+        }
+    }
+    
+    // 3. SMAZAT KONCEPT
+    elseif ($action === 'draft_delete' && isset($_POST['draft_id'])) {
+        $draft_id = basename($_POST['draft_id']);
+        $file_path = $inbox_dir . '/' . $draft_id . '.json';
+        if (file_exists($file_path)) {
+            @unlink($file_path);
+            $msg = "🗑 Koncept <code>$draft_id</code> byl smazán ze schránky.";
+        }
+    }
+    
+    // 4. ULOŽENÍ HTML TEXTU
+    elseif ($action === 'save' && isset($_POST['html_content'])) {
+        $content = $_POST['html_content'];
+        if (file_exists($issue_file)) copy($issue_file, $issue_file . '.bak');
+        file_put_contents($issue_file, $content);
+        file_put_contents($index_file, $content);
+        if (is_dir($dir . '/W44')) @file_put_contents($w44_file, $content);
+        $msg = '✅ Vydání bylo úspěšně uloženo na disk (' . strlen($content) . ' bytů).';
+    }
+    
+    // 5. REBUILD
+    elseif ($action === 'rebuild') {
+        $cmd = 'python3 /home/kof/src/konzdat/bin/samizdat build W44 2>&1';
+        $output = shell_exec($cmd);
+        $msg = '🔨 Rebuild dokončen:<br><pre style="background:#222;color:#0f0;padding:8px;font-size:11px;">' . htmlspecialchars($output) . '</pre>';
+    }
+}
+
+// Načtení všech draftů z inboxu
+$draft_files = glob($inbox_dir . '/*.json');
+$drafts = [];
+if ($draft_files) {
+    rsort($draft_files);
+    foreach ($draft_files as $df) {
+        $d = json_decode(file_get_contents($df), true);
+        if ($d) $drafts[] = $d;
     }
 }
 
@@ -37,85 +206,160 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
     <style>
         body {
             font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
-            background: #111;
-            color: #eee;
+            background: #dcdcdc;
+            color: #555555;
             margin: 0;
-            padding: 20px;
+            padding: 16px;
             font-size: 13px;
-            line-height: 1.5;
+            line-height: 1.45;
         }
         .header {
-            border: 3px solid #eee;
-            padding: 16px;
-            margin-bottom: 20px;
-            background: #000;
-            box-shadow: 4px 4px 0px #444;
+            border: 3px solid #555555;
+            padding: 14px;
+            margin-bottom: 16px;
+            background: #e3e3e3;
+            box-shadow: 4px 4px 0px #555555;
         }
         h1 {
-            font-size: 20px;
-            margin: 0 0 6px 0;
+            font-size: 18px;
+            margin: 0 0 4px 0;
             letter-spacing: 1px;
             text-transform: uppercase;
+            color: #555555;
         }
         .nav {
             margin-top: 10px;
             display: flex;
-            gap: 15px;
+            gap: 10px;
             flex-wrap: wrap;
         }
         .nav a, .btn {
-            color: #fff;
-            background: #222;
-            border: 1px solid #777;
+            color: #555555;
+            background: #e3e3e3;
+            border: 1px solid #555555;
             padding: 6px 12px;
             text-decoration: none;
             font-weight: bold;
             cursor: pointer;
             font-family: inherit;
+            font-size: 11px;
+            display: inline-block;
         }
         .nav a:hover, .btn:hover {
-            background: #eee;
-            color: #000;
+            background: #555555;
+            color: #e3e3e3;
         }
         .btn-green {
-            background: #2e7d32;
-            border-color: #4caf50;
+            background: #4a7c59;
+            border-color: #386145;
+            color: #fff;
+        }
+        .btn-green:hover {
+            background: #386145;
+            color: #fff;
+        }
+        .btn-yellow {
+            background: #d4a373;
+            border-color: #bc8a5f;
+            color: #000;
+        }
+        .btn-yellow:hover {
+            background: #bc8a5f;
+            color: #000;
         }
         .btn-red {
-            background: #c62828;
-            border-color: #ef5350;
+            background: #9b2226;
+            border-color: #7d1c1f;
+            color: #fff;
+        }
+        .btn-red:hover {
+            background: #7d1c1f;
+            color: #fff;
         }
         .alert {
             padding: 10px 14px;
-            background: #1b5e20;
-            border: 1px solid #4caf50;
-            margin-bottom: 20px;
+            background: #e3e3e3;
+            border-left: 5px solid #4a7c59;
+            border-right: 1px solid #555555;
+            border-top: 1px solid #555555;
+            border-bottom: 1px solid #555555;
+            margin-bottom: 16px;
+            color: #555555;
         }
         .card {
-            border: 2px solid #555;
-            padding: 16px;
-            margin-bottom: 20px;
-            background: #1a1a1a;
+            border: 2px solid #555555;
+            padding: 14px;
+            margin-bottom: 16px;
+            background: #e3e3e3;
+            box-shadow: 3px 3px 0px #555555;
         }
-        textarea {
+        .card h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555555;
+            padding-bottom: 4px;
+            margin-top: 0;
+            color: #555555;
+            letter-spacing: 0.5px;
+        }
+        .form-row {
+            margin-bottom: 10px;
+        }
+        .form-row label {
+            display: block;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 3px;
+            color: #555555;
+            text-transform: uppercase;
+        }
+        input[type="text"], select, textarea {
             width: 100%;
-            height: 500px;
-            background: #0a0a0a;
-            color: #dcdcdc;
-            border: 1px solid #444;
-            padding: 12px;
+            background: #dedede;
+            color: #555555;
+            border: 1px solid #555555;
+            padding: 8px;
             font-family: 'IBM Plex Mono', monospace;
             font-size: 12px;
-            line-height: 1.4;
             box-sizing: border-box;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            border-color: #333333;
+            outline: none;
+        }
+        textarea.raw-input {
+            height: 120px;
             resize: vertical;
+        }
+        .draft-card {
+            border: 1px solid #555555;
+            background: #dedede;
+            padding: 10px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: bold;
+            padding: 2px 6px;
+            text-transform: uppercase;
+            border: 1px solid #555555;
+        }
+        .badge-pending {
+            background: #d4a373;
+            color: #000;
+        }
+        .badge-finished {
+            background: #4a7c59;
+            color: #fff;
         }
         .iframe-container {
             width: 100%;
-            height: 650px;
-            border: 2px solid #555;
-            background: #fff;
-            margin-top: 10px;
+            height: 600px;
+            border: 1px solid #555555;
+            background: #e3e3e3;
+            margin-top: 8px;
         }
         iframe {
             width: 100%;
@@ -127,11 +371,11 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
 <body>
 
     <div class="header">
-        <h1>KONZDAT — REDAKČNÍ PULT // RUČNÍ EDITACE A PROČIŠTĚNÍ</h1>
-        <div>Systém přímé správy tiskového a webového archu. Můžete mazat balast přímo na stránce nebo v editoru níže.</div>
+        <h1>KONZDAT — REDAKČNÍ PULT // SCHRÁNKA A SPRÁVA ARCHU</h1>
+        <div>Systém pro rychlé zadání nedopsaných postřehů, okamžité i pozdější autorské dopracování a tisk do vydání.</div>
         <div class="nav">
-            <a href="issue.html" target="_blank">🌐 Otevřít webové vydání (issue.html)</a>
-            <a href="issue.pdf" target="_blank">📄 Stáhnout tiskové PDF</a>
+            <a href="issue.html" target="_blank">🌐 Webové vydání (issue.html)</a>
+            <a href="issue.pdf" target="_blank">📄 Tiskové PDF (600 DPI)</a>
             <a href="issue.txt" target="_blank">📜 Čistý text (ASCII)</a>
             <a href="issue.md" target="_blank">📝 Markdown</a>
             <a href="klaster.pdf" target="_blank">📚 Faksimile Klášter (1989)</a>
@@ -142,32 +386,137 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
         <div class="alert"><?= $msg ?></div>
     <?php endif; ?>
 
+    <!-- 1. NOVÝ PŘÍSPĚVEK (INBOX / ŠTĚRBINA U KAMEN) -->
     <div class="card">
-        <h2>1. ŽIVÝ EDITOR VYDÁNÍ (PŘÍMÝ NÁHLED A MAZÁNÍ MYŠÍ)</h2>
-        <p>V náhledu níže klikněte na <strong>[✏️ REŽIM ÚPRAV]</strong>, klikejte přímo na odstavce a mažte klávesou <em>Backspace / Delete</em>. Tlačítkem <em>[💾 ULOŽIT]</em> se změny okamžitě propíší na server.</p>
+        <h2>📭 1. ŠTĚRBINA U KAMEN // ZADAT NEDOPSANÝ PŘÍSPĚVEK NEBO DEPEŠI</h2>
+        <p style="margin: 4px 0 12px 0; font-size:12px; color:#555;">
+            Vypište si nápady, hrubé odrážky, noční postřeh nebo surovou depeši z terénu. Můžete ji buď <strong>uložit do schránky k pozdějšímu dopracování</strong> (v chatu s asistentem), nebo ji <strong>nechat rozepsat a zařadit rovnou</strong> do čísla.
+        </p>
+
+        <form method="post" action="admin.php">
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <div class="form-row" style="flex: 2; min-width: 250px;">
+                    <label>Pracovní název / Titulek:</label>
+                    <input type="text" name="title" placeholder="Např. O ranní mlze pod Vítkovem / Nález na půdě..." required>
+                </div>
+                <div class="form-row" style="flex: 1; min-width: 180px;">
+                    <label>Autor / Odesilatel:</label>
+                    <input type="text" name="author" value="Kof // Podkroví Žižkov">
+                </div>
+                <div class="form-row" style="flex: 1; min-width: 200px;">
+                    <label>Cílová rubrika:</label>
+                    <select name="rubric">
+                        <option value="very_early_and_late_submissions">XVIII. Depeše na hraně uzávěrky (výchozí)</option>
+                        <option value="lidove_noviny">IV. Fejeton v duchu Karla Čapka</option>
+                        <option value="web10_manifestos">V. Chvála starého železa & nástrojů</option>
+                        <option value="varime_s_cibuli">XI. Vaříme s cibulí & Rytmus</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <label>Surový text / nedopsané myšlenky / odrážky z terénu:</label>
+                <textarea name="raw_text" class="raw-input" placeholder="Ráno v pět byla mlha jak mlíko. Železničáři klepali do kolejnic a z komína voněly brikety. Žádná velká filosofie, jen tichý dech města..." required></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;">
+                <button type="submit" name="action" value="draft_save" class="btn btn-yellow" style="font-size:12px; padding:8px 14px;">
+                    📥 ULOŽIT DO SCHRÁNKY (DODĚLAT POZDĚJI V CHATU)
+                </button>
+                <button type="submit" name="action" value="draft_instant" class="btn btn-green" style="font-size:12px; padding:8px 14px;">
+                    ⚡ DOKONČIT ROVNOU A ZAŘADIT DO ČÍSLA W44
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 2. PŘEHLED SCHRÁNKY (ČEKAJÍCÍ A HOTOVÉ DRAFTY) -->
+    <div class="card">
+        <h2>📋 2. PŘEHLED SCHRÁNKY // INBOX (<?= count($drafts) ?> KONCEPTŮ)</h2>
+        <p style="margin: 4px 0 12px 0; font-size:11px; color:#666;">
+            💡 <strong>Jak nechat koncept dopracovat asistentem:</strong> Stačí kdykoli v chatu napsat: <code>dodělej koncept [ID]</code> (např. <em>„dodělej ten příspěvek o mlze ve stylu Čapka“</em>). Asistent si jej načte ze schránky, literárně dopracuje a zkompiluje do celého vydání včetně PDF.
+        </p>
+
+        <?php if (empty($drafts)): ?>
+            <div style="color: #777; font-style: italic; padding: 10px 0;">Schránka je prázdná. Žádné čekající ani dokončené koncepty.</div>
+        <?php else: ?>
+            <?php foreach ($drafts as $d): ?>
+                <div class="draft-card" style="border-left: 4px solid <?= ($d['status'] === 'finished') ? '#4a7c59' : '#d4a373' ?>;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px;">
+                        <div>
+                            <span class="badge <?= ($d['status'] === 'finished') ? 'badge-finished' : 'badge-pending' ?>">
+                                <?= ($d['status'] === 'finished') ? '✓ HOTOVO // ZAŘAZENO' : '⏳ ČEKÁ NA DOPRACOVÁNÍ' ?>
+                            </span>
+                            <strong style="font-size: 13px; margin-left: 6px;"><?= htmlspecialchars($d['title']) ?></strong>
+                            <span style="font-size: 11px; color: #777; margin-left: 6px;">(ID: <code><?= htmlspecialchars($d['id']) ?></code> | <?= htmlspecialchars($d['created_at']) ?>)</span>
+                        </div>
+                        <div style="display: flex; gap: 6px;">
+                            <?php if ($d['status'] !== 'finished'): ?>
+                                <form method="post" action="admin.php" style="display:inline;">
+                                    <input type="hidden" name="action" value="draft_finish_existing">
+                                    <input type="hidden" name="draft_id" value="<?= htmlspecialchars($d['id']) ?>">
+                                    <button type="submit" class="btn btn-green" style="padding: 3px 8px; font-size: 10px;">⚡ Dokončit rovnou</button>
+                                </form>
+                            <?php endif; ?>
+                            <form method="post" action="admin.php" style="display:inline;" onsubmit="return confirm('Opravdu smazat koncept <?= htmlspecialchars($d['id']) ?>?');">
+                                <input type="hidden" name="action" value="draft_delete">
+                                <input type="hidden" name="draft_id" value="<?= htmlspecialchars($d['id']) ?>">
+                                <button type="submit" class="btn btn-red" style="padding: 3px 8px; font-size: 10px;">✕ Smazat</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 11px; color: #666; margin-top: 6px;">
+                        <strong>Odesilatel:</strong> <?= htmlspecialchars($d['author']) ?> | <strong>Rubrika:</strong> <?= htmlspecialchars($d['rubric']) ?>
+                    </div>
+
+                    <div style="margin-top: 6px; background: #e3e3e3; padding: 8px; border: 1px dashed #555555; font-size: 11.5px;">
+                        <span style="color: #8a6240; font-size: 10px; font-weight: bold;">[SUROVÝ TEXT // NÁPAD]:</span><br>
+                        <?= nl2br(htmlspecialchars($d['raw_text'])) ?>
+                    </div>
+
+                    <?php if (!empty($d['finished_text'])): ?>
+                        <div style="margin-top: 6px; background: #e3e3e3; padding: 8px; border: 1px solid #4a7c59; font-size: 11.5px; color: #2e5339;">
+                            <span style="color: #386145; font-size: 10px; font-weight: bold;">[DOKONČENÉ ZNĚNÍ V ČÍSLE]:</span><br>
+                            <strong><?= htmlspecialchars($d['finished_heading']) ?></strong><br>
+                            <?= nl2br(htmlspecialchars($d['finished_text'])) ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+
+    <!-- 3. ŽIVÝ NÁHLED A RUČNÍ PROČIŠTĚNÍ -->
+    <div class="card">
+        <h2>👁 3. ŽIVÝ NÁHLED A RUČNÍ MAZÁNÍ (INLINE EDITOR)</h2>
+        <p style="margin: 4px 0 8px 0; font-size:11px; color:#555;">
+            V náhledu níže stiskněte <strong>Alt+E</strong> (nebo tlačítko <em>✏️ REŽIM ÚPRAV</em> v dolní liště), klikejte myší na libovolný text a mažte. Tlačítkem <em>[💾 ULOŽIT NA SERVER]</em> (Ctrl+S) změny propíšete na disk.
+        </p>
         <div class="iframe-container">
             <iframe src="issue.html" id="preview-frame"></iframe>
         </div>
     </div>
 
+    <!-- 4. PŘÍMÝ KÓD HTML (PRO VYŘEZÁNÍ BALASTU RUČNĚ) -->
     <div class="card">
-        <h2>2. HRUBÝ KÓD HTML (PRO RYCHLÉ VYMAZÁNÍ CELÝCH BLOKŮ)</h2>
+        <h2>📝 4. PŘÍMÝ KÓD HTML (PRO RYCHLÉ VYMAZÁNÍ CELÝCH BLOKŮ)</h2>
         <form method="post" action="admin.php">
             <input type="hidden" name="action" value="save">
-            <textarea name="html_content" id="html-textarea"><?= htmlspecialchars($current_html) ?></textarea>
-            <div style="margin-top: 12px; display: flex; gap: 12px;">
-                <button type="submit" class="btn btn-green">💾 ULOŽIT ZMĚNY NA SERVER</button>
-                <button type="button" class="btn" onclick="location.reload()">↺ OBNOVIT ZE SERVERU</button>
+            <textarea name="html_content" style="height: 350px; font-size: 11px;"><?= htmlspecialchars($current_html) ?></textarea>
+            <div style="margin-top: 8px; display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-green">💾 ULOŽIT ZMĚNY HTML NA SERVER</button>
+                <button type="button" class="btn" onclick="location.reload()">↺ OBNOVIT</button>
             </div>
         </form>
     </div>
 
+    <!-- 5. GENERÁTOR -->
     <div class="card">
-        <h2>3. GENERÁTOR A AUTOMATICKÁ PŘESTAVBA</h2>
-        <p>Pokud chcete znovu vygenerovat všechny formáty (PDF, HTML, TXT, MD) podle skriptu v <code>lib/generator.py</code>:</p>
-        <form method="post" action="admin.php" onsubmit="return confirm('Opravdu chcete znovu přegenerovat číslo? Tím se přepíší ruční úpravy v HTML.');">
+        <h2>🔨 5. PŘESTAVBA GENERÁTOREM</h2>
+        <form method="post" action="admin.php" onsubmit="return confirm('Přestavět celé číslo? Tím se znovuvygenerují texty ze zdrojových skriptů.');">
             <input type="hidden" name="action" value="rebuild">
-            <button type="submit" class="btn btn-red">🔨 ZNOVU PŘESTAVĚT CELÉ VYDÁNÍ W44</button>
+            <button type="submit" class="btn btn-red">🔨 ZNOVU PŘESTAVĚT VYDÁNÍ W44</button>
         </form>
     </div>
 

@@ -373,24 +373,25 @@ def render_html(issue, output_path):
         font-feature-settings: "liga" 1, "dlig" 1, "onum" 1, "kern" 1;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
-        background-color: #f7f6f0;
-        color: #050505;
+        background-color: #dcdcdc;
+        color: #555555;
         margin: 0;
         padding: 16px;
         line-height: 1.45;
         font-size: 10.5pt;
     }
     .page-border {
-        border: 3px solid #000;
+        border: 3px solid #555555;
         padding: 18px;
         position: relative;
-        background: #fff;
-        box-shadow: 4px 4px 0px #000;
+        background: #e3e3e3;
+        box-shadow: 4px 4px 0px #555555;
     }
     .cross {
         position: absolute;
         font-size: 16pt;
         font-weight: 900;
+        color: #555555;
     }
     .tl { top: 4px; left: 8px; }
     .tr { top: 4px; right: 8px; }
@@ -398,7 +399,7 @@ def render_html(issue, output_path):
     .br { bottom: 4px; right: 8px; }
 
     header {
-        border-bottom: 4px double #000;
+        border-bottom: 4px double #555555;
         padding-bottom: 8px;
         margin-bottom: 14px;
         text-align: center;
@@ -410,6 +411,7 @@ def render_html(issue, output_path):
         margin: 6px 0;
         text-transform: uppercase;
         font-weight: 900;
+        color: #555555;
     }
     .subtitle {
         font-family: 'GoudyBookletter', 'CenturySch', serif;
@@ -417,10 +419,11 @@ def render_html(issue, output_path):
         font-weight: bold;
         letter-spacing: 1px;
         margin: 4px 0;
+        color: #555555;
     }
     .masthead-bar {
-        border-top: 2px solid #000;
-        border-bottom: 2px solid #000;
+        border-top: 2px solid #555555;
+        border-bottom: 2px solid #555555;
         display: flex;
         justify-content: space-between;
         font-size: 8pt;
@@ -429,6 +432,7 @@ def render_html(issue, output_path):
         font-weight: bold;
         flex-wrap: wrap;
         gap: 6px;
+        color: #555555;
     }
     .columns {
         display: flex;
@@ -438,71 +442,76 @@ def render_html(issue, output_path):
         flex: 1;
     }
     .box {
-        border: 2px solid #000;
+        border: 2px solid #555555;
         padding: 12px;
         margin-bottom: 14px;
-        background: #fff;
-        box-shadow: 3px 3px 0px #000;
+        background: #e3e3e3;
+        box-shadow: 3px 3px 0px #555555;
         position: relative;
     }
     .box-invert {
-        background: #000;
-        color: #fff;
-        border: 2px solid #000;
+        background: #555555;
+        color: #e3e3e3;
+        border: 2px solid #555555;
         padding: 12px;
         margin-bottom: 14px;
-        box-shadow: 3px 3px 0px #444;
+        box-shadow: 3px 3px 0px #777777;
         position: relative;
     }
     .box-invert h2, .box-invert h3, .box-invert p {
-        color: #fff;
+        color: #e3e3e3;
     }
     h2 {
         font-size: 11pt;
         text-transform: uppercase;
-        border-bottom: 2px solid #000;
+        border-bottom: 2px solid #555555;
         padding-bottom: 4px;
         margin-top: 0;
         letter-spacing: 0.5px;
+        color: #555555;
     }
     h3 {
         font-size: 9.5pt;
         text-transform: uppercase;
         margin: 8px 0 3px 0;
+        color: #555555;
     }
     .quote {
-        border: 2px solid #000;
-        border-left: 6px solid #000;
+        border: 2px solid #555555;
+        border-left: 6px solid #555555;
         padding: 8px 12px;
         font-style: italic;
         margin: 10px 0;
         font-size: 8.5pt;
-        background: #f4f3ec;
+        background: #dedede;
+        color: #555555;
     }
     .plate {
         text-align: center;
         margin: 10px 0;
-        border: 1px dashed #000;
+        border: 1px dashed #555555;
         padding: 6px;
-        background: #fff;
+        background: #e3e3e3;
         position: relative;
     }
     .plate img {
         max-width: 100%;
         height: auto;
         image-rendering: pixelated;
-        filter: contrast(140%) grayscale(100%);
+        filter: contrast(135%) grayscale(100%);
+        opacity: 0.88;
     }
     .plate-caption {
         font-size: 7.5pt;
         margin-top: 4px;
         text-align: left;
+        color: #555555;
     }
     .ad-card {
-        border: 2px dashed #000;
+        border: 2px dashed #555555;
         padding: 8px;
         margin-bottom: 10px;
-        background: #fff;
+        background: #e3e3e3;
         position: relative;
     }
     .ad-header {
@@ -510,22 +519,25 @@ def render_html(issue, output_path):
         justify-content: space-between;
         font-weight: bold;
         font-size: 8pt;
-        border-bottom: 1px solid #000;
+        border-bottom: 1px solid #555555;
         padding-bottom: 2px;
         margin-bottom: 4px;
+        color: #555555;
     }
     .ad-price {
-        background: #000;
-        color: #fff;
+        background: #555555;
+        color: #e3e3e3;
         padding: 1px 4px;
         font-size: 7.5pt;
     }
     .ad-body {
         font-size: 8pt;
         line-height: 1.25;
+        color: #555555;
     }
     .stamp {
-        border: 2px solid #000;
+        border: 2px solid #555555;
+        color: #555555;
         display: inline-block;
         padding: 3px 8px;
         font-weight: bold;
@@ -534,34 +546,35 @@ def render_html(issue, output_path):
         text-transform: uppercase;
     }
     footer {
-        border-top: 2px solid #000;
+        border-top: 2px solid #555555;
         padding-top: 6px;
         margin-top: 14px;
         font-size: 7.5pt;
         display: flex;
         justify-content: space-between;
         flex-wrap: wrap;
+        color: #555555;
     }
     #editor-bar {
         position: fixed;
         bottom: 12px;
         right: 12px;
         z-index: 99999;
-        background: #111;
-        color: #fff;
-        border: 2px solid #fff;
+        background: #333333;
+        color: #e3e3e3;
+        border: 2px solid #e3e3e3;
         padding: 8px 12px;
         font-family: 'IBM Plex Mono', monospace;
         font-size: 11px;
         display: flex;
         gap: 8px;
         align-items: center;
-        box-shadow: 4px 4px 0px rgba(0,0,0,0.7);
+        box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
     }
     #editor-bar button {
-        background: #fff;
-        color: #000;
-        border: 1px solid #000;
+        background: #e3e3e3;
+        color: #555555;
+        border: 1px solid #555555;
         padding: 4px 8px;
         font-weight: bold;
         cursor: pointer;
@@ -570,9 +583,10 @@ def render_html(issue, output_path):
     }
     #editor-bar button:hover {
         background: #ffeb3b;
+        color: #000;
     }
     @media print {
-        body { background: #fff; padding: 0; }
+        body { background: #e3e3e3; color: #555555; padding: 0; }
         .page-border { box-shadow: none; border-width: 1.5px; }
         #editor-bar, .delete-block-btn { display: none !important; }
     }
@@ -607,7 +621,7 @@ def render_html(issue, output_path):
     html.append("</header>")
 
     # DUŠIČKOVÝ EDITORIAL
-    html.append("<div class='box' style='border: 2px solid #000; box-shadow: 3px 3px 0px #000; margin-bottom: 14px;'>")
+    html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
     html.append("<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>")
     html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{issue.get('editorial', '')}</div>")
     html.append("</div>")
@@ -676,13 +690,13 @@ def render_html(issue, output_path):
     # VI.B Chřtán archivu dokořán!
     cad = issue.get('chrtan_archivu_dokoran', {})
     if cad:
-        html.append("<div class='box' style='border-left: 5px solid #000;'>")
+        html.append("<div class='box' style='border-left: 5px solid #555555;'>")
         html.append(f"<h2>{cad.get('title', '')}</h2>")
         html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{cad.get('subtitle', '')}</div>")
-        html.append(f"<div style='font-size:7pt; font-family:monospace; background:#000; color:#fff; padding:2px 4px; margin:4px 0;'>[{cad.get('registry', '')}]</div>")
-        html.append(f"<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #000; padding-bottom:4px;'>{cad.get('context', '')}</p>")
+        html.append(f"<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[{cad.get('registry', '')}]</div>")
+        html.append(f"<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #555555; padding-bottom:4px;'>{cad.get('context', '')}</p>")
         for folio in cad.get('folios', []):
-            html.append("<div style='border-left:2px solid #000; padding-left:6px; margin:6px 0;'>")
+            html.append("<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>")
             html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{folio['ref']}</div>")
             html.append(f"<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>{folio['text']}</p>")
             html.append("</div>")
@@ -889,7 +903,7 @@ def render_html(issue, output_path):
         html.append(f"<h2>XVII. {cel.get('title', '')}</h2>")
         html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>{cel.get('subtitle', '')}</div>")
         html.append(f"<p style='font-size:7.5pt; white-space: pre-line;'>{cel.get('body', '')}</p>")
-        html.append("<h3 style='color:#fff;'>HOROSKOP KŘEMÍKOVÝCH DUŠÍ:</h3>")
+        html.append("<h3 style='color:#e3e3e3;'>HOROSKOP KŘEMÍKOVÝCH DUŠÍ:</h3>")
         for sh in cel.get('silicon_horoscope', []):
             html.append(f"<div style='font-size:7.5pt; margin-bottom:3px;'><strong>• {sh['sign']}:</strong> {sh['prophecy']}</div>")
         html.append("</div>")
@@ -897,11 +911,11 @@ def render_html(issue, output_path):
     # XVIII. Very Early and Late Submissions
     els = issue.get('very_early_and_late_submissions', {})
     if els:
-        html.append("<div class='box' style='border: 2px dashed #000; background: #fff;'>")
+        html.append("<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>")
         html.append(f"<h2>XVIII. {els.get('title', '')}</h2>")
         html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>{els.get('subtitle', '')}</div>")
-        html.append(f"<div style='font-size:7pt; font-style:italic; background:#eee; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> {els.get('motto', '')}</div>")
-        html.append(f"<div style='font-size:7pt; color:#444; margin-bottom:5px;'>{els.get('enclosure_note', '')}</div>")
+        html.append(f"<div style='font-size:7pt; font-style:italic; background:#dedede; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> {els.get('motto', '')}</div>")
+        html.append(f"<div style='font-size:7pt; color:#555555; margin-bottom:5px;'>{els.get('enclosure_note', '')}</div>")
         for entry in els.get('entries', []):
             html.append("<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>")
             html.append(f"<div style='font-size:7pt; font-weight:bold;'>[{entry['timestamp']}] — {entry['heading']}</div>")
@@ -918,14 +932,14 @@ def render_html(issue, output_path):
         html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>{rc.get('motto', '')}</div>")
         for ch in rc.get('channels', []):
             html.append(f"<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[{ch['medium']}]</strong><br><code>{ch['coordinate']}</code><br><em>{ch['protocol']}</em></div>")
-        html.append(f"<div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #000; padding-top:4px; margin-top:4px;'>{rc.get('submission_rules', '')}</div>")
+        html.append(f"<div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #555555; padding-top:4px; margin-top:4px;'>{rc.get('submission_rules', '')}</div>")
         html.append("</div>")
 
     html.append("</div>") # End right column
     html.append("</div>") # End columns
 
     # ZÁVĚREČNÝ PEREX
-    html.append("<div class='box' style='border: 3px solid #000; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>")
+    html.append("<div class='box' style='border: 3px solid #555555; box-shadow: 4px 4px 0px #555555; margin-top: 14px;'>")
     html.append("<h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>")
     html.append(f"<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>{issue.get('perex', '')}</div>")
     html.append("</div>")
@@ -1330,6 +1344,8 @@ def render_latex(issue, output_path):
     tex.append(r"\usepackage{multicol}")
     tex.append(r"\usepackage{graphicx}")
     tex.append(r"\usepackage{xcolor}")
+    tex.append(r"\definecolor{tretinas}{gray}{0.333}")
+    tex.append(r"\definecolor{devitinab}{gray}{0.889}")
     tex.append(r"\usepackage{framed}")
     tex.append(r"\usepackage{fancyhdr}")
     tex.append(r"\usepackage{titlesec}")
@@ -1343,21 +1359,23 @@ def render_latex(issue, output_path):
     tex.append(r"\renewcommand{\headrulewidth}{1.5pt}")
     tex.append(r"\renewcommand{\footrulewidth}{1.5pt}")
     mh = issue['masthead']
-    tex.append(r"\fancyhead[L]{\textbf{\headfont THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
-    tex.append(r"\fancyhead[R]{\textbf{DEADLINE: FRI 16:00 CET | LUNA: " + latex_escape(mh.get('moonphase', '').split('|')[0].strip()) + r"}}")
-    tex.append(r"\fancyfoot[L]{\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}")
-    tex.append(r"\fancyfoot[R]{\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}")
+    tex.append(r"\fancyhead[L]{\color{tretinas}\textbf{\headfont THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
+    tex.append(r"\fancyhead[R]{\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: " + latex_escape(mh.get('moonphase', '').split('|')[0].strip()) + r"}}")
+    tex.append(r"\fancyfoot[L]{\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}")
+    tex.append(r"\fancyfoot[R]{\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}")
     
     tex.append(r"\begin{document}")
+    tex.append(r"\pagecolor{devitinab}")
+    tex.append(r"\color{tretinas}")
     
     # Title Banner
     tex.append(r"\begin{center}")
-    tex.append(r"\hrule height 2pt \vspace{3pt}")
+    tex.append(r"{\color{tretinas}\hrule height 2pt \vspace{3pt}}")
     tex.append(r"{\LARGE \headfont \textbf{" + latex_escape(issue['title']) + r" — " + latex_escape(issue['issue_code']) + r"}}\\[3pt]")
     tex.append(r"{\small \textbf{" + latex_escape(issue['subtitle']) + r"}}\\[2pt]")
-    tex.append(r"\hrule height 1pt \vspace{2pt}")
+    tex.append(r"{\color{tretinas}\hrule height 1pt \vspace{2pt}}")
     tex.append(r"{\scriptsize \textbf{CYCLE: " + latex_escape(mh['cycle']) + r" | CENA: " + latex_escape(mh['price']) + r" | LUNA: " + latex_escape(mh.get('moonphase', '')) + r"}}\\[1pt]")
-    tex.append(r"\hrule height 2pt")
+    tex.append(r"{\color{tretinas}\hrule height 2pt}")
     tex.append(r"\end{center}\vspace{4pt}")
 
     # DUŠIČKOVÝ EDITORIAL Box
@@ -1370,9 +1388,9 @@ def render_latex(issue, output_path):
     tex.append(r"\begin{multicols}{2}")
 
     # I. Manifesto
-    tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{")
-    tex.append(r"\color{white}\textbf{\large I. REVOLUČNÍ TECHNO-OPTIMISMUS}\\[2pt]")
-    tex.append(r"\color{white}\small " + latex_escape(issue['manifesto']).replace('\n', r'\par ') + r"}}")
+    tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+    tex.append(r"\color{devitinab}\textbf{\large I. REVOLUČNÍ TECHNO-OPTIMISMUS}\\[2pt]")
+    tex.append(r"\color{devitinab}\small " + latex_escape(issue['manifesto']).replace('\n', r'\par ') + r"}}")
     tex.append(r"\vspace{6pt}")
 
     # II. Observator Telemetry
@@ -1449,11 +1467,11 @@ def render_latex(issue, output_path):
     # In Memoriam
     im = issue.get('in_memoriam_departures', {})
     if im:
-        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{")
-        tex.append(r"\color{white}\textbf{\large IN MEMORIAM: " + latex_escape(im.get('title', '')) + r"}\\[2pt]")
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large IN MEMORIAM: " + latex_escape(im.get('title', '')) + r"}\\[2pt]")
         for dep in im.get('departures', []):
-            tex.append(r"\color{white}\textbf{• " + latex_escape(dep['name']) + r" (" + latex_escape(dep['role']) + r")}\\[1pt]")
-            tex.append(r"\color{white}\scriptsize " + latex_escape(dep['eulogy']).replace('\n', r'\par ') + r"\par\vspace{2pt}")
+            tex.append(r"\color{devitinab}\textbf{• " + latex_escape(dep['name']) + r" (" + latex_escape(dep['role']) + r")}\\[1pt]")
+            tex.append(r"\color{devitinab}\scriptsize " + latex_escape(dep['eulogy']).replace('\n', r'\par ') + r"\par\vspace{2pt}")
         tex.append(r"}}\vspace{6pt}")
 
     # VIII. AI Hacking

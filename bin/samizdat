@@ -237,12 +237,89 @@ def cmd_weekly(args):
         
     print(f"[✓] Weekly publication cycle for {week_id} completed successfully.")
 
+def cmd_draft(args):
+    from lib.inbox import create_draft
+    title = args.title or (args.text[:30] + "..." if len(args.text) > 30 else args.text)
+    auto_finish = getattr(args, 'instant', False)
+    draft = create_draft(
+        title=title,
+        raw_text=args.text,
+        author=args.author or "Kof // Podkroví",
+        rubric=args.rubric or "very_early_and_late_submissions",
+        issue=args.issue or "W44",
+        auto_finish=auto_finish
+    )
+    if auto_finish:
+        print(f"[✓] Příspěvek '{draft['id']}' byl rovnou dokončen a připraven k tisku.")
+        print(f"    Titulek: {draft['finished_heading']}")
+        print(f"    Text: {draft['finished_text']}")
+        cmd_build(argparse.Namespace(issue=draft['issue']))
+    else:
+        print(f"[✓] Koncept uložen do schránky (inbox/{draft['id']}.json).")
+        print(f"    Stav: Čeká na dopracování (v chatu s AI nebo ručně).")
+        print(f"    Tip: Pro okamžité dopracování spusť: samizdat finish {draft['id']}")
+
+def cmd_inbox(args):
+    from lib.inbox import list_drafts
+    status_filter = None if getattr(args, 'all', False) else "pending"
+    drafts = list_drafts(status=status_filter)
+    print("=" * 68)
+    print(f"  KONZDAT // ŠTĚRBINA U KAMEN (INBOX) [{len(drafts)} konceptů]")
+    print("=" * 68)
+    if not drafts:
+        print("  Schránka je prázdná. Žádné čekající koncepty.")
+        return
+    for d in drafts:
+        status_tag = "[ČEKÁ]" if d.get('status') == 'pending' else "[HOTOVO]"
+        print(f"{status_tag} {d['id']} | {d.get('created_at', '')}")
+        print(f"       Titulek: {d.get('title')}")
+        print(f"       Autor:   {d.get('author')}")
+        raw_snippet = d.get('raw_text', '').replace('\n', ' ')
+        if len(raw_snippet) > 80:
+            raw_snippet = raw_snippet[:77] + "..."
+        print(f"       Surový text: \"{raw_snippet}\"")
+        if d.get('status') == 'finished':
+            fin_snippet = d.get('finished_text', '').replace('\n', ' ')
+            if len(fin_snippet) > 80:
+                fin_snippet = fin_snippet[:77] + "..."
+            print(f"       Dokončeno:   \"{fin_snippet}\"")
+        print("-" * 68)
+
+def cmd_finish(args):
+    from lib.inbox import finish_draft, get_draft
+    draft = get_draft(args.id)
+    if not draft:
+        print(f"[-] Koncept '{args.id}' nebyl v inboxu nalezen.")
+        return
+    updated = finish_draft(args.id, finished_heading=args.heading, finished_text=args.text)
+    print(f"[✓] Koncept '{args.id}' byl dokončen:")
+    print(f"    Titulek: {updated['finished_heading']}")
+    print(f"    Text:    {updated['finished_text']}")
+    print("[*] Přestavuji vydání...")
+    cmd_build(argparse.Namespace(issue=updated['issue']))
+
 def main():
     parser = argparse.ArgumentParser(description="Samizdat Zine CLI")
     subparsers = parser.add_subparsers(dest="subcommand", help="Subcommand to run")
     
     build_p = subparsers.add_parser("build", help="Build issue formats (MD, HTML, TXT, TEX, PDF)")
     build_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    
+    draft_p = subparsers.add_parser("draft", help="Add unfinished draft or instant contribution")
+    draft_p.add_argument("text", help="Raw notes, bullet points or rough thought")
+    draft_p.add_argument("--title", help="Working title")
+    draft_p.add_argument("--author", default="Kof // Podkroví", help="Author/Origin")
+    draft_p.add_argument("--rubric", default="very_early_and_late_submissions", help="Target rubric")
+    draft_p.add_argument("--issue", default="W44", help="Issue code (W44)")
+    draft_p.add_argument("--instant", action="store_true", help="Expand and insert immediately without waiting")
+    
+    inbox_p = subparsers.add_parser("inbox", help="List inbox drafts")
+    inbox_p.add_argument("--all", action="store_true", help="Show finished drafts as well")
+    
+    finish_p = subparsers.add_parser("finish", help="Finish draft and compile into issue")
+    finish_p.add_argument("id", help="Draft ID")
+    finish_p.add_argument("--heading", help="Final headline")
+    finish_p.add_argument("--text", help="Final expanded text (optional, auto-expands if omitted)")
     
     weekly_p = subparsers.add_parser("weekly", help="Run autonomous weekly cycle (generate, compile, print draft, mail, push to boxC)")
     weekly_p.add_argument("issue", nargs="?", default=None, help="Issue code (defaults to current week, e.g. W44)")
@@ -267,6 +344,12 @@ def main():
     args = parser.parse_args()
     if args.subcommand == "build":
         cmd_build(args)
+    elif args.subcommand == "draft":
+        cmd_draft(args)
+    elif args.subcommand == "inbox":
+        cmd_inbox(args)
+    elif args.subcommand == "finish":
+        cmd_finish(args)
     elif args.subcommand == "weekly":
         cmd_weekly(args)
     elif args.subcommand == "view":
