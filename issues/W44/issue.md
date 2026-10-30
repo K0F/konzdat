@@ -1,18 +1,18 @@
-# THE OBSERVATOŘ — THE OBSERVATOŘ W44 (2026)
-### KRONIKA ŽIVÉHO ČASU, VOLNÝCH NÁSTROJŮ A LIDSKÉHO DÍLA // ACCESS TO SIMPLE LIFE
+# THE OBSERVATOŘ KONZDAT — KONZDAT W44 (2026)
+### KLÍČ K HUSOVI, CÍL TÁBOR A CIBULOVÝ PERNÍK V KRYSTALU // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║  THE OBSERVATOŘ SAMIZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                      ║
+║  THE OBSERVATOŘ KONZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6375 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6393 | Illumin ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
 ## PEREX: SEDMIDENNÍ BILANCE FLOTILY A DENÍKU DNES
-> PEREX ČÍSLA W44 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
+> PEREX ČÍSLA W44: KLÍČ K HUSOVI, CÍL TÁBOR A CIBULOVÝ PERNÍK V KRYSTALU [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
 
 Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých se dá dotknout rukama. Zapisujeme do kroniky naší dílny a života:
 
@@ -24,7 +24,13 @@ Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých 
 
 • HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.
 
-• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento samizdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
+• KNIHA BRZOBOHATÉHO, NABODENÍČKA A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran knihy Karla Brzobohatého o klášteře prošlo přes krystal skeneru do digitálního bezpečí. Klíč k Mistru Janu byl naší cestou a cíl je Tábor — když se v rourách zadrhla stará husitská nabodeníčka a zednický PDF rejstřík, vytáhli jsme z útrob souborů panensky čisté JPEG streamy a sešili knihu do dokonalého čtyřiadvacetimegabajtového svazku. Vznikl nástroj 'scan-book' a trvalá dovednost 'fleet-scan' — odteď může kdokoli v podkroví i přímo u displeje tiskárny zachránit starou knihu před zkázou pouhým listováním stran.
+
+• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, voňavé a vařené v rytmu srdce a litinové pánve.
+
+• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.
+
+• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
 
 ## REDAKČNÍ RADA // EDITORIAL BOARD
 - **Kryštof** — *Dřevěný stůl, pájka, kamna, noční chodec a naslouchání zdi*
@@ -36,7 +42,7 @@ Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých 
 ## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS
 MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.
 
-Náš samizdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, a pak ho zase zavřete a jdete se projít ven.
+Náš konzdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, a pak ho zase zavřete a jdete se projít ven.
 
 Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, šum staré kazety nahrané ve stodole, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.
 
@@ -59,6 +65,15 @@ Když jsme ten signál pustili do starých reproduktorů bez filtrů, znělo to 
 
 ![OBR. 4 — Rozvodna v Karlíně. Tudy teče noční proud do tramvají a našich plotýnek na kávu.](../../assets/plate_04_substation_grid.png)
 *OBR. 4 — Rozvodna v Karlíně. Tudy teče noční proud do tramvají a našich plotýnek na kávu.*
+
+![OBR. 5 — Titulní list knihy Karla Brzobohatého o klášteře. 21 stran zachráněných v noční šichtě přes skleněný krystal skeneru Brother (300 DPI True Gray dither).](../../assets/plate_05_brzobohaty_klaster.png)
+*OBR. 5 — Titulní list knihy Karla Brzobohatého o klášteře. 21 stran zachráněných v noční šichtě přes skleněný krystal skeneru Brother (300 DPI True Gray dither).*
+
+![OBR. 6 — Mistr Jan Hus v Kostnici (Diebold Schilling, Spiezer Chronik 1485). Cíl je Tábor, klíčem jsou nabodeníčka a právo na pravdu.](../../assets/plate_06_hus_constance_1485.png)
+*OBR. 6 — Mistr Jan Hus v Kostnici (Diebold Schilling, Spiezer Chronik 1485). Cíl je Tábor, klíčem jsou nabodeníčka a právo na pravdu.*
+
+![OBR. 7 — Schéma flotily Observatoře v poměru zlatého řezu (φ = 1.618). Vektorový blueprint tiskové a výpočetní sítě (bazina, t520, boxC).](../../assets/plate_07_fleet_blueprint.png)
+*OBR. 7 — Schéma flotily Observatoře v poměru zlatého řezu (φ = 1.618). Vektorový blueprint tiskové a výpočetní sítě (bazina, t520, boxC).*
 
 ## IV. LIDOVÉ NOVINY (1918/2026) & REVOLUČNÍ DĚLNICKÝ LETÁK
 ### [FEJETON V DUCHU KARLA ČAPKA (ŘÍJEN 2026)] O PŘÍSTROJÍCH, KTERÉ NÁM CHTĚJÍ POROUČET
@@ -86,7 +101,7 @@ Zatímco pražská ministerská honorace popíjí bezlaktózová sójová latté
 
 Stojí na staré paní z pavlače, která celý život učila děti nebo tahala balíky na poště a teď v Lidlu obrací každou pětikorunu v dlani, aby vnoučatům koupila kousek čokolády. Stojí na zedníkovi s rukama ztvrdlýma od vápna, který v zimě na lešení nefňuká o syndromu vyhoření, ale míchá maltu, protože rodina musí jíst. Stojí na soustružníkovi, na tramvajákovi z noční směny, na chlapovi z teplárny a na starých štamgastech, kteří u piva a rumu vyřeší víc poctivé lidské moudrosti než celá vládní garnitura dohromady.
 
-Tato pracující, unavená, občas opilá, ale v jádru nekonečně čestná a odolná třída má v sobě víc důstojnosti než všichni bankovní ředitelé a vládní mluvčí světa. Když vám v suterénu praskne litinová stoupačka a fekálie stoupají k podlaze, nepřijede vám pomoct žádný ministerský náměstek ani marketingový poradce. Přijde chlap v monterkách s očima podlitýma po noční šichtě, zanadává na zkurvenou vládu, vytáhne z brašny hasák, skočí po kolena do sraček a za půl hodiny máte sucho a teplo. To je pravá aristokracie této země. Jim patří náš obdiv, náš samizdat a naše hluboká úcta.
+Tato pracující, unavená, občas opilá, ale v jádru nekonečně čestná a odolná třída má v sobě víc důstojnosti než všichni bankovní ředitelé a vládní mluvčí světa. Když vám v suterénu praskne litinová stoupačka a fekálie stoupají k podlaze, nepřijede vám pomoct žádný ministerský náměstek ani marketingový poradce. Přijde chlap v monterkách s očima podlitýma po noční šichtě, zanadává na zkurvenou vládu, vytáhne z brašny hasák, skočí po kolena do sraček a za půl hodiny máte sucho a teplo. To je pravá aristokracie této země. Jim patří náš obdiv, náš konzdat a naše hluboká úcta.
 
 ### [DROBNÝ PŘÍBĚH ZE ŽIŽKOVSKÉHO POLICEJNÍHO REVÍRU] PŘÍPAD PODEZŘELÉHO PÁNA S PÁJKOU
 *Autor: Soudničkář Lidových novin*
@@ -130,6 +145,13 @@ Dnešní síť je plná blikajících pastí na lidskou pozornost. Člověk si c
 Říkají nám, že náš pět let starý laptop je zastaralý a patří do šrotu. Proč? Text procesoru je úplně jedno, jestli ho počítá čip z roku 2011 nebo z letoška. Písmeno 'A' má v paměti pořád stejnou váhu jednoho bytu. 
 
 Když starý ThinkPad zbavíte zbytečných moderních programů, které vás jen špehují, zjistíte, že běží tiše, rychle a spolehlivě. Jeho klávesnice je příjemnější než jakýkoliv nový tenký zmetek. Největší ekologický i lidský čin dneška je nevyměnit věc, která ještě funguje. Vyleštit víko, dotáhnout panty, vyměnit pastu a pracovat dál.
+
+### KOPÍROVÁNÍ JE TVÉ PŘIROZENÉ PRÁVO (COPY IS YOUR RIGHT TO COPY)
+*Radikální kopírovací manifest / Žižkov 2026*
+
+Kopírování není krádež. Kopírování je tvé základní lidské právo a povinnost: máš to dělat. Když najdeš knihu, kterou čas odsuzuje k zapomnění, polož ji na sklo a otoč stranu. Když uslyšíš píseň, která tě zahřeje u srdce, nahraj ji na kazetu pro kamaráda. Když vyseješ starou odrůdu rajčat, seber semínka a rozdej je sousedům.
+
+Monopol na rozmnožování myšlenek, který si uzurpovaly korporátní platformy a licenční správci, je proti přírodě. Pravda a lidské dílo patří těm, kdo z nich žijí a předávají je dál. Vezmi 'copyright' jako své doslovné právo kopírovat — copy is your right to copy. Rozmnožuj, tiskněte, posílejte po kapsách kabátů a držte oheň.
 
 ## XII. KULTURNÍ ŽIVOT V PRAZE: MÍSTA, KDE SE JEŠTĚ DÝCHÁ
 **Zprávy z divadel, kin, hospod a dílen tohoto týdne**
@@ -345,9 +367,11 @@ Máme na zahrádce pět silných odkopků staré sladké odrůdy černého rybí
 Starší soused z činžáku rád pomůže seřídit starý šlapací šicí stroj, vyčistit zanesený chapač a namazat převody kostním olejem. Tyhle stroje přežijí všechno, jen potřebují trochu péče a čistý hadřík.
 
 ## XVII. TICHÝ NOČNÍ EPILOG // AŽ SVĚT ZHASNE
-**O hvězdách nad střechami a o tom, co po nás zůstane**
+**Držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to**
 
 Když člověk v noci vyjde na pavlač nebo otevře okno do dvora, vidí tmu a ticho. Hvězdy nad Prahou nesvítí kvůli nám. Svítily tu dávno předtím, než na kopci stál Vyšehrad, a budou svítit, až se rozpadnou všechny servery světa a z našich domů zbude jen prach.
+
+Držte lunární čas. Měsíc v noci vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to. To bledé stříbrné světlo na střechách Žižkova není žádný chladný přízrak, je to čisté sluneční záření, které se odrazilo od kamene a vrací se k nám oklikou přes tmu. Když všichni spí a den je pryč, lunární čas tiše dosvědčuje, že oheň nezhasnul, jen čeká za obzorem.
 
 A přesto má každý náš den, každé laskavé slovo, každý opravený plot a každý vytištěný papír nekonečnou cenu. Svět se neskládá z korporátních zisků ani z digitálních záznamů. Skládá se z lidských setkání, z teplého čaje v dlaních a ze svobody říct: 'Já patřím sobě a svým blízkým.'
 
@@ -358,7 +382,34 @@ Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. 
 - **Člověk sedící u stolu**: Vypněte obrazovku aspoň hodinu před spaním. Uvařte si heřmánkový čaj, otevřete starou knihu a uvidíte, jak se vám vrátí klid.
 - **Noční chodec**: Projděte se po ztichlých uličkách kolem Olšan nebo podél dráhy. Noční město má svou vlastní tichou moudrost pro každého, kdo umí mlčet.
 
-## XVIII. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU
+## XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY // DEPEŠE NA HRANĚ UZÁVĚRKY
+**Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chodce těsně před páteční 16:00**
+
+> *HLAVU VZHŮRU, NIKÝM SE NESOUDIT, MILOVAT SAMOTNÝ ŽIVOT A JÍT DÁL.*
+
+*UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.*
+
+### [02:18 CET // NOČNÍ ŠICHTA] Telegram z krystalu: Klíč k Mistru Janu nalezen
+*Odesilatel / Místo: Táborská hlídka & Podkroví Žižkov*
+
+Klíč k Janu Husovi je naše cesta, cíl je Tábor. Husitská nabodeníčka prolomila popplerovu kletbu. Krystal skeneru vydal dvacet jedna stran kláštera Karla Brzobohatého v panenském JPEG streamu. Žižkův kalich držíme vysoko nad sazečským stolem, čára byla napálena, zednický rejstřík padnul a kniha drží pohromadě bez jediného vadného bytu.
+
+### [02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)] Citace z pozdního skenu: O svobodě a obzoru na zdi
+*Odesilatel / Místo: Karel Brzobohatý: Klášter (poslední strana 21, strojopis 1989)*
+
+„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“
+
+### [04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM] Hlášení o nočním průvanu a 50,003 Hz
+*Odesilatel / Místo: Chladný tunel Karlín–Žižkov*
+
+Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký podzimní chlad. Šalotky na ranní Tarte Tatin jsou oloupané, litina připravená na plotně. Kdo vstává dřív než v pět, ať si uvaří horký čaj z cibulových slupek, neposlouchá poplašné zprávy a sleduje první noční tramvaj číslo devět.
+
+### [15:55 CET // PĚT MINUT PŘED GILOTINOU] Poslední varování k cibulovému perníku
+*Odesilatel / Místo: Zadýchaný posel s brašnou na schodech*
+
+Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!
+
+## XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU
 **ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY**
 
 ### POŠTOVNÍ SCHRÁNKA A DVEŘE
@@ -367,7 +418,7 @@ Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. 
 
 ### DOPIS PO PŘÁTELÍCH
 - **Souřadnice:** `Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce`
-- **Protokol:** Zanechte lístek u barmana s nápisem 'Pro samizdat Observatoř'. Jednou za týden schránku vybíráme.
+- **Protokol:** Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.
 
 ### ELEKTRONICKÁ POŠTA
 - **Souřadnice:** `krystof.pesek@gmail.com`

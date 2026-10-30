@@ -56,7 +56,7 @@ def render_markdown(issue, output_path):
     mh = issue['masthead']
     md.append("```")
     md.append("╔" + "═"*78 + "╗")
-    md.append(f"║  THE OBSERVATOŘ SAMIZDAT // ISSUE {issue['issue_id']} // ENCLOSED 7-DAY CYCLE" + " "*(78 - 56) + "║")
+    md.append(f"║  THE OBSERVATOŘ KONZDAT // ISSUE {issue['issue_id']} // ENCLOSED 7-DAY CYCLE" + " "*(78 - 55) + "║")
     md.append(f"║  UZÁVĚRKA: {mh['deadline'][:64]}" + " "*(78 - len(f"║  UZÁVĚRKA: {mh['deadline'][:64]}")) + "║")
     md.append(f"║  LUNÁRNÍ FÁZE: {mh.get('moonphase', '')[:60]}" + " "*(78 - len(f"║  LUNÁRNÍ FÁZE: {mh.get('moonphase', '')[:60]}")) + "║")
     md.append(f"║  LICENCE: {mh['license'][:64]}" + " "*(78 - len(f"║  LICENCE: {mh['license'][:64]}")) + "║")
@@ -278,10 +278,22 @@ def render_markdown(issue, output_path):
             md.append(f"- **{sh['sign']}**: {sh['prophecy']}")
         md.append("")
 
-    # XVIII. KONTAKT NA REDAKCI
+    # XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY
+    els = issue.get('very_early_and_late_submissions', {})
+    if els:
+        md.append(f"## XVIII. {els.get('title', '')}")
+        md.append(f"**{els.get('subtitle', '')}**\n")
+        md.append(f"> *{els.get('motto', '')}*\n")
+        md.append(f"*{els.get('enclosure_note', '')}*\n")
+        for entry in els.get('entries', []):
+            md.append(f"### [{entry['timestamp']}] {entry['heading']}")
+            md.append(f"*Odesilatel / Místo: {entry['origin']}*\n")
+            md.append(f"{entry['text']}\n")
+
+    # XIX. KONTAKT NA REDAKCI
     rc = issue.get('redaction_contact', {})
     if rc:
-        md.append(f"## XVIII. {rc.get('title', 'KONTAKT NA REDAKCI')}")
+        md.append(f"## XIX. {rc.get('title', 'KONTAKT NA REDAKCI')}")
         md.append(f"**{rc.get('motto', '')}**\n")
         for ch in rc.get('channels', []):
             md.append(f"### {ch['medium']}")
@@ -486,7 +498,7 @@ def render_html(issue, output_path):
     # Header
     mh = issue['masthead']
     html.append("<header>")
-    html.append(f"<div class='stamp'>OFFLINE-FIRST SAMIZDAT // ISSUE {issue['issue_id']} (2026) // COPYLEFT CC0</div>")
+    html.append(f"<div class='stamp'>OFFLINE-FIRST KONZDAT // ISSUE {issue['issue_id']} (2026) // COPYLEFT CC0</div>")
     html.append(f"<h1>{issue['title']}</h1>")
     html.append(f"<div class='subtitle'>{issue['subtitle']}</div>")
     html.append("<div class='masthead-bar'>")
@@ -771,11 +783,27 @@ def render_html(issue, output_path):
             html.append(f"<div style='font-size:7.5pt; margin-bottom:3px;'><strong>• {sh['sign']}:</strong> {sh['prophecy']}</div>")
         html.append("</div>")
 
-    # XVIII. Redaction Contact
+    # XVIII. Very Early and Late Submissions
+    els = issue.get('very_early_and_late_submissions', {})
+    if els:
+        html.append("<div class='box' style='border: 2px dashed #000; background: #fff;'>")
+        html.append(f"<h2>XVIII. {els.get('title', '')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>{els.get('subtitle', '')}</div>")
+        html.append(f"<div style='font-size:7pt; font-style:italic; background:#eee; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> {els.get('motto', '')}</div>")
+        html.append(f"<div style='font-size:7pt; color:#444; margin-bottom:5px;'>{els.get('enclosure_note', '')}</div>")
+        for entry in els.get('entries', []):
+            html.append("<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>")
+            html.append(f"<div style='font-size:7pt; font-weight:bold;'>[{entry['timestamp']}] — {entry['heading']}</div>")
+            html.append(f"<div style='font-size:6.5pt; color:#666;'><em>Od: {entry['origin']}</em></div>")
+            html.append(f"<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>{entry['text']}</div>")
+            html.append("</div>")
+        html.append("</div>")
+
+    # XIX. Redaction Contact
     rc = issue.get('redaction_contact', {})
     if rc:
         html.append("<div class='box' style='border-width: 2px;'>")
-        html.append(f"<h2>XVIII. {rc.get('title', 'KONTAKT NA REDAKCI')}</h2>")
+        html.append(f"<h2>XIX. {rc.get('title', 'KONTAKT NA REDAKCI')}</h2>")
         html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>{rc.get('motto', '')}</div>")
         for ch in rc.get('channels', []):
             html.append(f"<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[{ch['medium']}]</strong><br><code>{ch['coordinate']}</code><br><em>{ch['protocol']}</em></div>")
@@ -805,7 +833,7 @@ def render_ascii(issue, output_path):
     txt = []
     txt.append("+" + "="*76 + "+")
     txt.append(f"|  {issue['title']} — {issue['issue_code']} (2026)" + " "*(74 - len(issue['title']) - len(issue['issue_code']) - 9) + "|")
-    txt.append("|  WHOLE EARTH SAMIZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS        |")
+    txt.append("|  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |")
     txt.append("+" + "="*76 + "+")
     mh = issue['masthead']
     txt.append(f"  UZÁVĚRKA: {mh['deadline']}")
@@ -1002,10 +1030,23 @@ def render_ascii(issue, output_path):
             txt.append(f"* {sh['sign']}: {sh['prophecy']}")
         txt.append("\n" + "-" * 78)
 
-    # XVIII. KONTAKT NA REDAKCI
+    # XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY
+    els = issue.get('very_early_and_late_submissions', {})
+    if els:
+        txt.append(f"\n[XVIII. {els.get('title', '')}]\n")
+        txt.append(els.get('subtitle', ''))
+        txt.append(f">> MOTTO: {els.get('motto', '')}")
+        txt.append(f">> UPOZORNĚNÍ: {els.get('enclosure_note', '')}\n")
+        for entry in els.get('entries', []):
+            txt.append(f"+--- [{entry['timestamp']}] {entry['heading']}")
+            txt.append(f"|    Od: {entry['origin']}")
+            txt.append(f"|    {entry['text']}\n")
+        txt.append("-" * 78)
+
+    # XIX. KONTAKT NA REDAKCI
     rc = issue.get('redaction_contact', {})
     if rc:
-        txt.append(f"\n[XVIII. {rc.get('title', 'KONTAKT NA REDAKCI')}]\n")
+        txt.append(f"\n[XIX. {rc.get('title', 'KONTAKT NA REDAKCI')}]\n")
         txt.append(rc.get('motto', ''))
         for ch in rc.get('channels', []):
             txt.append(f"* [{ch['medium']}] {ch['coordinate']}")
@@ -1048,7 +1089,7 @@ def render_latex(issue, output_path):
     tex.append(r"\renewcommand{\headrulewidth}{1.5pt}")
     tex.append(r"\renewcommand{\footrulewidth}{1.5pt}")
     mh = issue['masthead']
-    tex.append(r"\fancyhead[L]{\textbf{THE OBSERVATOŘ SAMIZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
+    tex.append(r"\fancyhead[L]{\textbf{THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
     tex.append(r"\fancyhead[R]{\textbf{DEADLINE: FRI 16:00 CET | LUNA: " + latex_escape(mh.get('moonphase', '').split('|')[0].strip()) + r"}}")
     tex.append(r"\fancyfoot[L]{\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}")
     tex.append(r"\fancyfoot[R]{\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}")
@@ -1310,11 +1351,26 @@ def render_latex(issue, output_path):
             tex.append(r"\color{white}\scriptsize • \textbf{" + latex_escape(sh['sign']) + r"}: " + latex_escape(sh['prophecy']) + r"\\[1pt]")
         tex.append(r"}}\vspace{6pt}")
 
+    # Very Early and Late Submissions
+    els = issue.get('very_early_and_late_submissions', {})
+    if els:
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{")
+        tex.append(r"\textbf{\large XVIII. " + latex_escape(els.get('title', '')) + r"}\\[2pt]")
+        tex.append(r"{\scriptsize \textbf{" + latex_escape(els.get('subtitle', '')) + r"}}\\[2pt]")
+        tex.append(r"{\scriptsize \textbf{MOTTO:} \textit{" + latex_escape(els.get('motto', '')) + r"}}\\[2pt]")
+        tex.append(r"{\scriptsize \textit{" + latex_escape(els.get('enclosure_note', '')) + r"}}\par\vspace{3pt}")
+        for entry in els.get('entries', []):
+            tex.append(r"{\scriptsize \textbf{[" + latex_escape(entry['timestamp']) + r"] " + latex_escape(entry['heading']) + r"}}\\[1pt]")
+            tex.append(r"{\tiny \textit{Od: " + latex_escape(entry['origin']) + r"}}\\[1pt]")
+            tex.append(r"{\scriptsize " + latex_escape(entry['text']) + r"}\par\vspace{2pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{4pt}")
+
     # Redaction Contact
     rc = issue.get('redaction_contact', {})
     if rc:
         tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{")
-        tex.append(r"\textbf{\large XVIII. " + latex_escape(rc.get('title', 'KONTAKT NA REDAKCI')) + r"}\\[2pt]")
+        tex.append(r"\textbf{\large XIX. " + latex_escape(rc.get('title', 'KONTAKT NA REDAKCI')) + r"}\\[2pt]")
         tex.append(r"{\scriptsize \textbf{" + latex_escape(rc.get('motto', '')) + r"}}\\[2pt]")
         for ch in rc.get('channels', []):
             tex.append(r"{\scriptsize \textbf{[" + latex_escape(ch['medium']) + r"]}: \texttt{" + latex_escape(ch['coordinate']) + r"}\\\textit{" + latex_escape(ch['protocol']) + r"}}\\[2pt]")

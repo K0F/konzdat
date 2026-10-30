@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-THE OBSERVATOŘ SAMIZDAT — EDITORIAL GENERATOR
-Lidský, syrový, literární a autentický samizdat bez technického zápachu a nerdovského balastu.
+THE OBSERVATOŘ KONZDAT — EDITORIAL GENERATOR
+Lidský, syrový, literární a autentický konzdat bez technického zápachu a nerdovského balastu.
 V tradici Karla Čapka, Bohumila Hrabala, Ludvíka Vaculíka, Whole Earth Catalogu a podzemního tisku.
 """
 
@@ -23,16 +23,24 @@ def build_issue(issue_code=None):
     cycle_end = now.strftime("%b %d, %Y").upper()
     cycle_str = f"7-DAY ENCLOSED CYCLE [{cycle_start} - {cycle_end}]"
     
+    # Každé číslo má své vlastní křestní jméno, které promýšlíme společně podle událostí týdne
+    issue_names = {
+        "W44": "KLÍČ K HUSOVI, CÍL TÁBOR A CIBULOVÝ PERNÍK V KRYSTALU",
+        "W45": "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH"
+    }
+    issue_name = issue_names.get(issue_id, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
+    
     issue = {
         "issue_id": issue_id,
         "year": now.year,
         "week_number": week_num,
         "date_str": date_str,
-        "title": "THE OBSERVATOŘ",
-        "issue_code": f"THE OBSERVATOŘ {issue_id}",
-        "subtitle": "KRONIKA ŽIVÉHO ČASU, VOLNÝCH NÁSTROJŮ A LIDSKÉHO DÍLA // ACCESS TO SIMPLE LIFE",
+        "title": "THE OBSERVATOŘ KONZDAT",
+        "issue_name": issue_name,
+        "issue_code": f"KONZDAT {issue_id}",
+        "subtitle": f"{issue_name} // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA",
         "masthead": {
-            "volume": f"THE OBSERVATOŘ {issue_id}",
+            "volume": f"KONZDAT {issue_id} — {issue_name}",
             "cycle": cycle_str,
             "deadline": "UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]",
             "license": "ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA",
@@ -40,10 +48,11 @@ def build_issue(issue_code=None):
             "distribution": "Z ruky do ruky, po přátelích, poštou, v kapse kabátu a po drátech",
             "price": "0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo",
             "moonphase": context.get("lunar_metrics", {}).get("summary", "🌖 Ubývající Měsíc | Phase: 0.6038 | Illumination: 89.7%"),
+            "lunar_time": "DRŽTE LUNÁRNÍ ČAS: VRHÁ SVĚTLO NA SLUNCE TAM, KDE V TU CHVÍLI NENÍ",
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "perex": (
-            f"PEREX ČÍSLA {issue_id} [SEDM DNÍ V PODKROVÍ A DÍLNĚ — {now.strftime('%d. %m. %Y')}]:\n\n"
+            f"PEREX ČÍSLA {issue_id}: {issue_name} [SEDM DNÍ V PODKROVÍ A DÍLNĚ — {now.strftime('%d. %m. %Y')}]:\n\n"
             "Uplynulý týden nebyl o žádných velkých číslech, ale o věcech, kterých se dá dotknout rukama. "
             "Zapisujeme do kroniky naší dílny a života:\n\n"
             "• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, "
@@ -60,7 +69,22 @@ def build_issue(issue_code=None):
             "• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, "
             "která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; "
             "když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.\n\n"
-            "• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento samizdat. Ne jako nafoukaný technologický blog, "
+            "• KNIHA BRZOBOHATÉHO, NABODENÍČKA A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. "
+            "Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran knihy Karla Brzobohatého o klášteře "
+            "prošlo přes krystal skeneru do digitálního bezpečí. Klíč k Mistru Janu byl naší cestou a cíl je Tábor — "
+            "když se v rourách zadrhla stará husitská nabodeníčka a zednický PDF rejstřík, vytáhli jsme z útrob souborů "
+            "panensky čisté JPEG streamy a sešili knihu do dokonalého čtyřiadvacetimegabajtového svazku. "
+            "Vznikl nástroj 'scan-book' a trvalá dovednost 'fleet-scan' — odteď může kdokoli v podkroví i přímo u displeje "
+            "tiskárny zachránit starou knihu před zkázou pouhým listováním stran.\n\n"
+            "• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli "
+            "do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: "
+            "jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato "
+            "a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, "
+            "voňavé a vařené v rytmu srdce a litinové pánve.\n\n"
+            "• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. "
+            "Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní "
+            "příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.\n\n"
+            "• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, "
             "ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, "
             "co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty."
         ),
@@ -76,7 +100,7 @@ def build_issue(issue_code=None):
             "které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. "
             "Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, "
             "jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.\n\n"
-            "Náš samizdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. "
+            "Náš konzdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. "
             "Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: "
             "tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, "
             "a pak ho zase zavřete a jdete se projít ven.\n\n"
@@ -114,6 +138,20 @@ def build_issue(issue_code=None):
                     "Největší ekologický i lidský čin dneška je nevyměnit věc, která ještě funguje. "
                     "Vyleštit víko, dotáhnout panty, vyměnit pastu a pracovat dál."
                 )
+            },
+            {
+                "title": "KOPÍROVÁNÍ JE TVÉ PŘIROZENÉ PRÁVO (COPY IS YOUR RIGHT TO COPY)",
+                "origin": "Radikální kopírovací manifest / Žižkov 2026",
+                "body": (
+                    "Kopírování není krádež. Kopírování je tvé základní lidské právo a povinnost: máš to dělat. "
+                    "Když najdeš knihu, kterou čas odsuzuje k zapomnění, polož ji na sklo a otoč stranu. "
+                    "Když uslyšíš píseň, která tě zahřeje u srdce, nahraj ji na kazetu pro kamaráda. "
+                    "Když vyseješ starou odrůdu rajčat, seber semínka a rozdej je sousedům.\n\n"
+                    "Monopol na rozmnožování myšlenek, který si uzurpovaly korporátní platformy a licenční správci, "
+                    "je proti přírodě. Pravda a lidské dílo patří těm, kdo z nich žijí a předávají je dál. "
+                    "Vezmi 'copyright' jako své doslovné právo kopírovat — copy is your right to copy. "
+                    "Rozmnožuj, tiskněte, posílejte po kapsách kabátů a držte oheň."
+                )
             }
         ],
         "illustrations": [
@@ -136,6 +174,21 @@ def build_issue(issue_code=None):
                 "id": "plate_04",
                 "file": "assets/plate_04_substation_grid.png",
                 "caption": "OBR. 4 — Rozvodna v Karlíně. Tudy teče noční proud do tramvají a našich plotýnek na kávu."
+            },
+            {
+                "id": "plate_05",
+                "file": "assets/plate_05_brzobohaty_klaster.png",
+                "caption": "OBR. 5 — Titulní list knihy Karla Brzobohatého o klášteře. 21 stran zachráněných v noční šichtě přes skleněný krystal skeneru Brother (300 DPI True Gray dither)."
+            },
+            {
+                "id": "plate_06",
+                "file": "assets/plate_06_hus_constance_1485.png",
+                "caption": "OBR. 6 — Mistr Jan Hus v Kostnici (Diebold Schilling, Spiezer Chronik 1485). Cíl je Tábor, klíčem jsou nabodeníčka a právo na pravdu."
+            },
+            {
+                "id": "plate_07",
+                "file": "assets/plate_07_fleet_blueprint.png",
+                "caption": "OBR. 7 — Schéma flotily Observatoře v poměru zlatého řezu (φ = 1.618). Vektorový blueprint tiskové a výpočetní sítě (bazina, t520, boxC)."
             }
         ],
         "observator_dispatches": {
@@ -209,7 +262,7 @@ def build_issue(issue_code=None):
                     "stoupají k podlaze, nepřijede vám pomoct žádný ministerský náměstek ani marketingový poradce. "
                     "Přijde chlap v monterkách s očima podlitýma po noční šichtě, zanadává na zkurvenou vládu, "
                     "vytáhne z brašny hasák, skočí po kolena do sraček a za půl hodiny máte sucho a teplo. "
-                    "To je pravá aristokracie této země. Jim patří náš obdiv, náš samizdat a naše hluboká úcta."
+                    "To je pravá aristokracie této země. Jim patří náš obdiv, náš konzdat a naše hluboká úcta."
                 )
             },
             {
@@ -767,11 +820,15 @@ def build_issue(issue_code=None):
         ],
         "cosmic_endless_loop": {
             "title": "TICHÝ NOČNÍ EPILOG // AŽ SVĚT ZHASNE",
-            "subtitle": "O hvězdách nad střechami a o tom, co po nás zůstane",
+            "subtitle": "Držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to",
             "body": (
                 "Když člověk v noci vyjde na pavlač nebo otevře okno do dvora, vidí tmu a ticho. "
                 "Hvězdy nad Prahou nesvítí kvůli nám. Svítily tu dávno předtím, než na kopci stál Vyšehrad, "
                 "a budou svítit, až se rozpadnou všechny servery světa a z našich domů zbude jen prach.\n\n"
+                "Držte lunární čas. Měsíc v noci vrhá světlo na slunce tam, kde v tu chvíli právě není — "
+                "vždyť je to slunce, víte to. To bledé stříbrné světlo na střechách Žižkova není žádný chladný přízrak, "
+                "je to čisté sluneční záření, které se odrazilo od kamene a vrací se k nám oklikou přes tmu. "
+                "Když všichni spí a den je pryč, lunární čas tiše dosvědčuje, že oheň nezhasnul, jen čeká za obzorem.\n\n"
                 "A přesto má každý náš den, každé laskavé slovo, každý opravený plot a každý vytištěný papír "
                 "nekonečnou cenu. Svět se neskládá z korporátních zisků ani z digitálních záznamů. "
                 "Skládá se z lidských setkání, z teplého čaje v dlaních a ze svobody říct: 'Já patřím sobě a svým blízkým.'\n\n"
@@ -793,6 +850,38 @@ def build_issue(issue_code=None):
                 }
             ]
         },
+        "very_early_and_late_submissions": {
+            "title": "VELMI RANÉ A POZDNÍ PŘÍSPĚVKY // DEPEŠE NA HRANĚ UZÁVĚRKY",
+            "subtitle": "Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chodce těsně před páteční 16:00",
+            "motto": "HLAVU VZHŮRU, NIKÝM SE NESOUDIT, MILOVAT SAMOTNÝ ŽIVOT A JÍT DÁL.",
+            "enclosure_note": "UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.",
+            "entries": [
+                {
+                    "timestamp": "02:18 CET // NOČNÍ ŠICHTA",
+                    "origin": "Táborská hlídka & Podkroví Žižkov",
+                    "heading": "Telegram z krystalu: Klíč k Mistru Janu nalezen",
+                    "text": "Klíč k Janu Husovi je naše cesta, cíl je Tábor. Husitská nabodeníčka prolomila popplerovu kletbu. Krystal skeneru vydal dvacet jedna stran kláštera Karla Brzobohatého v panenském JPEG streamu. Žižkův kalich držíme vysoko nad sazečským stolem, čára byla napálena, zednický rejstřík padnul a kniha drží pohromadě bez jediného vadného bytu."
+                },
+                {
+                    "timestamp": "02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)",
+                    "origin": "Karel Brzobohatý: Klášter (poslední strana 21, strojopis 1989)",
+                    "heading": "Citace z pozdního skenu: O svobodě a obzoru na zdi",
+                    "text": "„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“"
+                },
+                {
+                    "timestamp": "04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM",
+                    "origin": "Chladný tunel Karlín–Žižkov",
+                    "heading": "Hlášení o nočním průvanu a 50,003 Hz",
+                    "text": "Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký podzimní chlad. Šalotky na ranní Tarte Tatin jsou oloupané, litina připravená na plotně. Kdo vstává dřív než v pět, ať si uvaří horký čaj z cibulových slupek, neposlouchá poplašné zprávy a sleduje první noční tramvaj číslo devět."
+                },
+                {
+                    "timestamp": "15:55 CET // PĚT MINUT PŘED GILOTINOU",
+                    "origin": "Zadýchaný posel s brašnou na schodech",
+                    "heading": "Poslední varování k cibulovému perníku",
+                    "text": "Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!"
+                }
+            ]
+        },
         "redaction_contact": {
             "title": "JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU",
             "motto": "ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY",
@@ -805,7 +894,7 @@ def build_issue(issue_code=None):
                 {
                     "medium": "DOPIS PO PŘÁTELÍCH",
                     "coordinate": "Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce",
-                    "protocol": "Zanechte lístek u barmana s nápisem 'Pro samizdat Observatoř'. Jednou za týden schránku vybíráme."
+                    "protocol": "Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme."
                 },
                 {
                     "medium": "ELEKTRONICKÁ POŠTA",
