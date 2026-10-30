@@ -380,6 +380,22 @@ def render_html(issue, output_path):
         line-height: 1.45;
         font-size: 10.5pt;
     }
+    p, .box p, .box-invert p, .col p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+    .quote, .free-text, .ragged, .plate-caption, .ad-card, .stamp, footer, .masthead-bar {
+        text-align: left;
+    }
+    .author-sig {
+        text-align: right;
+        font-style: italic;
+        font-size: 8pt;
+        margin-top: 4px;
+        color: #555555;
+    }
     .page-border {
         border: 3px solid #555555;
         padding: 18px;
@@ -566,7 +582,7 @@ def render_html(issue, output_path):
         padding: 8px 12px;
         font-family: 'IBM Plex Mono', monospace;
         font-size: 11px;
-        display: flex;
+        display: none; /* Skryto ve výchozím stavu, aktivuje se pouze při ?edit v URL nebo Alt+E */
         gap: 8px;
         align-items: center;
         box-shadow: 4px 4px 0px rgba(0,0,0,0.5);

@@ -102,11 +102,12 @@ def build_issue(issue_code=None):
             "co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty."
         ),
         "editorial_board": [
-            {"pseudonym": "Kryštof", "role": "Dřevěný stůl, pájka, kamna, noční chodec a naslouchání zdi"},
-            {"pseudonym": "Bohumil", "role": "Hodinář a starý mechanik; ví, proč věci drnčí a jak urovnat dráty"},
-            {"pseudonym": "Helena", "role": "Zahradnice a kreslířka; rozumí hlíně, kořenům, bylinám a tichu"},
-            {"pseudonym": "Vojtěch", "role": "Tiskař ze staré školy s věčně začerněnými prsty od tiskařské černi"},
-            {"pseudonym": "Marta", "role": "Sběratelka starých magnetofonových kazet a nočních zvuků města"}
+            {"pseudonym": "Kof", "role": "Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
+            {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},
+            {"pseudonym": "Bára", "role": "Půdní mikrobiologie, permakultura, temná komora, alchymie vývojek, byliny a ruční vazba"},
+            {"pseudonym": "Lucia", "role": "Akustická fenomenologie, hydrofony, radiofrekvenční smog, Punctum Krásovka a mikrozvuky"},
+            {"pseudonym": "Matouš", "role": "Analogová elektronika, bias tranzistorů, magnetofonové pásky Tesla, lampové obvody a pájedlo"},
+            {"pseudonym": "Jakub", "role": "Cypherpunk, malý web, offline repositáře, boxC Raspberry Pi, P2P sítě a kryptografické klíče"}
         ],
         "manifesto": (
             "MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, "
@@ -189,32 +190,52 @@ def build_issue(issue_code=None):
             {
                 "id": "plate_01",
                 "file": "assets/plate_01_syncthing_noc.png",
-                "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno). Záběr ze synchronizované složky telefonu přes Syncthing. Kabely, stůl a klid."
+                "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC."
             },
             {
                 "id": "plate_02",
-                "file": "assets/plate_02_sloup_zapad.png",
-                "caption": "OBR. 2 — Západní sloup, kóta +15,230. Přesný architektonický řez kamene ze syncthingové složky."
+                "file": "assets/plate_w44_stul_aparat.png",
+                "caption": "OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku."
             },
             {
                 "id": "plate_03",
-                "file": "assets/plate_03_krajina_aparat.png",
-                "caption": "OBR. 3 — Krajina, měřicí aparát a chladný vzduch. Skutečnost je dostatečně psychedelická sama o sobě."
+                "file": "assets/plate_w44_soumrak_vitkov.png",
+                "caption": "OBR. 3 — Soumrak nad Vítkovem (25. října, Camera). Světlo mizí za obzorem, začíná nízkofrekvenční naslouchání zemi."
             },
             {
                 "id": "plate_04",
-                "file": "assets/plate_04_nocni_svetlo.png",
-                "caption": "OBR. 4 — Noční lampa a odraz v okně. Signál prochází vzduchem a nepotřebuje žádná povolení."
+                "file": "assets/plate_w44_krajina_pole.png",
+                "caption": "OBR. 4 — Říjnová krajina za tratí (24. října, Camera). Suchá tráva, vlhká hlína a obzor namalovaný na zdi."
             },
             {
                 "id": "plate_05",
-                "file": "assets/plate_05_brzobohaty_klaster.png",
-                "caption": "OBR. 5 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy."
+                "file": "assets/plate_w44_zizkov_ulice.png",
+                "caption": "OBR. 5 — Žižkovská dlažba a stín pavlače (24. října, Camera). Ordovické křemence a vápence v podkladu pražských ulic."
+            },
+            {
+                "id": "plate_06",
+                "file": "assets/plate_w44_nocni_vedeni.png",
+                "caption": "OBR. 6 — Noční vysokonapěťové vedení a trakční sloupy (24. října 01:00 ráno, Camera). 50 Hz puls velkoměsta."
             },
             {
                 "id": "plate_07",
+                "file": "assets/plate_w44_opncam_dilna.png",
+                "caption": "OBR. 7 — Otevřená dílna a rozpracované desky (21. října, OpenCamera). Každý spoj zacínován rukou bez robotických linek."
+            },
+            {
+                "id": "plate_08",
+                "file": "assets/plate_w44_opncam_laborator.png",
+                "caption": "OBR. 8 — Noční měřicí kout (20. října 02:52 ráno, OpenCamera). Klidový proud, nulový bod a osciloskop v šeru."
+            },
+            {
+                "id": "plate_09",
+                "file": "assets/plate_05_brzobohaty_klaster.png",
+                "caption": "OBR. 9 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy."
+            },
+            {
+                "id": "plate_10",
                 "file": "assets/plate_07_fleet_blueprint.png",
-                "caption": "OBR. 6 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022)."
+                "caption": "OBR. 10 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022)."
             }
         ],
         "observator_dispatches": {
@@ -233,9 +254,9 @@ def build_issue(issue_code=None):
         },
         "lidove_noviny_1918_and_socialist_pamphlet": [
             {
-                "tag": "FEJETON V DUCHU KARLA ČAPKA (ŘÍJEN 2026)",
+                "tag": "ŽIŽKOVSKÝ FEJETON (ŘÍJEN 2026)",
                 "title": "O PŘÍSTROJÍCH, KTERÉ NÁM CHTĚJÍ POROUČET",
-                "author": "V duchu Karla Čapka",
+                "author": "Kof",
                 "body": (
                     "Člověk si v dobré víře pořídí telefon nebo psací stroj a domnívá se, že má doma užitečného sluhu, "
                     "podobně jako valchu, rýč nebo trakař. Ale kdepak, ctěný čtenáři! Dnešní aparát není sluha, "
@@ -252,7 +273,7 @@ def build_issue(issue_code=None):
             {
                 "tag": "ZÁPISNÍK Z KUŘIMI (ŘÍJEN 2026)",
                 "title": "O RANNÍ SMĚNĚ, LITINĚ A TICHU ZA NÁDRAŽÍM",
-                "author": "Pozorovatel od trati",
+                "author": "Pavel",
                 "body": (
                     "Když v pět ráno vystoupíte na nádraží v Kuřimi, nepotkáte žádné ideologie ani politická hesla. "
                     "Potkáte chladný ranní vzduch, vůni nafty z posunovacího motoráku a lidi, co v tichu jdou s kastrolem v brašně do fabriky. "
@@ -266,9 +287,9 @@ def build_issue(issue_code=None):
                 )
             },
             {
-                "tag": "DROBNÝ PŘÍBĚH ZE ŽIŽKOVSKÉHO POLICEJNÍHO REVÍRU",
+                "tag": "DROBNÝ PŘÍBĚH ZE ŽIŽKOVSKÉHO REVÍRU",
                 "title": "PŘÍPAD PODEZŘELÉHO PÁNA S PÁJKOU",
-                "author": "Soudničkář Lidových novin",
+                "author": "Jakub",
                 "body": (
                     "Včera dopoledne stanul před policejním komisařstvím na Žižkově starší muž, pan K. P., bytem v podkroví, "
                     "obviněný sousedkou z podezřelé činnosti. Hlídka u něj při prohlídce nalezla starý rozebraný počítač, "
@@ -284,6 +305,7 @@ def build_issue(issue_code=None):
             {
                 "title": "BRAMBORY A ŠIFRY: SPOJENÍ ZAHRADY A DÍLNY",
                 "subtitle": "Proč má permakultura a svobodná tvorba stejné kořeny",
+                "author": "Bára",
                 "text": (
                     "Před padesáti lety začali lidé kolem Billa Mollisona mluvit o permakultuře: o tom, že půda "
                     "není průmyslová továrna na chemická rajčata, ale živý organismus, který potřebuje péči, pestrost a trpělivost. "
@@ -301,6 +323,7 @@ def build_issue(issue_code=None):
             {
                 "title": "PÁSKY ZE SKLEPA: ODKAZ DRUHÉ KULTURY",
                 "subtitle": "Když se muzika nahrávala na kazeťák a texty se bušily přes kopírák",
+                "author": "Matouš",
                 "text": (
                     "V sedmdesátých a osmdesátých letech napsal Ivan Martin Jirous slavnou větu: "
                     "'Cílem undergroundu je vytvoření druhé kultury, která bude naprosto nezávislá na oficiálních kanálech.'\n\n"
@@ -360,105 +383,188 @@ def build_issue(issue_code=None):
                 }
             ]
         },
+        "ai_hacking_and_revolution": [
+            {
+                "tag": "POLOVODIČE // BJT & FET",
+                "title": "POSUN PRACOVNÍHO BODU TRANZISTORU (BIASING JAKO ESTETICKÁ VOLBA)",
+                "author": "Matouš",
+                "body": (
+                    "Když zapájíš tranzistor do obvodu, není to jen binární přepínač pro nuly a jedničky. "
+                    "Tranzistor je živý křemíkový krystal s nelineární odezvou. Klidový proud na bázi (bias) určuje, "
+                    "kde v převodní křivce signál dýchá. Nastavíš-li pracovní bod doprostřed lineární oblasti (třída A), "
+                    "získáš věrné zrcadlení reality, ale s obrovským tepelným vyzařováním — klidový proud protéká "
+                    "i v naprostém tichu.\n\n"
+                    "Hackování biasem začíná tam, kde opustíš učebnicové tabulky. Vytoč klidový proud do mírné saturace "
+                    "a získáš teplý asymetrický ořez bohatý na druhou harmonickou, který zní jako starý lampový pult. "
+                    "Nebo naopak stáhni předpětí k bodu zániku (studená třída B): jemné nuance signálu se utopí v křemíkovém "
+                    "tichu a z beden lezou jen syrové, břitké tranzienty. Kdo ovládá bias, nepracuje se signálem jako s daty, "
+                    "ale ohýbá samotný prostor, ve kterém se signál může narodit."
+                )
+            },
+            {
+                "tag": "MAGNETOFONY // TESLA & STUDER",
+                "title": "PŘEDMAGNETIZACE PÁSKU (HF AC BIAS): JAK PROBUDIT SPÍCÍ OXID ŽELEZA",
+                "author": "Kof",
+                "body": (
+                    "Magnetické zrnko oxidu železa nanesené na pásku trpí hysterezí: je líné, pod určitou prahovou hodnotou "
+                    "se nezmagnetuje vůbec a malé signály by se ztratily v šumu. Proto každý poctivý magnetofon (od Tesly B100 "
+                    "po studiové Studery) míchá do záznamové hlavy neslyšitelný vysokofrekvenční kmitočet — AC Bias (obvykle 100 kHz).\n\n"
+                    "Tento ultrazvukový bias neustále třese magnetickými doménami tam a zpět. Zvukový signál pak nepřekonává "
+                    "mrtvou zónu z nuly, ale 'surfuje' na rozkmitaných částicích v naprosté linearitě. "
+                    "Když v noci vezmeš ladicí šroubovák a pootočíš biasovým trimrem na desce předzesilovače, začnou se dít věci: "
+                    "přebiasovaný pásek ztratí výšky, ale basy získají hustotu taveného olova a sametovou kompresi; "
+                    "podbiasing zase otevře syrové, radioaktivní jiskření v tranzientech. Bias není korekce chyby; "
+                    "je to neviditelné vlnění, které z mrtvého pásku dělá živou akustickou paměť."
+                )
+            },
+            {
+                "tag": "OP-AMP // GALVANICKÉ VAZBY",
+                "title": "DC OFFSET A VIRTUÁLNÍ ZEM: VLÁDCE NULOVÉHO BODU",
+                "author": "Lucia",
+                "body": (
+                    "V symetrickém napájení operačního zesilovače žijeme v iluzi, že nula je přirozený střed světa. "
+                    "Jenže žádný operační zesilovač není dokonalý: vstupní klidové proudy (input bias current) vytvářejí "
+                    "na vstupech parazitní stejnosměrný úbytek — DC offset. Většina inženýrů se ho hystericky snaží vyrušit "
+                    "oddělovacími elektrolyty. Tím však odříznou infrazvuk a galvanickou vazbu na tělo přístroje.\n\n"
+                    "V naší dílně naopak DC offset využíváme. Pomalým posunem virtuální země pomocí víceotáčkového trimru "
+                    "vnášíme do obvodu asymetrii. Signál se při limitaci nechová symetricky jako v počítačovém pluginu, "
+                    "ale stéká k jedné kolejnici jako voda po nakloněném stole. Když takto vychýlený signál pošleme do cívky "
+                    "reproduktoru, membrána se vychýlí ze svého klidového lože a snímá akustický tlak místnosti s úplně jinou "
+                    "mechanickou tenzí. Nulový bod není geometrická danost; je to politické rozhodnutí sazeče signálu."
+                )
+            },
+            {
+                "tag": "1-BIT NEURONY // CPU HACKING",
+                "title": "PŘEPISOVÁNÍ BIAS TENSORŮ NA STARÉM CPU: NÁLADA MODELU BEZ TRÉNOVÁNÍ",
+                "author": "Jakub",
+                "body": (
+                    "Korporace nás krmí mýtem, že velký jazykový model potřebuje farmu stomegawattových GPU. "
+                    "To je lež pro investory. Matematika neuronové vrstvy je prostá: y = W · x + b. "
+                    "Matice vah W určuje vztahy mezi tokeny, ale bias vektor b je absolutní posun — hodnota, která se přičte "
+                    "i tehdy, kdy je vstup nulový (naprosté ticho).\n\n"
+                    "Když model zkvantujeme na 1-bit nebo 4-bity a spustíme ho lokálně na starém čtyřjádrovém procesoru bez GPU, "
+                    "váhy jsou zamčené v paměti. Ale biasový vektor v RAM má jen pár kilobytů. Když do paměti zasáhneme "
+                    "jednoduchým skriptem v C přes /dev/shm a posuneme biasové složky v koncových vrstvách, změníme 'temperament' "
+                    "celého systému jedním zápisem o 128 bytech. Posun biasu směrem k entropii z modelu vyrazí korporátní uhlazenost, "
+                    "přestane mluvit jako marketingový leták a začne generovat syrové, úsečné vize. "
+                    "Nepotřebujeme model přetrénovávat; stačí mu posunout jeho vnitřní nulu."
+                )
+            }
+        ],
+        "yt_subscript_quotes": [
+            {
+                "channel": "Pavel",
+                "quote": "Pod žižkovskou dlažbou a vinohradskými základy leží 450 milionů let staré moře Barrandienu. Každá vápencová deska v ostění domů a každá břidlice na Vítkově v sobě nese zkamenělá těla trilobitů a ortocerů. Nestavíme město na prázdnotě, ale na masivu ztuhlého prvohorního času."
+            },
+            {
+                "channel": "Kof",
+                "quote": "Zatluč měděnou zemnicí tyč metr a půl hluboko do vlhké hlíny pod tratí a změř střídavý potenciál vůči 50Hz elektrické síti. Křemík v našich starých procesorech je vyčištěný křemen z téhož dna. Veleduch zemský není esoterická fráze; je to obrovský nízkofrekvenční rezonátor rotující pod našima nohama."
+            },
+            {
+                "channel": "Lucia",
+                "quote": "Když spustíš hydrofon do skalní pukliny v Prokopském údolí nebo položíš piezo-snímač na žulový blok u trati, neuslyšíš ticho. Uslyšíš hluboký tellurický tón, kterým skála odpovídá na průjezd každého vlaku a na slapové síly ubývajícího Měsíce."
+            }
+        ],
+        "neviditelny_pes_and_ancestors": [
+            {
+                "title": "BOJKOT TELECOMU 1998 & POČÁTEK NEZÁVISLÉHO WEBU",
+                "author": "Jakub",
+                "text": (
+                    "V listopadu 1998 vyhlásil Ondřej Neff na Neviditelném psu a skupina kolem českých BBS legendární "
+                    "akci Bojkot Telecomu: protest proti zlodějským minutovým tarifům SPT Telecom za dial-up připojení. "
+                    "Tisíce lidí po celé republice na den vytáhly modem ze zásuvky a odmítly platit monopolu za každou vteřinu vzduchu.\n\n"
+                    "Z tohoto odporu se zrodil skutečný český internet: malý, textový, drsný a nezávislý. "
+                    "Lidé psali weby v čistém HTML bez javascriptových sledovačů, fanziny vycházely na disketách "
+                    "a pošta se stahovala přes noc dávkově. Dnes stojíme před týmž úkolem: vytrhnout naše stroje "
+                    "ze spárů nových digitálních monopolů a vrátit se k poctivé síti mezi přáteli."
+                )
+            }
+        ],
         "theatre_film_art_news": {
-            "title": "KULTURNÍ ŽIVOT V PRAZE: MÍSTA, KDE SE JEŠTĚ DÝCHÁ",
-            "subtitle": "Zprávy z divadel, kin, hospod a dílen tohoto týdne",
+            "title": "KULTURNÍ ŽIVOT V PRAZE: REÁLNÝ PROGRAM PRO TÝDEN W45 (2. 11. — 8. 11. 2026)",
+            "subtitle": "Kde se ještě dýchá: Punctum, Ponrepo, Studio Hrdinů, Klubovna, Venuše, Underdogs, Petrohradská, Bio Oko",
             "dispatches": [
                 {
-                    "venue": "PUNCTUM — KRÁSOVKA (Žižkov, Krásova ulice)",
-                    "tag": "ZVUK // SETKÁNÍ // ŽIŽKOVSKÉ PODZEMÍ",
+                    "venue": "PONDĚLÍ 2. 11. // PUNCTUM — KRÁSOVKA (Žižkov)",
+                    "tag": "ZVUK // MODULÁRY // OTEVŘENÁ DÍLNA",
                     "text": (
-                        "V Krásovce se tento týden slavilo deset let. Žádný naleštěný festival s VIP zónami: "
-                        "lidi sedí na lavicích, z kuchyňky voní čaj, na stole leží rozebrané synťáky a z beden jde "
-                        "čistý, poctivý hluboký tón, který rezonuje starými žižkovskými zdmi. "
-                        "Místo, kde se muzikanti nehádají o honoráře, ale zkoušejí, co zvuk udělá s prostorem."
+                        "Poslechový večer a otevřená dílna: DIY analogová syntéza, stavba pasivních filtrů "
+                        "a ladění kmitočtů. Přineste vlastní rozebrané desky a pájedla, z kuchyňky voní čaj. "
+                        "Žádné vstupné, žádné VIP zóny — jen poctivý hluboký tón rezonující starou žižkovskou zdí.\n"
+                        "— Kof"
                     )
                 },
                 {
-                    "venue": "STUDIO HRDINŮ (Suterén Veletržního paláce)",
-                    "tag": "DIVADLO // BETON // HLAS ČLOVĚKA",
+                    "venue": "ÚTERÝ 3. 11. // KINO PONREPO (Bartolomějská 11)",
+                    "tag": "35mm PÁS // EXPERIMENTÁLNÍ ANIMACE // NFA",
                     "text": (
-                        "V betonovém suterénu Veletržáku se hraje bez zbytečných dekorací. "
-                        "Pohledový beton, ostré světlo a herci, kteří mluví přímo k lidem bez mikroportů a bez podbízivosti. "
-                        "Když se v tom obrovském prostoru ozve lidský hlas, člověku běhá mráz po zádech. "
-                        "Skutečné divadlo nepotřebuje digitální projekce; stačí člověk, slovo a tma kolem."
+                        "Projekce z původního 35mm celuloidu: Československá experimentální animace a koláže 60. let "
+                        "(Jan Švankmajer, Radek Pilař, Jiří Trnka). Lektorský úvod kurátora Národního filmového archivu. "
+                        "Projektor v kabině vrčí, v sále voní filmový pás a zrno dýchá teplem, které žádný monitor nenahradí.\n"
+                        "— Lucia"
                     )
                 },
                 {
-                    "venue": "NÁDRAŽKA DEJVICE (Dejvické nádraží)",
-                    "tag": "HOSPODA // ROZHOVORY U PIVA // ŽELEZNICE",
+                    "venue": "ÚTERÝ 3. 11. // KLUBOVNA DEJVICE (Ul. Generála Píky)",
+                    "tag": "FANZINY // KNIHAŘSKÁ DÍLNA // SAMIZDAT",
                     "text": (
-                        "Stará dobrá Nádražka v Dejvicích drží prapor lidskosti. U dřevěných stolů sedí kluci z dílen, "
-                        "básníci, železničáři v montérkách i profesoři z univerzity. U piva a nakládaného hermelínu se tu řeší "
-                        "všechno od opravy motoru až po smysl života. Za oknem přitom pokojně odfukuje motorák na Kladno. "
-                        "Tady žádný algoritmus nerozhoduje o tom, kdo si k vám přisedne."
+                        "Setkání tvůrců nezávislých tiskovin: páková řezačka, ruční sešívačky sponek, výměna fanzinů "
+                        "a debata o přímé distribuci po kapsách kabátů. Žádní sponzoři ani korporátní granty, jen radost z papíru.\n"
+                        "— Bára"
                     )
                 },
                 {
-                    "venue": "KLUBOVNA DEJVICE (Ulice Generála Píky)",
-                    "tag": "KOMUNITA // ŽIVÁ HUDBA // PING-PONG",
+                    "venue": "STŘEDA 4. 11. // STUDIO HRDINŮ (Suterén Veletržního paláce)",
+                    "tag": "SUROVÝ BETON // AUTORSKÉ DIVADLO",
                     "text": (
-                        "V Klubovně hučí život: mladé kapely tu zkoušejí na staré kytary, v rohu někdo hraje ping-pong "
-                        "a na stole leží hromada sešitých fanzinů psaných na stroji a kopírovaných na starém xeroxu. "
-                        "Žádní sponzoři, žádné reklamní plakáty. Jen mladí lidi, kteří chtějí dělat věci po svém."
+                        "Autorská inscenace v betonovém suterénu: monolog bez mikroportů a bez scénických dekorací. "
+                        "Pouze lidský hlas, ostré světlo a monumentální ozvěna funkcionalistických železobetonových sloupů.\n"
+                        "— Pavel"
                     )
                 },
                 {
-                    "venue": "KINO PONREPO (Bartolomějská ulice)",
-                    "tag": "SKUTEČNÝ FILM // 35mm A 16mm KOTOUČE",
+                    "venue": "ČTVRTEK 5. 11. // VENUŠE VE ŠVEHLOVCE (Slavíkova 22, Žižkov)",
+                    "tag": "RONDOKUBISMUS // POHYBOVÁ PERFORMANCE",
                     "text": (
-                        "Zatímco svět je zavalený umělým videem z počítačů, v Ponrepu se v kabině točí skutečný celuloid. "
-                        "Projektor vrčí, v sále voní filmový pás a na plátně dýchá zrno starých filmů Trnky, Švankmajera a Pilaře. "
-                        "To světlo procházející filmovým pásem má v sobě život a teplo, které žádný monitor nikdy nenahradí."
+                        "Experimentální taneční a zvuková performance v rondokubistickém sále architekta Janáka z roku 1923. "
+                        "Akustika sálu propojená s kontaktními mikrofony na dřevěné podlaze.\n"
+                        "— Lucia"
                     )
                 },
                 {
-                    "venue": "VAGON NA NÁRODNÍ TŘÍDĚ",
-                    "tag": "ROCKOVÝ SKLEP // ŽIVÉ NÁSTROJE",
+                    "venue": "PÁTEK 6. 11. // PUNCTUM — KRÁSOVKA (Krásova 2)",
+                    "tag": "HLUK // PREPAROVANÁ KYTARA // LAMPOVÁ APARATURA",
                     "text": (
-                        "V suterénu na Národní třídě pořád hrají kapely na poctivé lampové aparáty. "
-                        "Dřevěná basa, bicí, do kterých se buší z celých sil, a žádný autotune. "
-                        "Podlaha se chvěje a vzduch je plný energie lidí, kteří přišli za živou hudbou, ne za předstíráním."
+                        "Živý koncert: preparované struny, páskové echo Tesla a hutná dronová plocha. "
+                        "Hlasitost přiměřená zdivu, pivo z lokálního pivovaru a setkání lidí, kteří nehledají komerční pozlátko.\n"
+                        "— Matouš"
                     )
                 },
                 {
-                    "venue": "FESTIVALY: JI.HLAVA A PAF OLOMOUC",
-                    "tag": "DOKUMENT & ANIMACE",
+                    "venue": "SOBOTA 7. 11. // UNDERDOGS' BALLROOM (Nádražní 3, Smíchov)",
+                    "tag": "SUTERÉN // POST-PUNK // SMÍCHOVSKÝ INDUSTRIAL",
                     "text": (
-                        "V Jihlavě vrcholí dokumentární festival a v Olomouci v Konviktu chystají přehlídku animace. "
-                        "Oba festivaly ukazují, že to nejzajímavější se děje na okrajích: tam, kde filmaři berou do ruky "
-                        "16mm kameru, točí lidské příběhy z vesnic a lesů a odmítají uhlazenou televizní nudu."
+                        "Suterénní sál pod smíchovským nádražím: syrový post-punk a kazetové smyčky. "
+                        "Žádný autotune, dřevěná basa tlačí vzduch a podlaha se chvěje pod nohama.\n"
+                        "— Jakub"
                     )
                 },
                 {
-                    "venue": "ŠKOLY A DÍLNY: OD HOLLARKY PO PANSKOU",
-                    "tag": "POCTIVÉ ŘEMESLO // LINORYT & DRÁTY",
+                    "venue": "SOBOTA 7. 11. // PETROHRADSKÁ KOLEKTIV (Vršovice)",
+                    "tag": "OTEVŘENÉ ATELIÉRY // LINORYT & SÍTOTISK",
                     "text": (
-                        "Na Hollarka studenti ryjí linoryty a učí se kreslit tužkou podle živého modelu; "
-                        "na Hellichovce na Malé Straně voní tiskařská čerň a lepidlo v knihařské dílně; "
-                        "a na Panské kluci drží v ruce pájku a učí se, jak funguje mikrofon. "
-                        "Skutečné řemeslo nevymřelo — žije v rukou mladých lidí, kteří se nespokojili s mačkáním tlačítek na telefonu."
+                        "Podzimní otevřené ateliéry: výstava rezidentů, ukázky ručního tisku linorytů a sítotiskových grafik. "
+                        "Kamna hřejí, v dílně voní barvy a na stole leží teplý jablečný závin.\n"
+                        "— Bára"
                     )
                 },
                 {
-                    "venue": "GALERIE ART BRUT (Praha)",
-                    "tag": "SUROVÉ UMĚNÍ ZE SRDCE",
+                    "venue": "NEDĚLE 8. 11. // BIO OKO (Františka Křížka 15, Letná)",
+                    "tag": "DOKUMENTÁRNÍ NEDĚLE // OZVĚNY JI.HLAVY",
                     "text": (
-                        "V Galerii Art Brut najdete obrazy a kresby lidí, kteří nikdy nestudovali akademii: "
-                        "samotářů, nočních snílků a lidí z ústavů. Kreslí na staré papíry, na lepenku, na ubrusy. "
-                        "Netvoří pro peníze ani pro pochvalu kritiky, ale proto, že prostě musejí. "
-                        "Je v tom víc pravdy a síly než ve všech drahých galeriích v centru města dohromady."
-                    )
-                },
-                {
-                    "venue": "MALÁ GLOSA: ABSOLVENTSKÉ BIZÁRY",
-                    "tag": "ÚSMĚV NAD PŘEUDĚLANÝM UMĚNÍM",
-                    "text": (
-                        "Zastavili jsme se i na jedné přehlídce mladého konceptuálního umění. "
-                        "V prázdné bílé místnosti ležela na zemi jedna rozšlápnutá bota a na zdi visel dvanáctistránkový text "
-                        "plný cizích slov o 'dekonstrukci identity'. Celé to působilo tak unaveně a smutně, "
-                        "že jsme měli chuť tomu autorovi koupit teplou polévku, vzít ho na dříví do lesa a ukázat mu, "
-                        "jak vypadá obyčejná práce."
+                        "Ozvěny festivalu dokumentárních filmů Ji.hlava: syrové portréty lidí z českých periferií, "
+                        "železničářů a venkovských samotářů za lidové vstupné.\n"
+                        "— Kof"
                     )
                 }
             ]
