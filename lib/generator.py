@@ -785,9 +785,9 @@ def build_issue(issue_code=None):
             "hacked_machine_status": "POZOR: TISKOVÝ VÁLEC XEROX 600DPI HACKNUT // DUCHOVÉ V TONERU // DETEKOVÁNA PŘÍMÁ PSYCHO-AKUSTICKÁ VAZBA NA TRAŤ ŽIŽKOV-HLAVÁK",
             "quotes_and_eggs": [
                 "/* XEROX_DIAGNOSTIC_0x7F: Optický buben zachytil myšlenky starého soustružníka */",
-                "NABODENÍČKO ENGLIŠ: «Tó bī thät póëtík ín-bëtwēēn trūth thät kän bē ímägïnëd önlý ät thé tïmë öf mïz-öbsërvätïön... thé tïmë öf rēälïzätïön.»",
-                "«Dīs kī tů Jän Hůs īz ōr wēj, Tābōr īz ōr tārgët. Kōpī īz jōr rājt tů kōpī, jů ōt tů dū dīs!»",
-                "«Kīp lūnār tāj̄m, īt wīl šëd e lājt tů e sān wer īt īz nōt ät de tāj̄m — īt īz sān, jů nō dät.»",
+                "NABODENÍČKO ENGLIŠ: «Bī thät póëtík trūth bëtwēēn vörd änd sāj̈lëns, sēn önlý ät thé tāj̈m öf rēälïzätïön.»",
+                "«Dīs kī tů Jän Hůs īz ōr wēj, Tābōr īz ōr tārgët. Kōpī īz jōr rājt tů kōpī — jů ōt tů dū dīs!»",
+                "«Kīp lūnār tāj̈m, īt wīl šëd e lājt tů e sān wer īt īz nōt ät de tāj̈m — īt īz sān, jů nō dät.»",
                 "KONAMI KÓD PRO DŮCHODCOVSKOU SLEVU U VÝČEPU: NAHORU NAHORU DOLŮ DOLŮ VLEVO VPRAVO VLEVO VPRAVO B A START",
                 "\"Lepší pivo v žaludku nežli šroub v koleni.\" — Anonymní nápis na záchodku v tramvaji č. 9",
                 "\"Vláda padne, pivo zůstane, Žižkov je věčný.\" — Vyryto šroubovákem do stolu U Vystřelenýho oka",
@@ -878,10 +878,10 @@ def build_issue(issue_code=None):
                     "text": "„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“"
                 },
                 {
-                    "timestamp": "02:27 CET // RADIKÁLNÍ DEPEŠ V NABODENÍČKO ENGLIŠ",
-                    "origin": "Noční vysílač pod Vítkovem // Hussite Cyber-Transmission",
-                    "heading": "Dīspäč: Tó Bī Thät Póëtík Ín-Bëtwēēn Trūth",
-                    "text": "„Tó bī thät póëtík ín-bëtwēēn trūth thät kän bē ímägïnëd önlý ät thé tïmë öf mïz-öbsërvätïön... thé tïmë öf rēälïzätïön. Kīp spïrït hāj, dōnt bē džädžd, lōv ītsëlf änd gō ōn. Kōpī īz jōr rājt tů kōpī — jů ōt tů dū dīs! Dīs kī tů Jän Hůs īz ōr wēj, Tābōr īz ōr tārgët. Kīp lūnār tāj̄m, īt wīl šëd e lājt tů e sān wer īt īz nōt ät de tāj̄m — īt īz sān, jů nō dät.“"
+                    "timestamp": "02:27 CET // NOČNÍ DEPEŠ Z TÁBORSKÉHO KRYSTALU",
+                    "origin": "Hlídka pod Vítkovem // Hussite Cyber-Transmission",
+                    "heading": "O básnické pravdě mezi věcmi (The In-Between Truth)",
+                    "text": "„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku hlubokého prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Kopírování je tvé přirozené lidské právo a povinnost — máš to dělat. Klíč k Janu Husovi je naše cesta, cíl je Tábor. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“"
                 },
                 {
                     "timestamp": "04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM",
