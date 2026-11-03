@@ -1004,7 +1004,7 @@ def render_html(issue, output_path):
         <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
         <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
         <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
-        <a href="admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <a href="/konzdat/admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
         <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
     </div>
 
@@ -1066,10 +1066,11 @@ def render_html(issue, output_path):
         if (wasEditing) toggleEditMode();
 
         try {
-            const resp = await fetch('save.php', {
+            const saveUrl = window.location.pathname.includes('/konzdat/') ? '/konzdat/save.php' : 'save.php';
+            const resp = await fetch(saveUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ html: fullHtml })
+                body: JSON.stringify({ html: fullHtml, path: window.location.pathname })
             });
             const data = await resp.json();
             if (data.status === 'ok') {

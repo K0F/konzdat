@@ -14,19 +14,28 @@ $html = $input['html'];
 $dir = __DIR__;
 $issue_file = $dir . '/issue.html';
 $index_file = $dir . '/index.html';
-$w44_file = $dir . '/W44/issue.html';
 
 // Backup original before write
 if (file_exists($issue_file)) {
-    copy($issue_file, $issue_file . '.bak');
+    @copy($issue_file, $issue_file . '.bak');
 }
 
+$path = isset($input['path']) ? $input['path'] : '';
 $saved = false;
+
+// If path specifies an issue subfolder (e.g. Log_26_W45, 2026_W45, W45)
+if (preg_match('/(Log_\d+_[W\d]+|\d{4}_W\d+|W\d+)/i', $path, $m)) {
+    $sub = $m[1];
+    $target_dir = $dir . '/' . $sub;
+    if (is_dir($target_dir)) {
+        @file_put_contents($target_dir . '/index.html', $html);
+        @file_put_contents($target_dir . '/issue.html', $html);
+        $saved = true;
+    }
+}
+
 if (file_put_contents($issue_file, $html) !== false) {
     @file_put_contents($index_file, $html);
-    if (is_dir($dir . '/W44')) {
-        @file_put_contents($w44_file, $html);
-    }
     $saved = true;
 }
 

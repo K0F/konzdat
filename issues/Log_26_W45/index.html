@@ -298,7 +298,7 @@
 <span>VOL: KONZDAT Log_26_W45 — O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH</span>
 <span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7955 | Illumination: 35.9%</span>
+<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7963 | Illumination: 35.6%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -791,7 +791,7 @@ Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pra
         <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
         <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
         <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
-        <a href="admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <a href="/konzdat/admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
         <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
     </div>
 
@@ -853,10 +853,11 @@ Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pra
         if (wasEditing) toggleEditMode();
 
         try {
-            const resp = await fetch('save.php', {
+            const saveUrl = window.location.pathname.includes('/konzdat/') ? '/konzdat/save.php' : 'save.php';
+            const resp = await fetch(saveUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ html: fullHtml })
+                body: JSON.stringify({ html: fullHtml, path: window.location.pathname })
             });
             const data = await resp.json();
             if (data.status === 'ok') {
