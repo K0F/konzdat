@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W45 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7963 | Illuminati ║
+║  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8048 | Illuminati ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -71,6 +71,53 @@ Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí n
 - **Lucia** — *Akustická fenomenologie, hydrofony, radiofrekvenční smog, Punctum Krásovka a mikrozvuky*
 - **Matouš** — *Analogová elektronika, bias tranzistorů, magnetofonové pásky Tesla, lampové obvody a pájedlo*
 - **Jakub** — *Cypherpunk, malý web, offline repositáře, boxC Raspberry Pi, P2P sítě a kryptografické klíče*
+
+## SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
+*Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) & 36 telemetrických stromů sítě*
+
+### I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) — 12 AKTÉRŮ
+- **01. Kryštof „Kof“ Pešek** (Praha) — SuperCollider, C/C++, grid-sonifikace
+- **02. Mirek Pešek** (Praha) — Hardware, 12V DC zdroje, Class D zesilovače
+- **03. Evelyn „Ev“ Vance** (Seattle) — C++ optimalizace raylib, bezbloatwarový kód
+- **04. Marcus Brody** (Austin) — ChromaDB, vektorové databázové indexování
+- **05. Devon Ray** (San Francisco) — Linux admin, Fail2ban, nftables firewall
+- **06. Kenji Sato** (Tokio) — Zakázkové DSP rutiny, wavetable generátory
+- **07. Min-Ho Park** (Soul) — Low-level C ring buffers v /dev/shm, nulová latence
+- **08. Fatima Al-Hassan** (Dubaj) — Síťová NTP synchronizace, distribuované uzly
+- **09. Kwame Mensah** (Akkra) — Solární regulátory, ostrovní napájecí systémy
+- **10. Tariq Dlamini** (Johannesburg) — Analogové obvody, chlazení výkonových členů
+- **11. Thiago Santos** (Belo Horizonte) — Zpětná kompatibilita gcc/clang na starém Linuxu
+- **12. Ignác** (Praha) — Správa uzlů, konfigurační automatizace
+
+### II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) — 12 AKTÉRŮ
+- **13. Barbora** (Praha) — Archivní křížové vazby, korekce textů, malé weby
+- **14. Pavel** (Brno/Praha) — Fakturace, procesní skripty, logistika dodávek
+- **15. Aarav Sharma** (Bengaluru) — Správa pythonovského prostředí, správce uv.lock
+- **16. Lucia Morales** (Buenos Aires) — Python parsování starých textových logů
+- **17. Amina Bello** (Káhira) — Archivářka textových protokolů, struktura dat
+- **18. Joaquín Valdés** (Montevideo) — Terminal-first utility (tmux, zsh, vim)
+- **19. Liam O'Connor** (Chicago) — Skenování starých hardwarových manuálů
+- **20. Vincent** (Praha) — Audio streamy, DVB-T2 / USB tuner testy
+- **21. Isla MacLeod** (Melbourne) — Auditní revize dokumentace a síťových tabulek
+- **22. Greta Lindqvist** (Stockholm) — Čisté SVG šablony, minimalistický layout webu
+- **23. Anomálie-00** (Virtuální uzel) — Simulovaný logovací servisní profil
+- **24. Kamil** (Praha) — Lokální správa záloh a správce lokálního git zrcadla
+
+### III. UMĚLCI & UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) — 12 AKTÉRŮ
+- **25. Kamila** (Praha) — Fotochemie, 35mm film, vývojka Rodinal, zrno
+- **26. Sarah „Satch“ Miller** (Montreal) — Živá elektroakustická improvizace, Ndef/NodeProxy
+- **27. Matteo Rossi** (Milán) — Optoelektronika, fotorezistory, patch kabely
+- **28. Hans Weber** (Berlín) — Sonifikace 50Hz rozvoden, německé grid datasety
+- **29. Claire Laurent** (Paříž) — Výpočty candel/luxů pro optické scope projekce
+- **30. Elena Rostova** (Boston) — NURBS křivky, parametrické plochy, geometrický art
+- **31. Zoe Kurosawa** (Vancouver) — FFmpeg převody a střih audiovizuálních záznamů
+- **32. Mateo Silva** (São Paulo) — Terénní nahrávky (field recording), geomagnetismus
+- **33. Camila Rojas** (Santiago) — Seismická telemetrie, převod zlomů do zvukových vln
+- **34. Mei-Ling Zhou** (Šanghaj) — Harmonická analýza kmitočtů, filtry vnímaného šumu
+- **35. Hiroshi Tanaka** (Kjóto) — Real-time 3D shadery pro osciloskopové kreslení
+- **36. Jáchym** (Praha) — Testování XYScope, zvukové performance v prostoru
+
+> **36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).**
 
 ## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS
 MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.

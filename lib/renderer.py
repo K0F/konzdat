@@ -76,11 +76,22 @@ def render_markdown(issue, output_path):
             md.append(f"*Prostředí: {d['environment_summary']}*\n")
             md.append(f"{d['text']}\n")
 
-    # REDAKČNÍ RADA
+    # REDAKČNÍ RADA & SÍŤ 36 PŘISPĚVATELŮ (ACTORS.MD)
     md.append("## REDAKČNÍ RADA // EDITORIAL BOARD")
     for ed in issue.get('editorial_board', []):
         md.append(f"- **{ed['pseudonym']}** — *{ed['role']}*")
     md.append("")
+
+    an = issue.get('actors_network', {})
+    if an:
+        md.append(f"## {an.get('title', 'SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ')}")
+        md.append(f"*{an.get('subtitle', '')}*\n")
+        for grp in an.get('groups', []):
+            md.append(f"### {grp['category']}")
+            for m in grp.get('members', []):
+                md.append(f"- **{m['num']:02d}. {m['name']}** ({m['city']}) — {m['role']}")
+            md.append("")
+        md.append(f"> **{an.get('trees_summary', '')}**\n")
 
     # I. MANIFESTO
     md.append("## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS")
@@ -335,6 +346,26 @@ def render_markdown(issue, output_path):
 def render_html(issue, output_path):
     css = """
     @font-face {
+        font-family: 'FolioBoldCond';
+        src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioMedium';
+        src: url('assets/fonts/Folio-TEE-Medium.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioExtraBold';
+        src: url('assets/fonts/FOLIOXB.TTF') format('truetype');
+    }
+    @font-face {
+        font-family: 'CompactaBlack';
+        src: url('assets/fonts/Compacta-PEE-Black.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'AlteHaasGrotesk';
+        src: url('assets/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+    }
+    @font-face {
         font-family: 'GoudyBookletter';
         src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
     }
@@ -429,28 +460,29 @@ def render_html(issue, output_path):
         text-align: center;
     }
     h1 {
-        font-family: 'PosterBodoni', 'BodoniBT', 'Bauer Bodoni D EE', 'Bodoni MT', Didot, serif;
-        font-size: 32pt;
-        letter-spacing: 2px;
+        font-family: 'CompactaBlack', 'FolioBoldCond', 'FolioExtraBold', 'PosterBodoni', sans-serif;
+        font-size: 38pt;
+        letter-spacing: 2.5px;
         margin: 6px 0;
         text-transform: uppercase;
         font-weight: 900;
         color: #555555;
     }
     .subtitle {
-        font-family: 'GoudyBookletter', 'CenturySch', serif;
-        font-size: 10.5pt;
+        font-family: 'FolioBoldCond', 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
+        font-size: 11pt;
         font-weight: bold;
-        letter-spacing: 1px;
+        letter-spacing: 1.2px;
         margin: 4px 0;
         color: #555555;
     }
     .masthead-bar {
+        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
         border-top: 2px solid #555555;
         border-bottom: 2px solid #555555;
         display: flex;
         justify-content: space-between;
-        font-size: 8pt;
+        font-size: 8.5pt;
         padding: 4px 0;
         margin-top: 6px;
         font-weight: bold;
@@ -486,17 +518,20 @@ def render_html(issue, output_path):
         color: #e3e3e3;
     }
     h2 {
-        font-size: 11pt;
+        font-family: 'FolioBoldCond', 'CompactaBlack', 'AlteHaasGrotesk', sans-serif;
+        font-size: 13pt;
         text-transform: uppercase;
         border-bottom: 2px solid #555555;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 0.5px;
+        letter-spacing: 1px;
         color: #555555;
     }
     h3 {
-        font-size: 9.5pt;
+        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
+        font-size: 10pt;
         text-transform: uppercase;
+        letter-spacing: 0.4px;
         margin: 8px 0 3px 0;
         color: #555555;
     }
@@ -668,6 +703,24 @@ def render_html(issue, output_path):
             html.append(f"<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: {d['environment_summary']}</div>")
             html.append(f"<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>{d['text']}</p>")
             html.append("</div>")
+        html.append("</div>")
+
+    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
+    an = issue.get('actors_network', {})
+    if an:
+        html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
+        html.append(f"<h2>{an.get('title', 'SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE')}</h2>")
+        html.append(f"<div style='font-family:FolioMedium,sans-serif; font-size:8pt; margin-bottom:8px; color:#555555;'>{an.get('subtitle', '')}</div>")
+        html.append("<div class='columns' style='gap:12px;'>")
+        for grp in an.get('groups', []):
+            html.append("<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>")
+            html.append(f"<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>{grp['category']}</h3>")
+            html.append("<div style='font-size:7.6pt; line-height:1.35;'>")
+            for m in grp.get('members', []):
+                html.append(f"<div style='margin-bottom:2px;'><strong>{m['num']:02d}. {m['name']}</strong> <em>({m['city']})</em> — {m['role']}</div>")
+            html.append("</div></div>")
+        html.append("</div>")
+        html.append(f"<div style='margin-top:8px; padding:6px 8px; border-top:1px dashed #555555; font-family:FolioMedium,sans-serif; font-size:7.6pt; line-height:1.35;'><strong>{an.get('trees_summary', '')}</strong></div>")
         html.append("</div>")
 
     # 2-column body
@@ -1151,6 +1204,19 @@ def render_ascii(issue, output_path):
             txt.append(d['text'] + "\n")
         txt.append("-" * 78)
 
+    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ
+    an = issue.get('actors_network', {})
+    if an:
+        txt.append(f"\n[{an.get('title', 'SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ')}]\n")
+        txt.append(an.get('subtitle', '') + "\n")
+        for grp in an.get('groups', []):
+            txt.append(f"--- {grp['category']} ---")
+            for m in grp.get('members', []):
+                txt.append(f"  {m['num']:02d}. {m['name']} ({m['city']}) — {m['role']}")
+            txt.append("")
+        txt.append(an.get('trees_summary', '') + "\n")
+        txt.append("-" * 78)
+
     # II. OBSERVATOŘ TELEMETRY
     txt.append("\n[II. OBSERVATOŘ TELEMETRIE: 50 Hz CONTINENTAL BREATH]\n")
     txt.append(issue['observator_dispatches']['body'])
@@ -1390,11 +1456,13 @@ def render_latex(issue, output_path):
     tex.append(r"\documentclass[a4paper,9pt]{article}")
     tex.append(r"\usepackage[a4paper,top=10mm,bottom=12mm,left=10mm,right=10mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
-    tex.append(r"\setmainfont{Goudy Bookletter 1911}")
-    tex.append(r"\newfontfamily\headfont{PosterBodoni Win95BT}")
-    tex.append(r"\newfontfamily\vinohradyfont{Century Old Style T EE}")
+    tex.append(r"\setmainfont[Path=../../assets/fonts/,BoldFont=IBMPlexSerif-Bold.ttf,ItalicFont=IBMPlexSerif-Italic.ttf]{GoudyBookletter1911.otf}")
+    tex.append(r"\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-BoldCondensed.ttf}")
+    tex.append(r"\newfontfamily\compactafont[Path=../../assets/fonts/]{Compacta-PEE-Black.ttf}")
+    tex.append(r"\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-Medium.ttf}")
+    tex.append(r"\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{CenturySchTEE.ttf}")
     tex.append(r"\newfontfamily\monofont{IBM Plex Mono}[Scale=0.90]")
-    tex.append(r"\newfontfamily\symbolfont{Andron Freefont LAT}")
+    tex.append(r"\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}")
     tex.append(r"\usepackage{multicol}")
     tex.append(r"\usepackage{graphicx}")
     tex.append(r"\usepackage{xcolor}")
@@ -1441,11 +1509,29 @@ def render_latex(issue, output_path):
     # HLASY Z MĚSTSKÉ VESNICE
     if issue.get('author_village_dispatches'):
         tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\textbf{\large HLASY Z MĚSTSKÉ VESNICE: PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ}\\[3pt]")
+        tex.append(r"\textbf{\large\headfont HLASY Z MĚSTSKÉ VESNICE: PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ}\\[3pt]")
         for d in issue['author_village_dispatches']:
-            tex.append(r"\textbf{[" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\\[1pt]")
+            tex.append(r"\textbf{\foliofont [" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\\[1pt]")
             tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\\[2pt]")
             tex.append(r"{\small " + latex_escape(d['text']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
+
+    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
+    an = issue.get('actors_network', {})
+    if an:
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\textbf{\large\headfont " + latex_escape(an.get('title', '')) + r"}\\[1pt]")
+        tex.append(r"{\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}\\[3pt]")
+        tex.append(r"\begin{multicols}{3}")
+        for grp in an.get('groups', []):
+            tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{1pt}")
+            for m in grp.get('members', []):
+                tex.append(r"{\tiny \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par")
+            tex.append(r"\vspace{2pt}")
+        tex.append(r"\end{multicols}")
+        tex.append(r"\vspace{2pt}\hrule\vspace{2pt}")
+        tex.append(r"{\tiny\foliofont \textbf{" + latex_escape(an.get('trees_summary', '')) + r"}}")
         tex.append(r"}}")
         tex.append(r"\vspace{6pt}")
 

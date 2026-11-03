@@ -1,11 +1,13 @@
 \documentclass[a4paper,9pt]{article}
 \usepackage[a4paper,top=10mm,bottom=12mm,left=10mm,right=10mm]{geometry}
 \usepackage{fontspec}
-\setmainfont{Goudy Bookletter 1911}
-\newfontfamily\headfont{PosterBodoni Win95BT}
-\newfontfamily\vinohradyfont{Century Old Style T EE}
+\setmainfont[Path=../../assets/fonts/,BoldFont=IBMPlexSerif-Bold.ttf,ItalicFont=IBMPlexSerif-Italic.ttf]{GoudyBookletter1911.otf}
+\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-BoldCondensed.ttf}
+\newfontfamily\compactafont[Path=../../assets/fonts/]{Compacta-PEE-Black.ttf}
+\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-Medium.ttf}
+\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{CenturySchTEE.ttf}
 \newfontfamily\monofont{IBM Plex Mono}[Scale=0.90]
-\newfontfamily\symbolfont{Andron Freefont LAT}
+\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -35,7 +37,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W45}}\\[3pt]
 {\small \textbf{O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\\[2pt]
 {\color{tretinas}\hrule height 1pt \vspace{2pt}}
-{\scriptsize \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA] Poslední čtvrť (Last Quarter) | Phase: 0.7963 | Illumination: 35.6\%}}\\[1pt]
+{\scriptsize \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA] Poslední čtvrť (Last Quarter) | Phase: 0.8048 | Illumination: 33.1\%}}\\[1pt]
 {\color{tretinas}\hrule height 2pt}
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -43,25 +45,76 @@
 \textit{\small Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se do neprozkoumaných vod neméně upřímného a pokrouceně jiného.\par \par Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. Mějte je na mysli, a ne pod postelí.\par \par Zdravíme opatrovníky z říší jakkoli odlehlých.\par \par --- S pozdravem dušičkový editorial.}}}
 \vspace{6pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\textbf{\large HLASY Z MĚSTSKÉ VESNICE: PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ}\\[3pt]
-\textbf{[Kof // Žižkovské podkroví // Pavlač nad kmitočtem sítě]}\\[1pt]
+\textbf{\large\headfont HLASY Z MĚSTSKÉ VESNICE: PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ}\\[3pt]
+\textbf{\foliofont [Kof // Žižkovské podkroví // Pavlač nad kmitočtem sítě]}\\[1pt]
 {\scriptsize \textit{Prostředí: Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu}}\\[2pt]
 {\small Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.\par \par Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, kapka lihu na hlavy a dobrá paměť.}\par\vspace{3pt}
-\textbf{[Pavel // Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou]}\\[1pt]
+\textbf{\foliofont [Pavel // Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou]}\\[1pt]
 {\scriptsize \textit{Prostředí: Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu}}\\[2pt]
 {\small Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník se stejnou neúprosností jako v době baroka --- nepotřebuje satelity ani GPS čipy.\par \par Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny v Jihlavě: ekospirituální sonickou instalaci '20dh --- Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví jako starý kostelní zvon natažený přes celou krajinu.}\par\vspace{3pt}
-\textbf{[Bára // Sklepní zahrada a temná komora u potoka // Botičský meandr]}\\[1pt]
+\textbf{\foliofont [Bára // Sklepní zahrada a temná komora u potoka // Botičský meandr]}\\[1pt]
 {\scriptsize \textit{Prostředí: Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru}}\\[2pt]
 {\small Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, jako když vyplejete záhon před příchodem mrazíků.\par \par V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života.}\par\vspace{3pt}
-\textbf{[Lucia // Rezonanční světlík // Punctum Krásovka]}\\[1pt]
+\textbf{\foliofont [Lucia // Rezonanční světlík // Punctum Krásovka]}\\[1pt]
 {\scriptsize \textit{Prostředí: Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě}}\\[2pt]
 {\small Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.\par \par Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí.}\par\vspace{3pt}
-\textbf{[Matouš // Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem]}\\[1pt]
+\textbf{\foliofont [Matouš // Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem]}\\[1pt]
 {\scriptsize \textit{Prostředí: Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur}}\\[2pt]
 {\small Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů --- Hade, Klokánek a Picard --- drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.\par \par Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí.}\par\vspace{3pt}
-\textbf{[Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben]}\\[1pt]
+\textbf{\foliofont [Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben]}\\[1pt]
 {\scriptsize \textit{Prostředí: Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče}}\\[2pt]
 {\small Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor \textasciitilde{}/src/.agents jsme přebudovali na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny přímo na hardware t520, bazina a boxC.\par \par Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě.}\par\vspace{3pt}
+}}
+\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{\large\headfont SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)}\\[1pt]
+{\scriptsize\foliofont Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) \& 36 telemetrických stromů sítě}\\[3pt]
+\begin{multicols}{3}
+\textbf{\scriptsize\headfont I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) --- 12 AKTÉRŮ}\par\vspace{1pt}
+{\tiny \textbf{01. Kryštof ,,Kof'' Pešek} (\textit{Praha}) --- SuperCollider, C/C++, grid-sonifikace}\par
+{\tiny \textbf{02. Mirek Pešek} (\textit{Praha}) --- Hardware, 12V DC zdroje, Class D zesilovače}\par
+{\tiny \textbf{03. Evelyn ,,Ev'' Vance} (\textit{Seattle}) --- C++ optimalizace raylib, bezbloatwarový kód}\par
+{\tiny \textbf{04. Marcus Brody} (\textit{Austin}) --- ChromaDB, vektorové databázové indexování}\par
+{\tiny \textbf{05. Devon Ray} (\textit{San Francisco}) --- Linux admin, Fail2ban, nftables firewall}\par
+{\tiny \textbf{06. Kenji Sato} (\textit{Tokio}) --- Zakázkové DSP rutiny, wavetable generátory}\par
+{\tiny \textbf{07. Min-Ho Park} (\textit{Soul}) --- Low-level C ring buffers v /dev/shm, nulová latence}\par
+{\tiny \textbf{08. Fatima Al-Hassan} (\textit{Dubaj}) --- Síťová NTP synchronizace, distribuované uzly}\par
+{\tiny \textbf{09. Kwame Mensah} (\textit{Akkra}) --- Solární regulátory, ostrovní napájecí systémy}\par
+{\tiny \textbf{10. Tariq Dlamini} (\textit{Johannesburg}) --- Analogové obvody, chlazení výkonových členů}\par
+{\tiny \textbf{11. Thiago Santos} (\textit{Belo Horizonte}) --- Zpětná kompatibilita gcc/clang na starém Linuxu}\par
+{\tiny \textbf{12. Ignác} (\textit{Praha}) --- Správa uzlů, konfigurační automatizace}\par
+\vspace{2pt}
+\textbf{\scriptsize\headfont II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) --- 12 AKTÉRŮ}\par\vspace{1pt}
+{\tiny \textbf{13. Barbora} (\textit{Praha}) --- Archivní křížové vazby, korekce textů, malé weby}\par
+{\tiny \textbf{14. Pavel} (\textit{Brno/Praha}) --- Fakturace, procesní skripty, logistika dodávek}\par
+{\tiny \textbf{15. Aarav Sharma} (\textit{Bengaluru}) --- Správa pythonovského prostředí, správce uv.lock}\par
+{\tiny \textbf{16. Lucia Morales} (\textit{Buenos Aires}) --- Python parsování starých textových logů}\par
+{\tiny \textbf{17. Amina Bello} (\textit{Káhira}) --- Archivářka textových protokolů, struktura dat}\par
+{\tiny \textbf{18. Joaquín Valdés} (\textit{Montevideo}) --- Terminal-first utility (tmux, zsh, vim)}\par
+{\tiny \textbf{19. Liam O'Connor} (\textit{Chicago}) --- Skenování starých hardwarových manuálů}\par
+{\tiny \textbf{20. Vincent} (\textit{Praha}) --- Audio streamy, DVB-T2 / USB tuner testy}\par
+{\tiny \textbf{21. Isla MacLeod} (\textit{Melbourne}) --- Auditní revize dokumentace a síťových tabulek}\par
+{\tiny \textbf{22. Greta Lindqvist} (\textit{Stockholm}) --- Čisté SVG šablony, minimalistický layout webu}\par
+{\tiny \textbf{23. Anomálie-00} (\textit{Virtuální uzel}) --- Simulovaný logovací servisní profil}\par
+{\tiny \textbf{24. Kamil} (\textit{Praha}) --- Lokální správa záloh a správce lokálního git zrcadla}\par
+\vspace{2pt}
+\textbf{\scriptsize\headfont III. UMĚLCI \& UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) --- 12 AKTÉRŮ}\par\vspace{1pt}
+{\tiny \textbf{25. Kamila} (\textit{Praha}) --- Fotochemie, 35mm film, vývojka Rodinal, zrno}\par
+{\tiny \textbf{26. Sarah ,,Satch'' Miller} (\textit{Montreal}) --- Živá elektroakustická improvizace, Ndef/NodeProxy}\par
+{\tiny \textbf{27. Matteo Rossi} (\textit{Milán}) --- Optoelektronika, fotorezistory, patch kabely}\par
+{\tiny \textbf{28. Hans Weber} (\textit{Berlín}) --- Sonifikace 50Hz rozvoden, německé grid datasety}\par
+{\tiny \textbf{29. Claire Laurent} (\textit{Paříž}) --- Výpočty candel/luxů pro optické scope projekce}\par
+{\tiny \textbf{30. Elena Rostova} (\textit{Boston}) --- NURBS křivky, parametrické plochy, geometrický art}\par
+{\tiny \textbf{31. Zoe Kurosawa} (\textit{Vancouver}) --- FFmpeg převody a střih audiovizuálních záznamů}\par
+{\tiny \textbf{32. Mateo Silva} (\textit{São Paulo}) --- Terénní nahrávky (field recording), geomagnetismus}\par
+{\tiny \textbf{33. Camila Rojas} (\textit{Santiago}) --- Seismická telemetrie, převod zlomů do zvukových vln}\par
+{\tiny \textbf{34. Mei-Ling Zhou} (\textit{Šanghaj}) --- Harmonická analýza kmitočtů, filtry vnímaného šumu}\par
+{\tiny \textbf{35. Hiroshi Tanaka} (\textit{Kjóto}) --- Real-time 3D shadery pro osciloskopové kreslení}\par
+{\tiny \textbf{36. Jáchym} (\textit{Praha}) --- Testování XYScope, zvukové performance v prostoru}\par
+\vspace{2pt}
+\end{multicols}
+\vspace{2pt}\hrule\vspace{2pt}
+{\tiny\foliofont \textbf{36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).}}
 }}
 \vspace{6pt}
 \begin{multicols}{2}

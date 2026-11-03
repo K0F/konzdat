@@ -5,6 +5,26 @@
 <title>KONZDAT Log_26_W45 — THE OBSERVATOŘ KONZDAT</title>
 <style>
     @font-face {
+        font-family: 'FolioBoldCond';
+        src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioMedium';
+        src: url('assets/fonts/Folio-TEE-Medium.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioExtraBold';
+        src: url('assets/fonts/FOLIOXB.TTF') format('truetype');
+    }
+    @font-face {
+        font-family: 'CompactaBlack';
+        src: url('assets/fonts/Compacta-PEE-Black.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'AlteHaasGrotesk';
+        src: url('assets/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+    }
+    @font-face {
         font-family: 'GoudyBookletter';
         src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
     }
@@ -99,28 +119,29 @@
         text-align: center;
     }
     h1 {
-        font-family: 'PosterBodoni', 'BodoniBT', 'Bauer Bodoni D EE', 'Bodoni MT', Didot, serif;
-        font-size: 32pt;
-        letter-spacing: 2px;
+        font-family: 'CompactaBlack', 'FolioBoldCond', 'FolioExtraBold', 'PosterBodoni', sans-serif;
+        font-size: 38pt;
+        letter-spacing: 2.5px;
         margin: 6px 0;
         text-transform: uppercase;
         font-weight: 900;
         color: #555555;
     }
     .subtitle {
-        font-family: 'GoudyBookletter', 'CenturySch', serif;
-        font-size: 10.5pt;
+        font-family: 'FolioBoldCond', 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
+        font-size: 11pt;
         font-weight: bold;
-        letter-spacing: 1px;
+        letter-spacing: 1.2px;
         margin: 4px 0;
         color: #555555;
     }
     .masthead-bar {
+        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
         border-top: 2px solid #555555;
         border-bottom: 2px solid #555555;
         display: flex;
         justify-content: space-between;
-        font-size: 8pt;
+        font-size: 8.5pt;
         padding: 4px 0;
         margin-top: 6px;
         font-weight: bold;
@@ -156,17 +177,20 @@
         color: #e3e3e3;
     }
     h2 {
-        font-size: 11pt;
+        font-family: 'FolioBoldCond', 'CompactaBlack', 'AlteHaasGrotesk', sans-serif;
+        font-size: 13pt;
         text-transform: uppercase;
         border-bottom: 2px solid #555555;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 0.5px;
+        letter-spacing: 1px;
         color: #555555;
     }
     h3 {
-        font-size: 9.5pt;
+        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
+        font-size: 10pt;
         text-transform: uppercase;
+        letter-spacing: 0.4px;
         margin: 8px 0 3px 0;
         color: #555555;
     }
@@ -298,7 +322,7 @@
 <span>VOL: KONZDAT Log_26_W45 — O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH</span>
 <span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7963 | Illumination: 35.6%</span>
+<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8048 | Illumination: 33.1%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -362,6 +386,61 @@ Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejší
 
 Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě.</p>
 </div>
+</div>
+<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
+<h2>SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)</h2>
+<div style='font-family:FolioMedium,sans-serif; font-size:8pt; margin-bottom:8px; color:#555555;'>Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) & 36 telemetrických stromů sítě</div>
+<div class='columns' style='gap:12px;'>
+<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>
+<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) — 12 AKTÉRŮ</h3>
+<div style='font-size:7.6pt; line-height:1.35;'>
+<div style='margin-bottom:2px;'><strong>01. Kryštof „Kof“ Pešek</strong> <em>(Praha)</em> — SuperCollider, C/C++, grid-sonifikace</div>
+<div style='margin-bottom:2px;'><strong>02. Mirek Pešek</strong> <em>(Praha)</em> — Hardware, 12V DC zdroje, Class D zesilovače</div>
+<div style='margin-bottom:2px;'><strong>03. Evelyn „Ev“ Vance</strong> <em>(Seattle)</em> — C++ optimalizace raylib, bezbloatwarový kód</div>
+<div style='margin-bottom:2px;'><strong>04. Marcus Brody</strong> <em>(Austin)</em> — ChromaDB, vektorové databázové indexování</div>
+<div style='margin-bottom:2px;'><strong>05. Devon Ray</strong> <em>(San Francisco)</em> — Linux admin, Fail2ban, nftables firewall</div>
+<div style='margin-bottom:2px;'><strong>06. Kenji Sato</strong> <em>(Tokio)</em> — Zakázkové DSP rutiny, wavetable generátory</div>
+<div style='margin-bottom:2px;'><strong>07. Min-Ho Park</strong> <em>(Soul)</em> — Low-level C ring buffers v /dev/shm, nulová latence</div>
+<div style='margin-bottom:2px;'><strong>08. Fatima Al-Hassan</strong> <em>(Dubaj)</em> — Síťová NTP synchronizace, distribuované uzly</div>
+<div style='margin-bottom:2px;'><strong>09. Kwame Mensah</strong> <em>(Akkra)</em> — Solární regulátory, ostrovní napájecí systémy</div>
+<div style='margin-bottom:2px;'><strong>10. Tariq Dlamini</strong> <em>(Johannesburg)</em> — Analogové obvody, chlazení výkonových členů</div>
+<div style='margin-bottom:2px;'><strong>11. Thiago Santos</strong> <em>(Belo Horizonte)</em> — Zpětná kompatibilita gcc/clang na starém Linuxu</div>
+<div style='margin-bottom:2px;'><strong>12. Ignác</strong> <em>(Praha)</em> — Správa uzlů, konfigurační automatizace</div>
+</div></div>
+<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>
+<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) — 12 AKTÉRŮ</h3>
+<div style='font-size:7.6pt; line-height:1.35;'>
+<div style='margin-bottom:2px;'><strong>13. Barbora</strong> <em>(Praha)</em> — Archivní křížové vazby, korekce textů, malé weby</div>
+<div style='margin-bottom:2px;'><strong>14. Pavel</strong> <em>(Brno/Praha)</em> — Fakturace, procesní skripty, logistika dodávek</div>
+<div style='margin-bottom:2px;'><strong>15. Aarav Sharma</strong> <em>(Bengaluru)</em> — Správa pythonovského prostředí, správce uv.lock</div>
+<div style='margin-bottom:2px;'><strong>16. Lucia Morales</strong> <em>(Buenos Aires)</em> — Python parsování starých textových logů</div>
+<div style='margin-bottom:2px;'><strong>17. Amina Bello</strong> <em>(Káhira)</em> — Archivářka textových protokolů, struktura dat</div>
+<div style='margin-bottom:2px;'><strong>18. Joaquín Valdés</strong> <em>(Montevideo)</em> — Terminal-first utility (tmux, zsh, vim)</div>
+<div style='margin-bottom:2px;'><strong>19. Liam O'Connor</strong> <em>(Chicago)</em> — Skenování starých hardwarových manuálů</div>
+<div style='margin-bottom:2px;'><strong>20. Vincent</strong> <em>(Praha)</em> — Audio streamy, DVB-T2 / USB tuner testy</div>
+<div style='margin-bottom:2px;'><strong>21. Isla MacLeod</strong> <em>(Melbourne)</em> — Auditní revize dokumentace a síťových tabulek</div>
+<div style='margin-bottom:2px;'><strong>22. Greta Lindqvist</strong> <em>(Stockholm)</em> — Čisté SVG šablony, minimalistický layout webu</div>
+<div style='margin-bottom:2px;'><strong>23. Anomálie-00</strong> <em>(Virtuální uzel)</em> — Simulovaný logovací servisní profil</div>
+<div style='margin-bottom:2px;'><strong>24. Kamil</strong> <em>(Praha)</em> — Lokální správa záloh a správce lokálního git zrcadla</div>
+</div></div>
+<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>
+<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>III. UMĚLCI & UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) — 12 AKTÉRŮ</h3>
+<div style='font-size:7.6pt; line-height:1.35;'>
+<div style='margin-bottom:2px;'><strong>25. Kamila</strong> <em>(Praha)</em> — Fotochemie, 35mm film, vývojka Rodinal, zrno</div>
+<div style='margin-bottom:2px;'><strong>26. Sarah „Satch“ Miller</strong> <em>(Montreal)</em> — Živá elektroakustická improvizace, Ndef/NodeProxy</div>
+<div style='margin-bottom:2px;'><strong>27. Matteo Rossi</strong> <em>(Milán)</em> — Optoelektronika, fotorezistory, patch kabely</div>
+<div style='margin-bottom:2px;'><strong>28. Hans Weber</strong> <em>(Berlín)</em> — Sonifikace 50Hz rozvoden, německé grid datasety</div>
+<div style='margin-bottom:2px;'><strong>29. Claire Laurent</strong> <em>(Paříž)</em> — Výpočty candel/luxů pro optické scope projekce</div>
+<div style='margin-bottom:2px;'><strong>30. Elena Rostova</strong> <em>(Boston)</em> — NURBS křivky, parametrické plochy, geometrický art</div>
+<div style='margin-bottom:2px;'><strong>31. Zoe Kurosawa</strong> <em>(Vancouver)</em> — FFmpeg převody a střih audiovizuálních záznamů</div>
+<div style='margin-bottom:2px;'><strong>32. Mateo Silva</strong> <em>(São Paulo)</em> — Terénní nahrávky (field recording), geomagnetismus</div>
+<div style='margin-bottom:2px;'><strong>33. Camila Rojas</strong> <em>(Santiago)</em> — Seismická telemetrie, převod zlomů do zvukových vln</div>
+<div style='margin-bottom:2px;'><strong>34. Mei-Ling Zhou</strong> <em>(Šanghaj)</em> — Harmonická analýza kmitočtů, filtry vnímaného šumu</div>
+<div style='margin-bottom:2px;'><strong>35. Hiroshi Tanaka</strong> <em>(Kjóto)</em> — Real-time 3D shadery pro osciloskopové kreslení</div>
+<div style='margin-bottom:2px;'><strong>36. Jáchym</strong> <em>(Praha)</em> — Testování XYScope, zvukové performance v prostoru</div>
+</div></div>
+</div>
+<div style='margin-top:8px; padding:6px 8px; border-top:1px dashed #555555; font-family:FolioMedium,sans-serif; font-size:7.6pt; line-height:1.35;'><strong>36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).</strong></div>
 </div>
 <div class='columns'>
 <div class='col'>

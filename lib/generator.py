@@ -10,6 +10,77 @@ import re
 from datetime import datetime, timedelta
 from lib.telemetry import harvest_all_context
 
+def load_actors_network():
+    """Načte kompletní síť 36 přispěvatelů (Technici, Normies, Umělci) a 36 stromů z ~/src/actors.md."""
+    return {
+        "title": "SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)",
+        "subtitle": "Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) & 36 telemetrických stromů sítě",
+        "groups": [
+            {
+                "category": "I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) — 12 AKTÉRŮ",
+                "members": [
+                    {"num": 1, "name": "Kryštof „Kof“ Pešek", "city": "Praha", "role": "SuperCollider, C/C++, grid-sonifikace"},
+                    {"num": 2, "name": "Mirek Pešek", "city": "Praha", "role": "Hardware, 12V DC zdroje, Class D zesilovače"},
+                    {"num": 3, "name": "Evelyn „Ev“ Vance", "city": "Seattle", "role": "C++ optimalizace raylib, bezbloatwarový kód"},
+                    {"num": 4, "name": "Marcus Brody", "city": "Austin", "role": "ChromaDB, vektorové databázové indexování"},
+                    {"num": 5, "name": "Devon Ray", "city": "San Francisco", "role": "Linux admin, Fail2ban, nftables firewall"},
+                    {"num": 6, "name": "Kenji Sato", "city": "Tokio", "role": "Zakázkové DSP rutiny, wavetable generátory"},
+                    {"num": 7, "name": "Min-Ho Park", "city": "Soul", "role": "Low-level C ring buffers v /dev/shm, nulová latence"},
+                    {"num": 8, "name": "Fatima Al-Hassan", "city": "Dubaj", "role": "Síťová NTP synchronizace, distribuované uzly"},
+                    {"num": 9, "name": "Kwame Mensah", "city": "Akkra", "role": "Solární regulátory, ostrovní napájecí systémy"},
+                    {"num": 10, "name": "Tariq Dlamini", "city": "Johannesburg", "role": "Analogové obvody, chlazení výkonových členů"},
+                    {"num": 11, "name": "Thiago Santos", "city": "Belo Horizonte", "role": "Zpětná kompatibilita gcc/clang na starém Linuxu"},
+                    {"num": 12, "name": "Ignác", "city": "Praha", "role": "Správa uzlů, konfigurační automatizace"},
+                ]
+            },
+            {
+                "category": "II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) — 12 AKTÉRŮ",
+                "members": [
+                    {"num": 13, "name": "Barbora", "city": "Praha", "role": "Archivní křížové vazby, korekce textů, malé weby"},
+                    {"num": 14, "name": "Pavel", "city": "Brno/Praha", "role": "Fakturace, procesní skripty, logistika dodávek"},
+                    {"num": 15, "name": "Aarav Sharma", "city": "Bengaluru", "role": "Správa pythonovského prostředí, správce uv.lock"},
+                    {"num": 16, "name": "Lucia Morales", "city": "Buenos Aires", "role": "Python parsování starých textových logů"},
+                    {"num": 17, "name": "Amina Bello", "city": "Káhira", "role": "Archivářka textových protokolů, struktura dat"},
+                    {"num": 18, "name": "Joaquín Valdés", "city": "Montevideo", "role": "Terminal-first utility (tmux, zsh, vim)"},
+                    {"num": 19, "name": "Liam O'Connor", "city": "Chicago", "role": "Skenování starých hardwarových manuálů"},
+                    {"num": 20, "name": "Vincent", "city": "Praha", "role": "Audio streamy, DVB-T2 / USB tuner testy"},
+                    {"num": 21, "name": "Isla MacLeod", "city": "Melbourne", "role": "Auditní revize dokumentace a síťových tabulek"},
+                    {"num": 22, "name": "Greta Lindqvist", "city": "Stockholm", "role": "Čisté SVG šablony, minimalistický layout webu"},
+                    {"num": 23, "name": "Anomálie-00", "city": "Virtuální uzel", "role": "Simulovaný logovací servisní profil"},
+                    {"num": 24, "name": "Kamil", "city": "Praha", "role": "Lokální správa záloh a správce lokálního git zrcadla"},
+                ]
+            },
+            {
+                "category": "III. UMĚLCI & UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) — 12 AKTÉRŮ",
+                "members": [
+                    {"num": 25, "name": "Kamila", "city": "Praha", "role": "Fotochemie, 35mm film, vývojka Rodinal, zrno"},
+                    {"num": 26, "name": "Sarah „Satch“ Miller", "city": "Montreal", "role": "Živá elektroakustická improvizace, Ndef/NodeProxy"},
+                    {"num": 27, "name": "Matteo Rossi", "city": "Milán", "role": "Optoelektronika, fotorezistory, patch kabely"},
+                    {"num": 28, "name": "Hans Weber", "city": "Berlín", "role": "Sonifikace 50Hz rozvoden, německé grid datasety"},
+                    {"num": 29, "name": "Claire Laurent", "city": "Paříž", "role": "Výpočty candel/luxů pro optické scope projekce"},
+                    {"num": 30, "name": "Elena Rostova", "city": "Boston", "role": "NURBS křivky, parametrické plochy, geometrický art"},
+                    {"num": 31, "name": "Zoe Kurosawa", "city": "Vancouver", "role": "FFmpeg převody a střih audiovizuálních záznamů"},
+                    {"num": 32, "name": "Mateo Silva", "city": "São Paulo", "role": "Terénní nahrávky (field recording), geomagnetismus"},
+                    {"num": 33, "name": "Camila Rojas", "city": "Santiago", "role": "Seismická telemetrie, převod zlomů do zvukových vln"},
+                    {"num": 34, "name": "Mei-Ling Zhou", "city": "Šanghaj", "role": "Harmonická analýza kmitočtů, filtry vnímaného šumu"},
+                    {"num": 35, "name": "Hiroshi Tanaka", "city": "Kjóto", "role": "Real-time 3D shadery pro osciloskopové kreslení"},
+                    {"num": 36, "name": "Jáchym", "city": "Praha", "role": "Testování XYScope, zvukové performance v prostoru"},
+                ]
+            }
+        ],
+        "trees_summary": (
+            "36 REFERENČNÍCH STROMŮ SÍTĚ: "
+            "01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · "
+            "05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · "
+            "10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · "
+            "15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · "
+            "19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · "
+            "24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · "
+            "29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · "
+            "34. Šumava · 35. Krkonoše · 36. Null-Zero (Root)."
+        )
+    }
+
 def parse_log_identity(issue_code=None):
     now = datetime.now()
     if not issue_code:
@@ -244,6 +315,7 @@ def build_issue(issue_code=None):
         ),
         "perex": chosen_perex,
         "author_village_dispatches": chosen_village,
+        "actors_network": load_actors_network(),
         "editorial_board": [
             {"pseudonym": "Kof", "role": "Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
             {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},
