@@ -1,9 +1,9 @@
 +============================================================================+
-|  THE OBSERVATOŘ KONZDAT — KONZDAT W44 (2026)                                |
+|  THE OBSERVATOŘ KONZDAT — KONZDAT Log_26_W45 (2026)                         |
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
-  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6585 | Illumination: 77.2%
+  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7955 | Illumination: 35.9%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
@@ -29,6 +29,46 @@ Náš konzdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému živ
 Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, hluboké drnčení kvokocella nataženého ve stodole, šum staré kazety nahrané mezi trámy, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.
 
 Tento list tiskneme na vlastním papíře, za vlastní peníze a z vlastní vůle. Nikdo nám do něj nemluví, nikdo v něm neinzeruje prací prášky a nikdo z něj nesbírá vaše data. Přečtěte si ho, složte ho do kapsy, předejte ho dál, nebo do něj zabalte jablka ze zahrady. Život je příliš krátký na to, abychom ho prožili jako nájemníci cizích obrazovek.
+
+------------------------------------------------------------------------------
+
+[HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ]
+
+=== Kof // Žižkovské podkroví // Pavlač nad kmitočtem sítě ===
+Prostředí: Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu
+Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.
+
+Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, kapka lihu na hlavy a dobrá paměť.
+
+=== Pavel // Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou ===
+Prostředí: Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu
+Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník se stejnou neúprosností jako v době baroka — nepotřebuje satelity ani GPS čipy.
+
+Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny v Jihlavě: ekospirituální sonickou instalaci '20dh — Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví jako starý kostelní zvon natažený přes celou krajinu.
+
+=== Bára // Sklepní zahrada a temná komora u potoka // Botičský meandr ===
+Prostředí: Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru
+Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, jako když vyplejete záhon před příchodem mrazíků.
+
+V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života.
+
+=== Lucia // Rezonanční světlík // Punctum Krásovka ===
+Prostředí: Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě
+Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.
+
+Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí.
+
+=== Matouš // Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem ===
+Prostředí: Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur
+Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů — Hade, Klokánek a Picard — drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.
+
+Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí.
+
+=== Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben ===
+Prostředí: Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče
+Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor ~/src/.agents jsme přebudovali na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny přímo na hardware t520, bazina a boxC.
+
+Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě.
 
 ------------------------------------------------------------------------------
 
@@ -449,27 +489,21 @@ Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své
 
 [ZÁVĚREČNÝ PEREX: SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ]
 
-PEREX ČÍSLA W44: ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
+ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 03. 11. 2026]:
 
-Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. Zapisujeme do kroniky naší dílny a života:
+Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:
 
-• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.
+• MATICE ČTYŘ OKEN A DEVILSPIE GRID: Na stanici t520 jsme zrušili chaos překrývajících se oken. Terminál dostal řád 2x2 rozdělený na čtyři přesné kvadranty ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) byl nasazen démon Devilspie, který hlídá geometrii plochy a usazuje každé nové okno tam, kde má své místo, aniž by člověk musel sahat na myš.
 
-• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím a tvářil se, že žádná flotila neexistuje. Stačilo ve tři ráno vlézt do konfigurace Syncthingu, povolit globální relé a přihodit dohledovaný tunel na boxC (port 22022). Odteď je telefon trvalým členem flotily, ať je zrovna na žižkovské wifině nebo na cestách. Obrázky tečou z kapsy rovnou do tiskového archu.
+• ZÁCHRANA VINTAGE KALENDÁŘE Z PLOTEN DELLU (OKSOFTWARE 2006): Ze starých záloh patnáctiletého Dellu jsme vytáhli zapomenutý kalendář z roku 2006 od OKsoftware (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky zreverzovali, napsali čistý převodník '~/bin/imp2ics' a vyexportovali data do univerzálního standardu RFC 5545 ICS pro tisk i elektronické kalendáře, a zároveň připravili spouštěč pod Wine '~/bin/vyroci'.
 
-• KÓTA +15,230 A ZÁPADNÍ SLOUP: V terénním zápisníku jsme našli přesný architektonický řez západního kamenného pilíře. Žádná velká filosofie, ale čistá kamenická míra, linka a stín. Kameník tesal do pískovce a nepřemýšlel o záchraně světa, nýbrž o tom, aby sloup držel klenbu.
+• JIHLAVSKÝ HORIZONT 2027 (LUNÁRNÍ METRICKÝ ČAS A 360° AZIMUT): Ve spolupráci s kurátorem Milošem Vojtěchovským pro Galerii Igloo v OGV Jihlava byl vytyčen roční cíl pro rok 2027: ekospirituální sonická instalace '20dh — Čas pro třetí milénium'. Původní dělení lunárního cyklu na 36 sektorů bylo povýšeno na plný kruh 360° azimutu (1° = 1h 58m 07s = 1.64 DH), kdy dilatace 1:360 zkomprimuje pozemský den do čtyř minut vlnění v SuperCollideru a přímého napojení na Observatoř.
 
-• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.
+• ELDAR.CZ A SAMIZDATOVÝ ARCHIV ČESKÉHO INTERNETU: Prozkoumán a zařazen do naší konspiscény legendární nymburský server eldar.cz, který od roku 1999 udržuje trojice Hade, Klokánek a Picard. Osm gigabajtů audio archivu pořadu Jitro kouzelníků z Rádia Akropolis, evidence českých megalitů a menhirů, sociální ekologie Bohuslava Blažka a raná decentralizace přes P2P vyhledávač YaCy dokazují, že svobodný malý web žije a nepotřebuje korporátní cloud.
 
-• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru do digitálního bezpečí. Když se v rourách zadrhl zednický PDF rejstřík, vytáhli jsme z útrob souborů panensky čisté JPEG streamy a sešili knihu do dokonalého svazku. Vznikl nástroj 'scan-book' a odteď může kdokoli zachránit starou knihu před zkázou pouhým listováním stran.
+• RESTRUKTURALIZACE DOKTRÍNY HERCOŮ A PŘÍKAZOVÝ LOG: Chybné založení '~/src/.agents' jako souboru bylo napraveno jeho přeměnou na plnohodnotný operační adresář flotily. Vznikl vyhledávací nástroj 'actors.sh', auditní log 'commands.log' a 36 stromů i herců v actors.md bylo přímo navázáno na hardware t520, bazina a boxC.
 
-• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, voňavé a vařené v rytmu srdce a litinové pánve.
-
-• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.
-
-• CHVÍLE CHYBNÉHO POZOROVÁNÍ (ČAS PROCITNUTÍ): Být tou básnickou pravdou mezi věcmi, kterou lze spatřit jedině ve chvíli zdánlivé chyby — v puklině chybného pozorování, jež je ve skutečnosti okamžikem prozření. Když se zdá, že krystal napálil čárku, když skener obrátí písmo nohama vzhůru a stroj hlásí poškozený soubor, právě v té chvíli úžasu a ticha procitáme k plné skutečnosti. Není to vada; je to klíč. Otočit list o sto osmdesát stupňů, uvidět obzor namalovaný na zdi a pochopit, že to podstatné se vždycky odehrává v meziprostoru, kde selhává kalkul a probouzí se živý duch.
-
-• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
+• ÚKLID PO VELIKÉ ČÍNSKÉ OKURCE (BOXC KOF17): Po masivním zálohování telefonu Xiaomi visel 916GB disk na pouhých 15 MB volného místa. Důkladnou prověrkou a odstraněním 143 hudebních duplicit a nedotažených fragmentů jsme uvolnili 2.0 GB životního prostoru na disku.
 
 ==============================================================================
 +============================================================================+

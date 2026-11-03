@@ -1,11 +1,11 @@
-# THE OBSERVATOŘ KONZDAT — KONZDAT W44 (2026)
+# THE OBSERVATOŘ KONZDAT — KONZDAT Log_26_W44 (2026)
 ### ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA
 
 ```
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║  THE OBSERVATOŘ KONZDAT // ISSUE W44 // ENCLOSED 7-DAY CYCLE                       ║
+║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W44 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6585 | Illumin ║
+║  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7955 | Illuminati ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -475,27 +475,15 @@ Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký pod
 Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!
 
 ## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ
-> PEREX ČÍSLA W44: ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
+> PEREX ČÍSLA Log_26_W44: ŽÁDNÝ GRUNT, ALE GRÓ [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
 
 Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. Zapisujeme do kroniky naší dílny a života:
 
-• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.
+• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku.
 
-• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím a tvářil se, že žádná flotila neexistuje. Stačilo ve tři ráno vlézt do konfigurace Syncthingu, povolit globální relé a přihodit dohledovaný tunel na boxC (port 22022). Odteď je telefon trvalým členem flotily, ať je zrovna na žižkovské wifině nebo na cestách. Obrázky tečou z kapsy rovnou do tiskového archu.
+• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím. Stačilo povolit globální relé v Syncthingu a přihodit dohledovaný tunel na boxC (port 22022). Obrázky tečou do archu.
 
-• KÓTA +15,230 A ZÁPADNÍ SLOUP: V terénním zápisníku jsme našli přesný architektonický řez západního kamenného pilíře. Žádná velká filosofie, ale čistá kamenická míra, linka a stín. Kameník tesal do pískovce a nepřemýšlel o záchraně světa, nýbrž o tom, aby sloup držel klenbu.
-
-• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.
-
-• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru do digitálního bezpečí. Když se v rourách zadrhl zednický PDF rejstřík, vytáhli jsme z útrob souborů panensky čisté JPEG streamy a sešili knihu do dokonalého svazku. Vznikl nástroj 'scan-book' a odteď může kdokoli zachránit starou knihu před zkázou pouhým listováním stran.
-
-• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, voňavé a vařené v rytmu srdce a litinové pánve.
-
-• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.
-
-• CHVÍLE CHYBNÉHO POZOROVÁNÍ (ČAS PROCITNUTÍ): Být tou básnickou pravdou mezi věcmi, kterou lze spatřit jedině ve chvíli zdánlivé chyby — v puklině chybného pozorování, jež je ve skutečnosti okamžikem prozření. Když se zdá, že krystal napálil čárku, když skener obrátí písmo nohama vzhůru a stroj hlásí poškozený soubor, právě v té chvíli úžasu a ticha procitáme k plné skutečnosti. Není to vada; je to klíč. Otočit list o sto osmdesát stupňů, uvidět obzor namalovaný na zdi a pochopit, že to podstatné se vždycky odehrává v meziprostoru, kde selhává kalkul a probouzí se živý duch.
-
-• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty.
+• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru Brother do bezpečí.
 
 ## XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU
 **ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY**

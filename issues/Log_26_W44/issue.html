@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang='cs-CZ'>
+<head>
+<meta charset='utf-8'>
+<title>KONZDAT Log_26_W44 — THE OBSERVATOŘ KONZDAT</title>
+<style>
+    @font-face {
+        font-family: 'GoudyBookletter';
+        src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
+    }
+    @font-face {
+        font-family: 'PosterBodoni';
+        src: url('assets/fonts/PosterBodoni.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'BodoniBT';
+        src: url('assets/fonts/BodoniBT.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'CenturySch';
+        src: url('assets/fonts/CenturySchTEE.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Regular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Italic.ttf') format('truetype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Bold.ttf') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Andron';
+        src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
+    }
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    body {
+        font-family: 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', 'Century Old Style T EE', 'Charis SIL', Georgia, serif;
+        font-feature-settings: "liga" 1, "dlig" 1, "onum" 1, "kern" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        background-color: #dcdcdc;
+        color: #555555;
+        margin: 0;
+        padding: 16px;
+        line-height: 1.45;
+        font-size: 10.5pt;
+    }
+    p, .box p, .box-invert p, .col p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+    .quote, .free-text, .ragged, .plate-caption, .ad-card, .stamp, footer, .masthead-bar {
+        text-align: left;
+    }
+    .author-sig {
+        text-align: right;
+        font-style: italic;
+        font-size: 8pt;
+        margin-top: 4px;
+        color: #555555;
+    }
+    .page-border {
+        border: 3px solid #555555;
+        padding: 18px;
+        position: relative;
+        background: #e3e3e3;
+        box-shadow: 4px 4px 0px #555555;
+    }
+    .cross {
+        position: absolute;
+        font-size: 16pt;
+        font-weight: 900;
+        color: #555555;
+    }
+    .tl { top: 4px; left: 8px; }
+    .tr { top: 4px; right: 8px; }
+    .bl { bottom: 4px; left: 8px; }
+    .br { bottom: 4px; right: 8px; }
+
+    header {
+        border-bottom: 4px double #555555;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        text-align: center;
+    }
+    h1 {
+        font-family: 'PosterBodoni', 'BodoniBT', 'Bauer Bodoni D EE', 'Bodoni MT', Didot, serif;
+        font-size: 32pt;
+        letter-spacing: 2px;
+        margin: 6px 0;
+        text-transform: uppercase;
+        font-weight: 900;
+        color: #555555;
+    }
+    .subtitle {
+        font-family: 'GoudyBookletter', 'CenturySch', serif;
+        font-size: 10.5pt;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin: 4px 0;
+        color: #555555;
+    }
+    .masthead-bar {
+        border-top: 2px solid #555555;
+        border-bottom: 2px solid #555555;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8pt;
+        padding: 4px 0;
+        margin-top: 6px;
+        font-weight: bold;
+        flex-wrap: wrap;
+        gap: 6px;
+        color: #555555;
+    }
+    .columns {
+        display: flex;
+        gap: 16px;
+    }
+    .col {
+        flex: 1;
+    }
+    .box {
+        border: 2px solid #555555;
+        padding: 12px;
+        margin-bottom: 14px;
+        background: #e3e3e3;
+        box-shadow: 3px 3px 0px #555555;
+        position: relative;
+    }
+    .box-invert {
+        background: #555555;
+        color: #e3e3e3;
+        border: 2px solid #555555;
+        padding: 12px;
+        margin-bottom: 14px;
+        box-shadow: 3px 3px 0px #777777;
+        position: relative;
+    }
+    .box-invert h2, .box-invert h3, .box-invert p {
+        color: #e3e3e3;
+    }
+    h2 {
+        font-size: 11pt;
+        text-transform: uppercase;
+        border-bottom: 2px solid #555555;
+        padding-bottom: 4px;
+        margin-top: 0;
+        letter-spacing: 0.5px;
+        color: #555555;
+    }
+    h3 {
+        font-size: 9.5pt;
+        text-transform: uppercase;
+        margin: 8px 0 3px 0;
+        color: #555555;
+    }
+    .quote {
+        border: 2px solid #555555;
+        border-left: 6px solid #555555;
+        padding: 8px 12px;
+        font-style: italic;
+        margin: 10px 0;
+        font-size: 8.5pt;
+        background: #dedede;
+        color: #555555;
+    }
+    .plate {
+        text-align: center;
+        margin: 10px 0;
+        border: 1px dashed #555555;
+        padding: 6px;
+        background: #e3e3e3;
+        position: relative;
+    }
+    .plate img {
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        filter: contrast(135%) grayscale(100%);
+        opacity: 0.88;
+    }
+    .plate-caption {
+        font-size: 7.5pt;
+        margin-top: 4px;
+        text-align: left;
+        color: #555555;
+    }
+    .ad-card {
+        border: 2px dashed #555555;
+        padding: 8px;
+        margin-bottom: 10px;
+        background: #e3e3e3;
+        position: relative;
+    }
+    .ad-header {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        font-size: 8pt;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+        color: #555555;
+    }
+    .ad-price {
+        background: #555555;
+        color: #e3e3e3;
+        padding: 1px 4px;
+        font-size: 7.5pt;
+    }
+    .ad-body {
+        font-size: 8pt;
+        line-height: 1.25;
+        color: #555555;
+    }
+    .stamp {
+        border: 2px solid #555555;
+        color: #555555;
+        display: inline-block;
+        padding: 3px 8px;
+        font-weight: bold;
+        transform: rotate(-1.5deg);
+        font-size: 7.5pt;
+        text-transform: uppercase;
+    }
+    footer {
+        border-top: 2px solid #555555;
+        padding-top: 6px;
+        margin-top: 14px;
+        font-size: 7.5pt;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        color: #555555;
+    }
+    #editor-bar {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        z-index: 99999;
+        background: #333333;
+        color: #e3e3e3;
+        border: 2px solid #e3e3e3;
+        padding: 8px 12px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        display: none; /* Skryto ve výchozím stavu, aktivuje se pouze při ?edit v URL nebo Alt+E */
+        gap: 8px;
+        align-items: center;
+        box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+    }
+    #editor-bar button {
+        background: #e3e3e3;
+        color: #555555;
+        border: 1px solid #555555;
+        padding: 4px 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+    #editor-bar button:hover {
+        background: #ffeb3b;
+        color: #000;
+    }
+    @media print {
+        body { background: #e3e3e3; color: #555555; padding: 0; }
+        .page-border { box-shadow: none; border-width: 1.5px; }
+        #editor-bar, .delete-block-btn { display: none !important; }
+    }
+    </style>
+</head>
+<body>
+<div class='page-border'>
+<span class='cross tl'>+</span><span class='cross tr'>+</span>
+<span class='cross bl'>+</span><span class='cross br'>+</span>
+<header>
+<div class='stamp'>OFFLINE-FIRST KONZDAT // ISSUE Log_26_W44 (2026) // COPYLEFT CC0</div>
+<h1>THE OBSERVATOŘ KONZDAT</h1>
+<div class='subtitle'>ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
+<div class='masthead-bar'>
+<span>VOL: KONZDAT Log_26_W44 — ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026]</span>
+<span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
+<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7955 | Illumination: 35.9%</span>
+<span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
+</div>
+</header>
+<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>
+<span><strong>ARCHIV VYDÁNÍ (PERMALINKY):</strong></span> 
+<a href='/konzdat/Log_26_W45/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W45 (Aktuální)]</a> 
+<a href='/konzdat/Log_26_W44/' style='color:#444; margin-right:8px;'>[Log_26_W44]</a> 
+<span style='color:#888;'>| Stálá adresa: <a href='http://xn--peek-h6a.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>
+</div>
+<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
+<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>
+<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se do neprozkoumaných vod neméně upřímného a pokrouceně jiného.
+
+Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. Mějte je na mysli, a ne pod postelí.
+
+Zdravíme opatrovníky z říší jakkoli odlehlých.
+
+— S pozdravem dušičkový editorial.</div>
+</div>
+<div class='columns'>
+<div class='col'>
+<div class='box-invert'>
+<h2>I. REVOLUČNÍ TECHNO-OPTIMISMUS</h2>
+<p style='font-size:8pt;'>MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.
+
+Náš konzdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, a pak ho zase zavřete a jdete se projít ven.
+
+Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, hluboké drnčení kvokocella nataženého ve stodole, šum staré kazety nahrané mezi trámy, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.
+
+Tento list tiskneme na vlastním papíře, za vlastní peníze a z vlastní vůle. Nikdo nám do něj nemluví, nikdo v něm neinzeruje prací prášky a nikdo z něj nesbírá vaše data. Přečtěte si ho, složte ho do kapsy, předejte ho dál, nebo do něj zabalte jablka ze zahrady. Život je příliš krátký na to, abychom ho prožili jako nájemníci cizích obrazovek.</p>
+</div>
+<div class='box'>
+<h2>II. OBSERVATOŘ: 50 Hz GRID BREATH</h2>
+<p style='font-size:8pt; white-space: pre-line;'>Celý týden jsme v noci sledovali obyčejný elektrický proud v zásuvce. Lidé si myslí, že v drátech je pořád stejné napětí, ale není to pravda. Síť je jako obrovská řeka. Kolem půlnoci, když v Praze zhasnou výlohy a lidé jdou spát, proud se uklidní. Hučení transformátorů ztichne o půl tónu níž. 
+
+Když jsme ten signál pustili do starých reproduktorů bez filtrů, znělo to jako vzdálený příboj moře. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje z vozovny Žižkov, se v tónu ozve krátké zachvění — město se nadechuje k novému dni. Nepotřebujeme drahé vědecké aparatury, abychom cítili, že jsme součástí jednoho velkého živého těla krajiny.</p>
+</div>
+<div class='plate'>
+<img src='../../assets/plate_01_syncthing_noc.png' alt='plate'>
+<div class='plate-caption'><strong>OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC.</strong></div>
+</div>
+<div class='box'>
+<h2>IV. LIDOVÉ NOVINY (1918/2026) & SOCIALISTICKÝ LETÁK</h2>
+<h3>[ŽIŽKOVSKÝ FEJETON (ŘÍJEN 2026)] O PŘÍSTROJÍCH, KTERÉ NÁM CHTĚJÍ POROUČET</h3>
+<div style='font-size:7.5pt; font-style:italic;'>Autor: Kof</div>
+<p style='font-size:8pt; white-space: pre-line;'>Člověk si v dobré víře pořídí telefon nebo psací stroj a domnívá se, že má doma užitečného sluhu, podobně jako valchu, rýč nebo trakař. Ale kdepak, ctěný čtenáři! Dnešní aparát není sluha, nýbrž dotěrný domovní důvěrník z cizí říše za oceánem. Sedí vám v kapse u vesty, každých pět minut zatahává za šos a pištivým hláskem hlásí: 'Račte prominout, pane rado, ale právě vyšla nová aktualizace našich obchodních podmínek o devíti stech odstavcích, buďte tak laskav a podepište!'
+
+Když sedlák na Hané zapřáhl koně do pluhu, kůň neodesílal do Vídně každé dvě vteřiny telegram o tom, kolik brázd bylo vyoráno a jakého ovsa kůň ráčil požít. Dnešní korporátní mašinérie však bez ustání telegrafuje kamsi do ciziny každý váš povzdech. Proto my bereme do ruky šroubovák a pájku, odpájíme z mašiny všechny ty zbytečné a dotěrné drátky a necháme ji jen tiše a poctivě sloužit. Nástroj má poslouchat svého pána, a ne cizího akcionáře.</p>
+<h3>[ZÁPISNÍK Z KUŘIMI (ŘÍJEN 2026)] O RANNÍ SMĚNĚ, LITINĚ A TICHU ZA NÁDRAŽÍM</h3>
+<div style='font-size:7.5pt; font-style:italic;'>Autor: Pavel</div>
+<p style='font-size:8pt; white-space: pre-line;'>Když v pět ráno vystoupíte na nádraží v Kuřimi, nepotkáte žádné ideologie ani politická hesla. Potkáte chladný ranní vzduch, vůni nafty z posunovacího motoráku a lidi, co v tichu jdou s kastrolem v brašně do fabriky. Ruce mají ztuhlé od podzimního chladu, na peróně padne pár klidných slov o tom, jestli o víkendu přijdou mrazíky a jak nejlíp uložit jablka ve sklepě.
+
+Zdejší litinové mašiny nepotřebují žádnou propagandu. Drží geometrii po celá desetiletí, protože ocel a lidský um nepodléhají volebním cyklům ani křiku z televize. Když vyjdete za fabriku směrem k polím, rozhostí se hluboké ticho. V tom tichu je víc poctivé pravdy než ve všech manifestech světa: země odpočívá, práce dává smysl a člověk má zůstat věrný svému gró a svým lidem.</p>
+<h3>[DROBNÝ PŘÍBĚH ZE ŽIŽKOVSKÉHO REVÍRU] PŘÍPAD PODEZŘELÉHO PÁNA S PÁJKOU</h3>
+<div style='font-size:7.5pt; font-style:italic;'>Autor: Jakub</div>
+<p style='font-size:8pt; white-space: pre-line;'>Včera dopoledne stanul před policejním komisařstvím na Žižkově starší muž, pan K. P., bytem v podkroví, obviněný sousedkou z podezřelé činnosti. Hlídka u něj při prohlídce nalezla starý rozebraný počítač, kus měděného plechu a krabičku s kalafunou. Na dotaz policejního rady, co s tím v noci páchá, pan K. P. klidným hlasem odpověděl: 'Pane komisaři, opravuji staré rádio po strýci a poslouchám, jak hučí vítr na Vítkově.' Na otázku, zda na to má ministerskou licenci, vytáhl z kapsy kapesní nůž a krajíc chleba. Případ byl odložen pro nedostatek trestné podstaty a komisař si nechal od pana K. P. opravit starou lampičku na stole.</p>
+</div>
+<div class='plate'>
+<img src='../../assets/plate_w44_stul_aparat.png' alt='plate'>
+<div class='plate-caption'><strong>OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku.</strong></div>
+</div>
+<div class='box'>
+<h2>V. CYPHERPUNKS ⨂ PERMACULTURE</h2>
+<h3>BRAMBORY A ŠIFRY: SPOJENÍ ZAHRADY A DÍLNY</h3>
+<div style='font-size:7.5pt; font-weight:bold;'>Proč má permakultura a svobodná tvorba stejné kořeny</div>
+<p style='font-size:8pt; white-space: pre-line;'>Před padesáti lety začali lidé kolem Billa Mollisona mluvit o permakultuře: o tom, že půda není průmyslová továrna na chemická rajčata, ale živý organismus, který potřebuje péči, pestrost a trpělivost. Před třiceti lety zase lidé kolem prvního svobodného softwaru pochopili, že komunikace mezi lidmi nesmí patřit státní poště ani monopolnímu telegrafu.
+
+Dnes vidíme, že je to jedno a totéž řemeslo. 
+Když si na zahradě zasadíte starou odrůdu jabloně a kompostujete listí, děláte přesně to samé, jako když si starý počítač vyčistíte od šmírovacích programů a píšete na něm texty pro přátele. V obou případech se vymaňujete ze závislosti na korporacích, které vám chtějí prodat předražené jedy. Pěstovat vlastní zeleninu a spravovat si vlastní nástroje je největší svoboda, jakou člověk má.</p>
+</div>
+<div class='box'>
+<h2>VI. VÝCHODNÍ DRUHÁ KULTURA (1984 / 2026)</h2>
+<h3>PÁSKY ZE SKLEPA: ODKAZ DRUHÉ KULTURY</h3>
+<div style='font-size:7.5pt; font-weight:bold;'>Když se muzika nahrávala na kazeťák a texty se bušily přes kopírák</div>
+<p style='font-size:8pt; white-space: pre-line;'>V sedmdesátých a osmdesátých letech napsal Ivan Martin Jirous slavnou větu: 'Cílem undergroundu je vytvoření druhé kultury, která bude naprosto nezávislá na oficiálních kanálech.'
+
+Lidé se scházeli ve sklepích, někdo přinesl starý kotoučák Tesla B100, z pásku padal rezavý prach a z reproduktorů zněl syrový hlas Pavla Zajíčka nebo saxofon Vráti Brabence. Nikdo za to neplatil žádné poplatky, nikdo neměl smlouvu s nahrávací společností. Byla to čistá radost z toho, že jsme spolu a že pravda se dá říct i v době největšího marasmu.
+
+Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hudbu. My říkáme: vemte kytaru, zapněte starý zesilovač, nahrajte písničku kamarádovi na kazetu nebo na flashku. Druhá kultura nepotřebovala povolení Pragokoncertu a my nepotřebujeme souhlas kalifornských serverů. Pravda je v přítomnosti, v hluku a v lidském hlase.</p>
+</div>
+<div class='box' style='border-left: 5px solid #555555;'>
+<h2>CHŘTÁN ARCHIVU DOKOŘÁN!</h2>
+<div style='font-size:7.5pt; font-weight:bold;'>KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)</div>
+<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]</div>
+<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #555555; padding-bottom:4px;'>Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.</p>
+<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>
+<div style='font-size:7.5pt; font-weight:bold;'>FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA</div>
+<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
+
+Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
+
+Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...</p>
+</div>
+<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>
+<div style='font-size:7.5pt; font-weight:bold;'>FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI</div>
+<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
+
+Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.</p>
+</div>
+</div>
+<div class='box'>
+<h2>VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU</h2>
+</div>
+<div class='box-invert'>
+<h2>VZPOMÍNKA A RADOSTNÁ ZPRÁVA // ŽIVÍ A ODEŠLÍ</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kdo s námi stále je a kdo už hraje na druhém břehu</div>
+<h3 style='color:#fff;'>• VRÁŤA BRABENEC ŽIJE A FOUKÁ DÁL! (Básník, zahradník a saxofonista The Plastic People of the Universe)</h3>
+<p style='font-size:7.5pt; line-height:1.25;'>S velkou úlevou opravujeme včerejší noční omyl: Vráťa Brabenec samozřejmě ŽIJE! Je zdráv, sází stromy, píše břitké básně a do saxofonu fouká s takovou silou, že z toho praskají všechny falešné fasády. Přejeme mu pevné zdraví a dalších padesát let svobody! Jak Vráťa říká: 'Když do toho foukneš, musí v tom bejt cejtit člověk, a ne žádná mašina.'</p>
+<h3 style='color:#fff;'>• PAVEL ZAJÍČEK (1951–2024) (Básník a hlas legendárních DG 307)</h3>
+<p style='font-size:7.5pt; line-height:1.25;'>Vzpomínáme na Pavla Zajíčka. Člověk, který v době největší normalizační beznaděje dokázal do mikrofonu zakřičet pravdu tak syrově, že z toho tuhla krev v žilách. 'Dar stínum... a ticho před bouří.' Jeho slova a tlučení do železných tyčí zůstávají v základech všeho poctivého, co se u nás kdy nahrálo.</p>
+<h3 style='color:#fff;'>• STEVE ALBINI (1962–2024) (Zvukař, který nahrával lidi, ne počítače)</h3>
+<p style='font-size:7.5pt; line-height:1.25;'>Steve Albini celý život odmítal digitální leštění a nahrával kapely přímo na magnetofonový pás. Říkal: 'Kapela má znít tak, jak hraje v místnosti. Moje práce je postavit mikrofon a nepřekážet.' Čest jeho poctivému přístupu k řemeslu.</p>
+</div>
+</div>
+<div class='col'>
+<div class='box'>
+<h2>VIII. AI HACKING: 1-BIT WEIGHTS ON CPU</h2>
+<h3>[POLOVODIČE // BJT & FET] POSUN PRACOVNÍHO BODU TRANZISTORU (BIASING JAKO ESTETICKÁ VOLBA)</h3>
+<p style='font-size:8pt;'>Když zapájíš tranzistor do obvodu, není to jen binární přepínač pro nuly a jedničky. Tranzistor je živý křemíkový krystal s nelineární odezvou. Klidový proud na bázi (bias) určuje, kde v převodní křivce signál dýchá. Nastavíš-li pracovní bod doprostřed lineární oblasti (třída A), získáš věrné zrcadlení reality, ale s obrovským tepelným vyzařováním — klidový proud protéká i v naprostém tichu.
+
+Hackování biasem začíná tam, kde opustíš učebnicové tabulky. Vytoč klidový proud do mírné saturace a získáš teplý asymetrický ořez bohatý na druhou harmonickou, který zní jako starý lampový pult. Nebo naopak stáhni předpětí k bodu zániku (studená třída B): jemné nuance signálu se utopí v křemíkovém tichu a z beden lezou jen syrové, břitké tranzienty. Kdo ovládá bias, nepracuje se signálem jako s daty, ale ohýbá samotný prostor, ve kterém se signál může narodit.</p>
+<h3>[MAGNETOFONY // TESLA & STUDER] PŘEDMAGNETIZACE PÁSKU (HF AC BIAS): JAK PROBUDIT SPÍCÍ OXID ŽELEZA</h3>
+<p style='font-size:8pt;'>Magnetické zrnko oxidu železa nanesené na pásku trpí hysterezí: je líné, pod určitou prahovou hodnotou se nezmagnetuje vůbec a malé signály by se ztratily v šumu. Proto každý poctivý magnetofon (od Tesly B100 po studiové Studery) míchá do záznamové hlavy neslyšitelný vysokofrekvenční kmitočet — AC Bias (obvykle 100 kHz).
+
+Tento ultrazvukový bias neustále třese magnetickými doménami tam a zpět. Zvukový signál pak nepřekonává mrtvou zónu z nuly, ale 'surfuje' na rozkmitaných částicích v naprosté linearitě. Když v noci vezmeš ladicí šroubovák a pootočíš biasovým trimrem na desce předzesilovače, začnou se dít věci: přebiasovaný pásek ztratí výšky, ale basy získají hustotu taveného olova a sametovou kompresi; podbiasing zase otevře syrové, radioaktivní jiskření v tranzientech. Bias není korekce chyby; je to neviditelné vlnění, které z mrtvého pásku dělá živou akustickou paměť.</p>
+<h3>[OP-AMP // GALVANICKÉ VAZBY] DC OFFSET A VIRTUÁLNÍ ZEM: VLÁDCE NULOVÉHO BODU</h3>
+<p style='font-size:8pt;'>V symetrickém napájení operačního zesilovače žijeme v iluzi, že nula je přirozený střed světa. Jenže žádný operační zesilovač není dokonalý: vstupní klidové proudy (input bias current) vytvářejí na vstupech parazitní stejnosměrný úbytek — DC offset. Většina inženýrů se ho hystericky snaží vyrušit oddělovacími elektrolyty. Tím však odříznou infrazvuk a galvanickou vazbu na tělo přístroje.
+
+V naší dílně naopak DC offset využíváme. Pomalým posunem virtuální země pomocí víceotáčkového trimru vnášíme do obvodu asymetrii. Signál se při limitaci nechová symetricky jako v počítačovém pluginu, ale stéká k jedné kolejnici jako voda po nakloněném stole. Když takto vychýlený signál pošleme do cívky reproduktoru, membrána se vychýlí ze svého klidového lože a snímá akustický tlak místnosti s úplně jinou mechanickou tenzí. Nulový bod není geometrická danost; je to politické rozhodnutí sazeče signálu.</p>
+<h3>[1-BIT NEURONY // CPU HACKING] PŘEPISOVÁNÍ BIAS TENSORŮ NA STARÉM CPU: NÁLADA MODELU BEZ TRÉNOVÁNÍ</h3>
+<p style='font-size:8pt;'>Korporace nás krmí mýtem, že velký jazykový model potřebuje farmu stomegawattových GPU. To je lež pro investory. Matematika neuronové vrstvy je prostá: y = W · x + b. Matice vah W určuje vztahy mezi tokeny, ale bias vektor b je absolutní posun — hodnota, která se přičte i tehdy, kdy je vstup nulový (naprosté ticho).
+
+Když model zkvantujeme na 1-bit nebo 4-bity a spustíme ho lokálně na starém čtyřjádrovém procesoru bez GPU, váhy jsou zamčené v paměti. Ale biasový vektor v RAM má jen pár kilobytů. Když do paměti zasáhneme jednoduchým skriptem v C přes /dev/shm a posuneme biasové složky v koncových vrstvách, změníme 'temperament' celého systému jedním zápisem o 128 bytech. Posun biasu směrem k entropii z modelu vyrazí korporátní uhlazenost, přestane mluvit jako marketingový leták a začne generovat syrové, úsečné vize. Nepotřebujeme model přetrénovávat; stačí mu posunout jeho vnitřní nulu.</p>
+</div>
+<div class='box'>
+<h2>IX. HLASY Z UNDERGROUNDOVÝCH KANÁLŮ</h2>
+<div class='quote'>"Pod žižkovskou dlažbou a vinohradskými základy leží 450 milionů let staré moře Barrandienu. Každá vápencová deska v ostění domů a každá břidlice na Vítkově v sobě nese zkamenělá těla trilobitů a ortocerů. Nestavíme město na prázdnotě, ale na masivu ztuhlého prvohorního času."<br><strong>— Pavel</strong></div>
+<div class='quote'>"Zatluč měděnou zemnicí tyč metr a půl hluboko do vlhké hlíny pod tratí a změř střídavý potenciál vůči 50Hz elektrické síti. Křemík v našich starých procesorech je vyčištěný křemen z téhož dna. Veleduch zemský není esoterická fráze; je to obrovský nízkofrekvenční rezonátor rotující pod našima nohama."<br><strong>— Kof</strong></div>
+<div class='quote'>"Když spustíš hydrofon do skalní pukliny v Prokopském údolí nebo položíš piezo-snímač na žulový blok u trati, neuslyšíš ticho. Uslyšíš hluboký tellurický tón, kterým skála odpovídá na průjezd každého vlaku a na slapové síly ubývajícího Měsíce."<br><strong>— Lucia</strong></div>
+</div>
+<div class='plate'>
+<img src='../../assets/plate_w44_soumrak_vitkov.png' alt='plate'>
+<div class='plate-caption'><strong>OBR. 3 — Soumrak nad Vítkovem (25. října, Camera). Světlo mizí za obzorem, začíná nízkofrekvenční naslouchání zemi.</strong></div>
+</div>
+<div class='box'>
+<h2>X. NEVIDITELNÝ PES & BOJKOT TELECOMU (1998)</h2>
+<h3>BOJKOT TELECOMU 1998 & POČÁTEK NEZÁVISLÉHO WEBU</h3>
+<div style='font-size:7.5pt; font-style:italic;'>Autor: Jakub</div>
+<p style='font-size:8pt; white-space: pre-line;'>V listopadu 1998 vyhlásil Ondřej Neff na Neviditelném psu a skupina kolem českých BBS legendární akci Bojkot Telecomu: protest proti zlodějským minutovým tarifům SPT Telecom za dial-up připojení. Tisíce lidí po celé republice na den vytáhly modem ze zásuvky a odmítly platit monopolu za každou vteřinu vzduchu.
+
+Z tohoto odporu se zrodil skutečný český internet: malý, textový, drsný a nezávislý. Lidé psali weby v čistém HTML bez javascriptových sledovačů, fanziny vycházely na disketách a pošta se stahovala přes noc dávkově. Dnes stojíme před týmž úkolem: vytrhnout naše stroje ze spárů nových digitálních monopolů a vrátit se k poctivé síti mezi přáteli.</p>
+</div>
+<div class='box'>
+<h2>XII. KULTURNÍ ŽIVOT V PRAZE: REÁLNÝ PROGRAM PRO TÝDEN W45 (2. 11. — 8. 11. 2026)</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>Kde se ještě dýchá: Punctum, Ponrepo, Studio Hrdinů, Klubovna, Venuše, Underdogs, Petrohradská, Bio Oko</div>
+<h3>[ZVUK // MODULÁRY // OTEVŘENÁ DÍLNA] PONDĚLÍ 2. 11. // PUNCTUM — KRÁSOVKA (Žižkov)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Poslechový večer a otevřená dílna: DIY analogová syntéza, stavba pasivních filtrů a ladění kmitočtů. Přineste vlastní rozebrané desky a pájedla, z kuchyňky voní čaj. Žádné vstupné, žádné VIP zóny — jen poctivý hluboký tón rezonující starou žižkovskou zdí.
+— Kof</p>
+<h3>[35mm PÁS // EXPERIMENTÁLNÍ ANIMACE // NFA] ÚTERÝ 3. 11. // KINO PONREPO (Bartolomějská 11)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Projekce z původního 35mm celuloidu: Československá experimentální animace a koláže 60. let (Jan Švankmajer, Radek Pilař, Jiří Trnka). Lektorský úvod kurátora Národního filmového archivu. Projektor v kabině vrčí, v sále voní filmový pás a zrno dýchá teplem, které žádný monitor nenahradí.
+— Lucia</p>
+<h3>[FANZINY // KNIHAŘSKÁ DÍLNA // SAMIZDAT] ÚTERÝ 3. 11. // KLUBOVNA DEJVICE (Ul. Generála Píky)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Setkání tvůrců nezávislých tiskovin: páková řezačka, ruční sešívačky sponek, výměna fanzinů a debata o přímé distribuci po kapsách kabátů. Žádní sponzoři ani korporátní granty, jen radost z papíru.
+— Bára</p>
+<h3>[SUROVÝ BETON // AUTORSKÉ DIVADLO] STŘEDA 4. 11. // STUDIO HRDINŮ (Suterén Veletržního paláce)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Autorská inscenace v betonovém suterénu: monolog bez mikroportů a bez scénických dekorací. Pouze lidský hlas, ostré světlo a monumentální ozvěna funkcionalistických železobetonových sloupů.
+— Pavel</p>
+<h3>[RONDOKUBISMUS // POHYBOVÁ PERFORMANCE] ČTVRTEK 5. 11. // VENUŠE VE ŠVEHLOVCE (Slavíkova 22, Žižkov)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Experimentální taneční a zvuková performance v rondokubistickém sále architekta Janáka z roku 1923. Akustika sálu propojená s kontaktními mikrofony na dřevěné podlaze.
+— Lucia</p>
+<h3>[HLUK // PREPAROVANÁ KYTARA // LAMPOVÁ APARATURA] PÁTEK 6. 11. // PUNCTUM — KRÁSOVKA (Krásova 2)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Živý koncert: preparované struny, páskové echo Tesla a hutná dronová plocha. Hlasitost přiměřená zdivu, pivo z lokálního pivovaru a setkání lidí, kteří nehledají komerční pozlátko.
+— Matouš</p>
+<h3>[SUTERÉN // POST-PUNK // SMÍCHOVSKÝ INDUSTRIAL] SOBOTA 7. 11. // UNDERDOGS' BALLROOM (Nádražní 3, Smíchov)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Suterénní sál pod smíchovským nádražím: syrový post-punk a kazetové smyčky. Žádný autotune, dřevěná basa tlačí vzduch a podlaha se chvěje pod nohama.
+— Jakub</p>
+<h3>[OTEVŘENÉ ATELIÉRY // LINORYT & SÍTOTISK] SOBOTA 7. 11. // PETROHRADSKÁ KOLEKTIV (Vršovice)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Podzimní otevřené ateliéry: výstava rezidentů, ukázky ručního tisku linorytů a sítotiskových grafik. Kamna hřejí, v dílně voní barvy a na stole leží teplý jablečný závin.
+— Bára</p>
+<h3>[DOKUMENTÁRNÍ NEDĚLE // OZVĚNY JI.HLAVY] NEDĚLE 8. 11. // BIO OKO (Františka Křížka 15, Letná)</h3>
+<p style='font-size:8pt; white-space: pre-line;'>Ozvěny festivalu dokumentárních filmů Ji.hlava: syrové portréty lidí z českých periferií, železničářů a venkovských samotářů za lidové vstupné.
+— Kof</p>
+</div>
+<div class='box'>
+<h2>STAROMĚSTSKÝ ORLOJ A LIDSKÝ ČAS</h2>
+<div style='font-size:7.5pt; font-weight:bold;'>Jak měřit den podle slunce, stínu a Měsíce, a ne podle budíku</div>
+<p style='font-size:8pt; white-space: pre-line;'>Když Jan Šindel a Mikuláš z Kadaně stavěli před šesti sty lety Staroměstský orloj, nechtěli lidi honit do práce. Orloj ukazuje staročeský čas — hodiny počítané od západu slunce, kdy má člověk sedět u večeře a odpočívat. Ukazuje, kde zrovna stojí Měsíc a v jakém znamení putuje Slunce.
+
+Dnešní člověk je uštvaný vteřinovými ručičkami a kalendáři v telefonu. My v dílně se učíme vracet k lidskému času: vstávat se světlem, pracovat, dokud je chuť a síla, a v noci nechat stroje spát. Dnes je Měsíc v ubývající fázi — svítí ještě z devadesáti procent, ale pomalu se choulí k novu. Je to čas na úklid stolu, na dokončení staré práce a na klidný spánek.</p>
+<h3>MECHANICKÉ ALLEGORIE KŘEMÍKU:</h3>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>[Smrtka s kosou]:</strong> Tahá za zvoneček a připomíná: Čas utíká, kamaráde. Neplýtvej životem na hlouposti a neztrácej čas s lidmi, kteří za to nestojí.</div>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>[Marnivec se zrcadlem]:</strong> Dívá se do skla a obdivuje svůj nový oblek a nový telefon. Zapomněl, že pod šaty je jen křehké tělo, které jednou zchladne.</div>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>[Lakomec s měšcem]:</strong> Počítá peníze a bojí se, že mu někdo vezme jeho úspory. Žije ve strachu a neumí se podělit o krajíc chleba.</div>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>[Rozkošník]:</strong> Hledá lacinou zábavu, která ho za pět minut omrzí. Ráno se probudí s prázdnou hlavou a těžkým srdcem.</div>
+</div>
+<div class='box'>
+<h2>ZTRÁTY A NÁLEZY V ULICÍCH A V ŽIVOTĚ</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Drobné příběhy z kapsy, z chodníku a z tramvaje</div>
+<div style='font-size:8pt; margin-bottom:4px;'><strong>[ZTRACENO] Kapesní zavírací nůž rybička s dřevěnou střenkou</strong><br>Vypadl pravděpodobně na lavičce u Buštěhradské dráhy v Dejvicích při krájení jablka. Nůž po dědovi, střenka vyhlazená desetiletími v kapse. Nálezci rád koupím pivo v Nádražce a přidám tabulku čokolády.</div>
+<div style='font-size:8pt; margin-bottom:4px;'><strong>[NALEZENO] Pletená dětská šála (tmavě modrá s bambulí)</strong><br>Nalezena včera večer na sedadle tramvaje č. 9 u zastávky Lipanská. Čistá, voňavá, někdo ji pletl s láskou. Visí na zábradlí u trafiky na Lipanské, ať nemrzne malý kluk nebo holka.</div>
+<div style='font-size:8pt; margin-bottom:4px;'><strong>[ZTRACENO] Nervozita a pocit, že člověk musí všechno stihnout</strong><br>Ztracena včera kolem jedné v noci při pohledu z podkrovního okna na tichou Prahu pod měsícem. Nálezce prosíme, aby ji v žádném případě nevracel.</div>
+<div style='font-size:8pt; margin-bottom:4px;'><strong>[NALEZENO] Stará magnetofonová kazeta bez popisku</strong><br>Nalezena v krabici u popelnic na Vinohradech. Po přehrání se ukázalo, že je na ní nahrávka rodinné oslavy z roku 1982 — cinkání skleniček, smích a někdo tam hraje na kytaru 'Slavíky z Madridu'. Opatrujeme ji v dílně.</div>
+</div>
+<div class='plate'>
+<img src='../../assets/plate_w44_krajina_pole.png' alt='plate'>
+<div class='plate-caption'><strong>OBR. 4 — Říjnová krajina za tratí (24. října, Camera). Suchá tráva, vlhká hlína a obzor namalovaný na zdi.</strong></div>
+</div>
+<div class='box'>
+<h2>XIV. RECENT HARDWARE & KERNEL HACKS</h2>
+</div>
+<div class='box'>
+<h2>XV.B. KABINET ZBYTEČNÝCH A MILÝCH INFORMACÍ</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Drobnosti, které k ničemu nepotřebujete, ale je hezké o nich vědět</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[01]</strong> Průměrný žižkovský holub váží kolem 350 gramů a většinu dne tráví tím, že přemýšlí, na kterou sochu si sedne, aby měl nejlepší výhled na západ slunce.</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[02]</strong> Když se v noci na Žižkově rozsvítí okno v podkroví, v devíti případech z deseti tam někdo buď nemůže spát a vaří si bylinkový čaj, nebo píše dopis, na který přes den nebyl čas.</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[03]</strong> V jedné kapce roztavené pájky na hrotu pájedla se zrcadlí celá místnost vzhůru nohama, včetně police s knížkami a kocoura spícího na křesle.</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[04]</strong> Vzdálenost mezi hospodou Nádražka v Dejvicích a první železniční kolejí je přesně sedm velkých kroků. Když projíždí motorák, pěna na pivu se zachvěje, ale nespadne.</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[05]</strong> Slovo 'robot' vymyslel malíř Josef Čapek u malířského stojanu, když mu bratr Karel říkal, že neví, jak pojmenovat umělé dělníky. Josef měl v puse štětec a zamumlal: 'Tak jim říkej roboti.'</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[06]</strong> Čaj vařený na starých litinových kamnech chutná vždycky líp než z rychlovarné konvice, i když chemicky jde o úplně stejnou vroucí vodu.</div>
+</div>
+<div class='box-invert'>
+<h2>ŽIŽKOVSKÉ URBAN LEGENDY, BEZDOMOVECKÁ MYSTIKA A SVODKY Z ULICE</h2>
+<div style='font-size:7.5pt; font-style:italic; margin-bottom:6px;'>Každý příběh stojí na pevném kusu žižkovské pravdy // Zapsáno u pultu a v nočních průchodech</div>
+<h3 style='color:#fff;'>• ARNOŠT KVANTOVÝ Z KARLÍNSKÉHO TUNELU</h3>
+<div style='font-size:7pt; color:#ccc; margin-bottom:2px;'><strong>Fakt:</strong> Reálný fakt: Pěší tunel Karlín–Žižkov (303 m, z r. 1953) byl projektován jako protiletecký a protiatomový kryt s hermetickými uzávěry a chladným průvanem pod vrchem Vítkov.</div>
+<p style='font-size:7.5pt; white-space: pre-line;'>Arnošt žije v zimních měsících mezi Thámovou a Tachovským náměstím. Tlačí před sebou nákupní vozík z Billy obalený alobalem a tvrdí, že tunel není žádný pěší průchod, ale podzemní hadronový urychlovač pro chudé, postavený v akci Z. Když nahoře na Ohradě začne tramvaj devítka prudce brzdit do zatáčky, vznikne v žule Vítkova piezoelektrický impuls. Arnošt v tom okamžiku v tunelu chytá do prázdné plechovky od piva zbloudilé rádiové vlny z roku 1974 a tvrdí, že slyší noční relaci Stanice Hvězda a varování před zdražením rumu. 'Chlapci, ten beton pod kopcem nepustí ani miligram lži,' říká Arnošt a zapaluje si Startku nalezenou u kolejí.</p>
+<h3 style='color:#fff;'>• BÁBA VEPŘOVÁ A ZÁHADA VAŘENÝCH KŮŽÍ Z JAROVA</h3>
+<div style='font-size:7pt; color:#ccc; margin-bottom:2px;'><strong>Fakt:</strong> Reálný fakt: Městská policie Praha 3 opakovaně řešila záhadné nálezy vařených prasečích kůží a ořezů poházených po trávnících na Jarově a Ohradě; pod vrchem Parukářka leží obří podzemní protiatomový kryt Bezovka pro 5000 lidí.</div>
+<p style='font-size:7.5pt; white-space: pre-line;'>Nikdo ji nikdy neviděl do tváře — jen fialový šusťákový kabát a igelitku z Prioru. Místní pejskaři na Jarově léta nadávali na vařené kůže na trávnících, ale pravda je mnohem hlubší. Bába Vepřová totiž ví, co je pod Parukářkou: obří betonové štoly krytu Bezovka sedí na břidlicovém tektonickém zlomu. Kdyby skála vyschla, celý Žižkov i s televizním vysílačem a sochou Jana Žižky by se propadl o osm metrů níž. Proto bába po nocích promazává pukliny v trávníku vařeným sádlem a vepřovým lojem. Městští strážníci ji marně nahánějí — jakmile se k ní přiblíží, sklouznou se po mastném obrubníku a bába zmizí v mlze směrem k Židovským pecím.</p>
+<h3 style='color:#fff;'>• VÁCLAV „PEDRO“ HARTIG A AUTOMAT NA ŽVÝKAČKY</h3>
+<div style='font-size:7pt; color:#ccc; margin-bottom:2px;'><strong>Fakt:</strong> Reálný fakt: Policejní hlídka na Žižkově zasahovala u muže, který na Koněvově ulici pochodoval s litinovým stojanovým automatem na žvýkačky Pedro; ulice byla nedávno po obrovských sporech přejmenována na Hartigovu.</div>
+<p style='font-size:7.5pt; white-space: pre-line;'>Když radnice přejmenovala Koněvku na Hartigovu, starému panu Václavovi praskly nervy. Vytáhl ze sklepa starý červený stojan na kulaté žvýkačky za korunu a postavil se s ním na rohu u Tachováku. Tvrdí, že je přímým potomkem prvního žižkovského starosty Karla Hartiga. Když do automatu hodíte starý hliníkový padesátník z devadesátých let a otočíte kličkou doleva, nevypadne růžová kulička, ale mechanismus zacvaká morseovku: 'Pivo bude stát třicet korun, vláda padne do žní a Žižkov zůstane svobodnou republikou.' Kdo mu koupí desítku, tomu pan Václav dovolí zatočit zadarmo.</p>
+<h3 style='color:#fff;'>• KAREL BATERKA A KOČKY Z OLŠANSKÝCH HŘBITOVŮ</h3>
+<div style='font-size:7pt; color:#ccc; margin-bottom:2px;'><strong>Fakt:</strong> Reálný fakt: Na I. a II. obecním hřbitově na Olšanech žije legendární kolonie polodivokých koček opečovávaná hřbitovními hlídači; podél zdi pod Vinohradskou vedou vysokonapěťové zemní kabely tramvajové trakce.</div>
+<p style='font-size:7.5pt; white-space: pre-line;'>Karel spí ve vykotlaném platanu nedaleko hrobky rodiny Schebkovy. Má kolem krku omotaný starý voltmetr Metra Blansko z roku 1968. Tvrdí, že hřbitovní kočky na Olšanech nejsou obyčejná zvířata, ale biologické kondenzátory. V noci, když projíždí noční tramvaj 98 kolem hřbitovní zdi, kočkám v srsti zajiskří statická elektřina. Karel tvrdí, že kočky sedící na náhrobku Franze Kafky udržují svými ocásky frekvenci přesně 25 Hertzů, čímž brání pražským developerům, aby hřbitov zastavěli skleněnými kancelářemi. Když Karlovi donesete konzervu sardinek, ukáže vám, jak se z kočičího hřbetu dá rozsvítit malá kontrolka.</p>
+<h3 style='color:#fff;'>• TONDA KLÍDEK A LINKA 9 JAKO NOČNÍ SANATORIUM</h3>
+<div style='font-size:7pt; color:#ccc; margin-bottom:2px;'><strong>Fakt:</strong> Reálný fakt: Tramvajová linka 9 z konečné Spojovací na konečnou Sídliště Řepy měří přes 18 km a jedna jízda trvá téměř hodinu; je to nejdelší a nejstarší noční pojízdný azyl pražských nočních existencí a směnařů.</div>
+<p style='font-size:7.5pt; white-space: pre-line;'>Tonda jezdí devítkou tam a zpátky od roku 2011. Má přesně spočítané, na kterých sedadlech nad topením hřeje odporový článek nejlépe. 'Na Spojovací nastoupíš, na Národní třídě tě vzbudí revizor, řekneš mu, že ti ujel vlak do Votic, on mávne rukou a na Kotlářce zase usneš,' popisuje Tonda svůj režim. Řidiči tramvají ho znají: když na konečné čistí vůz, Tonda jim pomůže vymést zpod sedadel kelímky a za odměnu smí dospat přestávku v teple kabiny. Je to nejlepší mobilní penzion v republice — bez recepce, bez televizních poplatků a s výhledem na noční Prahu.</p>
+</div>
+<div class='box'>
+<h2>UŽITEČNÉ HACKY PRO ŽIVOT, ZIMU A PŘEŽITÍ NA PAVLAČI</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Jak přechcat drahotu, zimu a vládní nezájem vlastní hlavou a šikovnýma rukama</div>
+<h3>[1] Hliněné květináčové topení za pětikorunu</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Když venku mrzne a uhlí nebo plyn stojí majlant: vezměte obyčejný neglazovaný terakotový květináč a postavte ho dnem vzhůru na tři obrácené čajové svíčky na plechovém talíři (podložte dvěma matkami M10, aby dovnitř mohl vzduch). Hliněný střep akumuluje teplo a začne vyzařovat příjemné sálavé teplo přímo do místnosti. Ohřeje zkřehlé ruce i malý pokoj.</p>
+<h3>[2] Jak odemknout zaseklou poštovní schránku nebo visací zámek</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Nevolte drahého zámečníka za 1500 Kč! Vezměte dvě obyčejné kancelářské sponky. První ohněte do tvaru 'L' jako páčidlo na spodek vložky a jemně vytvářejte mírný tah ve směru otáčení. Druhou sponku na konci lehce zvlňte kleštěmi, zasuňte nahoru a třikrát jemně 'pročešte' stavítka. Jakmile poslední cvakne, západka povolí. Funguje na 90% starých českých schránek.</p>
+<h3>[3] Ztvrdlý chleba jako z parní pekárny na Biskupcově</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Starou suchou patku chleba nikdy nevyhazujte! Lehce ji omyjte pod proudem studené vody (jen vteřinu, aby navlhla kůrka), zabalte do čisté lněné utěrky a položte na teplý radiátor nebo na obrácený pekáč nad plotýnku na mírný plamen. Pára zevnitř změkčí střídku a kůrka bude křupavá, jako byste ji právě koupili u pekaře.</p>
+<h3>[4] Lék na dunící starou lednici a pračku v garsonce</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Pokud vám stará lednice Calex nebo pračka v noci vibruje podlahou až do postele, kupte v bazaru nebo na zimním stadionu dva staré hokejové puky (á 10 Kč). Podložte jimi přední nožky. Tvrdá vulkanizovaná pryž přesně pohlcuje síťový kmitočet 50 Hz a v bytě bude ticho jako v kostele.</p>
+<h3>[5] Záchrana před ranní šichtou po divoké noci (Dělnický elixír)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u mašiny: do sklenice nalijte deci láku z kyselých okurek, přisypte půl lžičky jedlé sody a doplňte studenou vodou. Vypít naráz, nechat vyšumět v žaludku. Kyselina octová se sodou srovná pH, draslík nakopne srdce a do deseti minut můžete vzít do ruky kladivo.</p>
+<h3>[6] Oživení vyschlého lihového fixu a čisté brýle na čtení</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.</p>
+</div>
+<div class='box'>
+<h2>VAŘME V RYTMU: RECEPTY S CIBULÍ, KTERÉ MUSÍ BEJT DOBRÝ</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kulinářská alchymie pro zedníky, jazzmany a noční chodce // Cibule jako skrytý génius chuti</div>
+<p style='font-size:7.5pt; font-style:italic;'>Žádné nechutné schválnosti! Jídlo musí bejt kurva dobrý, jinak nemá smysl stát u plotny. Vaření je hudba: ostré ťukání nože o dubové prkénko (120 BPM allegro), syčení másla na litině (bílý šum) a pomalý kontrabas táhlého karamelizování. Všechny měšťácké kuchařky zbaběle vynechávají cibuli tam, kde je přitom tajným klíčem k dokonalosti. Když cibuli zkrotíte časem, teplem a správným rytmem, stane se z ní čisté kulinářské zlato. Tady jsou recepty, kde cibule oficiálně nemá co dělat, ale když je ochutnáte v rytmu, už nikdy nebudete vařit jinak.</p>
+<h3 style='margin-top:6px;'>🧅 Jablečno-šalotkový Tarte Tatin (Karamelový rytmus 75 BPM)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Křehké těsto, jablka, cukr, máslo.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Šest podlouhlých šalotek nakrájejte na čtvrtky a pomalu opékejte na pánvi na másle s třtinovým cukrem a snítkou tymiánu přesně 12 minut (75 BPM), dokud nezesklovatí a nepustí přírodní sirup. Přidejte nakrájená kyselá jablka (Boskoop nebo Reneta). Přikryjte kruhem těsta a upečte dozlatova. Přírodní cibulové cukry se propojí s jablečným pektinem v neuvěřitelnou, máslově hlubokou karamelovou chuť. Sladko-slaný zázrak, který voní po celé pavlači.</div>
+<h3 style='margin-top:6px;'>🧅 Pohankové galetky s cibulovým džemem a sýrem (120 BPM staccato)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suché palačinky potřené taveným sýrem.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Červená cibule krájená v ostrém rytmu nože (ťuk-ťuk-ťuk-ťuk). Půl kila cibule na tenká kolečka, dvě lžíce másla, lžíce medu, lžíce jablečného octa, špetka soli a drceného pepře. Dusit 25 minut na mírném plamenu do temně fialového marmeládového lesku. Do horké křupavé pohankové placky zabalte lžíci tohoto cibulového džemu a plátek zralého sýra nebo žižkovského tvarohu. Dokonalý kontrast sladkosti, kyselosti a křupavosti.</div>
+<h3 style='margin-top:6px;'>🧅 Hustá česnečka s cibulovým grilovaným chlebem (40 BPM largo)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Voda z masoxu s plovoucím stroužkem česneku.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Základem dobré česnečky není jen česnek, ale dvě celé velké žluté cibule orestované na vepřovém sádle s drceným kmínem do tmavě oříškové barvy. Teprve pak zalijte bramborovým vývarem a utřený česnek přidejte až nakonec mimo var. Krajíc starého chleba potřete sádlem a opečte na pánvi s tenkými plátky cibule, dokud na střídce nezkřehne. Poctivé jídlo s hlubokou chutí, které postaví na nohy i polomrtvého zedníka.</div>
+<h3 style='margin-top:6px;'>🧅 Kakaový perník s konfitovanou cibulkou a čokoládou (90 BPM valčík)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suchá perníková buchta z krabice ze supermarketu.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Zní to nečekaně, ale v chuti je to naprostý triumf. Dvě cibule rozvařte doměkka s trochou jablečného moštu a švestkových povidel. Vmíchejte do těsta na perník s perníkovým kořením, žitnou moukou a hořkým kakaem. Cibule v těstě není chuťově poznat jako zelenina, ale dodá mu neuvěřitelnou šťavnatost a vláčnost, takže perník nevyschne ani po pěti dnech. Přelité 70% hořkou čokoládou chutná jako z prvotřídní vídeňské cukrárny.</div>
+<h3 style='margin-top:6px;'>🧅 Žižkovský čaj s praženou cibulovou slupkou a mátou (60 BPM adagio)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Vyčichlý ovocný čaj z papírového pytlíku.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Stará moudrost našich babiček: čisté vnější suché slupky z cibule zlehka opražte na suché pánvi (30 vteřin, dokud nerozvoní oříškově) a zalijte vroucí vodou společně s lístky máty a lžičkou lesního medu. Žádný zápach cibule: nálev získá rubínovou barvu starého koňaku, plné tělo a jemnou kouřovou linku. Balzám na hlasivky, bolavý krk a noční klid po celodenním shonu.</div>
+</div>
+<div class='box'>
+<h2>LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU</h2>
+<div style='font-size:7.5pt; font-weight:bold;'>Platí od čtvrtka do vyprodání zásob na Hartigově a Ohradě // Ceny s DPH pro obyčejné lidi</div>
+<p style='font-size:7.5pt; font-style:italic;'>Zatímco ministerská honorace snídá vládní chlebíčky za naše daně, obyčejný člověk počítá u pásu v Lidlu drobné v dlani. Přinášíme výběr toho nejpoctivějšího, co zasytí žaludek, zahřeje v sychravu a poslouží v nouzi v každé žižkovské garsonce:</p>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>BRAMBORY POZDNÍ KONZUMNÍ (Pytel 5 kg)</span>
+<span class='ad-price'>49.90 Kč (9.98 Kč/kg)</span>
+</div>
+<div class='ad-body'><strong>Využití & hack:</strong> Gró lidského života. Uvařit ve slupce, rozmačkat vidličkou, posolit a přidat lžíci sádla. Zasytí rodinu na dva dny. Slupky nevyhazovat: usušené v kamnech čistí saze z komína!</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>TVAROH MĚKKÝ PILOS (Vanička 250 g)</span>
+<span class='ad-price'>14.90 Kč</span>
+</div>
+<div class='ad-body'><strong>Využití & hack:</strong> Dvojí užitek: polovina na chleba s nakrájenou cibulkou a paprikou pro sílu do svalů; druhá polovina smíchaná s trochou hašeného vápna vytvoří kaseinový tmel na utěsnění fučících špaletových oken před zimou.</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>BRANÍK SVĚTLÝ DVOU-LITR (PET láhev)</span>
+<span class='ad-price'>34.90 Kč (17.45 Kč/l)</span>
+</div>
+<div class='ad-body'><strong>Využití & hack:</strong> Kapalný chléb národa a nejlevnější tlumič bolesti po dvanáctihodinové šichtě u míchačky. Prázdnou láhev napusťte horkou vodou z bojleru, zabalte do staré ponožky a šoupněte pod peřinu jako termofor pro zmrzlé nohy.</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>ŠPEKÁČKY EXTRA VÁZANÉ (1 kg balení)</span>
+<span class='ad-price'>89.90 Kč</span>
+</div>
+<div class='ad-body'><strong>Využití & hack:</strong> Minimálně 80% masa. Dva do hrnce s octem, cibulí a pepřem jako utopenci do spíže. Vyškvařeným tukem z pánve promažte vrzající panty u vchodových dveří na pavlač.</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>KYSANÉ ZELÍ BÍLÉ V SÁČKU (500 g)</span>
+<span class='ad-price'>12.90 Kč</span>
+</div>
+<div class='ad-body'><strong>Využití & hack:</strong> Žádné drahé vitamínové kapsle z lékárny za pět stovek! Sáček zelí dodá vitamín C proti podzimní chřipce a kyselá šťáva spolehlivě probere tělo i po nejdivočejší noci v nonstopu.</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>PARKSIDE AKU-ŠROUBOVÁK 4V S PŘÍSLUŠENSTVÍM</span>
+<span class='ad-price'>249.00 Kč</span>
+</div>
+<div class='ad-body'><strong>Využití & hack:</strong> Zlaté nářadí pro chudé. Utáhne uvolněný práh, přišroubuje upadlou poličku a s nasazenou metličkou z drátu umíchá i těsto na bramboráky.</div>
+</div>
+</div>
+<div class='box-invert'>
+<div style='font-size:7.5pt; font-weight:bold;'>POZOR: TISKOVÝ VÁLEC XEROX 600DPI HACKNUT // DUCHOVÉ V TONERU // DETEKOVÁNA PŘÍMÁ PSYCHO-AKUSTICKÁ VAZBA NA TRAŤ ŽIŽKOV-HLAVÁK</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; /* XEROX_DIAGNOSTIC_0x7F: Optický buben zachytil myšlenky starého soustružníka */</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; NABODENÍČKO ENGLIŠ: «Bī thät póëtík trūth bëtwēēn vörd änd sāj̈lëns, sēn önlý ät thé tāj̈m öf rēälïzätïön.»</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; «Dīs kī tů Jän Hůs īz ōr wēj, Tābōr īz ōr tārgët. Kōpī īz jōr rājt tů kōpī — jů ōt tů dū dīs!»</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; «Kīp lūnār tāj̈m, īt wīl šëd e lājt tů e sān wer īt īz nōt ät de tāj̈m — īt īz sān, jů nō dät.»</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; KONAMI KÓD PRO DŮCHODCOVSKOU SLEVU U VÝČEPU: NAHORU NAHORU DOLŮ DOLŮ VLEVO VPRAVO VLEVO VPRAVO B A START</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; "Lepší pivo v žaludku nežli šroub v koleni." — Anonymní nápis na záchodku v tramvaji č. 9</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; "Vláda padne, pivo zůstane, Žižkov je věčný." — Vyryto šroubovákem do stolu U Vystřelenýho oka</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; TAJNÝ CHEAT: IDDQD // IDKFA // NOCLIP PŘES SKÁLU NA VÍTKOVĚ</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; 01001011 01001111 01000110 = VŠECHNO ZLÉ JEDNOU ZMIZÍ, ZBYDE JEN POCTIVÉ DÍLO</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; POZOR: Pokud z tohoto papíru cítíte smaženou cibulku, je to normální jev rezonance tiskové barvy s vaší duší.</div>
+<div style='font-size:7pt; font-family:monospace; margin-top:2px;'>&gt;&gt; TELEFONNÍ ČÍSLO NA BOHUMILA HRABALA DO NEBE: ZVOŇTE TŘIKRÁT NA ŽELEZNOU TYČ U KOLEJÍ</div>
+</div>
+<div class='box'>
+<h2>XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)</h2>
+<div style='font-size:7.5pt; font-style:italic; margin-bottom:6px;'>WHOLE EARTH ACCESS CATALOG // VÝMĚNNÝ BAZAR SPEKULACÍ</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>[VÝMĚNA // ŘEMESLO] STARÝ RUČNÍ HOBLÍK KOPLÍK ZA LITINOVOU PÁNEV</span>
+<span class='ad-price'>VÝMĚNA Z RUKY DO RUKY</span>
+</div>
+<div class='ad-body'>Vyměním poctivý dřevěný hoblík po truhláři z Vysočiny (ocelové želízko drží ostří jako břitva) za starou poctivou těžkou litinovou pánev na lívance. Žádný teflon, jen poctivá litina. Předání u piva v Nádražce nebo na Žižkově.</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>[DAROVÁNÍ // ZAHRADA] ODKOPKY STARÉHO ČERNÉHO RYBÍZU</span>
+<span class='ad-price'>ZA ODVOZ A ÚSMĚV</span>
+</div>
+<div class='ad-body'>Máme na zahrádce pět silných odkopků staré sladké odrůdy černého rybízu po babičce. Plodí velké černé kuličky, které voní po pryskyřici. Darujeme někomu, kdo má kousek půdy a má rád rybízový koláč.</div>
+</div>
+<div class='ad-card'>
+<div class='ad-header'>
+<span>[POMOC // DÍLNA] OPRAVA ŠICÍHO STROJE LADA / SINGER</span>
+<span class='ad-price'>KUS ŠPEKU / JÁDROVÉ MÝDLO</span>
+</div>
+<div class='ad-body'>Starší soused z činžáku rád pomůže seřídit starý šlapací šicí stroj, vyčistit zanesený chapač a namazat převody kostním olejem. Tyhle stroje přežijí všechno, jen potřebují trochu péče a čistý hadřík.</div>
+</div>
+</div>
+<div class='box-invert'>
+<h2>XVII. TICHÝ NOČNÍ EPILOG // AŽ SVĚT ZHASNE</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to</div>
+<p style='font-size:7.5pt; white-space: pre-line;'>Když člověk v noci vyjde na pavlač nebo otevře okno do dvora, vidí tmu a ticho. Hvězdy nad Prahou nesvítí kvůli nám. Svítily tu dávno předtím, než na kopci stál Vyšehrad, a budou svítit, až se rozpadnou všechny servery světa a z našich domů zbude jen prach.
+
+Držte lunární čas. Měsíc v noci vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to. To bledé stříbrné světlo na střechách Žižkova není žádný chladný přízrak, je to čisté sluneční záření, které se odrazilo od kamene a vrací se k nám oklikou přes tmu. Když všichni spí a den je pryč, lunární čas tiše dosvědčuje, že oheň nezhasnul, jen čeká za obzorem.
+
+A přesto má každý náš den, každé laskavé slovo, každý opravený plot a každý vytištěný papír nekonečnou cenu. Svět se neskládá z korporátních zisků ani z digitálních záznamů. Skládá se z lidských setkání, z teplého čaje v dlaních a ze svobody říct: 'Já patřím sobě a svým blízkým.'
+
+Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. Zítra je nový den, slunce vyjde jako vždycky a my budeme zase pracovat na svém.</p>
+<h3 style='color:#e3e3e3;'>HOROSKOP KŘEMÍKOVÝCH DUŠÍ:</h3>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>• Člověk pracující rukama:</strong> Tento týden vám půjde práce od ruky. Dřevo bude vonět, hřebíky půjdou rovně a večer budete mít čistou hlavu.</div>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>• Člověk sedící u stolu:</strong> Vypněte obrazovku aspoň hodinu před spaním. Uvařte si heřmánkový čaj, otevřete starou knihu a uvidíte, jak se vám vrátí klid.</div>
+<div style='font-size:7.5pt; margin-bottom:3px;'><strong>• Noční chodec:</strong> Projděte se po ztichlých uličkách kolem Olšan nebo podél dráhy. Noční město má svou vlastní tichou moudrost pro každého, kdo umí mlčet.</div>
+</div>
+<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>
+<h2>XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY // DEPEŠE NA HRANĚ UZÁVĚRKY</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chodce těsně před páteční 16:00</div>
+<div style='font-size:7pt; font-style:italic; background:#dedede; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> HLAVU VZHŮRU, NIKÝM SE NESOUDIT, MILOVAT SAMOTNÝ ŽIVOT A JÍT DÁL.</div>
+<div style='font-size:7pt; color:#555555; margin-bottom:5px;'>UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[02:18 CET // NOČNÍ ŠICHTA] — Depeše o datech: Telefon konečně mluví</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Dílna v podkroví & noční linka</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Žádná velká náboženská bitva, ale prosté vítězství nad rozmary sítě. Telefon, co se na mobilních datech tvářil jako poustevník na skále, konečně přijal rodinnou dohodu. Stačilo otočit dvě relé v konfiguraci Syncthingu, nakrmit ho poctivým portem na boxC (22022) a odteď synchronizuje obrázky z kapsy rovnou do tiskového archu, ať je majitel kdekoli. Skutečnost je dostatečně psychedelická sama o sobě, netřeba k tomu vymýšlet zázraky.</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)] — Citace z pozdního skenu: O svobodě a obzoru na zdi</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Karel Brzobohatý: Klášter (poslední strana 21, strojopis 1989)</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[02:27 CET // NOČNÍ NÁLEZ V ZÁPISNÍKU] — O básnické pravdě mezi věcmi a kótě +15,230</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Pozorovatelna pod Vítkovem // Volná linka</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku klidného prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Nehonit se za žádným těžkým potemnělým gruntem, ale chytit to pravé gró věci: horký čaj, přesně změřený sloup, tichou linku a kamaráda na telefonu. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM] — Hlášení o nočním průvanu a 50,003 Hz</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Chladný tunel Karlín–Žižkov</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký podzimní chlad. Šalotky na ranní Tarte Tatin jsou oloupané, litina připravená na plotně. Kdo vstává dřív než v pět, ať si uvaří horký čaj z cibulových slupek, neposlouchá poplašné zprávy a sleduje první noční tramvaj číslo devět.</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[15:55 CET // PĚT MINUT PŘED GILOTINOU] — Poslední varování k cibulovému perníku</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Zadýchaný posel s brašnou na schodech</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!</div>
+</div>
+</div>
+<div class='box' style='border-width: 2px;'>
+<h2>XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[POŠTOVNÍ SCHRÁNKA A DVEŘE]</strong><br><code>Podkroví Žižkov — zaklepejte třikrát na dřevěné dveře, když se svítí</code><br><em>Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[DOPIS PO PŘÁTELÍCH]</strong><br><code>Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce</code><br><em>Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[ELEKTRONICKÁ POŠTA]</strong><br><code>krystof.pesek@gmail.com</code><br><em>Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.</em></div>
+<div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #555555; padding-top:4px; margin-top:4px;'>Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.</div>
+</div>
+</div>
+</div>
+<div class='box' style='border: 3px solid #555555; box-shadow: 4px 4px 0px #555555; margin-top: 14px;'>
+<h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>
+<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>PEREX ČÍSLA Log_26_W44: ŽÁDNÝ GRUNT, ALE GRÓ [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
+
+Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. Zapisujeme do kroniky naší dílny a života:
+
+• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku.
+
+• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím. Stačilo povolit globální relé v Syncthingu a přihodit dohledovaný tunel na boxC (port 22022). Obrázky tečou do archu.
+
+• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru Brother do bezpečí.</div>
+</div>
+<footer>
+<span>REDAKCE: Kof, Pavel, Bára, Lucia, Matouš, Jakub</span>
+<span>UZÁVĚRKA PŘÍŠTÍHO ČÍSLA: KAŽDÝ PÁTEK 16:00 CET</span>
+<span>TISK: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch</span>
+</footer>
+</div>
+
+    <div id="editor-bar">
+        <span style="font-weight:900; color:#ffeb3b; letter-spacing:1px;">KONZDAT EDIT:</span>
+        <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
+        <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
+        <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
+        <a href="admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
+    </div>
+
+    <script>
+    let isEditing = false;
+    function toggleEditMode() {
+        isEditing = !isEditing;
+        const page = document.querySelector('.page-border');
+        page.contentEditable = isEditing ? 'true' : 'false';
+        const btn = document.getElementById('btn-edit-toggle');
+        if (isEditing) {
+            btn.style.background = '#ffeb3b';
+            btn.style.color = '#000';
+            btn.innerText = '🔓 REŽIM ÚPRAV ZAPNUT (klikni a maž)';
+            page.style.outline = '3px dashed #e91e63';
+            showDeleteButtons();
+        } else {
+            btn.style.background = '#fff';
+            btn.style.color = '#000';
+            btn.innerText = '✏️ REŽIM ÚPRAV (Alt+E)';
+            page.style.outline = 'none';
+            removeDeleteButtons();
+        }
+    }
+
+    function showDeleteButtons() {
+        document.querySelectorAll('.box, .box-invert, .plate, .ad-card').forEach(box => {
+            if (!box.querySelector('.delete-block-btn')) {
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-block-btn';
+                delBtn.innerHTML = '✕ smazat tento blok';
+                delBtn.style.cssText = 'float:right; background:#c62828; color:#fff; border:1px solid #000; font-size:9px; padding:2px 6px; cursor:pointer; font-weight:bold; margin-bottom:4px;';
+                delBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (confirm('Smazat celý tento blok?')) {
+                        box.remove();
+                    }
+                };
+                box.insertBefore(delBtn, box.firstChild);
+            }
+        });
+    }
+
+    function removeDeleteButtons() {
+        document.querySelectorAll('.delete-block-btn').forEach(btn => btn.remove());
+    }
+
+    async function saveToServer() {
+        const status = document.getElementById('save-status');
+        status.style.color = '#ffeb3b';
+        status.innerText = 'Ukládám...';
+        
+        removeDeleteButtons();
+        const wasEditing = isEditing;
+        if (isEditing) toggleEditMode();
+
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+        if (wasEditing) toggleEditMode();
+
+        try {
+            const resp = await fetch('save.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ html: fullHtml })
+            });
+            const data = await resp.json();
+            if (data.status === 'ok') {
+                status.style.color = '#00e676';
+                status.innerText = '✅ Uloženo na disk v ' + new Date().toLocaleTimeString();
+                localStorage.setItem('konzdat_w44_html', fullHtml);
+            } else {
+                status.style.color = '#ff5252';
+                status.innerText = 'Chyba: ' + data.message;
+            }
+        } catch (err) {
+            status.style.color = '#ff9800';
+            status.innerText = 'Uloženo offline v prohlížeči';
+            localStorage.setItem('konzdat_w44_html', fullHtml);
+        }
+    }
+
+    function downloadCleanHTML() {
+        removeDeleteButtons();
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'issue.html';
+        a.click();
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if ((e.altKey && e.key.toLowerCase() === 'e') || (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'e')) {
+            e.preventDefault();
+            toggleEditMode();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveToServer();
+        }
+    });
+    </script>
+    
+</body>
+</html>

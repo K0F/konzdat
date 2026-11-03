@@ -68,6 +68,14 @@ def render_markdown(issue, output_path):
     md.append("## DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE")
     md.append(f"> {issue.get('editorial', '')}\n")
 
+    # HLASY Z MĚSTSKÉ VESNICE
+    if issue.get('author_village_dispatches'):
+        md.append("## HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ\n")
+        for d in issue['author_village_dispatches']:
+            md.append(f"### {d['author']} // {d['locality']}")
+            md.append(f"*Prostředí: {d['environment_summary']}*\n")
+            md.append(f"{d['text']}\n")
+
     # REDAKČNÍ RADA
     md.append("## REDAKČNÍ RADA // EDITORIAL BOARD")
     for ed in issue.get('editorial_board', []):
@@ -636,11 +644,31 @@ def render_html(issue, output_path):
     html.append("</div>")
     html.append("</header>")
 
+    # Navigation Bar for Permalinks (pešek.com/konzdat)
+    html.append("<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>")
+    html.append("<span><strong>ARCHIV VYDÁNÍ (PERMALINKY):</strong></span> ")
+    html.append("<a href='/konzdat/Log_26_W45/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W45 (Aktuální)]</a> ")
+    html.append("<a href='/konzdat/Log_26_W44/' style='color:#444; margin-right:8px;'>[Log_26_W44]</a> ")
+    html.append("<span style='color:#888;'>| Stálá adresa: <a href='http://xn--peek-h6a.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
+    html.append("</div>")
+
     # DUŠIČKOVÝ EDITORIAL
     html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
     html.append("<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>")
     html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{issue.get('editorial', '')}</div>")
     html.append("</div>")
+
+    # HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ
+    if issue.get('author_village_dispatches'):
+        html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
+        html.append("<h2>HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ</h2>")
+        for d in issue['author_village_dispatches']:
+            html.append("<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>")
+            html.append(f"<h3 style='margin-bottom:2px;'>{d['author']} // {d['locality']}</h3>")
+            html.append(f"<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: {d['environment_summary']}</div>")
+            html.append(f"<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>{d['text']}</p>")
+            html.append("</div>")
+        html.append("</div>")
 
     # 2-column body
     html.append("<div class='columns'>")
@@ -1113,6 +1141,15 @@ def render_ascii(issue, output_path):
     txt.append(issue['manifesto'])
     txt.append("\n" + "-" * 78)
 
+    # HLASY Z MĚSTSKÉ VESNICE
+    if issue.get('author_village_dispatches'):
+        txt.append("\n[HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ]\n")
+        for d in issue['author_village_dispatches']:
+            txt.append(f"=== {d['author']} // {d['locality']} ===")
+            txt.append(f"Prostředí: {d['environment_summary']}")
+            txt.append(d['text'] + "\n")
+        txt.append("-" * 78)
+
     # II. OBSERVATOŘ TELEMETRY
     txt.append("\n[II. OBSERVATOŘ TELEMETRIE: 50 Hz CONTINENTAL BREATH]\n")
     txt.append(issue['observator_dispatches']['body'])
@@ -1399,6 +1436,17 @@ def render_latex(issue, output_path):
     tex.append(r"\textbf{\large DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE}\\[2pt]")
     tex.append(r"\textit{\small " + latex_escape(issue.get('editorial', '')).replace('\n', r'\par ') + r"}}}")
     tex.append(r"\vspace{6pt}")
+
+    # HLASY Z MĚSTSKÉ VESNICE
+    if issue.get('author_village_dispatches'):
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\textbf{\large HLASY Z MĚSTSKÉ VESNICE: PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ}\\[3pt]")
+        for d in issue['author_village_dispatches']:
+            tex.append(r"\textbf{[" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\\[1pt]")
+            tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(d['text']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
 
     # Two columns start
     tex.append(r"\begin{multicols}{2}")

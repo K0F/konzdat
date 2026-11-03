@@ -6,17 +6,37 @@ V tradici Karla Čapka, Bohumila Hrabala, Ludvíka Vaculíka, Whole Earth Catalo
 """
 
 import os
+import re
 from datetime import datetime, timedelta
 from lib.telemetry import harvest_all_context
+
+def parse_log_identity(issue_code=None):
+    now = datetime.now()
+    if not issue_code:
+        year = now.year
+        week = now.isocalendar()[1]
+    else:
+        m = re.search(r"(?:Log_)?(\d{2,4})?_?W?(\d{1,2})", str(issue_code), re.IGNORECASE)
+        if m:
+            y = m.group(1) or str(now.year)[-2:]
+            if len(y) == 4:
+                year = int(y)
+            else:
+                year = 2000 + int(y)
+            week = int(m.group(2))
+        else:
+            year = now.year
+            week = now.isocalendar()[1]
+    log_code = f"Log_{str(year)[-2:]}_W{week:02d}"
+    legacy_code = f"W{week}"
+    year_code = f"{year}_W{week:02d}"
+    return log_code, legacy_code, year_code, year, week
 
 def build_issue(issue_code=None):
     context = harvest_all_context()
     now = datetime.now()
-    week_num = now.isocalendar()[1]
-    if issue_code is None:
-        issue_id = f"W{week_num}"
-    else:
-        issue_id = issue_code.upper()
+    log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_code)
+    issue_id = log_code
     
     date_str = now.strftime("%B %d, %Y").upper()
     cycle_start = (now - timedelta(days=6)).strftime("%b %d").upper()
@@ -25,10 +45,173 @@ def build_issue(issue_code=None):
     
     # Každé číslo má své vlastní křestní jméno, které promýšlíme společně podle událostí týdne
     issue_names = {
-        "W44": "ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT",
-        "W45": "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH"
+        44: "ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT",
+        45: "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH"
     }
-    issue_name = issue_names.get(issue_id, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
+    issue_name = issue_names.get(week_num, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
+
+    # Autor village dispatches pro W45
+    author_village_dispatches_w45 = [
+        {
+            "author": "Kof",
+            "locality": "Žižkovské podkroví // Pavlač nad kmitočtem sítě",
+            "environment_summary": "Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu",
+            "text": (
+                "Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač "
+                "v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: "
+                "zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). "
+                "Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi "
+                "a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.\n\n"
+                "Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 "
+                "(Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý "
+                "převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich "
+                "přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, "
+                "kapka lihu na hlavy a dobrá paměť."
+            )
+        },
+        {
+            "author": "Pavel",
+            "locality": "Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou",
+            "environment_summary": "Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu",
+            "text": (
+                "Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, "
+                "že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník "
+                "se stejnou neúprosností jako v době baroka — nepotřebuje satelity ani GPS čipy.\n\n"
+                "Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny "
+                "v Jihlavě: ekospirituální sonickou instalaci '20dh — Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce "
+                "jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 "
+                "se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví "
+                "jako starý kostelní zvon natažený přes celou krajinu."
+            )
+        },
+        {
+            "author": "Bára",
+            "locality": "Sklepní zahrada a temná komora u potoka // Botičský meandr",
+            "environment_summary": "Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru",
+            "text": (
+                "Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. "
+                "Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, "
+                "že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních "
+                "duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, "
+                "jako když vyplejete záhon před příchodem mrazíků.\n\n"
+                "V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí "
+                "všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet "
+                "v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života."
+            )
+        },
+        {
+            "author": "Lucia",
+            "locality": "Rezonanční světlík // Punctum Krásovka",
+            "environment_summary": "Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě",
+            "text": (
+                "Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. "
+                "Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr "
+                "v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.\n\n"
+                "Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, "
+                "kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. "
+                "Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, "
+                "je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí."
+            )
+        },
+        {
+            "author": "Matouš",
+            "locality": "Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem",
+            "environment_summary": "Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur",
+            "text": (
+                "Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. "
+                "Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. "
+                "Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů — Hade, Klokánek a Picard — "
+                "drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.\n\n"
+                "Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, "
+                "terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. "
+                "Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí."
+            )
+        },
+        {
+            "author": "Jakub",
+            "locality": "Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben",
+            "environment_summary": "Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče",
+            "text": (
+                "Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede "
+                "a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor ~/src/.agents jsme přebudovali "
+                "na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny "
+                "přímo na hardware t520, bazina a boxC.\n\n"
+                "Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. "
+                "Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. "
+                "Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě."
+            )
+        }
+    ]
+
+    perex_w44 = (
+        f"PEREX ČÍSLA Log_26_W44: ŽÁDNÝ GRUNT, ALE GRÓ [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:\n\n"
+        "Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, "
+        "kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. "
+        "Zapisujeme do kroniky naší dílny a života:\n\n"
+        "• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, "
+        "dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, "
+        "zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku.\n\n"
+        "• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím. "
+        "Stačilo povolit globální relé v Syncthingu a přihodit dohledovaný tunel na boxC (port 22022). Obrázky tečou do archu.\n\n"
+        "• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. "
+        "Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru Brother do bezpečí."
+    )
+
+    perex_w45 = (
+        f"ZÁVĚREČNÝ PEREX ČÍSLA {log_code} [SEDM DNÍ V PODKROVÍ A DÍLNĚ — {now.strftime('%d. %m. %Y')}]:\n\n"
+        "Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, "
+        "kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. "
+        "Zapisujeme do kroniky naší dílny a života:\n\n"
+        "• MATICE ČTYŘ OKEN A DEVILSPIE GRID: Na stanici t520 jsme zrušili chaos překrývajících se oken. Terminál dostal řád 2x2 "
+        "rozdělený na čtyři přesné kvadranty ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu "
+        "(t520, bazina i boxC) byl nasazen démon Devilspie, který hlídá geometrii plochy a usazuje každé nové okno tam, kde má své místo, "
+        "aniž by člověk musel sahat na myš.\n\n"
+        "• ZÁCHRANA VINTAGE KALENDÁŘE Z PLOTEN DELLU (OKSOFTWARE 2006): Ze starých záloh patnáctiletého Dellu jsme vytáhli zapomenutý "
+        "kalendář z roku 2006 od OKsoftware (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky zreverzovali, "
+        "napsali čistý převodník '~/bin/imp2ics' a vyexportovali data do univerzálního standardu RFC 5545 ICS pro tisk i elektronické kalendáře, "
+        "a zároveň připravili spouštěč pod Wine '~/bin/vyroci'.\n\n"
+        "• JIHLAVSKÝ HORIZONT 2027 (LUNÁRNÍ METRICKÝ ČAS A 360° AZIMUT): Ve spolupráci s kurátorem Milošem Vojtěchovským pro Galerii Igloo "
+        "v OGV Jihlava byl vytyčen roční cíl pro rok 2027: ekospirituální sonická instalace '20dh — Čas pro třetí milénium'. Původní dělení "
+        "lunárního cyklu na 36 sektorů bylo povýšeno na plný kruh 360° azimutu (1° = 1h 58m 07s = 1.64 DH), kdy dilatace 1:360 zkomprimuje "
+        "pozemský den do čtyř minut vlnění v SuperCollideru a přímého napojení na Observatoř.\n\n"
+        "• ELDAR.CZ A SAMIZDATOVÝ ARCHIV ČESKÉHO INTERNETU: Prozkoumán a zařazen do naší konspiscény legendární nymburský server eldar.cz, "
+        "který od roku 1999 udržuje trojice Hade, Klokánek a Picard. Osm gigabajtů audio archivu pořadu Jitro kouzelníků z Rádia Akropolis, "
+        "evidence českých megalitů a menhirů, sociální ekologie Bohuslava Blažka a raná decentralizace přes P2P vyhledávač YaCy dokazují, "
+        "že svobodný malý web žije a nepotřebuje korporátní cloud.\n\n"
+        "• RESTRUKTURALIZACE DOKTRÍNY HERCOŮ A PŘÍKAZOVÝ LOG: Chybné založení '~/src/.agents' jako souboru bylo napraveno jeho přeměnou "
+        "na plnohodnotný operační adresář flotily. Vznikl vyhledávací nástroj 'actors.sh', auditní log 'commands.log' a 36 stromů i herců "
+        "v actors.md bylo přímo navázáno na hardware t520, bazina a boxC.\n\n"
+        "• ÚKLID PO VELIKÉ ČÍNSKÉ OKURCE (BOXC KOF17): Po masivním zálohování telefonu Xiaomi visel 916GB disk na pouhých 15 MB volného místa. "
+        "Důkladnou prověrkou a odstraněním 143 hudebních duplicit a nedotažených fragmentů jsme uvolnili 2.0 GB životního prostoru na disku."
+    )
+
+    illustrations_w44 = [
+        {"id": "plate_01", "file": "assets/plate_01_syncthing_noc.png", "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC."},
+        {"id": "plate_02", "file": "assets/plate_w44_stul_aparat.png", "caption": "OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku."},
+        {"id": "plate_03", "file": "assets/plate_w44_soumrak_vitkov.png", "caption": "OBR. 3 — Soumrak nad Vítkovem (25. října, Camera). Světlo mizí za obzorem, začíná nízkofrekvenční naslouchání zemi."},
+        {"id": "plate_04", "file": "assets/plate_w44_krajina_pole.png", "caption": "OBR. 4 — Říjnová krajina za tratí (24. října, Camera). Suchá tráva, vlhká hlína a obzor namalovaný na zdi."},
+        {"id": "plate_05", "file": "assets/plate_w44_zizkov_ulice.png", "caption": "OBR. 5 — Žižkovská dlažba a stín pavlače (24. října, Camera). Ordovické křemence a vápence v podkladu pražských ulic."},
+        {"id": "plate_06", "file": "assets/plate_w44_nocni_vedeni.png", "caption": "OBR. 6 — Noční vysokonapěťové vedení a trakční sloupy (24. října 01:00 ráno, Camera). 50 Hz puls velkoměsta."},
+        {"id": "plate_07", "file": "assets/plate_w44_opncam_dilna.png", "caption": "OBR. 7 — Otevřená dílna a rozpracované desky (21. října, OpenCamera). Každý spoj zacínován rukou bez robotických linek."},
+        {"id": "plate_08", "file": "assets/plate_w44_opncam_laborator.png", "caption": "OBR. 8 — Noční měřicí kout (20. října 02:52 ráno, OpenCamera). Klidový proud, nulový bod a osciloskop v šeru."},
+        {"id": "plate_09", "file": "assets/plate_05_brzobohaty_klaster.png", "caption": "OBR. 9 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy."},
+        {"id": "plate_10", "file": "assets/plate_07_fleet_blueprint.png", "caption": "OBR. 10 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022)."}
+    ]
+
+    illustrations_w45 = [
+        {"id": "plate_01", "file": "assets/plate_w45_01_boxc_hdmi.png", "caption": "OBR. 1 — Headless uzel boxC v tichu skříně (HDMI terminál, Raspberry Pi OS, síťové úložiště kof17 a Observatoř)."},
+        {"id": "plate_02", "file": "assets/plate_w45_02_mariansky_sloup.png", "caption": "OBR. 2 — Mariánský sloup a vertikální osa Staroměstského náměstí (kamenné stíny, poledník a městský azimut)."},
+        {"id": "plate_03", "file": "assets/plate_w45_03_pekac_zebra_chleb.png", "caption": "OBR. 3 — Litinový pekáč, chléb a poctivá kuchyňská alchymie v podkroví."},
+        {"id": "plate_04", "file": "assets/plate_w45_04_sklep_potrubi.png", "caption": "OBR. 4 — Žižkovské sklepní potrubí, staré litinové rozvody a zemní uzly pod dlažbou."},
+        {"id": "plate_05", "file": "assets/plate_w45_05_zyxel_brana.png", "caption": "OBR. 5 — Síťová brána Zyxel a routování paketů mezi podkrovím a světem."},
+        {"id": "plate_06", "file": "assets/plate_w45_06_malostranske_noc.png", "caption": "OBR. 6 — Noční Malostranské náměstí a ticho dlažby pod lucernami."},
+        {"id": "plate_07", "file": "assets/plate_w45_07_kniha_samizdat.png", "caption": "OBR. 7 — Samizdatová sazba a tiskový arch na skeneru Brother DCP-J4120DW."},
+        {"id": "plate_08", "file": "assets/plate_w45_08_merici_stul.png", "caption": "OBR. 8 — Měřicí stůl flotily, ThinkPad t520, 50 Hz síť a osciloskop XYScope."}
+    ]
+
+    chosen_perex = perex_w45 if week_num == 45 else perex_w44
+    chosen_illustrations = illustrations_w45 if week_num == 45 else illustrations_w44
+    chosen_village = author_village_dispatches_w45 if week_num == 45 else []
     
     issue = {
         "issue_id": issue_id,
@@ -59,48 +242,8 @@ def build_issue(issue_code=None):
             "Zdravíme opatrovníky z říší jakkoli odlehlých.\n\n"
             "— S pozdravem dušičkový editorial."
         ),
-        "perex": (
-            f"PEREX ČÍSLA {issue_id}: {issue_name} [SEDM DNÍ V PODKROVÍ A DÍLNĚ — {now.strftime('%d. %m. %Y')}]:\n\n"
-            "Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, "
-            "kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. "
-            "Zapisujeme do kroniky naší dílny a života:\n\n"
-            "• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, "
-            "dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, "
-            "zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku. "
-            "Stroj dostal poděkování a šel se ctí na odpočinek. Věci, které člověku poctivě sloužily, si zaslouží úctu.\n\n"
-            "• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím "
-            "a tvářil se, že žádná flotila neexistuje. Stačilo ve tři ráno vlézt do konfigurace Syncthingu, povolit globální relé "
-            "a přihodit dohledovaný tunel na boxC (port 22022). Odteď je telefon trvalým členem flotily, ať je zrovna na žižkovské wifině "
-            "nebo na cestách. Obrázky tečou z kapsy rovnou do tiskového archu.\n\n"
-            "• KÓTA +15,230 A ZÁPADNÍ SLOUP: V terénním zápisníku jsme našli přesný architektonický řez západního kamenného pilíře. "
-            "Žádná velká filosofie, ale čistá kamenická míra, linka a stín. Kameník tesal do pískovce a nepřemýšlel o záchraně světa, "
-            "nýbrž o tom, aby sloup držel klenbu.\n\n"
-            "• HUDBA HRANÁ RUKAMA VE VZDUCHU: Odložili jsme myš i klávesnici. Zprovoznili jsme jednoduchou kameru, "
-            "která snímá pohyb dlaní jako dirigent před orchestrem. Když zvedneš ruku, zvuk se otevře jako okno do zahrady; "
-            "když máchneš dolů, v místnosti zaduní hluboký basový úder. Je to čistá radost z pohybu a zvuku v pokoji.\n\n"
-            "• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. "
-            "Položit na sklo, otočit stranu, stisknout Enter. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 "
-            "prošlo přes krystal skeneru do digitálního bezpečí. Když se v rourách zadrhl zednický PDF rejstřík, vytáhli jsme z útrob souborů "
-            "panensky čisté JPEG streamy a sešili knihu do dokonalého svazku. Vznikl nástroj 'scan-book' a odteď může kdokoli "
-            "zachránit starou knihu před zkázou pouhým listováním stran.\n\n"
-            "• VAŘME V RYTMU (CIBULOVÁ ALCHYMIE): Do listu jsme zařadili novou kulinářskou rubriku, která vrací cibuli "
-            "do všech receptů, kde ji měšťácké kuchařky zbaběle zapřely. Žádné nechutné schválnosti, ale poctivá gastronomie: "
-            "jablečný Tarte Tatin se šalotkou v 75 BPM, pohankové galetky s cibulovým džemem a sýrem ve 120 BPM staccato "
-            "a vláčný žitný perník s konfitovanou cibulkou a čokoládou v 90 BPM valčíku. Jídlo musí bejt kurva dobrý, "
-            "voňavé a vařené v rytmu srdce a litinové pánve.\n\n"
-            "• PŘEDUZÁVĚRKOVÁ HLÍDKA (POZDNÍ PŘÍCHOZÍ): Dnes je pátek a v 16:00 CET padne neúprosná klec tiskové uzávěrky. "
-            "Sazečský pult drží pohotovost: bedny jsou otevřené a přijímají i opožděné depeše, noční nálezy z terénu a pozdní "
-            "příchozí zprávy až do posledního úderu hodin. Kdo má co říct, ať hodí lístek do schránky teď, než se roztočí válce.\n\n"
-            "• CHVÍLE CHYBNÉHO POZOROVÁNÍ (ČAS PROCITNUTÍ): Být tou básnickou pravdou mezi věcmi, kterou lze spatřit "
-            "jedině ve chvíli zdánlivé chyby — v puklině chybného pozorování, jež je ve skutečnosti okamžikem prozření. "
-            "Když se zdá, že krystal napálil čárku, když skener obrátí písmo nohama vzhůru a stroj hlásí poškozený soubor, "
-            "právě v té chvíli úžasu a ticha procitáme k plné skutečnosti. Není to vada; je to klíč. "
-            "Otočit list o sto osmdesát stupňů, uvidět obzor namalovaný na zdi a pochopit, že to podstatné se vždycky "
-            "odehrává v meziprostoru, kde selhává kalkul a probouzí se živý duch.\n\n"
-            "• ZAČÁTEK TOHOTO TISKU: Rozhodli jsme se vydávat tento konzdat. Ne jako nafoukaný technologický blog, "
-            "ale jako obyčejný, poctivý papír pro lidi. Skládaný po nocích, vytištěný na černobílo, plný zpráv o tom, "
-            "co má skutečnou váhu: o přátelích, o dřevě, o filmu, o starém železe a o svobodě nemuset nikomu skládat účty."
-        ),
+        "perex": chosen_perex,
+        "author_village_dispatches": chosen_village,
         "editorial_board": [
             {"pseudonym": "Kof", "role": "Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
             {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},
@@ -186,58 +329,7 @@ def build_issue(issue_code=None):
                 )
             }
         ],
-        "illustrations": [
-            {
-                "id": "plate_01",
-                "file": "assets/plate_01_syncthing_noc.png",
-                "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC."
-            },
-            {
-                "id": "plate_02",
-                "file": "assets/plate_w44_stul_aparat.png",
-                "caption": "OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku."
-            },
-            {
-                "id": "plate_03",
-                "file": "assets/plate_w44_soumrak_vitkov.png",
-                "caption": "OBR. 3 — Soumrak nad Vítkovem (25. října, Camera). Světlo mizí za obzorem, začíná nízkofrekvenční naslouchání zemi."
-            },
-            {
-                "id": "plate_04",
-                "file": "assets/plate_w44_krajina_pole.png",
-                "caption": "OBR. 4 — Říjnová krajina za tratí (24. října, Camera). Suchá tráva, vlhká hlína a obzor namalovaný na zdi."
-            },
-            {
-                "id": "plate_05",
-                "file": "assets/plate_w44_zizkov_ulice.png",
-                "caption": "OBR. 5 — Žižkovská dlažba a stín pavlače (24. října, Camera). Ordovické křemence a vápence v podkladu pražských ulic."
-            },
-            {
-                "id": "plate_06",
-                "file": "assets/plate_w44_nocni_vedeni.png",
-                "caption": "OBR. 6 — Noční vysokonapěťové vedení a trakční sloupy (24. října 01:00 ráno, Camera). 50 Hz puls velkoměsta."
-            },
-            {
-                "id": "plate_07",
-                "file": "assets/plate_w44_opncam_dilna.png",
-                "caption": "OBR. 7 — Otevřená dílna a rozpracované desky (21. října, OpenCamera). Každý spoj zacínován rukou bez robotických linek."
-            },
-            {
-                "id": "plate_08",
-                "file": "assets/plate_w44_opncam_laborator.png",
-                "caption": "OBR. 8 — Noční měřicí kout (20. října 02:52 ráno, OpenCamera). Klidový proud, nulový bod a osciloskop v šeru."
-            },
-            {
-                "id": "plate_09",
-                "file": "assets/plate_05_brzobohaty_klaster.png",
-                "caption": "OBR. 9 — Titulní list samizdatového strojopisu Karla Brzobohatého (1989). Příběh podivného motocyklu s třpytivou mříží a nečitelné adresy."
-            },
-            {
-                "id": "plate_10",
-                "file": "assets/plate_07_fleet_blueprint.png",
-                "caption": "OBR. 10 — Blueprint flotily Observatoře v poměru zlatého řezu (φ = 1.618) se stálým uzlem telefonu (boxC:22022)."
-            }
-        ],
+        "illustrations": chosen_illustrations,
         "observator_dispatches": {
             "title": "ZPRÁVA Z DÍLNY: KDYŽ MĚSTO VNOCI UTICHNE",
             "body": (
