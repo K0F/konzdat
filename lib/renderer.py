@@ -1502,9 +1502,27 @@ def render_latex(issue, output_path):
 
     # DUŠIČKOVÝ EDITORIAL Box
     tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-    tex.append(r"\textbf{\large DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE}\\[2pt]")
-    tex.append(r"\textit{\small " + latex_escape(issue.get('editorial', '')).replace('\n', r'\par ') + r"}}}")
+    tex.append(r"\textbf{\large\headfont DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE}\\[2pt]")
+    tex.append(r"{\itshape\small " + latex_escape(issue.get('editorial', '')).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}}}")
     tex.append(r"\vspace{6pt}")
+
+    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD) — Hned na titulní straně!
+    an = issue.get('actors_network', {})
+    if an:
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\textbf{\large\headfont " + latex_escape(an.get('title', '')) + r"}\\[1pt]")
+        tex.append(r"{\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}\\[3pt]")
+        tex.append(r"\begin{multicols}{3}")
+        for grp in an.get('groups', []):
+            tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{2pt}")
+            for m in grp.get('members', []):
+                tex.append(r"{\scriptsize \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par\vspace{1pt}")
+            tex.append(r"\vspace{2pt}")
+        tex.append(r"\end{multicols}")
+        tex.append(r"\vspace{2pt}\hrule\vspace{3pt}")
+        tex.append(r"{\scriptsize\foliofont \textbf{" + latex_escape(an.get('trees_summary', '')) + r"}}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
 
     # HLASY Z MĚSTSKÉ VESNICE
     if issue.get('author_village_dispatches'):
@@ -1513,25 +1531,7 @@ def render_latex(issue, output_path):
         for d in issue['author_village_dispatches']:
             tex.append(r"\textbf{\foliofont [" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\\[1pt]")
             tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\\[2pt]")
-            tex.append(r"{\small " + latex_escape(d['text']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
-
-    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
-    an = issue.get('actors_network', {})
-    if an:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\textbf{\large\headfont " + latex_escape(an.get('title', '')) + r"}\\[1pt]")
-        tex.append(r"{\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}\\[3pt]")
-        tex.append(r"\begin{multicols}{3}")
-        for grp in an.get('groups', []):
-            tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{1pt}")
-            for m in grp.get('members', []):
-                tex.append(r"{\tiny \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par")
-            tex.append(r"\vspace{2pt}")
-        tex.append(r"\end{multicols}")
-        tex.append(r"\vspace{2pt}\hrule\vspace{2pt}")
-        tex.append(r"{\tiny\foliofont \textbf{" + latex_escape(an.get('trees_summary', '')) + r"}}")
+            tex.append(r"{\small " + latex_escape(d['text']).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}\par\vspace{3pt}")
         tex.append(r"}}")
         tex.append(r"\vspace{6pt}")
 
