@@ -64,9 +64,44 @@ def render_markdown(issue, output_path):
     md.append("╚" + "═"*78 + "╝")
     md.append("```\n")
 
-    # DUŠIČKOVÝ EDITORIAL
-    md.append("## DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE")
+    # EDITORIAL
+    md.append("## EDITORIAL // SLOVA REDAKCE")
     md.append(f"> {issue.get('editorial', '')}\n")
+
+    # PEREX: SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES
+    if issue.get('perex'):
+        md.append("## PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES\n")
+        md.append(f"{issue.get('perex', '')}\n")
+
+    # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        md.append(f"## {ulh.get('title', 'NOVINKY V KONFIGURACÍCH FLOTILY')}")
+        md.append(f"*{ulh.get('subtitle', '')}*\n")
+        for hk in ulh.get('hacks', []):
+            md.append(f"### {hk['title']}")
+            md.append(f"{hk['procedure']}\n")
+
+    # KAMILINY RECEPTY
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        md.append(f"## {vsc.get('title', 'KAMILINY RECEPTY')}")
+        md.append(f"*{vsc.get('subtitle', '')}*\n")
+        md.append(f"> {vsc.get('manifesto', '')}\n")
+        for rec in vsc.get('recipes', []):
+            md.append(f"### {rec['dish']}")
+            md.append(f"{rec['proletarian_cure']}\n")
+
+    # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989)
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        md.append(f"## {cad.get('title', '')}")
+        md.append(f"**{cad.get('subtitle', '')}**\n")
+        md.append(f"`[{cad.get('registry', '')}]`\n")
+        md.append(f"> Faksimile: https://pešek.com/konzdat/klaster.pdf | Repozitář: boxC:repos/klaster.git\n>\n> {cad.get('context', '')}\n")
+        for folio in cad.get('folios', []):
+            md.append(f"### {folio['ref']}\n")
+            md.append(f"{folio['text']}\n")
 
     # HLASY Z MĚSTSKÉ VESNICE
     if issue.get('author_village_dispatches'):
@@ -127,17 +162,6 @@ def render_markdown(issue, output_path):
         md.append(f"### {ec['title']}")
         md.append(f"**{ec.get('subtitle', '')}**\n")
         md.append(f"{ec['text']}\n")
-
-    # VI.B CHŘTÁN ARCHIVU DOKOŘÁN!
-    cad = issue.get('chrtan_archivu_dokoran', {})
-    if cad:
-        md.append(f"## {cad.get('title', '')}")
-        md.append(f"**{cad.get('subtitle', '')}**\n")
-        md.append(f"`[{cad.get('registry', '')}]`\n")
-        md.append(f"> {cad.get('context', '')}\n")
-        for folio in cad.get('folios', []):
-            md.append(f"### {folio['ref']}\n")
-            md.append(f"{folio['text']}\n")
 
     # VII. RADICAL SOFTWARE V LUNÁRNÍM CYKLU
     md.append("## VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (SYNODICKÁ LUNACE #313)")
@@ -748,11 +772,59 @@ def render_html(issue, output_path):
     html.append("<span style='color:#888;'>| Stálá adresa: <a href='http://xn--peek-h6a.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
     html.append("</div>")
 
-    # DUŠIČKOVÝ EDITORIAL
+    # EDITORIAL
     html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
-    html.append("<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>")
+    html.append("<h2>EDITORIAL // SLOVA REDAKCE</h2>")
     html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{issue.get('editorial', '')}</div>")
     html.append("</div>")
+
+    # PEREX: SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES
+    if issue.get('perex'):
+        html.append("<div class='box' style='border: 3px solid #000; background:#f9f9f9; box-shadow: 4px 4px 0px #000; margin-bottom: 14px;'>")
+        html.append("<h2>PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES</h2>")
+        html.append(f"<div style='font-size:8.5pt; line-height:1.45; white-space: pre-line;'>{issue.get('perex', '')}</div>")
+        html.append("</div>")
+
+    # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
+        html.append(f"<h2>{ulh.get('title', 'NOVINKY V KONFIGURACÍCH FLOTILY')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:8px;'>{ulh.get('subtitle', '')}</div>")
+        for hk in ulh.get('hacks', []):
+            html.append("<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>")
+            html.append(f"<h3 style='margin-bottom:2px; font-size:8pt;'>{hk['title']}</h3>")
+            html.append(f"<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>{hk['procedure']}</p>")
+            html.append("</div>")
+        html.append("</div>")
+
+    # KAMILINY RECEPTY
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
+        html.append(f"<h2>{vsc.get('title', 'KAMILINY RECEPTY')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>{vsc.get('subtitle', '')}</div>")
+        html.append(f"<p style='font-size:7.5pt; font-style:italic;'>{vsc.get('manifesto', '')}</p>")
+        for rec in vsc.get('recipes', []):
+            html.append("<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>")
+            html.append(f"<h3 style='margin-bottom:2px; font-size:8pt;'>{rec['dish']}</h3>")
+            html.append(f"<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>{rec['proletarian_cure']}</p>")
+            html.append("</div>")
+        html.append("</div>")
+
+    # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989)
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        html.append("<div class='box' style='border-left: 5px solid #555555; margin-bottom: 14px;'>")
+        html.append(f"<h2>{cad.get('title', '')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{cad.get('subtitle', '')}</div>")
+        html.append(f"<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[{cad.get('registry', '')}]</div>")
+        html.append(f"<p style='font-size:7.5pt; margin-bottom:6px;'>Faksimile: <a href='https://pešek.com/konzdat/klaster.pdf' style='color:#0066cc; font-weight:bold;'>klaster.pdf</a> | Repozitář: <code>boxC:repos/klaster.git</code></p>")
+        html.append(f"<p style='font-size:7.5pt; font-style:italic;'>{cad.get('context', '')}</p>")
+        for folio in cad.get('folios', []):
+            html.append(f"<h3 style='font-size:8pt; margin-top:6px;'>{folio['ref']}</h3>")
+            html.append(f"<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>{folio['text']}</p>")
+        html.append("</div>")
 
     # HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ
     if issue.get('author_village_dispatches'):
@@ -844,21 +916,6 @@ def render_html(issue, output_path):
         html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{ec.get('subtitle', '')}</div>")
         html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{ec['text']}</p>")
     html.append("</div>")
-
-    # VI.B Chřtán archivu dokořán!
-    cad = issue.get('chrtan_archivu_dokoran', {})
-    if cad:
-        html.append("<div class='box' style='border-left: 5px solid #555555;'>")
-        html.append(f"<h2>{cad.get('title', '')}</h2>")
-        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{cad.get('subtitle', '')}</div>")
-        html.append(f"<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[{cad.get('registry', '')}]</div>")
-        html.append(f"<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #555555; padding-bottom:4px;'>{cad.get('context', '')}</p>")
-        for folio in cad.get('folios', []):
-            html.append("<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>")
-            html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{folio['ref']}</div>")
-            html.append(f"<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>{folio['text']}</p>")
-            html.append("</div>")
-        html.append("</div>")
 
     # VII. Radical Software Lunar
     html.append("<div class='box'>")
@@ -1246,10 +1303,50 @@ def render_ascii(issue, output_path):
     txt.append(f"  TISKÁRNA: {mh['printer']}")
     txt.append("=" * 78)
 
-    # DUŠIČKOVÝ EDITORIAL
-    txt.append("\n[DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE]\n")
+    # EDITORIAL
+    txt.append("\n[EDITORIAL // SLOVA REDAKCE]\n")
     txt.append(issue.get('editorial', ''))
     txt.append("\n" + "-" * 78)
+
+    # PEREX
+    if issue.get('perex'):
+        txt.append("\n[PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES]\n")
+        txt.append(issue.get('perex', ''))
+        txt.append("\n" + "-" * 78)
+
+    # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        txt.append(f"\n[{ulh.get('title', 'NOVINKY V KONFIGURACÍCH FLOTILY')}]\n")
+        txt.append(ulh.get('subtitle', '') + "\n")
+        for hk in ulh.get('hacks', []):
+            txt.append(f">> {hk['title']}")
+            txt.append(f"   {hk['procedure']}\n")
+        txt.append("-" * 78)
+
+    # KAMILINY RECEPTY
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        txt.append(f"\n[{vsc.get('title', 'KAMILINY RECEPTY')}]\n")
+        txt.append(vsc.get('subtitle', '') + "\n")
+        txt.append(vsc.get('manifesto', '') + "\n\n")
+        for rec in vsc.get('recipes', []):
+            txt.append(f"--- {rec['dish']} ---")
+            txt.append(f"    {rec['proletarian_cure']}\n")
+        txt.append("-" * 78)
+
+    # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989)
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        txt.append(f"\n[{cad.get('title', '')}]\n")
+        txt.append(cad.get('subtitle', ''))
+        txt.append(f"REGISTRY: [{cad.get('registry', '')}]")
+        txt.append(f"Faksimile: https://pešek.com/konzdat/klaster.pdf | Repozitář: boxC:repos/klaster.git")
+        txt.append(cad.get('context', '') + "\n")
+        for folio in cad.get('folios', []):
+            txt.append(f">> {folio['ref']}")
+            txt.append(f"{folio['text']}\n")
+        txt.append("-" * 78)
 
     # I. MANIFEST
     txt.append("\n[I. REVOLUČNÍ TECHNO-OPTIMISMUS]\n")
@@ -1306,18 +1403,6 @@ def render_ascii(issue, output_path):
         txt.append(ec.get('subtitle', ''))
         txt.append(ec['text'] + "\n")
     txt.append("-" * 78)
-
-    # VI.B CHŘTÁN ARCHIVU DOKOŘÁN!
-    cad = issue.get('chrtan_archivu_dokoran', {})
-    if cad:
-        txt.append(f"\n[VI.B {cad.get('title', '')}]\n")
-        txt.append(cad.get('subtitle', ''))
-        txt.append(f"REGISTRY: [{cad.get('registry', '')}]\n")
-        txt.append(cad.get('context', '') + "\n")
-        for folio in cad.get('folios', []):
-            txt.append(f"| {folio['ref']}")
-            txt.append(f"| {folio['text']}\n")
-        txt.append("-" * 78)
 
     # VII. RADICAL SOFTWARE LUNAR
     txt.append("\n[VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (LUNACE #313)]\n")
@@ -1562,11 +1647,53 @@ def render_latex(issue, output_path):
     tex.append(r"{\color{tretinas}\hrule height 2pt}\par")
     tex.append(r"\end{center}\vspace{4pt}")
 
-    # DUŠIČKOVÝ EDITORIAL Box
+    # EDITORIAL Box
     tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-    tex.append(r"\textbf{\large\headfont DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE}\\[2pt]")
+    tex.append(r"\textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]")
     tex.append(r"{\itshape\small " + latex_escape(issue.get('editorial', '')).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}}}")
     tex.append(r"\vspace{6pt}")
+
+    # PEREX Box
+    if issue.get('perex'):
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large\headfont PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES}")
+        tex.append(r"}}\\[4pt]")
+        tex.append(r"{\small " + latex_escape(issue.get('perex', '')).replace('\n\n', r'\par\vspace{4pt} ').replace('\n', ' ') + r"}}}")
+        tex.append(r"\vspace{6pt}")
+
+    # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
+    ulh = issue.get('useful_life_hacks', {})
+    if ulh:
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large\headfont " + latex_escape(ulh.get('title', 'NOVINKY V KONFIGURACÍCH FLOTILY')) + r"}\\[1pt]")
+        tex.append(r"\color{devitinab}\scriptsize \textbf{" + latex_escape(ulh.get('subtitle', '')) + r"}")
+        tex.append(r"}}\\[4pt]")
+        tex.append(r"\begin{multicols}{2}")
+        for hk in ulh.get('hacks', []):
+            tex.append(r"\textbf{\small\headfont " + latex_escape(hk['title']) + r"}\par\vspace{1pt}")
+            tex.append(r"{\scriptsize " + latex_escape(hk['procedure']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+        tex.append(r"\end{multicols}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
+
+    # KAMILINY RECEPTY Box
+    vsc = issue.get('varime_s_cibuli', {})
+    if vsc:
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large\headfont " + latex_escape(vsc.get('title', 'KAMILINY RECEPTY')) + r"}\\[1pt]")
+        tex.append(r"\color{devitinab}\scriptsize \textit{" + latex_escape(vsc.get('subtitle', '')) + r"}")
+        tex.append(r"}}\\[4pt]")
+        tex.append(r"{\scriptsize\itshape " + latex_escape(vsc.get('manifesto', '')) + r"}\par\vspace{4pt}")
+        tex.append(r"\begin{multicols}{2}")
+        for rec in vsc.get('recipes', []):
+            tex.append(r"\textbf{\small\headfont " + latex_escape(rec['dish']) + r"}\par\vspace{1pt}")
+            tex.append(r"{\scriptsize " + latex_escape(rec['proletarian_cure']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+        tex.append(r"\end{multicols}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
 
     # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD) — Hned na titulní straně!
     an = issue.get('actors_network', {})
@@ -1595,6 +1722,25 @@ def render_latex(issue, output_path):
             tex.append(r"\textbf{\foliofont [" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\\[1pt]")
             tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\\[2pt]")
             tex.append(r"{\small " + latex_escape(d['text']).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}\par\vspace{3pt}")
+        tex.append(r"}}")
+        tex.append(r"\vspace{6pt}")
+
+    # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989) Box
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large\headfont " + latex_escape(cad.get('title', '')) + r"}\\[1pt]")
+        tex.append(r"\color{devitinab}\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}")
+        tex.append(r"}}\\[4pt]")
+        tex.append(r"{\tiny \texttt{[" + latex_escape(cad.get('registry', '')) + r"]}}\par\vspace{2pt}")
+        tex.append(r"{\scriptsize\itshape Faksimile: https://pešek.com/konzdat/klaster.pdf | Repozitář: boxC:repos/klaster.git}\par\vspace{2pt}")
+        tex.append(r"{\scriptsize " + latex_escape(cad.get('context', '')).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+        tex.append(r"\begin{multicols}{2}")
+        for folio in cad.get('folios', []):
+            tex.append(r"\textbf{\small\headfont " + latex_escape(folio['ref']) + r"}\par\vspace{1pt}")
+            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+        tex.append(r"\end{multicols}")
         tex.append(r"}}")
         tex.append(r"\vspace{6pt}")
 
@@ -1652,22 +1798,7 @@ def render_latex(issue, output_path):
         tex.append(r"{\scriptsize \textbf{" + latex_escape(ec.get('subtitle', '')) + r"}}\\[2pt]")
         tex.append(r"{\small " + latex_escape(ec['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
-    # VI.B Chřtán archivu dokořán!
-    cad = issue.get('chrtan_archivu_dokoran', {})
-    if cad:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-        tex.append(r"\color{white}\textbf{\large " + latex_escape(cad.get('title', '')) + r"}\\[1pt]")
-        tex.append(r"\color{white}\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}")
-        tex.append(r"}}\vspace{3pt}")
-        tex.append(r"{\tiny \texttt{[" + latex_escape(cad.get('registry', '')) + r"]}}\par\vspace{2pt}")
-        tex.append(r"{\scriptsize \textit{" + latex_escape(cad.get('context', '')) + r"}}\par\vspace{3pt}")
-        for folio in cad.get('folios', []):
-            tex.append(r"\hrule height 1pt\vspace{3pt}")
-            tex.append(r"{\scriptsize \textbf{" + latex_escape(folio['ref']) + r"}}\par\vspace{2pt}")
-            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
+
 
     # VII. Radical Software Lunar
     tex.append(r"\hrule\vspace{3pt}")

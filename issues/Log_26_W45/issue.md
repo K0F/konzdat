@@ -5,64 +5,118 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W45 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8079 | Illuminati ║
+║  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.8234 | Illumi ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
-## DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE
-> Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se do neprozkoumaných vod neméně upřímného a pokrouceně jiného.
+## EDITORIAL // SLOVA REDAKCE
+> List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, svobodné dílny a lidského úsilí. Žádný balast, žádný korporátní cloud, jen čisté železo, lidská setkání a svobodná data.
 
-Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. Mějte je na mysli, a ne pod postelí.
+— Redakce The Observatoř Konzdat.
 
-Zdravíme opatrovníky z říší jakkoli odlehlých.
+## PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES
 
-— S pozdravem dušičkový editorial.
+ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 04. 11. 2026]:
 
-## HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ
+Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
-### Kof // Žižkovské podkroví // Pavlač nad kmitočtem sítě
-*Prostředí: Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu*
+• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
 
-Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.
+• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
 
-Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, kapka lihu na hlavy a dobrá paměť.
+• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).
 
-### Pavel // Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou
-*Prostředí: Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu*
+• STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.
 
-Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník se stejnou neúprosností jako v době baroka — nepotřebuje satelity ani GPS čipy.
+• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
 
-Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny v Jihlavě: ekospirituální sonickou instalaci '20dh — Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví jako starý kostelní zvon natažený přes celou krajinu.
+• TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.
 
-### Bára // Sklepní zahrada a temná komora u potoka // Botičský meandr
-*Prostředí: Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru*
+• VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.
 
-Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, jako když vyplejete záhon před příchodem mrazíků.
+## SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
+*Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech*
 
-V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života.
+### [TÝDEN W44] Vyřazení stanice Dell OptiPlex 790 a konsolidace disků
+Stará stanice Dell OptiPlex 790 byla po 15 letech provozu bezpečně odstavena. Uživatelský profil z Windows 7 (4.2 GB dat: Plocha, Dokumenty, Obrázky) byl zmigrován do bazina:/mnt/ssd/dell_backup/. Oba externí USB disky (WD My Passport 466GB a Seagate Expansion 1TB) byly trvale přepojeny na bazinu a jsou z ní exportovány do sítě přes NFSv4 a Sambu.
 
-### Lucia // Rezonanční světlík // Punctum Krásovka
-*Prostředí: Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě*
+### [TÝDEN W44] Pracovní stanice Bazina: Debian 13 Trixie & GPU AMD Navi 10
+Na stanici bazina proběhlo smazání pozůstatků Windows, čistá instalace Debianu 13 (Trixie), zprovoznění ovladačů amdgpu s proprietárním firmwarem a ROCm OpenCL. Zvukový výstup byl trvale přesměrován na HDMI monitor ASUS VX248 pomocí konfigurace WirePlumber (50-default-hdmi.conf, priorita 1500). Interní 1TB SSD zformátován na ext4 a připojen jako /mnt/ssd.
 
-Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.
+### [TÝDEN W44] Tiskový a skenovací server Brother DCP-J4120DW
+Multifunkční zařízení Brother DCP-J4120DW na bazině zprovozněno jako síťový tiskový a skenovací server. Nainstalován 32bit i386 CUPS filtr a skenovací démon brscan-skey. Vytvořen Antigravity skill 'fleet-print' pro 600 DPI monochromatický tisk výkresů v poměru zlatého řezu (φ = 1.618) a nástroj 'scan-book' (skill fleet-scan) pro pohodlné knižní skenování z terminálu i displeje tiskárny.
 
-Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí.
+### [TÝDEN W44] Gesture Conductor (PixelSense) & PiJockey DRM/KMS
+Optický detektor dirigentských gest PixelSense byl z Pythonu kompletně přepsán do čistého C (V4L2 mmap zero-copy DMA, 1-Euro kinematics filtr, binární OSC, latence pod 0.2 ms). Vytvořena nativní Android aplikace (Camera2 + AAudio). Na uzlu boxC (Raspberry Pi 4) byl zprovozněn PiJockey s přímým DRM/KMS scanoutem bez X11/Waylandu.
 
-### Matouš // Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem
-*Prostředí: Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur*
+### [TÝDEN W45] Záchrana kalendáře OKsoftware 2006 (Borland Delphi .imp)
+Z archivních ploten Dellu vydolován zapomenutý kalendář 'Svátky a výročí 2006'. Reverzním inženýrstvím byl rozluštěn proprietární binární formát Borland Delphi streamu (.imp), napsán převodník '~/bin/imp2ics' pro export do univerzálního standardu RFC 5545 ICS a připraven skript '~/bin/vyroci' pro spouštění původní aplikace pod Wine.
 
-Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů — Hade, Klokánek a Picard — drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.
+### [TÝDEN W45] Terminátor 4-Grid WASD & Devilspie matice napříč flotilou
+Zrušen chaos plovoucích oken na t520: vytvořena přesná 2x2 matice čtyř terminálů ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) nasazen správce Devilspie, který automaticky ukotvuje každou novou instanci terminálu na vyhrazené místo bez sahání na myš.
 
-Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí.
+### [TÝDEN W45] Paměťový profil zram0 na stanici t520
+Pro eliminaci záseků mechanického disku při vysokém zatížení RAM byl na stanici t520 zprovozněn komprimovaný zram0 swap (algoritmus zstd, velikost 7.6 GB, priorita 100) a doladěny parametry jádra vm.swappiness=100 a vm.dirty_ratio=10.
 
-### Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben
-*Prostředí: Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče*
+### [TÝDEN W45] Velká síťová migrace na TP-Link Archer VR400 (192.168.1.0/24)
+Kompletní přepojení celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Nové IP adresy: t520 (192.168.1.100 eth, 192.168.1.102 wlan), boxC (192.168.1.101 eth), bazina (192.168.1.104 eth), android (192.168.1.103 wlan). Převedeny SSH konfigurace, soubory /etc/hosts a rodinné webové služby na doméně pešek.com.
 
-Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor ~/src/.agents jsme přebudovali na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny přímo na hardware t520, bazina a boxC.
+### [TÝDEN W45] NBD 8GB síťový RAM swap z baziny
+Na bazině byl v paměti vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován po síti přes nbd-server (port 10809). Na stanici t520 se připojuje skriptem '~/bin/nbd-swap start' jako síťový blokový oddíl /dev/nbd0 s prioritou 100, což t520 poskytuje celkem 16 GB bleskového RAM swapu.
 
-Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě.
+### [TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM
+Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) se automaticky připojují přes systemd.automount. Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo.
+
+### [TÝDEN W45] Stratum 1 atomová synchronizace času
+Démon chrony na t520, bazina i boxC byl přímo napojen na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s pingem pouhých 7.3 ms. t520 zároveň slouží jako lokální NTP server pro flotilu. Odchylka času mezi bazinou a t520 je pouhých 9 mikrosekund.
+
+### [TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520
+Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.
+
+## KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE
+*Kompletní faksimile 92 stran ručně psaného sešitu Kamily Peškové // Seřazeno 1..92*
+
+> Celý sešit 92 ručně psaných receptů paní Kamily Peškové byl digitalizován a bezeztrátově seřazen z původního obráceného pořadí stránek (92..1 na 1..92) do jednoho přehledného PDF svazku (70 MB). Dokument je trvale přístupný a volně ke stažení na https://kamila.pešek.com/KamilaRecepty.pdf. Zde přinášíme výběr osvědčených receptů rodinné kuchyně, které provoněly náš domov:
+
+### Bramborové placky na sucho (Pečené na litinovém tálu)
+Vařené brambory ve slupce nechte zcela vychladnout (nejlépe z předešlého dne). Oloupejte, najemno nastrouhejte, přidejte špetku soli a polohrubou mouku v poměru 3:1. Rychle zpracujte vláčné těsto (brambory stáním řídnou). Vyválejte tenké placky a pečte zprudka na suché litinové pánvi nebo tálu plotny, dokud se neobjeví typické hnědé puchýřky. Ihned po sundání potřete rozpuštěným sádlem nebo máslem. Křehké, voňavé a poctivé.
+
+### Jablečný koláč s tvarohem a máslovou drobenkou
+Křehké těsto ze žloutků, másla a hladké mouky rozválejte na plech. Na něj rozprostřete vrstvu měkkého tvarohu utřeného s vanilkovým cukrem a kapkou rumu. Poklaďte hustou vrstvou nastrouhaných podzimních jablek ochucených skořicí a rozinkami namočenými v tuzemáku. Bohatě posypte poctivou máslovou drobenkou (máslo, hrubá mouka, cukr krupice 1:1:1). Pečte při 180°C dozlatova. Vůně jablek a skořice prostoupí celý dům.
+
+### Domácí paštika z drůbežích jater s tymiánem a portským vínem
+Čerstvá drůbeží játra očistěte. Na másle orestujte nakrájenou šalotku s čerstvým tymiánem, přidejte játra a zprudka opečte, aby uvnitř zůstala lehce růžová (cca 4 minuty). Zalijte panákem portského vína nebo koňaku a nechte odpařit. Rozmixujte dohladka s kostkami studeného másla (poměr 2:1 játra k máslu) a špetkou muškátového oříšku. Přelijte do misek a zalijte tenkou vrstvou přepuštěného másla s lístkem bobkového listu. Nechte v chladu odležet.
+
+### Kynuté buchty s povidly a mákem (Vláčné poctivé těsto)
+Vlažné mléko, čerstvé droždí, lžíce cukru a trocha mouky na kvásek. Zpracujte s polohrubou moukou, žloutky, rozpuštěným máslem a špetkou soli ve vláčné těsto, které se nelepí na mísu. Nechte hodinu kynout na teplém místě. Tvořte buchty plněné švestkovými povidly s kapkou rumu nebo mletým mákem svařeným v mléce. Každou buchtu v pekáči ze všech stran poctivě omastěte máslem, aby se po upečení krásně oddělovaly. Pečte dozlatova a po vytažení ještě horké pokapejte máslem s rumem a poprašte vanilkovým cukrem.
+
+### Sváteční vánočka z osmi pramenů s mandlemi a rozinkami
+Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.
+
+## CHŘTÁN ARCHIVU DOKOŘÁN!
+**KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)**
+
+`[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]`
+
+> Faksimile: https://pešek.com/konzdat/klaster.pdf | Repozitář: boxC:repos/klaster.git
+>
+> Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.
+
+### FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA
+
+Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
+
+Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
+
+Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...
+
+### FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI
+
+Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
+
+Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.
 
 ## REDAKČNÍ RADA // EDITORIAL BOARD
 - **Kof** — *Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora*
@@ -71,53 +125,6 @@ Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí n
 - **Lucia** — *Akustická fenomenologie, hydrofony, radiofrekvenční smog, Punctum Krásovka a mikrozvuky*
 - **Matouš** — *Analogová elektronika, bias tranzistorů, magnetofonové pásky Tesla, lampové obvody a pájedlo*
 - **Jakub** — *Cypherpunk, malý web, offline repositáře, boxC Raspberry Pi, P2P sítě a kryptografické klíče*
-
-## SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
-*Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) & 36 telemetrických stromů sítě*
-
-### I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) — 12 AKTÉRŮ
-- **01. Kryštof „Kof“ Pešek** (Praha) — SuperCollider, C/C++, grid-sonifikace
-- **02. Mirek Pešek** (Praha) — Hardware, 12V DC zdroje, Class D zesilovače
-- **03. Evelyn „Ev“ Vance** (Seattle) — C++ optimalizace raylib, bezbloatwarový kód
-- **04. Marcus Brody** (Austin) — ChromaDB, vektorové databázové indexování
-- **05. Devon Ray** (San Francisco) — Linux admin, Fail2ban, nftables firewall
-- **06. Kenji Sato** (Tokio) — Zakázkové DSP rutiny, wavetable generátory
-- **07. Min-Ho Park** (Soul) — Low-level C ring buffers v /dev/shm, nulová latence
-- **08. Fatima Al-Hassan** (Dubaj) — Síťová NTP synchronizace, distribuované uzly
-- **09. Kwame Mensah** (Akkra) — Solární regulátory, ostrovní napájecí systémy
-- **10. Tariq Dlamini** (Johannesburg) — Analogové obvody, chlazení výkonových členů
-- **11. Thiago Santos** (Belo Horizonte) — Zpětná kompatibilita gcc/clang na starém Linuxu
-- **12. Ignác** (Praha) — Správa uzlů, konfigurační automatizace
-
-### II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) — 12 AKTÉRŮ
-- **13. Barbora** (Praha) — Archivní křížové vazby, korekce textů, malé weby
-- **14. Pavel** (Brno/Praha) — Fakturace, procesní skripty, logistika dodávek
-- **15. Aarav Sharma** (Bengaluru) — Správa pythonovského prostředí, správce uv.lock
-- **16. Lucia Morales** (Buenos Aires) — Python parsování starých textových logů
-- **17. Amina Bello** (Káhira) — Archivářka textových protokolů, struktura dat
-- **18. Joaquín Valdés** (Montevideo) — Terminal-first utility (tmux, zsh, vim)
-- **19. Liam O'Connor** (Chicago) — Skenování starých hardwarových manuálů
-- **20. Vincent** (Praha) — Audio streamy, DVB-T2 / USB tuner testy
-- **21. Isla MacLeod** (Melbourne) — Auditní revize dokumentace a síťových tabulek
-- **22. Greta Lindqvist** (Stockholm) — Čisté SVG šablony, minimalistický layout webu
-- **23. Anomálie-00** (Virtuální uzel) — Simulovaný logovací servisní profil
-- **24. Kamil** (Praha) — Lokální správa záloh a správce lokálního git zrcadla
-
-### III. UMĚLCI & UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) — 12 AKTÉRŮ
-- **25. Kamila** (Praha) — Fotochemie, 35mm film, vývojka Rodinal, zrno
-- **26. Sarah „Satch“ Miller** (Montreal) — Živá elektroakustická improvizace, Ndef/NodeProxy
-- **27. Matteo Rossi** (Milán) — Optoelektronika, fotorezistory, patch kabely
-- **28. Hans Weber** (Berlín) — Sonifikace 50Hz rozvoden, německé grid datasety
-- **29. Claire Laurent** (Paříž) — Výpočty candel/luxů pro optické scope projekce
-- **30. Elena Rostova** (Boston) — NURBS křivky, parametrické plochy, geometrický art
-- **31. Zoe Kurosawa** (Vancouver) — FFmpeg převody a střih audiovizuálních záznamů
-- **32. Mateo Silva** (São Paulo) — Terénní nahrávky (field recording), geomagnetismus
-- **33. Camila Rojas** (Santiago) — Seismická telemetrie, převod zlomů do zvukových vln
-- **34. Mei-Ling Zhou** (Šanghaj) — Harmonická analýza kmitočtů, filtry vnímaného šumu
-- **35. Hiroshi Tanaka** (Kjóto) — Real-time 3D shadery pro osciloskopové kreslení
-- **36. Jáchym** (Praha) — Testování XYScope, zvukové performance v prostoru
-
-> **36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).**
 
 ## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS
 MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.
@@ -196,27 +203,6 @@ V sedmdesátých a osmdesátých letech napsal Ivan Martin Jirous slavnou větu:
 Lidé se scházeli ve sklepích, někdo přinesl starý kotoučák Tesla B100, z pásku padal rezavý prach a z reproduktorů zněl syrový hlas Pavla Zajíčka nebo saxofon Vráti Brabence. Nikdo za to neplatil žádné poplatky, nikdo neměl smlouvu s nahrávací společností. Byla to čistá radost z toho, že jsme spolu a že pravda se dá říct i v době největšího marasmu.
 
 Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hudbu. My říkáme: vemte kytaru, zapněte starý zesilovač, nahrajte písničku kamarádovi na kazetu nebo na flashku. Druhá kultura nepotřebovala povolení Pragokoncertu a my nepotřebujeme souhlas kalifornských serverů. Pravda je v přítomnosti, v hluku a v lidském hlase.
-
-## CHŘTÁN ARCHIVU DOKOŘÁN!
-**KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)**
-
-`[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]`
-
-> Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.
-
-### FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA
-
-Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
-
-Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
-
-Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...
-
-### FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI
-
-Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
-
-Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.
 
 ## VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (SYNODICKÁ LUNACE #313)
 ## VIII. AI HACKING & REVOLUČNÍ KŘEMÍK (1-BIT WEIGHTS ON CPU)
@@ -409,51 +395,69 @@ Karel spí ve vykotlaném platanu nedaleko hrobky rodiny Schebkovy. Má kolem kr
 
 Tonda jezdí devítkou tam a zpátky od roku 2011. Má přesně spočítané, na kterých sedadlech nad topením hřeje odporový článek nejlépe. 'Na Spojovací nastoupíš, na Národní třídě tě vzbudí revizor, řekneš mu, že ti ujel vlak do Votic, on mávne rukou a na Kotlářce zase usneš,' popisuje Tonda svůj režim. Řidiči tramvají ho znají: když na konečné čistí vůz, Tonda jim pomůže vymést zpod sedadel kelímky a za odměnu smí dospat přestávku v teple kabiny. Je to nejlepší mobilní penzion v republice — bez recepce, bez televizních poplatků a s výhledem na noční Prahu.
 
-## XV.D. UŽITEČNÉ HACKY PRO ŽIVOT, ZIMU A PŘEŽITÍ NA PAVLAČI
-**Jak přechcat drahotu, zimu a vládní nezájem vlastní hlavou a šikovnýma rukama**
+## XV.D. SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
+**Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech**
 
-### [1] Hliněné květináčové topení za pětikorunu
-Když venku mrzne a uhlí nebo plyn stojí majlant: vezměte obyčejný neglazovaný terakotový květináč a postavte ho dnem vzhůru na tři obrácené čajové svíčky na plechovém talíři (podložte dvěma matkami M10, aby dovnitř mohl vzduch). Hliněný střep akumuluje teplo a začne vyzařovat příjemné sálavé teplo přímo do místnosti. Ohřeje zkřehlé ruce i malý pokoj.
+### [1] [TÝDEN W44] Vyřazení stanice Dell OptiPlex 790 a konsolidace disků
+Stará stanice Dell OptiPlex 790 byla po 15 letech provozu bezpečně odstavena. Uživatelský profil z Windows 7 (4.2 GB dat: Plocha, Dokumenty, Obrázky) byl zmigrován do bazina:/mnt/ssd/dell_backup/. Oba externí USB disky (WD My Passport 466GB a Seagate Expansion 1TB) byly trvale přepojeny na bazinu a jsou z ní exportovány do sítě přes NFSv4 a Sambu.
 
-### [2] Jak odemknout zaseklou poštovní schránku nebo visací zámek
-Nevolte drahého zámečníka za 1500 Kč! Vezměte dvě obyčejné kancelářské sponky. První ohněte do tvaru 'L' jako páčidlo na spodek vložky a jemně vytvářejte mírný tah ve směru otáčení. Druhou sponku na konci lehce zvlňte kleštěmi, zasuňte nahoru a třikrát jemně 'pročešte' stavítka. Jakmile poslední cvakne, západka povolí. Funguje na 90% starých českých schránek.
+### [2] [TÝDEN W44] Pracovní stanice Bazina: Debian 13 Trixie & GPU AMD Navi 10
+Na stanici bazina proběhlo smazání pozůstatků Windows, čistá instalace Debianu 13 (Trixie), zprovoznění ovladačů amdgpu s proprietárním firmwarem a ROCm OpenCL. Zvukový výstup byl trvale přesměrován na HDMI monitor ASUS VX248 pomocí konfigurace WirePlumber (50-default-hdmi.conf, priorita 1500). Interní 1TB SSD zformátován na ext4 a připojen jako /mnt/ssd.
 
-### [3] Ztvrdlý chleba jako z parní pekárny na Biskupcově
-Starou suchou patku chleba nikdy nevyhazujte! Lehce ji omyjte pod proudem studené vody (jen vteřinu, aby navlhla kůrka), zabalte do čisté lněné utěrky a položte na teplý radiátor nebo na obrácený pekáč nad plotýnku na mírný plamen. Pára zevnitř změkčí střídku a kůrka bude křupavá, jako byste ji právě koupili u pekaře.
+### [3] [TÝDEN W44] Tiskový a skenovací server Brother DCP-J4120DW
+Multifunkční zařízení Brother DCP-J4120DW na bazině zprovozněno jako síťový tiskový a skenovací server. Nainstalován 32bit i386 CUPS filtr a skenovací démon brscan-skey. Vytvořen Antigravity skill 'fleet-print' pro 600 DPI monochromatický tisk výkresů v poměru zlatého řezu (φ = 1.618) a nástroj 'scan-book' (skill fleet-scan) pro pohodlné knižní skenování z terminálu i displeje tiskárny.
 
-### [4] Lék na dunící starou lednici a pračku v garsonce
-Pokud vám stará lednice Calex nebo pračka v noci vibruje podlahou až do postele, kupte v bazaru nebo na zimním stadionu dva staré hokejové puky (á 10 Kč). Podložte jimi přední nožky. Tvrdá vulkanizovaná pryž přesně pohlcuje síťový kmitočet 50 Hz a v bytě bude ticho jako v kostele.
+### [4] [TÝDEN W44] Gesture Conductor (PixelSense) & PiJockey DRM/KMS
+Optický detektor dirigentských gest PixelSense byl z Pythonu kompletně přepsán do čistého C (V4L2 mmap zero-copy DMA, 1-Euro kinematics filtr, binární OSC, latence pod 0.2 ms). Vytvořena nativní Android aplikace (Camera2 + AAudio). Na uzlu boxC (Raspberry Pi 4) byl zprovozněn PiJockey s přímým DRM/KMS scanoutem bez X11/Waylandu.
 
-### [5] Záchrana před ranní šichtou po divoké noci (Dělnický elixír)
-Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u mašiny: do sklenice nalijte deci láku z kyselých okurek, přisypte půl lžičky jedlé sody a doplňte studenou vodou. Vypít naráz, nechat vyšumět v žaludku. Kyselina octová se sodou srovná pH, draslík nakopne srdce a do deseti minut můžete vzít do ruky kladivo.
+### [5] [TÝDEN W45] Záchrana kalendáře OKsoftware 2006 (Borland Delphi .imp)
+Z archivních ploten Dellu vydolován zapomenutý kalendář 'Svátky a výročí 2006'. Reverzním inženýrstvím byl rozluštěn proprietární binární formát Borland Delphi streamu (.imp), napsán převodník '~/bin/imp2ics' pro export do univerzálního standardu RFC 5545 ICS a připraven skript '~/bin/vyroci' pro spouštění původní aplikace pod Wine.
 
-### [6] Oživení vyschlého lihového fixu a čisté brýle na čtení
-Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.
+### [6] [TÝDEN W45] Terminátor 4-Grid WASD & Devilspie matice napříč flotilou
+Zrušen chaos plovoucích oken na t520: vytvořena přesná 2x2 matice čtyř terminálů ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) nasazen správce Devilspie, který automaticky ukotvuje každou novou instanci terminálu na vyhrazené místo bez sahání na myš.
 
-## XV.D.2. VAŘME V RYTMU: RECEPTY S CIBULÍ, KTERÉ MUSÍ BEJT DOBRÝ
-*Kulinářská alchymie pro zedníky, jazzmany a noční chodce // Cibule jako skrytý génius chuti*
+### [7] [TÝDEN W45] Paměťový profil zram0 na stanici t520
+Pro eliminaci záseků mechanického disku při vysokém zatížení RAM byl na stanici t520 zprovozněn komprimovaný zram0 swap (algoritmus zstd, velikost 7.6 GB, priorita 100) a doladěny parametry jádra vm.swappiness=100 a vm.dirty_ratio=10.
 
-> Žádné nechutné schválnosti! Jídlo musí bejt kurva dobrý, jinak nemá smysl stát u plotny. Vaření je hudba: ostré ťukání nože o dubové prkénko (120 BPM allegro), syčení másla na litině (bílý šum) a pomalý kontrabas táhlého karamelizování. Všechny měšťácké kuchařky zbaběle vynechávají cibuli tam, kde je přitom tajným klíčem k dokonalosti. Když cibuli zkrotíte časem, teplem a správným rytmem, stane se z ní čisté kulinářské zlato. Tady jsou recepty, kde cibule oficiálně nemá co dělat, ale když je ochutnáte v rytmu, už nikdy nebudete vařit jinak.
+### [8] [TÝDEN W45] Velká síťová migrace na TP-Link Archer VR400 (192.168.1.0/24)
+Kompletní přepojení celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Nové IP adresy: t520 (192.168.1.100 eth, 192.168.1.102 wlan), boxC (192.168.1.101 eth), bazina (192.168.1.104 eth), android (192.168.1.103 wlan). Převedeny SSH konfigurace, soubory /etc/hosts a rodinné webové služby na doméně pešek.com.
 
-### 🧅 Jablečno-šalotkový Tarte Tatin (Karamelový rytmus 75 BPM)
-- **Měšťácký omyl (bez cibule):** *Křehké těsto, jablka, cukr, máslo.*
-- **Dělnická náprava:** Šest podlouhlých šalotek nakrájejte na čtvrtky a pomalu opékejte na pánvi na másle s třtinovým cukrem a snítkou tymiánu přesně 12 minut (75 BPM), dokud nezesklovatí a nepustí přírodní sirup. Přidejte nakrájená kyselá jablka (Boskoop nebo Reneta). Přikryjte kruhem těsta a upečte dozlatova. Přírodní cibulové cukry se propojí s jablečným pektinem v neuvěřitelnou, máslově hlubokou karamelovou chuť. Sladko-slaný zázrak, který voní po celé pavlači.
+### [9] [TÝDEN W45] NBD 8GB síťový RAM swap z baziny
+Na bazině byl v paměti vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován po síti přes nbd-server (port 10809). Na stanici t520 se připojuje skriptem '~/bin/nbd-swap start' jako síťový blokový oddíl /dev/nbd0 s prioritou 100, což t520 poskytuje celkem 16 GB bleskového RAM swapu.
 
-### 🧅 Pohankové galetky s cibulovým džemem a sýrem (120 BPM staccato)
-- **Měšťácký omyl (bez cibule):** *Suché palačinky potřené taveným sýrem.*
-- **Dělnická náprava:** Červená cibule krájená v ostrém rytmu nože (ťuk-ťuk-ťuk-ťuk). Půl kila cibule na tenká kolečka, dvě lžíce másla, lžíce medu, lžíce jablečného octa, špetka soli a drceného pepře. Dusit 25 minut na mírném plamenu do temně fialového marmeládového lesku. Do horké křupavé pohankové placky zabalte lžíci tohoto cibulového džemu a plátek zralého sýra nebo žižkovského tvarohu. Dokonalý kontrast sladkosti, kyselosti a křupavosti.
+### [10] [TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM
+Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) se automaticky připojují přes systemd.automount. Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo.
 
-### 🧅 Hustá česnečka s cibulovým grilovaným chlebem (40 BPM largo)
-- **Měšťácký omyl (bez cibule):** *Voda z masoxu s plovoucím stroužkem česneku.*
-- **Dělnická náprava:** Základem dobré česnečky není jen česnek, ale dvě celé velké žluté cibule orestované na vepřovém sádle s drceným kmínem do tmavě oříškové barvy. Teprve pak zalijte bramborovým vývarem a utřený česnek přidejte až nakonec mimo var. Krajíc starého chleba potřete sádlem a opečte na pánvi s tenkými plátky cibule, dokud na střídce nezkřehne. Poctivé jídlo s hlubokou chutí, které postaví na nohy i polomrtvého zedníka.
+### [11] [TÝDEN W45] Stratum 1 atomová synchronizace času
+Démon chrony na t520, bazina i boxC byl přímo napojen na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s pingem pouhých 7.3 ms. t520 zároveň slouží jako lokální NTP server pro flotilu. Odchylka času mezi bazinou a t520 je pouhých 9 mikrosekund.
 
-### 🧅 Kakaový perník s konfitovanou cibulkou a čokoládou (90 BPM valčík)
-- **Měšťácký omyl (bez cibule):** *Suchá perníková buchta z krabice ze supermarketu.*
-- **Dělnická náprava:** Zní to nečekaně, ale v chuti je to naprostý triumf. Dvě cibule rozvařte doměkka s trochou jablečného moštu a švestkových povidel. Vmíchejte do těsta na perník s perníkovým kořením, žitnou moukou a hořkým kakaem. Cibule v těstě není chuťově poznat jako zelenina, ale dodá mu neuvěřitelnou šťavnatost a vláčnost, takže perník nevyschne ani po pěti dnech. Přelité 70% hořkou čokoládou chutná jako z prvotřídní vídeňské cukrárny.
+### [12] [TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520
+Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.
 
-### 🧅 Žižkovský čaj s praženou cibulovou slupkou a mátou (60 BPM adagio)
-- **Měšťácký omyl (bez cibule):** *Vyčichlý ovocný čaj z papírového pytlíku.*
-- **Dělnická náprava:** Stará moudrost našich babiček: čisté vnější suché slupky z cibule zlehka opražte na suché pánvi (30 vteřin, dokud nerozvoní oříškově) a zalijte vroucí vodou společně s lístky máty a lžičkou lesního medu. Žádný zápach cibule: nálev získá rubínovou barvu starého koňaku, plné tělo a jemnou kouřovou linku. Balzám na hlasivky, bolavý krk a noční klid po celodenním shonu.
+## XV.D.2. KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE
+*Kompletní faksimile 92 stran ručně psaného sešitu Kamily Peškové // Seřazeno 1..92*
+
+> Celý sešit 92 ručně psaných receptů paní Kamily Peškové byl digitalizován a bezeztrátově seřazen z původního obráceného pořadí stránek (92..1 na 1..92) do jednoho přehledného PDF svazku (70 MB). Dokument je trvale přístupný a volně ke stažení na https://kamila.pešek.com/KamilaRecepty.pdf. Zde přinášíme výběr osvědčených receptů rodinné kuchyně, které provoněly náš domov:
+
+### 🧅 Bramborové placky na sucho (Pečené na litinovém tálu)
+- **Měšťácký omyl (bez cibule):** *Kupované polotovary plné škrobu a konzervantů.*
+- **Dělnická náprava:** Vařené brambory ve slupce nechte zcela vychladnout (nejlépe z předešlého dne). Oloupejte, najemno nastrouhejte, přidejte špetku soli a polohrubou mouku v poměru 3:1. Rychle zpracujte vláčné těsto (brambory stáním řídnou). Vyválejte tenké placky a pečte zprudka na suché litinové pánvi nebo tálu plotny, dokud se neobjeví typické hnědé puchýřky. Ihned po sundání potřete rozpuštěným sádlem nebo máslem. Křehké, voňavé a poctivé.
+
+### 🧅 Jablečný koláč s tvarohem a máslovou drobenkou
+- **Měšťácký omyl (bez cibule):** *Práškový polotovar ze supermarketu.*
+- **Dělnická náprava:** Křehké těsto ze žloutků, másla a hladké mouky rozválejte na plech. Na něj rozprostřete vrstvu měkkého tvarohu utřeného s vanilkovým cukrem a kapkou rumu. Poklaďte hustou vrstvou nastrouhaných podzimních jablek ochucených skořicí a rozinkami namočenými v tuzemáku. Bohatě posypte poctivou máslovou drobenkou (máslo, hrubá mouka, cukr krupice 1:1:1). Pečte při 180°C dozlatova. Vůně jablek a skořice prostoupí celý dům.
+
+### 🧅 Domácí paštika z drůbežích jater s tymiánem a portským vínem
+- **Měšťácký omyl (bez cibule):** *Průmyslová paštika plná separátu a mouky.*
+- **Dělnická náprava:** Čerstvá drůbeží játra očistěte. Na másle orestujte nakrájenou šalotku s čerstvým tymiánem, přidejte játra a zprudka opečte, aby uvnitř zůstala lehce růžová (cca 4 minuty). Zalijte panákem portského vína nebo koňaku a nechte odpařit. Rozmixujte dohladka s kostkami studeného másla (poměr 2:1 játra k máslu) a špetkou muškátového oříšku. Přelijte do misek a zalijte tenkou vrstvou přepuštěného másla s lístkem bobkového listu. Nechte v chladu odležet.
+
+### 🧅 Kynuté buchty s povidly a mákem (Vláčné poctivé těsto)
+- **Měšťácký omyl (bez cibule):** *Trvanlivé buchty plněné škrobovým gelem.*
+- **Dělnická náprava:** Vlažné mléko, čerstvé droždí, lžíce cukru a trocha mouky na kvásek. Zpracujte s polohrubou moukou, žloutky, rozpuštěným máslem a špetkou soli ve vláčné těsto, které se nelepí na mísu. Nechte hodinu kynout na teplém místě. Tvořte buchty plněné švestkovými povidly s kapkou rumu nebo mletým mákem svařeným v mléce. Každou buchtu v pekáči ze všech stran poctivě omastěte máslem, aby se po upečení krásně oddělovaly. Pečte dozlatova a po vytažení ještě horké pokapejte máslem s rumem a poprašte vanilkovým cukrem.
+
+### 🧅 Sváteční vánočka z osmi pramenů s mandlemi a rozinkami
+- **Měšťácký omyl (bez cibule):** *Suchá průmyslová pletýnka bez chuti.*
+- **Dělnická náprava:** Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.
 
 ## XV.E. LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU
 **Platí od čtvrtka do vyprodání zásob na Hartigově a Ohradě // Ceny s DPH pro obyčejné lidi**
@@ -560,21 +564,23 @@ Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký pod
 Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!
 
 ## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ
-> ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 04. 11. 2026]:
+> ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 04. 11. 2026]:
 
-Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:
+Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
-• MATICE ČTYŘ OKEN A DEVILSPIE GRID: Na stanici t520 jsme zrušili chaos překrývajících se oken. Terminál dostal řád 2x2 rozdělený na čtyři přesné kvadranty ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) byl nasazen démon Devilspie, který hlídá geometrii plochy a usazuje každé nové okno tam, kde má své místo, aniž by člověk musel sahat na myš.
+• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
 
-• ZÁCHRANA VINTAGE KALENDÁŘE Z PLOTEN DELLU (OKSOFTWARE 2006): Ze starých záloh patnáctiletého Dellu jsme vytáhli zapomenutý kalendář z roku 2006 od OKsoftware (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky zreverzovali, napsali čistý převodník '~/bin/imp2ics' a vyexportovali data do univerzálního standardu RFC 5545 ICS pro tisk i elektronické kalendáře, a zároveň připravili spouštěč pod Wine '~/bin/vyroci'.
+• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
 
-• JIHLAVSKÝ HORIZONT 2027 (LUNÁRNÍ METRICKÝ ČAS A 360° AZIMUT): Ve spolupráci s kurátorem Milošem Vojtěchovským pro Galerii Igloo v OGV Jihlava byl vytyčen roční cíl pro rok 2027: ekospirituální sonická instalace '20dh — Čas pro třetí milénium'. Původní dělení lunárního cyklu na 36 sektorů bylo povýšeno na plný kruh 360° azimutu (1° = 1h 58m 07s = 1.64 DH), kdy dilatace 1:360 zkomprimuje pozemský den do čtyř minut vlnění v SuperCollideru a přímého napojení na Observatoř.
+• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).
 
-• ELDAR.CZ A SAMIZDATOVÝ ARCHIV ČESKÉHO INTERNETU: Prozkoumán a zařazen do naší konspiscény legendární nymburský server eldar.cz, který od roku 1999 udržuje trojice Hade, Klokánek a Picard. Osm gigabajtů audio archivu pořadu Jitro kouzelníků z Rádia Akropolis, evidence českých megalitů a menhirů, sociální ekologie Bohuslava Blažka a raná decentralizace přes P2P vyhledávač YaCy dokazují, že svobodný malý web žije a nepotřebuje korporátní cloud.
+• STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.
 
-• RESTRUKTURALIZACE DOKTRÍNY HERCOŮ A PŘÍKAZOVÝ LOG: Chybné založení '~/src/.agents' jako souboru bylo napraveno jeho přeměnou na plnohodnotný operační adresář flotily. Vznikl vyhledávací nástroj 'actors.sh', auditní log 'commands.log' a 36 stromů i herců v actors.md bylo přímo navázáno na hardware t520, bazina a boxC.
+• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
 
-• ÚKLID PO VELIKÉ ČÍNSKÉ OKURCE (BOXC KOF17): Po masivním zálohování telefonu Xiaomi visel 916GB disk na pouhých 15 MB volného místa. Důkladnou prověrkou a odstraněním 143 hudebních duplicit a nedotažených fragmentů jsme uvolnili 2.0 GB životního prostoru na disku.
+• TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.
+
+• VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.
 
 ## XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU
 **ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY**

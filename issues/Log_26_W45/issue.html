@@ -383,7 +383,7 @@
 <span>VOL: KONZDAT Log_26_W45 — O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH</span>
 <span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 29 - NOV 04, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8079 | Illumination: 32.2%</span>
+<span>LUNA: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.8234 | Illumination: 27.8%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -394,114 +394,124 @@
 <span style='color:#888;'>| Stálá adresa: <a href='http://xn--peek-h6a.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>
 </div>
 <div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
-<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>
-<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se do neprozkoumaných vod neméně upřímného a pokrouceně jiného.
+<h2>EDITORIAL // SLOVA REDAKCE</h2>
+<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, svobodné dílny a lidského úsilí. Žádný balast, žádný korporátní cloud, jen čisté železo, lidská setkání a svobodná data.
 
-Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. Mějte je na mysli, a ne pod postelí.
+— Redakce The Observatoř Konzdat.</div>
+</div>
+<div class='box' style='border: 3px solid #000; background:#f9f9f9; box-shadow: 4px 4px 0px #000; margin-bottom: 14px;'>
+<h2>PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES</h2>
+<div style='font-size:8.5pt; line-height:1.45; white-space: pre-line;'>ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 04. 11. 2026]:
 
-Zdravíme opatrovníky z říší jakkoli odlehlých.
+Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
-— S pozdravem dušičkový editorial.</div>
+• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
+
+• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
+
+• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).
+
+• STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.
+
+• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
+
+• TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.
+
+• VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.</div>
 </div>
 <div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
-<h2>HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ</h2>
-<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>
-<h3 style='margin-bottom:2px;'>Kof // Žižkovské podkroví // Pavlač nad kmitočtem sítě</h3>
-<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu</div>
-<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.
-
-Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, kapka lihu na hlavy a dobrá paměť.</p>
+<h2>SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:8px;'>Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Vyřazení stanice Dell OptiPlex 790 a konsolidace disků</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Stará stanice Dell OptiPlex 790 byla po 15 letech provozu bezpečně odstavena. Uživatelský profil z Windows 7 (4.2 GB dat: Plocha, Dokumenty, Obrázky) byl zmigrován do bazina:/mnt/ssd/dell_backup/. Oba externí USB disky (WD My Passport 466GB a Seagate Expansion 1TB) byly trvale přepojeny na bazinu a jsou z ní exportovány do sítě přes NFSv4 a Sambu.</p>
 </div>
-<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>
-<h3 style='margin-bottom:2px;'>Pavel // Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou</h3>
-<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu</div>
-<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník se stejnou neúprosností jako v době baroka — nepotřebuje satelity ani GPS čipy.
-
-Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny v Jihlavě: ekospirituální sonickou instalaci '20dh — Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví jako starý kostelní zvon natažený přes celou krajinu.</p>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Pracovní stanice Bazina: Debian 13 Trixie & GPU AMD Navi 10</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Na stanici bazina proběhlo smazání pozůstatků Windows, čistá instalace Debianu 13 (Trixie), zprovoznění ovladačů amdgpu s proprietárním firmwarem a ROCm OpenCL. Zvukový výstup byl trvale přesměrován na HDMI monitor ASUS VX248 pomocí konfigurace WirePlumber (50-default-hdmi.conf, priorita 1500). Interní 1TB SSD zformátován na ext4 a připojen jako /mnt/ssd.</p>
 </div>
-<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>
-<h3 style='margin-bottom:2px;'>Bára // Sklepní zahrada a temná komora u potoka // Botičský meandr</h3>
-<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru</div>
-<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, jako když vyplejete záhon před příchodem mrazíků.
-
-V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života.</p>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Tiskový a skenovací server Brother DCP-J4120DW</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Multifunkční zařízení Brother DCP-J4120DW na bazině zprovozněno jako síťový tiskový a skenovací server. Nainstalován 32bit i386 CUPS filtr a skenovací démon brscan-skey. Vytvořen Antigravity skill 'fleet-print' pro 600 DPI monochromatický tisk výkresů v poměru zlatého řezu (φ = 1.618) a nástroj 'scan-book' (skill fleet-scan) pro pohodlné knižní skenování z terminálu i displeje tiskárny.</p>
 </div>
-<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>
-<h3 style='margin-bottom:2px;'>Lucia // Rezonanční světlík // Punctum Krásovka</h3>
-<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě</div>
-<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.
-
-Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí.</p>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Gesture Conductor (PixelSense) & PiJockey DRM/KMS</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Optický detektor dirigentských gest PixelSense byl z Pythonu kompletně přepsán do čistého C (V4L2 mmap zero-copy DMA, 1-Euro kinematics filtr, binární OSC, latence pod 0.2 ms). Vytvořena nativní Android aplikace (Camera2 + AAudio). Na uzlu boxC (Raspberry Pi 4) byl zprovozněn PiJockey s přímým DRM/KMS scanoutem bez X11/Waylandu.</p>
 </div>
-<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>
-<h3 style='margin-bottom:2px;'>Matouš // Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem</h3>
-<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur</div>
-<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů — Hade, Klokánek a Picard — drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.
-
-Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí.</p>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Záchrana kalendáře OKsoftware 2006 (Borland Delphi .imp)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Z archivních ploten Dellu vydolován zapomenutý kalendář 'Svátky a výročí 2006'. Reverzním inženýrstvím byl rozluštěn proprietární binární formát Borland Delphi streamu (.imp), napsán převodník '~/bin/imp2ics' pro export do univerzálního standardu RFC 5545 ICS a připraven skript '~/bin/vyroci' pro spouštění původní aplikace pod Wine.</p>
 </div>
-<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>
-<h3 style='margin-bottom:2px;'>Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben</h3>
-<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče</div>
-<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor ~/src/.agents jsme přebudovali na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny přímo na hardware t520, bazina a boxC.
-
-Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě.</p>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Terminátor 4-Grid WASD & Devilspie matice napříč flotilou</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Zrušen chaos plovoucích oken na t520: vytvořena přesná 2x2 matice čtyř terminálů ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) nasazen správce Devilspie, který automaticky ukotvuje každou novou instanci terminálu na vyhrazené místo bez sahání na myš.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Paměťový profil zram0 na stanici t520</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Pro eliminaci záseků mechanického disku při vysokém zatížení RAM byl na stanici t520 zprovozněn komprimovaný zram0 swap (algoritmus zstd, velikost 7.6 GB, priorita 100) a doladěny parametry jádra vm.swappiness=100 a vm.dirty_ratio=10.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Velká síťová migrace na TP-Link Archer VR400 (192.168.1.0/24)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Kompletní přepojení celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Nové IP adresy: t520 (192.168.1.100 eth, 192.168.1.102 wlan), boxC (192.168.1.101 eth), bazina (192.168.1.104 eth), android (192.168.1.103 wlan). Převedeny SSH konfigurace, soubory /etc/hosts a rodinné webové služby na doméně pešek.com.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] NBD 8GB síťový RAM swap z baziny</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Na bazině byl v paměti vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován po síti přes nbd-server (port 10809). Na stanici t520 se připojuje skriptem '~/bin/nbd-swap start' jako síťový blokový oddíl /dev/nbd0 s prioritou 100, což t520 poskytuje celkem 16 GB bleskového RAM swapu.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) se automaticky připojují přes systemd.automount. Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Stratum 1 atomová synchronizace času</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Démon chrony na t520, bazina i boxC byl přímo napojen na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s pingem pouhých 7.3 ms. t520 zároveň slouží jako lokální NTP server pro flotilu. Odchylka času mezi bazinou a t520 je pouhých 9 mikrosekund.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.</p>
 </div>
 </div>
 <div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
-<h2>SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)</h2>
-<div style='font-family:FolioMedium,sans-serif; font-size:8pt; margin-bottom:8px; color:#555555;'>Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) & 36 telemetrických stromů sítě</div>
-<div class='columns' style='gap:12px;'>
-<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>
-<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) — 12 AKTÉRŮ</h3>
-<div style='font-size:7.6pt; line-height:1.35;'>
-<div style='margin-bottom:2px;'><strong>01. Kryštof „Kof“ Pešek</strong> <em>(Praha)</em> — SuperCollider, C/C++, grid-sonifikace</div>
-<div style='margin-bottom:2px;'><strong>02. Mirek Pešek</strong> <em>(Praha)</em> — Hardware, 12V DC zdroje, Class D zesilovače</div>
-<div style='margin-bottom:2px;'><strong>03. Evelyn „Ev“ Vance</strong> <em>(Seattle)</em> — C++ optimalizace raylib, bezbloatwarový kód</div>
-<div style='margin-bottom:2px;'><strong>04. Marcus Brody</strong> <em>(Austin)</em> — ChromaDB, vektorové databázové indexování</div>
-<div style='margin-bottom:2px;'><strong>05. Devon Ray</strong> <em>(San Francisco)</em> — Linux admin, Fail2ban, nftables firewall</div>
-<div style='margin-bottom:2px;'><strong>06. Kenji Sato</strong> <em>(Tokio)</em> — Zakázkové DSP rutiny, wavetable generátory</div>
-<div style='margin-bottom:2px;'><strong>07. Min-Ho Park</strong> <em>(Soul)</em> — Low-level C ring buffers v /dev/shm, nulová latence</div>
-<div style='margin-bottom:2px;'><strong>08. Fatima Al-Hassan</strong> <em>(Dubaj)</em> — Síťová NTP synchronizace, distribuované uzly</div>
-<div style='margin-bottom:2px;'><strong>09. Kwame Mensah</strong> <em>(Akkra)</em> — Solární regulátory, ostrovní napájecí systémy</div>
-<div style='margin-bottom:2px;'><strong>10. Tariq Dlamini</strong> <em>(Johannesburg)</em> — Analogové obvody, chlazení výkonových členů</div>
-<div style='margin-bottom:2px;'><strong>11. Thiago Santos</strong> <em>(Belo Horizonte)</em> — Zpětná kompatibilita gcc/clang na starém Linuxu</div>
-<div style='margin-bottom:2px;'><strong>12. Ignác</strong> <em>(Praha)</em> — Správa uzlů, konfigurační automatizace</div>
-</div></div>
-<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>
-<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) — 12 AKTÉRŮ</h3>
-<div style='font-size:7.6pt; line-height:1.35;'>
-<div style='margin-bottom:2px;'><strong>13. Barbora</strong> <em>(Praha)</em> — Archivní křížové vazby, korekce textů, malé weby</div>
-<div style='margin-bottom:2px;'><strong>14. Pavel</strong> <em>(Brno/Praha)</em> — Fakturace, procesní skripty, logistika dodávek</div>
-<div style='margin-bottom:2px;'><strong>15. Aarav Sharma</strong> <em>(Bengaluru)</em> — Správa pythonovského prostředí, správce uv.lock</div>
-<div style='margin-bottom:2px;'><strong>16. Lucia Morales</strong> <em>(Buenos Aires)</em> — Python parsování starých textových logů</div>
-<div style='margin-bottom:2px;'><strong>17. Amina Bello</strong> <em>(Káhira)</em> — Archivářka textových protokolů, struktura dat</div>
-<div style='margin-bottom:2px;'><strong>18. Joaquín Valdés</strong> <em>(Montevideo)</em> — Terminal-first utility (tmux, zsh, vim)</div>
-<div style='margin-bottom:2px;'><strong>19. Liam O'Connor</strong> <em>(Chicago)</em> — Skenování starých hardwarových manuálů</div>
-<div style='margin-bottom:2px;'><strong>20. Vincent</strong> <em>(Praha)</em> — Audio streamy, DVB-T2 / USB tuner testy</div>
-<div style='margin-bottom:2px;'><strong>21. Isla MacLeod</strong> <em>(Melbourne)</em> — Auditní revize dokumentace a síťových tabulek</div>
-<div style='margin-bottom:2px;'><strong>22. Greta Lindqvist</strong> <em>(Stockholm)</em> — Čisté SVG šablony, minimalistický layout webu</div>
-<div style='margin-bottom:2px;'><strong>23. Anomálie-00</strong> <em>(Virtuální uzel)</em> — Simulovaný logovací servisní profil</div>
-<div style='margin-bottom:2px;'><strong>24. Kamil</strong> <em>(Praha)</em> — Lokální správa záloh a správce lokálního git zrcadla</div>
-</div></div>
-<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>
-<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>III. UMĚLCI & UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) — 12 AKTÉRŮ</h3>
-<div style='font-size:7.6pt; line-height:1.35;'>
-<div style='margin-bottom:2px;'><strong>25. Kamila</strong> <em>(Praha)</em> — Fotochemie, 35mm film, vývojka Rodinal, zrno</div>
-<div style='margin-bottom:2px;'><strong>26. Sarah „Satch“ Miller</strong> <em>(Montreal)</em> — Živá elektroakustická improvizace, Ndef/NodeProxy</div>
-<div style='margin-bottom:2px;'><strong>27. Matteo Rossi</strong> <em>(Milán)</em> — Optoelektronika, fotorezistory, patch kabely</div>
-<div style='margin-bottom:2px;'><strong>28. Hans Weber</strong> <em>(Berlín)</em> — Sonifikace 50Hz rozvoden, německé grid datasety</div>
-<div style='margin-bottom:2px;'><strong>29. Claire Laurent</strong> <em>(Paříž)</em> — Výpočty candel/luxů pro optické scope projekce</div>
-<div style='margin-bottom:2px;'><strong>30. Elena Rostova</strong> <em>(Boston)</em> — NURBS křivky, parametrické plochy, geometrický art</div>
-<div style='margin-bottom:2px;'><strong>31. Zoe Kurosawa</strong> <em>(Vancouver)</em> — FFmpeg převody a střih audiovizuálních záznamů</div>
-<div style='margin-bottom:2px;'><strong>32. Mateo Silva</strong> <em>(São Paulo)</em> — Terénní nahrávky (field recording), geomagnetismus</div>
-<div style='margin-bottom:2px;'><strong>33. Camila Rojas</strong> <em>(Santiago)</em> — Seismická telemetrie, převod zlomů do zvukových vln</div>
-<div style='margin-bottom:2px;'><strong>34. Mei-Ling Zhou</strong> <em>(Šanghaj)</em> — Harmonická analýza kmitočtů, filtry vnímaného šumu</div>
-<div style='margin-bottom:2px;'><strong>35. Hiroshi Tanaka</strong> <em>(Kjóto)</em> — Real-time 3D shadery pro osciloskopové kreslení</div>
-<div style='margin-bottom:2px;'><strong>36. Jáchym</strong> <em>(Praha)</em> — Testování XYScope, zvukové performance v prostoru</div>
-</div></div>
+<h2>KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kompletní faksimile 92 stran ručně psaného sešitu Kamily Peškové // Seřazeno 1..92</div>
+<p style='font-size:7.5pt; font-style:italic;'>Celý sešit 92 ručně psaných receptů paní Kamily Peškové byl digitalizován a bezeztrátově seřazen z původního obráceného pořadí stránek (92..1 na 1..92) do jednoho přehledného PDF svazku (70 MB). Dokument je trvale přístupný a volně ke stažení na https://kamila.pešek.com/KamilaRecepty.pdf. Zde přinášíme výběr osvědčených receptů rodinné kuchyně, které provoněly náš domov:</p>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Bramborové placky na sucho (Pečené na litinovém tálu)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Vařené brambory ve slupce nechte zcela vychladnout (nejlépe z předešlého dne). Oloupejte, najemno nastrouhejte, přidejte špetku soli a polohrubou mouku v poměru 3:1. Rychle zpracujte vláčné těsto (brambory stáním řídnou). Vyválejte tenké placky a pečte zprudka na suché litinové pánvi nebo tálu plotny, dokud se neobjeví typické hnědé puchýřky. Ihned po sundání potřete rozpuštěným sádlem nebo máslem. Křehké, voňavé a poctivé.</p>
 </div>
-<div style='margin-top:8px; padding:6px 8px; border-top:1px dashed #555555; font-family:FolioMedium,sans-serif; font-size:7.6pt; line-height:1.35;'><strong>36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).</strong></div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Jablečný koláč s tvarohem a máslovou drobenkou</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Křehké těsto ze žloutků, másla a hladké mouky rozválejte na plech. Na něj rozprostřete vrstvu měkkého tvarohu utřeného s vanilkovým cukrem a kapkou rumu. Poklaďte hustou vrstvou nastrouhaných podzimních jablek ochucených skořicí a rozinkami namočenými v tuzemáku. Bohatě posypte poctivou máslovou drobenkou (máslo, hrubá mouka, cukr krupice 1:1:1). Pečte při 180°C dozlatova. Vůně jablek a skořice prostoupí celý dům.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Domácí paštika z drůbežích jater s tymiánem a portským vínem</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Čerstvá drůbeží játra očistěte. Na másle orestujte nakrájenou šalotku s čerstvým tymiánem, přidejte játra a zprudka opečte, aby uvnitř zůstala lehce růžová (cca 4 minuty). Zalijte panákem portského vína nebo koňaku a nechte odpařit. Rozmixujte dohladka s kostkami studeného másla (poměr 2:1 játra k máslu) a špetkou muškátového oříšku. Přelijte do misek a zalijte tenkou vrstvou přepuštěného másla s lístkem bobkového listu. Nechte v chladu odležet.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Kynuté buchty s povidly a mákem (Vláčné poctivé těsto)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Vlažné mléko, čerstvé droždí, lžíce cukru a trocha mouky na kvásek. Zpracujte s polohrubou moukou, žloutky, rozpuštěným máslem a špetkou soli ve vláčné těsto, které se nelepí na mísu. Nechte hodinu kynout na teplém místě. Tvořte buchty plněné švestkovými povidly s kapkou rumu nebo mletým mákem svařeným v mléce. Každou buchtu v pekáči ze všech stran poctivě omastěte máslem, aby se po upečení krásně oddělovaly. Pečte dozlatova a po vytažení ještě horké pokapejte máslem s rumem a poprašte vanilkovým cukrem.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Sváteční vánočka z osmi pramenů s mandlemi a rozinkami</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.</p>
+</div>
+</div>
+<div class='box' style='border-left: 5px solid #555555; margin-bottom: 14px;'>
+<h2>CHŘTÁN ARCHIVU DOKOŘÁN!</h2>
+<div style='font-size:7.5pt; font-weight:bold;'>KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)</div>
+<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]</div>
+<p style='font-size:7.5pt; margin-bottom:6px;'>Faksimile: <a href='https://pešek.com/konzdat/klaster.pdf' style='color:#0066cc; font-weight:bold;'>klaster.pdf</a> | Repozitář: <code>boxC:repos/klaster.git</code></p>
+<p style='font-size:7.5pt; font-style:italic;'>Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.</p>
+<h3 style='font-size:8pt; margin-top:6px;'>FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
+
+Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
+
+Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...</p>
+<h3 style='font-size:8pt; margin-top:6px;'>FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
+
+Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.</p>
 </div>
 <div class='columns'>
 <div class='col'>
@@ -563,26 +573,6 @@ Když si na zahradě zasadíte starou odrůdu jabloně a kompostujete listí, d�
 Lidé se scházeli ve sklepích, někdo přinesl starý kotoučák Tesla B100, z pásku padal rezavý prach a z reproduktorů zněl syrový hlas Pavla Zajíčka nebo saxofon Vráti Brabence. Nikdo za to neplatil žádné poplatky, nikdo neměl smlouvu s nahrávací společností. Byla to čistá radost z toho, že jsme spolu a že pravda se dá říct i v době největšího marasmu.
 
 Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hudbu. My říkáme: vemte kytaru, zapněte starý zesilovač, nahrajte písničku kamarádovi na kazetu nebo na flashku. Druhá kultura nepotřebovala povolení Pragokoncertu a my nepotřebujeme souhlas kalifornských serverů. Pravda je v přítomnosti, v hluku a v lidském hlase.</p>
-</div>
-<div class='box' style='border-left: 5px solid #555555;'>
-<h2>CHŘTÁN ARCHIVU DOKOŘÁN!</h2>
-<div style='font-size:7.5pt; font-weight:bold;'>KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)</div>
-<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]</div>
-<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #555555; padding-bottom:4px;'>Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.</p>
-<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>
-<div style='font-size:7.5pt; font-weight:bold;'>FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA</div>
-<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
-
-Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
-
-Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...</p>
-</div>
-<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>
-<div style='font-size:7.5pt; font-weight:bold;'>FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI</div>
-<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
-
-Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.</p>
-</div>
 </div>
 <div class='box'>
 <h2>VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU</h2>
@@ -724,40 +714,52 @@ Dnešní člověk je uštvaný vteřinovými ručičkami a kalendáři v telefon
 <p style='font-size:7.5pt; white-space: pre-line;'>Tonda jezdí devítkou tam a zpátky od roku 2011. Má přesně spočítané, na kterých sedadlech nad topením hřeje odporový článek nejlépe. 'Na Spojovací nastoupíš, na Národní třídě tě vzbudí revizor, řekneš mu, že ti ujel vlak do Votic, on mávne rukou a na Kotlářce zase usneš,' popisuje Tonda svůj režim. Řidiči tramvají ho znají: když na konečné čistí vůz, Tonda jim pomůže vymést zpod sedadel kelímky a za odměnu smí dospat přestávku v teple kabiny. Je to nejlepší mobilní penzion v republice — bez recepce, bez televizních poplatků a s výhledem na noční Prahu.</p>
 </div>
 <div class='box'>
-<h2>UŽITEČNÉ HACKY PRO ŽIVOT, ZIMU A PŘEŽITÍ NA PAVLAČI</h2>
-<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Jak přechcat drahotu, zimu a vládní nezájem vlastní hlavou a šikovnýma rukama</div>
-<h3>[1] Hliněné květináčové topení za pětikorunu</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Když venku mrzne a uhlí nebo plyn stojí majlant: vezměte obyčejný neglazovaný terakotový květináč a postavte ho dnem vzhůru na tři obrácené čajové svíčky na plechovém talíři (podložte dvěma matkami M10, aby dovnitř mohl vzduch). Hliněný střep akumuluje teplo a začne vyzařovat příjemné sálavé teplo přímo do místnosti. Ohřeje zkřehlé ruce i malý pokoj.</p>
-<h3>[2] Jak odemknout zaseklou poštovní schránku nebo visací zámek</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Nevolte drahého zámečníka za 1500 Kč! Vezměte dvě obyčejné kancelářské sponky. První ohněte do tvaru 'L' jako páčidlo na spodek vložky a jemně vytvářejte mírný tah ve směru otáčení. Druhou sponku na konci lehce zvlňte kleštěmi, zasuňte nahoru a třikrát jemně 'pročešte' stavítka. Jakmile poslední cvakne, západka povolí. Funguje na 90% starých českých schránek.</p>
-<h3>[3] Ztvrdlý chleba jako z parní pekárny na Biskupcově</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Starou suchou patku chleba nikdy nevyhazujte! Lehce ji omyjte pod proudem studené vody (jen vteřinu, aby navlhla kůrka), zabalte do čisté lněné utěrky a položte na teplý radiátor nebo na obrácený pekáč nad plotýnku na mírný plamen. Pára zevnitř změkčí střídku a kůrka bude křupavá, jako byste ji právě koupili u pekaře.</p>
-<h3>[4] Lék na dunící starou lednici a pračku v garsonce</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Pokud vám stará lednice Calex nebo pračka v noci vibruje podlahou až do postele, kupte v bazaru nebo na zimním stadionu dva staré hokejové puky (á 10 Kč). Podložte jimi přední nožky. Tvrdá vulkanizovaná pryž přesně pohlcuje síťový kmitočet 50 Hz a v bytě bude ticho jako v kostele.</p>
-<h3>[5] Záchrana před ranní šichtou po divoké noci (Dělnický elixír)</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u mašiny: do sklenice nalijte deci láku z kyselých okurek, přisypte půl lžičky jedlé sody a doplňte studenou vodou. Vypít naráz, nechat vyšumět v žaludku. Kyselina octová se sodou srovná pH, draslík nakopne srdce a do deseti minut můžete vzít do ruky kladivo.</p>
-<h3>[6] Oživení vyschlého lihového fixu a čisté brýle na čtení</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.</p>
+<h2>SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech</div>
+<h3>[1] [TÝDEN W44] Vyřazení stanice Dell OptiPlex 790 a konsolidace disků</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Stará stanice Dell OptiPlex 790 byla po 15 letech provozu bezpečně odstavena. Uživatelský profil z Windows 7 (4.2 GB dat: Plocha, Dokumenty, Obrázky) byl zmigrován do bazina:/mnt/ssd/dell_backup/. Oba externí USB disky (WD My Passport 466GB a Seagate Expansion 1TB) byly trvale přepojeny na bazinu a jsou z ní exportovány do sítě přes NFSv4 a Sambu.</p>
+<h3>[2] [TÝDEN W44] Pracovní stanice Bazina: Debian 13 Trixie & GPU AMD Navi 10</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Na stanici bazina proběhlo smazání pozůstatků Windows, čistá instalace Debianu 13 (Trixie), zprovoznění ovladačů amdgpu s proprietárním firmwarem a ROCm OpenCL. Zvukový výstup byl trvale přesměrován na HDMI monitor ASUS VX248 pomocí konfigurace WirePlumber (50-default-hdmi.conf, priorita 1500). Interní 1TB SSD zformátován na ext4 a připojen jako /mnt/ssd.</p>
+<h3>[3] [TÝDEN W44] Tiskový a skenovací server Brother DCP-J4120DW</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Multifunkční zařízení Brother DCP-J4120DW na bazině zprovozněno jako síťový tiskový a skenovací server. Nainstalován 32bit i386 CUPS filtr a skenovací démon brscan-skey. Vytvořen Antigravity skill 'fleet-print' pro 600 DPI monochromatický tisk výkresů v poměru zlatého řezu (φ = 1.618) a nástroj 'scan-book' (skill fleet-scan) pro pohodlné knižní skenování z terminálu i displeje tiskárny.</p>
+<h3>[4] [TÝDEN W44] Gesture Conductor (PixelSense) & PiJockey DRM/KMS</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Optický detektor dirigentských gest PixelSense byl z Pythonu kompletně přepsán do čistého C (V4L2 mmap zero-copy DMA, 1-Euro kinematics filtr, binární OSC, latence pod 0.2 ms). Vytvořena nativní Android aplikace (Camera2 + AAudio). Na uzlu boxC (Raspberry Pi 4) byl zprovozněn PiJockey s přímým DRM/KMS scanoutem bez X11/Waylandu.</p>
+<h3>[5] [TÝDEN W45] Záchrana kalendáře OKsoftware 2006 (Borland Delphi .imp)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Z archivních ploten Dellu vydolován zapomenutý kalendář 'Svátky a výročí 2006'. Reverzním inženýrstvím byl rozluštěn proprietární binární formát Borland Delphi streamu (.imp), napsán převodník '~/bin/imp2ics' pro export do univerzálního standardu RFC 5545 ICS a připraven skript '~/bin/vyroci' pro spouštění původní aplikace pod Wine.</p>
+<h3>[6] [TÝDEN W45] Terminátor 4-Grid WASD & Devilspie matice napříč flotilou</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Zrušen chaos plovoucích oken na t520: vytvořena přesná 2x2 matice čtyř terminálů ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) nasazen správce Devilspie, který automaticky ukotvuje každou novou instanci terminálu na vyhrazené místo bez sahání na myš.</p>
+<h3>[7] [TÝDEN W45] Paměťový profil zram0 na stanici t520</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Pro eliminaci záseků mechanického disku při vysokém zatížení RAM byl na stanici t520 zprovozněn komprimovaný zram0 swap (algoritmus zstd, velikost 7.6 GB, priorita 100) a doladěny parametry jádra vm.swappiness=100 a vm.dirty_ratio=10.</p>
+<h3>[8] [TÝDEN W45] Velká síťová migrace na TP-Link Archer VR400 (192.168.1.0/24)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Kompletní přepojení celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Nové IP adresy: t520 (192.168.1.100 eth, 192.168.1.102 wlan), boxC (192.168.1.101 eth), bazina (192.168.1.104 eth), android (192.168.1.103 wlan). Převedeny SSH konfigurace, soubory /etc/hosts a rodinné webové služby na doméně pešek.com.</p>
+<h3>[9] [TÝDEN W45] NBD 8GB síťový RAM swap z baziny</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Na bazině byl v paměti vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován po síti přes nbd-server (port 10809). Na stanici t520 se připojuje skriptem '~/bin/nbd-swap start' jako síťový blokový oddíl /dev/nbd0 s prioritou 100, což t520 poskytuje celkem 16 GB bleskového RAM swapu.</p>
+<h3>[10] [TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) se automaticky připojují přes systemd.automount. Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo.</p>
+<h3>[11] [TÝDEN W45] Stratum 1 atomová synchronizace času</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Démon chrony na t520, bazina i boxC byl přímo napojen na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s pingem pouhých 7.3 ms. t520 zároveň slouží jako lokální NTP server pro flotilu. Odchylka času mezi bazinou a t520 je pouhých 9 mikrosekund.</p>
+<h3>[12] [TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.</p>
 </div>
 <div class='box'>
-<h2>VAŘME V RYTMU: RECEPTY S CIBULÍ, KTERÉ MUSÍ BEJT DOBRÝ</h2>
-<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kulinářská alchymie pro zedníky, jazzmany a noční chodce // Cibule jako skrytý génius chuti</div>
-<p style='font-size:7.5pt; font-style:italic;'>Žádné nechutné schválnosti! Jídlo musí bejt kurva dobrý, jinak nemá smysl stát u plotny. Vaření je hudba: ostré ťukání nože o dubové prkénko (120 BPM allegro), syčení másla na litině (bílý šum) a pomalý kontrabas táhlého karamelizování. Všechny měšťácké kuchařky zbaběle vynechávají cibuli tam, kde je přitom tajným klíčem k dokonalosti. Když cibuli zkrotíte časem, teplem a správným rytmem, stane se z ní čisté kulinářské zlato. Tady jsou recepty, kde cibule oficiálně nemá co dělat, ale když je ochutnáte v rytmu, už nikdy nebudete vařit jinak.</p>
-<h3 style='margin-top:6px;'>🧅 Jablečno-šalotkový Tarte Tatin (Karamelový rytmus 75 BPM)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Křehké těsto, jablka, cukr, máslo.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Šest podlouhlých šalotek nakrájejte na čtvrtky a pomalu opékejte na pánvi na másle s třtinovým cukrem a snítkou tymiánu přesně 12 minut (75 BPM), dokud nezesklovatí a nepustí přírodní sirup. Přidejte nakrájená kyselá jablka (Boskoop nebo Reneta). Přikryjte kruhem těsta a upečte dozlatova. Přírodní cibulové cukry se propojí s jablečným pektinem v neuvěřitelnou, máslově hlubokou karamelovou chuť. Sladko-slaný zázrak, který voní po celé pavlači.</div>
-<h3 style='margin-top:6px;'>🧅 Pohankové galetky s cibulovým džemem a sýrem (120 BPM staccato)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suché palačinky potřené taveným sýrem.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Červená cibule krájená v ostrém rytmu nože (ťuk-ťuk-ťuk-ťuk). Půl kila cibule na tenká kolečka, dvě lžíce másla, lžíce medu, lžíce jablečného octa, špetka soli a drceného pepře. Dusit 25 minut na mírném plamenu do temně fialového marmeládového lesku. Do horké křupavé pohankové placky zabalte lžíci tohoto cibulového džemu a plátek zralého sýra nebo žižkovského tvarohu. Dokonalý kontrast sladkosti, kyselosti a křupavosti.</div>
-<h3 style='margin-top:6px;'>🧅 Hustá česnečka s cibulovým grilovaným chlebem (40 BPM largo)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Voda z masoxu s plovoucím stroužkem česneku.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Základem dobré česnečky není jen česnek, ale dvě celé velké žluté cibule orestované na vepřovém sádle s drceným kmínem do tmavě oříškové barvy. Teprve pak zalijte bramborovým vývarem a utřený česnek přidejte až nakonec mimo var. Krajíc starého chleba potřete sádlem a opečte na pánvi s tenkými plátky cibule, dokud na střídce nezkřehne. Poctivé jídlo s hlubokou chutí, které postaví na nohy i polomrtvého zedníka.</div>
-<h3 style='margin-top:6px;'>🧅 Kakaový perník s konfitovanou cibulkou a čokoládou (90 BPM valčík)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suchá perníková buchta z krabice ze supermarketu.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Zní to nečekaně, ale v chuti je to naprostý triumf. Dvě cibule rozvařte doměkka s trochou jablečného moštu a švestkových povidel. Vmíchejte do těsta na perník s perníkovým kořením, žitnou moukou a hořkým kakaem. Cibule v těstě není chuťově poznat jako zelenina, ale dodá mu neuvěřitelnou šťavnatost a vláčnost, takže perník nevyschne ani po pěti dnech. Přelité 70% hořkou čokoládou chutná jako z prvotřídní vídeňské cukrárny.</div>
-<h3 style='margin-top:6px;'>🧅 Žižkovský čaj s praženou cibulovou slupkou a mátou (60 BPM adagio)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Vyčichlý ovocný čaj z papírového pytlíku.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Stará moudrost našich babiček: čisté vnější suché slupky z cibule zlehka opražte na suché pánvi (30 vteřin, dokud nerozvoní oříškově) a zalijte vroucí vodou společně s lístky máty a lžičkou lesního medu. Žádný zápach cibule: nálev získá rubínovou barvu starého koňaku, plné tělo a jemnou kouřovou linku. Balzám na hlasivky, bolavý krk a noční klid po celodenním shonu.</div>
+<h2>KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kompletní faksimile 92 stran ručně psaného sešitu Kamily Peškové // Seřazeno 1..92</div>
+<p style='font-size:7.5pt; font-style:italic;'>Celý sešit 92 ručně psaných receptů paní Kamily Peškové byl digitalizován a bezeztrátově seřazen z původního obráceného pořadí stránek (92..1 na 1..92) do jednoho přehledného PDF svazku (70 MB). Dokument je trvale přístupný a volně ke stažení na https://kamila.pešek.com/KamilaRecepty.pdf. Zde přinášíme výběr osvědčených receptů rodinné kuchyně, které provoněly náš domov:</p>
+<h3 style='margin-top:6px;'>🧅 Bramborové placky na sucho (Pečené na litinovém tálu)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Kupované polotovary plné škrobu a konzervantů.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Vařené brambory ve slupce nechte zcela vychladnout (nejlépe z předešlého dne). Oloupejte, najemno nastrouhejte, přidejte špetku soli a polohrubou mouku v poměru 3:1. Rychle zpracujte vláčné těsto (brambory stáním řídnou). Vyválejte tenké placky a pečte zprudka na suché litinové pánvi nebo tálu plotny, dokud se neobjeví typické hnědé puchýřky. Ihned po sundání potřete rozpuštěným sádlem nebo máslem. Křehké, voňavé a poctivé.</div>
+<h3 style='margin-top:6px;'>🧅 Jablečný koláč s tvarohem a máslovou drobenkou</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Práškový polotovar ze supermarketu.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Křehké těsto ze žloutků, másla a hladké mouky rozválejte na plech. Na něj rozprostřete vrstvu měkkého tvarohu utřeného s vanilkovým cukrem a kapkou rumu. Poklaďte hustou vrstvou nastrouhaných podzimních jablek ochucených skořicí a rozinkami namočenými v tuzemáku. Bohatě posypte poctivou máslovou drobenkou (máslo, hrubá mouka, cukr krupice 1:1:1). Pečte při 180°C dozlatova. Vůně jablek a skořice prostoupí celý dům.</div>
+<h3 style='margin-top:6px;'>🧅 Domácí paštika z drůbežích jater s tymiánem a portským vínem</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Průmyslová paštika plná separátu a mouky.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Čerstvá drůbeží játra očistěte. Na másle orestujte nakrájenou šalotku s čerstvým tymiánem, přidejte játra a zprudka opečte, aby uvnitř zůstala lehce růžová (cca 4 minuty). Zalijte panákem portského vína nebo koňaku a nechte odpařit. Rozmixujte dohladka s kostkami studeného másla (poměr 2:1 játra k máslu) a špetkou muškátového oříšku. Přelijte do misek a zalijte tenkou vrstvou přepuštěného másla s lístkem bobkového listu. Nechte v chladu odležet.</div>
+<h3 style='margin-top:6px;'>🧅 Kynuté buchty s povidly a mákem (Vláčné poctivé těsto)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Trvanlivé buchty plněné škrobovým gelem.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Vlažné mléko, čerstvé droždí, lžíce cukru a trocha mouky na kvásek. Zpracujte s polohrubou moukou, žloutky, rozpuštěným máslem a špetkou soli ve vláčné těsto, které se nelepí na mísu. Nechte hodinu kynout na teplém místě. Tvořte buchty plněné švestkovými povidly s kapkou rumu nebo mletým mákem svařeným v mléce. Každou buchtu v pekáči ze všech stran poctivě omastěte máslem, aby se po upečení krásně oddělovaly. Pečte dozlatova a po vytažení ještě horké pokapejte máslem s rumem a poprašte vanilkovým cukrem.</div>
+<h3 style='margin-top:6px;'>🧅 Sváteční vánočka z osmi pramenů s mandlemi a rozinkami</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suchá průmyslová pletýnka bez chuti.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.</div>
 </div>
 <div class='box'>
 <h2>LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU</h2>
@@ -903,21 +905,23 @@ Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. 
 </div>
 <div class='box' style='border: 3px solid #555555; box-shadow: 4px 4px 0px #555555; margin-top: 14px;'>
 <h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>
-<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 04. 11. 2026]:
+<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 04. 11. 2026]:
 
-Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:
+Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
-• MATICE ČTYŘ OKEN A DEVILSPIE GRID: Na stanici t520 jsme zrušili chaos překrývajících se oken. Terminál dostal řád 2x2 rozdělený na čtyři přesné kvadranty ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) byl nasazen démon Devilspie, který hlídá geometrii plochy a usazuje každé nové okno tam, kde má své místo, aniž by člověk musel sahat na myš.
+• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
 
-• ZÁCHRANA VINTAGE KALENDÁŘE Z PLOTEN DELLU (OKSOFTWARE 2006): Ze starých záloh patnáctiletého Dellu jsme vytáhli zapomenutý kalendář z roku 2006 od OKsoftware (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky zreverzovali, napsali čistý převodník '~/bin/imp2ics' a vyexportovali data do univerzálního standardu RFC 5545 ICS pro tisk i elektronické kalendáře, a zároveň připravili spouštěč pod Wine '~/bin/vyroci'.
+• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
 
-• JIHLAVSKÝ HORIZONT 2027 (LUNÁRNÍ METRICKÝ ČAS A 360° AZIMUT): Ve spolupráci s kurátorem Milošem Vojtěchovským pro Galerii Igloo v OGV Jihlava byl vytyčen roční cíl pro rok 2027: ekospirituální sonická instalace '20dh — Čas pro třetí milénium'. Původní dělení lunárního cyklu na 36 sektorů bylo povýšeno na plný kruh 360° azimutu (1° = 1h 58m 07s = 1.64 DH), kdy dilatace 1:360 zkomprimuje pozemský den do čtyř minut vlnění v SuperCollideru a přímého napojení na Observatoř.
+• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).
 
-• ELDAR.CZ A SAMIZDATOVÝ ARCHIV ČESKÉHO INTERNETU: Prozkoumán a zařazen do naší konspiscény legendární nymburský server eldar.cz, který od roku 1999 udržuje trojice Hade, Klokánek a Picard. Osm gigabajtů audio archivu pořadu Jitro kouzelníků z Rádia Akropolis, evidence českých megalitů a menhirů, sociální ekologie Bohuslava Blažka a raná decentralizace přes P2P vyhledávač YaCy dokazují, že svobodný malý web žije a nepotřebuje korporátní cloud.
+• STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.
 
-• RESTRUKTURALIZACE DOKTRÍNY HERCOŮ A PŘÍKAZOVÝ LOG: Chybné založení '~/src/.agents' jako souboru bylo napraveno jeho přeměnou na plnohodnotný operační adresář flotily. Vznikl vyhledávací nástroj 'actors.sh', auditní log 'commands.log' a 36 stromů i herců v actors.md bylo přímo navázáno na hardware t520, bazina a boxC.
+• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
 
-• ÚKLID PO VELIKÉ ČÍNSKÉ OKURCE (BOXC KOF17): Po masivním zálohování telefonu Xiaomi visel 916GB disk na pouhých 15 MB volného místa. Důkladnou prověrkou a odstraněním 143 hudebních duplicit a nedotažených fragmentů jsme uvolnili 2.0 GB životního prostoru na disku.</div>
+• TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.
+
+• VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.</div>
 </div>
 <footer>
 <span>REDAKCE: Kof, Pavel, Bára, Lucia, Matouš, Jakub</span>
