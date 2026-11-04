@@ -1599,6 +1599,7 @@ def render_latex(issue, output_path):
         tex.append(r"\vspace{6pt}")
 
     # Two columns start
+    tex.append(r"\clearpage")
     tex.append(r"\begin{multicols}{2}")
 
     # I. Manifesto
