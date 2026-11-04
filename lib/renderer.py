@@ -1515,7 +1515,7 @@ def render_latex(issue, output_path):
     """
     tex = []
     tex.append(r"\documentclass[a4paper,9pt]{article}")
-    tex.append(r"\usepackage[a4paper,top=10mm,bottom=12mm,left=10mm,right=10mm]{geometry}")
+    tex.append(r"\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
     tex.append(r"\defaultfontfeatures{Kerning=On,Ligatures=TeX}")
     tex.append(r"\setmainfont[Path=../../assets/fonts/,BoldFont=PlantinStd-Bold.otf,ItalicFont=PlantinStd-Italic.otf]{PlantinStd.otf}")
@@ -1535,18 +1535,18 @@ def render_latex(issue, output_path):
     tex.append(r"\usepackage{titlesec}")
     tex.append(r"\setlength{\columnsep}{16pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
-    tex.append(r"\setlength{\parskip}{4.5pt}")
+    tex.append(r"\setlength{\parskip}{4pt}")
     tex.append(r"\setlength{\fboxrule}{1.5pt}")
     tex.append(r"\setlength{\fboxsep}{5.5pt}")
     tex.append(r"\pagestyle{fancy}")
     tex.append(r"\fancyhf{}")
-    tex.append(r"\renewcommand{\headrulewidth}{1.5pt}")
-    tex.append(r"\renewcommand{\footrulewidth}{1.5pt}")
+    tex.append(r"\renewcommand{\headrulewidth}{1.2pt}")
+    tex.append(r"\renewcommand{\footrulewidth}{1.2pt}")
     mh = issue['masthead']
-    tex.append(r"\fancyhead[L]{\color{tretinas}\textbf{\headfont THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
-    tex.append(r"\fancyhead[R]{\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: " + latex_escape(mh.get('moonphase', '').split('|')[0].strip()) + r"}}")
-    tex.append(r"\fancyfoot[L]{\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}")
-    tex.append(r"\fancyfoot[R]{\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}")
+    tex.append(r"\fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE " + latex_escape(issue['issue_id']) + r"}}")
+    tex.append(r"\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: " + latex_escape(mh.get('moonphase', '').split('|')[0].strip()) + r"}}")
+    tex.append(r"\fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}")
+    tex.append(r"\fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}")
     
     tex.append(r"\begin{document}")
     tex.append(r"\pagecolor{devitinab}")
@@ -1554,12 +1554,12 @@ def render_latex(issue, output_path):
     
     # Title Banner
     tex.append(r"\begin{center}")
-    tex.append(r"{\color{tretinas}\hrule height 2pt \vspace{3pt}}")
-    tex.append(r"{\LARGE \headfont \textbf{" + latex_escape(issue['title']) + r" — " + latex_escape(issue['issue_code']) + r"}}\\[3pt]")
-    tex.append(r"{\small \textbf{" + latex_escape(issue['subtitle']) + r"}}\\[2pt]")
-    tex.append(r"{\color{tretinas}\hrule height 1pt \vspace{2pt}}")
-    tex.append(r"{\scriptsize \textbf{CYCLE: " + latex_escape(mh['cycle']) + r" | CENA: " + latex_escape(mh['price']) + r" | LUNA: " + latex_escape(mh.get('moonphase', '')) + r"}}\\[1pt]")
-    tex.append(r"{\color{tretinas}\hrule height 2pt}")
+    tex.append(r"{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par")
+    tex.append(r"{\LARGE \headfont \textbf{" + latex_escape(issue['title']) + r" — " + latex_escape(issue['issue_code']) + r"}}\par\vspace{3pt}")
+    tex.append(r"{\small\foliofont \textbf{" + latex_escape(issue['subtitle']) + r"}}\par\vspace{3pt}")
+    tex.append(r"{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par")
+    tex.append(r"{\scriptsize\foliofont \textbf{CYCLE: " + latex_escape(mh['cycle']) + r" | CENA: " + latex_escape(mh['price']) + r" | LUNA: " + latex_escape(mh.get('moonphase', '')) + r"}}\par\vspace{3pt}")
+    tex.append(r"{\color{tretinas}\hrule height 2pt}\par")
     tex.append(r"\end{center}\vspace{4pt}")
 
     # DUŠIČKOVÝ EDITORIAL Box
