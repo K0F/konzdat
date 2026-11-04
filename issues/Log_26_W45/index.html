@@ -5,6 +5,54 @@
 <title>KONZDAT Log_26_W45 — THE OBSERVATOŘ KONZDAT</title>
 <style>
     @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLTLight';
+        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        font-weight: 300;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Italic.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
         font-family: 'FolioBoldCond';
         src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
     }
@@ -67,8 +115,9 @@
         margin: 10mm;
     }
     body {
-        font-family: 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', 'Century Old Style T EE', 'Charis SIL', Georgia, serif;
-        font-feature-settings: "liga" 1, "dlig" 1, "onum" 1, "kern" 1;
+        font-family: 'PlantinStd', 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', Georgia, serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
         background-color: #dcdcdc;
@@ -119,29 +168,35 @@
         text-align: center;
     }
     h1 {
-        font-family: 'CompactaBlack', 'FolioBoldCond', 'FolioExtraBold', 'PosterBodoni', sans-serif;
-        font-size: 38pt;
-        letter-spacing: 2.5px;
+        font-family: 'UniversLT', 'FolioBoldCond', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-size: 30pt;
+        letter-spacing: 0.4px;
         margin: 6px 0;
         text-transform: uppercase;
-        font-weight: 900;
+        font-weight: bold;
         color: #555555;
     }
     .subtitle {
-        font-family: 'FolioBoldCond', 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
-        font-size: 11pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
+        font-size: 10.5pt;
         font-weight: bold;
-        letter-spacing: 1.2px;
+        letter-spacing: 0.3px;
         margin: 4px 0;
         color: #555555;
     }
     .masthead-bar {
-        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
         border-top: 2px solid #555555;
         border-bottom: 2px solid #555555;
         display: flex;
         justify-content: space-between;
-        font-size: 8.5pt;
+        font-size: 8pt;
         padding: 4px 0;
         margin-top: 6px;
         font-weight: bold;
@@ -177,20 +232,26 @@
         color: #e3e3e3;
     }
     h2 {
-        font-family: 'FolioBoldCond', 'CompactaBlack', 'AlteHaasGrotesk', sans-serif;
-        font-size: 13pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 11.5pt;
         text-transform: uppercase;
         border-bottom: 2px solid #555555;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 1px;
+        letter-spacing: 0.2px;
         color: #555555;
     }
     h3 {
-        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
-        font-size: 10pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 9.5pt;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.1px;
         margin: 8px 0 3px 0;
         color: #555555;
     }
@@ -320,9 +381,9 @@
 <div class='subtitle'>O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
 <div class='masthead-bar'>
 <span>VOL: KONZDAT Log_26_W45 — O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH</span>
-<span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026]</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 29 - NOV 04, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8051 | Illumination: 33.0%</span>
+<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8077 | Illumination: 32.3%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -842,7 +903,7 @@ Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. 
 </div>
 <div class='box' style='border: 3px solid #555555; box-shadow: 4px 4px 0px #555555; margin-top: 14px;'>
 <h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>
-<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 03. 11. 2026]:
+<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 04. 11. 2026]:
 
 Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:
 

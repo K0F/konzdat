@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W45 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8051 | Illuminati ║
+║  LUNÁRNÍ FÁZE: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.8077 | Illuminati ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -560,7 +560,7 @@ Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký pod
 Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!
 
 ## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ
-> ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 03. 11. 2026]:
+> ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 04. 11. 2026]:
 
 Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:
 

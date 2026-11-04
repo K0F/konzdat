@@ -346,6 +346,54 @@ def render_markdown(issue, output_path):
 def render_html(issue, output_path):
     css = """
     @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLTLight';
+        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        font-weight: 300;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Italic.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
         font-family: 'FolioBoldCond';
         src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
     }
@@ -408,8 +456,9 @@ def render_html(issue, output_path):
         margin: 10mm;
     }
     body {
-        font-family: 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', 'Century Old Style T EE', 'Charis SIL', Georgia, serif;
-        font-feature-settings: "liga" 1, "dlig" 1, "onum" 1, "kern" 1;
+        font-family: 'PlantinStd', 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', Georgia, serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
         background-color: #dcdcdc;
@@ -460,29 +509,35 @@ def render_html(issue, output_path):
         text-align: center;
     }
     h1 {
-        font-family: 'CompactaBlack', 'FolioBoldCond', 'FolioExtraBold', 'PosterBodoni', sans-serif;
-        font-size: 38pt;
-        letter-spacing: 2.5px;
+        font-family: 'UniversLT', 'FolioBoldCond', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-size: 30pt;
+        letter-spacing: 0.4px;
         margin: 6px 0;
         text-transform: uppercase;
-        font-weight: 900;
+        font-weight: bold;
         color: #555555;
     }
     .subtitle {
-        font-family: 'FolioBoldCond', 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
-        font-size: 11pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
+        font-size: 10.5pt;
         font-weight: bold;
-        letter-spacing: 1.2px;
+        letter-spacing: 0.3px;
         margin: 4px 0;
         color: #555555;
     }
     .masthead-bar {
-        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
         border-top: 2px solid #555555;
         border-bottom: 2px solid #555555;
         display: flex;
         justify-content: space-between;
-        font-size: 8.5pt;
+        font-size: 8pt;
         padding: 4px 0;
         margin-top: 6px;
         font-weight: bold;
@@ -518,20 +573,26 @@ def render_html(issue, output_path):
         color: #e3e3e3;
     }
     h2 {
-        font-family: 'FolioBoldCond', 'CompactaBlack', 'AlteHaasGrotesk', sans-serif;
-        font-size: 13pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 11.5pt;
         text-transform: uppercase;
         border-bottom: 2px solid #555555;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 1px;
+        letter-spacing: 0.2px;
         color: #555555;
     }
     h3 {
-        font-family: 'FolioMedium', 'AlteHaasGrotesk', sans-serif;
-        font-size: 10pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 9.5pt;
         text-transform: uppercase;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.1px;
         margin: 8px 0 3px 0;
         color: #555555;
     }
@@ -1456,11 +1517,12 @@ def render_latex(issue, output_path):
     tex.append(r"\documentclass[a4paper,9pt]{article}")
     tex.append(r"\usepackage[a4paper,top=10mm,bottom=12mm,left=10mm,right=10mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
-    tex.append(r"\setmainfont[Path=../../assets/fonts/,BoldFont=IBMPlexSerif-Bold.ttf,ItalicFont=IBMPlexSerif-Italic.ttf]{GoudyBookletter1911.otf}")
-    tex.append(r"\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-BoldCondensed.ttf}")
-    tex.append(r"\newfontfamily\compactafont[Path=../../assets/fonts/]{Compacta-PEE-Black.ttf}")
-    tex.append(r"\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-Medium.ttf}")
-    tex.append(r"\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{CenturySchTEE.ttf}")
+    tex.append(r"\defaultfontfeatures{Kerning=On,Ligatures=TeX}")
+    tex.append(r"\setmainfont[Path=../../assets/fonts/,BoldFont=PlantinStd-Bold.otf,ItalicFont=PlantinStd-Italic.otf]{PlantinStd.otf}")
+    tex.append(r"\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=UniversLTStd-Bold.otf,ItalicFont=UniversLTStd-Obl.otf]{UniversLTStd-Bold.otf}")
+    tex.append(r"\newfontfamily\compactafont[Path=../../assets/fonts/]{UniversLTStd-Bold.otf}")
+    tex.append(r"\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=UniversLTStd-Bold.otf,ItalicFont=UniversLTStd-Obl.otf]{UniversLTStd.otf}")
+    tex.append(r"\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{PlantinStd-Semibold.otf}")
     tex.append(r"\newfontfamily\monofont{IBM Plex Mono}[Scale=0.90]")
     tex.append(r"\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}")
     tex.append(r"\usepackage{multicol}")
@@ -1513,10 +1575,11 @@ def render_latex(issue, output_path):
         tex.append(r"\textbf{\large\headfont " + latex_escape(an.get('title', '')) + r"}\\[1pt]")
         tex.append(r"{\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}\\[3pt]")
         tex.append(r"\begin{multicols}{3}")
+        tex.append(r"\raggedright")
         for grp in an.get('groups', []):
             tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{2pt}")
             for m in grp.get('members', []):
-                tex.append(r"{\scriptsize \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par\vspace{1pt}")
+                tex.append(r"{\scriptsize \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par\vspace{1.2pt}")
             tex.append(r"\vspace{2pt}")
         tex.append(r"\end{multicols}")
         tex.append(r"\vspace{2pt}\hrule\vspace{3pt}")

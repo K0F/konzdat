@@ -1,11 +1,12 @@
 \documentclass[a4paper,9pt]{article}
 \usepackage[a4paper,top=10mm,bottom=12mm,left=10mm,right=10mm]{geometry}
 \usepackage{fontspec}
-\setmainfont[Path=../../assets/fonts/,BoldFont=IBMPlexSerif-Bold.ttf,ItalicFont=IBMPlexSerif-Italic.ttf]{GoudyBookletter1911.otf}
-\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-BoldCondensed.ttf}
-\newfontfamily\compactafont[Path=../../assets/fonts/]{Compacta-PEE-Black.ttf}
-\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=Folio-TEE-BoldCondensed.ttf]{Folio-TEE-Medium.ttf}
-\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{CenturySchTEE.ttf}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+\setmainfont[Path=../../assets/fonts/,BoldFont=PlantinStd-Bold.otf,ItalicFont=PlantinStd-Italic.otf]{PlantinStd.otf}
+\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=UniversLTStd-Bold.otf,ItalicFont=UniversLTStd-Obl.otf]{UniversLTStd-Bold.otf}
+\newfontfamily\compactafont[Path=../../assets/fonts/]{UniversLTStd-Bold.otf}
+\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=UniversLTStd-Bold.otf,ItalicFont=UniversLTStd-Obl.otf]{UniversLTStd.otf}
+\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{PlantinStd-Semibold.otf}
 \newfontfamily\monofont{IBM Plex Mono}[Scale=0.90]
 \newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}
 \usepackage{multicol}
@@ -37,7 +38,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W45}}\\[3pt]
 {\small \textbf{O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\\[2pt]
 {\color{tretinas}\hrule height 1pt \vspace{2pt}}
-{\scriptsize \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA] Poslední čtvrť (Last Quarter) | Phase: 0.8051 | Illumination: 33.0\%}}\\[1pt]
+{\scriptsize \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [OCT 29 - NOV 04, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA] Poslední čtvrť (Last Quarter) | Phase: 0.8077 | Illumination: 32.3\%}}\\[1pt]
 {\color{tretinas}\hrule height 2pt}
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -48,47 +49,48 @@
 \textbf{\large\headfont SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)}\\[1pt]
 {\scriptsize\foliofont Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) \& 36 telemetrických stromů sítě}\\[3pt]
 \begin{multicols}{3}
+\raggedright
 \textbf{\scriptsize\headfont I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) --- 12 AKTÉRŮ}\par\vspace{2pt}
-{\scriptsize \textbf{01. Kryštof ,,Kof'' Pešek} (\textit{Praha}) --- SuperCollider, C/C++, grid-sonifikace}\par\vspace{1pt}
-{\scriptsize \textbf{02. Mirek Pešek} (\textit{Praha}) --- Hardware, 12V DC zdroje, Class D zesilovače}\par\vspace{1pt}
-{\scriptsize \textbf{03. Evelyn ,,Ev'' Vance} (\textit{Seattle}) --- C++ optimalizace raylib, bezbloatwarový kód}\par\vspace{1pt}
-{\scriptsize \textbf{04. Marcus Brody} (\textit{Austin}) --- ChromaDB, vektorové databázové indexování}\par\vspace{1pt}
-{\scriptsize \textbf{05. Devon Ray} (\textit{San Francisco}) --- Linux admin, Fail2ban, nftables firewall}\par\vspace{1pt}
-{\scriptsize \textbf{06. Kenji Sato} (\textit{Tokio}) --- Zakázkové DSP rutiny, wavetable generátory}\par\vspace{1pt}
-{\scriptsize \textbf{07. Min-Ho Park} (\textit{Soul}) --- Low-level C ring buffers v /dev/shm, nulová latence}\par\vspace{1pt}
-{\scriptsize \textbf{08. Fatima Al-Hassan} (\textit{Dubaj}) --- Síťová NTP synchronizace, distribuované uzly}\par\vspace{1pt}
-{\scriptsize \textbf{09. Kwame Mensah} (\textit{Akkra}) --- Solární regulátory, ostrovní napájecí systémy}\par\vspace{1pt}
-{\scriptsize \textbf{10. Tariq Dlamini} (\textit{Johannesburg}) --- Analogové obvody, chlazení výkonových členů}\par\vspace{1pt}
-{\scriptsize \textbf{11. Thiago Santos} (\textit{Belo Horizonte}) --- Zpětná kompatibilita gcc/clang na starém Linuxu}\par\vspace{1pt}
-{\scriptsize \textbf{12. Ignác} (\textit{Praha}) --- Správa uzlů, konfigurační automatizace}\par\vspace{1pt}
+{\scriptsize \textbf{01. Kryštof ,,Kof'' Pešek} (\textit{Praha}) --- SuperCollider, C/C++, grid-sonifikace}\par\vspace{1.2pt}
+{\scriptsize \textbf{02. Mirek Pešek} (\textit{Praha}) --- Hardware, 12V DC zdroje, Class D zesilovače}\par\vspace{1.2pt}
+{\scriptsize \textbf{03. Evelyn ,,Ev'' Vance} (\textit{Seattle}) --- C++ optimalizace raylib, bezbloatwarový kód}\par\vspace{1.2pt}
+{\scriptsize \textbf{04. Marcus Brody} (\textit{Austin}) --- ChromaDB, vektorové databázové indexování}\par\vspace{1.2pt}
+{\scriptsize \textbf{05. Devon Ray} (\textit{San Francisco}) --- Linux admin, Fail2ban, nftables firewall}\par\vspace{1.2pt}
+{\scriptsize \textbf{06. Kenji Sato} (\textit{Tokio}) --- Zakázkové DSP rutiny, wavetable generátory}\par\vspace{1.2pt}
+{\scriptsize \textbf{07. Min-Ho Park} (\textit{Soul}) --- Low-level C ring buffers v /dev/shm, nulová latence}\par\vspace{1.2pt}
+{\scriptsize \textbf{08. Fatima Al-Hassan} (\textit{Dubaj}) --- Síťová NTP synchronizace, distribuované uzly}\par\vspace{1.2pt}
+{\scriptsize \textbf{09. Kwame Mensah} (\textit{Akkra}) --- Solární regulátory, ostrovní napájecí systémy}\par\vspace{1.2pt}
+{\scriptsize \textbf{10. Tariq Dlamini} (\textit{Johannesburg}) --- Analogové obvody, chlazení výkonových členů}\par\vspace{1.2pt}
+{\scriptsize \textbf{11. Thiago Santos} (\textit{Belo Horizonte}) --- Zpětná kompatibilita gcc/clang na starém Linuxu}\par\vspace{1.2pt}
+{\scriptsize \textbf{12. Ignác} (\textit{Praha}) --- Správa uzlů, konfigurační automatizace}\par\vspace{1.2pt}
 \vspace{2pt}
 \textbf{\scriptsize\headfont II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) --- 12 AKTÉRŮ}\par\vspace{2pt}
-{\scriptsize \textbf{13. Barbora} (\textit{Praha}) --- Archivní křížové vazby, korekce textů, malé weby}\par\vspace{1pt}
-{\scriptsize \textbf{14. Pavel} (\textit{Brno/Praha}) --- Fakturace, procesní skripty, logistika dodávek}\par\vspace{1pt}
-{\scriptsize \textbf{15. Aarav Sharma} (\textit{Bengaluru}) --- Správa pythonovského prostředí, správce uv.lock}\par\vspace{1pt}
-{\scriptsize \textbf{16. Lucia Morales} (\textit{Buenos Aires}) --- Python parsování starých textových logů}\par\vspace{1pt}
-{\scriptsize \textbf{17. Amina Bello} (\textit{Káhira}) --- Archivářka textových protokolů, struktura dat}\par\vspace{1pt}
-{\scriptsize \textbf{18. Joaquín Valdés} (\textit{Montevideo}) --- Terminal-first utility (tmux, zsh, vim)}\par\vspace{1pt}
-{\scriptsize \textbf{19. Liam O'Connor} (\textit{Chicago}) --- Skenování starých hardwarových manuálů}\par\vspace{1pt}
-{\scriptsize \textbf{20. Vincent} (\textit{Praha}) --- Audio streamy, DVB-T2 / USB tuner testy}\par\vspace{1pt}
-{\scriptsize \textbf{21. Isla MacLeod} (\textit{Melbourne}) --- Auditní revize dokumentace a síťových tabulek}\par\vspace{1pt}
-{\scriptsize \textbf{22. Greta Lindqvist} (\textit{Stockholm}) --- Čisté SVG šablony, minimalistický layout webu}\par\vspace{1pt}
-{\scriptsize \textbf{23. Anomálie-00} (\textit{Virtuální uzel}) --- Simulovaný logovací servisní profil}\par\vspace{1pt}
-{\scriptsize \textbf{24. Kamil} (\textit{Praha}) --- Lokální správa záloh a správce lokálního git zrcadla}\par\vspace{1pt}
+{\scriptsize \textbf{13. Barbora} (\textit{Praha}) --- Archivní křížové vazby, korekce textů, malé weby}\par\vspace{1.2pt}
+{\scriptsize \textbf{14. Pavel} (\textit{Brno/Praha}) --- Fakturace, procesní skripty, logistika dodávek}\par\vspace{1.2pt}
+{\scriptsize \textbf{15. Aarav Sharma} (\textit{Bengaluru}) --- Správa pythonovského prostředí, správce uv.lock}\par\vspace{1.2pt}
+{\scriptsize \textbf{16. Lucia Morales} (\textit{Buenos Aires}) --- Python parsování starých textových logů}\par\vspace{1.2pt}
+{\scriptsize \textbf{17. Amina Bello} (\textit{Káhira}) --- Archivářka textových protokolů, struktura dat}\par\vspace{1.2pt}
+{\scriptsize \textbf{18. Joaquín Valdés} (\textit{Montevideo}) --- Terminal-first utility (tmux, zsh, vim)}\par\vspace{1.2pt}
+{\scriptsize \textbf{19. Liam O'Connor} (\textit{Chicago}) --- Skenování starých hardwarových manuálů}\par\vspace{1.2pt}
+{\scriptsize \textbf{20. Vincent} (\textit{Praha}) --- Audio streamy, DVB-T2 / USB tuner testy}\par\vspace{1.2pt}
+{\scriptsize \textbf{21. Isla MacLeod} (\textit{Melbourne}) --- Auditní revize dokumentace a síťových tabulek}\par\vspace{1.2pt}
+{\scriptsize \textbf{22. Greta Lindqvist} (\textit{Stockholm}) --- Čisté SVG šablony, minimalistický layout webu}\par\vspace{1.2pt}
+{\scriptsize \textbf{23. Anomálie-00} (\textit{Virtuální uzel}) --- Simulovaný logovací servisní profil}\par\vspace{1.2pt}
+{\scriptsize \textbf{24. Kamil} (\textit{Praha}) --- Lokální správa záloh a správce lokálního git zrcadla}\par\vspace{1.2pt}
 \vspace{2pt}
 \textbf{\scriptsize\headfont III. UMĚLCI \& UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) --- 12 AKTÉRŮ}\par\vspace{2pt}
-{\scriptsize \textbf{25. Kamila} (\textit{Praha}) --- Fotochemie, 35mm film, vývojka Rodinal, zrno}\par\vspace{1pt}
-{\scriptsize \textbf{26. Sarah ,,Satch'' Miller} (\textit{Montreal}) --- Živá elektroakustická improvizace, Ndef/NodeProxy}\par\vspace{1pt}
-{\scriptsize \textbf{27. Matteo Rossi} (\textit{Milán}) --- Optoelektronika, fotorezistory, patch kabely}\par\vspace{1pt}
-{\scriptsize \textbf{28. Hans Weber} (\textit{Berlín}) --- Sonifikace 50Hz rozvoden, německé grid datasety}\par\vspace{1pt}
-{\scriptsize \textbf{29. Claire Laurent} (\textit{Paříž}) --- Výpočty candel/luxů pro optické scope projekce}\par\vspace{1pt}
-{\scriptsize \textbf{30. Elena Rostova} (\textit{Boston}) --- NURBS křivky, parametrické plochy, geometrický art}\par\vspace{1pt}
-{\scriptsize \textbf{31. Zoe Kurosawa} (\textit{Vancouver}) --- FFmpeg převody a střih audiovizuálních záznamů}\par\vspace{1pt}
-{\scriptsize \textbf{32. Mateo Silva} (\textit{São Paulo}) --- Terénní nahrávky (field recording), geomagnetismus}\par\vspace{1pt}
-{\scriptsize \textbf{33. Camila Rojas} (\textit{Santiago}) --- Seismická telemetrie, převod zlomů do zvukových vln}\par\vspace{1pt}
-{\scriptsize \textbf{34. Mei-Ling Zhou} (\textit{Šanghaj}) --- Harmonická analýza kmitočtů, filtry vnímaného šumu}\par\vspace{1pt}
-{\scriptsize \textbf{35. Hiroshi Tanaka} (\textit{Kjóto}) --- Real-time 3D shadery pro osciloskopové kreslení}\par\vspace{1pt}
-{\scriptsize \textbf{36. Jáchym} (\textit{Praha}) --- Testování XYScope, zvukové performance v prostoru}\par\vspace{1pt}
+{\scriptsize \textbf{25. Kamila} (\textit{Praha}) --- Fotochemie, 35mm film, vývojka Rodinal, zrno}\par\vspace{1.2pt}
+{\scriptsize \textbf{26. Sarah ,,Satch'' Miller} (\textit{Montreal}) --- Živá elektroakustická improvizace, Ndef/NodeProxy}\par\vspace{1.2pt}
+{\scriptsize \textbf{27. Matteo Rossi} (\textit{Milán}) --- Optoelektronika, fotorezistory, patch kabely}\par\vspace{1.2pt}
+{\scriptsize \textbf{28. Hans Weber} (\textit{Berlín}) --- Sonifikace 50Hz rozvoden, německé grid datasety}\par\vspace{1.2pt}
+{\scriptsize \textbf{29. Claire Laurent} (\textit{Paříž}) --- Výpočty candel/luxů pro optické scope projekce}\par\vspace{1.2pt}
+{\scriptsize \textbf{30. Elena Rostova} (\textit{Boston}) --- NURBS křivky, parametrické plochy, geometrický art}\par\vspace{1.2pt}
+{\scriptsize \textbf{31. Zoe Kurosawa} (\textit{Vancouver}) --- FFmpeg převody a střih audiovizuálních záznamů}\par\vspace{1.2pt}
+{\scriptsize \textbf{32. Mateo Silva} (\textit{São Paulo}) --- Terénní nahrávky (field recording), geomagnetismus}\par\vspace{1.2pt}
+{\scriptsize \textbf{33. Camila Rojas} (\textit{Santiago}) --- Seismická telemetrie, převod zlomů do zvukových vln}\par\vspace{1.2pt}
+{\scriptsize \textbf{34. Mei-Ling Zhou} (\textit{Šanghaj}) --- Harmonická analýza kmitočtů, filtry vnímaného šumu}\par\vspace{1.2pt}
+{\scriptsize \textbf{35. Hiroshi Tanaka} (\textit{Kjóto}) --- Real-time 3D shadery pro osciloskopové kreslení}\par\vspace{1.2pt}
+{\scriptsize \textbf{36. Jáchym} (\textit{Praha}) --- Testování XYScope, zvukové performance v prostoru}\par\vspace{1.2pt}
 \vspace{2pt}
 \end{multicols}
 \vspace{2pt}\hrule\vspace{3pt}
@@ -407,6 +409,6 @@
 \end{multicols}
 \vspace{6pt}\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
 \textbf{\large ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ}\\[3pt]
-\small ZÁVĚREČNÝ PEREX ČÍSLA Log\_26\_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ --- 03. 11. 2026]:\par \par Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:\par \par \textbullet{}  MATICE ČTYŘ OKEN A DEVILSPIE GRID: Na stanici t520 jsme zrušili chaos překrývajících se oken. Terminál dostal řád 2x2 rozdělený na čtyři přesné kvadranty ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) byl nasazen démon Devilspie, který hlídá geometrii plochy a usazuje každé nové okno tam, kde má své místo, aniž by člověk musel sahat na myš.\par \par \textbullet{}  ZÁCHRANA VINTAGE KALENDÁŘE Z PLOTEN DELLU (OKSOFTWARE 2006): Ze starých záloh patnáctiletého Dellu jsme vytáhli zapomenutý kalendář z roku 2006 od OKsoftware (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky zreverzovali, napsali čistý převodník '\textasciitilde{}/bin/imp2ics' a vyexportovali data do univerzálního standardu RFC 5545 ICS pro tisk i elektronické kalendáře, a zároveň připravili spouštěč pod Wine '\textasciitilde{}/bin/vyroci'.\par \par \textbullet{}  JIHLAVSKÝ HORIZONT 2027 (LUNÁRNÍ METRICKÝ ČAS A 360° AZIMUT): Ve spolupráci s kurátorem Milošem Vojtěchovským pro Galerii Igloo v OGV Jihlava byl vytyčen roční cíl pro rok 2027: ekospirituální sonická instalace '20dh --- Čas pro třetí milénium'. Původní dělení lunárního cyklu na 36 sektorů bylo povýšeno na plný kruh 360° azimutu (1° = 1h 58m 07s = 1.64 DH), kdy dilatace 1:360 zkomprimuje pozemský den do čtyř minut vlnění v SuperCollideru a přímého napojení na Observatoř.\par \par \textbullet{}  ELDAR.CZ A SAMIZDATOVÝ ARCHIV ČESKÉHO INTERNETU: Prozkoumán a zařazen do naší konspiscény legendární nymburský server eldar.cz, který od roku 1999 udržuje trojice Hade, Klokánek a Picard. Osm gigabajtů audio archivu pořadu Jitro kouzelníků z Rádia Akropolis, evidence českých megalitů a menhirů, sociální ekologie Bohuslava Blažka a raná decentralizace přes P2P vyhledávač YaCy dokazují, že svobodný malý web žije a nepotřebuje korporátní cloud.\par \par \textbullet{}  RESTRUKTURALIZACE DOKTRÍNY HERCOŮ A PŘÍKAZOVÝ LOG: Chybné založení '\textasciitilde{}/src/.agents' jako souboru bylo napraveno jeho přeměnou na plnohodnotný operační adresář flotily. Vznikl vyhledávací nástroj 'actors.sh', auditní log 'commands.log' a 36 stromů i herců v actors.md bylo přímo navázáno na hardware t520, bazina a boxC.\par \par \textbullet{}  ÚKLID PO VELIKÉ ČÍNSKÉ OKURCE (BOXC KOF17): Po masivním zálohování telefonu Xiaomi visel 916GB disk na pouhých 15 MB volného místa. Důkladnou prověrkou a odstraněním 143 hudebních duplicit a nedotažených fragmentů jsme uvolnili 2.0 GB životního prostoru na disku.}}
+\small ZÁVĚREČNÝ PEREX ČÍSLA Log\_26\_W45 [SEDM DNÍ V PODKROVÍ A DÍLNĚ --- 04. 11. 2026]:\par \par Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse městské vesnice. Zapisujeme do kroniky naší dílny a života:\par \par \textbullet{}  MATICE ČTYŘ OKEN A DEVILSPIE GRID: Na stanici t520 jsme zrušili chaos překrývajících se oken. Terminál dostal řád 2x2 rozdělený na čtyři přesné kvadranty ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) byl nasazen démon Devilspie, který hlídá geometrii plochy a usazuje každé nové okno tam, kde má své místo, aniž by člověk musel sahat na myš.\par \par \textbullet{}  ZÁCHRANA VINTAGE KALENDÁŘE Z PLOTEN DELLU (OKSOFTWARE 2006): Ze starých záloh patnáctiletého Dellu jsme vytáhli zapomenutý kalendář z roku 2006 od OKsoftware (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky zreverzovali, napsali čistý převodník '\textasciitilde{}/bin/imp2ics' a vyexportovali data do univerzálního standardu RFC 5545 ICS pro tisk i elektronické kalendáře, a zároveň připravili spouštěč pod Wine '\textasciitilde{}/bin/vyroci'.\par \par \textbullet{}  JIHLAVSKÝ HORIZONT 2027 (LUNÁRNÍ METRICKÝ ČAS A 360° AZIMUT): Ve spolupráci s kurátorem Milošem Vojtěchovským pro Galerii Igloo v OGV Jihlava byl vytyčen roční cíl pro rok 2027: ekospirituální sonická instalace '20dh --- Čas pro třetí milénium'. Původní dělení lunárního cyklu na 36 sektorů bylo povýšeno na plný kruh 360° azimutu (1° = 1h 58m 07s = 1.64 DH), kdy dilatace 1:360 zkomprimuje pozemský den do čtyř minut vlnění v SuperCollideru a přímého napojení na Observatoř.\par \par \textbullet{}  ELDAR.CZ A SAMIZDATOVÝ ARCHIV ČESKÉHO INTERNETU: Prozkoumán a zařazen do naší konspiscény legendární nymburský server eldar.cz, který od roku 1999 udržuje trojice Hade, Klokánek a Picard. Osm gigabajtů audio archivu pořadu Jitro kouzelníků z Rádia Akropolis, evidence českých megalitů a menhirů, sociální ekologie Bohuslava Blažka a raná decentralizace přes P2P vyhledávač YaCy dokazují, že svobodný malý web žije a nepotřebuje korporátní cloud.\par \par \textbullet{}  RESTRUKTURALIZACE DOKTRÍNY HERCOŮ A PŘÍKAZOVÝ LOG: Chybné založení '\textasciitilde{}/src/.agents' jako souboru bylo napraveno jeho přeměnou na plnohodnotný operační adresář flotily. Vznikl vyhledávací nástroj 'actors.sh', auditní log 'commands.log' a 36 stromů i herců v actors.md bylo přímo navázáno na hardware t520, bazina a boxC.\par \par \textbullet{}  ÚKLID PO VELIKÉ ČÍNSKÉ OKURCE (BOXC KOF17): Po masivním zálohování telefonu Xiaomi visel 916GB disk na pouhých 15 MB volného místa. Důkladnou prověrkou a odstraněním 143 hudebních duplicit a nedotažených fragmentů jsme uvolnili 2.0 GB životního prostoru na disku.}}
 \vspace{4pt}
 \end{document}
