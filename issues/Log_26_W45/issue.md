@@ -57,7 +57,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
 ----------------------------------------------------------------------
 • 2026-11-02 [1 záznamů z terénu]:
   - [15:22] Inicializováno repo ~/src, zaznamenány stavy/kontexty (.agents, actors.md, stavy.md) a pushnuto do boxC:repos/src.git
-• 2026-11-03 [15 záznamů z terénu]:
+• 2026-11-03 [17 záznamů z terénu]:
   - [09:30] Techné budíček: zazněl analogový zvon Western Electric 500 z ~/phone-Alarms, fleet probuzena do úterního rytmu (komunální svoz odpadu v ulicích, 50Hz grid drží kmitočet)
   - [09:50] Stav po řádění veliké okurky z Číny (Xiaomi 22101316G): Syncthing mesh natlačil do boxC:/mnt/kof17 DCIM a data až po okraj — disk visí na pouhých 15.8 MB (100% plno, 870 GB ze 916 GB), zatímco bazina dýchá na /mnt/ssd s 609 GB a t520 drží 179 GB
   - [09:55] Inventura a zřetězení všech inicializovaných .agents souborů flotily pod sebou v ~/src/AGENTS.md (Techné doktrína, samizdatový kompas, manifest a rubriky) a inicializace zrcadleného repozitáře agents.git na boxC i home
@@ -73,6 +73,8 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [20:17] Sepsán a publikován kompletní manuál posledních nástrojů flotily do dnes/README_COMMANDS.md (nbd-swap, backup-kof17, osc-recorder, synergy-fleet, term4)
   - [20:30] Stabilní setup flotily uložen do src/.agents a synchronizován na celou flotilu (t520, bazina, boxC, home na commitu 108348f)
   - [23:28] Configured zram0 (zstd, 7.6GB, prio 100) and tuned vm.swappiness=100, vm.dirty_ratio=10 on t520 to eliminate mechanical HDD swap stalls
+  - [22:00] Letraset & Bauer Folio (1957) font family (42 TTF/OTF cuts: Folio BT/T EE, Compacta BT/P EE, Univers LT Std, Plantin Std, Futura BT, Alte Haas Grotesk) installed & cached on bazina and boxC, and mirrored to /mnt/data/fonts/letraset for the entire fleet
+  - [23:59] Konzdat Log_26_W45 vysázen s novými fonty Letraset Folio/Compacta (včetně Unicode české diakritiky) a kompletní sítí 36 přispěvatelů a 36 stromů z actors.md; nasazeno na pešek.com/konzdat
 • 2026-11-04 [13 záznamů z terénu]:
   - [06:53] Sestavena 24h svodka flotily, ulozena do ~/src/SVODKA_24H_2026-11-04.md a pushnuta do boxC:repos/src.git
   - [07:58] Publikovany recepty: KamilaRecepty.pdf (67 MB) nahrano na boxC do /var/www/html/kamila/, dostupne na https://kamila.pešek.com/KamilaRecepty.pdf
@@ -753,7 +755,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
 ----------------------------------------------------------------------
 • 2026-11-02 [1 záznamů z terénu]:
   - [15:22] Inicializováno repo ~/src, zaznamenány stavy/kontexty (.agents, actors.md, stavy.md) a pushnuto do boxC:repos/src.git
-• 2026-11-03 [15 záznamů z terénu]:
+• 2026-11-03 [17 záznamů z terénu]:
   - [09:30] Techné budíček: zazněl analogový zvon Western Electric 500 z ~/phone-Alarms, fleet probuzena do úterního rytmu (komunální svoz odpadu v ulicích, 50Hz grid drží kmitočet)
   - [09:50] Stav po řádění veliké okurky z Číny (Xiaomi 22101316G): Syncthing mesh natlačil do boxC:/mnt/kof17 DCIM a data až po okraj — disk visí na pouhých 15.8 MB (100% plno, 870 GB ze 916 GB), zatímco bazina dýchá na /mnt/ssd s 609 GB a t520 drží 179 GB
   - [09:55] Inventura a zřetězení všech inicializovaných .agents souborů flotily pod sebou v ~/src/AGENTS.md (Techné doktrína, samizdatový kompas, manifest a rubriky) a inicializace zrcadleného repozitáře agents.git na boxC i home
@@ -769,6 +771,8 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [20:17] Sepsán a publikován kompletní manuál posledních nástrojů flotily do dnes/README_COMMANDS.md (nbd-swap, backup-kof17, osc-recorder, synergy-fleet, term4)
   - [20:30] Stabilní setup flotily uložen do src/.agents a synchronizován na celou flotilu (t520, bazina, boxC, home na commitu 108348f)
   - [23:28] Configured zram0 (zstd, 7.6GB, prio 100) and tuned vm.swappiness=100, vm.dirty_ratio=10 on t520 to eliminate mechanical HDD swap stalls
+  - [22:00] Letraset & Bauer Folio (1957) font family (42 TTF/OTF cuts: Folio BT/T EE, Compacta BT/P EE, Univers LT Std, Plantin Std, Futura BT, Alte Haas Grotesk) installed & cached on bazina and boxC, and mirrored to /mnt/data/fonts/letraset for the entire fleet
+  - [23:59] Konzdat Log_26_W45 vysázen s novými fonty Letraset Folio/Compacta (včetně Unicode české diakritiky) a kompletní sítí 36 přispěvatelů a 36 stromů z actors.md; nasazeno na pešek.com/konzdat
 • 2026-11-04 [13 záznamů z terénu]:
   - [06:53] Sestavena 24h svodka flotily, ulozena do ~/src/SVODKA_24H_2026-11-04.md a pushnuta do boxC:repos/src.git
   - [07:58] Publikovany recepty: KamilaRecepty.pdf (67 MB) nahrano na boxC do /var/www/html/kamila/, dostupne na https://kamila.pešek.com/KamilaRecepty.pdf
