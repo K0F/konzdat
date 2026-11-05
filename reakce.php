@@ -30,7 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jmeno   = trim($input['jmeno'] ?? '');
     $odkud   = trim($input['odkud'] ?? '');
     $vzkaz   = trim($input['vzkaz'] ?? '');
-    $captcha = trim(mb_strtolower($input['captcha'] ?? ''));
+    $raw_c   = trim($input['captcha'] ?? '');
+    $captcha = function_exists('mb_strtolower') ? mb_strtolower($raw_c, 'UTF-8') : strtolower($raw_c);
 
     // Web 1.0 Captcha verification: "3 + 4 = ?" or "napište slovo: konzdat"
     $valid_captcha = in_array($captcha, ['7', 'sedm', 'sedum', 'konzdat', 'samizdat'], true);
@@ -57,12 +58,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    $sub_fn = function_exists('mb_substr') ? 'mb_substr' : 'substr';
+
     // Sanitize
     $entry = [
         'cas'   => date('Y-m-d H:i'),
-        'jmeno' => htmlspecialchars(mb_substr($jmeno, 0, 80)),
-        'odkud' => htmlspecialchars(mb_substr($odkud ?: 'Městská vesnice', 0, 80)),
-        'vzkaz' => htmlspecialchars(mb_substr($vzkaz, 0, 1000))
+        'jmeno' => htmlspecialchars($sub_fn($jmeno, 0, 80)),
+        'odkud' => htmlspecialchars($sub_fn($odkud ?: 'Městská vesnice', 0, 80)),
+        'vzkaz' => htmlspecialchars($sub_fn($vzkaz, 0, 1000))
     ];
 
     // Atomic write with lock
