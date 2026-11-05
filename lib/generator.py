@@ -10,6 +10,36 @@ import re
 from datetime import datetime, timedelta
 from lib.telemetry import harvest_all_context
 
+def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
+    journal_path = os.path.join(dnes_dir, 'journal.md')
+    if not os.path.exists(journal_path):
+        return ""
+    days = {}
+    cur_day = None
+    try:
+        with open(journal_path, 'r', encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                m = re.match(r'^##\s+(\d{4}-\d{2}-\d{2})', line)
+                if m:
+                    cur_day = m.group(1)
+                    days[cur_day] = []
+                elif cur_day and line.startswith('- ['):
+                    days[cur_day].append(line)
+        out = []
+        for day, entries in sorted(days.items()):
+            try:
+                dt = datetime.strptime(day, '%Y-%m-%d')
+                if dt.isocalendar()[1] == target_week and dt.year == target_year:
+                    out.append(f"• {day} [{len(entries)} záznamů z terénu]:")
+                    for e in entries:
+                        out.append(f"  {e}")
+            except Exception:
+                pass
+        return "\n".join(out)
+    except Exception:
+        return ""
+
 def load_actors_network():
     """Načte kompletní síť 36 přispěvatelů (Technici, Normies, Umělci) a 36 stromů z ~/src/actors.md."""
     return {
@@ -228,29 +258,77 @@ def build_issue(issue_code=None):
         "Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru Brother do bezpečí."
     )
 
+    home_dir = os.path.expanduser("~")
+    dnes_repo_dir = os.path.join(home_dir, "src", "dnes")
+    dnes_chronicle_w45 = get_dnes_chronicle(dnes_repo_dir, target_week=45, target_year=2026)
+
     perex_w45 = (
         f"ZÁVĚREČNÝ PEREX ČÍSLA {log_code} [SOUPIS MILNÍKŮ Z GITU DNES — {now.strftime('%d. %m. %Y')}]:\n\n"
         "Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:\n\n"
+        "• LOGO SEZENÍ S LILI ZA KUŘECÍ ŘÍZEK (FUNCTIONAL CZECH FCZ): "
+        "V podkroví proběhlo intenzivní logo sezení s Lili. Značka Functional Czech byla matematicky rekonstruována "
+        "v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový "
+        "reprezentativní brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů "
+        "(vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým "
+        "domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických faktur.\n\n"
         "• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): "
         "Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. "
         "Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), "
-        "boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). "
+        "boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth), "
+        "telefon Termux (192.168.1.103) a terénní Chromebook penguin/crostini (192.168.1.105). "
         "Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.\n\n"
-        "• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 "
-        "byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). "
-        "Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).\n\n"
-        "• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. "
-        "Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. "
-        "Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).\n\n"
-        "• STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní "
-        "Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. "
+        "• STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: "
+        "Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze "
+        "(tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. "
         "Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — "
         "hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.\n\n"
-        "• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), "
-        "zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.\n\n"
-        "• TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou "
-        "navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.\n\n"
-        "• VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17."
+        "• SUB-MIKROSEKUNDOVÝ BENCHMARK NETJITTER & JITTER-PING: "
+        "Vyvinut a do ostrého provozu nasazen nízkoúrovňový nástroj 'netjitter' v čistém C a bash skript 'jitter-ping' "
+        "pro sub-mikrosekundový benchmark síťového jitteru a jednosměrného zpoždění (One-Way Delay) přes PTP rámce. "
+        "Kód byl publikován jako svobodný repozitář K0F/netjitter na GitHubu a zrcadlen na boxC i home.\n\n"
+        "• PĚTIBODOVÁ MATICE KVM SYNERGY & DYNAMICKÉ PŘIPOJENÍ: "
+        "Ukotvena nová fyzická geometrie monitorů na stole: t520 (centrální server / střed), bazina (levý horní monitor), "
+        "penguin (levý dolní Chromebook), boxC (pravý monitor úložiště) a mobilní telefon Termux pod stolem vlevo. "
+        "Vyvinut inteligentní spojovač 'synergy-client-connect', který dynamicky testuje aktivní server na rozhraních "
+        "(Ethernet 192.168.1.100, WiFi 192.168.1.102 i WireGuard 10.39.9.100) a ošetřuje absenci crypto přepínače na Debianu.\n\n"
+        "• CENTRÁLNÍ VPN BRÁNA NA BOXC (WIREGUARD & OPENVPN): "
+        "Headless uzel boxC zkonfigurován jako centrální VPN host flotily. Na veřejné bráně 91.139.118.43 byl otevřen "
+        "WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) s kryptografií ChaCha20-Poly1305 a OpenVPN (port 1194 UDP 10.39.10.0/24 "
+        "i nouzový TCP fallback 10.39.11.0/24). Vygenerovány certifikáty a profily pro všechny členy flotily.\n\n"
+        "• OTOP TELEMETRICKÝ MONITOR S OSCILOSKOPEM 50 HZ V PURE C: "
+        "Monitorovací nástroj btop byl forknut na 'otop' v src/observator/otop. Přímo do vykreslovací smyčky terminálu "
+        "byl integrován živý osciloskop fázového driftu 50Hz elektrické sítě (49.970–50.030 Hz) a telemetrická matice všech "
+        "5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' plně nahradil předchozí Python skript.\n\n"
+        "• RTL-SDR ODEČET MĚŘIČŮ TOPENÍ NA 868.95 MHz: "
+        "RTL-SDR USB dongle na t520 byl osvobozen z blokování systémovým démonem rngd. Vytvořen autonomní skener 'sdr-heat-scanner' "
+        "nepřetržitě zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla a ukládající telemetrii "
+        "do lokálního JSONL archivu ~/src/observator/data/heat_meters.jsonl.\n\n"
+        "• ODPOJENÍ DÁNSKÉHO VETERÁNA (ZYXEL) & INTEGRACE STB GXBOX: "
+        "Starý router Zyxel (Danish member) byl po letech neúnavného routování, tichého blikání diod a poctivé služby "
+        "definitivně odpojen s plnými poctami flotily. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen "
+        "na gigabitový switch (192.168.1.107) a vytvořeny nástroje 'cast-gxbox' a 'stream-gxbox' pro okamžité UPnP/DLNA streamování.\n\n"
+        "• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: "
+        "Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB "
+        "tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na t520 je swap připojen "
+        "jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).\n\n"
+        "• ZÁLOHA 64GB USB DISKU MIREK NA 1TB SEAGATE BAZINY: "
+        "Z externího disku Mirek (NTFS, 45 GB multimédií a archivu) byla zahájena a zajištěna kompletní bezeztrátová záloha "
+        "po lokální gigabitové síti na 1TB plotnové úložiště baziny (/mnt/seagate/MIREK_64GB_backup_20261105/).\n\n"
+        "• ACPI HARDWAROVÝ HOOK PRO T520 (ZTLUMENÍ ZVUKU PŘI ZAVŘENÍ VÍKA): "
+        "Vyřešena stabilita t520: zakázán pádový S3 spánkový režim při zavření víka displeje a nasazen přímý acpid hardware hook, "
+        "který při sklopení displeje okamžitě ztlumí všechny ALSA audio kanály a při otevření je plynule odemkne.\n\n"
+        "• TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: "
+        "Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen "
+        "démon Devilspie pro automatické usazování oken napříč celou flotilou.\n\n"
+        "• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: "
+        "Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník "
+        "'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.\n\n"
+        "• VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: "
+        "Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.\n\n"
+        "----------------------------------------------------------------------\n"
+        "DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45):\n"
+        "----------------------------------------------------------------------\n"
+        f"{dnes_chronicle_w45}"
     )
 
     illustrations_w44 = [
@@ -274,7 +352,11 @@ def build_issue(issue_code=None):
         {"id": "plate_05", "file": "assets/plate_w45_05_zyxel_brana.png", "caption": "OBR. 5 — Síťová brána Zyxel a routování paketů mezi podkrovím a světem."},
         {"id": "plate_06", "file": "assets/plate_w45_06_malostranske_noc.png", "caption": "OBR. 6 — Noční Malostranské náměstí a ticho dlažby pod lucernami."},
         {"id": "plate_07", "file": "assets/plate_w45_07_kniha_samizdat.png", "caption": "OBR. 7 — Samizdatová sazba a tiskový arch na skeneru Brother DCP-J4120DW."},
-        {"id": "plate_08", "file": "assets/plate_w45_08_merici_stul.png", "caption": "OBR. 8 — Měřicí stůl flotily, ThinkPad t520, 50 Hz síť a osciloskop XYScope."}
+        {"id": "plate_08", "file": "assets/plate_w45_08_merici_stul.png", "caption": "OBR. 8 — Měřicí stůl flotily, ThinkPad t520, 50 Hz síť a osciloskop XYScope."},
+        {"id": "plate_09", "file": "assets/plate_w45_09_logolili_skici.png", "caption": "OBR. 9 — Vektorové skici a typografické varianty značky Functional Czech z monitoru t520 při sezení s Lili (5. listopadu 12:14)."},
+        {"id": "plate_10", "file": "assets/plate_w45_10_kureci_rizek.png", "caption": "OBR. 10 — Zlatavý kuřecí řízek z litinové pánve (5. listopadu 13:51). Spravedlivá a poctivá odměna za tvorbu vizuální identity FCZ v podkroví."},
+        {"id": "plate_11", "file": "assets/plate_w45_11_obed_stul.png", "caption": "OBR. 11 — Polední stůl s obědem a chvíle klidu po kompilaci a odeslání manuálu identity (5. listopadu 13:54)."},
+        {"id": "plate_12", "file": "assets/plate_w45_12_vecerni_stul_t520.png", "caption": "OBR. 12 — Večerní oltář flotily na Žižkově (5. listopadu 20:04). Křemíková stanice ThinkPad t520, ticho v éteru a synchronizace uzlů."}
     ]
 
     chosen_perex = perex_w45 if week_num == 45 else perex_w44
@@ -996,6 +1078,64 @@ def build_issue(issue_code=None):
                         "Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). "
                         "Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. "
                         "Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] Logo sezení s Lili za kuřecí řízek: Functional Czech (#79ACE4)",
+                    "procedure": (
+                        "V podkroví proběhlo intenzivní sezení s Lili. Značka Functional Czech byla matematicky rekonstruována "
+                        "v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový "
+                        "brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů "
+                        "(vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána "
+                        "poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických smluv."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] Sub-mikrosekundový benchmark jitteru netjitter & jitter-ping",
+                    "procedure": (
+                        "Vyvinut měřicí nástroj 'netjitter' v čistém POSIX C a doplňkový bash skript 'jitter-ping'. "
+                        "Umožňuje sub-mikrosekundové měření jitteru a jednosměrného zpoždění (One-Way Delay) síťových rámců "
+                        "přes hardwarové PTP časové značky. Projekt byl publikován na GitHubu (K0F/netjitter) a zrcadlen po flotile."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] Centrální VPN brána flotily na uzlu boxC (WireGuard + OpenVPN)",
+                    "procedure": (
+                        "Headless uzel boxC zkonfigurován jako centrální VPN hub flotily. Zprovozněn WireGuard (port 22222 UDP, "
+                        "rozsah 10.39.9.0/24) i OpenVPN (port 1194 UDP 10.39.10.0/24 a TCP 10.39.11.0/24). "
+                        "Vygenerovány šifrovací klíče a profily pro všechny uzly (t520, bazina, penguin, android)."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] RTL-SDR odečet měřičů topení na 868.95 MHz (sdr-heat-scanner)",
+                    "procedure": (
+                        "RTL-SDR dongle na t520 byl osvobozen z blokace systémovým démonem rngd (RNGD_OPTS=\"-x rtlsdr\"). "
+                        "Vytvořen autonomní skener '~/bin/sdr-heat-scanner' zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) "
+                        "z poměrových měřičů tepla na radiátorech a ukládající telemetrii do ~/src/observator/data/heat_meters.jsonl."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] otop telemetrický monitor flotily s osciloskopem 50Hz sítě",
+                    "procedure": (
+                        "btop byl přebudován na terminálový monitor flotily 'otop' (src/observator/otop) s integrovaným osciloskopem "
+                        "fázového driftu 50Hz sítě v čistém C a maticí stavů všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' "
+                        "odstranil závislost na Pythonu napříč architekturami x86_64 i aarch64."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] Odpojení routeru ZyXEL & migrace set-top boxu gxbox (192.168.1.107)",
+                    "procedure": (
+                        "Router Zyxel (Danish member) byl po letech věrné služby se ctí odpojen. Multimediální set-top box gxbox "
+                        "(Tesla TE-300) byl přepojen na gigabitový switch Archeru (192.168.1.107). Vytvořeny CLI nástroje 'cast-gxbox' "
+                        "a 'stream-gxbox' s automatickou detekcí DMR pro okamžité UPnP/DLNA streamování."
+                    )
+                },
+                {
+                    "title": "[TÝDEN W45] Hardwarový acpid hook pro t520 (ztlumení ALSA zvuku při zavření víka)",
+                    "procedure": (
+                        "Zrušen pádový S3 spánkový režim při zavření displeje t520 v xfce4-power-manageru a logind.conf. "
+                        "Nasazen přímý acpid skript (/etc/acpi/actions/lid.sh), který při sklopení displeje okamžitě ztlumí "
+                        "všechny ALSA kanály a při otevření je plynule odemkne."
                     )
                 }
             ]

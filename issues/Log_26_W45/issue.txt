@@ -3,7 +3,7 @@
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
-  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.8234 | Illumination: 27.8%
+  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.8722 | Illumination: 15.3%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
@@ -18,23 +18,116 @@ List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná
 
 [PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES]
 
-ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 04. 11. 2026]:
+ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 05. 11. 2026]:
 
 Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
-• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
+• LOGO SEZENÍ S LILI ZA KUŘECÍ ŘÍZEK (FUNCTIONAL CZECH FCZ): V podkroví proběhlo intenzivní logo sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový reprezentativní brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických faktur.
 
-• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
-
-• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).
+• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth), telefon Termux (192.168.1.103) a terénní Chromebook penguin/crostini (192.168.1.105). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
 
 • STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.
 
-• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
+• SUB-MIKROSEKUNDOVÝ BENCHMARK NETJITTER & JITTER-PING: Vyvinut a do ostrého provozu nasazen nízkoúrovňový nástroj 'netjitter' v čistém C a bash skript 'jitter-ping' pro sub-mikrosekundový benchmark síťového jitteru a jednosměrného zpoždění (One-Way Delay) přes PTP rámce. Kód byl publikován jako svobodný repozitář K0F/netjitter na GitHubu a zrcadlen na boxC i home.
+
+• PĚTIBODOVÁ MATICE KVM SYNERGY & DYNAMICKÉ PŘIPOJENÍ: Ukotvena nová fyzická geometrie monitorů na stole: t520 (centrální server / střed), bazina (levý horní monitor), penguin (levý dolní Chromebook), boxC (pravý monitor úložiště) a mobilní telefon Termux pod stolem vlevo. Vyvinut inteligentní spojovač 'synergy-client-connect', který dynamicky testuje aktivní server na rozhraních (Ethernet 192.168.1.100, WiFi 192.168.1.102 i WireGuard 10.39.9.100) a ošetřuje absenci crypto přepínače na Debianu.
+
+• CENTRÁLNÍ VPN BRÁNA NA BOXC (WIREGUARD & OPENVPN): Headless uzel boxC zkonfigurován jako centrální VPN host flotily. Na veřejné bráně 91.139.118.43 byl otevřen WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) s kryptografií ChaCha20-Poly1305 a OpenVPN (port 1194 UDP 10.39.10.0/24 i nouzový TCP fallback 10.39.11.0/24). Vygenerovány certifikáty a profily pro všechny členy flotily.
+
+• OTOP TELEMETRICKÝ MONITOR S OSCILOSKOPEM 50 HZ V PURE C: Monitorovací nástroj btop byl forknut na 'otop' v src/observator/otop. Přímo do vykreslovací smyčky terminálu byl integrován živý osciloskop fázového driftu 50Hz elektrické sítě (49.970–50.030 Hz) a telemetrická matice všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' plně nahradil předchozí Python skript.
+
+• RTL-SDR ODEČET MĚŘIČŮ TOPENÍ NA 868.95 MHz: RTL-SDR USB dongle na t520 byl osvobozen z blokování systémovým démonem rngd. Vytvořen autonomní skener 'sdr-heat-scanner' nepřetržitě zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla a ukládající telemetrii do lokálního JSONL archivu ~/src/observator/data/heat_meters.jsonl.
+
+• ODPOJENÍ DÁNSKÉHO VETERÁNA (ZYXEL) & INTEGRACE STB GXBOX: Starý router Zyxel (Danish member) byl po letech neúnavného routování, tichého blikání diod a poctivé služby definitivně odpojen s plnými poctami flotily. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch (192.168.1.107) a vytvořeny nástroje 'cast-gxbox' a 'stream-gxbox' pro okamžité UPnP/DLNA streamování.
+
+• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
+
+• ZÁLOHA 64GB USB DISKU MIREK NA 1TB SEAGATE BAZINY: Z externího disku Mirek (NTFS, 45 GB multimédií a archivu) byla zahájena a zajištěna kompletní bezeztrátová záloha po lokální gigabitové síti na 1TB plotnové úložiště baziny (/mnt/seagate/MIREK_64GB_backup_20261105/).
+
+• ACPI HARDWAROVÝ HOOK PRO T520 (ZTLUMENÍ ZVUKU PŘI ZAVŘENÍ VÍKA): Vyřešena stabilita t520: zakázán pádový S3 spánkový režim při zavření víka displeje a nasazen přímý acpid hardware hook, který při sklopení displeje okamžitě ztlumí všechny ALSA audio kanály a při otevření je plynule odemkne.
 
 • TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.
 
+• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
+
 • VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.
+
+----------------------------------------------------------------------
+DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45):
+----------------------------------------------------------------------
+• 2026-11-02 [1 záznamů z terénu]:
+  - [15:22] Inicializováno repo ~/src, zaznamenány stavy/kontexty (.agents, actors.md, stavy.md) a pushnuto do boxC:repos/src.git
+• 2026-11-03 [15 záznamů z terénu]:
+  - [09:30] Techné budíček: zazněl analogový zvon Western Electric 500 z ~/phone-Alarms, fleet probuzena do úterního rytmu (komunální svoz odpadu v ulicích, 50Hz grid drží kmitočet)
+  - [09:50] Stav po řádění veliké okurky z Číny (Xiaomi 22101316G): Syncthing mesh natlačil do boxC:/mnt/kof17 DCIM a data až po okraj — disk visí na pouhých 15.8 MB (100% plno, 870 GB ze 916 GB), zatímco bazina dýchá na /mnt/ssd s 609 GB a t520 drží 179 GB
+  - [09:55] Inventura a zřetězení všech inicializovaných .agents souborů flotily pod sebou v ~/src/AGENTS.md (Techné doktrína, samizdatový kompas, manifest a rubriky) a inicializace zrcadleného repozitáře agents.git na boxC i home
+  - [09:53] AGENTS manifest sestaven v ~/src/AGENTS.md a zrcadlen repos/agents.git na boxC i home
+  - [10:57] Vyčištěno 143 duplicit a incomplete souborů v hudbě (+2.0 GB na boxC:/mnt/kof17)
+  - [12:25] Vyřešena rekonstrukce kalendáře ze záloh z Dellu (OKsoftware Svátky a výročí 2006). Zrekonstruován formát Borland Delphi streamu (.imp), napsán převodník ~/bin/imp2ics a exportovány .ics soubory pro Google Calendar i Wine launcher ~/bin/vyroci
+  - [12:46] Nakonfigurována navigace AWSD (<Alt>w/a/s/d) pro 4 terminály v Terminatoru (~/bin/term4), nainstalován a aktivován devilspie na celé flotile (t520, bazina, boxC) a uložen detailní snapshot všech otevřených session a logů do dnes.
+  - [13:48] Restrukturalizován ~/src/.agents z chybného souboru na čistý adresář, vytvořena operační vrstva actors.sh a commands.log, rozšířen actors.md o propojení na flotilu a uložen roční cíl 2027 CIL_2027_JIHLAVA_DH.md.
+  - [13:56] Průzkum eldar.cz: přidán do konspiscény v now a zaznamenán kontext (archiv Jitro kouzelníků, megality, Blažek, YaCy)
+  - [17:08] Konzdat Log_26_W45: nasazeny permalinky, závěrečný perex, hlasy autorů ze spekulativních prostředí městské vesnice na http://pešek.com/konzdat
+  - [19:37] Nasazen autonomní OSC recorder na bazina (/mnt/ssd/recordings/osc) pro Android Sensors2OSC (porty 9000, 8000, 57120, automatické datované CSV relace)
+  - [20:06] Konfigurace a reboot baziny: 8GB RAM disk exportován přes NBD jako prioritní síťový swap pro t520 (řešení swappiness), záložní cíl /mnt/ssd/kof17_backup připraven
+  - [20:17] Sepsán a publikován kompletní manuál posledních nástrojů flotily do dnes/README_COMMANDS.md (nbd-swap, backup-kof17, osc-recorder, synergy-fleet, term4)
+  - [20:30] Stabilní setup flotily uložen do src/.agents a synchronizován na celou flotilu (t520, bazina, boxC, home na commitu 108348f)
+  - [23:28] Configured zram0 (zstd, 7.6GB, prio 100) and tuned vm.swappiness=100, vm.dirty_ratio=10 on t520 to eliminate mechanical HDD swap stalls
+• 2026-11-04 [13 záznamů z terénu]:
+  - [06:53] Sestavena 24h svodka flotily, ulozena do ~/src/SVODKA_24H_2026-11-04.md a pushnuta do boxC:repos/src.git
+  - [07:58] Publikovany recepty: KamilaRecepty.pdf (67 MB) nahrano na boxC do /var/www/html/kamila/, dostupne na https://kamila.pešek.com/KamilaRecepty.pdf
+  - [08:16] Opraveno poradi stran v KamilaRecepty.pdf (otoceno z 92..1 na 1..92 bezeztratove pres qpdf), nahrano na boxC: https://kamila.pešek.com/KamilaRecepty.pdf
+  - [11:22] Archer LAN migrace: t520 (192.168.1.100), boxC (192.168.1.101), NFS /mnt/data, Synergy KVM a webove sluzby (pešek.com) plne prepojeny a funkcni
+  - [12:05] Dokoncena migrace site na TP-Link 192.168.1.0/24: zprovozneny NFS mounty (/mnt/data, /mnt/ssd, /mnt/seagate), Synergy KVM a NBD 8GB ramdisk swap z baziny
+  - [12:27] Zprovoznen IEEE 1588 PTP Grandmaster na t520 (/dev/ptp0 Intel 82579LM + linuxptp ptp4l/phc2sys) - odchylka HW hodin site 6 nanosekund
+  - [12:58] Refaktoring a nasazení Konzdatu Log_26_W45: redukce na faktický perex z dnes, týdenní konfigurace flotily (W44/W45), Kamiliny recepty a Klášter Karla Brzobohatého
+  - [14:48] Export zrekonstruovaného kalendáře (Svátky a výročí 2006) do RFC 5545 iCalendar (.ics) a Google CSV (.csv), nasazeno na https://pešek.com/konzdat/kalendar/
+  - [16:36] Vyvinut a nasazen nástroj netjitter (čisté C) a jitter-ping (bash) pro sub-mikrosekundový benchmark jitteru a One-Way Delay přes PTP flotilu
+  - [19:30] Inicializován a zrcadlen samostatný repozitář netjitter.git na boxC i home obsahující C benchmark netjitter, bash skript jitter-ping, Makefile a dokumentaci
+  - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)
+  - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj ~/bin/phone-timesync
+  - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher)
+• 2026-11-05 [40 záznamů z terénu]:
+  - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)
+  - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)
+  - [08:43] Sestavena a publikována 24h svodka flotily (~/src/SVODKA_24H_2026-11-04.md), pushnuto do boxC:repos/src.git
+  - [10:07] fork btop to otop with live 50Hz grid drift oscilloscope and fleet telemetry matrix in src/observator/otop
+  - [11:02] LogoLili: Traced both FCZ raster logos to clean SVG and created parametric Processing deconstruction sketch
+  - [11:48] LogoLili: Reconstructed pure mathematical vector SVGs (Czech flag blue/red, #FAF6EE bg), compiled 6-page color & B&W brand manuals (PDF), and synchronized to boxC:/var/www/html/LogoLili/
+  - [12:07] LogoLili: Exported 104x82px header logo variants and dispatched email package with manuals to krystof.pesek@gmail.com
+  - [12:41] Identified and synchronized sonoro1234/DWGReverb in src/sc/utils/DWGReverb; built DWGReverb.so with C++17 against SC 3.14
+  - [12:58] LogoLili: Regenerated all vector SVGs, 104x82px web PNGs, and 6-page XeLaTeX manuals with lowercase 'functional czech' typography from remake.svg (#11457E / #D7141A / #FAF6EE). Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed package to krystof.pesek@gmail.com.
+  - [13:12] Synchronized Evolution account, sources, databases, keyrings, and dconf settings across fleet (bazina, boxC); created ~/bin/sync-evolution
+  - [13:28] LogoLili: Updated brand blue to #79ACE4 across all SVG assets, 104x82px PNGs, Go server, Processing sketch, and 6-page XeLaTeX manuals. Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed to krystof.pesek@gmail.com.
+  - [13:44] LogoLili: Embodied psychological safety and airy design philosophy for overworked learners (#79ACE4 & #BD6656 on #FAF6EE). Created dedicated printable A4 study worksheet (fcz_poznamkovy_list_a4.pdf) with dot-grid and freedom margin. Pushed to boxC and emailed to krystof.pesek@gmail.com.
+  - [13:52] LogoLili: Generated high-resolution brand palette PNG (2400x1350px, fcz_palette.png) showing complete color harmony, exact codes (HEX/RGB/CMYK/Pantone), and pedagogical philosophy. Pushed to boxC and emailed to krystof.pesek@gmail.com.
+  - [14:49] Installed and verified Odin programming language across entire fleet (t520, bazina, boxC); completed full KDE Plasma environment installation on bazina; fixed Evolution Google OAuth2 account credentials across fleet
+  - [16:42] Fleet Beacon & Otop: added penguin (Chromebook) as 4th node; configured NTP bootstrap and remote telemetry targets
+  - [16:54] Bootstrap & Techne: added zsh and /bin/zsh symlink into penguin.sh; made techne seamlessly fall back to af on remote nodes
+  - [17:04] Otop Deployment: compiled x86_64 otop on bazina with 4-node fleet matrix; deployed binary to web root and updated ~/bin/otop launcher
+  - [17:08] Android (phone-termux) logged into fleet: Syncthing online via 89.24.56.152, SSH/af unified session active on boxC
+  - [17:16] Observator Otop & Fleet Beacon: added 5-node support (t520, bazina, boxC, penguin, phone); established HTTP telemetry bridge for Staroměstská field nodes
+  - [17:20] OpenVPN server deployed on boxC as fallback to WireGuard (dual UDP/TCP 1194 channels, persistent iptables NAT/forwarding, client profiles in ~/openvpn and ~/Sync/openvpn)
+  - [18:01] Penguin (Chromebook field node) offline: vypnutí kvůli vybité baterii (poslední telemetrický beacon v 18:00:12 CET)
+  - [18:03] feat(bin): multi-architecture separation arch/{x86_64,aarch64,armv6l,i386} with bin-env PATH loader and arch-dispatcher
+  - [19:26] Investigated t520 downtime: isolated hard freeze during S3 resume at 15:00:13 CET triggered by lid close/open suspend; verified t520 recovered at 18:59:15 with active Synergy server
+  - [19:38] Configured t520 power and audio behavior: disabled S3 suspend on lid close in xfce4-power-manager and logind; deployed acpid hardware hook to mute all ALSA outputs on lid close and unmute on open
+  - [20:06] Redirected af unified session to bazina (Debian/Ryzen/RX 5700 XT) with automatic -c (continue previous session); synced antigravity state, conversations, and ~/bin across fleet
+  - [20:13] Fleet alignment: made bazina default session for af; assigned unique identifier and architecture sign across all nodes (boxC, bazina, t520, android, penguin) in bin-env and fleet-id; fully synchronized ~/bin git parity across all active nodes
+  - [20:27] Zpracována a do deníku integrována svodka dokumentů (blank.pdf): SOC L1 T-Mobile požadavky, gamedev/creative tech příležitosti (C/SC/Processing pro FAMU/AVU), retro triáda a FCZ paleta (#79ACE4), 4-monitorová geometrie Synergy KVM
+  - [20:33] Skipped penguin Chromebook partition resizing for now; fleet cluster operating smoothly with bazina, t520, boxC, and android fully synchronized
+  - [20:35] Fleet naming update: adopted crostini as canonical node identifier for Chromebook ([crostini:x86_64]); deployed provision-crostini and synced c55b114 across fleet
+  - [20:51] Synergy KVM: zprovozněna dynamická multi-interface detekce (WiFi/Ethernet/VPN) pro celou flotilu; bazina a boxC aktivně připojeni k t520; opraveny screen linky s penguinem
+  - [20:52] Aktualizován otop pro registraci všech 5 uzlů flotily (t520, bazina, boxC, penguin, phone) s dynamickou lokální telemetrií, rozšířeným beaconem a nasazením binárky
+  - [21:05] boxC VPN Host: zprovozněn centrální WireGuard (10.39.9.0/24) i OpenVPN (10.39.10.0 UDP / 10.39.11.0 TCP); vygenerovány klíče, certifikáty a profily pro všechny členy flotily (t520, bazina, penguin, android)
+  - [21:10] Installed uniform Go 1.27.1 across fleet Linux nodes (boxC, bazina, t520)
+  - [21:10] Adopted native C beacon dispatcher with Bash fallback in ~/bin/fleet-beacon, eliminating Python dependency across all nodes
+  - [21:10] Updated otop sources to adopt crostini node naming and architecture signature badges; rebuilt and deployed arch/x86_64/otop
+  - [21:17] SDR odečet topení: uvolněn RTL-SDR dongle z rngd zámku; nasazen nástroj ~/bin/sdr-heat-scanner pro 868.95 MHz Wireless M-Bus odečet indikátorů topení do ~/src/observator/data/heat_meters.jsonl
+  - [21:28] Synergy KVM ověření: restart a znovupřipojení ověřeno, t520, bazina i boxC aktivní a spojení ESTAB; penguin integrován do synergy-fleet
+  - [21:38] TESLA set-top box: t520 propojeno se Zyxel WiFi (10.0.0.1/24), ověřena dostupnost TESLA TE-300 (10.0.0.11); streamování připraveno přes ~/bin/cast-tesla (UPnP/DLNA)
+  - [23:07] gxbox připojena do flotily: Zyxel definitivně odpojen, gxbox nalezena na 192.168.1.107; vytvořeny CLI nástroje ~/bin/cast-gxbox a ~/bin/stream-gxbox s automatickou detekcí DMR
+  - [23:07] Čest veteránovi: ZyXEL (Danish member) po letech neúnavného routování, tichého blikání diod a spolehlivé služby definitivně odpojen s plnými poctami flotily.
 
 ------------------------------------------------------------------------------
 
@@ -77,6 +170,27 @@ Detailní technická inventura změn, kernelu, sítí, mountů a časových stan
 
 >> [TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520
    Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.
+
+>> [TÝDEN W45] Logo sezení s Lili za kuřecí řízek: Functional Czech (#79ACE4)
+   V podkroví proběhlo intenzivní sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických smluv.
+
+>> [TÝDEN W45] Sub-mikrosekundový benchmark jitteru netjitter & jitter-ping
+   Vyvinut měřicí nástroj 'netjitter' v čistém POSIX C a doplňkový bash skript 'jitter-ping'. Umožňuje sub-mikrosekundové měření jitteru a jednosměrného zpoždění (One-Way Delay) síťových rámců přes hardwarové PTP časové značky. Projekt byl publikován na GitHubu (K0F/netjitter) a zrcadlen po flotile.
+
+>> [TÝDEN W45] Centrální VPN brána flotily na uzlu boxC (WireGuard + OpenVPN)
+   Headless uzel boxC zkonfigurován jako centrální VPN hub flotily. Zprovozněn WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) i OpenVPN (port 1194 UDP 10.39.10.0/24 a TCP 10.39.11.0/24). Vygenerovány šifrovací klíče a profily pro všechny uzly (t520, bazina, penguin, android).
+
+>> [TÝDEN W45] RTL-SDR odečet měřičů topení na 868.95 MHz (sdr-heat-scanner)
+   RTL-SDR dongle na t520 byl osvobozen z blokace systémovým démonem rngd (RNGD_OPTS="-x rtlsdr"). Vytvořen autonomní skener '~/bin/sdr-heat-scanner' zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla na radiátorech a ukládající telemetrii do ~/src/observator/data/heat_meters.jsonl.
+
+>> [TÝDEN W45] otop telemetrický monitor flotily s osciloskopem 50Hz sítě
+   btop byl přebudován na terminálový monitor flotily 'otop' (src/observator/otop) s integrovaným osciloskopem fázového driftu 50Hz sítě v čistém C a maticí stavů všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' odstranil závislost na Pythonu napříč architekturami x86_64 i aarch64.
+
+>> [TÝDEN W45] Odpojení routeru ZyXEL & migrace set-top boxu gxbox (192.168.1.107)
+   Router Zyxel (Danish member) byl po letech věrné služby se ctí odpojen. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch Archeru (192.168.1.107). Vytvořeny CLI nástroje 'cast-gxbox' a 'stream-gxbox' s automatickou detekcí DMR pro okamžité UPnP/DLNA streamování.
+
+>> [TÝDEN W45] Hardwarový acpid hook pro t520 (ztlumení ALSA zvuku při zavření víka)
+   Zrušen pádový S3 spánkový režim při zavření displeje t520 v xfce4-power-manageru a logind.conf. Nasazen přímý acpid skript (/etc/acpi/actions/lid.sh), který při sklopení displeje okamžitě ztlumí všechny ALSA kanály a při otevření je plynule odemkne.
 
 ------------------------------------------------------------------------------
 
@@ -401,6 +515,27 @@ Detailní technická inventura změn, kernelu, sítí, mountů a časových stan
 >> [12] [TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520
    Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.
 
+>> [13] [TÝDEN W45] Logo sezení s Lili za kuřecí řízek: Functional Czech (#79ACE4)
+   V podkroví proběhlo intenzivní sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických smluv.
+
+>> [14] [TÝDEN W45] Sub-mikrosekundový benchmark jitteru netjitter & jitter-ping
+   Vyvinut měřicí nástroj 'netjitter' v čistém POSIX C a doplňkový bash skript 'jitter-ping'. Umožňuje sub-mikrosekundové měření jitteru a jednosměrného zpoždění (One-Way Delay) síťových rámců přes hardwarové PTP časové značky. Projekt byl publikován na GitHubu (K0F/netjitter) a zrcadlen po flotile.
+
+>> [15] [TÝDEN W45] Centrální VPN brána flotily na uzlu boxC (WireGuard + OpenVPN)
+   Headless uzel boxC zkonfigurován jako centrální VPN hub flotily. Zprovozněn WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) i OpenVPN (port 1194 UDP 10.39.10.0/24 a TCP 10.39.11.0/24). Vygenerovány šifrovací klíče a profily pro všechny uzly (t520, bazina, penguin, android).
+
+>> [16] [TÝDEN W45] RTL-SDR odečet měřičů topení na 868.95 MHz (sdr-heat-scanner)
+   RTL-SDR dongle na t520 byl osvobozen z blokace systémovým démonem rngd (RNGD_OPTS="-x rtlsdr"). Vytvořen autonomní skener '~/bin/sdr-heat-scanner' zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla na radiátorech a ukládající telemetrii do ~/src/observator/data/heat_meters.jsonl.
+
+>> [17] [TÝDEN W45] otop telemetrický monitor flotily s osciloskopem 50Hz sítě
+   btop byl přebudován na terminálový monitor flotily 'otop' (src/observator/otop) s integrovaným osciloskopem fázového driftu 50Hz sítě v čistém C a maticí stavů všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' odstranil závislost na Pythonu napříč architekturami x86_64 i aarch64.
+
+>> [18] [TÝDEN W45] Odpojení routeru ZyXEL & migrace set-top boxu gxbox (192.168.1.107)
+   Router Zyxel (Danish member) byl po letech věrné služby se ctí odpojen. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch Archeru (192.168.1.107). Vytvořeny CLI nástroje 'cast-gxbox' a 'stream-gxbox' s automatickou detekcí DMR pro okamžité UPnP/DLNA streamování.
+
+>> [19] [TÝDEN W45] Hardwarový acpid hook pro t520 (ztlumení ALSA zvuku při zavření víka)
+   Zrušen pádový S3 spánkový režim při zavření displeje t520 v xfce4-power-manageru a logind.conf. Nasazen přímý acpid skript (/etc/acpi/actions/lid.sh), který při sklopení displeje okamžitě ztlumí všechny ALSA kanály a při otevření je plynule odemkne.
+
 ------------------------------------------------------------------------------
 
 [XV.D.2. KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE]
@@ -549,25 +684,135 @@ Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chod
 Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.
 ------------------------------------------------------------------------------
 
+[REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV]
+
+Nezcenzurované vzkazy, pozdravy z pavlačí a dopisy přátel
+
+>> [2026-11-04 18:22] Jarda z pavlače // Žižkov, Seifertova
+   "Ten tisk na Brotheru je parádní, četl jsem to u piva v Nádražce. Konečně noviny bez vyskakovacích reklam a korporátního slizu."
+
+>> [2026-11-05 14:10] Lili // Podkrovní ateliér
+   "Díky za skvělé logo pro Functional Czech! Vzdušná modrá #79ACE4 sedí přesně a řízek byl zasloužený :)"
+
+>> [2026-11-05 21:45] Franta Radioman // Vítkovský svah
+   "Měřič topení na 868.95 MHz jsem naladil taky. Krásný čistý signál, žádné cloudové nesmysly."
+
+Vzkaz lze poslat na: http://pešek.com/konzdat/#reakce (Web 1.0 captcha 3+4)
+
+------------------------------------------------------------------------------
+
 [ZÁVĚREČNÝ PEREX: SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ]
 
-ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 04. 11. 2026]:
+ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 05. 11. 2026]:
 
 Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
-• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth) a telefon Termux (192.168.1.103). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
+• LOGO SEZENÍ S LILI ZA KUŘECÍ ŘÍZEK (FUNCTIONAL CZECH FCZ): V podkroví proběhlo intenzivní logo sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový reprezentativní brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických faktur.
 
-• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na stanici t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
-
-• OBNOVA AUTOMOUNTŮ NFS ÚLOŽIŠŤ A KVM SYNERGY: Opraveny exporty na bazině (/etc/exports) a fstab napříč flotilou. Disky /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB archiv z baziny) bezchybně a okamžitě čtou. Synergy KVM server na t520 plynule ovládá myš a klávesnici pro bazinu (obrazovka vlevo) i boxC (obrazovka vpravo).
+• VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth), telefon Termux (192.168.1.103) a terénní Chromebook penguin/crostini (192.168.1.105). Aktualizovány SSH konfigurace (~/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.
 
 • STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) — hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.
 
-• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
+• SUB-MIKROSEKUNDOVÝ BENCHMARK NETJITTER & JITTER-PING: Vyvinut a do ostrého provozu nasazen nízkoúrovňový nástroj 'netjitter' v čistém C a bash skript 'jitter-ping' pro sub-mikrosekundový benchmark síťového jitteru a jednosměrného zpoždění (One-Way Delay) přes PTP rámce. Kód byl publikován jako svobodný repozitář K0F/netjitter na GitHubu a zrcadlen na boxC i home.
+
+• PĚTIBODOVÁ MATICE KVM SYNERGY & DYNAMICKÉ PŘIPOJENÍ: Ukotvena nová fyzická geometrie monitorů na stole: t520 (centrální server / střed), bazina (levý horní monitor), penguin (levý dolní Chromebook), boxC (pravý monitor úložiště) a mobilní telefon Termux pod stolem vlevo. Vyvinut inteligentní spojovač 'synergy-client-connect', který dynamicky testuje aktivní server na rozhraních (Ethernet 192.168.1.100, WiFi 192.168.1.102 i WireGuard 10.39.9.100) a ošetřuje absenci crypto přepínače na Debianu.
+
+• CENTRÁLNÍ VPN BRÁNA NA BOXC (WIREGUARD & OPENVPN): Headless uzel boxC zkonfigurován jako centrální VPN host flotily. Na veřejné bráně 91.139.118.43 byl otevřen WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) s kryptografií ChaCha20-Poly1305 a OpenVPN (port 1194 UDP 10.39.10.0/24 i nouzový TCP fallback 10.39.11.0/24). Vygenerovány certifikáty a profily pro všechny členy flotily.
+
+• OTOP TELEMETRICKÝ MONITOR S OSCILOSKOPEM 50 HZ V PURE C: Monitorovací nástroj btop byl forknut na 'otop' v src/observator/otop. Přímo do vykreslovací smyčky terminálu byl integrován živý osciloskop fázového driftu 50Hz elektrické sítě (49.970–50.030 Hz) a telemetrická matice všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' plně nahradil předchozí Python skript.
+
+• RTL-SDR ODEČET MĚŘIČŮ TOPENÍ NA 868.95 MHz: RTL-SDR USB dongle na t520 byl osvobozen z blokování systémovým démonem rngd. Vytvořen autonomní skener 'sdr-heat-scanner' nepřetržitě zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla a ukládající telemetrii do lokálního JSONL archivu ~/src/observator/data/heat_meters.jsonl.
+
+• ODPOJENÍ DÁNSKÉHO VETERÁNA (ZYXEL) & INTEGRACE STB GXBOX: Starý router Zyxel (Danish member) byl po letech neúnavného routování, tichého blikání diod a poctivé služby definitivně odpojen s plnými poctami flotily. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch (192.168.1.107) a vytvořeny nástroje 'cast-gxbox' a 'stream-gxbox' pro okamžité UPnP/DLNA streamování.
+
+• NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován přes nbd-server (port 10809). Na t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).
+
+• ZÁLOHA 64GB USB DISKU MIREK NA 1TB SEAGATE BAZINY: Z externího disku Mirek (NTFS, 45 GB multimédií a archivu) byla zahájena a zajištěna kompletní bezeztrátová záloha po lokální gigabitové síti na 1TB plotnové úložiště baziny (/mnt/seagate/MIREK_64GB_backup_20261105/).
+
+• ACPI HARDWAROVÝ HOOK PRO T520 (ZTLUMENÍ ZVUKU PŘI ZAVŘENÍ VÍKA): Vyřešena stabilita t520: zakázán pádový S3 spánkový režim při zavření víka displeje a nasazen přímý acpid hardware hook, který při sklopení displeje okamžitě ztlumí všechny ALSA audio kanály a při otevření je plynule odemkne.
 
 • TERMINÁTOR 4-GRID WASD & DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.
 
+• ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.
+
 • VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.
+
+----------------------------------------------------------------------
+DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45):
+----------------------------------------------------------------------
+• 2026-11-02 [1 záznamů z terénu]:
+  - [15:22] Inicializováno repo ~/src, zaznamenány stavy/kontexty (.agents, actors.md, stavy.md) a pushnuto do boxC:repos/src.git
+• 2026-11-03 [15 záznamů z terénu]:
+  - [09:30] Techné budíček: zazněl analogový zvon Western Electric 500 z ~/phone-Alarms, fleet probuzena do úterního rytmu (komunální svoz odpadu v ulicích, 50Hz grid drží kmitočet)
+  - [09:50] Stav po řádění veliké okurky z Číny (Xiaomi 22101316G): Syncthing mesh natlačil do boxC:/mnt/kof17 DCIM a data až po okraj — disk visí na pouhých 15.8 MB (100% plno, 870 GB ze 916 GB), zatímco bazina dýchá na /mnt/ssd s 609 GB a t520 drží 179 GB
+  - [09:55] Inventura a zřetězení všech inicializovaných .agents souborů flotily pod sebou v ~/src/AGENTS.md (Techné doktrína, samizdatový kompas, manifest a rubriky) a inicializace zrcadleného repozitáře agents.git na boxC i home
+  - [09:53] AGENTS manifest sestaven v ~/src/AGENTS.md a zrcadlen repos/agents.git na boxC i home
+  - [10:57] Vyčištěno 143 duplicit a incomplete souborů v hudbě (+2.0 GB na boxC:/mnt/kof17)
+  - [12:25] Vyřešena rekonstrukce kalendáře ze záloh z Dellu (OKsoftware Svátky a výročí 2006). Zrekonstruován formát Borland Delphi streamu (.imp), napsán převodník ~/bin/imp2ics a exportovány .ics soubory pro Google Calendar i Wine launcher ~/bin/vyroci
+  - [12:46] Nakonfigurována navigace AWSD (<Alt>w/a/s/d) pro 4 terminály v Terminatoru (~/bin/term4), nainstalován a aktivován devilspie na celé flotile (t520, bazina, boxC) a uložen detailní snapshot všech otevřených session a logů do dnes.
+  - [13:48] Restrukturalizován ~/src/.agents z chybného souboru na čistý adresář, vytvořena operační vrstva actors.sh a commands.log, rozšířen actors.md o propojení na flotilu a uložen roční cíl 2027 CIL_2027_JIHLAVA_DH.md.
+  - [13:56] Průzkum eldar.cz: přidán do konspiscény v now a zaznamenán kontext (archiv Jitro kouzelníků, megality, Blažek, YaCy)
+  - [17:08] Konzdat Log_26_W45: nasazeny permalinky, závěrečný perex, hlasy autorů ze spekulativních prostředí městské vesnice na http://pešek.com/konzdat
+  - [19:37] Nasazen autonomní OSC recorder na bazina (/mnt/ssd/recordings/osc) pro Android Sensors2OSC (porty 9000, 8000, 57120, automatické datované CSV relace)
+  - [20:06] Konfigurace a reboot baziny: 8GB RAM disk exportován přes NBD jako prioritní síťový swap pro t520 (řešení swappiness), záložní cíl /mnt/ssd/kof17_backup připraven
+  - [20:17] Sepsán a publikován kompletní manuál posledních nástrojů flotily do dnes/README_COMMANDS.md (nbd-swap, backup-kof17, osc-recorder, synergy-fleet, term4)
+  - [20:30] Stabilní setup flotily uložen do src/.agents a synchronizován na celou flotilu (t520, bazina, boxC, home na commitu 108348f)
+  - [23:28] Configured zram0 (zstd, 7.6GB, prio 100) and tuned vm.swappiness=100, vm.dirty_ratio=10 on t520 to eliminate mechanical HDD swap stalls
+• 2026-11-04 [13 záznamů z terénu]:
+  - [06:53] Sestavena 24h svodka flotily, ulozena do ~/src/SVODKA_24H_2026-11-04.md a pushnuta do boxC:repos/src.git
+  - [07:58] Publikovany recepty: KamilaRecepty.pdf (67 MB) nahrano na boxC do /var/www/html/kamila/, dostupne na https://kamila.pešek.com/KamilaRecepty.pdf
+  - [08:16] Opraveno poradi stran v KamilaRecepty.pdf (otoceno z 92..1 na 1..92 bezeztratove pres qpdf), nahrano na boxC: https://kamila.pešek.com/KamilaRecepty.pdf
+  - [11:22] Archer LAN migrace: t520 (192.168.1.100), boxC (192.168.1.101), NFS /mnt/data, Synergy KVM a webove sluzby (pešek.com) plne prepojeny a funkcni
+  - [12:05] Dokoncena migrace site na TP-Link 192.168.1.0/24: zprovozneny NFS mounty (/mnt/data, /mnt/ssd, /mnt/seagate), Synergy KVM a NBD 8GB ramdisk swap z baziny
+  - [12:27] Zprovoznen IEEE 1588 PTP Grandmaster na t520 (/dev/ptp0 Intel 82579LM + linuxptp ptp4l/phc2sys) - odchylka HW hodin site 6 nanosekund
+  - [12:58] Refaktoring a nasazení Konzdatu Log_26_W45: redukce na faktický perex z dnes, týdenní konfigurace flotily (W44/W45), Kamiliny recepty a Klášter Karla Brzobohatého
+  - [14:48] Export zrekonstruovaného kalendáře (Svátky a výročí 2006) do RFC 5545 iCalendar (.ics) a Google CSV (.csv), nasazeno na https://pešek.com/konzdat/kalendar/
+  - [16:36] Vyvinut a nasazen nástroj netjitter (čisté C) a jitter-ping (bash) pro sub-mikrosekundový benchmark jitteru a One-Way Delay přes PTP flotilu
+  - [19:30] Inicializován a zrcadlen samostatný repozitář netjitter.git na boxC i home obsahující C benchmark netjitter, bash skript jitter-ping, Makefile a dokumentaci
+  - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)
+  - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj ~/bin/phone-timesync
+  - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher)
+• 2026-11-05 [40 záznamů z terénu]:
+  - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)
+  - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)
+  - [08:43] Sestavena a publikována 24h svodka flotily (~/src/SVODKA_24H_2026-11-04.md), pushnuto do boxC:repos/src.git
+  - [10:07] fork btop to otop with live 50Hz grid drift oscilloscope and fleet telemetry matrix in src/observator/otop
+  - [11:02] LogoLili: Traced both FCZ raster logos to clean SVG and created parametric Processing deconstruction sketch
+  - [11:48] LogoLili: Reconstructed pure mathematical vector SVGs (Czech flag blue/red, #FAF6EE bg), compiled 6-page color & B&W brand manuals (PDF), and synchronized to boxC:/var/www/html/LogoLili/
+  - [12:07] LogoLili: Exported 104x82px header logo variants and dispatched email package with manuals to krystof.pesek@gmail.com
+  - [12:41] Identified and synchronized sonoro1234/DWGReverb in src/sc/utils/DWGReverb; built DWGReverb.so with C++17 against SC 3.14
+  - [12:58] LogoLili: Regenerated all vector SVGs, 104x82px web PNGs, and 6-page XeLaTeX manuals with lowercase 'functional czech' typography from remake.svg (#11457E / #D7141A / #FAF6EE). Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed package to krystof.pesek@gmail.com.
+  - [13:12] Synchronized Evolution account, sources, databases, keyrings, and dconf settings across fleet (bazina, boxC); created ~/bin/sync-evolution
+  - [13:28] LogoLili: Updated brand blue to #79ACE4 across all SVG assets, 104x82px PNGs, Go server, Processing sketch, and 6-page XeLaTeX manuals. Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed to krystof.pesek@gmail.com.
+  - [13:44] LogoLili: Embodied psychological safety and airy design philosophy for overworked learners (#79ACE4 & #BD6656 on #FAF6EE). Created dedicated printable A4 study worksheet (fcz_poznamkovy_list_a4.pdf) with dot-grid and freedom margin. Pushed to boxC and emailed to krystof.pesek@gmail.com.
+  - [13:52] LogoLili: Generated high-resolution brand palette PNG (2400x1350px, fcz_palette.png) showing complete color harmony, exact codes (HEX/RGB/CMYK/Pantone), and pedagogical philosophy. Pushed to boxC and emailed to krystof.pesek@gmail.com.
+  - [14:49] Installed and verified Odin programming language across entire fleet (t520, bazina, boxC); completed full KDE Plasma environment installation on bazina; fixed Evolution Google OAuth2 account credentials across fleet
+  - [16:42] Fleet Beacon & Otop: added penguin (Chromebook) as 4th node; configured NTP bootstrap and remote telemetry targets
+  - [16:54] Bootstrap & Techne: added zsh and /bin/zsh symlink into penguin.sh; made techne seamlessly fall back to af on remote nodes
+  - [17:04] Otop Deployment: compiled x86_64 otop on bazina with 4-node fleet matrix; deployed binary to web root and updated ~/bin/otop launcher
+  - [17:08] Android (phone-termux) logged into fleet: Syncthing online via 89.24.56.152, SSH/af unified session active on boxC
+  - [17:16] Observator Otop & Fleet Beacon: added 5-node support (t520, bazina, boxC, penguin, phone); established HTTP telemetry bridge for Staroměstská field nodes
+  - [17:20] OpenVPN server deployed on boxC as fallback to WireGuard (dual UDP/TCP 1194 channels, persistent iptables NAT/forwarding, client profiles in ~/openvpn and ~/Sync/openvpn)
+  - [18:01] Penguin (Chromebook field node) offline: vypnutí kvůli vybité baterii (poslední telemetrický beacon v 18:00:12 CET)
+  - [18:03] feat(bin): multi-architecture separation arch/{x86_64,aarch64,armv6l,i386} with bin-env PATH loader and arch-dispatcher
+  - [19:26] Investigated t520 downtime: isolated hard freeze during S3 resume at 15:00:13 CET triggered by lid close/open suspend; verified t520 recovered at 18:59:15 with active Synergy server
+  - [19:38] Configured t520 power and audio behavior: disabled S3 suspend on lid close in xfce4-power-manager and logind; deployed acpid hardware hook to mute all ALSA outputs on lid close and unmute on open
+  - [20:06] Redirected af unified session to bazina (Debian/Ryzen/RX 5700 XT) with automatic -c (continue previous session); synced antigravity state, conversations, and ~/bin across fleet
+  - [20:13] Fleet alignment: made bazina default session for af; assigned unique identifier and architecture sign across all nodes (boxC, bazina, t520, android, penguin) in bin-env and fleet-id; fully synchronized ~/bin git parity across all active nodes
+  - [20:27] Zpracována a do deníku integrována svodka dokumentů (blank.pdf): SOC L1 T-Mobile požadavky, gamedev/creative tech příležitosti (C/SC/Processing pro FAMU/AVU), retro triáda a FCZ paleta (#79ACE4), 4-monitorová geometrie Synergy KVM
+  - [20:33] Skipped penguin Chromebook partition resizing for now; fleet cluster operating smoothly with bazina, t520, boxC, and android fully synchronized
+  - [20:35] Fleet naming update: adopted crostini as canonical node identifier for Chromebook ([crostini:x86_64]); deployed provision-crostini and synced c55b114 across fleet
+  - [20:51] Synergy KVM: zprovozněna dynamická multi-interface detekce (WiFi/Ethernet/VPN) pro celou flotilu; bazina a boxC aktivně připojeni k t520; opraveny screen linky s penguinem
+  - [20:52] Aktualizován otop pro registraci všech 5 uzlů flotily (t520, bazina, boxC, penguin, phone) s dynamickou lokální telemetrií, rozšířeným beaconem a nasazením binárky
+  - [21:05] boxC VPN Host: zprovozněn centrální WireGuard (10.39.9.0/24) i OpenVPN (10.39.10.0 UDP / 10.39.11.0 TCP); vygenerovány klíče, certifikáty a profily pro všechny členy flotily (t520, bazina, penguin, android)
+  - [21:10] Installed uniform Go 1.27.1 across fleet Linux nodes (boxC, bazina, t520)
+  - [21:10] Adopted native C beacon dispatcher with Bash fallback in ~/bin/fleet-beacon, eliminating Python dependency across all nodes
+  - [21:10] Updated otop sources to adopt crostini node naming and architecture signature badges; rebuilt and deployed arch/x86_64/otop
+  - [21:17] SDR odečet topení: uvolněn RTL-SDR dongle z rngd zámku; nasazen nástroj ~/bin/sdr-heat-scanner pro 868.95 MHz Wireless M-Bus odečet indikátorů topení do ~/src/observator/data/heat_meters.jsonl
+  - [21:28] Synergy KVM ověření: restart a znovupřipojení ověřeno, t520, bazina i boxC aktivní a spojení ESTAB; penguin integrován do synergy-fleet
+  - [21:38] TESLA set-top box: t520 propojeno se Zyxel WiFi (10.0.0.1/24), ověřena dostupnost TESLA TE-300 (10.0.0.11); streamování připraveno přes ~/bin/cast-tesla (UPnP/DLNA)
+  - [23:07] gxbox připojena do flotily: Zyxel definitivně odpojen, gxbox nalezena na 192.168.1.107; vytvořeny CLI nástroje ~/bin/cast-gxbox a ~/bin/stream-gxbox s automatickou detekcí DMR
+  - [23:07] Čest veteránovi: ZyXEL (Danish member) po letech neúnavného routování, tichého blikání diod a spolehlivé služby definitivně odpojen s plnými poctami flotily.
 
 ==============================================================================
 +============================================================================+

@@ -11,7 +11,21 @@ Generates Whole Earth Catalog / Radical Software / Samizdat editions in:
 
 import os
 import sys
+import json
 import subprocess
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+
+def load_reakce():
+    try:
+        p = os.path.join(REPO_ROOT, "reakce.json")
+        if os.path.exists(p):
+            with open(p, "r", encoding="utf-8") as f:
+                return json.load(f)
+    except Exception:
+        pass
+    return []
+
 
 def latex_escape(text):
     if not isinstance(text, str):
@@ -347,6 +361,18 @@ def render_markdown(issue, output_path):
     # ZÁVĚREČNÝ PEREX
     md.append("## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ")
     md.append(f"> {issue.get('perex', '')}\n")
+
+    # REAKCE ČTENÁŘŮ (Web 1.0 Kniha návštěv)
+    reakce_list = load_reakce()
+    md.append("## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV")
+    md.append("*Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*\n")
+    if reakce_list:
+        for r in reakce_list:
+            md.append(f"### [{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} // {r.get('odkud', 'Městská vesnice')}")
+            md.append(f"> {r.get('vzkaz', '')}\n")
+    else:
+        md.append("> *Zatím žádné vzkazy. Buďte první!*\n")
+    md.append("*Máte vzkaz, reakci nebo hlášení z terénu? Napište do knihy návštěv na http://pešek.com/konzdat/#reakce (stačí vyřešit jednoduchou Web 1.0 captchu 3 + 4).*\n")
 
     # XIX. KONTAKT NA REDAKCI
     rc = issue.get('redaction_contact', {})
@@ -1159,6 +1185,43 @@ def render_html(issue, output_path):
     html.append(f"<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>{issue.get('perex', '')}</div>")
     html.append("</div>")
 
+    # REAKCE ČTENÁŘŮ (Web 1.0 Kniha návštěv)
+    reakce_list = load_reakce()
+    html.append("<div id='reakce' class='box' style='border: 3px solid #000; background:#fdfdfd; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>")
+    html.append("<h2>REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV</h2>")
+    html.append("<div style='font-size:7.5pt; font-weight:bold; margin-bottom:10px;'>Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, žádné špehování, poctivý Web 1.0 styl</div>")
+    
+    if reakce_list:
+        html.append("<div style='display:flex; flex-direction:column; gap:8px; margin-bottom:14px;'>")
+        for r in reakce_list:
+            html.append("<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>")
+            html.append(f"<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} <span style='font-weight:normal; color:#666;'>// {r.get('odkud', 'Městská vesnice')}</span></div>")
+            html.append(f"<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>{r.get('vzkaz', '')}</div>")
+            html.append("</div>")
+        html.append("</div>")
+    else:
+        html.append("<div style='font-style:italic; font-size:8pt; margin-bottom:10px;'>Zatím žádné vzkazy. Napište první slovo do podkroví!</div>")
+
+    # Web 1.0 Form
+    html.append("<div style='border-top:2px dashed #000; padding-top:10px;'>")
+    html.append("<div style='font-size:8pt; font-weight:bold; margin-bottom:6px;'>NAPSAT VZKAZ NEBO REAKCI DO REDAKCE:</div>")
+    html.append("<form action='/konzdat/reakce.php' method='POST' style='display:flex; flex-direction:column; gap:6px;'>")
+    html.append("<div style='display:flex; gap:8px;'>")
+    html.append("<input type='text' name='jmeno' placeholder='Vaše jméno nebo přezdívka' required style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>")
+    html.append("<input type='text' name='odkud' placeholder='Odkud píšete (např. Žižkov, Kuřim, dílna...)' style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>")
+    html.append("</div>")
+    html.append("<textarea name='vzkaz' rows='3' placeholder='Váš vzkaz, reakce na články, postřeh z terénu nebo zpráva pro flotilu...' required style='width:100%; box-sizing:border-box; font-family:inherit; font-size:8.5pt; padding:6px 8px; border:2px solid #000; background:#fff;'></textarea>")
+    html.append("<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;'>")
+    html.append("<div style='font-size:8pt;'>")
+    html.append("<strong>Web 1.0 Captcha (proti robotům):</strong> Kolik je 3 + 4? ")
+    html.append("<input type='text' name='captcha' placeholder='výsledek číslem či slovem' required style='font-family:inherit; font-size:8pt; padding:3px 6px; border:2px solid #000; width:160px; background:#fff;'>")
+    html.append("</div>")
+    html.append("<button type='submit' style='font-family:inherit; font-size:8pt; font-weight:bold; background:#000; color:#fff; padding:6px 16px; border:2px solid #000; cursor:pointer;'>[ ODESLAT VZKAZ DO REDAKCE ]</button>")
+    html.append("</div>")
+    html.append("</form>")
+    html.append("</div>")
+    html.append("</div>")
+
     # Footer
     html.append("<footer>")
     html.append(f"<span>REDAKCE: {', '.join([e['pseudonym'] for e in issue.get('editorial_board', [])])}</span>")
@@ -1576,6 +1639,17 @@ def render_ascii(issue, output_path):
             txt.append(f"  Protokol: {ch['protocol']}")
         txt.append("\n" + rc.get('submission_rules', ''))
         txt.append("-" * 78)
+
+    # REAKCE ČTENÁŘŮ (Web 1.0 Kniha návštěv)
+    reakce_list = load_reakce()
+    if reakce_list:
+        txt.append("\n[REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV]\n")
+        txt.append("Nezcenzurované vzkazy, pozdravy z pavlačí a dopisy přátel\n")
+        for r in reakce_list:
+            txt.append(f">> [{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} // {r.get('odkud', 'Městská vesnice')}")
+            txt.append(f"   \"{r.get('vzkaz', '')}\"\n")
+        txt.append("Vzkaz lze poslat na: http://pešek.com/konzdat/#reakce (Web 1.0 captcha 3+4)")
+        txt.append("\n" + "-" * 78)
 
     # ZÁVĚREČNÝ PEREX
     txt.append("\n[ZÁVĚREČNÝ PEREX: SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ]\n")
