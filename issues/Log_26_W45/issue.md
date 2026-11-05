@@ -87,7 +87,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)
   - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj ~/bin/phone-timesync
   - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher)
-• 2026-11-05 [42 záznamů z terénu]:
+• 2026-11-05 [43 záznamů z terénu]:
   - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)
   - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)
   - [08:43] Sestavena a publikována 24h svodka flotily (~/src/SVODKA_24H_2026-11-04.md), pushnuto do boxC:repos/src.git
@@ -130,6 +130,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [23:07] Čest veteránovi: ZyXEL (Danish member) po letech neúnavného routování, tichého blikání diod a spolehlivé služby definitivně odpojen s plnými poctami flotily.
   - [23:27] Konzdat W45 synchronizován: přidáno sezení LogoLili za kuřecí řízek, Xerox přílohy OBR 9-12, Web 1.0 reakce čtenářů s captchou a automatický post-commit hook
   - [23:29] Test automatického propojení dnes a Konzdatu přes git hook
+  - [23:32] Ověření řetězu dnes -> git commit -> post-commit hook -> samizdat build -> boxC deploy
 
 ## SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
 *Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech*
@@ -782,7 +783,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)
   - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj ~/bin/phone-timesync
   - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher)
-• 2026-11-05 [42 záznamů z terénu]:
+• 2026-11-05 [43 záznamů z terénu]:
   - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)
   - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)
   - [08:43] Sestavena a publikována 24h svodka flotily (~/src/SVODKA_24H_2026-11-04.md), pushnuto do boxC:repos/src.git
@@ -825,6 +826,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [23:07] Čest veteránovi: ZyXEL (Danish member) po letech neúnavného routování, tichého blikání diod a spolehlivé služby definitivně odpojen s plnými poctami flotily.
   - [23:27] Konzdat W45 synchronizován: přidáno sezení LogoLili za kuřecí řízek, Xerox přílohy OBR 9-12, Web 1.0 reakce čtenářů s captchou a automatický post-commit hook
   - [23:29] Test automatického propojení dnes a Konzdatu přes git hook
+  - [23:32] Ověření řetězu dnes -> git commit -> post-commit hook -> samizdat build -> boxC deploy
 
 ## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV
 *Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*
