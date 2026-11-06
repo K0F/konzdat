@@ -215,24 +215,31 @@ def cmd_print(args):
         # Default draft: pages 1-2 (cover and primary editorial broadsheet)
         page_opt = "-o page-ranges=1-2"
         
-    quality = getattr(args, 'quality', None) or "Normal"
-    quality_opt = f"-o cupsPrintQuality={quality}"
+    quality_map = {
+        "Draft": "PlainFast",
+        "Normal": "PlainNormal",
+        "High": "Best",
+        "Best": "Best"
+    }
+    user_quality = getattr(args, 'quality', None) or "Normal"
+    br_quality = quality_map.get(user_quality, user_quality)
+    quality_opt = f"-o BRResolution={br_quality}"
     
     duplex_opt = ""
     duplex = getattr(args, 'duplex', None)
     if duplex == "long":
-        duplex_opt = "-o Duplex=DuplexNoTumble"
+        duplex_opt = "-o BRDuplex=DuplexNoTumble"
     elif duplex == "short":
-        duplex_opt = "-o Duplex=DuplexTumble"
+        duplex_opt = "-o BRDuplex=DuplexTumble"
     elif duplex == "none":
-        duplex_opt = "-o Duplex=None"
+        duplex_opt = "-o BRDuplex=None"
 
-    print(f"[*] Submitting Issue {log_code} ({page_opt or 'all pages'}, quality={quality}) to Brother DCP-J4120DW...")
-    cmd = f"lp -d Brother_DCP-J4120DW -o media=A4 -o ColorModel=Gray {quality_opt} {duplex_opt} {page_opt} '{target_file}'"
+    print(f"[*] Submitting Issue {log_code} ({page_opt or 'all pages'}, quality={br_quality}) to Brother DCP-J4120DW (DCPJ4120DW)...")
+    cmd = f"lp -d DCPJ4120DW -o PageSize=A4 -o BRMonoColor=Mono {quality_opt} {duplex_opt} {page_opt} '{target_file}'"
     print(f"  Command: {cmd}")
     res = os.system(cmd)
     if res == 0:
-        print(f"[✓] Print job for {log_code} successfully dispatched to Brother DCP-J4120DW.")
+        print(f"[✓] Print job for {log_code} successfully dispatched to Brother DCP-J4120DW (DCPJ4120DW).")
     else:
         print(f"[-] Print command returned code {res}.")
 
