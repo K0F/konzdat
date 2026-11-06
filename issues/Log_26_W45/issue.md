@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W45 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.8726 | Illumi ║
+║  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.89 | Illumina ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -18,7 +18,7 @@
 
 ## PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES
 
-ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 05. 11. 2026]:
+ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 06. 11. 2026]:
 
 Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
@@ -89,7 +89,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)
   - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj ~/bin/phone-timesync
   - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher)
-• 2026-11-05 [45 záznamů z terénu]:
+• 2026-11-05 [48 záznamů z terénu]:
   - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)
   - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)
   - [08:43] Sestavena a publikována 24h svodka flotily (~/src/SVODKA_24H_2026-11-04.md), pushnuto do boxC:repos/src.git
@@ -135,6 +135,22 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [23:32] Ověření řetězu dnes -> git commit -> post-commit hook -> samizdat build -> boxC deploy
   - [23:35] Test automatického řetězce dnes -> Konzdat po čisté synchronizaci repositáře
   - [23:46] Fyzické plátno flotily: zachycení obrazovek přes scrot, sesazení dle geometrie stolu v fleet-canvas, uložení do ~/.agents napříč flotilou a publikace na web
+  - [20:14] Synchronized ~/bin (668295e) and otop (5ad1f75, 5-node matrix + battery telemetry) across bazina, t520, and boxC; enabled fleet-beacon.service on all nodes
+  - [22:03] Compiled, deployed, and verified otop + native C fleet-beacon across all 5 fleet targets (t520, bazina, boxC, crostini/penguin, android) with make deploy & make test
+  - [22:09] Fix GPU rendering and restore window decorations on bazina: installed kwin-x11, restored VT2 Xorg session, configured Breeze decorations
+• 2026-11-06 [12 záznamů z terénu]:
+  - [00:03] android-cast & cast-tesla android live/latest/watch screencast modes deployed across bazina, t520, boxC, and android (192.168.1.103) with Termux android-tools
+  - [01:20] Recreate Functional Czech brand manuals (color & B&W) from new line-art vector model (author: Kof)
+  - [01:25] Terénní mise Staroměstské náměstí & sjednocení archivů: kof17 odlehčen v 1. fázi na 16 GB volného místa, běží odsun 2K balíku AsTheCrowFlies (8.2 GB) a záloha USB /mnt/mirek; opraveny staré 10.0.0.14 git remote a /etc/hosts na bazině; vytvořen /mnt/ssd/archive -> /mnt/ssd/kof17_backup
+  - [01:28] Odečet radiátorů 868.95MHz: nasazen sdr-heat-daemon a CLI nástroj ~/bin/heat; ověřen příjem z Qundis indikátorů v domě, SQLite archivace a OSC pro SuperCollider
+  - [02:06] Cloned, ported, and compiled last 14 projects from t520 to bazina (rtl_sdr-heat_wmbus_parser/heat_graph, metricTime/dh+dh36, gram+dada, netjitter, player/mpdplayer, chessmaster0thEdition, observator/otop+grid50_pll, sc/DWGReverb.so, mocp, processing.h/pde2c+pdeide+sketch, palStreamer, gestureConductor, pijockey-sound, Shem)
+  - [02:31] Unified SuperCollider (sclang, scsynth, PipeWire-JACK, DWGReverb.so, XYScope.so, NetProxy, scvim, KOLEKTIV startup.scd) across t520, bazina, boxC, and crostini (setup-sc-node + sc-crostini.tar.gz)
+  - [03:32] Záloha Mirek 64GB USB dokončena a 100% ověřena (45 GB, 21961 souborů na bazina:/mnt/seagate/MIREK_64GB_backup_20261105/), disk bezpečně odpojen
+  - [04:56] Přesun souboru Vasulka synchro.mov (23 GB) na bazina SSD dokončen a ověřen, volné místo na boxC:/mnt/kof17 vzrostlo na 47 GB
+  - [05:45] Cíl uvolnění 50+ GB na kof17 splněn: kof17 má nyní 53 GB volného místa (uvolněno 51.8 GB celkem)
+  - [10:24] OpenVPN Fleet Mesh: zprovozněno propojení t520 a bazina na centrální OpenVPN boxC (10.39.10.x); vyřešen konflikt Archer DMZ vs OpenVPN; přidány aliasy boxc.vpn, t520.vpn, bazina.vpn
+  - [10:24] Tesla TE-300: dokončen technický manuál doc/TESLA_TE300_GXBOX.md (Alma 2820, čipset ALi M3821, teletext, raw TS demux, UART, servisní kódy) a rozšířen gxbox-cli o UPnP RenderingControl hlasitost/mute
+  - [10:24] Chromebook Liberation: vytvořen plán přechodu z restriktivního ChromeOS/Crostini na nativní Debian GNU/Linux (MrChromebox UEFI, Intel SOF audio, keyd)
 
 ## SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
 *Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech*
@@ -718,7 +734,7 @@ Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký pod
 Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!
 
 ## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ
-> ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 05. 11. 2026]:
+> ZÁVĚREČNÝ PEREX ČÍSLA Log_26_W45 [SOUPIS MILNÍKŮ Z GITU DNES — 06. 11. 2026]:
 
 Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři ~/src/dnes:
 
@@ -789,7 +805,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)
   - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj ~/bin/phone-timesync
   - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher)
-• 2026-11-05 [45 záznamů z terénu]:
+• 2026-11-05 [48 záznamů z terénu]:
   - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)
   - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)
   - [08:43] Sestavena a publikována 24h svodka flotily (~/src/SVODKA_24H_2026-11-04.md), pushnuto do boxC:repos/src.git
@@ -835,6 +851,22 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [23:32] Ověření řetězu dnes -> git commit -> post-commit hook -> samizdat build -> boxC deploy
   - [23:35] Test automatického řetězce dnes -> Konzdat po čisté synchronizaci repositáře
   - [23:46] Fyzické plátno flotily: zachycení obrazovek přes scrot, sesazení dle geometrie stolu v fleet-canvas, uložení do ~/.agents napříč flotilou a publikace na web
+  - [20:14] Synchronized ~/bin (668295e) and otop (5ad1f75, 5-node matrix + battery telemetry) across bazina, t520, and boxC; enabled fleet-beacon.service on all nodes
+  - [22:03] Compiled, deployed, and verified otop + native C fleet-beacon across all 5 fleet targets (t520, bazina, boxC, crostini/penguin, android) with make deploy & make test
+  - [22:09] Fix GPU rendering and restore window decorations on bazina: installed kwin-x11, restored VT2 Xorg session, configured Breeze decorations
+• 2026-11-06 [12 záznamů z terénu]:
+  - [00:03] android-cast & cast-tesla android live/latest/watch screencast modes deployed across bazina, t520, boxC, and android (192.168.1.103) with Termux android-tools
+  - [01:20] Recreate Functional Czech brand manuals (color & B&W) from new line-art vector model (author: Kof)
+  - [01:25] Terénní mise Staroměstské náměstí & sjednocení archivů: kof17 odlehčen v 1. fázi na 16 GB volného místa, běží odsun 2K balíku AsTheCrowFlies (8.2 GB) a záloha USB /mnt/mirek; opraveny staré 10.0.0.14 git remote a /etc/hosts na bazině; vytvořen /mnt/ssd/archive -> /mnt/ssd/kof17_backup
+  - [01:28] Odečet radiátorů 868.95MHz: nasazen sdr-heat-daemon a CLI nástroj ~/bin/heat; ověřen příjem z Qundis indikátorů v domě, SQLite archivace a OSC pro SuperCollider
+  - [02:06] Cloned, ported, and compiled last 14 projects from t520 to bazina (rtl_sdr-heat_wmbus_parser/heat_graph, metricTime/dh+dh36, gram+dada, netjitter, player/mpdplayer, chessmaster0thEdition, observator/otop+grid50_pll, sc/DWGReverb.so, mocp, processing.h/pde2c+pdeide+sketch, palStreamer, gestureConductor, pijockey-sound, Shem)
+  - [02:31] Unified SuperCollider (sclang, scsynth, PipeWire-JACK, DWGReverb.so, XYScope.so, NetProxy, scvim, KOLEKTIV startup.scd) across t520, bazina, boxC, and crostini (setup-sc-node + sc-crostini.tar.gz)
+  - [03:32] Záloha Mirek 64GB USB dokončena a 100% ověřena (45 GB, 21961 souborů na bazina:/mnt/seagate/MIREK_64GB_backup_20261105/), disk bezpečně odpojen
+  - [04:56] Přesun souboru Vasulka synchro.mov (23 GB) na bazina SSD dokončen a ověřen, volné místo na boxC:/mnt/kof17 vzrostlo na 47 GB
+  - [05:45] Cíl uvolnění 50+ GB na kof17 splněn: kof17 má nyní 53 GB volného místa (uvolněno 51.8 GB celkem)
+  - [10:24] OpenVPN Fleet Mesh: zprovozněno propojení t520 a bazina na centrální OpenVPN boxC (10.39.10.x); vyřešen konflikt Archer DMZ vs OpenVPN; přidány aliasy boxc.vpn, t520.vpn, bazina.vpn
+  - [10:24] Tesla TE-300: dokončen technický manuál doc/TESLA_TE300_GXBOX.md (Alma 2820, čipset ALi M3821, teletext, raw TS demux, UART, servisní kódy) a rozšířen gxbox-cli o UPnP RenderingControl hlasitost/mute
+  - [10:24] Chromebook Liberation: vytvořen plán přechodu z restriktivního ChromeOS/Crostini na nativní Debian GNU/Linux (MrChromebox UEFI, Intel SOF audio, keyd)
 
 ## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV
 *Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*
