@@ -1677,26 +1677,27 @@ def render_latex(issue, output_path):
     tex.append(r"\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
     tex.append(r"\defaultfontfeatures{Kerning=On,Ligatures=TeX}")
-    tex.append(r"\setmainfont[Path=../../assets/fonts/,BoldFont=PlantinStd-Bold.otf,ItalicFont=PlantinStd-Italic.otf]{PlantinStd.otf}")
-    tex.append(r"\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont=UniversLTStd-Bold.otf,ItalicFont=UniversLTStd-Obl.otf]{UniversLTStd-Bold.otf}")
-    tex.append(r"\newfontfamily\compactafont[Path=../../assets/fonts/]{UniversLTStd-Bold.otf}")
-    tex.append(r"\newfontfamily\foliofont[Path=../../assets/fonts/,BoldFont=UniversLTStd-Bold.otf,ItalicFont=UniversLTStd-Obl.otf]{UniversLTStd.otf}")
-    tex.append(r"\newfontfamily\vinohradyfont[Path=../../assets/fonts/]{PlantinStd-Semibold.otf}")
-    tex.append(r"\newfontfamily\monofont{IBM Plex Mono}[Scale=0.90]")
+    tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]")
+    tex.append(r"\setmonofont{IBM Plex Mono}[Scale=0.88]")
+    tex.append(r"\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
+    tex.append(r"\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
+    tex.append(r"\newfontfamily\foliofont{IBM Plex Mono}")
+    tex.append(r"\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
+    tex.append(r"\newfontfamily\monofont{IBM Plex Mono}[Scale=0.88]")
     tex.append(r"\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}")
     tex.append(r"\usepackage{multicol}")
     tex.append(r"\usepackage{graphicx}")
     tex.append(r"\usepackage{xcolor}")
     tex.append(r"\definecolor{tretinas}{gray}{0.333}")
     tex.append(r"\definecolor{devitinab}{gray}{0.889}")
-    tex.append(r"\usepackage{framed}")
     tex.append(r"\usepackage{fancyhdr}")
     tex.append(r"\usepackage{titlesec}")
     tex.append(r"\setlength{\columnsep}{16pt}")
+    tex.append(r"\setlength{\columnseprule}{0.5pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
-    tex.append(r"\setlength{\parskip}{4pt}")
-    tex.append(r"\setlength{\fboxrule}{1.5pt}")
-    tex.append(r"\setlength{\fboxsep}{5.5pt}")
+    tex.append(r"\setlength{\parskip}{3pt}")
+    tex.append(r"\setlength{\fboxrule}{1.0pt}")
+    tex.append(r"\setlength{\fboxsep}{4.0pt}")
     tex.append(r"\pagestyle{fancy}")
     tex.append(r"\fancyhf{}")
     tex.append(r"\renewcommand{\headrulewidth}{1.2pt}")
@@ -1727,100 +1728,16 @@ def render_latex(issue, output_path):
     tex.append(r"{\itshape\small " + latex_escape(issue.get('editorial', '')).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}}}")
     tex.append(r"\vspace{6pt}")
 
-    # PEREX Box
+    # Two columns start for entire broadsheet body
+    tex.append(r"\begin{multicols}{2}")
+
+    # PEREX
     if issue.get('perex'):
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
         tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
         tex.append(r"\color{devitinab}\textbf{\large\headfont PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES}")
-        tex.append(r"}}\\[4pt]")
-        tex.append(r"{\small " + latex_escape(issue.get('perex', '')).replace('\n\n', r'\par\vspace{4pt} ').replace('\n', ' ') + r"}}}")
-        tex.append(r"\vspace{6pt}")
-
-    # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
-    ulh = issue.get('useful_life_hacks', {})
-    if ulh:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-        tex.append(r"\color{devitinab}\textbf{\large\headfont " + latex_escape(ulh.get('title', 'NOVINKY V KONFIGURACÍCH FLOTILY')) + r"}\\[1pt]")
-        tex.append(r"\color{devitinab}\scriptsize \textbf{" + latex_escape(ulh.get('subtitle', '')) + r"}")
-        tex.append(r"}}\\[4pt]")
-        tex.append(r"\begin{multicols}{2}")
-        for hk in ulh.get('hacks', []):
-            tex.append(r"\textbf{\small\headfont " + latex_escape(hk['title']) + r"}\par\vspace{1pt}")
-            tex.append(r"{\scriptsize " + latex_escape(hk['procedure']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
-        tex.append(r"\end{multicols}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
-
-    # KAMILINY RECEPTY Box
-    vsc = issue.get('varime_s_cibuli', {})
-    if vsc:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-        tex.append(r"\color{devitinab}\textbf{\large\headfont " + latex_escape(vsc.get('title', 'KAMILINY RECEPTY')) + r"}\\[1pt]")
-        tex.append(r"\color{devitinab}\scriptsize \textit{" + latex_escape(vsc.get('subtitle', '')) + r"}")
-        tex.append(r"}}\\[4pt]")
-        tex.append(r"{\scriptsize\itshape " + latex_escape(vsc.get('manifesto', '')) + r"}\par\vspace{4pt}")
-        tex.append(r"\begin{multicols}{2}")
-        for rec in vsc.get('recipes', []):
-            tex.append(r"\textbf{\small\headfont " + latex_escape(rec['dish']) + r"}\par\vspace{1pt}")
-            tex.append(r"{\scriptsize " + latex_escape(rec['proletarian_cure']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
-        tex.append(r"\end{multicols}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
-
-    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD) — Hned na titulní straně!
-    an = issue.get('actors_network', {})
-    if an:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\textbf{\large\headfont " + latex_escape(an.get('title', '')) + r"}\\[1pt]")
-        tex.append(r"{\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}\\[3pt]")
-        tex.append(r"\begin{multicols}{3}")
-        tex.append(r"\raggedright")
-        for grp in an.get('groups', []):
-            tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{2pt}")
-            for m in grp.get('members', []):
-                tex.append(r"{\scriptsize \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par\vspace{1.2pt}")
-            tex.append(r"\vspace{2pt}")
-        tex.append(r"\end{multicols}")
-        tex.append(r"\vspace{2pt}\hrule\vspace{3pt}")
-        tex.append(r"{\scriptsize\foliofont \textbf{" + latex_escape(an.get('trees_summary', '')) + r"}}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
-
-    # HLASY Z MĚSTSKÉ VESNICE
-    if issue.get('author_village_dispatches'):
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\textbf{\large\headfont HLASY Z MĚSTSKÉ VESNICE: PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ}\\[3pt]")
-        for d in issue['author_village_dispatches']:
-            tex.append(r"\textbf{\foliofont [" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\\[1pt]")
-            tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\\[2pt]")
-            tex.append(r"{\small " + latex_escape(d['text']).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}\par\vspace{3pt}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
-
-    # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989) Box
-    cad = issue.get('chrtan_archivu_dokoran', {})
-    if cad:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-        tex.append(r"\color{devitinab}\textbf{\large\headfont " + latex_escape(cad.get('title', '')) + r"}\\[1pt]")
-        tex.append(r"\color{devitinab}\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}")
-        tex.append(r"}}\\[4pt]")
-        tex.append(r"{\tiny \texttt{[" + latex_escape(cad.get('registry', '')) + r"]}}\par\vspace{2pt}")
-        tex.append(r"{\scriptsize\itshape Faksimile: https://pešek.com/konzdat/klaster.pdf | Repozitář: boxC:repos/klaster.git}\par\vspace{2pt}")
-        tex.append(r"{\scriptsize " + latex_escape(cad.get('context', '')).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
-        tex.append(r"\begin{multicols}{2}")
-        for folio in cad.get('folios', []):
-            tex.append(r"\textbf{\small\headfont " + latex_escape(folio['ref']) + r"}\par\vspace{1pt}")
-            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
-        tex.append(r"\end{multicols}")
-        tex.append(r"}}")
-        tex.append(r"\vspace{6pt}")
-
-    # Two columns start
-    tex.append(r"\clearpage")
-    tex.append(r"\begin{multicols}{2}")
+        tex.append(r"}}\par\vspace{3pt}")
+        tex.append(r"{\small " + latex_escape(issue.get('perex', '')).replace('\n\n', r'\par\vspace{3pt} ').replace('\n', ' ') + r"}\par\vspace{4pt}")
+        tex.append(r"{\color{tretinas}\hrule height 1pt}\vspace{6pt}")
 
     # I. Manifesto
     tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
@@ -1993,13 +1910,13 @@ def render_latex(issue, output_path):
     ulh = issue.get('useful_life_hacks', {})
     if ulh:
         tex.append(r"\hrule\vspace{3pt}")
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\textbf{\large " + latex_escape(ulh.get('title', 'UŽITEČNÉ HACKY')) + r"}\\[2pt]")
-        tex.append(r"{\scriptsize \textbf{" + latex_escape(ulh.get('subtitle', '')) + r"}}\\[3pt]")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(ulh.get('title', 'UŽITEČNÉ HACKY')) + r"}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize \textbf{" + latex_escape(ulh.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
         for idx, hk in enumerate(ulh.get('hacks', []), 1):
             tex.append(r"\textbf{[" + str(idx) + r". " + latex_escape(hk['title']) + r"]}\\[1pt]")
             tex.append(r"{\scriptsize " + latex_escape(hk['procedure']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
-        tex.append(r"}}")
         tex.append(r"\vspace{4pt}")
 
     # Vaříme s cibulí
@@ -2016,18 +1933,60 @@ def render_latex(issue, output_path):
             tex.append(r"{\scriptsize \textbf{Bez cibule (omyl):} \textit{" + latex_escape(rec['bourgeois_version']) + r"}}\\[1pt]")
             tex.append(r"{\small \textbf{Náprava s cibulí:} " + latex_escape(rec['proletarian_cure']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
 
+    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
+    an = issue.get('actors_network', {})
+    if an:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(an.get('title', 'SÍŤ PŘISPĚVATELŮ')) + r"}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        for grp in an.get('groups', []):
+            tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{1pt}")
+            for m in grp.get('members', []):
+                tex.append(r"{\scriptsize \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par\vspace{1pt}")
+            tex.append(r"\vspace{2pt}")
+        tex.append(r"{\scriptsize\foliofont \textbf{" + latex_escape(an.get('trees_summary', '')) + r"}}\par\vspace{3pt}")
+
+    # HLASY Z MĚSTSKÉ VESNICE
+    if issue.get('author_village_dispatches'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large HLASY Z MĚSTSKÉ VESNICE}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize \textit{Příspěvky autorů ze spekulativních prostředí}")
+        tex.append(r"}}\vspace{3pt}")
+        for d in issue['author_village_dispatches']:
+            tex.append(r"\textbf{\foliofont [" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\par\vspace{1pt}")
+            tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\par\vspace{1pt}")
+            tex.append(r"{\small " + latex_escape(d['text']).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}\par\vspace{3pt}")
+
+    # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989)
+    cad = issue.get('chrtan_archivu_dokoran', {})
+    if cad:
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(cad.get('title', 'CHŘTÁN ARCHIVU')) + r"}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize \textbf{" + latex_escape(cad.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        tex.append(r"{\tiny \texttt{[" + latex_escape(cad.get('registry', '')) + r"]}}\par\vspace{1pt}")
+        tex.append(r"{\scriptsize\itshape Faksimile: https://pešek.com/konzdat/klaster.pdf | Repozitář: boxC:repos/klaster.git}\par\vspace{1pt}")
+        tex.append(r"{\scriptsize " + latex_escape(cad.get('context', '')).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
+        for folio in cad.get('folios', []):
+            tex.append(r"\textbf{\small\headfont " + latex_escape(folio['ref']) + r"}\par\vspace{1pt}")
+            tex.append(r"{\scriptsize " + latex_escape(folio['text']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
+
     # Lidl Week Discounts
     lwd = issue.get('lidl_week_discounts', {})
     if lwd:
         tex.append(r"\hrule\vspace{3pt}")
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
-        tex.append(r"\textbf{\large " + latex_escape(lwd.get('title', 'LIDL TÝDEN')) + r"}\hfill \colorbox{black}{\color{white}\scriptsize AKCE}\\[2pt]")
-        tex.append(r"{\scriptsize \textbf{" + latex_escape(lwd.get('subtitle', '')) + r"}}\\[2pt]")
-        tex.append(r"{\scriptsize \textit{" + latex_escape(lwd.get('intro', '')) + r"}}\\[3pt]")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large " + latex_escape(lwd.get('title', 'LIDL TÝDEN')) + r"}\hfill \colorbox{tretinas}{\color{white}\scriptsize AKCE}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize \textbf{" + latex_escape(lwd.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        tex.append(r"{\scriptsize \textit{" + latex_escape(lwd.get('intro', '')) + r"}}\par\vspace{3pt}")
         for it in lwd.get('items', []):
             tex.append(r"\textbf{" + latex_escape(it['name']) + r"} \hfill \colorbox{black}{\color{white}\textbf{\scriptsize " + latex_escape(it['price']) + r"}}\\[1pt]")
             tex.append(r"{\scriptsize \textbf{Využití \& hack:} " + latex_escape(it['hack']) + r"}\par\vspace{2pt}")
-        tex.append(r"}}")
         tex.append(r"\vspace{4pt}")
 
     # Trash Psy Xerox Easter Eggs
@@ -2063,16 +2022,17 @@ def render_latex(issue, output_path):
     # Very Early and Late Submissions
     els = issue.get('very_early_and_late_submissions', {})
     if els:
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{")
-        tex.append(r"\textbf{\large XVIII. " + latex_escape(els.get('title', '')) + r"}\\[2pt]")
-        tex.append(r"{\scriptsize \textbf{" + latex_escape(els.get('subtitle', '')) + r"}}\\[2pt]")
-        tex.append(r"{\scriptsize \textbf{MOTTO:} \textit{" + latex_escape(els.get('motto', '')) + r"}}\\[2pt]")
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{white}\textbf{\large XVIII. " + latex_escape(els.get('title', '')) + r"}\\[1pt]")
+        tex.append(r"\color{white}\scriptsize \textbf{" + latex_escape(els.get('subtitle', '')) + r"}")
+        tex.append(r"}}\vspace{3pt}")
+        tex.append(r"{\scriptsize \textbf{MOTTO:} \textit{" + latex_escape(els.get('motto', '')) + r"}}\\[1pt]")
         tex.append(r"{\scriptsize \textit{" + latex_escape(els.get('enclosure_note', '')) + r"}}\par\vspace{3pt}")
         for entry in els.get('entries', []):
             tex.append(r"{\scriptsize \textbf{[" + latex_escape(entry['timestamp']) + r"] " + latex_escape(entry['heading']) + r"}}\\[1pt]")
             tex.append(r"{\tiny \textit{Od: " + latex_escape(entry['origin']) + r"}}\\[1pt]")
             tex.append(r"{\scriptsize " + latex_escape(entry['text']) + r"}\par\vspace{2pt}")
-        tex.append(r"}}")
         tex.append(r"\vspace{4pt}")
 
     # Redaction Contact
@@ -2087,13 +2047,6 @@ def render_latex(issue, output_path):
         tex.append(r"}}")
 
     tex.append(r"\end{multicols}")
-
-    # ZÁVĚREČNÝ PEREX
-    tex.append(r"\vspace{6pt}\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%")
-    tex.append(r"\textbf{\large ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ}\\[3pt]")
-    tex.append(r"\small " + latex_escape(issue.get('perex', '')).replace('\n', r'\par ') + r"}}")
-    tex.append(r"\vspace{4pt}")
-
     tex.append(r"\end{document}")
 
     os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)

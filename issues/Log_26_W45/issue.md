@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W45 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.8955 | Illumi ║
+║  LUNÁRNÍ FÁZE: 🌘 Ubývající srpek (Waning Crescent) | Phase: 0.9052 | Illumi ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -138,7 +138,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [20:14] Synchronized ~/bin (668295e) and otop (5ad1f75, 5-node matrix + battery telemetry) across bazina, t520, and boxC; enabled fleet-beacon.service on all nodes
   - [22:03] Compiled, deployed, and verified otop + native C fleet-beacon across all 5 fleet targets (t520, bazina, boxC, crostini/penguin, android) with make deploy & make test
   - [22:09] Fix GPU rendering and restore window decorations on bazina: installed kwin-x11, restored VT2 Xorg session, configured Breeze decorations
-• 2026-11-06 [12 záznamů z terénu]:
+• 2026-11-06 [16 záznamů z terénu]:
   - [00:03] android-cast & cast-tesla android live/latest/watch screencast modes deployed across bazina, t520, boxC, and android (192.168.1.103) with Termux android-tools
   - [01:20] Recreate Functional Czech brand manuals (color & B&W) from new line-art vector model (author: Kof)
   - [01:25] Terénní mise Staroměstské náměstí & sjednocení archivů: kof17 odlehčen v 1. fázi na 16 GB volného místa, běží odsun 2K balíku AsTheCrowFlies (8.2 GB) a záloha USB /mnt/mirek; opraveny staré 10.0.0.14 git remote a /etc/hosts na bazině; vytvořen /mnt/ssd/archive -> /mnt/ssd/kof17_backup
@@ -151,6 +151,10 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [10:24] OpenVPN Fleet Mesh: zprovozněno propojení t520 a bazina na centrální OpenVPN boxC (10.39.10.x); vyřešen konflikt Archer DMZ vs OpenVPN; přidány aliasy boxc.vpn, t520.vpn, bazina.vpn
   - [10:24] Tesla TE-300: dokončen technický manuál doc/TESLA_TE300_GXBOX.md (Alma 2820, čipset ALi M3821, teletext, raw TS demux, UART, servisní kódy) a rozšířen gxbox-cli o UPnP RenderingControl hlasitost/mute
   - [10:24] Chromebook Liberation: vytvořen plán přechodu z restriktivního ChromeOS/Crostini na nativní Debian GNU/Linux (MrChromebox UEFI, Intel SOF audio, keyd)
+  - [12:20] IndieAuth.com endpoints and OpenPGP keyring deployed on boxC (pešek.com) with full diacritics support, PGP keys for all 11 family members, and pgp-mail RFC 3156 signer
+  - [16:53] Gitea local repository integration on boxC: 75 bare repos migrated to /mnt/kof17 (liberated 1.6GB on root SD card), adopted in Gitea under user kof, symlinks preserved with safe.directory for seamless fleet git push/pull, local Nginx proxy on http://boxc.vpn / http://10.39.10.1 and HTTPS on https://git.xn--peek-h6a.com
+  - [18:00] Restored 50Hz continental grid telemetry in otop: resolved Fraunhofer 404 with live netzfrequenz stream, offline Markov synthesis, and otop REF fallback
+  - [22:22] Cleaned up stale/disconnected CUPS printer queues across fleet (purged dead 10.0.0.15 queues on t520/boxC and duplicate USB queue on bazina)
 
 ## SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
 *Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech*
@@ -854,7 +858,7 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [20:14] Synchronized ~/bin (668295e) and otop (5ad1f75, 5-node matrix + battery telemetry) across bazina, t520, and boxC; enabled fleet-beacon.service on all nodes
   - [22:03] Compiled, deployed, and verified otop + native C fleet-beacon across all 5 fleet targets (t520, bazina, boxC, crostini/penguin, android) with make deploy & make test
   - [22:09] Fix GPU rendering and restore window decorations on bazina: installed kwin-x11, restored VT2 Xorg session, configured Breeze decorations
-• 2026-11-06 [12 záznamů z terénu]:
+• 2026-11-06 [16 záznamů z terénu]:
   - [00:03] android-cast & cast-tesla android live/latest/watch screencast modes deployed across bazina, t520, boxC, and android (192.168.1.103) with Termux android-tools
   - [01:20] Recreate Functional Czech brand manuals (color & B&W) from new line-art vector model (author: Kof)
   - [01:25] Terénní mise Staroměstské náměstí & sjednocení archivů: kof17 odlehčen v 1. fázi na 16 GB volného místa, běží odsun 2K balíku AsTheCrowFlies (8.2 GB) a záloha USB /mnt/mirek; opraveny staré 10.0.0.14 git remote a /etc/hosts na bazině; vytvořen /mnt/ssd/archive -> /mnt/ssd/kof17_backup
@@ -867,6 +871,10 @@ DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W45
   - [10:24] OpenVPN Fleet Mesh: zprovozněno propojení t520 a bazina na centrální OpenVPN boxC (10.39.10.x); vyřešen konflikt Archer DMZ vs OpenVPN; přidány aliasy boxc.vpn, t520.vpn, bazina.vpn
   - [10:24] Tesla TE-300: dokončen technický manuál doc/TESLA_TE300_GXBOX.md (Alma 2820, čipset ALi M3821, teletext, raw TS demux, UART, servisní kódy) a rozšířen gxbox-cli o UPnP RenderingControl hlasitost/mute
   - [10:24] Chromebook Liberation: vytvořen plán přechodu z restriktivního ChromeOS/Crostini na nativní Debian GNU/Linux (MrChromebox UEFI, Intel SOF audio, keyd)
+  - [12:20] IndieAuth.com endpoints and OpenPGP keyring deployed on boxC (pešek.com) with full diacritics support, PGP keys for all 11 family members, and pgp-mail RFC 3156 signer
+  - [16:53] Gitea local repository integration on boxC: 75 bare repos migrated to /mnt/kof17 (liberated 1.6GB on root SD card), adopted in Gitea under user kof, symlinks preserved with safe.directory for seamless fleet git push/pull, local Nginx proxy on http://boxc.vpn / http://10.39.10.1 and HTTPS on https://git.xn--peek-h6a.com
+  - [18:00] Restored 50Hz continental grid telemetry in otop: resolved Fraunhofer 404 with live netzfrequenz stream, offline Markov synthesis, and otop REF fallback
+  - [22:22] Cleaned up stale/disconnected CUPS printer queues across fleet (purged dead 10.0.0.15 queues on t520/boxC and duplicate USB queue on bazina)
 
 ## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV
 *Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*
