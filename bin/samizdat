@@ -126,6 +126,23 @@ def cmd_mail(args):
             part.add_header('Content-Disposition', f'attachment; filename="samizdat_{issue_id}.pdf"')
             msg.attach(part)
             print(f"  [+] Attached PDF: {pdf_path} ({os.path.getsize(pdf_path)} bytes)")
+
+    # OpenPGP Cryptographic Signature Attachment
+    try:
+        proc_sig = subprocess.run(
+            ["gpg", "--batch", "--armor", "--detach-sign", "-u", "369D0E68D252C6C43B4997E3CBE1784B83F6BA04"],
+            input=body_text.encode("utf-8"),
+            capture_output=True
+        )
+        if proc_sig.returncode == 0:
+            part_sig = MIMEBase('application', 'pgp-signature')
+            part_sig.set_payload(proc_sig.stdout)
+            part_sig.add_header('Content-Disposition', 'attachment; filename="samizdat_dispatch.sig"')
+            part_sig.add_header('Content-Description', 'OpenPGP Digital Signature (Redakce Samizdatu)')
+            msg.attach(part_sig)
+            print("  [+] Attached OpenPGP signature (Redakce Samizdatu 369D0E68D252C6C4)")
+    except Exception as e:
+        print(f"  [-] Note: Could not attach GPG signature: {e}")
             
     # Send via msmtp subprocess
     try:
