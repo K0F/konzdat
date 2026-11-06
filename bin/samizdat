@@ -192,13 +192,16 @@ def cmd_status(args):
     print("=" * 68)
 
 def cmd_print(args):
-    issue_id = args.issue or "W44"
-    issues_dir = os.path.join(REPO_ROOT, "issues", issue_id)
+    now = datetime.now()
+    default_week = f"W{now.isocalendar()[1]}"
+    issue_input = getattr(args, 'issue', None) or default_week
+    log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
+    issues_dir = os.path.join(REPO_ROOT, "issues", log_code)
     pdf_path = os.path.join(issues_dir, "issue.pdf")
     txt_path = os.path.join(issues_dir, "issue.txt")
     
     if not os.path.exists(pdf_path):
-        cmd_build(args)
+        cmd_build(argparse.Namespace(issue=log_code))
         
     target_file = pdf_path if os.path.exists(pdf_path) else txt_path
     
@@ -212,12 +215,24 @@ def cmd_print(args):
         # Default draft: pages 1-2 (cover and primary editorial broadsheet)
         page_opt = "-o page-ranges=1-2"
         
-    print(f"[*] Submitting Issue {issue_id} draft ({page_opt or 'all pages'}) to Brother DCP-J4120DW...")
-    cmd = f"lp -d Brother_DCP-J4120DW -o media=A4 -o ColorModel=Gray -o cupsPrintQuality=Draft {page_opt} '{target_file}'"
+    quality = getattr(args, 'quality', None) or "Normal"
+    quality_opt = f"-o cupsPrintQuality={quality}"
+    
+    duplex_opt = ""
+    duplex = getattr(args, 'duplex', None)
+    if duplex == "long":
+        duplex_opt = "-o Duplex=DuplexNoTumble"
+    elif duplex == "short":
+        duplex_opt = "-o Duplex=DuplexTumble"
+    elif duplex == "none":
+        duplex_opt = "-o Duplex=None"
+
+    print(f"[*] Submitting Issue {log_code} ({page_opt or 'all pages'}, quality={quality}) to Brother DCP-J4120DW...")
+    cmd = f"lp -d Brother_DCP-J4120DW -o media=A4 -o ColorModel=Gray {quality_opt} {duplex_opt} {page_opt} '{target_file}'"
     print(f"  Command: {cmd}")
     res = os.system(cmd)
     if res == 0:
-        print("[✓] Draft print job successfully dispatched to Brother DCP-J4120DW.")
+        print(f"[✓] Print job for {log_code} successfully dispatched to Brother DCP-J4120DW.")
     else:
         print(f"[-] Print command returned code {res}.")
 
@@ -349,14 +364,14 @@ def main():
     subparsers = parser.add_subparsers(dest="subcommand", help="Subcommand to run")
     
     build_p = subparsers.add_parser("build", help="Build issue formats (MD, HTML, TXT, TEX, PDF)")
-    build_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    build_p.add_argument("issue", nargs="?", default=None, help="Issue code (e.g. W45 or Log_26_W45, defaults to current week)")
     
     draft_p = subparsers.add_parser("draft", help="Add unfinished draft or instant contribution")
     draft_p.add_argument("text", help="Raw notes, bullet points or rough thought")
     draft_p.add_argument("--title", help="Working title")
     draft_p.add_argument("--author", default="Kof // Podkroví", help="Author/Origin")
     draft_p.add_argument("--rubric", default="very_early_and_late_submissions", help="Target rubric")
-    draft_p.add_argument("--issue", default="W44", help="Issue code (W44)")
+    draft_p.add_argument("--issue", default=None, help="Issue code (defaults to current week)")
     draft_p.add_argument("--instant", action="store_true", help="Expand and insert immediately without waiting")
     
     inbox_p = subparsers.add_parser("inbox", help="List inbox drafts")
@@ -368,27 +383,29 @@ def main():
     finish_p.add_argument("--text", help="Final expanded text (optional, auto-expands if omitted)")
     
     weekly_p = subparsers.add_parser("weekly", help="Run autonomous weekly cycle (generate, compile, print draft, mail, push to boxC)")
-    weekly_p.add_argument("issue", nargs="?", default=None, help="Issue code (defaults to current week, e.g. W44)")
+    weekly_p.add_argument("issue", nargs="?", default=None, help="Issue code (defaults to current week, e.g. W45)")
     weekly_p.add_argument("--no-print", action="store_true", help="Do not send draft to printer")
     weekly_p.add_argument("--no-mail", action="store_true", help="Do not dispatch email")
     weekly_p.add_argument("--email", default="krystof.pesek@gmail.com", help="Recipient email")
     
     view_p = subparsers.add_parser("view", help="View ASCII terminal broadsheet")
-    view_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    view_p.add_argument("issue", nargs="?", default=None, help="Issue code (e.g. W45, defaults to current week)")
     
     subparsers.add_parser("status", help="Show deadline countdown and lunar status")
     
     print_p = subparsers.add_parser("print", help="Send issue draft to printer queue")
-    print_p.add_argument("issue", nargs="?", default="W44", help="Issue code (e.g. W44)")
+    print_p.add_argument("issue", nargs="?", default=None, help="Issue code (e.g. W45, defaults to current week)")
     print_p.add_argument("--pages", help="Page range to print (e.g. 1-2, 1-3)")
     print_p.add_argument("--all", action="store_true", help="Print all pages")
+    print_p.add_argument("--quality", default="Normal", choices=["Draft", "Normal", "High"], help="Print quality (default: Normal)")
+    print_p.add_argument("--duplex", choices=["none", "long", "short"], default=None, help="Duplex mode (default: printer default)")
     
     mail_p = subparsers.add_parser("mail", help="Send issue via email with PDF attached")
     mail_p.add_argument("email", nargs="?", default="krystof.pesek@gmail.com", help="Recipient email")
-    mail_p.add_argument("--issue", default="W44", help="Issue code (e.g. W44)")
+    mail_p.add_argument("--issue", default=None, help="Issue code (e.g. W45, defaults to current week)")
     
     deploy_p = subparsers.add_parser("deploy", help="Deploy to boxC web server http://pešek.com/konzdat")
-    deploy_p.add_argument("issue", nargs="?", default="W45", help="Issue code (e.g. W45 or Log_26_W45)")
+    deploy_p.add_argument("issue", nargs="?", default=None, help="Issue code (e.g. W45 or Log_26_W45, defaults to current week)")
     
     args = parser.parse_args()
     if args.subcommand == "build":
