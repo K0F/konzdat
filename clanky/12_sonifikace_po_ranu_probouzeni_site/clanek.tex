@@ -1,0 +1,101 @@
+\documentclass[a4paper,8.5pt]{article}
+\usepackage[a4paper,top=12mm,bottom=12mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.82]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK XII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XII}}\par\vspace{1pt}
+{\Large \headfont \textbf{SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE SÍTĚ}}\par\vspace{1pt}
+{\large \headfont \textbf{PROBOUZENÍ MĚSTA, ZÁTĚŽOVÝ RÁZ 50 HZ A EXPERIMENT V SUPERCOLLIDERU}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Termodynamický tep sítě, ranní deficit mezi pátou a šestou hodinou a nelineární FM syntéza jako ranní rituál proti iluzi cloudu.}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}\par
+\end{center}\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.72\linewidth]{/home/kof/src/konzdat/assets/plate_w45_08_merici_stul.png}\\[1pt]
+{\tiny\foliofont Obr. 12: Měřicí a poslechový stůl v ranní dílně: osciloskop, bezhlavý terminál SuperCollideru a cívka snímající rozptylové pole 50 Hz.}
+\end{center}\vspace{2pt}
+
+Pátá hodina ranní v~Praze na Žižkově. Okno do vnitrobloku je pootevřené na škvíru, dovnitř se vkrádá sychravý listopadový vzduch a~pach chladnoucího kouře z~komínů starých činžáků. V~rohu stolu chladne plecháček s~černou kávou bez cukru. Na stole nebzučí žádný komerční chytrý telefon naprogramovaný na syntetický dopaminový budík. Místo toho se v~terminálu ThinkPadu \texttt{t520} rozbíhá bezhlavý zvukový server \texttt{scsynth}.
+
+Na vstupní zvukovou kartu není připojen mikrofon snímající hluk ulice, nýbrž jednoduchá pasivní induktivní cívka -- vyřazené vinutí relé z~telefonní ústředny položené v~těsné blízkosti stěnového vedení 230~V. Do sluchátek AKG začíná proudit živá sonifikace kontinentální energetické soustavy.
+
+\textbf{1. Noční spánek a~mrtvé pásmo sítě (03:30--04:45)}
+Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a~jaderných bloků se točí v~líném setrvačném vakuu a~frekvence v~celoevropské soustavě ENTSO-E nepatrně plave v~pásmu $\pm 10\,\text{mHz}$ kolem nominálních 50,000~Hz.
+
+V~logaritmickém mapování SuperCollideru zní tato noční hodina jako hluboký, meditativní proud. Nelineární heterodyn vytváří zázněje s~periodou desítek sekund -- je to pomalý, organický dech krajiny. Sluch zachytává čistý sinusový tón bez vyšších harmonických, prostorově zakotvený přesně uprostřed stereofonní báze.
+
+\textbf{2. Zátěžový ráz mezi pátou a~šestou: Město se probouzí}
+V~05:15 nastává zlom. Na Žižkově, v~Karlíně i~v~průmyslových předměstích se rozsvěcují první okna. Pekaři v~pekárnách na Seifertově ulici zapínají masivní elektrické rotační pece. V~měnírnách Dopravního podniku na Olšanské cvakají usměrňovače pro ranní výjezd prvních tramvají linek 9 a~26. Sto tisíc lidí najednou zapíná rychlovarné konvice a~průtokové ohřívače.
+
+Tento simultánní nápor spotřeby způsobí okamžitý deficit kinetické energie v~soustavě. Frekvence sítě prudce padá: z~50,012~Hz přes 49,980~Hz až k~hranici 49,940~Hz. Pokles o~pouhých 60~mHz představuje pro přenosovou soustavu gigantický dynamický náraz o~výkonu tisíců megawattů.
+
+\textbf{3. Akustika exponenciálního stresu}
+Zatímco lidské ucho by 49,940~Hz sluchem od 50,000~Hz nerozeznalo, náš exponenciální syntezátor reaguje jako seismograf:
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item \textbf{Zrychlení heterodynu:} Zázněj mezi virtuálním krystalem 50,000~Hz a~živou sítí se díky mocninné funkci roztočí z~nočního klidu do rytmického staccata 6 až 8 úderů za sekundu. Zvuk začíná mechanicky pulzovat.
+\item \textbf{Expanze FM spektra:} Modulační index nosného tónu roste exponenciálně s~druhou mocninou odchylky. Původně kulatý basový drone se tříští do ostrých bronzových a~kovových postranních pásem -- jako když se pod napětím chvějí vysokonapěťové keramické izolátory.
+\item \textbf{Subharmonické zahlcení (tanh saturace):} Protože jde o~zápornou odchylku ($\Delta f < 0$), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a~přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a~my to slyšíme v~celé syrovosti.
+\end{enumerate}
+
+O~několik minut později zareagují řídicí systémy: vodní přečerpávací elektrárna Dlouhé Stráně a~vltavská kaskáda roztáčejí Francisovy turbíny, primární regulace začíná pumpovat megawatty zpět a~frekvence stoupá. Disonance ustupuje, zvuk se vyhlazuje.
+
+\textbf{4. Ranní cybernetický rituál proti iluzi cloudu}
+Většina moderní společnosti začíná den konzumací iluze: kontrolou notifikací, sociálních sítí a~zpráv o~abstraktní politice, servírovaných datacentry, která spotřebovávají gigawatty energie daleko za obzorem.
+
+Sedět v~šeru za svítání u~měřicího stolu s~běžícím SuperColliderem a~poslouchat reálné chvění 50~Hz sítě je hlubokým uzemněním. Není to hudba pro zábavu ani dekorativní ambient. Je to termodynamická pravda v~reálném čase. Poslech okamžitého energetického metabolismu lidského společenství v~celé jeho zranitelnosti a~síle. Než vyjdeme do ulic a~nastoupíme do první ranní tramvaje, víme přesně, kolik uhlí a~vody stálo její rozjetí.
+\end{multicols}
+
+\end{document}
