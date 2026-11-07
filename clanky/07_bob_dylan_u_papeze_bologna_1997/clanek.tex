@@ -1,0 +1,96 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK VII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK VII}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{BOB DYLAN U~PAPEŽE V~BOLOGNI 1997: DECH DUCHA A~SKEPSE KARDINÁLA RATZINGERA}}\par\vspace{3pt}
+{\small\foliofont \textbf{Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v~papežském kázání a~spor o~„popového proroka“}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_02_mariansky_sloup.png}\\[2pt]
+{\scriptsize\foliofont Obr. 7: Sakrální vertikála města – kulisa duchovního dialogu mezi poezií vzdoru a~autoritou církve.}
+\end{center}\vspace{4pt}
+
+Dne 27. září 1997 se italská Bologna stala dějištěm jednoho z~nejneuvěřitelnějších, nejsurrealističtějších a~zároveň nejhlubších kulturně-duchovních setkání 20. století. V~rámci XXIII. Světového eucharistického kongresu vystoupil před třemi sty tisíci mladých katolíků a~před zraky těžce nemocného papeže Jana Pavla II. americký židovský písničkář, básník a~ikona kontrakultury šedesátých let Bob Dylan.
+
+\textbf{Vystoupení na eucharistickém pódiu}
+Scéna měla téměř biblické rozměry. Dylan, oděný v~tmavém obleku a~s~bílým kovbojským kloboukem naraženým hluboko do čela, přistoupil k~mikrofonu se svou kapelou. Zahrál tři zásadní písně své kariéry: eschatologickou hymnu \emph{Knockin' on Heaven's Door}, apokalyptické varování \emph{A~Hard Rain's A-Gonna Fall} a~jako slavnostní přídavek píseň \emph{Forever Young}.
+
+Když dozněly poslední tóny elektrické kytary, Dylan sundal kovbojský klobouk, pomalým a~uctivým krokem vystoupal po schodech na vyvýšenou tribunu k~papežskému trůnu, hluboce se uklonil a~podal ruku Janu Pavlu II. Polský papež, ač sám zlomený Parkinsonovou chorobou a~únavou, se na amerického rebela vřele usmál a~oběma rukama sevřel jeho dlaň.
+
+\textbf{Papežovo kázání: Kde vane vítr?}
+Následovalo kázání, které vešlo do dějin moderní homiletiky. Jan Pavel II. odložil předem připravené teologické formule a~ve své řeči přímo zareagoval na Dylanův nejslavnější protestsong \emph{Blowin' in the Wind}:
+\begin{quote}
+\emph{„Právě zde zazněla píseň vašeho přítele, v~níž se říká, že odpověď vane ve větru. Ano, přátelé! Odpověď skutečně vane ve větru! Ale není to ten vítr, který věci odnáší do nicoty a~prázdna; je to vítr, který je dechem a~hlasem Ducha svatého, dechem života, hlasem, který volá a~praví: Přijďte!}\\
+\emph{Ptáte se mě, kolik cest musí člověk ujít, než se stane mužem? Říkám vám: Je jen jedna jediná cesta pro člověka, a~tou je cesta Ježíše Krista, který o~sobě řekl: Já jsem Cesta, Pravda a~Život.“}
+\end{quote}
+Tato schopnost propojit sekulární protestsong s~teologií Ducha svatého vyvolala u~třísettisícového davu nepopsatelné nadšení. Jan Pavel II. ukázal neobyčejnou pastorační velkorysost a~porozumění pro existenciální úzkost moderního člověka.
+
+\textbf{Hněv kardinála Ratzingera a~spor o~popového proroka}
+Ne všichni ve Vatikánu však sdíleli papežovo nadšení. V~zákulisí kongresu zuřil ostrý teologický spor. V~čele odporu stál tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější papež Benedikt XVI.).
+
+Ratzinger byl z~přítomnosti Boba Dylana na eucharistické bohoslužbě hluboce znechucen. Ve svých pamětech z~roku 2007 bez obalu přiznal, že vyvinul veškeré úsilí, aby vystoupení zabránil:
+\begin{quote}
+\emph{„Měl jsem vážné důvody k~pochybnostem – a~stále je mám – zda bylo správné nechat vystoupit tento typ proroků na takovém shromáždění. Dylan představuje zcela odlišný kulturní proud, popový fenomén, který je vnitřně cizí posvátnému charakteru eucharistie.“}
+\end{quote}
+Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, které potlačuje rozum a~kontemplaci, a~že Dylanovo poselství je relativistické a~neslučitelné s~katolickým dogmatem. Jan Pavel II. však svého prefekta rázně přehlasoval.
+
+Tato historická epizoda demonstruje věčný vnitřní zápas církve i~celé evropské kultury: na jedné straně stojí mystická, dialogická otevřenost, která dokáže najít zrnko božské pravdy i~v~chraplavém hlase židovského barda z~Minnesoty, na straně druhé přísná dogmatická skepse, střežící čistotu tradice před vpádem profánního světa.
+\end{multicols}
+\end{document}

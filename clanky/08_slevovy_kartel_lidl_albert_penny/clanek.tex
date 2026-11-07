@@ -1,0 +1,103 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK VIII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK VIII}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A~DIGITÁLNÍ KLECE APLIKACÍ}}\par\vspace{3pt}
+{\small\foliofont \textbf{Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a~obrana rodinným sešitem}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_03_pekac_zebra_chleb.png}\\[2pt]
+{\scriptsize\foliofont Obr. 8: Pečicí plech a~poctivý domácí chléb – nejlepší protilátka proti supermarketovému oligopolu.}
+\end{center}\vspace{4pt}
+
+Česká republika drží v~rámci celé Evropské unie jedno smutné, ponižující prvenství: více než šedesát procent veškerých potravin se v~tuzemských obchodech prodá výhradně v~tzv. „akčních slevách“. Žádná jiná země na kontinentu nepropadla tak brutální slevové psychóze jako my. Tato situace však není výsledkem přirozené konkurence na volném trhu, ale důsledkem dokonale zorganizovaného chování nadnárodního obchodního oligopolu.
+
+\textbf{Svatá trojice českého maloobchodu}
+Trh s~potravinami v~ČR je pevně rozdělen mezi tři gigantické zahraniční holdingy:
+\begin{itemize}
+\item \textbf{Schwarz Gruppe (Německo):} Provozuje diskontní řetězec \textbf{Lidl} a~hypermarkety \textbf{Kaufland}.
+\item \textbf{Ahold Delhaize (Nizozemsko):} Provozuje supermarkety a~hypermarkety \textbf{Albert}.
+\item \textbf{REWE Group (Německo):} Ovládá diskonty \textbf{Penny Market} a~supermarkety \textbf{Billa}.
+\end{itemize}
+
+Tato skupina ovládá přes osmdesát procent distribuce potravin v~zemi. Vztahy mezi nimi nenesou znaky otevřené tržní soutěže, ale tichého, algoritmicky řízeného kartelu.
+
+\textbf{Mechanismus letákové iluze a~umělých marží}
+Jak tato past funguje v~praxi? Základní mechanismus spočívá v~umělém nafukování tzv. „doporučených běžných cen“. Řetězec nasadí na kostku obyčejného másla absurdní regálovou cenu 75 Kč. Tuto cenu prakticky nikdo nekupuje a~slouží pouze jako psychologická kotva. Následně řetězec vytiskne lesklý mnohastránkový leták, v~němž velkolepě oznámí „NEUVĚŘITELNOU SLEVU 33 \%“ a~nabídne máslo za 49,90 Kč.
+
+Když se podíváte na časovou osu letáků, spatříte dokonalou kartelovou choreografii:
+\begin{itemize}
+\item \textbf{1. týden:} Slevu na máslo za 49,90 Kč nasadí Lidl. Zákazníci vezmou prodejny útokem.
+\item \textbf{2. týden:} Akce v~Lidlu končí, máslo vrací na 75 Kč. Štafetu přebírá Albert s~máslem za 49,90 Kč.
+\item \textbf{3. týden:} Albert zdražuje, slevu ohlašuje Penny Market.
+\end{itemize}
+Zboží se točí v~nekonečném cyklickém tanci. Zákazník je držen v~permanentním stresu a~pocitu nedostatku, kvůli němuž plánuje své týdenní cesty městem nikoli podle toho, co potřebuje, ale podle toho, který řetězec má zrovna „svůj slevový týden“.
+
+\textbf{Digitální klec: Od papíru k~biometrickému profilování}
+V~posledních dvou letech prochází tento kartel zlověstnou mutací. Řetězce začaly masivně omezovat tištěné papírové letáky a~nutí zákazníky instalovat mobilní aplikace: \emph{Lidl Plus}, \emph{Můj Albert}, \emph{Penny karta}.
+
+Mnoho lidí se domnívá, že jde o~modernizaci a~ekologii. Ve skutečnosti jde o~brutální nástroj behaviorálního dohledu. Za slevu tří korun na litru mléka zákazník platí tím, že aplikaci povolí přístup k~přesné GPS poloze, Bluetooth majákům na prodejně, identifikátoru telefonu a~kompletní historii svých rodinných nákupů. Algoritmy dynamického naceňování přesně vědí, v~kolik hodin přicházíte, jaké značce dáváte přednost a~jakou maximální cenu jste ochotni zaplatit, než odejdete ke konkurenci.
+
+\textbf{Bezzubý ÚOHS a~samizdatová obrana}
+Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v~Brně zůstává k~tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v~nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o~cenách“. Že kartelové chování dnes neřídí ředitelé v~zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v~reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z~nejvyšších v~celé Evropě.
+
+Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z~telefonů. Vrátit se k~nákupu základních surovin od lokálních sedláků a~farmářů. A~především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a~nekrmit algoritmickou hydru supermarketů.
+\end{multicols}
+\end{document}

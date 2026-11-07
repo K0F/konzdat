@@ -1,0 +1,95 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK IV}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK IV}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{ZPRÁVA Z~ELDARU: CO KUTÍ KLOKÁNEK A~JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY}}\par\vspace{3pt}
+{\small\foliofont \textbf{Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a~finální aktualizace Nebezpečné knihy Shaddacka a~Klokánka}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_07_kniha_samizdat.png}\\[2pt]
+{\scriptsize\foliofont Obr. 4: Otevřená samizdatová kniha – paměť digitálního disentu a~technologické subverze.}
+\end{center}\vspace{4pt}
+
+Server \texttt{eldar.cz} funguje v~českém internetovém prostoru jako nezlomný maják už od konce devadesátých let. V~době, kdy korporátní sítě polykají osobní weby a~nutí uživatele do sterilních šablon, zůstává Eldar svobodným archivem indimédií, filmů, orální historie, filosofie a~partyzánského disentu. Nahlédli jsme do digitální dílny jeho správce Jakuba „Klokánka“ Goldmanna (filmového dokumentaristy, fotografa a~pedagoga FAMU Honzy Šípka), abychom zjistili, na čem v~těchto podzimních dnech pracuje.
+
+\textbf{Co Klokánek právě kutí v~terénu}
+Klokánkův tvůrčí rozptyl propojuje precizní vědecký dokument s~citlivým lidským vhledem a~angažovanou investigativou:
+\begin{itemize}
+\item \textbf{Voda pro život (Světová premiéra v~Divadle Viola, říjen 2026):} Režisérka Martina Spurná dokončila ve spolupráci s~Akademií věd ČR rozsáhlý třídílný populárně vědecký cyklus (\emph{Pitná voda}, \emph{Znečištění vody} a~\emph{Voda v~krajině}). Honza Šípek stál za kamerou celého projektu. Výsledkem je vizuálně poctivá freska shrnující mnohaleté výzkumy českých hydrologů, pedologů a~hydrobiologů – od hlubinných vrtů přes lesní rašeliniště až po analytické laboratoře.
+\item \textbf{Nedej se: Politika rozkladu (Česká televize, 2026):} Investigativní dokumentární snímek z~cyklu Nedej se (režie Vojta Koštíř, kamera Honza Šípek). Film bez příkras zmapoval systematickou likvidaci záchranných programů péče o~přírodu a~vzácné biotopy, paralyzování národních parků a~škrcení ekologické výchovy pod současným politickým vedením resortu.
+\item \textbf{Černobílý film pro knihu Saši Uhlové:} V~pražské literární kavárně Kafe nůžky papír byla uvedena kniha investigativní novinářky Saši Uhlové \emph{„V pasti české pomoci: Ukrajinci mezi solidaritou, odmítáním a~selháním státu“}. Klokánek doprovodil knihu souborem reportážních fotografií exponovaných postaru na klasický černobílý kinofilm s~poctivou zrnitostí.
+\item \textbf{Dumaj, jak tam budeš žít (ČT2):} Dokumentární trojportrét režiséra Jakuba Fišera s~Klokánkovou kamerou, který s~mimořádnou citlivostí sleduje osudy a~vnitřní zrání ukrajinských dospívajících uprchlíků žijících v~Brně.
+\end{itemize}
+
+\textbf{Stav Nebezpečné knihy v~nakladatelství Dokořán}
+Největší legendou obestřený projekt serveru Eldar je bezpochyby \emph{Nebezpečná kniha – umění digitální války}. Tuto monumentální příručku připravují Shaddack (legendární encyklopedista, chemik a~hardwarový hacker z~Křemencárny) a~Klokánek pro prestižní nakladatelství Dokořán.
+
+Na webové stránce \texttt{eldar.cz/kniha} svítí lakonická, ale odzbrojující odpověď na věčnou otázku čtenářů:
+\begin{quote}
+\emph{„KDY UŽ KONEČNĚ VYJDE? Děláme na tom jedenáctý rok. Máme napsáno. Editujeme a~updatujeme.“}
+\end{quote}
+
+Kniha je zamýšlena jako nekompromisní „průvodce praktického paranoika po vlastním soukromí“. Mapuje stopy, které moderní člověk zanechává od kapes s~chytrým telefonem a~platebními kartami přes fyzickou architekturu PC až po sociální grafy nad sítí, algoritmy Facebooku a~sledovací mašinérii tajných služeb odhalené Edwardem Snowdenem.
+
+Dobrou zprávou pro netrpělivou komunitu je fakt, že z~knihy začaly do veřejného prostoru unikat první ucelené kapitoly. V~kulturním čtrnáctideníku \textbf{A2 (číslo 9/2026)} vyšla Klokánkova esej \emph{Podzemní knihovna knihoven}, detailně rozebírající fenomén stínové undergroundové digitální knihovny Anna's Archive, která zachraňuje světové literární dědictví před korporátními paywally. Současně v~Deníku Alarm vyšel rozsáhlý text \emph{Svobodný Mastodon ve svobodném Fediversu}.
+
+Nebezpečná kniha tak po jedenácti letech zrání vstupuje do cílové rovinky. V~době, kdy se internet mění v~korporátní oplocenou past, bude její vydání pro český samizdat zásadní událostí.
+\end{multicols}
+\end{document}

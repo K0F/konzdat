@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>IX. KUCHAŘKA V&nbsp;PASCALU OD HELENY HEROUTOVÉ: DATA Z&nbsp;RUČNÍHO SEŠITU RECEPTŮ KAMILY — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 11pt;
+            line-height: 1.35;
+            margin: 0;
+            padding: 24px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2px solid #222;
+            border-bottom: 2px solid #222;
+            padding: 8px 0;
+            margin-bottom: 16px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 18pt;
+            margin: 4px 0;
+            line-height: 1.2;
+        }
+        .meta {
+            font-size: 9pt;
+            font-weight: bold;
+            margin: 0;
+        }
+        .subtitle {
+            font-size: 10.5pt;
+            font-style: italic;
+            margin: 4px 0 0 0;
+            color: #444;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 22px;
+            column-rule: 1px solid #777;
+        }
+        .illustration-box {
+            text-align: center;
+            margin-bottom: 12px;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 95%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 4px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #555;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 8px 16px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 3px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            border: 1px solid #888;
+            white-space: pre-wrap;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            margin: 6px 0;
+            padding-left: 8px;
+            font-style: italic;
+        }
+        footer {
+            margin-top: 20px;
+            border-top: 1px solid #777;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            text-align: center;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK IX</p>
+        <h1>KUCHAŘKA V&nbsp;PASCALU OD HELENY HEROUTOVÉ: DATA Z&nbsp;RUČNÍHO SEŠITU RECEPTŮ KAMILY</h1>
+        <p class="subtitle">Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="/home/kof/src/konzdat/assets/plate_kucharka_kamila.png" alt="KUCHAŘKA V&nbsp;PASCALU OD HELENY HEROUTOVÉ: DATA Z&nbsp;RUČNÍHO SEŠITU RECEPTŮ KAMILY">
+            <figcaption>Obr. 9: 1-bitový ditherovaný sken z&nbsp;autentického ručně psaného sešitu receptů Kamily Heroutové.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Při důkladném zkoumání rozsáhlých archivních disků ze stanice <code>bazina</strong> a&nbsp;rodinných fotografických fondů rodiny Heroutových jsme narazili na mimořádný poklad. V&nbsp;adresáři <code>KAMILA\_KUCHARKA</strong> ležely desítky pečlivě naskenovaných stran ručně psaného rodinného sešitu receptů paní Kamily a&nbsp;Heleny Heroutových.</p>
+<p>Vyvstala před námi naléhavá otázka: jakým způsobem uchovat křehkou paměť lidské chuti, rodinného tepla a&nbsp;poctivého vaření v&nbsp;digitální éře, aniž bychom ji vydali napospas komerčním kuchařským webům plným sledovacích skriptů a&nbsp;vyskakovacích reklam?</p>
+<p><strong>Volba jazyka Pascal: Řád a&nbsp;čistota</strong>
+Odpověď byla ryze samizdatová: přepsat a&nbsp;rekonstruovat kuchařku do čistého, deterministického zdrojového kódu v&nbsp;jazyce Pascal (<code>kucharka.pas</strong>). Jazyk Pascal, vytvořený profesorem Niklausem Wirthem na přelomu 60. a&nbsp;70. let pro výuku strukturovaného myšlení, má s&nbsp;poctivou kuchyní překvapivě mnoho společného. Vylučuje chaos, trestá nedbalost a&nbsp;vyžaduje přesné definování surovin dříve, než se přistoupí k&nbsp;samotnému algoritmu vaření:</p>
+<p>\begin{verbatim</strong>
+type
+  TKategorie = (Polevky, HlavniJidla, Cukrovi, Peceni);
+  TRecept = record
+    Nazev: string[60];
+    Kategorie: TKategorie;
+    DobaPripravy: integer; { v&nbsp;minutach </strong>
+    Suroviny: array[1..8] of string[60];
+    PocetSurovin: integer;
+    Postup: string[255];
+    TajemstviKamily: string[120];
+  end;
+\end{verbatim</strong></p>
+<p><strong>Autentická data z&nbsp;Kamilina sešitu</strong>
+Z&nbsp;naskenovaných listů (viz reprodukce na vedlejší straně) jsme do datových struktur programu přepsali šest klíčových receptů:
+\begin{enumerate</strong>
+<li><strong>Zavářená kmínová polévka pro dva:</strong> Jednoduchá polévka starých časů. Základem je malá cibule zpěněná na másle, dvě brambory nakrájené na drobné kostky, lžička sladké a&nbsp;špetka pálivé papriky. Po změknutí brambor se přidá litr mléka s&nbsp;rozkvedlanou lžící hrubé mouky a&nbsp;zavaří se. Tajemství Kamily: <em>„Při vaření nešetřit celým kmínem a&nbsp;před podáváním vmíchat lžíci kyselé smetany.“</strong>
+<li><strong>Dělové koule (nepečené cukroví):</strong> 10 dkg pravého másla, 10 lžic jemného moučkového cukru, 1 sáček vanilkového cukru, 1 vaječný žloutek a&nbsp;dvě lžíce holandského kakaa. Z&nbsp;husté propracované hmoty se vyválí kuličky a&nbsp;obalí se v&nbsp;kokosu nebo mletých vlašských ořeších.
+<li><strong>Vosí hnízda s&nbsp;rumovým krémem:</strong> 16 dkg najemno rozdrcených piškotů, 16 dkg cukru moučky, 6 dkg másla, 2 lžíce mléka, 2 lžíce kakaa a&nbsp;kapka tuzemáku. Krém: do 5 dkg másla utřít žloutek, vanilku a&nbsp;rum. Hmota se vtlačí do formiček vysypaných moučkovým cukrem, vyklepne a&nbsp;uzavře piškotem.
+<li><strong>Kočičí oči s&nbsp;rybízovou marmeládou:</strong> Křehké těsto z&nbsp;10 dkg hladké mouky, 8 dkg másla a&nbsp;cukru. Vykrajují se plná kolečka a&nbsp;kolečka s&nbsp;třemi dírkami. Po upečení se slepují ostrou domácí rybízovou zavařeninou a&nbsp;sypou vanilkou.
+<li><strong>Babiččino kuře na česneku a&nbsp;slanině:</strong> Kuře naporcované na čtvrtky, osolené a&nbsp;opepřené. Do litinového pekáče se nakrájí na kostičky domácí uzená slanina a&nbsp;přidá se celá hlavička třeného českého česneku. Peče se pomalu pod poklopem.
+<li><strong>Sváteční taštičky z&nbsp;listového těsta:</strong> Balíček poctivého listového těsta naplněný směsí mletého vepřového masa, vejce, jemně nasekané cibulky, uzené slaniny a&nbsp;strouhané citronové kůry.
+\end{enumerate</strong></p>
+<p>Program byl úspěšně zkompilován pomocí kompilátoru Free Pascal (<code>fpc -O2 kucharka.pas</strong>) přímo na naší hlavní pracovní stanici <code>t520</strong>. Vzniklý binární soubor <code>kucharka</strong> funguje v&nbsp;textovém terminálu napříč všemi uzly flotily (<code>t520</strong>, <code>bazina</strong>, <code>boxC</strong>). Stisknutím klávesy si může kdokoli z&nbsp;nás v&nbsp;dílně kdykoli vyvolat postupy, které voní dětstvím a&nbsp;domovem.</p>
+        </div>
+    </main>
+    <footer>
+        COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT // 600 DPI PRINT SUITE
+    </footer>
+</body>
+</html>

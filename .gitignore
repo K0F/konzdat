@@ -5,3 +5,5 @@ __pycache__/
 *.out
 *.toc
 .DS_Store
+*.o
+kucharka

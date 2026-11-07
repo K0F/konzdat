@@ -1,0 +1,108 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK III}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK III}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A~INTERVENCE NA HRANĚ ZÁKONA}}\par\vspace{3pt}
+{\small\foliofont \textbf{Kompletní autorizovaný překlad manifestu, mise Weise7 v~Neuköllnu, policejní hrozby BKA pro PRISM a~nejnovější intervence (2021–2026)}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/ce_logo_mono.png}\\[2pt]
+{\scriptsize\foliofont Obr. 3: Vektorové logo The Critical Engineering Working Group (Berlin).}
+\end{center}\vspace{4pt}
+
+V~říjnu roku 2011 zformulovala trojice mezinárodních inženýrů, umělců a~hackerů v~berlínské dělnické čtvrti Neukölln dokument, který se stal formativní doktrínou pro celou generaci tvůrců odmítajících přijímat technologie jako pasivní, poslušní spotřebitelé. Julian Oliver, Gordan Savičić a~Danja Vasiliev založili The Critical Engineering Working Group a~vyhlásili manifest, jehož platnost s~nástupem korporátní umělé inteligence a~všudypřítomného dohledu exponenciálně roste.
+
+Přinášíme kompletní, autorizovaný překlad všech jedenácti bodů této nezlomné inženýrské charty:
+
+\textbf{MANIFEST KRITICKÉHO INŽENÝRSTVÍ}
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\item \textbf{Kritický inženýr považuje Inženýrství za nejvlivnější jazyk naší doby,} který formuje způsob, jakým se pohybujeme, komunikujeme a~myslíme. Úkolem Kritického inženýra je tento jazyk zkoumat a~využívat, a~odhalovat tak jeho vliv.
+\item \textbf{Kritický inženýr považuje jakoukoli technologii, na níž jsme závislí, za výzvu i~hrozbu.} Čím větší je závislost na technologii, tím větší je nutnost zkoumat a~odhalovat její vnitřní mechanismy, bez ohledu na vlastnická práva či právní omezení.
+\item \textbf{Kritický inženýr zvyšuje povědomí o~tom,} že s~každým technologickým pokrokem je zpochybňována naše techno-politická gramotnost.
+\item \textbf{Kritický inženýr dekonstruuje a~vyvolává podezřívavost vůči bohatým uživatelským rozhraním} (rich user experiences).
+\item \textbf{Kritický inženýr nahlíží za „úžas z~realizace“} (awe of implementation), aby identifikoval metody vlivu a~jejich konkrétní dopady.
+\item \textbf{Kritický inženýr si uvědomuje, že každé inženýrské dílo přetváří svého uživatele} úměrně tomu, jak moc je na něm uživatel závislý.
+\item \textbf{Kritický inženýr rozšiřuje pojem „stroj“,} aby obsáhl vzájemné vztahy zahrnující zařízení, těla, agenty, síly a~sítě.
+\item \textbf{Kritický inženýr sleduje prostor mezi výrobou a~spotřebou technologie.} Rychlým reagováním na změny v~tomto prostoru odhaluje momenty nerovnováhy a~klamu.
+\item \textbf{Kritický inženýr čerpá z~historie umění, architektury, aktivismu, filozofie a~vynálezectví,} kde nachází příkladná díla Kritického inženýrství. Strategie a~myšlenky z~těchto oborů přejímá a~nově nasazuje.
+\item \textbf{Kritický inženýr si všímá, že psaný kód proniká do sociální a~psychologické sféry,} kde reguluje chování mezi lidmi a~stroji. Snahou je rekonstruovat tato omezení skrze digitální exkavaci.
+\item \textbf{Kritický inženýr považuje exploit (zranitelnost) za nejžádoucnější formu odhalení pravdy.}
+\end{enumerate}
+
+\textbf{Poslání Studia Weise7 a~střety se státní mocí}
+Fyzickou základnou hnutí se stalo Studio Weise7 na adrese Weisestraße 7 v~Berlíně. Studio vzniklo jako nezávislý prostor fungující na pomezí hardwarové dílny, výzkumné laboratoře a~otevřeného fóra. Jeho posláním bylo a~je demystifikovat síťovou infrastrukturu – brát telekomunikační hardware, proprietární protokoly a~proprietární čipy a~rozebírat je v~otevřených kurzech (Networkshop, UNIX CLI, Othernet) přímo před zraky veřejnosti.
+
+Činnost skupiny se však záhy ocitla v~hledáčku státních orgánů. Nejznámější incident proběhl na festivalu \textbf{Transmediale 2014} v~berlínském Haus der Kulturen der Welt. Julian Oliver a~Danja Vasiliev zde vystavili intervenci \emph{PRISM: The Beacon Frame} (též známou jako PRISM: Tower). Šlo o~funkční mobilní GSM odposlechovou buňku, postavenou na open-source softwaru a~SDR rádiu, demonstrující techniky plošného šmírování NSA. Instalace zachycovala signály telefonů v~sále a~rozesílala návštěvníkům automatické SMS zprávy s~varováním o~zranitelnosti jejich přístrojů.
+
+Vedení festivalu a~technický dozor propadli panice. Kvůli stížnostem diváků pohrozili umělcům, že pokud okamžitě nevypnou napájení, nahlásí je německé federální kriminální policii (\textbf{BKA}). Vzhledem k~tomu, že německé zákony trestají neoprávněné zachycení rádiového provozu několikaletým vězením a~organizátoři odmítli poskytnout právní ochranu, muselo být dílo umlčeno.
+
+Podobný rozruch vzbudil dřívější projekt \emph{Newstweek} (cena Golden Nica na festivalu Prix Ars Electronica) – zařízení maskované jako běžná elektrická rozdvojka do zdi v~kavárnách, které nepozorovaně provádělo man-in-the-middle útok na Wi-Fi a~v~reálném čase přepisovalo novinové titulky na obrazovkách hostů, či \emph{The Transparency Grenade} – funkční odposlechová a~útočná platforma uzavřená v~průhledném pouzdře sovětského ručního granátu F1.
+
+\textbf{Poslední intervence a~vývoj (2021–2026)}
+I~po formálním uzavření desetiletého cyklu pracovní skupiny (2011–2021) zůstávají autoři v~první linii technologického odporu:
+\begin{itemize}
+\item \textbf{Science is Poetry (Julian Oliver, 2026):} Nejnovější softwarová past nasazená na webu. Využívá procedurální generátory k~lapení agresivních web crawlerů a~AI harvesterů korporací do nekonečného, rekurzivního labyrintu nonsensových básní a~falešných sémantických struktur, čímž vyčerpává jejich servery.
+\item \textbf{WannaScry! (Danja Vasiliev, 2023/2026):} Intervence simulující kompromitaci videokonferenčních platforem. Demonstruje, jak strojové vidění tajně extrahuje nálady, mikrovýrazy a~biometrické ukazatele účastníků firemních porad.
+\item \textbf{Professorship na Merz Akademie (2025/2026):} Danja Vasiliev byl jmenován profesorem nových médií na Merz Akademie ve Stuttgartu, čímž se doktrína Critical Engineering stává pevnou součástí akademického vzdělávání nové generace.
+\item \textbf{Phase Shift (Studio Weise7, 2023):} Rotující mechanická soustava antén měřící prostorové vyzařování a~paprskové formování (beamforming) 5G vysílačů v~Neuköllnu.
+\end{itemize}
+\end{multicols}
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK VI}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK VI}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{SOUDNÍČKY A~KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A~BIZAR ČESKÝCH ULIC}}\par\vspace{3pt}
+{\small\foliofont \textbf{Když lupiči poděkují policejní hlídce za přednost na přechodu a~další panoptikální střípky z~městských svodek}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w44_opncam_vecer.png}\\[2pt]
+{\scriptsize\foliofont Obr. 6: Večerní pouliční osvětlení – kulisa městských grotesek a~nočních policejních zásahů.}
+\end{center}\vspace{4pt}
+
+České a~moravské policejní svodky představují fascinující literární žánr. Kdyby dnes žil Karel Čapek, nemusel by chodit k~pražskému policejnímu ředitelství na Karlově náměstí pro materiál do svých legendárních soudniček v~Lidových novinách; stačilo by mu projít ranní hlášení z~okresních měst. Uplynulý týden přinesl příběhy, v~nichž se lidská pošetilost, bizar a~nečekaná noblesa mísí do ryzí české grotesky.
+
+\textbf{Vyškovská lekce ze společenské etikety}
+Jednoznačným vítězem týdenní přehlídky absurdit se stal případ z~jihomoravského Vyškova. Dva mladíci se v~pozdních nočních hodinách vloupali do místního restauračního zařízení. Akce proběhla bez větších zádrhelů: pachatelé napěchovali sportovní tašky drahým alkoholem, cigaretami a~pokladnou s~hotovostí a~vydali se svižným krokem na ústup spícími ulicemi.
+
+Když přicházeli k~přechodu pro chodce na hlavní třídě, blížil se k~nim osobní automobil. Řidič vozu, vida dva chodce s~těžkými taškami hodlající přejít vozovku, vzorně zpomalil a~zastavil před bílými pruhy, aby jim dal přednost.
+
+Mladíky toto gentlemanské gesto natolik dojalo, že zapomněli na veškerou kriminální obezřetnost. Místo aby sklopili zrak a~zmizeli ve tmě, projevili příkladné vychování: oba se na řidiče široce usmáli, svorně mu pokynuli rukou a~sborově a~zřetelně pronesli: \emph{„Děkujeme, šéfe!“}.
+
+Drobný háček spočíval v~tom, že zastavivším vozidlem byl služební vůz Policie České republiky v~civilním provedení se dvěma uniformovanými policisty za sklem. Policisté si v~záři halogenových světel z~bezprostřední blízkosti prohlédli nejen rozzářené tváře obou slušňáků, ale především lahve značkového rumu a~páčidlo vykukující z~polorozepnutého batohu. Než zloději stačili dokončit krok na protějším chodníku, zaklapla za nimi pouta. Slušnost sice šlechtí člověka, ale v~tomto případě zkrátila vyšetřování z~obvyklých týdnů na pouhých dvanáct sekund.
+
+\textbf{Letecká paranoia a~anonymní útočníci}
+Na opačném pólu stála situace na pražském Letišti Václava Havla v~Ruzyni. Začátkem listopadu paralyzovala provoz série anonymních e-mailových výhrůžek, které tvrdily, že na palubách letadel směřujících do Prahy jsou umístěny nástražné výbušné systémy. 
+
+Pyrotechnici, kynologové se speciálně vycvičenými psy a~elitní složky Národní centrály proti terorismu (NCOT) strávili desítky hodin v~terénu evakuací terminálů a~prohlídkami trupů letadel. Všechny hrozby se naštěstí ukázaly jako falešné. Šlo o~koordinovaný hybridní útok vedený skrze anonymní zahraniční sítě Tor a~VPN s~cílem vyvolat paniku a~ekonomické škody.
+
+\textbf{Dopravní folklor: Rekordmani bez papírů}
+Moravská metropole Brno nezůstala pozadu. Hlídka městské policie v~Židenicích zastavila řidiče ve staré Škodě Felicia, který jel v~protisměru a~bez rozsvícených světel. Při kontrole vyšlo najevo, že čtyřicetiletý muž má vysloveno neuvěřitelných sedm platných zákazů řízení, test na amfetamin svítil jako vánoční stromeček a~na zadním sedadle vezl ukradenou dopravní značku „Zákaz vjezdu všech vozidel“, kterou si podle vlastních slov vezl domů, aby si ji pověsil nad postel pro štěstí.
+\end{multicols}
+\end{document}

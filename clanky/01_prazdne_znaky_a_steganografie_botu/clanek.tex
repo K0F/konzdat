@@ -1,0 +1,106 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK I}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK I}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A~ZRADA WYSIWYG}}\par\vspace{3pt}
+{\small\foliofont \textbf{Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a~etika neviditelnosti}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/ce_logo_mono.png}\\[2pt]
+{\scriptsize\foliofont Obr. 1: Znak Kritického inženýrství – ochrana sémantické suverenity proti neviditelné syntetické manipulaci.}
+\end{center}\vspace{4pt}
+
+V~posledních měsících jsme svědky tiché, ale zásadní strukturální proměny digitálního písma. Běžný uživatel, novinář či programátor stále vnímá text jako prostou a~čitelnou sekvenci viditelných glyfů – písmen, číslic a~interpunkčních znamének. Pod tímto zdánlivě klidným povrchem se však rozprostírá rozsáhlé a~nebezpečné spektrum tzv. neviditelných znaků standardu Unicode. Původně vznikly s~bohulibým záměrem: měly řešit jemnou mikrotypografii, vícejazyčnou sazbu arabského či indického písma nebo řízení dvousměrného toku textu. Dnes se však staly primárním nástrojem pro neviditelnou steganografii, skryté sledování původu textu a~utajenou komunikaci mezi autonomními boty za zády člověka.
+
+\textbf{Anatomie neviditelného spektra Unicode}
+Standard Unicode definuje celou řadu znaků, které při běžném vykreslení nezabírají žádnou šířku nebo dokonale napodobují běžnou mezeru:
+\begin{itemize}
+\item \textbf{ZWSP (U+200B, Zero Width Space):} Nulová mezera (UTF-8 bajty \texttt{0xE2 0x80 0x8B}). Slouží jako neviditelný oddělovač slov.
+\item \textbf{ZWNJ (U+200C, Zero Width Non-Joiner):} Zabraňuje slití ligatur (\texttt{0xE2 0x80 0x8C}).
+\item \textbf{ZWJ (U+200D, Zero Width Joiner):} Vynucuje spojení glyfů (\texttt{0xE2 0x80 0x8D}), masivně zneužívaný u~složených emoji.
+\item \textbf{WJ (U+2060, Word Joiner):} Zabraňuje zalomení řádku v~daném bodě bez jakékoli viditelné mezery.
+\item \textbf{BOM / ZWNBSP (U+FEFF):} Byte Order Mark, v~textu fungující jako neviditelná nezlomitelná mezera nulové šířky (\texttt{0xEF 0xBB 0xBF}).
+\item \textbf{NBSP (U+00A0):} Nezlomitelná mezera (\texttt{0xC2 0xA0}), která má viditelnou šířku, ale jiný bajtový kód než ASCII mezera (\texttt{0x20}).
+\item \textbf{Tag Characters (Plane 14, U+E0001–U+E007F):} Sada 128 neviditelných řídicích znaků zrcadlících celou ASCII tabulku.
+\item \textbf{Bidi Overrides (RLO U+202E, LRO U+202D):} Řídicí znaky pro změnu směru toku textu zleva doprava a~zprava doleva.
+\end{itemize}
+
+\textbf{Steno-komunikace a~skryté kanály syntetických agentů}
+Propojením těchto neviditelných entit vznikají tzv. covert channels (skryté komunikační kanály). Dva autonomní softwaroví boti si mohou vyměňovat binární data přímo v~těle veřejného tweetu, git commitu, komentáře na sociální síti nebo e-mailu. Stačí prostá binární modulace: ZWSP představuje logickou nulu a~ZWNJ logickou jedničku. Do zdánlivě nevinné věty o~počasí tak lze bez vědomí lidského čtenáře vložit zašifrovaný hash, exfiltrovaný privátní klíč nebo instrukci pro koordinovaný útok botnetu. Při použití čtyřstavové modulace (ZWSP, ZWNJ, ZWJ, BOM) lze na jediný neviditelný znak zakódovat rovnou dva bity informace.
+
+Korporátní laboratoře vyvíjející velké jazykové modely (LLM) tuto techniku cynicky adoptovaly pro tzv. \emph{LLM watermarking}. Každý odstavec textu vygenerovaný komerční neuronovou sítí je nepozorovaně proložen matematicky spočítaným vzorcem nulových mezer. Tento digitální cejch slouží korporacím k~detekci syntetického obsahu a~sledování jeho šíření po síti, aniž by uživatel tušil, že přenáší skrytý tracker. Stejně tak útočníci používají nulové mezery k~rozbíjení detekčních regexů (např. řetězec \texttt{s\textbackslash{}u200be\textbackslash{}u200bl\textbackslash{}u200be\textbackslash{}u200bc\textbackslash{}u200bt} projde přes bezpečnostní filtr hledající SQL injection, ale cílový interpret jej po normalizaci vyhodnotí jako platný příkaz).
+
+\textbf{Kataklyzma pro kompilátory a~lexikální analyzátory}
+Počítačové překladače, linkery a~systémové shelly jsou striktně deterministické automaty stavěné na čisté ASCII nebo striktně specifikované UTF-8 gramatice. Když se neviditelný znak dostane do zdrojového kódu přes schránku (clipboard) při kopírování z~webového prohlížeče, nastává totální kolaps lexikální analýzy:
+\begin{itemize}
+\item \textbf{GCC a~Clang v~C/C++:} Kompilátor narazí na neočekávaný bajt a~vygeneruje kryptickou chybu: \texttt{error: stray '\textbackslash{}302' in program}. Číslo 302 je osmičkový zápis hexadecimálního bajtu \texttt{0xC2}, což je první polovina dvoubajtové sekvence pro nezlomitelnou mezeru NBSP (\texttt{0xC2 0xA0}). Vývojář vidí na obrazovce naprosto bezchybný kód s~mezerami, ale překladač jej odmítá zpracovat.
+\item \textbf{Python a~whitespace sémantika:} Python definuje blokovou strukturu programu pomocí odsazení řádků. Pokud se mezi standardní mezery (\texttt{0x20}) vloudí nezlomitelná mezera (\texttt{0xC2 0xA0}) nebo ZWSP, interpret selže s~chybou \texttt{IndentationError: unindent does not match any outer indentation level} nebo \texttt{SyntaxError: invalid non-printable character U+200B}. Hledání takové chyby v~rozsáhlém skriptu představuje hodiny marné frustrace.
+\item \textbf{POSIX Shell a~globbing:} V~bashi způsobí neviditelný znak rozpad proměnných. Příkaz \texttt{[\ "\$a"\ =\ "b"\ ]} selže, protože skrytý znak způsobí neshodu řetězců. Znak ZWSP na konci shebangu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že jádro Linuxu ohlásí: \texttt{no such file or directory}, protože hledá binárku \texttt{bash} s~neviditelným ocáskem.
+\item \textbf{Zranitelnost Trojan Source (CVE-2021-42574):} Zneužitím znaků pro změnu směru toku textu (RLO/LRO) lze v~textovém editoru opticky prohodit pořadí tokenů. Kód, který se lidskému recenzentovi jeví jako bezpečný komentář, je kompilátorem přeložen jako kritická bezpečnostní zadní vrátka.
+\end{itemize}
+
+\textbf{Etická podlost a~zrada principu WYSIWYG}
+Proč musíme tuto techniku označit za ze své podstaty \emph{podlou}? Písmo je nejstarší společenskou smlouvou lidstva. Po tisíciletí platil základní etický axiom: \emph{Co vidíš, to čteš}. Princip WYSIWYG (What You See Is What You Get) není jen sloganem prvních grafických textových procesorů Xerox PARC, ale fundamentálním pilířem kognitivní důvěry mezi člověkem, textem a~strojem.
+
+Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomní algoritmy, dohledové platformy a~korporátní monopoly vidí a~manipulují celou skrytou dimenzi dat, zatímco lidský operátor zůstává záměrně slepý a~bezbranný. Je to digitální obdoba neviditelného inkoustu tajné policie, zákeřná forma sémantického znečištění společného prostoru.
+
+Obrana samizdatu je proto jednoznačná a~radikální: musíme odmítnout tichou infiltraci. Náš démon \texttt{clip-sanitizer}, nasazený napříč celou flotilou, zachytává schránku X11 a~nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a~lidský.
+\end{multicols}
+\end{document}

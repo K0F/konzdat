@@ -1,0 +1,95 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK X}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK X}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A~PREDIKCE PRO ROK 2027}}\par\vspace{3pt}
+{\small\foliofont \textbf{Korelace cen Naturalu 95 s~ropou Brent, ropovodem TAL-Plus a~modelem zavedení emisních povolenek ETS 2}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_02_sensor_chassis.png}\\[2pt]
+{\scriptsize\foliofont Obr. 10: Telemetrické a~měřicí šasi – přesné sledování termodynamických a~ekonomických oscilací.}
+\end{center}\vspace{4pt}
+
+Cena pohonných hmot na českých čerpacích stanicích (zejména nejprodávanějšího automobilového benzínu Natural 95 a~motorové nafty) představuje seismografický záznam globálních krizí, ropné diplomacie a~fiskální politiky. Pohled na roční cenovou křivku od listopadu 2025 do listopadu 2026 ukazuje, jak křehký je mýtus o~energetické stabilitě v~době rozpadajícího se bipolárního řádu.
+
+\textbf{Roční trajektorie a~geopolitické milníky (2025–2026)}
+Během uplynulých dvanácti měsíců prošla cena Naturalu 95 čtyřmi výraznými vlnami:
+\begin{itemize}
+\item \textbf{Zimní stabilita (listopad 2025 – únor 2026):} Průměrná cena Naturalu 95 oscilovala v~úzkém pásmu \textbf{36,20 až 37,80 Kč/l}. Globální poptávka byla tlumena mírnou zimou a~zpomalením čínského průmyslu. Barel severomořské ropy Brent se držel kolem 74–77 USD.
+\item \textbf{Jarní eskalace v~Hormuzu (březen – květen 2026):} Série útoků bezpilotních člunů a~dronů na ropné tankery v~Hormuzském průlivu a~Rudém moři vyhnala pojišťovací sazby námořní dopravy do astronomických výšin. Ropa Brent prudce vystřelila k~92 USD za barel. V~ČR reagovaly rafinerie okamžitým zdražením: Natural 95 prolomil psychologickou hranici a~v~dubnu dosáhl ročního maxima \textbf{41,80 Kč/l} (na dálničních tazích D1 až 46,50 Kč/l).
+\item \textbf{Letní korekce (červen – srpen 2026):} Nástup vyšší těžby z~břidličných ložisek v~USA a~z~nových nalezišť v~Guayaně stabilizoval trh. Cena klesla na průměrných \textbf{38,90 Kč/l}.
+\item \textbf{Předvolební a~povolební turbulence (září – listopad 2026):} Před americkými prezidentskými volbami došlo k~masivnímu uvolnění strategických ropných rezerv v~USA s~cílem srazit ceny paliv pro americké voliče. Cena Naturalu 95 v~ČR klesla na podzimních \textbf{35,60 až 36,90 Kč/l}. Okamžitě po volebním debaklu Donalda Trumpa a~propadu burzy v~New Yorku však trh zachvátila nová vlna volatility.
+\end{itemize}
+
+\textbf{Strukturální přelom: Konec Družby a~náběh TAL-Plus}
+Z~hlediska české energetické bezpečnosti byl uplynulý rok přelomový. Byla dokončena modernizace a~navýšení kapacity transalpínského ropovodu TAL z~italského Terstu (projekt TAL-Plus) a~navazujícího ropovodu IKL. Česká republika tím definitivně získala technickou kapacitu pokrýt celou svou spotřebu ropy (cca 8 milionů tun ročně) ze západního směru a~odstřihnout se od dodávek ruské ropy ropovodem Družba. Přechod na lehkou mořskou ropu sice zvyšuje technologickou nezávislost, avšak zahrnuje vyšší tranzitní a~přístavní poplatky, což vytváří trvalý tlak na mírné zvýšení základní rafinérské marže v~řádu cca 0,80 až 1,20 Kč na litr.
+
+\textbf{Ekonometrická predikce pro rok 2027: Tři nárazové vlny}
+Při modelování cenového vývoje pro rok 2027 musíme započítat tři klíčové strukturální faktory:
+\begin{enumerate}
+\item \textbf{Systém ETS 2 (Emisní povolenky pro dopravu):} V~roce 2027 vstupuje v~platnost nová unijní legislativa zahrnující pohonné hmoty do systému obchodování s~emisními povolenkami. Podle našich propočtů bude náběh znamenat přímé zdražení litru benzínu a~nafty o~\textbf{+2,80 až +3,50 Kč/l} čistě na bázi uhlíkové daně.
+\item \textbf{Celní války a~oslabení koruny:} Očekávané zavádění protekcionistických cel mezi USA, Čínou a~Evropou povede k~nárůstu nákladů na námořní logistiku a~možnému oslabení české koruny vůči dolaru, což zdraží nákup ropy.
+\item \textbf{Těžební politika kartelu OPEC+:} Omezení těžby v~Saúdské Arábii a~Emirátech bude bránit poklesu ropy pod 80 USD za barel.
+\end{enumerate}
+
+\textbf{Syntetický výhled pro rok 2027:}
+Na základě těchto proměnných predikujeme, že průměrná hladina Naturalu 95 se v~průběhu roku 2027 usadí v~pásmu \textbf{42,50 až 45,80 Kč/l}, přičemž v~letní motoristické špičce nelze vyloučit testování úrovně 48 Kč/l. Éra levných fosilních paliv definitivně skončila. Nejlepší investicí proti cenovým šokům zůstává železniční síť, spolehlivý bicykl a~chůze po vlastních nohou.
+\end{multicols}
+\end{document}

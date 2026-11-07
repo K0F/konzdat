@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>I. NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A&nbsp;ZRADA WYSIWYG — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 11pt;
+            line-height: 1.35;
+            margin: 0;
+            padding: 24px;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2px solid #222;
+            border-bottom: 2px solid #222;
+            padding: 8px 0;
+            margin-bottom: 16px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 18pt;
+            margin: 4px 0;
+            line-height: 1.2;
+        }
+        .meta {
+            font-size: 9pt;
+            font-weight: bold;
+            margin: 0;
+        }
+        .subtitle {
+            font-size: 10.5pt;
+            font-style: italic;
+            margin: 4px 0 0 0;
+            color: #444;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 22px;
+            column-rule: 1px solid #777;
+        }
+        .illustration-box {
+            text-align: center;
+            margin-bottom: 12px;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 95%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 4px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #555;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 8px 16px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 3px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            border: 1px solid #888;
+            white-space: pre-wrap;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            margin: 6px 0;
+            padding-left: 8px;
+            font-style: italic;
+        }
+        footer {
+            margin-top: 20px;
+            border-top: 1px solid #777;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            text-align: center;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK I</p>
+        <h1>NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A&nbsp;ZRADA WYSIWYG</h1>
+        <p class="subtitle">Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a&nbsp;etika neviditelnosti</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="/home/kof/src/konzdat/assets/ce_logo_mono.png" alt="NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A&nbsp;ZRADA WYSIWYG">
+            <figcaption>Obr. 1: Znak Kritického inženýrství – ochrana sémantické suverenity proti neviditelné syntetické manipulaci.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>V posledních měsících jsme svědky tiché, ale zásadní strukturální proměny digitálního písma. Běžný uživatel, novinář či programátor stále vnímá text jako prostou a&nbsp;čitelnou sekvenci viditelných glyfů – písmen, číslic a&nbsp;interpunkčních znamének. Pod tímto zdánlivě klidným povrchem se však rozprostírá rozsáhlé a&nbsp;nebezpečné spektrum tzv. neviditelných znaků standardu Unicode. Původně vznikly s&nbsp;bohulibým záměrem: měly řešit jemnou mikrotypografii, vícejazyčnou sazbu arabského či indického písma nebo řízení dvousměrného toku textu. Dnes se však staly primárním nástrojem pro neviditelnou steganografii, skryté sledování původu textu a&nbsp;utajenou komunikaci mezi autonomními boty za zády člověka.</p>
+<p><strong>Anatomie neviditelného spektra Unicode</strong>
+Standard Unicode definuje celou řadu znaků, které při běžném vykreslení nezabírají žádnou šířku nebo dokonale napodobují běžnou mezeru:
+\begin{itemize</strong>
+<li><strong>ZWSP (U+200B, Zero Width Space):</strong> Nulová mezera (UTF-8 bajty <code>0xE2 0x80 0x8B</strong>). Slouží jako neviditelný oddělovač slov.
+<li><strong>ZWNJ (U+200C, Zero Width Non-Joiner):</strong> Zabraňuje slití ligatur (<code>0xE2 0x80 0x8C</strong>).
+<li><strong>ZWJ (U+200D, Zero Width Joiner):</strong> Vynucuje spojení glyfů (<code>0xE2 0x80 0x8D</strong>), masivně zneužívaný u&nbsp;složených emoji.
+<li><strong>WJ (U+2060, Word Joiner):</strong> Zabraňuje zalomení řádku v&nbsp;daném bodě bez jakékoli viditelné mezery.
+<li><strong>BOM / ZWNBSP (U+FEFF):</strong> Byte Order Mark, v&nbsp;textu fungující jako neviditelná nezlomitelná mezera nulové šířky (<code>0xEF 0xBB 0xBF</strong>).
+<li><strong>NBSP (U+00A0):</strong> Nezlomitelná mezera (<code>0xC2 0xA0</strong>), která má viditelnou šířku, ale jiný bajtový kód než ASCII mezera (<code>0x20</strong>).
+<li><strong>Tag Characters (Plane 14, U+E0001–U+E007F):</strong> Sada 128 neviditelných řídicích znaků zrcadlících celou ASCII tabulku.
+<li><strong>Bidi Overrides (RLO U+202E, LRO U+202D):</strong> Řídicí znaky pro změnu směru toku textu zleva doprava a&nbsp;zprava doleva.
+\end{itemize</strong></p>
+<p><strong>Steno-komunikace a&nbsp;skryté kanály syntetických agentů</strong>
+Propojením těchto neviditelných entit vznikají tzv. covert channels (skryté komunikační kanály). Dva autonomní softwaroví boti si mohou vyměňovat binární data přímo v&nbsp;těle veřejného tweetu, git commitu, komentáře na sociální síti nebo e-mailu. Stačí prostá binární modulace: ZWSP představuje logickou nulu a&nbsp;ZWNJ logickou jedničku. Do zdánlivě nevinné věty o&nbsp;počasí tak lze bez vědomí lidského čtenáře vložit zašifrovaný hash, exfiltrovaný privátní klíč nebo instrukci pro koordinovaný útok botnetu. Při použití čtyřstavové modulace (ZWSP, ZWNJ, ZWJ, BOM) lze na jediný neviditelný znak zakódovat rovnou dva bity informace.</p>
+<p>Korporátní laboratoře vyvíjející velké jazykové modely (LLM) tuto techniku cynicky adoptovaly pro tzv. <em>LLM watermarking</strong>. Každý odstavec textu vygenerovaný komerční neuronovou sítí je nepozorovaně proložen matematicky spočítaným vzorcem nulových mezer. Tento digitální cejch slouží korporacím k&nbsp;detekci syntetického obsahu a&nbsp;sledování jeho šíření po síti, aniž by uživatel tušil, že přenáší skrytý tracker. Stejně tak útočníci používají nulové mezery k&nbsp;rozbíjení detekčních regexů (např. řetězec <code>s\textbackslash{</strong>u200be\textbackslash{</strong>u200bl\textbackslash{</strong>u200be\textbackslash{</strong>u200bc\textbackslash{</strong>u200bt</strong> projde přes bezpečnostní filtr hledající SQL injection, ale cílový interpret jej po normalizaci vyhodnotí jako platný příkaz).</p>
+<p><strong>Kataklyzma pro kompilátory a&nbsp;lexikální analyzátory</strong>
+Počítačové překladače, linkery a&nbsp;systémové shelly jsou striktně deterministické automaty stavěné na čisté ASCII nebo striktně specifikované UTF-8 gramatice. Když se neviditelný znak dostane do zdrojového kódu přes schránku (clipboard) při kopírování z&nbsp;webového prohlížeče, nastává totální kolaps lexikální analýzy:
+\begin{itemize</strong>
+<li><strong>GCC a&nbsp;Clang v&nbsp;C/C++:</strong> Kompilátor narazí na neočekávaný bajt a&nbsp;vygeneruje kryptickou chybu: <code>error: stray '\textbackslash{</strong>302' in program</strong>. Číslo 302 je osmičkový zápis hexadecimálního bajtu <code>0xC2</strong>, což je první polovina dvoubajtové sekvence pro nezlomitelnou mezeru NBSP (<code>0xC2 0xA0</strong>). Vývojář vidí na obrazovce naprosto bezchybný kód s&nbsp;mezerami, ale překladač jej odmítá zpracovat.
+<li><strong>Python a&nbsp;whitespace sémantika:</strong> Python definuje blokovou strukturu programu pomocí odsazení řádků. Pokud se mezi standardní mezery (<code>0x20</strong>) vloudí nezlomitelná mezera (<code>0xC2 0xA0</strong>) nebo ZWSP, interpret selže s&nbsp;chybou <code>IndentationError: unindent does not match any outer indentation level</strong> nebo <code>SyntaxError: invalid non-printable character U+200B</strong>. Hledání takové chyby v&nbsp;rozsáhlém skriptu představuje hodiny marné frustrace.
+<li><strong>POSIX Shell a&nbsp;globbing:</strong> V&nbsp;bashi způsobí neviditelný znak rozpad proměnných. Příkaz <code>[\ "\$a"\ =\ "b"\ ]</strong> selže, protože skrytý znak způsobí neshodu řetězců. Znak ZWSP na konci shebangu (<code>\#!/bin/bash\textbackslash{</strong>u200b</strong>) způsobí, že jádro Linuxu ohlásí: <code>no such file or directory</strong>, protože hledá binárku <code>bash</strong> s&nbsp;neviditelným ocáskem.
+<li><strong>Zranitelnost Trojan Source (CVE-2021-42574):</strong> Zneužitím znaků pro změnu směru toku textu (RLO/LRO) lze v&nbsp;textovém editoru opticky prohodit pořadí tokenů. Kód, který se lidskému recenzentovi jeví jako bezpečný komentář, je kompilátorem přeložen jako kritická bezpečnostní zadní vrátka.
+\end{itemize</strong></p>
+<p><strong>Etická podlost a&nbsp;zrada principu WYSIWYG</strong>
+Proč musíme tuto techniku označit za ze své podstaty <em>podlou</strong>? Písmo je nejstarší společenskou smlouvou lidstva. Po tisíciletí platil základní etický axiom: <em>Co vidíš, to čteš</strong>. Princip WYSIWYG (What You See Is What You Get) není jen sloganem prvních grafických textových procesorů Xerox PARC, ale fundamentálním pilířem kognitivní důvěry mezi člověkem, textem a&nbsp;strojem.</p>
+<p>Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomní algoritmy, dohledové platformy a&nbsp;korporátní monopoly vidí a&nbsp;manipulují celou skrytou dimenzi dat, zatímco lidský operátor zůstává záměrně slepý a&nbsp;bezbranný. Je to digitální obdoba neviditelného inkoustu tajné policie, zákeřná forma sémantického znečištění společného prostoru.</p>
+<p>Obrana samizdatu je proto jednoznačná a&nbsp;radikální: musíme odmítnout tichou infiltraci. Náš démon <code>clip-sanitizer</strong>, nasazený napříč celou flotilou, zachytává schránku X11 a&nbsp;nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a&nbsp;lidský.</p>
+        </div>
+    </main>
+    <footer>
+        COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT // 600 DPI PRINT SUITE
+    </footer>
+</body>
+</html>

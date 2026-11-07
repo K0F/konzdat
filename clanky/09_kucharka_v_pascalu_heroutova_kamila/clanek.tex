@@ -1,0 +1,104 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK IX}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK IX}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{KUCHAŘKA V~PASCALU OD HELENY HEROUTOVÉ: DATA Z~RUČNÍHO SEŠITU RECEPTŮ KAMILY}}\par\vspace{3pt}
+{\small\foliofont \textbf{Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_kucharka_kamila.png}\\[2pt]
+{\scriptsize\foliofont Obr. 9: 1-bitový ditherovaný sken z~autentického ručně psaného sešitu receptů Kamily Heroutové.}
+\end{center}\vspace{4pt}
+
+Při důkladném zkoumání rozsáhlých archivních disků ze stanice \texttt{bazina} a~rodinných fotografických fondů rodiny Heroutových jsme narazili na mimořádný poklad. V~adresáři \texttt{KAMILA\_KUCHARKA} ležely desítky pečlivě naskenovaných stran ručně psaného rodinného sešitu receptů paní Kamily a~Heleny Heroutových. 
+
+Vyvstala před námi naléhavá otázka: jakým způsobem uchovat křehkou paměť lidské chuti, rodinného tepla a~poctivého vaření v~digitální éře, aniž bychom ji vydali napospas komerčním kuchařským webům plným sledovacích skriptů a~vyskakovacích reklam?
+
+\textbf{Volba jazyka Pascal: Řád a~čistota}
+Odpověď byla ryze samizdatová: přepsat a~rekonstruovat kuchařku do čistého, deterministického zdrojového kódu v~jazyce Pascal (\texttt{kucharka.pas}). Jazyk Pascal, vytvořený profesorem Niklausem Wirthem na přelomu 60. a~70. let pro výuku strukturovaného myšlení, má s~poctivou kuchyní překvapivě mnoho společného. Vylučuje chaos, trestá nedbalost a~vyžaduje přesné definování surovin dříve, než se přistoupí k~samotnému algoritmu vaření:
+
+\begin{verbatim}
+type
+  TKategorie = (Polevky, HlavniJidla, Cukrovi, Peceni);
+  TRecept = record
+    Nazev: string[60];
+    Kategorie: TKategorie;
+    DobaPripravy: integer; { v~minutach }
+    Suroviny: array[1..8] of string[60];
+    PocetSurovin: integer;
+    Postup: string[255];
+    TajemstviKamily: string[120];
+  end;
+\end{verbatim}
+
+\textbf{Autentická data z~Kamilina sešitu}
+Z~naskenovaných listů (viz reprodukce na vedlejší straně) jsme do datových struktur programu přepsali šest klíčových receptů:
+\begin{enumerate}
+\item \textbf{Zavářená kmínová polévka pro dva:} Jednoduchá polévka starých časů. Základem je malá cibule zpěněná na másle, dvě brambory nakrájené na drobné kostky, lžička sladké a~špetka pálivé papriky. Po změknutí brambor se přidá litr mléka s~rozkvedlanou lžící hrubé mouky a~zavaří se. Tajemství Kamily: \emph{„Při vaření nešetřit celým kmínem a~před podáváním vmíchat lžíci kyselé smetany.“}
+\item \textbf{Dělové koule (nepečené cukroví):} 10 dkg pravého másla, 10 lžic jemného moučkového cukru, 1 sáček vanilkového cukru, 1 vaječný žloutek a~dvě lžíce holandského kakaa. Z~husté propracované hmoty se vyválí kuličky a~obalí se v~kokosu nebo mletých vlašských ořeších.
+\item \textbf{Vosí hnízda s~rumovým krémem:} 16 dkg najemno rozdrcených piškotů, 16 dkg cukru moučky, 6 dkg másla, 2 lžíce mléka, 2 lžíce kakaa a~kapka tuzemáku. Krém: do 5 dkg másla utřít žloutek, vanilku a~rum. Hmota se vtlačí do formiček vysypaných moučkovým cukrem, vyklepne a~uzavře piškotem.
+\item \textbf{Kočičí oči s~rybízovou marmeládou:} Křehké těsto z~10 dkg hladké mouky, 8 dkg másla a~cukru. Vykrajují se plná kolečka a~kolečka s~třemi dírkami. Po upečení se slepují ostrou domácí rybízovou zavařeninou a~sypou vanilkou.
+\item \textbf{Babiččino kuře na česneku a~slanině:} Kuře naporcované na čtvrtky, osolené a~opepřené. Do litinového pekáče se nakrájí na kostičky domácí uzená slanina a~přidá se celá hlavička třeného českého česneku. Peče se pomalu pod poklopem.
+\item \textbf{Sváteční taštičky z~listového těsta:} Balíček poctivého listového těsta naplněný směsí mletého vepřového masa, vejce, jemně nasekané cibulky, uzené slaniny a~strouhané citronové kůry.
+\end{enumerate}
+
+Program byl úspěšně zkompilován pomocí kompilátoru Free Pascal (\texttt{fpc -O2 kucharka.pas}) přímo na naší hlavní pracovní stanici \texttt{t520}. Vzniklý binární soubor \texttt{kucharka} funguje v~textovém terminálu napříč všemi uzly flotily (\texttt{t520}, \texttt{bazina}, \texttt{boxC}). Stisknutím klávesy si může kdokoli z~nás v~dílně kdykoli vyvolat postupy, které voní dětstvím a~domovem.
+\end{multicols}
+\end{document}
