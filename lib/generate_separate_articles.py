@@ -440,6 +440,211 @@ Pokud by došlo k odpojení všech tří uzlů, Praha se propadne do úplné tmy
 V naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technické zadání. Celá naše infrastruktura (\texttt{t520}, \texttt{bazina}, \texttt{boxC}) je navržena jako offline-first ekologie s vlastními bateriovými zálohami, nezávislými rádiovými spoji AX.25 (144,800 MHz) a manuálními nástroji. 
 
 Zatímco společnost spoléhající na bezbřehý cloud a nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a samizdatovým tiskem si udrží čistou hlavu i plnou suverenitu."""
+        },
+    {
+        "slug": "15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu",
+        "num": "XV",
+        "title": "ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU",
+        "subtitle": "Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13",
+        "illustration": "/home/kof/src/konzdat/assets/plate_w45_01_boxc_hdmi.png",
+        "ill_caption": "Obr. 15: Křemíková infrastruktura po noční bouři – uzel boxC a disky pod ochranou Debianu 13.",
+        "text_latex": r"""\subsubsection*{I. NOČNÍ SKEN A ZRANITELNOST ETERNALBLUE / SMBv1}
+Noc v~digitální síti nikdy nespí. Zatímco za okny žižkovského ateliéru leží tiché ulice v~podzimní mlze a~z~dálky doléhá jen tlumené dunění nočních tramvají, po kabelech a~optických vláknech se neustále valí příboj automatizovaného násilí. Tisíce autonomních skenerů, botnetových červů a~skriptů křižují celý veřejný IPv4 prostor. Neúnavně, paket po paketu, buší na zavřené dveře každé adresy.
+
+Stačí jediná nepozornost. Jediný zapomenutý experiment v~administraci domácího směrovače — neopatrně aktivovaný příznak \textbf{DMZ (Demilitarized Zone)} nebo zapomenutý překlad portů (Port Forwarding) z~minulých síťových testů — a~dovnitř privátní sítě se otevře přímá trhlina z~globálního internetu.
+
+V~této trhlině stála stará, spolehlivá pracovní stanice: \textbf{Dell OptiPlex 790} (procesor Intel Core i5-2400, 4\,GB paměti DDR3, 250\,GB systémový disk). Na stroji běžel zastaralý systém \textbf{Windows 7 Professional SP1 (32-bit)}. Na portu \textbf{445/tcp} naslouchala systémová služba sdílení \texttt{LanmanServer}, obsluhovaná jádrem \texttt{srv.sys}. A~co bylo nejhorší: v~systému byl stále aktivní archaický protokol \textbf{SMBv1 (Server Message Block verze 1)}, jehož kořeny sahají až do osmdesátých let k~systémům DOS a~OS/2.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\begin{verbatim}
+[INTERNETOVÝ SKENER / EXPLOIT BOT]
+               │
+               v  SYN na port 445/tcp (Microsoft-DS)
+      [SMĚROVAČ: DMZ / Forwarding]
+               │
+               v  Přímý průchod bez filtrování
+   [Dell OptiPlex 790: Windows 7 32-bit]
+               │
+               v  Jádro: srv.sys (SMBv1 Handler)
+ ┌───────────────────────────────────────────────┐
+ │ SMB_COM_TRANSACTION2 (0x32)                   │
+ │  - SrvOS2FeaListSize Integer Wrap / Overflow  │
+ │  - Non-Paged Kernel Pool Corruption (Ring 0)  │
+ │  - Spuštění shellcodu bez přihlášení          │
+ └───────────────────────────────────────────────┘
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+Zranitelnost známá jako \textbf{MS17-010} (ve špionážním arzenálu NSA kódovaná pod názvem \textbf{EternalBlue}) je jedním z~nejničivějších bezpečnostních selhání v~dějinách softwarového inženýrství:
+\begin{itemize}
+\item \textbf{Pitva paketu SMB\_COM\_TRANSACTION2 (kód \texttt{0x32}):} Protokol SMBv1 obsahuje možnost odesílat rozšířené atributy souborů OS/2 (Full Extended Attributes, \texttt{FEA}). Obslužná rutina v~ovladači \texttt{srv.sys} nesprávně počítala matematickou velikost vyrovnávací paměti.
+\item \textbf{Celočíselné podtečení a~přetečení (Integer Overflow):} Při zpracování pole \texttt{SrvOS2FeaListSize} došlo k~chybě v~ověření mezí. Klient poslal strukturovaný požadavek s~deklarovanou délkou, která se při vnitřním výpočtu ořízla, což způsobilo, že systém v~nestránkovaném fondu paměti jádra (Non-Paged Pool) alokoval příliš malý buffer.
+\item \textbf{Přepsání struktur v~jádře (Ring 0 Execution):} Následující sekundární pakety (\texttt{SMB\_COM\_TRANSACTION2\_SECONDARY}) pak bez zábran přepsaly sousední struktury v~paměti jádra. Útočník tím získal plnou kontrolu nad procesorem v~nejvyšším privilegiu (Ring 0) — bez nutnosti znát jakékoli uživatelské jméno či heslo (tzv. \emph{Pre-Authentication Remote Code Execution}).
+\end{itemize}
+
+Během několika milisekund byl Dell kompromitován. Skener vstříkl do paměti zavaděč, který do systémového procesu \texttt{lsass.exe} zavedl payload nechvalně známého krypto-červa ze široké rodiny \textbf{WantToCry / WannaCry}.
+
+\subsubsection*{II. MECHANISMUS DESTRUKCE: WANTTOCRY A ŠIFROVÁNÍ 4096 BAJTŮ}
+Okamžikem aktivace payloadu začíná závod s~časem. Autoři moderních ransomwarových kmenů velmi dobře chápou fyzikální limity hardwaru. Kdyby měl škodlivý kód procházet mechanický pevný disk a~symetrickou šifrou AES-256 přepisovat celé gigabajty dat od začátku do konce, čtecí a~zápisové hlavičky plotnového disku by začaly zběsile kmitat, disk by byl vytížen na 100\,\% a~proces by trval dlouhé hodiny. Uživatel nebo monitorovací nástroj by si anomálie všiml a~proces zabil.
+
+Proto rodina WannaCry a~její deriváty (WantToCry) nasazuje extrémně efektivní a~chladnokrevný trik: \textbf{selektivní částečné šifrování hlaviček (Partial / Head-Only Encryption)}.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\begin{verbatim}
+      PŮVODNÍ STRUKTURA SOUBORU (CAD DWG, ZIP, JPG, PDF)
+ ┌──────────────────────┬────────────────────────────────────────┐
+ │ 0 .. 4095 bajtů      │ 4096 .. N bajtů                        │
+ │ MAGIC HEADER & INDEX │ TĚLO DAT (vektory, pixely, proud)      │
+ └──────────────────────┴────────────────────────────────────────┘
+                           │
+                           v  [ZÁSAH MALWARE: WANTTOCRY]
+ ┌──────────────────────┬────────────────────────────────────────┐
+ │ ŠIFROVÁNO (AES/RSA)  │ PŮVODNÍ SUROVÁ DATA (NETKNUTA)         │
+ │ [Kryptografický šum] │ [Neporušený zbytek souboru bez hlavičky]│
+ └──────────────────────┴────────────────────────────────────────┘
+  Přejmenováno: soubor.dwg -> soubor.dwg.wantcry
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\textbf{Jak probíhá exekuce na úrovni souborového systému:}
+\begin{enumerate}
+\item \textbf{Průchod stromem adresářů:} Malware prochází jednotky a~hledá soubory se specifickými příponami (\texttt{.doc}, \texttt{.pdf}, \texttt{.dwg}, \texttt{.jpg}, \texttt{.zip}, \texttt{.xls}).
+\item \textbf{Otevření a~čtení prvního bloku:} Soubor je otevřen přes Win32 API volání \texttt{CreateFileW} s~právy pro čtení i~zápis (\texttt{GENERIC\_READ | GENERIC\_WRITE}).
+\item \textbf{Zašifrování přesně 4096 bajtů:} Ransomware načte do mezipaměti prvních 4\,KB (velikost přesně odpovídající jednomu standardnímu clusteru NTFS). Tento blok zašifruje symetrickým klíčem AES, který je následně zašifrován asymetrickým veřejným klíčem RSA vloženým v~těle programu.
+\item \textbf{Zápis a~přejmenování:} Zašifrovaný blok je zapsán zpět na začátek souboru a~k~názvu je připojena přípona (\texttt{.wantcry} či \texttt{.WNCRY}).
+\end{enumerate}
+
+Tento postup je pro běžného uživatele zdrcující. V~prvních 4 kilobajtech každého souboru se totiž nachází jeho samotná podstata:
+\begin{itemize}
+\item U~PDF dokumentů magický řetězec \texttt{\%PDF-} a~křížová tabulka odkazů (xref table).
+\item U~archivů ZIP a~dokumentů Office (DOCX, XLSX) centrální signatury \texttt{PK\textbackslash{}x03\textbackslash{}x04}.
+\item U~archivních CAD výkresů AutoCADu hlavička \texttt{AC10...} a~tabulky vrstev.
+\item U~obrázků JPEG a~PNG hlavičky \texttt{0xFF 0xD8 0xFF} a~chunk \texttt{IHDR}.
+\end{itemize}
+
+Bez těchto prvních 4\,KB se soubor jeví operačnímu systému jako absolutní šum. Dvojkliknutí vyvolá chybové hlášení o~neznámém formátu, aplikace soubor odmítnou otevřít a~na ploše se objeví výhružný text s~požadavkem na výkupné v~Bitcoinech.
+
+\textbf{Záchranná brzda: Havárie procesu v~32bitovém jádře}\\
+Zde však zasáhl nečekaný spojenec: \textbf{nestabilita samotného exploitu}. Zranitelnost EternalBlue v~prostředí 32bitových Windows 7 je notoricky náchylná k~poškození paměťového fondu (Kernel Pool Instability). Škodlivý kód po sobě zanechal zkorumpované ukazatele v~paměti jádra \texttt{srv.sys}.
+
+Zároveň došlo k~rychlému zásahu operátora a~odpojení napájení. Zběsilý šifrovací proces nestihl proniknout do hlubokých podadresářů a~především — vůbec nezasáhl externě připojené paměťové jednotky.
+
+\subsubsection*{III. TŘÍDĚNÍ ZRANĚNÝCH: DEBIAN LIVE USB NA T520}
+Ráno po útoku představoval pohled na obrazovku Dellu klasický obraz zkázy proprietárního systému. Pokus o~restart skončil v~nekonečné smyčce: zhroucená konfigurační databáze spouštění (\textbf{BCD – Boot Configuration Data}), pokusy o~probuzení z~neexistující hibernace (\emph{stale hibernation resume}), poškozené zástupce v~registru a~zoufalé pády do nefunkčního prostředí Windows Recovery Environment (\texttt{winre.wim}).
+
+Zde nastupuje železné pravidlo záchrany dat: \textbf{Pokud je systém kompromitován, je zakázáno jej znovu spouštět z~jeho vlastního disku.} Žádné další pokusy o~nabootování do Windows, žádné spouštění grafických utilit pod kontrolou zranitelného jádra.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\begin{verbatim}
+ ┌────────────────────────────────────────────────────────┐
+ │ HLAVNÍ STANICE: ThinkPad t520 (Arch Linux / Debian)    │
+ │  - Stažení čistého obrazu Debian 13 (Trixie) XFCE      │
+ │  - Příprava záchranného USB flashdisku přes dd          │
+ └───────────────────────────┬────────────────────────────┘
+                             │
+                             v  Fyzické zasunutí a boot v RAM
+ ┌────────────────────────────────────────────────────────┐
+ │ PACIENT: Dell OptiPlex 790                             │
+ │  - Odpojení síťového kabelu (Karanténa)                │
+ │  - Fyzické odpojení externích USB disků                │
+ │  - Boot do Debian 13 Live (Read-Only přístup k NTFS)   │
+ └───────────────────────────┬────────────────────────────┘
+                             │
+                             v  Přenos přes izolovanou LAN
+ ┌────────────────────────────────────────────────────────┐
+ │ PŘÍSTAV BEZPEČÍ: Workstation bazina (Debian 13)        │
+ │  - Příjem 4.2 GB uživatelských dat (2912 souborů)      │
+ │  - Uložení na rychlé SSD (/mnt/ssd/dell_backup/)       │
+ │  - Následné trvalé připojení externích disků Seagate   │
+ └────────────────────────────────────────────────────────┘
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\textbf{Operace na otevřeném srdci:}
+\begin{enumerate}
+\item \textbf{Příprava média na stanici \texttt{t520}:} Na hlavním ThinkPadu \texttt{t520} byl během deseti minut připraven bootovací flashdisk s~\textbf{Debian 13 (Trixie) XFCE Live}.
+\item \textbf{Karanténa a~odpojení:} Síťový kabel z~Dellu byl nekompromisně vytržen. Dva připojené externí disky — \textbf{WD My Passport (466\,GB)} a~\textbf{Seagate Expansion (1\,TB)} — byly okamžitě fyzicky odpojeny.
+\item \textbf{Forenzní čtení přes Linuxový kernel:} Dell byl nabootován do čistého systému Debian v~operační paměti RAM. Původní plotnový disk byl připojen pouze pro čtení (\texttt{ro}) pomocí ovladače \texttt{ntfs3}.
+\item \textbf{Bilance škod a~záchrana 4.2\,GB profilu:}
+  \begin{itemize}
+  \item Systémové adresáře Windows a~část povrchových souborů byly zasaženy.
+  \item Uživatelská data v~hloubce profilu (Plocha, Dokumenty, Obrázky – celkem \textbf{4.2\,GB a~2912 souborů}) však zůstala z~drtivé většiny netknuta!
+  \item Celý adresář byl po bezpečné lokální síti zazálohován na centrální uzel \texttt{bazina} do adresáře \texttt{/mnt/ssd/dell\_backup/}.
+  \end{itemize}
+\item \textbf{Přežití klíčových archivů:}
+  \begin{itemize}
+  \item Externí disk \textbf{WD My Passport (466\,GB)}: kompletní, bez jediného zašifrovaného bajtu.
+  \item Externí disk \textbf{Seagate Expansion (1\,TB)}: kompletní, partitions i~souborové tabulky 100\,\% intaktní.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Záchrana kulturní a~technické paměti}\\
+V~těchto archivech neležely běžné kancelářské tabulky. Ležely tam výsledky dekád poctivé tvůrčí a~výzkumné práce:
+\begin{itemize}
+\item \textbf{CAD výkresy a~modely katedrály sv.~Víta:} Kompletní soubor historických vektorových výkresů rekonstrukce chrámu (\texttt{SV-VIT-KATEDRALA.dwg}, \texttt{SLOUP-ARRAS.dwg}, \texttt{SLOUP-mocker.dwg}, \texttt{hrad.dwg}, historické řezy v~souborech BMP a~PDF). Ztráta těchto souborů by znamenala nevratné smazání let architektonické práce.
+\item \textbf{Archivy rodinných kalendářů a~výročí (2006):} Proprietární databáze vytvořená kdysi v~prostředí Borland Delphi (\texttt{.imp} stream). Díky tomu, že surová data přežila, bylo možné tento formát později reverzně zanalyzovat a~napsat vlastní jednoúčelový nástroj v~jazyce C/Python (\texttt{imp2ics}), který binární proud převedl do otevřeného standardu iCalendar (\texttt{.ics}).
+\end{itemize}
+
+\subsubsection*{IV. DOKTRÍNA NULOVÉ DŮVĚRY A DEKOMISE: KONEC WINDOWS}
+Případ Dellu nebyl jen technickým incidentem. Byla to zásadní ideová katarze. Počítač Dell OptiPlex 790 byl po úspěšném vytěžení dat definitivně vypnut, rozebrán a~jeho základní deska odeslána do křemíkové Valhally.
+
+Žádný proprietární, uzavřený operační systém z~rodiny Windows již nesmí mít v~naší síti přístup k~trvalým datovým úložištím.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\begin{verbatim}
+       NOVÁ FLOTILOVÁ ARCHITEKTURA (DEBIAN 13 / LINUX KERNEL 6.12+)
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │ WORKSTATION BAZINA (Debian 13 Trixie, AMD Ryzen, RX 5700 XT)           │
+ │  ├─ /mnt/ssd       (Interní NVMe pro živé projekty)                    │
+ │  ├─ /mnt/seagate   (1 TB Seagate Expansion – trvalý archiv)            │
+ │  └─ /mnt/passport  (466 GB WD My Passport – záložní trezor)            │
+ └───────────────────────────────────┬────────────────────────────────────┘
+                                     │
+         Export přes bezpečné protokoly (NFSv4 / Hardened Samba)
+                                     │
+       ┌─────────────────────────────┴─────────────────────────────┐
+       v                                                           v
+ [t520: Arch Linux]                                       [boxC: Headless RPi]
+ (KVM Synergy Server, Openbox)                            (Storage & DNS Sinkhole)
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\textbf{Principy nového uspořádání:}
+\begin{enumerate}
+\item \textbf{Trvalé fyzické zakotvení v~Linuxu:} Oba zachráněné disky (Seagate 1\,TB i~Passport 466\,GB) byly trvale připojeny přímo k~pracovní stanici \texttt{bazina} (Debian 13 Trixie). Jsou připojovány při startu systému přes \texttt{/etc/fstab} s~přesně definovanými parametry připojení, striktními právy \texttt{kof:kof} (UID 1000) a~bez práva spouštět binárky (\texttt{noexec}).
+\item \textbf{Transparentní síťové exporty:} Úložiště jsou sdílena napříč flotilou výhradně přes moderní, auditovatelné protokoly:
+  \begin{itemize}
+  \item \textbf{NFSv4:} Nativní unixové sdílení s~ověřováním IP adres a~nulovou režií pro stanice \texttt{t520} a~\texttt{boxC}.
+  \item \textbf{Hardened Samba:} Nastavena s~explicitním zákazem archaických dialektů. Parametr \texttt{server min protocol = SMB2\_10} (případně \texttt{SMB3}) navždy vymazal nebezpečí SMBv1. Žádné anonymní sdílení, žádné broadcasty NetBIOS do cizích sítí.
+  \end{itemize}
+\item \textbf{Pevnostní perimetr (nftables \& DNS Sinkhole):}
+  \begin{itemize}
+  \item Na úrovni směrovače i~jednotlivých strojů běží přísný firewall \texttt{nftables}.
+  \item Pravidlo je neúprosné: \textbf{Žádné otevřené porty z~venkovního internetu do lokální sítě.} Žádné zóny DMZ. Vzdálený přístup existuje výhradně přes šifrované tunely WireGuard a~SSH na nestandardních portech s~autentizací klíči Ed25519.
+  \item Nechtěný odchozí provoz na podezřelé IP rozsahy je blokován přímo na uzlu \texttt{boxC} (lokální DNS sinkhole).
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection*{V. ZÁVĚR: OBYČEJNÁ ÚLEVA PO NOČNÍ BOUŘI}
+Když sedíte nad ránem v~dílně, venku se probouzí město a~v~konvici klokotá voda na čerstvý čaj, vnímáte ticho docela jinak.
+
+Na stole leží černá krabička disku Seagate Expansion. Malá modrá dioda pravidelně pulzuje v~rytmu klidných diskových I/O operací pod dohledem linuxového jádra. Všechny výkresy, všechny staré kalendáře, každý z~2912 zachráněných souborů je bezpečně na svém místě, zazálohován na dvou nezávislých médiích a~přístupný z~kteréhokoli terminálu naší malé sítě.
+
+Byl to noční útok strojů proti lidské paměti. Pokus anonymních skriptů proměnit roky lidské práce v~bezcenný zašifrovaný šum za pár stovek dolarů výkupného. Tento útok však selhal. Narazil na disciplínu offline záloh, chladnou rozvahu při záchraně přes Debian Live USB a~definitivní odmítnutí zranitelného korporátního softwaru.
+
+Počítače mají sloužit člověku k~tvorbě a~uchování poznání, nikoli jako rukojmí v~rukou neviditelných vyděračů. Svobodný software, transparentní protokoly a~vlastní železo v~pevných rukou jsou jedinou skutečnou zárukou, že naše digitální paměť přečká i~ty nejtemnější noční bouře."""
     }
 ]
 

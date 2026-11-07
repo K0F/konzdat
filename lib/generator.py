@@ -105,7 +105,7 @@ def load_all_articles(konzdat_root=None):
             title_clean = m_num.group(2)
         else:
             raw_num = slug.split("_")[0]
-            roman_map = {"13": "XIII", "14": "XIV"}
+            roman_map = {"13": "XIII", "14": "XIV", "15": "XV"}
             num = roman_map.get(raw_num, raw_num)
             title_clean = title
 
@@ -516,11 +516,11 @@ def build_issue(issue_code=None):
     dnes_chronicle_w46 = get_dnes_chronicle(dnes_repo_dir, target_week=46, target_year=2026)
 
     perex_w46 = (
-        f"PEREX PŘIPRAVOVANÉHO ČÍSLA {log_code} [KRONIKA FLOTILY A ČTRNÁCTI REDAKČNÍCH TRAKTÁTŮ — {now.strftime('%d. %m. %Y')}]:\n\n"
+        f"PEREX PŘIPRAVOVANÉHO ČÍSLA {log_code} [KRONIKA FLOTILY A PATNÁCTI REDAKČNÍCH TRAKTÁTŮ — {now.strftime('%d. %m. %Y')}]:\n\n"
         "Uzávěrka čísla W45 padla v pátek v 16:00. Zatímco vytištěné archy chladly na výstupním zásobníku tiskárny Brother, "
         "dílna nezastavila svůj tep ani na jedinou minutu. Vstoupili jsme do 46. týdne s vědomím, že digitální prostor "
         "kolem nás se stále rychleji zahušťuje neviditelným dohledem, rozpadem sémantiky a pastmi na lidskou pozornost. "
-        "Zde je zápis práce, technických průlomů a čtrnácti redakčních traktátů připravených pro toto vydání:\n\n"
+        "Zde je zápis práce, technických průlomů a patnácti redakčních traktátů připravených pro toto vydání:\n\n"
         "• SYNERGY KVM PRO ANDROID (192.168.1.103) & INPUT LEAF:\n"
         "Úspěšně začleněn mobilní telefon s Androidem 14 jako plnohodnotný čtvrtý uzel naší KVM matice. "
         "Zkompilován a nasazen klient Input Leaf / Deskflow přes lokální Termux, telefon umístěn na podstavci přímo pod centrální ThinkPad t520. "
@@ -556,9 +556,14 @@ def build_issue(issue_code=None):
         "Traktát XIV přináší detailní právní a technickou pitvu sušenkových lišt. Vysvětlujeme architekturu řetězce TC String, "
         "aukce lidské pozornosti Real-Time Bidding, dark patterns vnucující falešný souhlas, průlomový rozsudek Soudního dvora EU (C-604/22) "
         "i blížící se obranu pomocí automatizovaných signálů Global Privacy Control (GPC) a lokálních DNS sinkholů.\n\n"
-        "• ZÁVAZNÁ SIGNATURNÍ DOKTRÍNA (--KOF):\n"
+        "• ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY A ZÁCHRANA DELLU:\n"
+        "Traktát XV přináší detailní technickou dekompozici nočního útoku na starou pracovní stanici Dell OptiPlex 790 "
+        "s Windows 7 v DMZ zóně. Rozebíráme zranitelnost protokolu SMBv1 (port 445/tcp), exploit EternalBlue, šifrování "
+        "prvních 4 KB hlaviček souborů ransomwarem Want to Cry (.WNCRY), záchranu 1TB externích disků Seagate a Passport "
+        "a nasazení offline-first doktríny Debianu 13 na uzlech t520, bazina a boxC.\n\n"
+        "• ZÁVAZNÁ SIGNATURNÍ DOKTRÍNA (--TÉCHNÉ & KOF):\n"
         "Každý text, fejeton a traktát vycházející z naší dílny musí nést hmatatelnou osobní odpovědnost. "
-        "Odmítáme anonymní strojové plky a korporátní mluvící hlavy; všechny redakční texty jsou od nynějška zakončeny podpisem autora: --kof.\n\n"
+        "Odmítáme anonymní strojové plky a korporátní mluvící hlavy; všechny redakční texty jsou od nynějška zakončeny podpisem autorů: --τέχνη & kof.\n\n"
         "----------------------------------------------------------------------\n"
         "ČERSTVÝ ZÁPIS MILNÍKŮ FLOTILY (DNES JOURNAL — TÝDEN W46):\n"
         "----------------------------------------------------------------------\n"
@@ -630,9 +635,9 @@ def build_issue(issue_code=None):
         "editorial": (
             "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "
             "svobodné dílny a lidského úsilí. Číslo Log_26_W46 otevírá nový sedmidenní cyklus mohutným blokem "
-            "čtrnácti samostatných redakčních traktátů — od zrady neviditelného spektra Unicode přes boj o veřejnoprávní vysílače, "
-            "rekonstrukci rodinné kuchařky v Pascalu a ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců "
-            "a právní pitvu 900 smluv z reklamních aukcí dohledu. Žádný balast, žádný korporátní cloud, jen čisté železo a lidská práce.\n\n"
+            "patnácti samostatných redakčních traktátů — od zrady neviditelného spektra Unicode přes boj o veřejnoprávní vysílače, "
+            "rekonstrukci rodinné kuchařky v Pascalu a ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců, "
+            "právní pitvu 900 smluv z reklamních aukcí dohledu a noční záchranu disků Dellu před ransomwarem Want to Cry. Žádný balast, žádný korporátní cloud, jen čisté železo a lidská práce.\n\n"
             "— Redakce The Observatoř Konzdat."
         ) if week_num >= 46 else (
             "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "

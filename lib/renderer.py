@@ -13,6 +13,7 @@ import os
 import sys
 import json
 import subprocess
+import re
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
@@ -62,6 +63,30 @@ def latex_escape(text):
     text = text.replace('”', "''")
     return text
 
+def sanitize_verbatim_for_parbox(text):
+    if not isinstance(text, str):
+        return str(text)
+    def repl(m):
+        raw = m.group(1).strip('\n')
+        lines = raw.split('\n')
+        out_lines = []
+        for line in lines:
+            escaped = (line.replace('\\', r'\textbackslash{}')
+                           .replace('{', r'\{')
+                           .replace('}', r'\}')
+                           .replace('_', r'\_')
+                           .replace('&', r'\&')
+                           .replace('%', r'\%')
+                           .replace('$', r'\$')
+                           .replace('#', r'\#')
+                           .replace('^', r'\textasciicircum{}')
+                           .replace('~', r'\textasciitilde{}'))
+            num_spaces = len(escaped) - len(escaped.lstrip(' '))
+            leading = r'\ ' * num_spaces
+            out_lines.append(r'\noindent ' + leading + escaped.lstrip(' ') + r'\par')
+        return r'{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily' + '\n' + '\n'.join(out_lines) + r'\vspace{2pt}}'
+    return re.sub(r'\\begin\{verbatim\}(.*?)\\end\{verbatim\}', repl, text, flags=re.DOTALL)
+
 def render_markdown(issue, output_path):
     md = []
     md.append(f"# {issue['title']} — {issue['issue_code']} (2026)")
@@ -90,7 +115,7 @@ def render_markdown(issue, output_path):
     # REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA
     if issue.get('articles'):
         md.append(f"## REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}\n")
-        md.append("> Kompletní soubor čtrnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.\n")
+        md.append("> Kompletní soubor patnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.\n")
         for art in issue['articles']:
             md.append(f"### [TRAKTÁT {art['num']}] {art['title']}")
             if art.get('subtitle'):
@@ -832,7 +857,7 @@ def render_html(issue, output_path):
     if issue.get('articles'):
         html.append("<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>")
         html.append(f"<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}</h2>")
-        html.append("<div style='font-size:8pt; margin-bottom:12px; font-style:italic;'>Kompletní soubor čtrnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.</div>")
+        html.append("<div style='font-size:8pt; margin-bottom:12px; font-style:italic;'>Kompletní soubor patnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.</div>")
         for art in issue['articles']:
             html.append("<article style='background:#f4f4f4; border:1px solid #777; padding:12px; margin-bottom:14px; box-shadow: 2px 2px 0px #aaa;'>")
             html.append(f"<div style='display:flex; align-items:baseline; gap:8px; margin-bottom:4px;'><span style='background:#222; color:#fff; font-size:8pt; font-weight:bold; padding:2px 6px;'>{art.get('num', '')}</span><h3 style='margin:0; font-size:10pt;'>{art.get('title', '')}</h3></div>")
@@ -1738,6 +1763,9 @@ def render_latex(issue, output_path):
     tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]")
     tex.append(r"\setmonofont{IBM Plex Mono}[Scale=0.88]")
     tex.append(r"\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
+    tex.append(r"\newfontfamily\greekfont{FreeMono}[Scale=MatchLowercase]")
+    tex.append(r"\usepackage{ucharclasses}")
+    tex.append(r"\setTransitionsForGreek{\begingroup\greekfont}{\endgroup}")
     tex.append(r"\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
     tex.append(r"\newfontfamily\foliofont{IBM Plex Mono}")
     tex.append(r"\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
@@ -1802,7 +1830,7 @@ def render_latex(issue, output_path):
         tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
         tex.append(r"\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA " + latex_escape(issue['issue_code']) + r"}")
         tex.append(r"}}\par\vspace{3pt}")
-        tex.append(r"{\scriptsize\textit{Kompletní soubor čtrnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}")
+        tex.append(r"{\scriptsize\textit{Kompletní soubor patnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}")
         for art in issue['articles']:
             tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
             tex.append(r"\textbf{\normalsize\headfont [" + latex_escape(art.get('num', '')) + r"] " + latex_escape(art.get('title', '')) + r"}\\[2pt]")
@@ -1819,7 +1847,7 @@ def render_latex(issue, output_path):
                 tex.append(r"\end{center}\vspace{2pt}")
             
             if art.get('text_latex'):
-                tex.append(art['text_latex'])
+                tex.append(sanitize_verbatim_for_parbox(art['text_latex']))
                 tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}")
             else:
                 body_p = art.get('body', '').split('\n\n')
@@ -1831,7 +1859,7 @@ def render_latex(issue, output_path):
                         tex.append(r"{\scriptsize " + latex_escape(p_clean).replace('\n', ' ') + r"}\par\vspace{2pt}")
             tex.append(r"}}")
             tex.append(r"\vspace{4pt}")
-        tex.append(r"{\color{tretinas}\hrule height 1pt}\vspace{6pt}")
+        tex.append(r"\par{\color{tretinas}\hrule height 1pt}\vspace{6pt}")
 
     # I. Manifesto
     tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
@@ -2033,7 +2061,7 @@ def render_latex(issue, output_path):
         tex.append(r"\hrule\vspace{3pt}")
         tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
         tex.append(r"\color{white}\textbf{\large " + latex_escape(an.get('title', 'SÍŤ PŘISPĚVATELŮ')) + r"}\\[1pt]")
-        tex.append(r"\color{white}\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')) + r"}")
+        tex.append(r"\color{white}\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')))
         tex.append(r"}}\vspace{3pt}")
         for grp in an.get('groups', []):
             tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{1pt}")

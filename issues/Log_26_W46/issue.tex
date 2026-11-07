@@ -7,6 +7,9 @@
 \setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]
 \setmonofont{IBM Plex Mono}[Scale=0.88]
 \newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\greekfont{FreeMono}[Scale=MatchLowercase]
+\usepackage{ucharclasses}
+\setTransitionsForGreek{\begingroup\greekfont}{\endgroup}
 \newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
 \newfontfamily\foliofont{IBM Plex Mono}
 \newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
@@ -30,7 +33,7 @@
 \renewcommand{\headrulewidth}{1.2pt}
 \renewcommand{\footrulewidth}{1.2pt}
 \fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W46}}
-\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: [LUNA] Ubývající srpek (Waning Crescent)}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: [LUNA:NEW] Nov (New Moon)}}
 \fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
 \fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
 \begin{document}
@@ -41,23 +44,23 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W46}}\par\vspace{3pt}
 {\small\foliofont \textbf{O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 01 - NOV 07, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA] Ubývající srpek (Waning Crescent) | Phase: 0.9224 | Illumination: 5.8\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 01 - NOV 07, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA:NEW] Nov (New Moon) | Phase: 0.9385 | Illumination: 3.7\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
 \textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
-{\itshape\small List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, svobodné dílny a lidského úsilí. Číslo Log\_26\_W46 otevírá nový sedmidenní cyklus mohutným blokem čtrnácti samostatných redakčních traktátů --- od zrady neviditelného spektra Unicode přes boj o veřejnoprávní vysílače, rekonstrukci rodinné kuchařky v Pascalu a ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců a právní pitvu 900 smluv z reklamních aukcí dohledu. Žádný balast, žádný korporátní cloud, jen čisté železo a lidská práce.\par\vspace{2pt} --- Redakce The Observatoř Konzdat.}}}
+{\itshape\small List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, svobodné dílny a lidského úsilí. Číslo Log\_26\_W46 otevírá nový sedmidenní cyklus mohutným blokem patnácti samostatných redakčních traktátů --- od zrady neviditelného spektra Unicode přes boj o veřejnoprávní vysílače, rekonstrukci rodinné kuchařky v Pascalu a ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců, právní pitvu 900 smluv z reklamních aukcí dohledu a noční záchranu disků Dellu před ransomwarem Want to Cry. Žádný balast, žádný korporátní cloud, jen čisté železo a lidská práce.\par\vspace{2pt} --- Redakce The Observatoř Konzdat.}}}
 \vspace{6pt}
 \begin{multicols}{2}
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large\headfont PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES}
 }}\par\vspace{3pt}
-{\small PEREX PŘIPRAVOVANÉHO ČÍSLA Log\_26\_W46 [KRONIKA FLOTILY A ČTRNÁCTI REDAKČNÍCH TRAKTÁTŮ --- 07. 11. 2026]:\par\vspace{3pt} Uzávěrka čísla W45 padla v pátek v 16:00. Zatímco vytištěné archy chladly na výstupním zásobníku tiskárny Brother, dílna nezastavila svůj tep ani na jedinou minutu. Vstoupili jsme do 46. týdne s vědomím, že digitální prostor kolem nás se stále rychleji zahušťuje neviditelným dohledem, rozpadem sémantiky a pastmi na lidskou pozornost. Zde je zápis práce, technických průlomů a čtrnácti redakčních traktátů připravených pro toto vydání:\par\vspace{3pt} \textbullet{}  SYNERGY KVM PRO ANDROID (192.168.1.103) \& INPUT LEAF: Úspěšně začleněn mobilní telefon s Androidem 14 jako plnohodnotný čtvrtý uzel naší KVM matice. Zkompilován a nasazen klient Input Leaf / Deskflow přes lokální Termux, telefon umístěn na podstavci přímo pod centrální ThinkPad t520. Myš sjíždí z dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše bezdrátově a schránka přenáší texty bez asistence komerčních cloudů.\par\vspace{3pt} \textbullet{}  GITEA MIGRACE 75 REPOZITÁŘŮ A LIBERACE ÚLOŽIŠTĚ BOXC: Všech 75 holých (bare) repozitářů na serveru boxC bylo přemístěno z přetížené systémové SD karty na odolný disk /mnt/kof17. Uvolněno 1.6 GB na kořenovém oddílu, repozitáře adoptovány lokální instancí Gitea pod uživatelem kof se zachováním symbolických vazeb a nastaveným safe.directory. Flotila nyní verzuje kód po lokálním gigabitu i přes VPN síť 10.39.10.x.\par\vspace{3pt} \textbullet{}  FLOTILOVÝ DÉMON CLIP-SANITIZER PROTI NEVIDITELNÝM ZNAKŮM UNICODE: Na všech uzlech (t520, bazina i boxC) byl zaveden a zprovozněn systémový uživatelský démon clip-sanitizer opřený o clipnotify. Každý text procházející schránkou X11 je v reálném čase očištěn od neviditelných znaků (ZWSP, ZWNJ, BOM, NBSP, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových skriptů a skryté sledovací watermarky korporátních LLM modelů.\par\vspace{3pt} \textbullet{}  DEKONSTRUKCE A BRAND MANUÁL FUNCTIONAL CZECH (FCZ) PRO LILI: V brzkých ranních hodinách (05:07) dorazil z WhatsApp nový geometrický náčrt loga pro Lili. Během několika hodin proběhla jeho kompletní vektorizace a dekonstrukce: lowercase litéry 'f', 'c', 'z' v přesném barevném souzvuku azurové (\#32AEE3) a korálové (\#FD5F54). Sestaven interaktivní Processing sketch, vysázen reprezentativní osmistránkový manuál v XeLaTeXu a publikován interaktivní vizuální rozbor na webu boxC.\par\vspace{3pt} \textbullet{}  ARCHEOLOGIE PASCALU: KUCHARKA.EXE A RECEPTY KAMILY HEROUTOVÉ (1998--2021): Z ploten stanice bazina byl zachráněn archiv rodinných jídelníčků z let 1998 až 2021 (510 unikátních záznamů) a původní binární program KUCHARKA.EXE. Zrekonstruován čistý konzolový modul vaření podle surovin v jazyce Free Pascal (kucharka.pas), spojující poctivé programátorské řemeslo s vůní domácí kuchyně naší rodiny.\par\vspace{3pt} \textbullet{}  SONIFIKACE PO RÁNU A TERMOMETRIE PROBOUZENÍ SÍTĚ: V podkrovní laboratoři jsme zdokumentovali ranní náběh kontinentální 50Hz sítě. Mezi pátou a šestou hodinou ranní, kdy se rozjíždějí první elektrické pece a ranní tramvaje, kmitočet sítě zakolísá a v bezhlavém SuperCollideru rozezní hluboký dronový metabolismus města. Tento rituál byl popsán ve XII. redakčním traktátu.\par\vspace{3pt} \textbullet{}  ONE-BUTTON PRESIDENTIAL SPEECH (MARKOVOVY ŘETĚZCE Z ROKU 2014): Z archivu jsme vytáhli Processing skicu z roku 2014, která pouhým stiskem mezerníku chrlí bezchybné státnické projevy. V traktátu XIII podrobujeme nemilosrdné kritice současný korporátní AI hype: odhalujeme, že i dnešní stomiliardové modely jsou jen nafouknutými pravděpodobnostními kuličkami na nakloněné rovině, které produkují dokonalou syntaktickou plausibilitu, ale ani stopu skutečného vědomí či lidské pravdy.\par\vspace{3pt} \textbullet{}  900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM (IAB TCF A DIGITÁLNÍ KLEC): Traktát XIV přináší detailní právní a technickou pitvu sušenkových lišt. Vysvětlujeme architekturu řetězce TC String, aukce lidské pozornosti Real-Time Bidding, dark patterns vnucující falešný souhlas, průlomový rozsudek Soudního dvora EU (C-604/22) i blížící se obranu pomocí automatizovaných signálů Global Privacy Control (GPC) a lokálních DNS sinkholů.\par\vspace{3pt} \textbullet{}  ZÁVAZNÁ SIGNATURNÍ DOKTRÍNA (--KOF): Každý text, fejeton a traktát vycházející z naší dílny musí nést hmatatelnou osobní odpovědnost. Odmítáme anonymní strojové plky a korporátní mluvící hlavy; všechny redakční texty jsou od nynějška zakončeny podpisem autora: --kof.\par\vspace{3pt} ---------------------------------------------------------------------- ČERSTVÝ ZÁPIS MILNÍKŮ FLOTILY (DNES JOURNAL --- TÝDEN W46): ---------------------------------------------------------------------- \textbullet{}  2026-11-06 (po uzávěrce W45 v 16:00) [6 záznamů z terénu]:   - [16:53] Gitea local repository integration on boxC: 75 bare repos migrated to /mnt/kof17 (liberated 1.6GB on root SD card), adopted in Gitea under user kof, symlinks preserved with safe.directory for seamless fleet git push/pull, local Nginx proxy on http://boxc.vpn / http://10.39.10.1 and HTTPS on https://git.xn--peek-h6a.com   - [18:00] Restored 50Hz continental grid telemetry in otop: resolved Fraunhofer 404 with live netzfrequenz stream, offline Markov synthesis, and otop REF fallback   - [22:22] Cleaned up stale/disconnected CUPS printer queues across fleet (purged dead 10.0.0.15 queues on t520/boxC and duplicate USB queue on bazina)   - [22:55] Samizdat typesetting fix: restored IBM Plex Mono and eliminated parbox page overflows; synchronized across bazina and t520   - [23:36] Tisk Samizdatu W45: opravená sazba (12 stran, IBM Plex Mono, bez přetékání) odeslána na tiskárnu Brother DCP-J4120DW   - [23:48] Vyčištěny staré tiskové úlohy, obnovena nativní CUPS fronta DCPJ4120DW s Brother 32-bit filtrem a odeslán tisk Samizdatu W45 \textbullet{}  2026-11-07 [9 záznamů z terénu]:   - [00:26] Made clip-sanitizer fleet-wide: compiled clipnotify on bazina and boxC, hardened clip-sanitizer.sh with X11 wait loop, enabled and started persistent systemd user services on t520, bazina, and boxC with reboot persistence (WantedBy=default.target + Linger=yes)   - [02:13] Vysazeni 11 samostatnych redakcnich clanku v Konzdatu: sazba do bloku, program vlna, historicke slitky, rekonstrukce kucharky v Pascalu s recepty Kamily   - [05:05] Archeologie kuchařky: objeven původní Delphi program KUCHARKA.EXE a 510 záznamů JIDLA-bohnice.TXT z let 1998-2021, zrekonstruován modul vaření podle surovin v Free Pascalu (kucharka.pas)   - [05:27] Publikovan 12. redakcni clanek: Sonifikace po ranu - akusticka telemetrie probouzeni site a mesta v SuperCollideru (5 formatu, 600 DPI PDF, nasazeno na boxC)   - [05:44] Vektorizace a geometrická dekonstrukce nového loga functional czech z WhatsApp (05:07): lowercase f+c+z v azurové \#32AEE3 a korálové \#FD5F54, upraven Processing sketch LogoLiliDeconstruct.pde, přegenerovány PDF manuály XeLaTeXem a nasazen interaktivní web na boxC (https://10.0.0.14/logolili/)   - [08:49] Příprava Synergy/KVM klienta pro Android (Input Leaf \& Deskflow): APK nahrány do telefonu i na boxC, synergys nakonfigurován pro obrazovku android (pod t520)   - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --kof na konci   - [09:59] Nalezen Processing sketch MarkovSpeech.pde (One-Button Presidential Speech) a sepsán článek XIII o Markovových řetězcích, vnímání legrace v roce 2014 a prázdnotě pravděpodobnostních map bez obsahu   - [10:36] Sepsán a vysázen článek XIV: 900 smluv jedním klikem 148 dodavatelům (analýza IAB TCF, dark patterns, rozsudek CJEU C-604/22 a chystané regulace GPC)}\par\vspace{4pt}
+{\small PEREX PŘIPRAVOVANÉHO ČÍSLA Log\_26\_W46 [KRONIKA FLOTILY A PATNÁCTI REDAKČNÍCH TRAKTÁTŮ --- 07. 11. 2026]:\par\vspace{3pt} Uzávěrka čísla W45 padla v pátek v 16:00. Zatímco vytištěné archy chladly na výstupním zásobníku tiskárny Brother, dílna nezastavila svůj tep ani na jedinou minutu. Vstoupili jsme do 46. týdne s vědomím, že digitální prostor kolem nás se stále rychleji zahušťuje neviditelným dohledem, rozpadem sémantiky a pastmi na lidskou pozornost. Zde je zápis práce, technických průlomů a patnácti redakčních traktátů připravených pro toto vydání:\par\vspace{3pt} \textbullet{}  SYNERGY KVM PRO ANDROID (192.168.1.103) \& INPUT LEAF: Úspěšně začleněn mobilní telefon s Androidem 14 jako plnohodnotný čtvrtý uzel naší KVM matice. Zkompilován a nasazen klient Input Leaf / Deskflow přes lokální Termux, telefon umístěn na podstavci přímo pod centrální ThinkPad t520. Myš sjíždí z dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše bezdrátově a schránka přenáší texty bez asistence komerčních cloudů.\par\vspace{3pt} \textbullet{}  GITEA MIGRACE 75 REPOZITÁŘŮ A LIBERACE ÚLOŽIŠTĚ BOXC: Všech 75 holých (bare) repozitářů na serveru boxC bylo přemístěno z přetížené systémové SD karty na odolný disk /mnt/kof17. Uvolněno 1.6 GB na kořenovém oddílu, repozitáře adoptovány lokální instancí Gitea pod uživatelem kof se zachováním symbolických vazeb a nastaveným safe.directory. Flotila nyní verzuje kód po lokálním gigabitu i přes VPN síť 10.39.10.x.\par\vspace{3pt} \textbullet{}  FLOTILOVÝ DÉMON CLIP-SANITIZER PROTI NEVIDITELNÝM ZNAKŮM UNICODE: Na všech uzlech (t520, bazina i boxC) byl zaveden a zprovozněn systémový uživatelský démon clip-sanitizer opřený o clipnotify. Každý text procházející schránkou X11 je v reálném čase očištěn od neviditelných znaků (ZWSP, ZWNJ, BOM, NBSP, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových skriptů a skryté sledovací watermarky korporátních LLM modelů.\par\vspace{3pt} \textbullet{}  DEKONSTRUKCE A BRAND MANUÁL FUNCTIONAL CZECH (FCZ) PRO LILI: V brzkých ranních hodinách (05:07) dorazil z WhatsApp nový geometrický náčrt loga pro Lili. Během několika hodin proběhla jeho kompletní vektorizace a dekonstrukce: lowercase litéry 'f', 'c', 'z' v přesném barevném souzvuku azurové (\#32AEE3) a korálové (\#FD5F54). Sestaven interaktivní Processing sketch, vysázen reprezentativní osmistránkový manuál v XeLaTeXu a publikován interaktivní vizuální rozbor na webu boxC.\par\vspace{3pt} \textbullet{}  ARCHEOLOGIE PASCALU: KUCHARKA.EXE A RECEPTY KAMILY HEROUTOVÉ (1998--2021): Z ploten stanice bazina byl zachráněn archiv rodinných jídelníčků z let 1998 až 2021 (510 unikátních záznamů) a původní binární program KUCHARKA.EXE. Zrekonstruován čistý konzolový modul vaření podle surovin v jazyce Free Pascal (kucharka.pas), spojující poctivé programátorské řemeslo s vůní domácí kuchyně naší rodiny.\par\vspace{3pt} \textbullet{}  SONIFIKACE PO RÁNU A TERMOMETRIE PROBOUZENÍ SÍTĚ: V podkrovní laboratoři jsme zdokumentovali ranní náběh kontinentální 50Hz sítě. Mezi pátou a šestou hodinou ranní, kdy se rozjíždějí první elektrické pece a ranní tramvaje, kmitočet sítě zakolísá a v bezhlavém SuperCollideru rozezní hluboký dronový metabolismus města. Tento rituál byl popsán ve XII. redakčním traktátu.\par\vspace{3pt} \textbullet{}  ONE-BUTTON PRESIDENTIAL SPEECH (MARKOVOVY ŘETĚZCE Z ROKU 2014): Z archivu jsme vytáhli Processing skicu z roku 2014, která pouhým stiskem mezerníku chrlí bezchybné státnické projevy. V traktátu XIII podrobujeme nemilosrdné kritice současný korporátní AI hype: odhalujeme, že i dnešní stomiliardové modely jsou jen nafouknutými pravděpodobnostními kuličkami na nakloněné rovině, které produkují dokonalou syntaktickou plausibilitu, ale ani stopu skutečného vědomí či lidské pravdy.\par\vspace{3pt} \textbullet{}  900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM (IAB TCF A DIGITÁLNÍ KLEC): Traktát XIV přináší detailní právní a technickou pitvu sušenkových lišt. Vysvětlujeme architekturu řetězce TC String, aukce lidské pozornosti Real-Time Bidding, dark patterns vnucující falešný souhlas, průlomový rozsudek Soudního dvora EU (C-604/22) i blížící se obranu pomocí automatizovaných signálů Global Privacy Control (GPC) a lokálních DNS sinkholů.\par\vspace{3pt} \textbullet{}  ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY A ZÁCHRANA DELLU: Traktát XV přináší detailní technickou dekompozici nočního útoku na starou pracovní stanici Dell OptiPlex 790 s Windows 7 v DMZ zóně. Rozebíráme zranitelnost protokolu SMBv1 (port 445/tcp), exploit EternalBlue, šifrování prvních 4 KB hlaviček souborů ransomwarem Want to Cry (.WNCRY), záchranu 1TB externích disků Seagate a Passport a nasazení offline-first doktríny Debianu 13 na uzlech t520, bazina a boxC.\par\vspace{3pt} \textbullet{}  ZÁVAZNÁ SIGNATURNÍ DOKTRÍNA (--TÉCHNÉ \& KOF): Každý text, fejeton a traktát vycházející z naší dílny musí nést hmatatelnou osobní odpovědnost. Odmítáme anonymní strojové plky a korporátní mluvící hlavy; všechny redakční texty jsou od nynějška zakončeny podpisem autorů: --τέχνη \& kof.\par\vspace{3pt} ---------------------------------------------------------------------- ČERSTVÝ ZÁPIS MILNÍKŮ FLOTILY (DNES JOURNAL --- TÝDEN W46): ---------------------------------------------------------------------- \textbullet{}  2026-11-06 (po uzávěrce W45 v 16:00) [6 záznamů z terénu]:   - [16:53] Gitea local repository integration on boxC: 75 bare repos migrated to /mnt/kof17 (liberated 1.6GB on root SD card), adopted in Gitea under user kof, symlinks preserved with safe.directory for seamless fleet git push/pull, local Nginx proxy on http://boxc.vpn / http://10.39.10.1 and HTTPS on https://git.xn--peek-h6a.com   - [18:00] Restored 50Hz continental grid telemetry in otop: resolved Fraunhofer 404 with live netzfrequenz stream, offline Markov synthesis, and otop REF fallback   - [22:22] Cleaned up stale/disconnected CUPS printer queues across fleet (purged dead 10.0.0.15 queues on t520/boxC and duplicate USB queue on bazina)   - [22:55] Samizdat typesetting fix: restored IBM Plex Mono and eliminated parbox page overflows; synchronized across bazina and t520   - [23:36] Tisk Samizdatu W45: opravená sazba (12 stran, IBM Plex Mono, bez přetékání) odeslána na tiskárnu Brother DCP-J4120DW   - [23:48] Vyčištěny staré tiskové úlohy, obnovena nativní CUPS fronta DCPJ4120DW s Brother 32-bit filtrem a odeslán tisk Samizdatu W45 \textbullet{}  2026-11-07 [12 záznamů z terénu]:   - [00:26] Made clip-sanitizer fleet-wide: compiled clipnotify on bazina and boxC, hardened clip-sanitizer.sh with X11 wait loop, enabled and started persistent systemd user services on t520, bazina, and boxC with reboot persistence (WantedBy=default.target + Linger=yes)   - [02:13] Vysazeni 11 samostatnych redakcnich clanku v Konzdatu: sazba do bloku, program vlna, historicke slitky, rekonstrukce kucharky v Pascalu s recepty Kamily   - [05:05] Archeologie kuchařky: objeven původní Delphi program KUCHARKA.EXE a 510 záznamů JIDLA-bohnice.TXT z let 1998-2021, zrekonstruován modul vaření podle surovin v Free Pascalu (kucharka.pas)   - [05:27] Publikovan 12. redakcni clanek: Sonifikace po ranu - akusticka telemetrie probouzeni site a mesta v SuperCollideru (5 formatu, 600 DPI PDF, nasazeno na boxC)   - [05:44] Vektorizace a geometrická dekonstrukce nového loga functional czech z WhatsApp (05:07): lowercase f+c+z v azurové \#32AEE3 a korálové \#FD5F54, upraven Processing sketch LogoLiliDeconstruct.pde, přegenerovány PDF manuály XeLaTeXem a nasazen interaktivní web na boxC (https://10.0.0.14/logolili/)   - [08:49] Příprava Synergy/KVM klienta pro Android (Input Leaf \& Deskflow): APK nahrány do telefonu i na boxC, synergys nakonfigurován pro obrazovku android (pod t520)   - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --kof na konci   - [09:59] Nalezen Processing sketch MarkovSpeech.pde (One-Button Presidential Speech) a sepsán článek XIII o Markovových řetězcích, vnímání legrace v roce 2014 a prázdnotě pravděpodobnostních map bez obsahu   - [10:36] Sepsán a vysázen článek XIV: 900 smluv jedním klikem 148 dodavatelům (analýza IAB TCF, dark patterns, rozsudek CJEU C-604/22 a chystané regulace GPC)   - [11:04] Všech 14 redakčních článků integrováno do připravovaného čísla Konzdatu Log\_26\_W46 (W46), vysázeno ve všech 5 formátech a nasazeno na boxC   - [16:16] Vytvořen a sesynchronizován ucelený přehled flotily v \textasciitilde{}/src/dnes/resume.md (symlink \textasciitilde{}/src/resume.md) a nasazen CLI nástroj \textasciitilde{}/bin/resume   - [21:07] Redakční podpis všech 14 článků i čísel sjednocen (i zpětně) na doktrínu --τέχνη \& kof (MD, TXT, HTML, XeLaTeX, PDF na boxC)}\par\vspace{4pt}
 {\color{tretinas}\hrule height 1pt}\vspace{6pt}
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W46}
 }}\par\vspace{3pt}
-{\scriptsize\textit{Kompletní soubor čtrnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+{\scriptsize\textit{Kompletní soubor patnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
 \textbf{\normalsize\headfont [I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG}\\[2pt]
 {\scriptsize\foliofont \textit{Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti}}\\[2pt]
@@ -106,6 +109,7 @@ Proč musíme tuto techniku označit za ze své podstaty \emph{podlou}? Písmo j
 Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomní algoritmy, dohledové platformy a~korporátní monopoly vidí a~manipulují celou skrytou dimenzi dat, zatímco lidský operátor zůstává záměrně slepý a~bezbranný. Je to digitální obdoba neviditelného inkoustu tajné policie, zákeřná forma sémantického znečištění společného prostoru.
 
 Obrana samizdatu je proto jednoznačná a~radikální: musíme odmítnout tichou infiltraci. Náš démon \texttt{clip-sanitizer}, nasazený napříč celou flotilou, zachytává schránku X11 a~nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a~lidský.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -151,6 +155,7 @@ Z~tohoto civilizačního zlomu vyvěrá nepřekonatelná situační komedie ned�
 Dálkový ovladač je pro jistotu stále pečlivě zataven v~igelitovém sáčku, aby se nezamastil a~neošoupala se tlačítka. Hlasitost je vytočena na stupeň 38. Na obrazovce rotuje nekonečná politická debata, dramatické znělky s~basovým duněním a~svítivě žlutá lišta hlásající „MIMOŘÁDNÁ ZPRÁVA: ZDRAŽENÍ MÁSLA“.
 
 Pokusíte se tátovi říct, co se děje v~dílně na Žižkově, ale on vás rázně utne s~rukou vytrčenou k~obrazovce: \emph{„Pst! Počkej chvíli, teď mluví premiér! Musíme vědět, co nám dají!“}. Sedíte tam se starým ThinkPadem na kolenou nebo rozečtenou knihou a~tiše pozorujete tu propast dvou světů. Dva světy, které dělí třicet let svobody, ale spojuje je jeden obývák a~nezlomná láska k~rodičům, kterým člověk odpustí i~ten igelitem obalený televizní hypnotizér.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -204,6 +209,7 @@ I~po formálním uzavření desetiletého cyklu pracovní skupiny (2011–2021) 
 \item \textbf{Professorship na Merz Akademie (2025/2026):} Danja Vasiliev byl jmenován profesorem nových médií na Merz Akademie ve Stuttgartu, čímž se doktrína Critical Engineering stává pevnou součástí akademického vzdělávání nové generace.
 \item \textbf{Phase Shift (Studio Weise7, 2023):} Rotující mechanická soustava antén měřící prostorové vyzařování a~paprskové formování (beamforming) 5G vysílačů v~Neuköllnu.
 \end{itemize}
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -244,6 +250,7 @@ Kniha je zamýšlena jako nekompromisní „průvodce praktického paranoika po 
 Dobrou zprávou pro netrpělivou komunitu je fakt, že z~knihy začaly do veřejného prostoru unikat první ucelené kapitoly. V~kulturním čtrnáctideníku \textbf{A2 (číslo 9/2026)} vyšla Klokánkova esej \emph{Podzemní knihovna knihoven}, detailně rozebírající fenomén stínové undergroundové digitální knihovny Anna's Archive, která zachraňuje světové literární dědictví před korporátními paywally. Současně v~Deníku Alarm vyšel rozsáhlý text \emph{Svobodný Mastodon ve svobodném Fediversu}.
 
 Nebezpečná kniha tak po jedenácti letech zrání vstupuje do cílové rovinky. V~době, kdy se internet mění v~korporátní oplocenou past, bude její vydání pro český samizdat zásadní událostí.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -281,6 +288,7 @@ Ať už burzovní křivky v~New Yorku padají střemhlav dolů, nebo letí do ne
 \end{itemize}
 
 Svět nestojí na spekulacích ani na panice burzovních makléřů, kteří se hroutí u~skleněných pultů. Svět stojí a~padá s~fyzickou prací lidí, kteří umějí vzít do ruky šroubovák, lopatu, páječku a~chléb. Ať si burzy padají třeba do pekla – naše dílna pracuje dál.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -315,6 +323,7 @@ Pyrotechnici, kynologové se speciálně vycvičenými psy a~elitní složky Ná
 
 \textbf{Dopravní folklor: Rekordmani bez papírů}
 Moravská metropole Brno nezůstala pozadu. Hlídka městské policie v~Židenicích zastavila řidiče ve staré Škodě Felicia, který jel v~protisměru a~bez rozsvícených světel. Při kontrole vyšlo najevo, že čtyřicetiletý muž má vysloveno neuvěřitelných sedm platných zákazů řízení, test na amfetamin svítil jako vánoční stromeček a~na zadním sedadle vezl ukradenou dopravní značku „Zákaz vjezdu všech vozidel“, kterou si podle vlastních slov vezl domů, aby si ji pověsil nad postel pro štěstí.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -356,6 +365,7 @@ Ratzinger byl z~přítomnosti Boba Dylana na eucharistické bohoslužbě hluboce
 Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, které potlačuje rozum a~kontemplaci, a~že Dylanovo poselství je relativistické a~neslučitelné s~katolickým dogmatem. Jan Pavel II. však svého prefekta rázně přehlasoval.
 
 Tato historická epizoda demonstruje věčný vnitřní zápas církve i~celé evropské kultury: na jedné straně stojí mystická, dialogická otevřenost, která dokáže najít zrnko božské pravdy i~v~chraplavém hlase židovského barda z~Minnesoty, na straně druhé přísná dogmatická skepse, střežící čistotu tradice před vpádem profánního světa.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -404,32 +414,32 @@ Mnoho lidí se domnívá, že jde o~modernizaci a~ekologii. Ve skutečnosti jde 
 Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v~Brně zůstává k~tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v~nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o~cenách“. Že kartelové chování dnes neřídí ředitelé v~zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v~reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z~nejvyšších v~celé Evropě.
 
 Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z~telefonů. Vrátit se k~nákupu základních surovin od lokálních sedláků a~farmářů. A~především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a~nekrmit algoritmickou hydru supermarketů.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [IX] KUCHAŘKA V PASCALU OD HELENY A KAMILY HEROUTOVÉ: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN}\\[2pt]
+\textbf{\normalsize\headfont [IX] KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK A KAMILY PEŠEK: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN}\\[2pt]
 {\scriptsize\foliofont \textit{Nález programu KUCHARKA.EXE a 510 záznamů rodinného jídelníčku z let 1998--2021 na starých discích stanice bazina. Rekonstrukce algoritmu vaření podle zásob ve špajzu v jazyce Free Pascal.}}\\[2pt]
 {\tiny\color{tretinas}\hrule}\vspace{3pt}
 \begin{center}
 \includegraphics[width=0.96\linewidth]{../../assets/plate_kucharka_kamila.png}\\[1pt]
-{\tiny\textit{Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.}}
+{\tiny\textit{Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek.}}
 \end{center}\vspace{2pt}
 \begin{center}
 \includegraphics[width=0.72\linewidth]{/home/kof/src/konzdat/assets/plate_kucharka_kamila.png}\\[1pt]
-{\tiny\foliofont Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.}
+{\tiny\foliofont Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek.}
 \end{center}\vspace{2pt}
 
 Při hloubkové archeologii archivních disků stanice \texttt{bazina} (svazek \texttt{/mnt/seagate/MIREK DATA/} a zálohy DOSovských kódů v \texttt{/mnt/data/archive/kof/dos/p/V/}) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o teplo domova a společný stůl.
 
 \textbf{1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN}
 V archivních souborech jednotky Turbo Pascalu (\texttt{POMUCKY.BAK}) jsme nalezli původní stopu zakladatelky:
-\begin{verbatim}
-const rec : array[1..3] of string =
-  ('S PRIPOMINKAMI SE OBRACEJTE:',
-   '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
-   '  Software-salon ALTAN, Vaclavkova 2, Praha 6');
-\end{verbatim}
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent const rec : array[1..3] of string =\par
+\noindent \ \ ('S PRIPOMINKAMI SE OBRACEJTE:',\par
+\noindent \ \ \ '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',\par
+\noindent \ \ \ '  Software-salon ALTAN, Vaclavkova 2, Praha 6');\par\vspace{2pt}}
 Ing. Helena Heroutová patřila k průkopnické generaci českých softwarových inženýrek, které v 80. a 90. letech tvořily procedurální knihovny pro Turbo Pascal a DOS v Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace \texttt{KUCHARKA.EXE} v Delphi 4 (nalezené v \texttt{/mnt/seagate/MIREK DATA/Kucharka 2/}).
 
 \textbf{2. 510 zapsaných večeří a obědů: Kronika 1998--2021}
@@ -458,12 +468,13 @@ V duchu naší offline-first doktríny jsme obě větve paměti sjednotili do mo
 Program v terminálu spojuje:
 \begin{itemize}
 \setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Plné recepty z ručního sešitu Kamily Heroutové} s gramážemi a postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s rumovým krémem, Kočičí oči s rybízovou marmeládou, Kuře na česneku a slanině, Sváteční taštičky s vepřovým masem, Zapečené fleky se špenátem a Kuřecí srdíčka na smetaně s rýží.
+\item \textbf{Plné recepty z ručního sešitu Kamily Pešek} s gramážemi a postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s rumovým krémem, Kočičí oči s rybízovou marmeládou, Kuře na česneku a slanině, Sváteční taštičky s vepřovým masem, Zapečené fleky se špenátem a Kuřecí srdíčka na smetaně s rýží.
 \item \textbf{Algoritmus Vařit podle surovin:} Interaktivní dotaz na zásoby ve špajzu s okamžitým vyčíslením shody ingrediencí.
 \item \textbf{Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.}
 \end{itemize}
 
 Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -504,6 +515,7 @@ Při modelování cenového vývoje pro rok 2027 musíme započítat tři klíč
 
 \textbf{Syntetický výhled pro rok 2027:}
 Na základě těchto proměnných predikujeme, že průměrná hladina Naturalu 95 se v~průběhu roku 2027 usadí v~pásmu \textbf{42,50 až 45,80 Kč/l}, přičemž v~letní motoristické špičce nelze vyloučit testování úrovně 48 Kč/l. Éra levných fosilních paliv definitivně skončila. Nejlepší investicí proti cenovým šokům zůstává železniční síť, spolehlivý bicykl a~chůze po vlastních nohou.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -556,6 +568,7 @@ Pokud by došlo k~odpojení všech tří uzlů, Praha se propadne do úplné tmy
 V~naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technické zadání. Celá naše infrastruktura (\texttt{t520}, \texttt{bazina}, \texttt{boxC}) je navržena jako offline-first ekologie s~vlastními bateriovými zálohami, nezávislými rádiovými spoji AX.25 (144,800 MHz) a~manuálními nástroji. 
 
 Zatímco společnost spoléhající na bezbřehý cloud a~nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a~samizdatovým tiskem si udrží čistou hlavu i~plnou suverenitu.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -601,6 +614,7 @@ O~několik minut později zareagují řídicí systémy: vodní přečerpávací
 Většina moderní společnosti začíná den konzumací iluze: kontrolou notifikací, sociálních sítí a~zpráv o~abstraktní politice, servírovaných datacentry, která spotřebovávají gigawatty energie daleko za obzorem.
 
 Sedět v~šeru za svítání u~měřicího stolu s~běžícím SuperColliderem a~poslouchat reálné chvění 50~Hz sítě je hlubokým uzemněním. Není to hudba pro zábavu ani dekorativní ambient. Je to termodynamická pravda v~reálném čase. Poslech okamžitého energetického metabolismu lidského společenství v~celé jeho zranitelnosti a~síle. Než vyjdeme do ulic a~nastoupíme do první ranní tramvaje, víme přesně, kolik uhlí a~vody stálo její rozjetí.
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -672,8 +686,9 @@ Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spolu
 
 \vspace{8pt}
 \begin{flushright}
-\textbf{--τέχνη \& kof}
 \end{flushright}
+
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
@@ -751,12 +766,220 @@ Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si:
 
 \vspace{8pt}
 \begin{flushright}
-\textbf{--τέχνη \& kof}
 \end{flushright}
+
+\par\vspace{4pt}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 }}
 \vspace{4pt}
-{\color{tretinas}\hrule height 1pt}\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\textbf{\normalsize\headfont [XV] ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU}\\[2pt]
+{\scriptsize\foliofont \textit{Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13.}}\\[2pt]
+{\tiny\color{tretinas}\hrule}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.82\linewidth]{/home/kof/src/konzdat/assets/plate_w45_01_boxc_hdmi.png}\\[2pt]
+{\tiny\foliofont Obr. 15: Křemíková infrastruktura po noční bouři – uzel boxC a disky pod ochranou Debianu 13.}
+\end{center}\vspace{2pt}
+
+\subsubsection*{I. NOČNÍ SKEN A ZRANITELNOST ETERNALBLUE / SMBv1}
+Noc v~digitální síti nikdy nespí. Zatímco za okny žižkovského ateliéru leží tiché ulice v~podzimní mlze a~z~dálky doléhá jen tlumené dunění nočních tramvají, po kabelech a~optických vláknech se neustále valí příboj automatizovaného násilí. Tisíce autonomních skenerů, botnetových červů a~skriptů křižují celý veřejný IPv4 prostor. Neúnavně, paket po paketu, buší na zavřené dveře každé adresy.
+
+Stačí jediná nepozornost. Jediný zapomenutý experiment v~administraci domácího směrovače — neopatrně aktivovaný příznak \textbf{DMZ (Demilitarized Zone)} nebo zapomenutý překlad portů (Port Forwarding) z~minulých síťových testů — a~dovnitř privátní sítě se otevře přímá trhlina z~globálního internetu.
+
+V~této trhlině stála stará, spolehlivá pracovní stanice: \textbf{Dell OptiPlex 790} (procesor Intel Core i5-2400, 4\,GB paměti DDR3, 250\,GB systémový disk). Na stroji běžel zastaralý systém \textbf{Windows 7 Professional SP1 (32-bit)}. Na portu \textbf{445/tcp} naslouchala systémová služba sdílení \texttt{LanmanServer}, obsluhovaná jádrem \texttt{srv.sys}. A~co bylo nejhorší: v~systému byl stále aktivní archaický protokol \textbf{SMBv1 (Server Message Block verze 1)}, jehož kořeny sahají až do osmdesátých let k~systémům DOS a~OS/2.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent [INTERNETOVÝ SKENER / EXPLOIT BOT]\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v  SYN na port 445/tcp (Microsoft-DS)\par
+\noindent \ \ \ \ \ \ [SMĚROVAČ: DMZ / Forwarding]\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v  Přímý průchod bez filtrování\par
+\noindent \ \ \ [Dell OptiPlex 790: Windows 7 32-bit]\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v  Jádro: srv.sys (SMBv1 Handler)\par
+\noindent \ ┌───────────────────────────────────────────────┐\par
+\noindent \ │ SMB\_COM\_TRANSACTION2 (0x32)                   │\par
+\noindent \ │  - SrvOS2FeaListSize Integer Wrap / Overflow  │\par
+\noindent \ │  - Non-Paged Kernel Pool Corruption (Ring 0)  │\par
+\noindent \ │  - Spuštění shellcodu bez přihlášení          │\par
+\noindent \ └───────────────────────────────────────────────┘\par\vspace{2pt}}
+\end{minipage}
+\end{center}
+
+Zranitelnost známá jako \textbf{MS17-010} (ve špionážním arzenálu NSA kódovaná pod názvem \textbf{EternalBlue}) je jedním z~nejničivějších bezpečnostních selhání v~dějinách softwarového inženýrství:
+\begin{itemize}
+\item \textbf{Pitva paketu SMB\_COM\_TRANSACTION2 (kód \texttt{0x32}):} Protokol SMBv1 obsahuje možnost odesílat rozšířené atributy souborů OS/2 (Full Extended Attributes, \texttt{FEA}). Obslužná rutina v~ovladači \texttt{srv.sys} nesprávně počítala matematickou velikost vyrovnávací paměti.
+\item \textbf{Celočíselné podtečení a~přetečení (Integer Overflow):} Při zpracování pole \texttt{SrvOS2FeaListSize} došlo k~chybě v~ověření mezí. Klient poslal strukturovaný požadavek s~deklarovanou délkou, která se při vnitřním výpočtu ořízla, což způsobilo, že systém v~nestránkovaném fondu paměti jádra (Non-Paged Pool) alokoval příliš malý buffer.
+\item \textbf{Přepsání struktur v~jádře (Ring 0 Execution):} Následující sekundární pakety (\texttt{SMB\_COM\_TRANSACTION2\_SECONDARY}) pak bez zábran přepsaly sousední struktury v~paměti jádra. Útočník tím získal plnou kontrolu nad procesorem v~nejvyšším privilegiu (Ring 0) — bez nutnosti znát jakékoli uživatelské jméno či heslo (tzv. \emph{Pre-Authentication Remote Code Execution}).
+\end{itemize}
+
+Během několika milisekund byl Dell kompromitován. Skener vstříkl do paměti zavaděč, který do systémového procesu \texttt{lsass.exe} zavedl payload nechvalně známého krypto-červa ze široké rodiny \textbf{WantToCry / WannaCry}.
+
+\subsubsection*{II. MECHANISMUS DESTRUKCE: WANTTOCRY A ŠIFROVÁNÍ 4096 BAJTŮ}
+Okamžikem aktivace payloadu začíná závod s~časem. Autoři moderních ransomwarových kmenů velmi dobře chápou fyzikální limity hardwaru. Kdyby měl škodlivý kód procházet mechanický pevný disk a~symetrickou šifrou AES-256 přepisovat celé gigabajty dat od začátku do konce, čtecí a~zápisové hlavičky plotnového disku by začaly zběsile kmitat, disk by byl vytížen na 100\,\% a~proces by trval dlouhé hodiny. Uživatel nebo monitorovací nástroj by si anomálie všiml a~proces zabil.
+
+Proto rodina WannaCry a~její deriváty (WantToCry) nasazuje extrémně efektivní a~chladnokrevný trik: \textbf{selektivní částečné šifrování hlaviček (Partial / Head-Only Encryption)}.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent \ \ \ \ \ \ PŮVODNÍ STRUKTURA SOUBORU (CAD DWG, ZIP, JPG, PDF)\par
+\noindent \ ┌──────────────────────┬────────────────────────────────────────┐\par
+\noindent \ │ 0 .. 4095 bajtů      │ 4096 .. N bajtů                        │\par
+\noindent \ │ MAGIC HEADER \& INDEX │ TĚLO DAT (vektory, pixely, proud)      │\par
+\noindent \ └──────────────────────┴────────────────────────────────────────┘\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v  [ZÁSAH MALWARE: WANTTOCRY]\par
+\noindent \ ┌──────────────────────┬────────────────────────────────────────┐\par
+\noindent \ │ ŠIFROVÁNO (AES/RSA)  │ PŮVODNÍ SUROVÁ DATA (NETKNUTA)         │\par
+\noindent \ │ [Kryptografický šum] │ [Neporušený zbytek souboru bez hlavičky]│\par
+\noindent \ └──────────────────────┴────────────────────────────────────────┘\par
+\noindent \ \ Přejmenováno: soubor.dwg -> soubor.dwg.wantcry\par\vspace{2pt}}
+\end{minipage}
+\end{center}
+
+\textbf{Jak probíhá exekuce na úrovni souborového systému:}
+\begin{enumerate}
+\item \textbf{Průchod stromem adresářů:} Malware prochází jednotky a~hledá soubory se specifickými příponami (\texttt{.doc}, \texttt{.pdf}, \texttt{.dwg}, \texttt{.jpg}, \texttt{.zip}, \texttt{.xls}).
+\item \textbf{Otevření a~čtení prvního bloku:} Soubor je otevřen přes Win32 API volání \texttt{CreateFileW} s~právy pro čtení i~zápis (\texttt{GENERIC\_READ | GENERIC\_WRITE}).
+\item \textbf{Zašifrování přesně 4096 bajtů:} Ransomware načte do mezipaměti prvních 4\,KB (velikost přesně odpovídající jednomu standardnímu clusteru NTFS). Tento blok zašifruje symetrickým klíčem AES, který je následně zašifrován asymetrickým veřejným klíčem RSA vloženým v~těle programu.
+\item \textbf{Zápis a~přejmenování:} Zašifrovaný blok je zapsán zpět na začátek souboru a~k~názvu je připojena přípona (\texttt{.wantcry} či \texttt{.WNCRY}).
+\end{enumerate}
+
+Tento postup je pro běžného uživatele zdrcující. V~prvních 4 kilobajtech každého souboru se totiž nachází jeho samotná podstata:
+\begin{itemize}
+\item U~PDF dokumentů magický řetězec \texttt{\%PDF-} a~křížová tabulka odkazů (xref table).
+\item U~archivů ZIP a~dokumentů Office (DOCX, XLSX) centrální signatury \texttt{PK\textbackslash{}x03\textbackslash{}x04}.
+\item U~archivních CAD výkresů AutoCADu hlavička \texttt{AC10...} a~tabulky vrstev.
+\item U~obrázků JPEG a~PNG hlavičky \texttt{0xFF 0xD8 0xFF} a~chunk \texttt{IHDR}.
+\end{itemize}
+
+Bez těchto prvních 4\,KB se soubor jeví operačnímu systému jako absolutní šum. Dvojkliknutí vyvolá chybové hlášení o~neznámém formátu, aplikace soubor odmítnou otevřít a~na ploše se objeví výhružný text s~požadavkem na výkupné v~Bitcoinech.
+
+\textbf{Záchranná brzda: Havárie procesu v~32bitovém jádře}\\
+Zde však zasáhl nečekaný spojenec: \textbf{nestabilita samotného exploitu}. Zranitelnost EternalBlue v~prostředí 32bitových Windows 7 je notoricky náchylná k~poškození paměťového fondu (Kernel Pool Instability). Škodlivý kód po sobě zanechal zkorumpované ukazatele v~paměti jádra \texttt{srv.sys}.
+
+Zároveň došlo k~rychlému zásahu operátora a~odpojení napájení. Zběsilý šifrovací proces nestihl proniknout do hlubokých podadresářů a~především — vůbec nezasáhl externě připojené paměťové jednotky.
+
+\subsubsection*{III. TŘÍDĚNÍ ZRANĚNÝCH: DEBIAN LIVE USB NA T520}
+Ráno po útoku představoval pohled na obrazovku Dellu klasický obraz zkázy proprietárního systému. Pokus o~restart skončil v~nekonečné smyčce: zhroucená konfigurační databáze spouštění (\textbf{BCD – Boot Configuration Data}), pokusy o~probuzení z~neexistující hibernace (\emph{stale hibernation resume}), poškozené zástupce v~registru a~zoufalé pády do nefunkčního prostředí Windows Recovery Environment (\texttt{winre.wim}).
+
+Zde nastupuje železné pravidlo záchrany dat: \textbf{Pokud je systém kompromitován, je zakázáno jej znovu spouštět z~jeho vlastního disku.} Žádné další pokusy o~nabootování do Windows, žádné spouštění grafických utilit pod kontrolou zranitelného jádra.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent \ ┌────────────────────────────────────────────────────────┐\par
+\noindent \ │ HLAVNÍ STANICE: ThinkPad t520 (Arch Linux / Debian)    │\par
+\noindent \ │  - Stažení čistého obrazu Debian 13 (Trixie) XFCE      │\par
+\noindent \ │  - Příprava záchranného USB flashdisku přes dd          │\par
+\noindent \ └───────────────────────────┬────────────────────────────┘\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v  Fyzické zasunutí a boot v RAM\par
+\noindent \ ┌────────────────────────────────────────────────────────┐\par
+\noindent \ │ PACIENT: Dell OptiPlex 790                             │\par
+\noindent \ │  - Odpojení síťového kabelu (Karanténa)                │\par
+\noindent \ │  - Fyzické odpojení externích USB disků                │\par
+\noindent \ │  - Boot do Debian 13 Live (Read-Only přístup k NTFS)   │\par
+\noindent \ └───────────────────────────┬────────────────────────────┘\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ v  Přenos přes izolovanou LAN\par
+\noindent \ ┌────────────────────────────────────────────────────────┐\par
+\noindent \ │ PŘÍSTAV BEZPEČÍ: Workstation bazina (Debian 13)        │\par
+\noindent \ │  - Příjem 4.2 GB uživatelských dat (2912 souborů)      │\par
+\noindent \ │  - Uložení na rychlé SSD (/mnt/ssd/dell\_backup/)       │\par
+\noindent \ │  - Následné trvalé připojení externích disků Seagate   │\par
+\noindent \ └────────────────────────────────────────────────────────┘\par\vspace{2pt}}
+\end{minipage}
+\end{center}
+
+\textbf{Operace na otevřeném srdci:}
+\begin{enumerate}
+\item \textbf{Příprava média na stanici \texttt{t520}:} Na hlavním ThinkPadu \texttt{t520} byl během deseti minut připraven bootovací flashdisk s~\textbf{Debian 13 (Trixie) XFCE Live}.
+\item \textbf{Karanténa a~odpojení:} Síťový kabel z~Dellu byl nekompromisně vytržen. Dva připojené externí disky — \textbf{WD My Passport (466\,GB)} a~\textbf{Seagate Expansion (1\,TB)} — byly okamžitě fyzicky odpojeny.
+\item \textbf{Forenzní čtení přes Linuxový kernel:} Dell byl nabootován do čistého systému Debian v~operační paměti RAM. Původní plotnový disk byl připojen pouze pro čtení (\texttt{ro}) pomocí ovladače \texttt{ntfs3}.
+\item \textbf{Bilance škod a~záchrana 4.2\,GB profilu:}
+  \begin{itemize}
+  \item Systémové adresáře Windows a~část povrchových souborů byly zasaženy.
+  \item Uživatelská data v~hloubce profilu (Plocha, Dokumenty, Obrázky – celkem \textbf{4.2\,GB a~2912 souborů}) však zůstala z~drtivé většiny netknuta!
+  \item Celý adresář byl po bezpečné lokální síti zazálohován na centrální uzel \texttt{bazina} do adresáře \texttt{/mnt/ssd/dell\_backup/}.
+  \end{itemize}
+\item \textbf{Přežití klíčových archivů:}
+  \begin{itemize}
+  \item Externí disk \textbf{WD My Passport (466\,GB)}: kompletní, bez jediného zašifrovaného bajtu.
+  \item Externí disk \textbf{Seagate Expansion (1\,TB)}: kompletní, partitions i~souborové tabulky 100\,\% intaktní.
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Záchrana kulturní a~technické paměti}\\
+V~těchto archivech neležely běžné kancelářské tabulky. Ležely tam výsledky dekád poctivé tvůrčí a~výzkumné práce:
+\begin{itemize}
+\item \textbf{CAD výkresy a~modely katedrály sv.~Víta:} Kompletní soubor historických vektorových výkresů rekonstrukce chrámu (\texttt{SV-VIT-KATEDRALA.dwg}, \texttt{SLOUP-ARRAS.dwg}, \texttt{SLOUP-mocker.dwg}, \texttt{hrad.dwg}, historické řezy v~souborech BMP a~PDF). Ztráta těchto souborů by znamenala nevratné smazání let architektonické práce.
+\item \textbf{Archivy rodinných kalendářů a~výročí (2006):} Proprietární databáze vytvořená kdysi v~prostředí Borland Delphi (\texttt{.imp} stream). Díky tomu, že surová data přežila, bylo možné tento formát později reverzně zanalyzovat a~napsat vlastní jednoúčelový nástroj v~jazyce C/Python (\texttt{imp2ics}), který binární proud převedl do otevřeného standardu iCalendar (\texttt{.ics}).
+\end{itemize}
+
+\subsubsection*{IV. DOKTRÍNA NULOVÉ DŮVĚRY A DEKOMISE: KONEC WINDOWS}
+Případ Dellu nebyl jen technickým incidentem. Byla to zásadní ideová katarze. Počítač Dell OptiPlex 790 byl po úspěšném vytěžení dat definitivně vypnut, rozebrán a~jeho základní deska odeslána do křemíkové Valhally.
+
+Žádný proprietární, uzavřený operační systém z~rodiny Windows již nesmí mít v~naší síti přístup k~trvalým datovým úložištím.
+
+\begin{center}
+\begin{minipage}{0.98\linewidth}
+\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent \ \ \ \ \ \ \ NOVÁ FLOTILOVÁ ARCHITEKTURA (DEBIAN 13 / LINUX KERNEL 6.12+)\par
+\noindent \ ┌────────────────────────────────────────────────────────────────────────┐\par
+\noindent \ │ WORKSTATION BAZINA (Debian 13 Trixie, AMD Ryzen, RX 5700 XT)           │\par
+\noindent \ │  ├─ /mnt/ssd       (Interní NVMe pro živé projekty)                    │\par
+\noindent \ │  ├─ /mnt/seagate   (1 TB Seagate Expansion – trvalý archiv)            │\par
+\noindent \ │  └─ /mnt/passport  (466 GB WD My Passport – záložní trezor)            │\par
+\noindent \ └───────────────────────────────────┬────────────────────────────────────┘\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ \ \ Export přes bezpečné protokoly (NFSv4 / Hardened Samba)\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ │\par
+\noindent \ \ \ \ \ \ \ ┌─────────────────────────────┴─────────────────────────────┐\par
+\noindent \ \ \ \ \ \ \ v                                                           v\par
+\noindent \ [t520: Arch Linux]                                       [boxC: Headless RPi]\par
+\noindent \ (KVM Synergy Server, Openbox)                            (Storage \& DNS Sinkhole)\par\vspace{2pt}}
+\end{minipage}
+\end{center}
+
+\textbf{Principy nového uspořádání:}
+\begin{enumerate}
+\item \textbf{Trvalé fyzické zakotvení v~Linuxu:} Oba zachráněné disky (Seagate 1\,TB i~Passport 466\,GB) byly trvale připojeny přímo k~pracovní stanici \texttt{bazina} (Debian 13 Trixie). Jsou připojovány při startu systému přes \texttt{/etc/fstab} s~přesně definovanými parametry připojení, striktními právy \texttt{kof:kof} (UID 1000) a~bez práva spouštět binárky (\texttt{noexec}).
+\item \textbf{Transparentní síťové exporty:} Úložiště jsou sdílena napříč flotilou výhradně přes moderní, auditovatelné protokoly:
+  \begin{itemize}
+  \item \textbf{NFSv4:} Nativní unixové sdílení s~ověřováním IP adres a~nulovou režií pro stanice \texttt{t520} a~\texttt{boxC}.
+  \item \textbf{Hardened Samba:} Nastavena s~explicitním zákazem archaických dialektů. Parametr \texttt{server min protocol = SMB2\_10} (případně \texttt{SMB3}) navždy vymazal nebezpečí SMBv1. Žádné anonymní sdílení, žádné broadcasty NetBIOS do cizích sítí.
+  \end{itemize}
+\item \textbf{Pevnostní perimetr (nftables \& DNS Sinkhole):}
+  \begin{itemize}
+  \item Na úrovni směrovače i~jednotlivých strojů běží přísný firewall \texttt{nftables}.
+  \item Pravidlo je neúprosné: \textbf{Žádné otevřené porty z~venkovního internetu do lokální sítě.} Žádné zóny DMZ. Vzdálený přístup existuje výhradně přes šifrované tunely WireGuard a~SSH na nestandardních portech s~autentizací klíči Ed25519.
+  \item Nechtěný odchozí provoz na podezřelé IP rozsahy je blokován přímo na uzlu \texttt{boxC} (lokální DNS sinkhole).
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection*{V. ZÁVĚR: OBYČEJNÁ ÚLEVA PO NOČNÍ BOUŘI}
+Když sedíte nad ránem v~dílně, venku se probouzí město a~v~konvici klokotá voda na čerstvý čaj, vnímáte ticho docela jinak.
+
+Na stole leží černá krabička disku Seagate Expansion. Malá modrá dioda pravidelně pulzuje v~rytmu klidných diskových I/O operací pod dohledem linuxového jádra. Všechny výkresy, všechny staré kalendáře, každý z~2912 zachráněných souborů je bezpečně na svém místě, zazálohován na dvou nezávislých médiích a~přístupný z~kteréhokoli terminálu naší malé sítě.
+
+Byl to noční útok strojů proti lidské paměti. Pokus anonymních skriptů proměnit roky lidské práce v~bezcenný zašifrovaný šum za pár stovek dolarů výkupného. Tento útok však selhal. Narazil na disciplínu offline záloh, chladnou rozvahu při záchraně přes Debian Live USB a~definitivní odmítnutí zranitelného korporátního softwaru.
+
+Počítače mají sloužit člověku k~tvorbě a~uchování poznání, nikoli jako rukojmí v~rukou neviditelných vyděračů. Svobodný software, transparentní protokoly a~vlastní železo v~pevných rukou jsou jedinou skutečnou zárukou, že naše digitální paměť přečká i~ty nejtemnější noční bouře.
+
+\par\vspace{4pt}
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+}}
+\vspace{4pt}
+\par{\color{tretinas}\hrule height 1pt}\vspace{6pt}
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large I. REVOLUČNÍ TECHNO-OPTIMISMUS}\\[2pt]
 \color{devitinab}\small MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. Sedíme v tramvajích s hlavami skloněnými k modrému světlu a zapomínáme, jak voní déšť na podzimním listí, jak chutná chleba s máslem a solí a jaké to je sedět s přítelem v tiché kuchyni a mlčet bez pocitu trapnosti.\par \par Náš konzdat nevzniká z nenávisti ke světu, ale z lásky k obyčejnému životu. Stroje mají sloužit člověku, ne člověk strojům. Počítač má být jako stará babiččina šicí mašina Singer: tichý, spolehlivý nástroj v koutě, který vytáhnete, když je potřeba zašít kalhoty nebo napsat dopis příteli, a pak ho zase zavřete a jdete se projít ven.\par \par Zajímá nás to, co je opravdové. Zajímá nás staré železo, které jde opravit šroubovákem. Zajímá nás čistý tón dřevěného saxofonu Vráti Brabence, hluboké drnčení kvokocella nataženého ve stodole, šum staré kazety nahrané mezi trámy, kresba tuší na zažloutlém papíře, chladná voda z pumpy na dvoře a poctivá práce, za kterou se člověk nemusí stydět.\par \par Tento list tiskneme na vlastním papíře, za vlastní peníze a z vlastní vůle. Nikdo nám do něj nemluví, nikdo v něm neinzeruje prací prášky a nikdo z něj nesbírá vaše data. Přečtěte si ho, složte ho do kapsy, předejte ho dál, nebo do něj zabalte jablka ze zahrady. Život je příliš krátký na to, abychom ho prožili jako nájemníci cizích obrazovek.}}
@@ -971,7 +1194,7 @@ Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si:
 \hrule\vspace{3pt}
 \noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{white}\textbf{\large SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)}\\[1pt]
-\color{white}\scriptsize\foliofont Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) \& 36 telemetrických stromů sítě}
+\color{white}\scriptsize\foliofont Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) \& 36 telemetrických stromů sítě
 }}\vspace{3pt}
 \textbf{\scriptsize\headfont I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) --- 12 AKTÉRŮ}\par\vspace{1pt}
 {\scriptsize \textbf{01. Kryštof ,,Kof'' Pešek} (\textit{Praha}) --- SuperCollider, C/C++, grid-sonifikace}\par\vspace{1pt}
