@@ -29,3 +29,11 @@ We chronicle the authentic cultural underground of Prague and beyond:
 - **The Academies & Trade Schools**: FAMU, DAMU, HAMU, UMPRUM, AVU, Hollar, Hellichovka, Panská, Žižkárna.
 - **Satire of Pretense**: Uncompromising ridicule of grant-bloated graduation trash, hollow conceptual art, and buzzword-laden corporate tech demos.
 - **Speculative Humor ("Selling Bullshit from Future")**: Unconventional classified ads hawking tachyon zero-day exploits, 1968 dissident vacuum tube soup, and synthetic cordyceps prompt powder.
+
+### 5. Authorship & Signature Doctrine
+- Každý redakční článek, esej, fejeton a zpráva z terénu musí být bez výjimky zakončena autorským podpisem:
+  `--kof`
+
+### 5. Authorship & Signature Doctrine
+- Každý redakční článek, esej, fejeton a zpráva z terénu musí být bez výjimky zakončena autorským podpisem:
+  `--kof`

@@ -1,0 +1,135 @@
+\documentclass[a4paper,8.5pt]{article}
+\usepackage[a4paper,top=12mm,bottom=12mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.82]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // KRITICKÁ ESEJ XIII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XIII}}\par\vspace{1pt}
+{\Large \headfont \textbf{ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE}}\par\vspace{1pt}
+{\large \headfont \textbf{ILUZE VÝZNAMU, STATISTICKÁ MAPA A SMÍCH ROKU 2014}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství.}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 07. LISTOPADU 2026 | DĚJINY KÓDU \& PATAFYZIKA | AUTOR: KOF}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+
+\subsubsection*{I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY}
+V hlubinách archivu našich neuronových experimentů (\texttt{MarkovSpeech.pde}, přímý potomek skic \texttt{markovChainGenerator.pde} a \texttt{markovsTTS.pde} z let 2014--2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:
+\begin{center}
+\texttt{\scriptsize ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]}
+\end{center}
+Černá plocha plátna, monochromatické žluté písmo a jediné interakční pravidlo: stiskni mezerník. S každým stiskem tlačítka se z terminálu začne linout proud státnické řeči:
+\begin{quote}
+\small\itshape
+„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a práce. Pravda a láska musí zvítězit nad lží a nenávistí v této chvíli, kdy hospodářská síla a technologická tvořivost tvoří budoucnost...“
+\end{quote}
+Čtete to a v hlavě se vám okamžitě rozeznívá známý tón. Slyšíte slavnostní fanfáry z Libuše, vidíte červený koberec ve Španělském sále Pražského hradu a vážnou tvář prezidenta republiky pronášejícího novoroční poselství. Má to neotřesitelnou vážnost, má to bezchybnou českou gramatiku, správné pády i dokonalou rétorickou kadenci syntézy Masaryka, Havla, Klause a Zemana.
+
+Má to všechno — kromě jediné věci: nemá to ani stopový atom skutečného myšlenkového obsahu.
+
+\subsubsection*{II. ANATOMIE STUPIDNÍHO ALGORITMU}
+Když ruský matematik Andrej Andrejevič Markov v roce 1906 počítal střídání samohlásek a souhlásek v Puškinově \textit{Evženu Oněginovi}, zkoumal řetězce náhodných proměnných s naprostou absencí paměti:
+\begin{equation*}
+P(X_{t+1} = x \mid X_t = x_t, \dots, X_0 = x_0) = P(X_{t+1} = x \mid X_t = x_t)
+\end{equation*}
+Markovův řetězec 1. řádu je výpočetně téměř urážlivě primitivní. Nemá žádné skryté stavy, žádnou sémantickou mapu světa, žádné povědomí o tom, co je stát, občan či inflace. Je to pouhá dvourozměrná tabulka — vážená matice přechodů mezi sousedními slovy.
+
+Pokud se generátor nachází ve stavu \texttt{historické}, s pravděpodobností 70\,\% skočí na slovo \texttt{křižovatce}. Když dorazí na \texttt{křižovatce}, hodí kostkou a vybere buď tečku, nebo spojku \texttt{kde}, anebo odbočí na vedlejší rétorickou větev o \texttt{společenském smíru}.
+
+Je to kulička kutálející se po nakloněné desce s hřebíky. Algoritmus je slepý, hluchý a v nejhlubším smyslu slova stupidní. Je to statistická mapa lokálního sousedství, která produkuje syntaktickou plausibilitu: text, který na povrchu „dává smysl“, ale uvnitř nenese žádné sdělení.
+
+\subsubsection*{III. LEGRACE ROKU 2014: SMÍCH NAD DUTOSTÍ MOCI}
+Proč jsme z toho měli před deseti lety takovou neskonalou legraci? Proč se nad těmito Processingovými skicami v dílnách, ateliérech akademií a po žižkovských hospodách řvali smíchy lidé od výtvarného umění po teoretickou fyziku?
+
+Ten smích pramenil z okamžitého a nemilosrdného odhalení:
+
+\textbf{1. Smáli jsme se politikům, nikoli počítači:} Vtip nespočíval v tom, jak je ten kód chytrý. Vtip byl v tom, jak primitivní je jazyk politické moci. Náš stostránkový korpus prezidentských projevů odhalil, že státníci na tribunách nemyslí o nic hlouběji než náš čtyřicetiřádkový skript v Javě. Celý ten majestátní aparát státu operoval v nízkoentropickém kruhu třiceti vyprázdněných frází. Politik nepromýšlí ontologii národa; provádí náhodnou procházku grafem bezpečných spojení. Jakmile řekne „stojíme na...“, pud sebezáchovy mu nedovolí říct nic jiného než „křižovatce“.
+
+\textbf{2. Dadaistická tradice a patafyzický automat:} V roce 2014 jsme vnímali Markovovy generátory v přímé linii Tristana Tzary (stříhání novinových článků z klobouku), Raymonda Queneaua a skupiny Oulipo (\textit{Sto tisíc miliard básní}). Byl to mechanický vtip. Patafyzický aparát, který zhmotnil absurditu byrokracie do jednoho kliknutí tlačítka. Každý věděl, že jde o trik, zrcadlo nastavené společenskému divadlu.
+
+Nikoho by tenkrát ani v nejdivočejším deliriu nenapadlo tvrdit, že ten Processingový sketch „myslí“, nebo že v něm dřímá zárodek obecné inteligence. Byla to veselá, osvobozující a drzá technická satira.
+
+\subsubsection*{IV. KOCOVINA ROKU 2026: Z GROTESKY NÁBOŽENSTVÍ}
+A pak se stalo něco nepochopitelného. Uplynula dekáda — a globální technosféra ztratila smysl pro humor.
+
+Vezměte tentýž naprosto stupidní princip pravděpodobnostního přechodu mezi slovy:
+\begin{equation*}
+w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
+\end{equation*}
+Místo matice o rozměru $50 \times 50$ slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
+
+Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.
+
+Jenže zatímco v roce 2014 byl „One-Button Presidential Speech“ otevřeným vtipem, v roce 2026 před tímto principem klečí generální ředitelé nadnárodních korporací, vládní zmocněnci a zástupy fascinovaných uživatelů, kteří v prázdné pravděpodobnostní mapě hledají orákulum.
+
+Z dadaistického gagu se stala nová teologie. A to je skutečná tragikomedie naší doby: když zapomenete, jak funguje triviální algoritmus přechodu stavů, začnete kukačkové hodiny považovat za živého boha.
+
+\subsubsection*{V. ZÁCHRANA KRITICKÉHO ROZUMU}
+Proto se v naší dílně ke skriptu \texttt{MarkovSpeech.pde} stále vracíme. Ne jako k muzeálnímu kousku, ale jako k očistné lázni kritického inženýrství:
+
+\textbf{1. Průhlednost proti mýtu:} Kód, který má 180 řádků a běží offline na starém notebooku bez kapky cloudu, nelze obestřít korporátní mystikou. Vidíte každou váhu, každý přechod, každé cinknutí kuličky mezi uzly sítě.
+
+\textbf{2. Hranice mezi formou a obsahem:} Připomíná nám základní lidskou pravdu — to, že něco zní vznešeně, gramaticky správně a plynule, ještě neznamená, že je v tom přítomna pravda. Jazyk zbavený lidského těla, potu, chyb a politické odvahy je pouhým šumem v Markovově korytě.
+
+Až budete příště poslouchat slavnostní projev politika — ať už z televizní obrazovky, nebo vygenerovaný nejnovějším komerčním cloudovým modelem za miliardy dolarů — vzpomeňte si na žluté okno Processingu z roku 2014.
+
+Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spoluobčané stojí na křižovatce. A za tím vším je jen tiché, prázdné a nekonečně směšné cvakání mechanických relé.
+
+\vspace{8pt}
+\begin{flushright}
+\textbf{--kof}
+\end{flushright}
+
+\end{multicols}
+
+\end{document}
