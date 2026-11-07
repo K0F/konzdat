@@ -845,8 +845,8 @@ def render_html(issue, output_path):
                 html.append(f"<div style='text-align:center; margin:8px 0;'><img src='../../{ill_rel}' style='max-width:100%; border:1px solid #444;' /><div style='font-size:7pt; font-style:italic; color:#555;'>{art.get('ill_caption', '')}</div></div>")
             body_p = [p.strip() for p in art.get('body', '').split('\n\n') if p.strip()]
             for p in body_p:
-                if p == "--kof":
-                    html.append("<div style='text-align:right; font-weight:bold; font-size:8pt; margin-top:6px;'>--kof</div>")
+                if p in ["--kof", "--kof & τέχνη", "--τέχνη & kof"]:
+                    html.append("<div style='text-align:right; font-weight:bold; font-size:8pt; margin-top:6px;'>--τέχνη &amp; kof</div>")
                 else:
                     html.append(f"<p style='font-size:7.5pt; line-height:1.4; text-align:justify; margin-bottom:6px;'>{p.replace(chr(10), ' ')}</p>")
             html.append("</article>")
@@ -1820,13 +1820,13 @@ def render_latex(issue, output_path):
             
             if art.get('text_latex'):
                 tex.append(art['text_latex'])
-                tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--kof}}")
+                tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}")
             else:
                 body_p = art.get('body', '').split('\n\n')
                 for p in body_p:
                     p_clean = p.strip()
-                    if p_clean == '--kof':
-                        tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--kof}}")
+                    if p_clean in ['--kof', '--kof & τέχνη', '--τέχνη & kof']:
+                        tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}")
                     elif p_clean:
                         tex.append(r"{\scriptsize " + latex_escape(p_clean).replace('\n', ' ') + r"}\par\vspace{2pt}")
             tex.append(r"}}")

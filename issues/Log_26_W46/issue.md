@@ -66,7 +66,7 @@ Každý text, fejeton a traktát vycházející z naší dílny musí nést hmat
   - [05:27] Publikovan 12. redakcni clanek: Sonifikace po ranu - akusticka telemetrie probouzeni site a mesta v SuperCollideru (5 formatu, 600 DPI PDF, nasazeno na boxC)
   - [05:44] Vektorizace a geometrická dekonstrukce nového loga functional czech z WhatsApp (05:07): lowercase f+c+z v azurové #32AEE3 a korálové #FD5F54, upraven Processing sketch LogoLiliDeconstruct.pde, přegenerovány PDF manuály XeLaTeXem a nasazen interaktivní web na boxC (https://10.0.0.14/logolili/)
   - [08:49] Příprava Synergy/KVM klienta pro Android (Input Leaf & Deskflow): APK nahrány do telefonu i na boxC, synergys nakonfigurován pro obrazovku android (pod t520)
-  - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --kof na konci
+  - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --τέχνη & kof na konci
   - [09:59] Nalezen Processing sketch MarkovSpeech.pde (One-Button Presidential Speech) a sepsán článek XIII o Markovových řetězcích, vnímání legrace v roce 2014 a prázdnotě pravděpodobnostních map bez obsahu
   - [10:36] Sepsán a vysázen článek XIV: 900 smluv jedním klikem 148 dodavatelům (analýza IAB TCF, dark patterns, rozsudek CJEU C-604/22 a chystané regulace GPC)
 
@@ -116,8 +116,7 @@ Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomn
 
 Obrana samizdatu je proto jednoznačná a radikální: musíme odmítnout tichou infiltraci. Náš démon `clip-sanitizer**, nasazený napříč celou flotilou, zachytává schránku X11 a nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a lidský.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT II] STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY
@@ -156,8 +155,7 @@ Dálkový ovladač je pro jistotu stále pečlivě zataven v igelitovém sáčku
 
 Pokusíte se tátovi říct, co se děje v dílně na Žižkově, ale on vás rázně utne s rukou vytrčenou k obrazovce: *„Pst! Počkej chvíli, teď mluví premiér! Musíme vědět, co nám dají!“**. Sedíte tam se starým ThinkPadem na kolenou nebo rozečtenou knihou a tiše pozorujete tu propast dvou světů. Dva světy, které dělí třicet let svobody, ale spojuje je jeden obývák a nezlomná láska k rodičům, kterým člověk odpustí i ten igelitem obalený televizní hypnotizér.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT III] MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA
@@ -204,8 +202,7 @@ I po formálním uzavření desetiletého cyklu pracovní skupiny (2011–2021) 
 - **Phase Shift (Studio Weise7, 2023):** Rotující mechanická soustava antén měřící prostorové vyzařování a paprskové formování (beamforming) 5G vysílačů v Neuköllnu.
 \end{itemize**
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT IV] ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY
@@ -239,8 +236,7 @@ Dobrou zprávou pro netrpělivou komunitu je fakt, že z knihy začaly do veřej
 
 Nebezpečná kniha tak po jedenácti letech zrání vstupuje do cílové rovinky. V době, kdy se internet mění v korporátní oplocenou past, bude její vydání pro český samizdat zásadní událostí.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT V] PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“
@@ -271,8 +267,7 @@ Ať už burzovní křivky v New Yorku padají střemhlav dolů, nebo letí do ne
 
 Svět nestojí na spekulacích ani na panice burzovních makléřů, kteří se hroutí u skleněných pultů. Svět stojí a padá s fyzickou prací lidí, kteří umějí vzít do ruky šroubovák, lopatu, páječku a chléb. Ať si burzy padají třeba do pekla – naše dílna pracuje dál.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT VI] SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC
@@ -300,8 +295,7 @@ Pyrotechnici, kynologové se speciálně vycvičenými psy a elitní složky Ná
 **Dopravní folklor: Rekordmani bez papírů**
 Moravská metropole Brno nezůstala pozadu. Hlídka městské policie v Židenicích zastavila řidiče ve staré Škodě Felicia, který jel v protisměru a bez rozsvícených světel. Při kontrole vyšlo najevo, že čtyřicetiletý muž má vysloveno neuvěřitelných sedm platných zákazů řízení, test na amfetamin svítil jako vánoční stromeček a na zadním sedadle vezl ukradenou dopravní značku „Zákaz vjezdu všech vozidel“, kterou si podle vlastních slov vezl domů, aby si ji pověsil nad postel pro štěstí.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT VII] BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA
@@ -336,8 +330,7 @@ Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, 
 
 Tato historická epizoda demonstruje věčný vnitřní zápas církve i celé evropské kultury: na jedné straně stojí mystická, dialogická otevřenost, která dokáže najít zrnko božské pravdy i v chraplavém hlase židovského barda z Minnesoty, na straně druhé přísná dogmatická skepse, střežící čistotu tradice před vpádem profánního světa.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT VIII] SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ
@@ -379,8 +372,7 @@ Mnoho lidí se domnívá, že jde o modernizaci a ekologii. Ve skutečnosti jde 
 
 Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z telefonů. Vrátit se k nákupu základních surovin od lokálních sedláků a farmářů. A především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a nekrmit algoritmickou hydru supermarketů.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT IX] KUCHAŘKA V PASCALU OD HELENY A KAMILY HEROUTOVÉ: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN
@@ -426,8 +418,7 @@ Program v terminálu nabízí:
 
 Tento software je hmatatelným důkazem, že počítačové řemeslo naší rodiny nevzniklo ve vzduchoprázdnu technologických korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT X] CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027
@@ -461,8 +452,7 @@ Při modelování cenového vývoje pro rok 2027 musíme započítat tři klíč
 **Syntetický výhled pro rok 2027:**
 Na základě těchto proměnných predikujeme, že průměrná hladina Naturalu 95 se v průběhu roku 2027 usadí v pásmu **42,50 až 45,80 Kč/l**, přičemž v letní motoristické špičce nelze vyloučit testování úrovně 48 Kč/l. Éra levných fosilních paliv definitivně skončila. Nejlepší investicí proti cenovým šokům zůstává železniční síť, spolehlivý bicykl a chůze po vlastních nohou.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT XI] BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU
@@ -508,8 +498,7 @@ V naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technic
 
 Zatímco společnost spoléhající na bezbřehý cloud a nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a samizdatovým tiskem si udrží čistou hlavu i plnou suverenitu.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT XII] SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA
@@ -545,8 +534,7 @@ Většina moderní společnosti začíná den konzumací iluze: kontrolou notifi
 
 Sedět v šeru za svítání u měřicího stolu s běžícím SuperColliderem a poslouchat reálné chvění 50 Hz sítě je hlubokým uzemněním. Není to hudba pro zábavu ani dekorativní ambient. Je to termodynamická pravda v reálném čase. Poslech okamžitého energetického metabolismu lidského společenství v celé jeho zranitelnosti a síle. Než vyjdeme do ulic a nastoupíme do první ranní tramvaje, víme přesně, kolik uhlí a vody stálo její rozjetí.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT XIII] ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014
@@ -650,8 +638,7 @@ Až budete příště poslouchat slavnostní projev politika — ať už z telev
 
 Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spoluobčané stojí na křižovatce. A za tím vším je jen tiché, prázdné a nekonečně směšné cvakání mechanických relé.
 
---kof
-
+--τέχνη & kof
 ---
 
 ### [TRAKTÁT XIV] 900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM
@@ -761,8 +748,7 @@ Až příště uvidíte na displeji zářivě zelené tlačítko lákající vá
 
 Neklikejte. Odmítněte, zablokujte — anebo ten komerční web prostě zavřete. Svět za oknem, ranní mlha nad městem a horká káva v plecháčku mají mnohem větší hodnotu než jejich aukční algoritmy.
 
---kof
-
+--τέχνη & kof
 ---
 
 ## SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
@@ -1486,7 +1472,7 @@ Každý text, fejeton a traktát vycházející z naší dílny musí nést hmat
   - [05:27] Publikovan 12. redakcni clanek: Sonifikace po ranu - akusticka telemetrie probouzeni site a mesta v SuperCollideru (5 formatu, 600 DPI PDF, nasazeno na boxC)
   - [05:44] Vektorizace a geometrická dekonstrukce nového loga functional czech z WhatsApp (05:07): lowercase f+c+z v azurové #32AEE3 a korálové #FD5F54, upraven Processing sketch LogoLiliDeconstruct.pde, přegenerovány PDF manuály XeLaTeXem a nasazen interaktivní web na boxC (https://10.0.0.14/logolili/)
   - [08:49] Příprava Synergy/KVM klienta pro Android (Input Leaf & Deskflow): APK nahrány do telefonu i na boxC, synergys nakonfigurován pro obrazovku android (pod t520)
-  - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --kof na konci
+  - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --τέχνη & kof na konci
   - [09:59] Nalezen Processing sketch MarkovSpeech.pde (One-Button Presidential Speech) a sepsán článek XIII o Markovových řetězcích, vnímání legrace v roce 2014 a prázdnotě pravděpodobnostních map bez obsahu
   - [10:36] Sepsán a vysázen článek XIV: 900 smluv jedním klikem 148 dodavatelům (analýza IAB TCF, dark patterns, rozsudek CJEU C-604/22 a chystané regulace GPC)
 

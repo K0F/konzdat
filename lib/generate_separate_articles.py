@@ -517,6 +517,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \end{center}\vspace{4pt}
 
 __TEXT__
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 \end{multicols}
 \end{document}
 """
@@ -641,6 +642,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </figure>
         <div class="article-body">
             {body_html}
+            <p class="signature" style="text-align:right; font-weight:bold; margin-top:16px;">--τέχνη &amp; kof</p>
         </div>
     </main>
     <footer>
@@ -728,6 +730,8 @@ for art in ARTICLES:
 ![{art['ill_caption']}]({art['illustration']})
 
 {art['text_latex'].replace(r'\\', '').replace(r'\textbf{', '**').replace('}', '**').replace(r'\emph{', '*').replace(r'\texttt{', '`').replace(r'\begin{itemize}', '').replace(r'\end{itemize}', '').replace(r'\begin{enumerate}', '').replace(r'\end{enumerate}', '').replace(r'\item', '-').replace(r'\begin{quote}', '> ').replace(r'\end{quote}', '').replace(r'\begin{verbatim}', '```pascal\n').replace(r'\end{verbatim}', '\n```')}
+
+--τέχνη & kof
 """
     md_path = os.path.join(art_dir, "clanek.md")
     with open(md_path, "w", encoding="utf-8") as f:
@@ -744,6 +748,8 @@ for art in ARTICLES:
 [Ilustrace: {art['ill_caption']}]
 
 {art['text_latex'].replace(r'\textbf{', '').replace('}', '').replace(r'\emph{', '').replace(r'\texttt{', '').replace(r'\begin{itemize}', '').replace(r'\end{itemize}', '').replace(r'\begin{enumerate}', '').replace(r'\end{enumerate}', '').replace(r'\item', '* ').replace(r'\begin{quote}', '""').replace(r'\end{quote}', '""').replace(r'\begin{verbatim}', '--- KÓD ---\n').replace(r'\end{verbatim}', '\n-----------')}
+
+--τέχνη & kof
 """
     txt_path = os.path.join(art_dir, "clanek.txt")
     with open(txt_path, "w", encoding="utf-8") as f:

@@ -46,4 +46,4 @@ Pro okamžité vyzkoušení rodinného rozhodovacího systému a procházení re
 
 Tento software je hmatatelným důkazem, že počítačové řemeslo naší rodiny nevzniklo ve vzduchoprázdnu technologických korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
 
---kof & τέχνη
+--τέχνη & kof

@@ -30,3 +30,5 @@ Při modelování cenového vývoje pro rok 2027 musíme započítat tři klíč
 
 Syntetický výhled pro rok 2027:
 Na základě těchto proměnných predikujeme, že průměrná hladina Naturalu 95 se v průběhu roku 2027 usadí v pásmu 42,50 až 45,80 Kč/l, přičemž v letní motoristické špičce nelze vyloučit testování úrovně 48 Kč/l. Éra levných fosilních paliv definitivně skončila. Nejlepší investicí proti cenovým šokům zůstává železniční síť, spolehlivý bicykl a chůze po vlastních nohou.
+
+--τέχνη & kof

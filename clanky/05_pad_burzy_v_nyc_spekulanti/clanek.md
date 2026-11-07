@@ -25,3 +25,5 @@ Ať už burzovní křivky v New Yorku padají střemhlav dolů, nebo letí do ne
 \end{itemize**
 
 Svět nestojí na spekulacích ani na panice burzovních makléřů, kteří se hroutí u skleněných pultů. Svět stojí a padá s fyzickou prací lidí, kteří umějí vzít do ruky šroubovák, lopatu, páječku a chléb. Ať si burzy padají třeba do pekla – naše dílna pracuje dál.
+
+--τέχνη & kof

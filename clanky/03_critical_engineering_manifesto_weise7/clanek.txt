@@ -43,3 +43,5 @@ I po formálním uzavření desetiletého cyklu pracovní skupiny (2011–2021) 
 *  Professorship na Merz Akademie (2025/2026): Danja Vasiliev byl jmenován profesorem nových médií na Merz Akademie ve Stuttgartu, čímž se doktrína Critical Engineering stává pevnou součástí akademického vzdělávání nové generace.
 *  Phase Shift (Studio Weise7, 2023): Rotující mechanická soustava antén měřící prostorové vyzařování a paprskové formování (beamforming) 5G vysílačů v Neuköllnu.
 \end{itemize
+
+--τέχνη & kof

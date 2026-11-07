@@ -84,5 +84,5 @@ Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchopr
 korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a 
 dobrému jídlu.
 
---kof & τέχνη
-==============================================================================
+--τέχνη & kof
+============================================================================

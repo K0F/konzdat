@@ -108,4 +108,4 @@ Až příště uvidíte na displeji zářivě zelené tlačítko lákající vá
 
 Neklikejte. Odmítněte, zablokujte — anebo ten komerční web prostě zavřete. Svět za oknem, ranní mlha nad městem a horká káva v plecháčku mají mnohem větší hodnotu než jejich aukční algoritmy.
 
---kof
+--τέχνη & kof

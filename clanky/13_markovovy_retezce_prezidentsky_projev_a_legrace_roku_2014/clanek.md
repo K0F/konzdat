@@ -102,4 +102,4 @@ Až budete příště poslouchat slavnostní projev politika — ať už z telev
 
 Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spoluobčané stojí na křižovatce. A za tím vším je jen tiché, prázdné a nekonečně směšné cvakání mechanických relé.
 
---kof
+--τέχνη & kof

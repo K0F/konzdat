@@ -92,7 +92,7 @@ def load_all_articles(konzdat_root=None):
             elif line.startswith("---") and in_header:
                 in_header = False
             elif not in_header:
-                if line.strip() in ["--kof", "*-kof*", "**--kof**"]:
+                if line.strip() in ["--kof", "*-kof*", "**--kof**", "--kof & τέχνη", "--τέχνη & kof"]:
                     continue
                 body_lines.append(line)
             elif not line.startswith("# ") and not line.startswith("> ") and not line.startswith("![") and line.strip():
@@ -116,12 +116,12 @@ def load_all_articles(konzdat_root=None):
             m_tex = re.search(r"\\begin\{multicols\}\{2\}(.*?)\\end\{multicols\}", c, re.DOTALL)
             if m_tex:
                 text_latex = m_tex.group(1).strip()
-                text_latex = re.sub(r"\\hfill\{\\footnotesize\\textbf\{--kof\}\}", "", text_latex)
-                text_latex = re.sub(r"--kof\s*$", "", text_latex.strip()).strip()
+                text_latex = re.sub(r"\\hfill\{\\footnotesize\\textbf\{.*?\}\}", "", text_latex)
+                text_latex = re.sub(r"(--kof|--τέχνη & kof|--kof & τέχνη)\s*$", "", text_latex.strip()).strip()
 
         body = "\n".join(body_lines).strip()
-        if not body.endswith("--kof"):
-            body += "\n\n--kof"
+        if not body.endswith("--τέχνη & kof"):
+            body += "\n\n--τέχνη & kof"
 
         articles.append({
             "num": num,
@@ -133,7 +133,7 @@ def load_all_articles(konzdat_root=None):
             "ill_caption": ill_caption,
             "body": body,
             "text_latex": text_latex,
-            "author": "--kof"
+            "author": "--τέχνη & kof"
         })
     return articles
 
