@@ -1,10 +1,10 @@
 program KucharkaHelenyAKamilyHeroutove;
 {$codepage UTF8}
 {=============================================================================}
-{  KUCHAŘKA HELENY A KAMILY HEROUTOVÉ // REKONSTRUKCE V PASCALU               }
+{  KUCHAŘKA HELENY HEROUTOVÉ A KAMILY PEŠEK // REKONSTRUKCE V PASCALU               }
 {  Včetně modulu: VAŘENÍ PODLE SUROVIN (Doporučení dle špajzu a lednice)      }
 {  Původní koncept: Ing. Helena Heroutová (Software-salon ALTÁN, Praha 6)     }
-{  Kulinářská data: Rodinný sešit Kamily Heroutové & Databáze JÍDLA (1998-2021)}
+{  Kulinářská data: Rodinný sešit Kamily Pešek & Databáze JÍDLA (1998-2021)}
 {=============================================================================}
 
 uses cwstring, crt, sysutils;
@@ -93,7 +93,7 @@ end;
 
 procedure InicializujData;
 begin
-  { --- 1. Plné recepty z ručního sešitu Kamily Heroutové --- }
+  { --- 1. Plné recepty z ručního sešitu Kamily Pešek --- }
   with KnihaReceptu[1] do
   begin
     Nazev := 'Zavářená kmínová polévka pro dva';
@@ -547,7 +547,7 @@ procedure ZobrazMenu;
 begin
   ClrScr;
   writeln('================================================================');
-  writeln('   KUCHAŘKA HELENY A KAMILY HEROUTOVÉ // OBNOVENÝ PASCAL 2026   ');
+  writeln('   KUCHAŘKA HELENY HEROUTOVÉ A KAMILY PEŠEK // OBNOVENÝ PASCAL 2026   ');
   writeln('   Software-salon ALTÁN (Václavkova 2, Dejvice) & Konzdat       ');
   writeln('================================================================');
   writeln;

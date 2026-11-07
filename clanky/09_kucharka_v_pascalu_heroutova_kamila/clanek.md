@@ -1,8 +1,8 @@
-# IX. KUCHAŘKA V PASCALU OD HELENY A KAMILY HEROUTOVÉ: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN
+# IX. KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK A KAMILY PEŠEK: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN
 > *Nález programu KUCHARKA.EXE a 510 záznamů rodinného jídelníčku z let 1998–2021 na starých discích stanice bazina. Rekonstrukce algoritmu vaření podle zásob ve špajzu v jazyce Free Pascal.*  
 > **The Observatoř Konzdat** | Redakční článek | 07. listopadu 2026
 
-![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.](/home/kof/src/konzdat/assets/plate_kucharka_kamila.png)
+![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek.](/home/kof/src/konzdat/assets/plate_kucharka_kamila.png)
 
 Při hloubkové archeologii archivních disků stanice `bazina` (zejména svazku `/mnt/seagate/MIREK DATA/` a starých záloh DOSovských zdrojových kódů v `/mnt/data/archive/kof/dos/p/V/`) jsme učinili objev mimořádného významu. Ukázalo se, že rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských předpisů, ale po generace živým, vyvíjeným a provozovaným softwarovým systémem, který propojoval programátorskou exaktnost s každodenní starostí o teplo domova a společný stůl.
 
@@ -35,12 +35,12 @@ Při dekompilaci a analýze formulářů `TForm1` a obsluh událostí `DoporucOD
 V duchu naší offline-first doktríny jsme oba světy sjednotili do moderního, ale přísně procedurálního zdrojového kódu `kucharka.pas`, který byl zkompilován pomocí Free Pascalu (`fpc -O2`) do samostatné binárky `kucharka`. 
 
 Program v terminálu nabízí:
-- **Plné recepty z ručního sešitu Kamily Heroutové** s přesnými gramážemi, postupy a „Tajemstvím Kamily“ (od citronové kůry v mletém mase po zjemnění kmínové polévky lžící kysané smetany na talíři).
+- **Plné recepty z ručního sešitu Kamily Pešek** s přesnými gramážemi, postupy a „Tajemstvím Kamily Pešek“ (od citronové kůry v mletém mase po zjemnění kmínové polévky lžící kysané smetany na talíři).
 - **Interaktivní modul Vaření podle surovin:** Zadáte libovolné suroviny a algoritmus okamžitě nabídne odpovídající plné recepty i historické pokrmy z bohnické databáze s vyčíslením shody ingrediencí.
 - **Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.**
 
 ### 5. Živý webový emulátor: Turbo Pascal 7.0 CRT v prohlížeči
-Pro okamžité vyzkoušení rodinného rozhodovacího systému a procházení receptáře Kamily Heroutové byl vytvořen a nasazen samostatný interaktivní webový emulátor věrně simulující modré CRT rozhraní Borland Turbo Pascalu:
+Pro okamžité vyzkoušení rodinného rozhodovacího systému a procházení receptáře Kamily Pešek byl vytvořen a nasazen samostatný interaktivní webový emulátor věrně simulující modré CRT rozhraní Borland Turbo Pascalu:
 - **Živá aplikace v prohlížeči:** [pešek.com/kucharka/](https://xn--peek-h6a.com/kucharka/)
 - **Zdrojový kód a Git repozitář na boxC:** [git.pešek.com/kof/kucharka](https://git.xn--peek-h6a.com/kof/kucharka)
 

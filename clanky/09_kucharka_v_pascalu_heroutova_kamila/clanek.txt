@@ -1,6 +1,6 @@
 ==============================================================================
 THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK IX
-KUCHAŘKA V PASCALU: HELENA A KAMILA HEROUTOVÉ
+KUCHAŘKA V PASCALU: HELENA HEROUTOVÁ A KAMILA PEŠEK
 ARCHEOLOGIE KÓDŮ Z BAZINY A ALGORITMUS VAŘENÍ PODLE SUROVIN
 Nález programu KUCHARKA.EXE a 510 záznamů rodinného jídelníčku z let 1998–2021
 na discích stanice bazina. Rekonstrukce ve Free Pascalu.
@@ -64,7 +64,7 @@ moderního zdrojového kódu kucharka.pas, zkompilovaného pomocí Free Pascalu
 (fpc -O2) do binárky kucharka.
 
 Program v terminálu spojuje:
-- Plné recepty z ručního sešitu Kamily Heroutové s gramážemi a postupy: 
+- Plné recepty z ručního sešitu Kamily Pešek s gramážemi a postupy: 
   Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s rumovým 
   krémem, Kočičí oči s rybízovou marmeládou, Kuře na česneku a slanině, 
   Sváteční taštičky s vepřovým masem, Zapečené fleky se špenátem a Kuřecí 
@@ -75,7 +75,7 @@ Program v terminálu spojuje:
 
 5. ŽIVÝ WEBOVÝ EMULÁTOR: TURBO PASCAL 7.0 CRT V PROHLÍŽEČI
 Pro okamžité vyzkoušení rodinného rozhodovacího systému a procházení receptáře 
-Kamily Heroutové byl vytvořen a nasazen samostatný interaktivní webový emulátor 
+Kamily Pešek byl vytvořen a nasazen samostatný interaktivní webový emulátor 
 věrně simulující modré CRT rozhraní Borland Turbo Pascalu:
   * Živá aplikace v prohlížeči: https://pešek.com/kucharka/
   * Git repozitář na boxC:     https://git.pešek.com/kof/kucharka

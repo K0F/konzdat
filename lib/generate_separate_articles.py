@@ -327,11 +327,11 @@ Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací
     {
         "slug": "09_kucharka_v_pascalu_heroutova_kamila",
         "num": "IX",
-        "title": "KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY",
+        "title": "KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY",
         "subtitle": "Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu",
         "illustration": "/home/kof/src/konzdat/assets/plate_kucharka_kamila.png",
-        "ill_caption": "Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.",
-        "text_latex": r"""Při důkladném zkoumání rozsáhlých archivních disků ze stanice \texttt{bazina} a rodinných fotografických fondů rodiny Heroutových jsme narazili na mimořádný poklad. V adresáři \texttt{KAMILA\_KUCHARKA} ležely desítky pečlivě naskenovaných stran ručně psaného rodinného sešitu receptů paní Kamily a Heleny Heroutových. 
+        "ill_caption": "Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek.",
+        "text_latex": r"""Při důkladném zkoumání rozsáhlých archivních disků ze stanice \texttt{bazina} a rodinných fotografických fondů rodiny Heroutových a Peškových jsme narazili na mimořádný poklad. V adresáři \texttt{KAMILA\_KUCHARKA} ležely desítky pečlivě naskenovaných stran ručně psaného rodinného sešitu receptů paní Kamily a Heleny Heroutových. 
 
 Vyvstala před námi naléhavá otázka: jakým způsobem uchovat křehkou paměť lidské chuti, rodinného tepla a poctivého vaření v digitální éře, aniž bychom ji vydali napospas komerčním kuchařským webům plným sledovacích skriptů a vyskakovacích reklam?
 
