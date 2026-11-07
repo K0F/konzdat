@@ -87,6 +87,23 @@ def render_markdown(issue, output_path):
         md.append("## PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES\n")
         md.append(f"{issue.get('perex', '')}\n")
 
+    # REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA
+    if issue.get('articles'):
+        md.append(f"## REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}\n")
+        md.append("> Kompletní soubor čtrnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.\n")
+        for art in issue['articles']:
+            md.append(f"### [TRAKTÁT {art['num']}] {art['title']}")
+            if art.get('subtitle'):
+                md.append(f"> *{art['subtitle']}*\n")
+            if art.get('illustration'):
+                ill_rel = art['illustration']
+                if os.path.isabs(ill_rel):
+                    ill_rel = os.path.relpath(ill_rel, REPO_ROOT)
+                md.append(f"![{art.get('ill_caption', '')}](../../{ill_rel})")
+                md.append(f"*{art.get('ill_caption', '')}*\n")
+            md.append(f"{art.get('body', '')}\n")
+            md.append("---\n")
+
     # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
     ulh = issue.get('useful_life_hacks', {})
     if ulh:
@@ -811,6 +828,30 @@ def render_html(issue, output_path):
         html.append(f"<div style='font-size:8.5pt; line-height:1.45; white-space: pre-line;'>{issue.get('perex', '')}</div>")
         html.append("</div>")
 
+    # REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA
+    if issue.get('articles'):
+        html.append("<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>")
+        html.append(f"<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}</h2>")
+        html.append("<div style='font-size:8pt; margin-bottom:12px; font-style:italic;'>Kompletní soubor čtrnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.</div>")
+        for art in issue['articles']:
+            html.append("<article style='background:#f4f4f4; border:1px solid #777; padding:12px; margin-bottom:14px; box-shadow: 2px 2px 0px #aaa;'>")
+            html.append(f"<div style='display:flex; align-items:baseline; gap:8px; margin-bottom:4px;'><span style='background:#222; color:#fff; font-size:8pt; font-weight:bold; padding:2px 6px;'>{art.get('num', '')}</span><h3 style='margin:0; font-size:10pt;'>{art.get('title', '')}</h3></div>")
+            if art.get('subtitle'):
+                html.append(f"<div style='font-size:8pt; font-style:italic; color:#444; margin-bottom:8px;'>{art['subtitle']}</div>")
+            if art.get('illustration'):
+                ill_rel = art['illustration']
+                if os.path.isabs(ill_rel):
+                    ill_rel = os.path.relpath(ill_rel, REPO_ROOT)
+                html.append(f"<div style='text-align:center; margin:8px 0;'><img src='../../{ill_rel}' style='max-width:100%; border:1px solid #444;' /><div style='font-size:7pt; font-style:italic; color:#555;'>{art.get('ill_caption', '')}</div></div>")
+            body_p = [p.strip() for p in art.get('body', '').split('\n\n') if p.strip()]
+            for p in body_p:
+                if p == "--kof":
+                    html.append("<div style='text-align:right; font-weight:bold; font-size:8pt; margin-top:6px;'>--kof</div>")
+                else:
+                    html.append(f"<p style='font-size:7.5pt; line-height:1.4; text-align:justify; margin-bottom:6px;'>{p.replace(chr(10), ' ')}</p>")
+            html.append("</article>")
+        html.append("</div>")
+
     # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
     ulh = issue.get('useful_life_hacks', {})
     if ulh:
@@ -1377,6 +1418,21 @@ def render_ascii(issue, output_path):
         txt.append(issue.get('perex', ''))
         txt.append("\n" + "-" * 78)
 
+    # REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA
+    if issue.get('articles'):
+        txt.append("\n" + "="*78)
+        txt.append(f"REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}")
+        txt.append("="*78)
+        for art in issue['articles']:
+            txt.append(f"\n[{art.get('num', '')}] {art.get('title', '').upper()}")
+            if art.get('subtitle'):
+                txt.append(f"    {art['subtitle']}")
+            txt.append("-" * 76)
+            for p in art.get('body', '').split('\n\n'):
+                txt.append(p.strip())
+                txt.append("")
+            txt.append("-" * 76)
+
     # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
     ulh = issue.get('useful_life_hacks', {})
     if ulh:
@@ -1676,6 +1732,8 @@ def render_latex(issue, output_path):
     tex.append(r"\documentclass[a4paper,9pt]{article}")
     tex.append(r"\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
+    tex.append(r"\usepackage{amsmath}")
+    tex.append(r"\usepackage{microtype}")
     tex.append(r"\defaultfontfeatures{Kerning=On,Ligatures=TeX}")
     tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]")
     tex.append(r"\setmonofont{IBM Plex Mono}[Scale=0.88]")
@@ -1737,6 +1795,42 @@ def render_latex(issue, output_path):
         tex.append(r"\color{devitinab}\textbf{\large\headfont PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES}")
         tex.append(r"}}\par\vspace{3pt}")
         tex.append(r"{\small " + latex_escape(issue.get('perex', '')).replace('\n\n', r'\par\vspace{3pt} ').replace('\n', ' ') + r"}\par\vspace{4pt}")
+        tex.append(r"{\color{tretinas}\hrule height 1pt}\vspace{6pt}")
+
+    # REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA
+    if issue.get('articles'):
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA " + latex_escape(issue['issue_code']) + r"}")
+        tex.append(r"}}\par\vspace{3pt}")
+        tex.append(r"{\scriptsize\textit{Kompletní soubor čtrnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}")
+        for art in issue['articles']:
+            tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
+            tex.append(r"\textbf{\normalsize\headfont [" + latex_escape(art.get('num', '')) + r"] " + latex_escape(art.get('title', '')) + r"}\\[2pt]")
+            if art.get('subtitle'):
+                tex.append(r"{\scriptsize\foliofont \textit{" + latex_escape(art['subtitle']) + r"}}\\[2pt]")
+            tex.append(r"{\tiny\color{tretinas}\hrule}\vspace{3pt}")
+            if art.get('illustration'):
+                ill_rel = art['illustration']
+                if os.path.isabs(ill_rel):
+                    ill_rel = os.path.relpath(ill_rel, REPO_ROOT)
+                tex.append(r"\begin{center}")
+                tex.append(r"\includegraphics[width=0.96\linewidth]{../../" + latex_escape(ill_rel).replace(r'\_', '_') + r"}\\[1pt]")
+                tex.append(r"{\tiny\textit{" + latex_escape(art.get('ill_caption', '')) + r"}}")
+                tex.append(r"\end{center}\vspace{2pt}")
+            
+            if art.get('text_latex'):
+                tex.append(art['text_latex'])
+                tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--kof}}")
+            else:
+                body_p = art.get('body', '').split('\n\n')
+                for p in body_p:
+                    p_clean = p.strip()
+                    if p_clean == '--kof':
+                        tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--kof}}")
+                    elif p_clean:
+                        tex.append(r"{\scriptsize " + latex_escape(p_clean).replace('\n', ' ') + r"}\par\vspace{2pt}")
+            tex.append(r"}}")
+            tex.append(r"\vspace{4pt}")
         tex.append(r"{\color{tretinas}\hrule height 1pt}\vspace{6pt}")
 
     # I. Manifesto

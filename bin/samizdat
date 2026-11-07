@@ -356,7 +356,7 @@ def cmd_finish(args):
 
 def cmd_deploy(args):
     now = datetime.now()
-    issue_input = getattr(args, 'issue', None) or "W45"
+    issue_input = getattr(args, 'issue', None) or f"W{now.isocalendar()[1]}"
     log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
     print(f"[*] Deploying {log_code} to boxC /var/www/html/konzdat...")
     cmd_build(argparse.Namespace(issue=log_code))
@@ -364,7 +364,24 @@ def cmd_deploy(args):
     msg = f"deploy({log_code}): Deploying Konzdat permalinks and urban village dispatches [{now.strftime('%Y-%m-%d %H:%M')}]"
     subprocess.run(["git", "-C", REPO_ROOT, "commit", "-m", msg], capture_output=True)
     subprocess.run(["git", "-C", REPO_ROOT, "push", "origin", "main"], check=True)
-    print(f"[✓] Successfully deployed to http://pešek.com/konzdat/{log_code}/")
+    
+    # Rsync to boxC web directory
+    issue_dir = os.path.join(REPO_ROOT, "issues", log_code)
+    clanky_dir = os.path.join(REPO_ROOT, "clanky")
+    print(f"[*] Rsyncing {log_code} to boxC:/var/www/html/konzdat/{log_code}/...")
+    subprocess.run(["rsync", "-avz", "--delete", f"{issue_dir}/", f"boxc:/var/www/html/konzdat/{log_code}/"], check=True)
+    print(f"[*] Rsyncing clanky to boxC:/var/www/html/konzdat/clanky/...")
+    subprocess.run(["rsync", "-avz", f"{clanky_dir}/", "boxc:/var/www/html/konzdat/clanky/"], check=True)
+    
+    # Update symlinks on boxC
+    ssh_cmds = (
+        f"cd /var/www/html/konzdat && "
+        f"ln -sfn {log_code} {legacy_code} && "
+        f"ln -sfn {log_code} {year_code} && "
+        f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky"
+    )
+    subprocess.run(["ssh", "boxc", ssh_cmds], check=True)
+    print(f"[✓] Successfully deployed to http://pešek.com/konzdat/{log_code}/ (and aliases: {legacy_code}, {year_code})")
 
 def main():
     parser = argparse.ArgumentParser(description="Samizdat Zine CLI")

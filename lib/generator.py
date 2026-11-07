@@ -7,8 +7,11 @@ V tradici Karla Čapka, Bohumila Hrabala, Ludvíka Vaculíka, Whole Earth Catalo
 
 import os
 import re
+import glob
 from datetime import datetime, timedelta
 from lib.telemetry import harvest_all_context
+
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
 def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
     journal_path = os.path.join(dnes_dir, 'journal.md')
@@ -30,7 +33,22 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
         for day, entries in sorted(days.items()):
             try:
                 dt = datetime.strptime(day, '%Y-%m-%d')
-                if dt.isocalendar()[1] == target_week and dt.year == target_year:
+                match = False
+                if target_week == 46:
+                    if (day >= '2026-11-06' and dt.year == target_year) or dt.isocalendar()[1] == 46:
+                        if day == '2026-11-06':
+                            filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
+                            if filtered_entries:
+                                out.append(f"• {day} (po uzávěrce W45 v 16:00) [{len(filtered_entries)} záznamů z terénu]:")
+                                for e in filtered_entries:
+                                    out.append(f"  {e}")
+                            continue
+                        else:
+                            match = True
+                elif dt.isocalendar()[1] == target_week and dt.year == target_year:
+                    match = True
+                
+                if match:
                     out.append(f"• {day} [{len(entries)} záznamů z terénu]:")
                     for e in entries:
                         out.append(f"  {e}")
@@ -39,6 +57,85 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
         return "\n".join(out)
     except Exception:
         return ""
+
+def load_all_articles(konzdat_root=None):
+    if not konzdat_root:
+        konzdat_root = REPO_ROOT
+    clanky_dir = os.path.join(konzdat_root, "clanky")
+    articles = []
+    dirs = sorted([d for d in glob.glob(os.path.join(clanky_dir, "[0-9][0-9]_*")) if os.path.isdir(d)])
+    for d in dirs:
+        slug = os.path.basename(d)
+        md_file = os.path.join(d, "clanek.md")
+        tex_file = os.path.join(d, "clanek.tex")
+        if not os.path.exists(md_file):
+            continue
+        with open(md_file, "r", encoding="utf-8") as f:
+            md_content = f.read()
+        lines = md_content.splitlines()
+        title = ""
+        subtitle = ""
+        illustration = ""
+        ill_caption = ""
+        body_lines = []
+        in_header = True
+        for line in lines:
+            if line.startswith("# "):
+                title = line[2:].strip()
+            elif line.startswith("> *") and in_header and not subtitle:
+                subtitle = line.strip("> * \t")
+            elif line.startswith("![") and in_header and not illustration:
+                m = re.match(r"!\[(.*?)\]\((.*?)\)", line)
+                if m:
+                    ill_caption = m.group(1)
+                    illustration = m.group(2)
+            elif line.startswith("---") and in_header:
+                in_header = False
+            elif not in_header:
+                if line.strip() in ["--kof", "*-kof*", "**--kof**"]:
+                    continue
+                body_lines.append(line)
+            elif not line.startswith("# ") and not line.startswith("> ") and not line.startswith("![") and line.strip():
+                in_header = False
+                body_lines.append(line)
+        
+        m_num = re.match(r"^([IVXLCDM]+|\d+)\.\s*(.*)", title)
+        if m_num:
+            num = m_num.group(1)
+            title_clean = m_num.group(2)
+        else:
+            raw_num = slug.split("_")[0]
+            roman_map = {"13": "XIII", "14": "XIV"}
+            num = roman_map.get(raw_num, raw_num)
+            title_clean = title
+
+        text_latex = ""
+        if os.path.exists(tex_file):
+            with open(tex_file, "r", encoding="utf-8") as f:
+                c = f.read()
+            m_tex = re.search(r"\\begin\{multicols\}\{2\}(.*?)\\end\{multicols\}", c, re.DOTALL)
+            if m_tex:
+                text_latex = m_tex.group(1).strip()
+                text_latex = re.sub(r"\\hfill\{\\footnotesize\\textbf\{--kof\}\}", "", text_latex)
+                text_latex = re.sub(r"--kof\s*$", "", text_latex.strip()).strip()
+
+        body = "\n".join(body_lines).strip()
+        if not body.endswith("--kof"):
+            body += "\n\n--kof"
+
+        articles.append({
+            "num": num,
+            "title": title_clean,
+            "full_title": title,
+            "subtitle": subtitle,
+            "slug": slug,
+            "illustration": illustration,
+            "ill_caption": ill_caption,
+            "body": body,
+            "text_latex": text_latex,
+            "author": "--kof"
+        })
+    return articles
 
 def load_actors_network():
     """Načte kompletní síť 36 přispěvatelů (Technici, Normies, Umělci) a 36 stromů z ~/src/actors.md."""
@@ -147,9 +244,94 @@ def build_issue(issue_code=None):
     # Každé číslo má své vlastní křestní jméno, které promýšlíme společně podle událostí týdne
     issue_names = {
         44: "ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT",
-        45: "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH"
+        45: "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH",
+        46: "O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV"
     }
     issue_name = issue_names.get(week_num, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
+
+    # Autor village dispatches pro W46
+    author_village_dispatches_w46 = [
+        {
+            "author": "Kof",
+            "locality": "Žižkovské podkroví // Čtyři obrazovky a kmitočet 50 Hz",
+            "environment_summary": "ThinkPad t520, Android 14 v podstavci pod ním s myší a schránkou ze Synergy, bezhlavý SuperCollider na tmpfs",
+            "text": (
+                "Ranní probuzení před pátou hodinou má své nezaměnitelné kouzlo: v ulici je ještě tma, lampy vrhají dlouhé žluté stíny "
+                "a v reproduktorech tiše hučí rozptylové pole transformátoru. Mezi pátou a šestou hodinou kmitočet sítě zakolísá "
+                "k 49.982 Hz, jak v továrnách nabíhají pece a na trati se rozjíždějí první elektrické soupravy. "
+                "V SuperCollideru máme otevřený lock-free buffer v /dev/shm a posloucháme tento metabolismus v přímém přenosu.\n\n"
+                "Pod centrální ThinkPad t520 jsme usadili telefon s Androidem 14 jako čtvrtou obrazovku flotily. "
+                "Klient Input Leaf v Termuxu poslouchá na lokální síti 192.168.1.103; myš plynule sjíždí z dolního okraje monitoru t520 "
+                "přímo na dotykový displej telefonu, texty z X11 schránky tečou do zpráv a není třeba sahat po žádném cloudu. "
+                "Když nástroje poslouchají člověka, práce přestává bolet."
+            )
+        },
+        {
+            "author": "Pavel",
+            "locality": "Vápencový horizont // Barrandienské lomy a gigabitové kabely",
+            "environment_summary": "Ordovická břidlice, nový gigabitový switch TP-Link, odpojený starý Zyxel na polici čestných veteránů",
+            "text": (
+                "Starý dánský router Zyxel odešel do výslužby s plnými poctami. Sloužil věrně tolik let, kolik trvá jedna celá lidská dekáda. "
+                "Přepojili jsme celou flotilu na gigabitový TP-Link Archer VR400 (192.168.1.0/24) a na boxC zprovoznili centrální VPN bránu. "
+                "Pod starou Prahou leží stamiliony let vápence a trilobitů; nad nimi nyní pulzuje stabilní gigabit s minimálním jitterem.\n\n"
+                "Když člověk vidí, jak se moderní svět hroutí pod tíhou předplatných a rozpadajících se cloudových služeb, "
+                "je uklidňující vědět, že naše lokální síť je nezávislá na rozmarech zámořských serveroven. "
+                "Máme vlastní čas Stratum 1, vlastní DNS i vlastní archiv."
+            )
+        },
+        {
+            "author": "Bára",
+            "locality": "Temná komora a litinová pánev // Botičský meandr",
+            "environment_summary": "Vývojka Rodinal, vektorová sazba loga FCZ pro Lili, vůně kuřecího řízku z pánve",
+            "text": (
+                "V podkroví jsme strávili hodiny nad novým náčrtem loga pro Lili. Přepočítali jsme křivky písmen f, c a z "
+                "do přesné azurové a korálové palety, vysázeli reprezentativní manuál a odměnou nám byl poctivý domácí kuřecí řízek "
+                "smažený na staré litinové pánvi. Žádné byrokratické faktury ani korporátní schvalovací procesy.\n\n"
+                "V temné komoře mezitím schne čerstvý tiskový arch. Každý řádek vysázený písmem IBM Plex Mono "
+                "má v sobě váhu olova starých tiskařských dílen. Digitalizace nemusí znamenat ztrátu tělesnosti; "
+                "stačí nezapomenout, že za každým písmenem stojí ruka, která ho napsala."
+            )
+        },
+        {
+            "author": "Lucia",
+            "locality": "Rezonanční světlík // Punctum Krásovka",
+            "environment_summary": "Světlík činžáku jako pasivní filtr, mikrofonní kapsle na skle, zachycení ranního náběhu 50Hz sítě",
+            "text": (
+                "V 5:15 ráno má město zvláštní zvuk. Než se probudí automobilová doprava a ulice zaplaví lidský hluk, "
+                "slyšíte v činžáku jen jemné vibrace topných trubek a hluboké, těžké zaúpění transformátoru ve dvoře. "
+                "To je moment, kdy se zapínají první pekárny na Žižkově a topná tělesa v bytech.\n\n"
+                "Pustili jsme tento signál přes analogový pásmový filtr na Krásovce. Není to šum — je to hudba kolektivního těla. "
+                "Město dýchá jako jediný obrovský organismus, a když se naučíte naslouchat jeho mikrozvukům, "
+                "přestanete se v něm cítit sami."
+            )
+        },
+        {
+            "author": "Matouš",
+            "locality": "Lampová garáž za tratí // Bunkr s osciloskopy pod Vítkovem",
+            "environment_summary": "Processing skica MarkovSpeech z roku 2014, lampový zesilovač Tesla, páječka a kalafuna",
+            "text": (
+                "Našli jsme ve starém archivu skicu One-Button Presidential Speech z roku 2014. "
+                "Tehdy jsme se smáli tomu, jak naprosto stupidní Markovův řetězec dokáže generovat státnické projevy k nerozeznání "
+                "od skutečných prezidentů. Stiskneš mezerník a vypadne pravda, láska, rozvaha a společenský smír.\n\n"
+                "A dnes? O dvanáct let později sedí korporátní svět na zadku před obřími jazykovými modely, které nedělají "
+                "v principu nic jiného — jen mají větší matici a sežerou při tom celou elektrárnu. "
+                "Je osvobozující vědět, že za tím vším pozlátkem není žádný duch v stroji, jen statistická kulička padající po hřebících."
+            )
+        },
+        {
+            "author": "Jakub",
+            "locality": "Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben",
+            "environment_summary": "Raspberry Pi boxC, lokální DNS sinkhole, analýza řetězců TC String z IAB TCF lišt",
+            "text": (
+                "Pustili jsme se do analýzy tzv. cookie lišt. Člověk klikne na 'Souhlasím se vším' a v tu ránu se jeho digitální stopa "
+                "rozletí do aukčních systémů 148 reklamních zprostředkovatelů po celém světě v řádu milisekund. "
+                "Řetězec TC String přenáší consent flags a profiluje každé vaše nadechnutí na síti.\n\n"
+                "Naše odpověď na boxC a celé flotile je jednoduchá: lokální DNS sinkhole, blokování trackerů na úrovni kernelu "
+                "a podpora automatických signálů Global Privacy Control. Suverenita nezačíná podpisem petice, "
+                "ale správně nastaveným firewallem na vlastním železe."
+            )
+        }
+    ]
 
     # Autor village dispatches pro W45
     author_village_dispatches_w45 = [
@@ -331,6 +513,58 @@ def build_issue(issue_code=None):
         f"{dnes_chronicle_w45}"
     )
 
+    dnes_chronicle_w46 = get_dnes_chronicle(dnes_repo_dir, target_week=46, target_year=2026)
+
+    perex_w46 = (
+        f"PEREX PŘIPRAVOVANÉHO ČÍSLA {log_code} [KRONIKA FLOTILY A ČTRNÁCTI REDAKČNÍCH TRAKTÁTŮ — {now.strftime('%d. %m. %Y')}]:\n\n"
+        "Uzávěrka čísla W45 padla v pátek v 16:00. Zatímco vytištěné archy chladly na výstupním zásobníku tiskárny Brother, "
+        "dílna nezastavila svůj tep ani na jedinou minutu. Vstoupili jsme do 46. týdne s vědomím, že digitální prostor "
+        "kolem nás se stále rychleji zahušťuje neviditelným dohledem, rozpadem sémantiky a pastmi na lidskou pozornost. "
+        "Zde je zápis práce, technických průlomů a čtrnácti redakčních traktátů připravených pro toto vydání:\n\n"
+        "• SYNERGY KVM PRO ANDROID (192.168.1.103) & INPUT LEAF:\n"
+        "Úspěšně začleněn mobilní telefon s Androidem 14 jako plnohodnotný čtvrtý uzel naší KVM matice. "
+        "Zkompilován a nasazen klient Input Leaf / Deskflow přes lokální Termux, telefon umístěn na podstavci přímo pod centrální ThinkPad t520. "
+        "Myš sjíždí z dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše bezdrátově a schránka "
+        "přenáší texty bez asistence komerčních cloudů.\n\n"
+        "• GITEA MIGRACE 75 REPOZITÁŘŮ A LIBERACE ÚLOŽIŠTĚ BOXC:\n"
+        "Všech 75 holých (bare) repozitářů na serveru boxC bylo přemístěno z přetížené systémové SD karty na odolný disk /mnt/kof17. "
+        "Uvolněno 1.6 GB na kořenovém oddílu, repozitáře adoptovány lokální instancí Gitea pod uživatelem kof se zachováním symbolických vazeb "
+        "a nastaveným safe.directory. Flotila nyní verzuje kód po lokálním gigabitu i přes VPN síť 10.39.10.x.\n\n"
+        "• FLOTILOVÝ DÉMON CLIP-SANITIZER PROTI NEVIDITELNÝM ZNAKŮM UNICODE:\n"
+        "Na všech uzlech (t520, bazina i boxC) byl zaveden a zprovozněn systémový uživatelský démon clip-sanitizer opřený o clipnotify. "
+        "Každý text procházející schránkou X11 je v reálném čase očištěn od neviditelných znaků (ZWSP, ZWNJ, BOM, NBSP, Trojan Source), "
+        "čímž je vyloučena bot-steganografie, rozpad shellových skriptů a skryté sledovací watermarky korporátních LLM modelů.\n\n"
+        "• DEKONSTRUKCE A BRAND MANUÁL FUNCTIONAL CZECH (FCZ) PRO LILI:\n"
+        "V brzkých ranních hodinách (05:07) dorazil z WhatsApp nový geometrický náčrt loga pro Lili. Během několika hodin proběhla "
+        "jeho kompletní vektorizace a dekonstrukce: lowercase litéry 'f', 'c', 'z' v přesném barevném souzvuku azurové (#32AEE3) "
+        "a korálové (#FD5F54). Sestaven interaktivní Processing sketch, vysázen reprezentativní osmistránkový manuál v XeLaTeXu "
+        "a publikován interaktivní vizuální rozbor na webu boxC.\n\n"
+        "• ARCHEOLOGIE PASCALU: KUCHARKA.EXE A RECEPTY KAMILY HEROUTOVÉ (1998–2021):\n"
+        "Z ploten stanice bazina byl zachráněn archiv rodinných jídelníčků z let 1998 až 2021 (510 unikátních záznamů) "
+        "a původní binární program KUCHARKA.EXE. Zrekonstruován čistý konzolový modul vaření podle surovin v jazyce Free Pascal (kucharka.pas), "
+        "spojující poctivé programátorské řemeslo s vůní domácí kuchyně naší rodiny.\n\n"
+        "• SONIFIKACE PO RÁNU A TERMOMETRIE PROBOUZENÍ SÍTĚ:\n"
+        "V podkrovní laboratoři jsme zdokumentovali ranní náběh kontinentální 50Hz sítě. Mezi pátou a šestou hodinou ranní, "
+        "kdy se rozjíždějí první elektrické pece a ranní tramvaje, kmitočet sítě zakolísá a v bezhlavém SuperCollideru rozezní "
+        "hluboký dronový metabolismus města. Tento rituál byl popsán ve XII. redakčním traktátu.\n\n"
+        "• ONE-BUTTON PRESIDENTIAL SPEECH (MARKOVOVY ŘETĚZCE Z ROKU 2014):\n"
+        "Z archivu jsme vytáhli Processing skicu z roku 2014, která pouhým stiskem mezerníku chrlí bezchybné státnické projevy. "
+        "V traktátu XIII podrobujeme nemilosrdné kritice současný korporátní AI hype: odhalujeme, že i dnešní stomiliardové modely "
+        "jsou jen nafouknutými pravděpodobnostními kuličkami na nakloněné rovině, které produkují dokonalou syntaktickou plausibilitu, "
+        "ale ani stopu skutečného vědomí či lidské pravdy.\n\n"
+        "• 900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM (IAB TCF A DIGITÁLNÍ KLEC):\n"
+        "Traktát XIV přináší detailní právní a technickou pitvu sušenkových lišt. Vysvětlujeme architekturu řetězce TC String, "
+        "aukce lidské pozornosti Real-Time Bidding, dark patterns vnucující falešný souhlas, průlomový rozsudek Soudního dvora EU (C-604/22) "
+        "i blížící se obranu pomocí automatizovaných signálů Global Privacy Control (GPC) a lokálních DNS sinkholů.\n\n"
+        "• ZÁVAZNÁ SIGNATURNÍ DOKTRÍNA (--KOF):\n"
+        "Každý text, fejeton a traktát vycházející z naší dílny musí nést hmatatelnou osobní odpovědnost. "
+        "Odmítáme anonymní strojové plky a korporátní mluvící hlavy; všechny redakční texty jsou od nynějška zakončeny podpisem autora: --kof.\n\n"
+        "----------------------------------------------------------------------\n"
+        "ČERSTVÝ ZÁPIS MILNÍKŮ FLOTILY (DNES JOURNAL — TÝDEN W46):\n"
+        "----------------------------------------------------------------------\n"
+        f"{dnes_chronicle_w46}"
+    )
+
     illustrations_w44 = [
         {"id": "plate_01", "file": "assets/plate_01_syncthing_noc.png", "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC."},
         {"id": "plate_02", "file": "assets/plate_w44_stul_aparat.png", "caption": "OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku."},
@@ -359,9 +593,18 @@ def build_issue(issue_code=None):
         {"id": "plate_12", "file": "assets/plate_w45_12_vecerni_stul_t520.png", "caption": "OBR. 12 — Večerní oltář flotily na Žižkově (5. listopadu 20:04). Křemíková stanice ThinkPad t520, ticho v éteru a synchronizace uzlů."}
     ]
 
-    chosen_perex = perex_w45 if week_num == 45 else perex_w44
-    chosen_illustrations = illustrations_w45 if week_num == 45 else illustrations_w44
-    chosen_village = []
+    if week_num >= 46:
+        chosen_perex = perex_w46
+        chosen_illustrations = illustrations_w45
+        chosen_village = author_village_dispatches_w46
+    elif week_num == 45:
+        chosen_perex = perex_w45
+        chosen_illustrations = illustrations_w45
+        chosen_village = author_village_dispatches_w45
+    else:
+        chosen_perex = perex_w44
+        chosen_illustrations = illustrations_w44
+        chosen_village = []
     
     issue = {
         "issue_id": issue_id,
@@ -386,12 +629,20 @@ def build_issue(issue_code=None):
         },
         "editorial": (
             "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "
+            "svobodné dílny a lidského úsilí. Číslo Log_26_W46 otevírá nový sedmidenní cyklus mohutným blokem "
+            "čtrnácti samostatných redakčních traktátů — od zrady neviditelného spektra Unicode přes boj o veřejnoprávní vysílače, "
+            "rekonstrukci rodinné kuchařky v Pascalu a ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců "
+            "a právní pitvu 900 smluv z reklamních aukcí dohledu. Žádný balast, žádný korporátní cloud, jen čisté železo a lidská práce.\n\n"
+            "— Redakce The Observatoř Konzdat."
+        ) if week_num >= 46 else (
+            "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "
             "svobodné dílny a lidského úsilí. Žádný balast, žádný korporátní cloud, jen čisté železo, lidská setkání a svobodná data.\n\n"
             "— Redakce The Observatoř Konzdat."
         ),
         "perex": chosen_perex,
-        "author_village_dispatches": [],
-        "actors_network": {},
+        "author_village_dispatches": chosen_village,
+        "actors_network": load_actors_network(),
+        "articles": load_all_articles(REPO_ROOT),
         "editorial_board": [
             {"pseudonym": "Kof", "role": "Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
             {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},
