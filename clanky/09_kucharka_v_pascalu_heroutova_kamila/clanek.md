@@ -1,39 +1,42 @@
-# IX. KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY
-> *Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu*  
+# IX. KUCHAŘKA V PASCALU OD HELENY A KAMILY HEROUTOVÉ: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN
+> *Nález programu KUCHARKA.EXE a 510 záznamů rodinného jídelníčku z let 1998–2021 na starých discích stanice bazina. Rekonstrukce algoritmu vaření podle zásob ve špajzu v jazyce Free Pascal.*  
 > **The Observatoř Konzdat** | Redakční článek | 07. listopadu 2026
 
 ![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.](/home/kof/src/konzdat/assets/plate_kucharka_kamila.png)
 
-Při důkladném zkoumání rozsáhlých archivních disků ze stanice `bazina** a rodinných fotografických fondů rodiny Heroutových jsme narazili na mimořádný poklad. V adresáři `KAMILA\_KUCHARKA** ležely desítky pečlivě naskenovaných stran ručně psaného rodinného sešitu receptů paní Kamily a Heleny Heroutových. 
+Při hloubkové archeologii archivních disků stanice `bazina` (zejména svazku `/mnt/seagate/MIREK DATA/` a starých záloh DOSovských zdrojových kódů v `/mnt/data/archive/kof/dos/p/V/`) jsme učinili objev mimořádného významu. Ukázalo se, že rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských předpisů, ale po generace živým, vyvíjeným a provozovaným softwarovým systémem, který propojoval programátorskou exaktnost s každodenní starostí o teplo domova a společný stůl.
 
-Vyvstala před námi naléhavá otázka: jakým způsobem uchovat křehkou paměť lidské chuti, rodinného tepla a poctivého vaření v digitální éře, aniž bychom ji vydali napospas komerčním kuchařským webům plným sledovacích skriptů a vyskakovacích reklam?
+### 1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN
+V archivních souborech jednotky Turbo Pascalu (`POMUCKY.BAK`) jsme identifikovali původní programátorskou stopu:
+```pascal
+const rec : array[1..3] of string =
+  ('S PŘIPOMÍNKAMI A DOTAZY SE OBRACEJTE NA ADRESU:',
+   '  Ing. B. Mikulecký, CSc., Ing. H. Heroutová',
+   '  Software-salon ALTÁN  ',
+   '  Václavkova 2, 160 00 Praha 6, tel. 02/311 13 25');
+```
+Ing. Helena Heroutová patřila k průkopnické generaci českých softwarových inženýrek, které v 80. a 90. letech tvořily základní procedurální knihovny pro Turbo Pascal a DOS v dejvickém ateliéru na Václavkově ulici. Když se pak na přelomu tisíciletí objevilo vývojové prostředí Borland Delphi, koncept rodinné kuchařky se přetavil do plnohodnotné 32bitové aplikace `KUCHARKA.EXE` (nalezené v adresáři `/mnt/seagate/MIREK DATA/Kucharka 2/`).
 
-**Volba jazyka Pascal: Řád a čistota**
-Odpověď byla ryze samizdatová: přepsat a rekonstruovat kuchařku do čistého, deterministického zdrojového kódu v jazyce Pascal (`kucharka.pas**). Jazyk Pascal, vytvořený profesorem Niklausem Wirthem na přelomu 60. a 70. let pro výuku strukturovaného myšlení, má s poctivou kuchyní překvapivě mnoho společného. Vylučuje chaos, trestá nedbalost a vyžaduje přesné definování surovin dříve, než se přistoupí k samotnému algoritmu vaření:
+### 2. 510 zapsaných večeří a obědů: Kronika rodinného stolu (1998–2021)
+Společně s binárkou jsme objevili původní databázové soubory `JIDLA.TXT` a `JIDLA-bohnice.TXT`. Jde o fascinující gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:
+- **3. srpna 1998:** Založení záznamů v Bohnicích jednoduchou večeří: *„PIZZA“*.
+- **4. srpna 1998:** *„Špenát, uzené maso, bramborový knedlík [večeře]“*.
+- **6. září 1998:** Nezapomenutelný záznam z dětství: *„Kuře, nudle, ananas (KRYŠTOF) [oběd]“*.
+- **13. září 1998:** Sváteční nedělní tabule: *„Maso – uzený jazyk, brambory, obloha [oslava]“*.
+- **2019–2021:** Aktualizované záznamy s moderní typizací surovin: *„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“*, *„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“*, *„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“*.
 
-\begin{verbatim**
-type
-  TKategorie = (Polevky, HlavniJidla, Cukrovi, Peceni);
-  TRecept = record
-    Nazev: string[60];
-    Kategorie: TKategorie;
-    DobaPripravy: integer; { v minutach **
-    Suroviny: array[1..8] of string[60];
-    PocetSurovin: integer;
-    Postup: string[255];
-    TajemstviKamily: string[120];
-  end;
-\end{verbatim**
+### 3. Jádro algoritmu: „Vařit podle surovin“ a prevence stereotypu
+Při dekompilaci a analýze formulářů `TForm1` a obsluh událostí `DoporucODblClick` a `DoporucDDblClick` v `KUCHARKA.EXE` vyšlo najevo, v čem spočívala skutečná genialita programu. Nebyla to jen kartotéka. Byl to rozhodovací systém pro hospodyni:
+1. **Vaření podle surovin:** Uživatel zadal, jaké suroviny má právě ve špajzu a lednici (např. *brambory, maso, smetana, vejce, špenát*). Program prohledal databázi a ohodnotil recepty podle počtu shodných položek.
+2. **Dávno nevařeno (`DoporucD`):** Algoritmus spočítal dny od posledního navaření pokrmu a nabídl jídla, která rodina dlouho neměla, aby se jídelníček neopakoval.
+3. **Oblíbená jídla (`DoporucO`):** Statistika frekvencí vyhodnocovala nejoblíbenější stálice (smažený sýr s tatarkou 32×, milánské špagety 29×, poctivé lečo s klobásou 27×, rizoto 25×, řízek 24×).
 
-**Autentická data z Kamilina sešitu**
-Z naskenovaných listů (viz reprodukce na vedlejší straně) jsme do datových struktur programu přepsali šest klíčových receptů:
-\begin{enumerate**
-- **Zavářená kmínová polévka pro dva:** Jednoduchá polévka starých časů. Základem je malá cibule zpěněná na másle, dvě brambory nakrájené na drobné kostky, lžička sladké a špetka pálivé papriky. Po změknutí brambor se přidá litr mléka s rozkvedlanou lžící hrubé mouky a zavaří se. Tajemství Kamily: *„Při vaření nešetřit celým kmínem a před podáváním vmíchat lžíci kyselé smetany.“**
-- **Dělové koule (nepečené cukroví):** 10 dkg pravého másla, 10 lžic jemného moučkového cukru, 1 sáček vanilkového cukru, 1 vaječný žloutek a dvě lžíce holandského kakaa. Z husté propracované hmoty se vyválí kuličky a obalí se v kokosu nebo mletých vlašských ořeších.
-- **Vosí hnízda s rumovým krémem:** 16 dkg najemno rozdrcených piškotů, 16 dkg cukru moučky, 6 dkg másla, 2 lžíce mléka, 2 lžíce kakaa a kapka tuzemáku. Krém: do 5 dkg másla utřít žloutek, vanilku a rum. Hmota se vtlačí do formiček vysypaných moučkovým cukrem, vyklepne a uzavře piškotem.
-- **Kočičí oči s rybízovou marmeládou:** Křehké těsto z 10 dkg hladké mouky, 8 dkg másla a cukru. Vykrajují se plná kolečka a kolečka s třemi dírkami. Po upečení se slepují ostrou domácí rybízovou zavařeninou a sypou vanilkou.
-- **Babiččino kuře na česneku a slanině:** Kuře naporcované na čtvrtky, osolené a opepřené. Do litinového pekáče se nakrájí na kostičky domácí uzená slanina a přidá se celá hlavička třeného českého česneku. Peče se pomalu pod poklopem.
-- **Sváteční taštičky z listového těsta:** Balíček poctivého listového těsta naplněný směsí mletého vepřového masa, vejce, jemně nasekané cibulky, uzené slaniny a strouhané citronové kůry.
-\end{enumerate**
+### 4. Obnovený Free Pascal program: kucharka.pas (2026)
+V duchu naší offline-first doktríny jsme oba světy sjednotili do moderního, ale přísně procedurálního zdrojového kódu `kucharka.pas`, který byl zkompilován pomocí Free Pascalu (`fpc -O2`) do samostatné binárky `kucharka`. 
 
-Program byl úspěšně zkompilován pomocí kompilátoru Free Pascal (`fpc -O2 kucharka.pas**) přímo na naší hlavní pracovní stanici `t520**. Vzniklý binární soubor `kucharka** funguje v textovém terminálu napříč všemi uzly flotily (`t520**, `bazina**, `boxC**). Stisknutím klávesy si může kdokoli z nás v dílně kdykoli vyvolat postupy, které voní dětstvím a domovem.
+Program v terminálu nabízí:
+- **Plné recepty z ručního sešitu Kamily Heroutové** s přesnými gramážemi, postupy a „Tajemstvím Kamily“ (od citronové kůry v mletém mase po zjemnění kmínové polévky lžící kysané smetany na talíři).
+- **Interaktivní modul Vaření podle surovin:** Zadáte libovolné suroviny a algoritmus okamžitě nabídne odpovídající plné recepty i historické pokrmy z bohnické databáze s vyčíslením shody ingrediencí.
+- **Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.**
+
+Tento software je hmatatelným důkazem, že počítačové řemeslo naší rodiny nevzniklo ve vzduchoprázdnu technologických korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
