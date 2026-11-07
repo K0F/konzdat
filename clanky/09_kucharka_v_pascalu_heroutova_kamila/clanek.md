@@ -39,4 +39,11 @@ Program v terminálu nabízí:
 - **Interaktivní modul Vaření podle surovin:** Zadáte libovolné suroviny a algoritmus okamžitě nabídne odpovídající plné recepty i historické pokrmy z bohnické databáze s vyčíslením shody ingrediencí.
 - **Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.**
 
+### 5. Živý webový emulátor: Turbo Pascal 7.0 CRT v prohlížeči
+Pro okamžité vyzkoušení rodinného rozhodovacího systému a procházení receptáře Kamily Heroutové byl vytvořen a nasazen samostatný interaktivní webový emulátor věrně simulující modré CRT rozhraní Borland Turbo Pascalu:
+- **Živá aplikace v prohlížeči:** [pešek.com/kucharka/](https://xn--peek-h6a.com/kucharka/)
+- **Zdrojový kód a Git repozitář na boxC:** [git.pešek.com/kof/kucharka](https://git.xn--peek-h6a.com/kof/kucharka)
+
 Tento software je hmatatelným důkazem, že počítačové řemeslo naší rodiny nevzniklo ve vzduchoprázdnu technologických korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
+
+--kof & τέχνη

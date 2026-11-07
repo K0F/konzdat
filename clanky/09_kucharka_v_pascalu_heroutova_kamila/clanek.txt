@@ -73,7 +73,16 @@ Program v terminálu spojuje:
   s okamžitým vyčíslením shody ingrediencí.
 - Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.
 
+5. ŽIVÝ WEBOVÝ EMULÁTOR: TURBO PASCAL 7.0 CRT V PROHLÍŽEČI
+Pro okamžité vyzkoušení rodinného rozhodovacího systému a procházení receptáře 
+Kamily Heroutové byl vytvořen a nasazen samostatný interaktivní webový emulátor 
+věrně simulující modré CRT rozhraní Borland Turbo Pascalu:
+  * Živá aplikace v prohlížeči: https://pešek.com/kucharka/
+  * Git repozitář na boxC:     https://git.pešek.com/kof/kucharka
+
 Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu 
 korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a 
 dobrému jídlu.
+
+--kof & τέχνη
 ==============================================================================
