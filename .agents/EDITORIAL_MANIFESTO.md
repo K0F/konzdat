@@ -32,8 +32,5 @@ We chronicle the authentic cultural underground of Prague and beyond:
 
 ### 5. Authorship & Signature Doctrine
 - Každý redakční článek, esej, fejeton a zpráva z terénu musí být bez výjimky zakončena autorským podpisem:
-  `--kof`
+  `--kof & τέχνη`
 
-### 5. Authorship & Signature Doctrine
-- Každý redakční článek, esej, fejeton a zpráva z terénu musí být bez výjimky zakončena autorským podpisem:
-  `--kof`
