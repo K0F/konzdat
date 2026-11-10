@@ -32,7 +32,7 @@ Podíváme-li se na provoz takové sítě zblízka, zjistíme zajímavou věc: p
 Řešení bylo ve své podstatě docela prosté: přesměrovat tyto prchavé záznamy do operační paměti \texttt{/dev/shm}, tedy do prostoru, který existuje jen v~elektrickém náboji RAM. Disk se okamžitě ztišil. Podobným způsobem jsme ošetřili i~domácí směrovač \texttt{Archer VR400} na lince VDSL2, která trpí útlumem 31,2~dB. Místo abychom čekali, až spojení zamrzne a~někdo bude muset vstát a~vytáhnout kabel ze zásuvky, napsali jsme krátký skript \texttt{archer-watchdog}. Ten linku v~tichosti sleduje a~při výpadku ji nejprve jemně oživí přes protokol Telnet, aniž by shazoval celou domácí síť.
 
 \subsubsection*{3. Empirický přístup, staré sešity a otevřené nástroje}
-Velkou část týdne jsme věnovali také čištění starších knihoven a~přepisu rodinného sešitu receptů Heleny Heroutové a~Kamily Pešek do jazyka \emph{Free Pascal}. Může se to zdát jako podivná kombinace — míchat dohromady síťové protokoly, elektrickou frekvenci 50~Hz a~kynuté buchty. Ze své zkušenosti ale mohu říci, že organizace poznatků do jednoduché, čitelné struktury má vždy smysl, ať už jde o~zdrojový kód, nebo o~rodinnou kuchařku.
+Velkou část týdne jsme věnovali také čištění starších knihoven a~přepisu rodinného sešitu receptů Heleny Heroutové a~Kamily Peškové do jazyka \emph{Free Pascal}. Může se to zdát jako podivná kombinace — míchat dohromady síťové protokoly, elektrickou frekvenci 50~Hz a~kynuté buchty. Ze své zkušenosti ale mohu říci, že organizace poznatků do jednoduché, čitelné struktury má vždy smysl, ať už jde o~zdrojový kód, nebo o~rodinnou kuchařku.
 
 Programování ani psaní těchto archů totiž nepovažuji za uzavřenou vědu pro zasvěcené. Je to spíše neustálý pokus zformulovat myšlenku tak jasně, aby přežila jak ve stroji, tak na papíře. Odložte proto klidně tento úvodní přehled a~začtěte se přímo do jednotlivých textů nového vydání.
 """,
@@ -205,7 +205,7 @@ Cesta ven z~tohoto kolotoče nevyžaduje žádné složité opatření. Stačí 
 """,
 
     "09_kucharka_v_pascalu_heroutova_kamila": r"""
-V~polici nad pracovním stolem, hned vedle příruček k~jazyku C a~starých skicáků, leží ohmataný, ručně psaný sešit v~pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a~energické poznámky Kamily Pešek. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a~bramborové placky.
+V~polici nad pracovním stolem, hned vedle příruček k~jazyku C a~starých skicáků, leží ohmataný, ručně psaný sešit v~pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a~energické poznámky Kamily Peškové. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a~bramborové placky.
 
 Papír a~inkoust mají své neopakovatelné kouzlo, ale v~jedné věci jsou křehké: existují v~jediném exempláři. Proto jsme se rozhodli tento rodinný sešit přepsat do podoby, které rozumí i~stroj — a~zvolili jsme k~tomu jazyk \emph{Free Pascal}.
 
@@ -257,7 +257,7 @@ begin
   with Seznam[2] do begin
     Cislo := 2;
     Nazev := 'Kynute buchty s tvarohem a povidly';
-    Autorka := 'Kamila Pesek & Helena Heroutova';
+    Autorka := 'Kamila Peskova & Helena Heroutova';
     DobaMinut := 95;
     Postup := 'Z vlazneho mleka, drozdi a lzicic cukru nechame ' +
               'vzejit kvasek. Zadela se hladke testo, po vykynuti ' +
@@ -267,7 +267,7 @@ begin
   with Seznam[3] do begin
     Cislo := 3;
     Nazev := 'Zizkovska bramboracka s majorankou a houbami';
-    Autorka := 'Kamila Pesek';
+    Autorka := 'Kamila Peskova';
     DobaMinut := 45;
     Postup := 'Susene lesni houby namocime. Na sadle udelame ' +
               'tmavsi jizku, zalijeme vyvarem, pridame brambory, ' +

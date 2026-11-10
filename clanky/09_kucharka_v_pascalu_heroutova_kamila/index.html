@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>IX. KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY — THE OBSERVATOŘ KONZDAT</title>
+    <title>IX. KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
             size: A4;
@@ -191,16 +191,16 @@
     </nav>
     <header class="masthead">
         <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT IX</p>
-        <h1>KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</h1>
+        <h1>KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</h1>
         <p class="subtitle">Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</p>
     </header>
     <main class="columns">
         <figure class="illustration-box">
-            <img src="../../assets/plate_kucharka_kamila.png" alt="KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY">
-            <figcaption>Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové.</figcaption>
+            <img src="../../assets/plate_kucharka_kamila.png" alt="KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY">
+            <figcaption>Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.</figcaption>
         </figure>
         <div class="article-body">
-            <p>V&nbsp;polici nad pracovním stolem, hned vedle příruček k&nbsp;jazyku C a&nbsp;starých skicáků, leží ohmataný, ručně psaný sešit v&nbsp;pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a&nbsp;energické poznámky Kamily Pešek. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a&nbsp;bramborové placky.</p>
+            <p>V&nbsp;polici nad pracovním stolem, hned vedle příruček k&nbsp;jazyku C a&nbsp;starých skicáků, leží ohmataný, ručně psaný sešit v&nbsp;pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a&nbsp;energické poznámky Kamily Peškové. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a&nbsp;bramborové placky.</p>
 <p>Papír a&nbsp;inkoust mají své neopakovatelné kouzlo, ale v&nbsp;jedné věci jsou křehké: existují v&nbsp;jediném exempláři. Proto jsme se rozhodli tento rodinný sešit přepsat do podoby, které rozumí i&nbsp;stroj — a&nbsp;zvolili jsme k&nbsp;tomu jazyk <em>Free Pascal</em>.</p>
 <h4>Proč zrovna Pascal?</h4>
 <p>Může se nabízet otázka, proč pro přepis kuchařky sahat po jazyce, který navrhl Niklaus Wirth v&nbsp;roce 1970. Odpověď je jednoduchá: málokterý programovací jazyk je tak blízko přirozenému řádu kuchařského předpisu. Každý dobrý recept má totiž nejprve přesný seznam surovin a&nbsp;nádobí (v&nbsp;Pascalu blok <code>var</code> a&nbsp;<code>const</code>) a&nbsp;teprve poté samotný pracovní postup od prvního kroku do konce (<code>begin ... end.</code>).</p>
@@ -245,7 +245,7 @@ begin
   with Seznam[2] do begin
     Cislo := 2;
     Nazev := &#x27;Kynute buchty s tvarohem a povidly&#x27;;
-    Autorka := &#x27;Kamila Pesek &amp; Helena Heroutova&#x27;;
+    Autorka := &#x27;Kamila Peskova &amp; Helena Heroutova&#x27;;
     DobaMinut := 95;
     Postup := &#x27;Z vlazneho mleka, drozdi a lzicic cukru nechame &#x27; +
               &#x27;vzejit kvasek. Zadela se hladke testo, po vykynuti &#x27; +
@@ -255,7 +255,7 @@ begin
   with Seznam[3] do begin
     Cislo := 3;
     Nazev := &#x27;Zizkovska bramboracka s majorankou a houbami&#x27;;
-    Autorka := &#x27;Kamila Pesek&#x27;;
+    Autorka := &#x27;Kamila Peskova&#x27;;
     DobaMinut := 45;
     Postup := &#x27;Susene lesni houby namocime. Na sadle udelame &#x27; +
               &#x27;tmavsi jizku, zalijeme vyvarem, pridame brambory, &#x27; +

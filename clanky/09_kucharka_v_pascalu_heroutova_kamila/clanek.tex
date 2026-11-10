@@ -52,7 +52,7 @@
 \begin{center}
 {\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
 {\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK IX}}\par\vspace{1pt}
-{\Large \headfont \textbf{KUCHAŘKA V PASCALU: HELENA HEROUTOVÁ A KAMILA PEŠEK}}\par\vspace{1pt}
+{\Large \headfont \textbf{KUCHAŘKA V PASCALU: HELENA HEROUTOVÁ A KAMILA PEŠKOVÁ}}\par\vspace{1pt}
 {\large \headfont \textbf{ARCHEOLOGIE KÓDŮ Z BAZINY A ALGORITMUS VAŘENÍ PODLE SUROVIN}}\par\vspace{2pt}
 {\scriptsize\foliofont \textbf{Nález programu KUCHARKA.EXE a 510 záznamů rodinného jídelníčku z let 1998–2021 na discích stanice bazina. Rekonstrukce ve Free Pascalu.}}\par\vspace{2pt}
 {\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
@@ -63,11 +63,12 @@
 \begin{multicols}{2}
 \begin{center}
 \includegraphics[width=0.94\linewidth]{../../assets/plate_kucharka_kamila.png}\\[2pt]
-{\scriptsize\foliofont Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové.}
+{\scriptsize\foliofont Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.}
 \end{center}\vspace{4pt}
 
 
-V~polici nad pracovním stolem, hned vedle příruček k~jazyku C a~starých skicáků, leží ohmataný, ručně psaný sešit v~pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a~energické poznámky Kamily Pešek. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a~bramborové placky.
+
+V~polici nad pracovním stolem, hned vedle příruček k~jazyku C a~starých skicáků, leží ohmataný, ručně psaný sešit v~pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a~energické poznámky Kamily Peškové. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a~bramborové placky.
 
 Papír a~inkoust mají své neopakovatelné kouzlo, ale v~jedné věci jsou křehké: existují v~jediném exempláři. Proto jsme se rozhodli tento rodinný sešit přepsat do podoby, které rozumí i~stroj — a~zvolili jsme k~tomu jazyk \emph{Free Pascal}.
 
@@ -119,7 +120,7 @@ begin
   with Seznam[2] do begin
     Cislo := 2;
     Nazev := 'Kynute buchty s tvarohem a povidly';
-    Autorka := 'Kamila Pesek & Helena Heroutova';
+    Autorka := 'Kamila Peskova & Helena Heroutova';
     DobaMinut := 95;
     Postup := 'Z vlazneho mleka, drozdi a lzicic cukru nechame ' +
               'vzejit kvasek. Zadela se hladke testo, po vykynuti ' +
@@ -129,7 +130,7 @@ begin
   with Seznam[3] do begin
     Cislo := 3;
     Nazev := 'Zizkovska bramboracka s majorankou a houbami';
-    Autorka := 'Kamila Pesek';
+    Autorka := 'Kamila Peskova';
     DobaMinut := 45;
     Postup := 'Susene lesni houby namocime. Na sadle udelame ' +
               'tmavsi jizku, zalijeme vyvarem, pridame brambory, ' +

@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W46 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌑 Nov (New Moon) | Phase: 0.038 | Illumination: 1.4%         ║
+║  LUNÁRNÍ FÁZE: 🌑 Nov (New Moon) | Phase: 0.0381 | Illumination: 1.4%        ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -240,13 +240,13 @@ Cesta ven z tohoto kolotoče nevyžaduje žádné složité opatření. Stačí 
 
 ---
 
-### [TRAKTÁT IX] KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY
+### [TRAKTÁT IX] KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY
 > *Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu*
 
-![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové.](../../../../assets/plate_kucharka_kamila.png)
-*Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové.*
+![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.](../../../../assets/plate_kucharka_kamila.png)
+*Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.*
 
-V polici nad pracovním stolem, hned vedle příruček k jazyku C a starých skicáků, leží ohmataný, ručně psaný sešit v pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a energické poznámky Kamily Pešek. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a bramborové placky.
+V polici nad pracovním stolem, hned vedle příruček k jazyku C a starých skicáků, leží ohmataný, ručně psaný sešit v pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a energické poznámky Kamily Peškové. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a bramborové placky.
 
 Papír a inkoust mají své neopakovatelné kouzlo, ale v jedné věci jsou křehké: existují v jediném exempláři. Proto jsme se rozhodli tento rodinný sešit přepsat do podoby, které rozumí i stroj — a zvolili jsme k tomu jazyk *Free Pascal*.
 
@@ -296,7 +296,7 @@ begin
   with Seznam[2] do begin
     Cislo := 2;
     Nazev := 'Kynute buchty s tvarohem a povidly';
-    Autorka := 'Kamila Pesek & Helena Heroutova';
+    Autorka := 'Kamila Peskova & Helena Heroutova';
     DobaMinut := 95;
     Postup := 'Z vlazneho mleka, drozdi a lzicic cukru nechame ' +
               'vzejit kvasek. Zadela se hladke testo, po vykynuti ' +
@@ -306,7 +306,7 @@ begin
   with Seznam[3] do begin
     Cislo := 3;
     Nazev := 'Zizkovska bramboracka s majorankou a houbami';
-    Autorka := 'Kamila Pesek';
+    Autorka := 'Kamila Peskova';
     DobaMinut := 45;
     Postup := 'Susene lesni houby namocime. Na sadle udelame ' +
               'tmavsi jizku, zalijeme vyvarem, pridame brambory, ' +

@@ -20,7 +20,7 @@ Podíváme-li se na provoz takové sítě zblízka, zjistíme zajímavou věc: p
 
 ### 3. Empirický přístup, staré sešity a otevřené nástroje
 
-Velkou část týdne jsme věnovali také čištění starších knihoven a přepisu rodinného sešitu receptů Heleny Heroutové a Kamily Pešek do jazyka *Free Pascal*. Může se to zdát jako podivná kombinace — míchat dohromady síťové protokoly, elektrickou frekvenci 50 Hz a kynuté buchty. Ze své zkušenosti ale mohu říci, že organizace poznatků do jednoduché, čitelné struktury má vždy smysl, ať už jde o zdrojový kód, nebo o rodinnou kuchařku.
+Velkou část týdne jsme věnovali také čištění starších knihoven a přepisu rodinného sešitu receptů Heleny Heroutové a Kamily Peškové do jazyka *Free Pascal*. Může se to zdát jako podivná kombinace — míchat dohromady síťové protokoly, elektrickou frekvenci 50 Hz a kynuté buchty. Ze své zkušenosti ale mohu říci, že organizace poznatků do jednoduché, čitelné struktury má vždy smysl, ať už jde o zdrojový kód, nebo o rodinnou kuchařku.
 
 Programování ani psaní těchto archů totiž nepovažuji za uzavřenou vědu pro zasvěcené. Je to spíše neustálý pokus zformulovat myšlenku tak jasně, aby přežila jak ve stroji, tak na papíře. Odložte proto klidně tento úvodní přehled a začtěte se přímo do jednotlivých textů nového vydání.
 

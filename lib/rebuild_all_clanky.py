@@ -84,10 +84,10 @@ ARTICLE_META = {
     },
     "09_kucharka_v_pascalu_heroutova_kamila": {
         "num": "IX",
-        "title": "KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY",
+        "title": "KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY",
         "subtitle": "Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu",
         "ill": "assets/plate_kucharka_kamila.png",
-        "caption": "Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové."
+        "caption": "Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové."
     },
     "10_ceny_benzinu_rocni_graf_predikce_2027": {
         "num": "X",
