@@ -833,11 +833,15 @@ def render_html(issue, output_path):
     html.append("</header>")
 
     # Navigation Bar for Permalinks (pešek.com/konzdat)
+    cur_code = issue.get("issue_code", "Log_26_W46")
     html.append("<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>")
     html.append("<span><strong>ARCHIV VYDÁNÍ (PERMALINKY):</strong></span> ")
-    html.append("<a href='/konzdat/Log_26_W45/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W45 (Aktuální)]</a> ")
-    html.append("<a href='/konzdat/Log_26_W44/' style='color:#444; margin-right:8px;'>[Log_26_W44]</a> ")
-    html.append("<span style='color:#888;'>| Stálá adresa: <a href='http://xn--peek-h6a.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
+    html.append(f"<a href='/konzdat/{cur_code}/' style='color:#000; font-weight:bold; margin-right:8px;'>[{cur_code} (Aktuální)]</a> ")
+    for past in ["Log_26_W45", "Log_26_W44"]:
+        if past != cur_code:
+            html.append(f"<a href='/konzdat/{past}/' style='color:#444; margin-right:8px;'>[{past}]</a> ")
+    html.append("<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> ")
+    html.append("<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
     html.append("</div>")
 
     # EDITORIAL
@@ -1763,9 +1767,7 @@ def render_latex(issue, output_path):
     tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]")
     tex.append(r"\setmonofont{IBM Plex Mono}[Scale=0.88]")
     tex.append(r"\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
-    tex.append(r"\newfontfamily\greekfont{FreeMono}[Scale=MatchLowercase]")
-    tex.append(r"\usepackage{ucharclasses}")
-    tex.append(r"\setTransitionsForGreek{\begingroup\greekfont}{\endgroup}")
+
     tex.append(r"\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
     tex.append(r"\newfontfamily\foliofont{IBM Plex Mono}")
     tex.append(r"\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")

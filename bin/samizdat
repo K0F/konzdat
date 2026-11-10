@@ -378,6 +378,13 @@ def cmd_deploy(args):
         f"cd /var/www/html/konzdat && "
         f"ln -sfn {log_code} {legacy_code} && "
         f"ln -sfn {log_code} {year_code} && "
+        f"ln -sfn {log_code} current && "
+        f"ln -sfn {log_code}/index.html index.html && "
+        f"ln -sfn {log_code}/issue.html issue.html && "
+        f"ln -sfn {log_code}/issue.pdf issue.pdf && "
+        f"ln -sfn {log_code}/issue.pdf latest.pdf && "
+        f"ln -sfn {log_code}/issue.md issue.md && "
+        f"ln -sfn {log_code}/issue.txt issue.txt && "
         f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky"
     )
     subprocess.run(["ssh", "boxc", ssh_cmds], check=True)
