@@ -19,6 +19,7 @@
 
 \usepackage{amsmath}
 \usepackage{multicol}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \definecolor{tretinas}{gray}{0.20}
@@ -70,6 +71,7 @@
 
 
 
+
 \subsubsection*{I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY}
 V hlubinách archivu našich neuronových experimentů (\texttt{MarkovSpeech.pde}, přímý potomek skic \texttt{markovChainGenerator.pde} a \texttt{markovsTTS.pde} z let 2014--2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:
 \begin{center}
@@ -87,7 +89,10 @@ Má to všechno — kromě jediné věci: nemá to ani stopový atom skutečnéh
 \subsubsection*{II. ANATOMIE STUPIDNÍHO ALGORITMU}
 Když ruský matematik Andrej Andrejevič Markov v roce 1906 počítal střídání samohlásek a souhlásek v Puškinově \textit{Evženu Oněginovi}, zkoumal řetězce náhodných proměnných s naprostou absencí paměti:
 \begin{equation*}
-P(X_{t+1} = x \mid X_t = x_t, \dots, X_0 = x_0) = P(X_{t+1} = x \mid X_t = x_t)
+\begin{aligned}
+P(X_{t+1} = x &\mid X_t = x_t, \dots, X_0 = x_0) \\
+&= P(X_{t+1} = x \mid X_t = x_t)
+\end{aligned}
 \end{equation*}
 Markovův řetězec 1. řádu je výpočetně téměř urážlivě primitivní. Nemá žádné skryté stavy, žádnou sémantickou mapu světa, žádné povědomí o tom, co je stát, občan či inflace. Je to pouhá dvourozměrná tabulka — vážená matice přechodů mezi sousedními slovy.
 

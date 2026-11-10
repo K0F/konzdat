@@ -54,7 +54,7 @@ $$
 w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
 $$
 
-Místo matice o rozměru $50 \times 50$ slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
+Místo matice o rozměru 50 × 50 slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
 
 Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.
 

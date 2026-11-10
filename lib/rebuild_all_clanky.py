@@ -70,10 +70,10 @@ ARTICLE_META = {
     },
     "07_bob_dylan_u_papeze_bologna_1997": {
         "num": "VII",
-        "title": "BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA",
-        "subtitle": "Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“",
+        "title": "BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997",
+        "subtitle": "Soukromá audience v Apoštolském paláci 4. listopadu 2026, růženec za Letopisy, protijaderný citát „Go Away You Bomb“ a devětadvacetiletý oblouk od Jana Pavla II.",
         "ill": "assets/art07_bologna_1997.png",
-        "caption": "Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997)."
+        "caption": "Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec)."
     },
     "08_slevovy_kartel_lidl_albert_penny": {
         "num": "VIII",
@@ -184,10 +184,16 @@ def latex_body_to_markdown(tex_body):
     s = re.sub(r"\\begin\{center\}\s*\\begin\{minipage\}\{[^}]*\}.*?\\begin\{verbatim\}(.*?)\\end\{verbatim\}\s*\\end\{minipage\}\s*\\end\{center\}", verb_repl, s, flags=re.DOTALL)
     s = re.sub(r"\\begin\{verbatim\}(.*?)\\end\{verbatim\}", verb_repl, s, flags=re.DOTALL)
 
-    # Convert equation*
+    # Protect equation* blocks so their internal LaTeX macros/braces aren't stripped prematurely
+    eq_blocks = []
     def eq_repl(m):
         eq = m.group(1).strip()
-        return f"\n$$\n{eq}\n$$\n"
+        eq = re.sub(r"\\begin\{aligned\}|\\end\{aligned\}", "", eq)
+        eq = eq.replace("&", "")
+        eq = re.sub(r"\\\\\s*", " ", eq)
+        eq = re.sub(r"\s+", " ", eq).strip()
+        eq_blocks.append(eq)
+        return f"\n@@EQBLOCK:{len(eq_blocks)-1}@@\n"
     s = re.sub(r"\\begin\{equation\*\}(.*?)\\end\{equation\*\}", eq_repl, s, flags=re.DOTALL)
 
     # Convert quote environments
@@ -217,11 +223,15 @@ def latex_body_to_markdown(tex_body):
     s = re.sub(r"\\setcounter\{enumi\}\{[^}]*\}", "", s)
     s = re.sub(r"^\s*\\item\s+", "- ", s, flags=re.MULTILINE)
 
-    # Inline math cleanups
-    s = s.replace(r"$\pm 10\,\text{mHz}$", "±10 mHz")
-    s = s.replace(r"$\Delta f < 0$", "Δf < 0")
-    s = s.replace(r"$\times$", "×")
-    s = s.replace(r"$\otimes$", "⨂")
+    # Inline math cleanups ($...$) before unescaping \$
+    def inline_math_repl(m):
+        inner = m.group(1)
+        inner = re.sub(r"\\text\{([^}]+)\}", r"\1", inner)
+        inner = inner.replace(r"\pm", "±").replace(r"\Delta", "Δ").replace(r"\times", "×").replace(r"\otimes", "⨂")
+        inner = inner.replace(r"\,", " ").replace(r"\;", " ")
+        inner = re.sub(r"\s+", " ", inner).strip()
+        return inner
+    s = re.sub(r"\$([^$]+)\$", inline_math_repl, s)
 
     # Unescape LaTeX characters and spacing
     s = s.replace(r"\textbackslash{}", "\\")
@@ -248,6 +258,10 @@ def latex_body_to_markdown(tex_body):
     s = re.sub(r"\\(small|itshape|footnotesize|scriptsize|normalsize|large|Large)\b\s*", "", s)
     s = re.sub(r"\\\\(\[[^\]]*\])?", "\n", s)
 
+    # Restore equation blocks as $$ ... $$
+    for idx, eq in enumerate(eq_blocks):
+        s = s.replace(f"@@EQBLOCK:{idx}@@", f"$$\n{eq}\n$$")
+
     # Convert standalone bold paragraph headers like **Anatomie ...** at start of paragraph into ### subheadings
     lines = s.splitlines()
     cleaned_lines = []
@@ -265,10 +279,87 @@ def latex_body_to_markdown(tex_body):
     return s
 
 
+def latex_math_to_html(expr):
+    """Converts a LaTeX math expression into typographic HTML math (variables in <i>, subscripts in <sub>, superscripts in <sup>, proper symbols)."""
+    e = expr.strip()
+    e = re.sub(r"\\begin\{aligned\}|\\end\{aligned\}", "", e)
+    e = e.replace("&", "")
+    e = re.sub(r"\\\\\s*", "@@BR@@", e)
+    e = re.sub(r"\\text\{([^}]+)\}", lambda m: f"@@UPRIGHT:{m.group(1)}@@", e)
+    e = re.sub(r"\\mathcal\{([A-Za-z])\}", lambda m: f"@@CAL:{m.group(1)}@@", e)
+    e = e.replace(r"\mid", " @@MID@@ ")
+    e = e.replace(r"\dots", "…").replace(r"\ldots", "…")
+    e = e.replace(r"\sim", " ∼ ")
+    e = e.replace(r"\times", " × ")
+    e = e.replace(r"\otimes", " ⨂ ")
+    e = e.replace(r"\pm", "±")
+    e = e.replace(r"\Delta", "Δ")
+    e = e.replace(r"\le", "≤").replace(r"\leq", "≤")
+    e = e.replace(r"\ge", "≥").replace(r"\geq", "≥")
+    e = e.replace(r"\neq", "≠")
+    e = e.replace(r"\approx", "≈")
+    e = e.replace(r"\cdot", "·")
+    e = e.replace(r"\,", "\u2009").replace(r"\;", " ").replace(r"\!", "")
+
+    subs = []
+    def sub_repl(m):
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        inner_html = re.sub(r"\b([a-zA-Z])\b", r"<i>\1</i>", html_mod.escape(inner))
+        subs.append(f"<sub>{inner_html}</sub>")
+        return f"@@SUB:{len(subs)-1}@@"
+
+    sups = []
+    def sup_repl(m):
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        inner_html = re.sub(r"\b([a-zA-Z])\b", r"<i>\1</i>", html_mod.escape(inner))
+        sups.append(f"<sup>{inner_html}</sup>")
+        return f"@@SUP:{len(sups)-1}@@"
+
+    e = re.sub(r"_\{([^}]+)\}|_([a-zA-Z0-9])", sub_repl, e)
+    e = re.sub(r"\^\{([^}]+)\}|\^([a-zA-Z0-9])", sup_repl, e)
+    e = html_mod.escape(e, quote=False)
+
+    tokens = re.split(r"(@@[A-Z]+(?::[^@]+)?@@)", e)
+    for idx, tok in enumerate(tokens):
+        if not tok.startswith("@@"):
+            tokens[idx] = re.sub(r"\b([a-zA-Z])\b", r"<i>\1</i>", tok)
+    e = "".join(tokens)
+
+    e = e.replace("@@BR@@", "<br>")
+    e = e.replace("@@MID@@", '<span style="padding:0 4px; font-style:normal;">|</span>')
+    e = re.sub(r"@@UPRIGHT:([^@]+)@@", r'<span style="font-style:normal;">\1</span>', e)
+    e = re.sub(r"@@CAL:([^@]+)@@", r"<b><i>\1</i></b>", e)
+    for idx, val in enumerate(subs):
+        e = e.replace(f"@@SUB:{idx}@@", val)
+    for idx, val in enumerate(sups):
+        e = e.replace(f"@@SUP:{idx}@@", val)
+    return e
+
+
+def latex_math_to_plain(expr):
+    """Converts a LaTeX math expression into clean Unicode/ASCII text for .txt broadsheets."""
+    e = expr.strip()
+    e = re.sub(r"\\begin\{aligned\}|\\end\{aligned\}", "", e)
+    e = e.replace("&", "")
+    e = re.sub(r"\\\\\s*", " ", e)
+    e = re.sub(r"\\text\{([^}]+)\}", r"\1", e)
+    e = re.sub(r"\\mathcal\{([A-Za-z])\}", r"\1", e)
+    e = e.replace(r"\mid", "|")
+    e = e.replace(r"\dots", "…").replace(r"\ldots", "…")
+    e = e.replace(r"\sim", "∼")
+    e = e.replace(r"\times", "×")
+    e = e.replace(r"\otimes", "⨂")
+    e = e.replace(r"\pm", "±")
+    e = e.replace(r"\Delta", "Δ")
+    e = e.replace(r"\,", " ").replace(r"\;", " ").replace(r"\!", "")
+    sub_map = str.maketrans("0123456789+-=()tn", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₜₙ")
+    e = re.sub(r"_\{([^}]+)\}|_([a-zA-Z0-9])", lambda m: (m.group(1) or m.group(2)).translate(sub_map), e)
+    e = re.sub(r"\s+", " ", e).strip()
+    return e
+
+
 def inline_md_to_html(text):
     """Converts inline Markdown (**bold**, *italic*, `code`, links) and strips any stray LaTeX."""
-    # Escape HTML entities first except where we construct tags
-    # Wait: preserve existing &nbsp; if any, or escape raw < > &
     t = text.replace("&nbsp;", " ")
     t = html_mod.escape(t, quote=False)
 
@@ -356,7 +447,8 @@ def markdown_to_html(md_text):
             while i < len(lines) and lines[i].strip() != "$$":
                 eq_lines.append(lines[i].strip())
                 i += 1
-            html_out.append(f'<div class="math-block" style="text-align:center; font-family:monospace; font-size:8.5pt; background:#dcdcdc; padding:4px 8px; margin:6px 0; border:1px solid #888;">{html_mod.escape(" ".join(eq_lines))}</div>')
+            math_html = latex_math_to_html(" ".join(eq_lines))
+            html_out.append(f'<div class="math-block" style="text-align:center; font-family:\'Linux Libertine O\', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">{math_html}</div>')
             i += 1
             continue
 
@@ -365,7 +457,8 @@ def markdown_to_html(md_text):
             flush_lists()
             flush_quote()
             eq_txt = stripped[2:-2].strip()
-            html_out.append(f'<div class="math-block" style="text-align:center; font-family:monospace; font-size:8.5pt; background:#dcdcdc; padding:4px 8px; margin:6px 0; border:1px solid #888;">{html_mod.escape(eq_txt)}</div>')
+            math_html = latex_math_to_html(eq_txt)
+            html_out.append(f'<div class="math-block" style="text-align:center; font-family:\'Linux Libertine O\', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">{math_html}</div>')
             i += 1
             continue
 
@@ -442,6 +535,7 @@ def markdown_to_html(md_text):
 def markdown_to_txt(md_text):
     """Converts Markdown body into clean 78-column ASCII text without any MD or LaTeX syntax."""
     s = md_text
+    s = re.sub(r"\$\$\s*(.*?)\s*\$\$", lambda m: "\n    [ " + latex_math_to_plain(m.group(1)) + " ]\n", s, flags=re.DOTALL)
     s = re.sub(r"```[a-zA-Z]*\n(.*?)\n```", lambda m: "\n" + m.group(1) + "\n", s, flags=re.DOTALL)
     s = re.sub(r"^#{2,4}\s+(.*)", lambda m: "\n--- " + m.group(1).upper() + " ---", s, flags=re.MULTILINE)
     s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)

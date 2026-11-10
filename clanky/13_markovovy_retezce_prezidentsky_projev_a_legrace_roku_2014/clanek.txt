@@ -25,9 +25,9 @@ Má to všechno — kromě jediné věci: nemá to ani stopový atom skutečnéh
 
 Když ruský matematik Andrej Andrejevič Markov v roce 1906 počítal střídání samohlásek a souhlásek v Puškinově Evženu Oněginovi, zkoumal řetězce náhodných proměnných s naprostou absencí paměti:
 
-$$
-P(X_{t+1} = x \mid X_t = x_t, \dots, X_0 = x_0) = P(X_{t+1} = x \mid X_t = x_t)
-$$
+
+    [ P(Xₜ₊₁ = x | Xₜ = xₜ, …, X₀ = x₀) = P(Xₜ₊₁ = x | Xₜ = xₜ) ]
+
 
 Markovův řetězec 1. řádu je výpočetně téměř urážlivě primitivní. Nemá žádné skryté stavy, žádnou sémantickou mapu světa, žádné povědomí o tom, co je stát, občan či inflace. Je to pouhá dvourozměrná tabulka — vážená matice přechodů mezi sousedními slovy.
 
@@ -55,11 +55,11 @@ A pak se stalo něco nepochopitelného. Uplynula dekáda — a globální techno
 
 Vezměte tentýž naprosto stupidní princip pravděpodobnostního přechodu mezi slovy:
 
-$$
-w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
-$$
 
-Místo matice o rozměru $50 \times 50$ slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
+    [ wₜ₊₁ ∼ P(W | w₁, w₂, …, wₜ) ]
+
+
+Místo matice o rozměru 50 × 50 slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
 
 Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.
 

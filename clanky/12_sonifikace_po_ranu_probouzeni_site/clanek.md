@@ -9,7 +9,7 @@ Pátá hodina ranní v Praze na Žižkově. Okno do vnitrobloku je pootevřené 
 Na vstupní zvukovou kartu není připojen mikrofon snímající hluk ulice, nýbrž jednoduchá pasivní induktivní cívka – vyřazené vinutí relé z telefonní ústředny položené v těsné blízkosti stěnového vedení 230 V. Do sluchátek AKG začíná proudit živá sonifikace kontinentální energetické soustavy.
 
 ### 1. Noční spánek a mrtvé pásmo sítě (03:30–04:45)
-Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a jaderných bloků se točí v líném setrvačném vakuu a frekvence v celoevropské soustavě ENTSO-E nepatrně plave v pásmu ±10 mHz kolem nominálních 50,000 Hz.
+Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a jaderných bloků se točí v líném setrvačném vakuu a frekvence v celoevropské soustavě ENTSO-E nepatrně plave v pásmu ± 10 mHz kolem nominálních 50,000 Hz.
 
 V logaritmickém mapování SuperCollideru zní tato noční hodina jako hluboký, meditativní proud. Nelineární heterodyn vytváří zázněje s periodou desítek sekund – je to pomalý, organický dech krajiny. Sluch zachytává čistý sinusový tón bez vyšších harmonických, prostorově zakotvený přesně uprostřed stereofonní báze.
 
@@ -22,7 +22,7 @@ Tento simultánní nápor spotřeby způsobí okamžitý deficit kinetické ener
 Zatímco lidské ucho by 49,940 Hz sluchem od 50,000 Hz nerozeznalo, náš exponenciální syntezátor reaguje jako seismograf:
 - **Zrychlení heterodynu:** Zázněj mezi virtuálním krystalem 50,000 Hz a živou sítí se díky mocninné funkci roztočí z nočního klidu do rytmického staccata 6 až 8 úderů za sekundu. Zvuk začíná mechanicky pulzovat.
 - **Expanze FM spektra:** Modulační index nosného tónu roste exponenciálně s druhou mocninou odchylky. Původně kulatý basový drone se tříští do ostrých bronzových a kovových postranních pásem – jako když se pod napětím chvějí vysokonapěťové keramické izolátory.
-- **Subharmonické zahlcení (tanh saturace):** Protože jde o zápornou odchylku (Δf < 0), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a my to slyšíme v celé syrovosti.
+- **Subharmonické zahlcení (tanh saturace):** Protože jde o zápornou odchylku (Δ f < 0), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a my to slyšíme v celé syrovosti.
 
 O několik minut později zareagují řídicí systémy: vodní přečerpávací elektrárna Dlouhé Stráně a vltavská kaskáda roztáčejí Francisovy turbíny, primární regulace začíná pumpovat megawatty zpět a frekvence stoupá. Disonance ustupuje, zvuk se vyhlazuje.
 

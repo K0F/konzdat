@@ -236,54 +236,54 @@ def build_all():
     d.text((45, 478), "Klasifikace: Čapkovský kapsář stále žije; lidské svědomí se ještě úplně nerozpustilo v korporátním PR.", fill=60, font=f_r11)
     save_plate(img, "art06_soudnicky_vyskov.png")
 
-    # 7. Article 07: Bob Dylan at the Pope in Bologna 1997
+    # 7. Article 07: Bob Dylan at Pope Leo XIV in Vatican (Nov 4, 2026)
     img, d = new_plate(
-        "BOLOGNA, 27. ZÁŘÍ 1997: BOB DYLAN PŘED JANEM PAVLEM II.",
-        "Akustická a teologická osa setkání 300 000 poutníků: Blowin' in the Wind a skepse kardinála Ratzingera",
+        "APOŠTOLSKÝ PALÁC, 4. LISTOPADU 2026: BOB DYLAN U PAPEŽE LVA XIV.",
+        "Dva muži ze Středozápadu: černá kapuce a Letopisy proti bílé klerice, růženci a citátu „Go Away You Bomb“",
         "FIG-W46-07"
     )
-    # Left node: Bob Dylan
-    d.rectangle([30, 95, 310, 340], fill=245, outline=30, width=2)
-    d.rectangle([30, 95, 310, 128], fill=40)
-    d.text((42, 104), "BOB DYLAN (FOLK & BLUES)", fill=235, font=f_b12)
-    d.text((42, 140), "• Kytara Gibson + foukací harmonika", fill=30, font=f_r11)
-    d.text((42, 162), "• Písně v Bologni (27. 9. 1997):", fill=30, font=f_b12)
-    d.text((42, 184), "  1. Knockin' on Heaven's Door", fill=30, font=f_r11)
-    d.text((42, 204), "  2. A Hard Rain's A-Gonna Fall", fill=30, font=f_r11)
-    d.text((42, 224), "  3. Forever Young", fill=30, font=f_r11)
-    d.text((42, 250), "• Otázka v refrénu:", fill=30, font=f_b12)
-    d.text((42, 270), "  „How many roads must a man walk", fill=30, font=f_r11)
-    d.text((42, 288), "   down before you call him a man?“", fill=30, font=f_r11)
+    # Left node: Bob Dylan (Robert Allen Zimmerman, Hibbing, Minnesota)
+    d.rectangle([30, 95, 315, 340], fill=245, outline=30, width=2)
+    d.rectangle([30, 95, 315, 128], fill=30)
+    d.text((42, 104), "BOB DYLAN (85 LET, MINNESOTA)", fill=235, font=f_b12)
+    d.text((42, 140), "• Obč. jm.: Robert Allen Zimmerman", fill=30, font=f_r11)
+    d.text((42, 160), "• Hibbing, Minnesota (Středozápad)", fill=30, font=f_r11)
+    d.text((42, 184), "• Oděv v Apoštolském paláci:", fill=30, font=f_b12)
+    d.text((42, 204), "  černý kabát, černé rukavice,", fill=30, font=f_r11)
+    d.text((42, 224), "  černá kapuce vytažená do čela", fill=30, font=f_r11)
+    d.text((42, 250), "• Dar papeži:", fill=30, font=f_b12)
+    d.text((42, 270), "  podepsané paměti Chronicles:", fill=30, font=f_r11)
+    d.text((42, 290), "  Volume One (Letopisy)", fill=30, font=f_r11)
 
-    # Center node: John Paul II
-    d.rectangle([340, 95, 620, 340], fill=245, outline=30, width=3)
-    d.rectangle([340, 95, 620, 128], fill=30)
-    d.text((352, 104), "JAN PAVEL II. (HOMILIE)", fill=235, font=f_b12)
-    d.text((352, 140), "• 300 000 mladých lidí na letišti", fill=30, font=f_r11)
-    d.text((352, 166), "• Přímá teologická odpověď", fill=30, font=f_b12)
-    d.text((352, 186), "  na Dylanův verš:", fill=30, font=f_b12)
-    d.text((352, 212), "  „Odpověď memang vane ve větru —", fill=30, font=f_r11)
-    d.text((352, 232), "   ale ne ve větru, který všechno", fill=30, font=f_r11)
-    d.text((352, 252), "   odnese do prázdna, nýbrž", fill=30, font=f_r11)
-    d.text((352, 272), "   v dechu a hlasu Ducha svatého.“", fill=30, font=f_r11)
-    d.text((352, 302), "•Cestou člověka je cesta pravdy.", fill=30, font=f_b12)
+    # Center node: Pope Leo XIV (Robert Francis Prevost, Chicago, Illinois)
+    d.rectangle([340, 95, 625, 340], fill=245, outline=30, width=3)
+    d.rectangle([340, 95, 625, 128], fill=30)
+    d.text((352, 104), "PAPEŽ LEV XIV. (71 LET, CHICAGO)", fill=235, font=f_b12)
+    d.text((352, 140), "• Obč. jm.: Robert Francis Prevost", fill=30, font=f_r11)
+    d.text((352, 160), "• 1. americký papež (zvolen 8. 5. 2025)", fill=30, font=f_r11)
+    d.text((352, 184), "• Dar Dylanovi:", fill=30, font=f_b12)
+    d.text((352, 204), "  požehnaný papežský růženec", fill=30, font=f_r11)
+    d.text((352, 230), "• Červenec 2026 (kniha o míru):", fill=30, font=f_b12)
+    d.text((352, 250), "  citoval Dylanův nevydaný text", fill=30, font=f_r11)
+    d.text((352, 270), "  „Go Away You Bomb“ (1963):", fill=30, font=f_r11)
+    d.text((352, 290), "  „I hate a bomb that destroys...“", fill=30, font=f_r11)
 
-    # Right node: Cardinal Ratzinger
+    # Right node: 29-year historical arc (1997 -> 2026)
     d.rectangle([650, 95, W - 30, 340], fill=245, outline=30, width=2)
     d.rectangle([650, 95, W - 30, 128], fill=65)
-    d.text((662, 104), "KARDINÁL J. RATZINGER", fill=235, font=f_b12)
-    d.text((662, 140), "• Paměti (Milníky / Úvod do", fill=30, font=f_r11)
-    d.text((662, 160), "  ducha liturgie):", fill=30, font=f_r11)
-    d.text((662, 186), "• Skeptický varovný tón:", fill=30, font=f_b12)
-    d.text((662, 210), "  „Byl důvod pochybovat, zda", fill=30, font=f_r11)
-    d.text((662, 230), "   vystoupení potulného proroka", fill=30, font=f_r11)
-    d.text((662, 250), "   pop-kultury patří do rámce", fill=30, font=f_r11)
-    d.text((662, 270), "   eucharistického kongresu.“", fill=30, font=f_r11)
-    d.text((662, 302), "• Napětí: Dogma vs. Proroctví", fill=30, font=f_b12)
+    d.text((662, 104), "OBLOUK 29 LET (1997 -> 2026)", fill=235, font=f_b12)
+    d.text((662, 140), "• 27. 9. 1997 (Bologna):", fill=30, font=f_b12)
+    d.text((662, 160), "  Jan Pavel II. & 300 000 mladých", fill=30, font=f_r11)
+    d.text((662, 180), "  (Blowin' in the Wind = dech Ducha)", fill=30, font=f_r11)
+    d.text((662, 204), "• Kardinál J. Ratzinger (1997):", fill=30, font=f_b12)
+    d.text((662, 224), "  skepse vůči „popovému prorokovi“", fill=30, font=f_r11)
+    d.text((662, 250), "• 4. 11. 2026 (Vatikán):", fill=30, font=f_b12)
+    d.text((662, 270), "  tiché smíření dvou Robertů", fill=30, font=f_r11)
+    d.text((662, 290), "  v knihovně Apoštolského paláce", fill=30, font=f_r11)
 
-    # Acoustic wave at bottom
+    # Timeline & acoustic wave at bottom
     d.rectangle([30, 365, W - 30, 510], fill=240, outline=30, width=2)
-    d.text((45, 375), "AKUSTICKÁ STOPA SETKÁNÍ (CHVĚJÍCÍ SE HLAS HARMONIKY VS. TISÍCILETYKÁ LITURGIE):", fill=30, font=f_b12)
+    d.text((45, 375), "HISTORICKÁ OSA SETKÁNÍ (1963 „GO AWAY YOU BOMB“ -> 1997 BOLOGNA -> 4. 11. 2026 VATIKÁN):", fill=30, font=f_b12)
     wave_pts = []
     for x in range(45, W - 45, 2):
         t = (x - 45) / 35.0

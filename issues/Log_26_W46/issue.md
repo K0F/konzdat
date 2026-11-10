@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W46 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 🌑 Nov (New Moon) | Phase: 0.0355 | Illumination: 1.2%        ║
+║  LUNÁRNÍ FÁZE: 🌑 Nov (New Moon) | Phase: 0.0369 | Illumination: 1.3%        ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -234,38 +234,39 @@ Moravská metropole Brno nezůstala pozadu. Hlídka městské policie v Židenic
 
 ---
 
-### [TRAKTÁT VII] BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA
-> *Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“*
+### [TRAKTÁT VII] BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997
+> *Soukromá audience v Apoštolském paláci 4. listopadu 2026, růženec za Letopisy, protijaderný citát „Go Away You Bomb“ a devětadvacetiletý oblouk od Jana Pavla II.*
 
-![Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997).](../../../../assets/art07_bologna_1997.png)
-*Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997).*
+![Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).](../../../../assets/art07_bologna_1997.png)
+*Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).*
 
-Dne 27. září 1997 se italská Bologna stala dějištěm jednoho z nejneuvěřitelnějších, nejsurrealističtějších a zároveň nejhlubších kulturně-duchovních setkání 20. století. V rámci XXIII. Světového eucharistického kongresu vystoupil před třemi sty tisíci mladých katolíků a před zraky těžce nemocného papeže Jana Pavla II. americký židovský písničkář, básník a ikona kontrakultury šedesátých let Bob Dylan.
+Ve středu 4. listopadu 2026, uprostřed italské zastávky podzimního turné *Rough and Rowdy Ways*, se v mramorových sálech vatikánského Apoštolského paláce odehrálo setkání, jehož fotografie okamžitě obletěla svět jako tichý, surrealistický rébus naší doby. Pětaosmdesátiletý americký písničkář, básník a nositel Nobelovy ceny za literaturu Bob Dylan předstoupil k soukromé audienci před současného papeže **Lva XIV.** (vlastním jménem Robert Francis Prevost, zvoleného v konkláve 8. května 2025 po odchodu papeže Františka jako vůbec prvního amerického pontifika v dějinách katolické církve).
 
-### Vystoupení na eucharistickém pódiu
-Scéna měla téměř biblické rozměry. Dylan, oděný v tmavém obleku a s bílým kovbojským kloboukem naraženým hluboko do čela, přistoupil k mikrofonu se svou kapelou. Zahrál tři zásadní písně své kariéry: eschatologickou hymnu *Knockin' on Heaven's Door*, apokalyptické varování *A Hard Rain's A-Gonna Fall* a jako slavnostní přídavek píseň *Forever Young*.
+### Černá kapuce proti bílé klerice v Apoštolském paláci
+Vizuální kontrast obou postav na oficiálních snímcích Vatikánských médií nemohl být výmluvnější. Na jedné straně papež Lev XIV. v tradiční sněhobílé papežské klerice a solideu, s mírným, soustředěným úsměvem augustiniánského řeholníka. Proti němu Bob Dylan navlečený v těžkém černém kabátě, černých rukavicích a černé mikině s kapucí vytaženou hluboko do čela, připomínající středověkého potulného mnicha, tuláka z nákladního vlaku nebo postavu z Bergmanovy *Sedmé pečeti*, která si přišla do Vatikánu zahrát šachy o osud světa.
 
-Když dozněly poslední tóny elektrické kytary, Dylan sundal kovbojský klobouk, pomalým a uctivým krokem vystoupal po schodech na vyvýšenou tribunu k papežskému trůnu, hluboce se uklonil a podal ruku Janu Pavlu II. Polský papež, ač sám zlomený Parkinsonovou chorobou a únavou, se na amerického rebela vřele usmál a oběma rukama sevřel jeho dlaň.
+Žádné televizní kamery v přímém přenosu, žádné stadionové pódium — jen tiché podání rukou v knihovně Apoštolského paláce, kam si stárnoucí trubadúr odskočil mezi koncerty v Římě a Bologni.
 
-### Papežovo kázání: Kde vane vítr?
-Následovalo kázání, které vešlo do dějin moderní homiletiky. Jan Pavel II. odložil předem připravené teologické formule a ve své řeči přímo zareagoval na Dylanův nejslavnější protestsong *Blowin' in the Wind*:
+### Dva Robertové z amerického Středozápadu
+Za zdánlivou bizarností okamžiku se však skrývala hluboká lidská i geografická spřízněnost. Proti sobě stáli dva muži z amerického Středozápadu nesoucí od narození totéž občanské křestní jméno: **Robert Allen Zimmerman** z drsného hornického městečka Hibbing v Minnesotě (narozen 1941) a **Robert Francis Prevost** z dělnického jižního předměstí Chicaga v Illinois (narozen 1955), syn knihovnice a pedagoga, jenž strávil desetiletí jako misionář a biskup mezi chudými v peruánském Chiclayu.
 
-> *„Právě zde zazněla píseň vašeho přítele, v níž se říká, že odpověď vane ve větru. Ano, přátelé! Odpověď skutečně vane ve větru! Ale není to ten vítr, který věci odnáší do nicoty a prázdna; je to vítr, který je dechem a hlasem Ducha svatého, dechem života, hlasem, který volá a praví: Přijďte!*
+Setkání, které pomohl zprostředkovat vatikánský teolog kultury a jezuita P. Antonio Spadaro, vyvrcholilo symbolickou výměnou darů:
+- **Papežův dar:** Lev XIV. předal Dylanovi posvěcený papežský růženec — hmatatelný rytmický nástroj tiché modlitby.
+- **Dylanův dar:** Písničkář věnoval papeži vlastnoručně podepsaný výtisk svých pamětí *Chronicles: Volume One* (*Letopisy*), kroniku svého mládí v zamrzlé Minnesotě a nočním Greenwich Village počátku šedesátých let.
 
-> *Ptáte se mě, kolik cest musí člověk ujít, než se stane mužem? Říkám vám: Je jen jedna jediná cesta pro člověka, a tou je cesta Ježíše Krista, který o sobě řekl: Já jsem Cesta, Pravda a Život.“*
+### Protijaderné proroctví: „Go Away You Bomb“ (1963–2026)
+Listopadová audience nebyla náhodným diplomatickým rozmarem. Už v červenci 2026 vyvolal papež Lev XIV. ve světové veřejnosti rozruch, když v předmluvě k vatikánské publikaci o odzbrojení a míru přímo citoval verše z Dylanova zapomenutého, nevydaného protijaderného rukopisu z roku 1963 *„Go Away You Bomb“*, napsaného pro folkloristku Izzy Youngovou:
 
-Tato schopnost propojit sekulární protestsong s teologií Ducha svatého vyvolala u třísettisícového davu nepopsatelné nadšení. Jan Pavel II. ukázal neobyčejnou pastorační velkorysost a porozumění pro existenciální úzkost moderního člověka.
+> *„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost, která nutí člověka stavět podzemní kryt místo domova... Odprejskni, ty bombo, rozpusť se v dešti!“*
 
-### Hněv kardinála Ratzingera a spor o popového proroka
-Ne všichni ve Vatikánu však sdíleli papežovo nadšení. V zákulisí kongresu zuřil ostrý teologický spor. V čele odporu stál tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější papež Benedikt XVI.).
+V roce 2026, kdy svět znovu balancuje na hraně jaderného vydírání a zbrojní horečky, vytáhl první americký papež z archivu šedesát tři let starý papír dvacetiletého kluka z Minnesoty a učinil z něj součást papežského magisteria.
 
-Ratzinger byl z přítomnosti Boba Dylana na eucharistické bohoslužbě hluboce znechucen. Ve svých pamětech z roku 2007 bez obalu přiznal, že vyvinul veškeré úsilí, aby vystoupení zabránil:
+### Devětadvacetiletý oblouk: Od Bologně 1997 k Vatikánu 2026
+Soukromé setkání s Lvem XIV. tak uzavírá fascinující devětadvacetiletý oblouk. Když Dylan 27. září 1997 vystoupil na XXIII. Světovém eucharistickém kongresu v Bologni před třemi sty tisíci mladých katolíků a těžce nemocným papežem Janem Pavlem II., zahrál tehdy *Knockin' on Heaven's Door*, *A Hard Rain's A-Gonna Fall* a *Forever Young*. Jan Pavel II. tehdy v památné homilii navázal na *Blowin' in the Wind* slovy, že odpověď skutečně vane ve větru — v dechu a hlasu Ducha svatého.
 
-> *„Měl jsem vážné důvody k pochybnostem – a stále je mám – zda bylo správné nechat vystoupit tento typ proroků na takovém shromáždění. Dylan představuje zcela odlišný kulturní proud, popový fenomén, který je vnitřně cizí posvátnému charakteru eucharistie.“*
+Tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější Benedikt XVI.), naproti tomu ve svých pamětech neskrýval odpor a pochyboval, zda bylo správné vpustit „popového proroka“ do posvátného prostoru eucharistického shromáždění.
 
-Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, které potlačuje rozum a kontemplaci, a že Dylanovo poselství je relativistické a neslučitelné s katolickým dogmatem. Jan Pavel II. však svého prefekta rázně přehlasoval.
-
-Tato historická epizoda demonstruje věčný vnitřní zápas církve i celé evropské kultury: na jedné straně stojí mystická, dialogická otevřenost, která dokáže najít zrnko božské pravdy i v chraplavém hlase židovského barda z Minnesoty, na straně druhé přísná dogmatická skepse, střežící čistotu tradice před vpádem profánního světa.
+O devětadvacet let později, v mlhavém římském listopadu 2026, už nebylo třeba stadionových aparatur ani teologických půtek. Dva krajané ze Středozápadu — jeden v bílé klerice a druhý v černé kapuci — si v tichu Apoštolského paláce podali ruce. V době syntetického algoritmického hluku působilo toto setkání jako tiché svědectví, že poctivá lidská píseň a modlitba vyvěrají ze stejného pramene.
 
 --τέχνη & kof
 
@@ -443,7 +444,7 @@ Pátá hodina ranní v Praze na Žižkově. Okno do vnitrobloku je pootevřené 
 Na vstupní zvukovou kartu není připojen mikrofon snímající hluk ulice, nýbrž jednoduchá pasivní induktivní cívka – vyřazené vinutí relé z telefonní ústředny položené v těsné blízkosti stěnového vedení 230 V. Do sluchátek AKG začíná proudit živá sonifikace kontinentální energetické soustavy.
 
 ### 1. Noční spánek a mrtvé pásmo sítě (03:30–04:45)
-Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a jaderných bloků se točí v líném setrvačném vakuu a frekvence v celoevropské soustavě ENTSO-E nepatrně plave v pásmu ±10 mHz kolem nominálních 50,000 Hz.
+Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a jaderných bloků se točí v líném setrvačném vakuu a frekvence v celoevropské soustavě ENTSO-E nepatrně plave v pásmu ± 10 mHz kolem nominálních 50,000 Hz.
 
 V logaritmickém mapování SuperCollideru zní tato noční hodina jako hluboký, meditativní proud. Nelineární heterodyn vytváří zázněje s periodou desítek sekund – je to pomalý, organický dech krajiny. Sluch zachytává čistý sinusový tón bez vyšších harmonických, prostorově zakotvený přesně uprostřed stereofonní báze.
 
@@ -456,7 +457,7 @@ Tento simultánní nápor spotřeby způsobí okamžitý deficit kinetické ener
 Zatímco lidské ucho by 49,940 Hz sluchem od 50,000 Hz nerozeznalo, náš exponenciální syntezátor reaguje jako seismograf:
 - **Zrychlení heterodynu:** Zázněj mezi virtuálním krystalem 50,000 Hz a živou sítí se díky mocninné funkci roztočí z nočního klidu do rytmického staccata 6 až 8 úderů za sekundu. Zvuk začíná mechanicky pulzovat.
 - **Expanze FM spektra:** Modulační index nosného tónu roste exponenciálně s druhou mocninou odchylky. Původně kulatý basový drone se tříští do ostrých bronzových a kovových postranních pásem – jako když se pod napětím chvějí vysokonapěťové keramické izolátory.
-- **Subharmonické zahlcení (tanh saturace):** Protože jde o zápornou odchylku (Δf < 0), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a my to slyšíme v celé syrovosti.
+- **Subharmonické zahlcení (tanh saturace):** Protože jde o zápornou odchylku (Δ f < 0), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a my to slyšíme v celé syrovosti.
 
 O několik minut později zareagují řídicí systémy: vodní přečerpávací elektrárna Dlouhé Stráně a vltavská kaskáda roztáčejí Francisovy turbíny, primární regulace začíná pumpovat megawatty zpět a frekvence stoupá. Disonance ustupuje, zvuk se vyhlazuje.
 
@@ -525,7 +526,7 @@ $$
 w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
 $$
 
-Místo matice o rozměru $50 \times 50$ slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
+Místo matice o rozměru 50 × 50 slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
 
 Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.
 

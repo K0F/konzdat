@@ -1888,7 +1888,7 @@ def render_latex(issue, output_path):
     tex.append(r"\documentclass[a4paper,9pt]{article}")
     tex.append(r"\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
-    tex.append(r"\usepackage{amsmath}")
+    tex.append(r"\usepackage{amsmath,amssymb}")
     tex.append(r"\usepackage{microtype}")
     tex.append(r"\defaultfontfeatures{Kerning=On,Ligatures=TeX}")
     tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]")
