@@ -368,10 +368,18 @@ def cmd_deploy(args):
     # Rsync to boxC web directory
     issue_dir = os.path.join(REPO_ROOT, "issues", log_code)
     clanky_dir = os.path.join(REPO_ROOT, "clanky")
+    perex_dir = os.path.join(REPO_ROOT, "perex")
+    assets_dir = os.path.join(REPO_ROOT, "assets")
     print(f"[*] Rsyncing {log_code} to boxC:/var/www/html/konzdat/{log_code}/...")
     subprocess.run(["rsync", "-avz", "--delete", f"{issue_dir}/", f"boxc:/var/www/html/konzdat/{log_code}/"], check=True)
     print(f"[*] Rsyncing clanky to boxC:/var/www/html/konzdat/clanky/...")
     subprocess.run(["rsync", "-avz", f"{clanky_dir}/", "boxc:/var/www/html/konzdat/clanky/"], check=True)
+    if os.path.exists(perex_dir):
+        print(f"[*] Rsyncing perex to boxC:/var/www/html/konzdat/perex/...")
+        subprocess.run(["rsync", "-avz", f"{perex_dir}/", "boxc:/var/www/html/konzdat/perex/"], check=True)
+    if os.path.exists(assets_dir):
+        print(f"[*] Rsyncing assets to boxC:/var/www/html/konzdat/assets/...")
+        subprocess.run(["rsync", "-avz", f"{assets_dir}/", "boxc:/var/www/html/konzdat/assets/"], check=True)
     
     # Update symlinks on boxC
     ssh_cmds = (
@@ -385,7 +393,7 @@ def cmd_deploy(args):
         f"ln -sfn {log_code}/issue.pdf latest.pdf && "
         f"ln -sfn {log_code}/issue.md issue.md && "
         f"ln -sfn {log_code}/issue.txt issue.txt && "
-        f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky"
+        f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky perex assets"
     )
     subprocess.run(["ssh", "boxc", ssh_cmds], check=True)
     print(f"[✓] Successfully deployed to http://pešek.com/konzdat/{log_code}/ (and aliases: {legacy_code}, {year_code})")

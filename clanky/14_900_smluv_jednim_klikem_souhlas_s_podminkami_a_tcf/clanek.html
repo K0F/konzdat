@@ -1,189 +1,264 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<title>XIV. 900 SMLUV JEDNÍM KLIKEM // THE OBSERVATOŘ KONZDAT</title>
-<style>
-  @page { size: A4; margin: 12mm; }
-  body {
-    background-color: #ededed;
-    color: #222222;
-    font-family: "Linux Libertine O", "Linux Libertine", "Times New Roman", serif;
-    font-size: 9pt;
-    line-height: 1.35;
-    margin: 0;
-    padding: 15px;
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
-  }
-  .masthead {
-    border-top: 2px solid #222;
-    border-bottom: 2px solid #222;
-    padding: 6px 0;
-    margin-bottom: 12px;
-    text-align: center;
-    font-family: "IBM Plex Mono", monospace;
-  }
-  .masthead h2 { margin: 0 0 4px 0; font-size: 10pt; letter-spacing: 1px; }
-  .masthead h1 { margin: 0 0 4px 0; font-size: 13.5pt; text-transform: uppercase; }
-  .masthead .sub { font-size: 8pt; font-weight: bold; margin-bottom: 4px; }
-  .masthead .meta { border-top: 1px solid #222; padding-top: 3px; font-size: 7.5pt; }
-  .content {
-    column-count: 2;
-    column-gap: 16px;
-    column-rule: 0.5pt solid #222;
-  }
-  h3 {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 8.5pt;
-    text-transform: uppercase;
-    border-bottom: 1px dashed #444;
-    padding-bottom: 2px;
-    margin-top: 10px;
-    margin-bottom: 4px;
-    break-after: avoid;
-  }
-  h4 {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 8pt;
-    margin-top: 6px;
-    margin-bottom: 2px;
-  }
-  p { margin: 0 0 6px 0; text-indent: 10pt; }
-  p.noindent { text-indent: 0; }
-  ul { margin: 0 0 6px 12px; padding: 0; }
-  li { margin-bottom: 3px; }
-  pre {
-    background: #dfdfdf;
-    border: 1px solid #aaa;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 7.2pt;
-    padding: 4px 6px;
-    margin: 6px 0;
-    white-space: pre-wrap;
-    line-height: 1.2;
-  }
-  blockquote {
-    border-left: 2px solid #222;
-    margin: 6px 0 6px 12px;
-    padding-left: 8px;
-    font-style: italic;
-    color: #333;
-  }
-  .sign {
-    text-align: right;
-    font-family: "IBM Plex Mono", monospace;
-    font-weight: bold;
-    margin-top: 12px;
-    font-size: 9pt;
-  }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XIV. 900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
+        }
+    </style>
 </head>
 <body>
-
-<div class="masthead">
-  <h2>THE OBSERVATOŘ KONZDAT // KRITICKÁ ANALÝZA DOHLEDU XIV</h2>
-  <h1>900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM</h1>
-  <div class="sub">Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se chystá.</div>
-  <div class="meta">DATUM: 07. LISTOPADU 2026 | DOHLEDOVÝ KAPITALISMUS, IAB TCF &amp; PRÁVO | ANTI-COPYRIGHT CC0 1.0</div>
-</div>
-
-<div class="content">
-
-<h3>I. Ranní optický klam: Zelené tlačítko</h3>
-<p class="noindent">Stojíte v ranní sychravé mlze na tramvajové zastávce na Seifertově ulici. V jedné ruce držíte horký plecháček s kávou, druhou rukou v kapse vytáhnete telefon, abyste se podívali, kdy jede devítka, nebo si přečetli stručnou ranní zprávu.</p>
-
-<p>Než se vám však načte jediná věta, displej ztmavne a přes celou obrazovku se rozlije obrovské vyskakovací okno: <em>„Vážíme si vašeho soukromí. My a naši partneři používáme cookies a další technologie k personalizaci obsahu a analýze provozu.“</em></p>
-
-<p>V dolní části okna svítí velké, oblé, uklidňující a přátelsky <strong>zelené tlačítko</strong>: <strong>„Rozumím a přijímám vše“</strong> (případně <em>„Povolit vše“</em> či <em>„Souhlasím“</em>). Hned vedle něj — nebo ještě lépe schovaný kdesi v rohu jako nenápadný, šedý, podtržený odkaz s velikostí písma 8 bodů — se krčí text: <em>„Nastavení partnerů a oprávněný zájem“</em>.</p>
-
-<p>Spěcháte. Tramvaj už drnčí na kolejích z kopce od Olšan. Prst automaticky klepne na zelené tlačítko. Zabere to přesně dvě desetiny sekundy. Načte se článek. Máte pocit, že jste právě udělali banální věc: povolili jste webu uložit si malé textové razítko do mezipaměti.</p>
-
-<p>Ve skutečnosti jste však během těch dvou desetin sekundy <strong>právně podepsali a ratifikovali mnohostrannou syndikovanou smlouvu o sdílení dat s 900 nezávislými korporacemi, datovými brokery a sledovacími agenturami po celém světě</strong>.</p>
-
-<h3>II. Anatomie neviditelného trhu: Co je to TC String?</h3>
-<p class="noindent">Jak je technicky možné uzavřít stovky smluv jedním kliknutím? Za tímto mechanismem nestojí jednotliví programátoři webových stránek, ale největší mezinárodní kartel digitální reklamy na světě: <strong>IAB Europe</strong> (Interactive Advertising Bureau).</p>
-
-<p>Když v roce 2018 vstoupilo v platnost evropské nařízení GDPR, reklamní průmysl propadl panice. Základní axiom GDPR totiž zní: <em>„Osobní údaje lze zpracovávat pouze na základě svobodného, konkrétního, informovaného a jednoznačného souhlasu.“</em> Kdyby se lidé museli u každého reklamního brokeru zvlášť rozhodnout, 99 % lidí by řeklo ne — a stomiliardový byznys sledovacího kapitalismu by přes noc zkolaboval.</p>
-
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XIV</p>
+        <h1>900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU</h1>
+        <p class="subtitle">Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art14_tcf_900_vendoru.png" alt="900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU">
+            <figcaption>Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.</figcaption>
+        </figure>
+        <div class="article-body">
+            <h4>I. RANNÍ OPTICKÝ KLAM: ZELENÉ TLAČÍTKO</h4>
+<p>Stojíte v&nbsp;ranní sychravé mlze na tramvajové zastávce na Seifertově ulici. V&nbsp;jedné ruce držíte horký plecháček s&nbsp;kávou, druhou rukou v&nbsp;kapse vytáhnete telefon, abyste se podívali, kdy jede tramvaj, nebo si přečetli zprávu.</p>
+<p>Než se vám však načte jediná věta, displej ztmavne a&nbsp;přes celou obrazovku se rozlije obrovské vyskakovací okno:</p>
+<blockquote>„Vážíme si vašeho soukromí. My a&nbsp;naši partneři používáme cookies a&nbsp;další technologie k&nbsp;personalizaci obsahu a&nbsp;analýze provozu.“</blockquote>
+<p>V&nbsp;dolní části okna svítí velké, oblé, uklidňující a&nbsp;přátelsky <strong>zelené tlačítko</strong>: <strong>„Rozumím a&nbsp;přijímám vše“</strong>. Hned vedle něj — nebo ještě lépe schovaný kdesi v&nbsp;rohu jako nevýrazný šedý text — se krčí odkaz: <em>„Nastavení partnerů a&nbsp;oprávněný zájem“</em>.</p>
+<p>Spěcháte. Tramvaj už drnčí na kolejích. Prst automaticky klepne na zelené tlačítko. Zabere to přesně dvě desetiny sekundy. Načte se článek. Máte pocit, že jste povolili webu uložit malé textové razítko.</p>
+<p>Ve skutečnosti jste však během těch dvou desetin sekundy <strong>právně podepsali mnohostrannou syndikovanou smlouvu o&nbsp;sdílení dat s&nbsp;900 nezávislými korporacemi, datovými brokery a&nbsp;sledovacími agenturami po celém světě</strong>.</p>
+<h4>II. ANATOMIE NEVIDITELNÉHO TRHU: TC STRING</h4>
+<p>Jak je technicky možné uzavřít stovky smluv jedním kliknutím? Za tímto mechanismem nestojí jednotliví programátoři webu, ale největší mezinárodní kartel digitální reklamy: <strong>IAB Europe</strong> (Interactive Advertising Bureau).</p>
+<p>Když v&nbsp;roce 2018 vstoupilo v&nbsp;platnost nařízení GDPR, reklamní průmysl propadl panice. Základní axiom GDPR totiž zní: <em>„Osobní údaje lze zpracovávat pouze na základě svobodného, konkrétního, informovaného a&nbsp;jednoznačného souhlasu.“</em> Kdyby se lidé museli u&nbsp;každého reklamního brokeru zvlášť rozhodnout, 99 % lidí by řeklo ne — a&nbsp;stomiliardový byznys sledovacího kapitalismu by zkolaboval.</p>
 <p>Proto IAB Europe vymyslelo systém jménem <strong>TCF (Transparency and Consent Framework)</strong>:</p>
-
-<pre>[UŽIVATEL: 1 KLIK NA "SOUHLASÍM"]
-      │
-      ▼
-[CMP: Consent Management Platform]
-      │ Generuje binární řetězec:
-      ▼
-[TC STRING: "CPz8...AAAEAA.YAAAAAAAA"]
-      │
-┌─────┴─────────────────────┐
-▼                           ▼
-[Real-Time Bidding (RTB)]   [900+ PARTNERŮ / VENDORS]
-- Okamžitá aukce impresí    - Criteo, LiveRamp, PubMatic
-- IP adresa + GPS lokace    - The Trade Desk, Outbrain
-- Device Fingerprint        - Google, Amazon, Oracle</pre>
-
-<p><strong>1. Consent Management Platform (CMP):</strong> Ta zdánlivě nevinná lišta na webu není součástí redakčního systému. Je to software pronajatý od specializovaných platforem (Didomi, OneTrust, Cookiebot atd.).</p>
-
-<p><strong>2. TC String (kryptografická digitální známka):</strong> Jakmile klepnete na zelené tlačítko, CMP vygeneruje binární, base64 kódovaný řetězec znaků (např. <code>CPz8...AAAEAA.YAAAAAAAA</code>). Tento řetězec je váš digitální ortel. Obsahuje detailní soupis toho, kterému z 900 registrovaných „partnerů“ dáváte plný bianco šek na čtení vašeho zařízení.</p>
-
-<p><strong>3. Vysílání do éteru (Real-Time Bidding):</strong> Tento TC String je v milisekundách odeslán do celosvětové aukční sítě RTB. Než vám prohlížeč vykreslí první titulek, proběhne blesková aukce: vaše IP adresa, přesný typ vašeho telefonu, rozlišení displeje, poloha a nákupní historie jsou odvysílány stovkám firem, které v mikrosekundách přihazují haléře za právo zobrazit vám reklamu.</p>
-
-<p>Mezi těmito 900 „partnery“ nejsou jen známé firmy jako Google či Meta. Jsou tam obskurní globální konglomeráty: Criteo, LiveRamp, PubMatic, The Trade Desk, Outbrain, Taboola a desítky neprůhledných datových brokerů, jejichž jediným smyslem existence je nakupovat fragmenty vašeho digitálního života a spojovat je do jednoho obřího behaviorálního profilu.</p>
-
-<h3>III. Kognitivní past: Únava ze souhlasu a Dark Patterns</h3>
-<p class="noindent">Jak je možné, že lidé takové šílenství dobrovolně potvrzují? Odpovědí je záměrně vyvolaná psychologická patologie zvaná <strong>Consent Fatigue (únava ze souhlasu)</strong> a systematické nasazení <strong>Dark Patterns (klamavých uživatelských rozhraní)</strong>:</p>
-
 <ul>
-<li><strong>Barevná asymetrie:</strong> Tlačítko pro schválení je velké, zářivě zelené nebo modré, ergonomicky umístěné přímo pod palec. Tlačítko pro odmítnutí buď zcela chybí, nebo je maskováno jako nevýrazný text splývající s pozadím.</li>
-<li><strong>Asymetrie námahy (Friction Asymmetry):</strong> K souhlasu se vším vám stačí <strong>1 kliknutí</strong> (0.2 sekundy). K odmítnutí musíte kliknout na <em>Nastavení</em>, otevře se seznam 900 přepínačů, a pokud chcete odejít bez sledování, musíte buď 900&times; ručně kliknout na přepínač, nebo složitě pátrat po skrytém odkazu <em>„Odmítnout vše“</em>.</li>
-<li><strong>Podvod jménem „Oprávněný zájem“ (Legitimate Interest):</strong> Nejdrzejší trik reklamních korporací. I když jste v minulosti klikli na <em>Odmítnout</em>, reklamní systémy zavedly druhou záložku. Tam tvrdí, že sledovat vás za účelem profilování je jejich <em>„oprávněným zájmem“</em>, který platí automaticky, pokud proti němu nevznesete aktivní námitku u každého jednotlivého brokera zvlášť.</li>
+<li><strong>CMP (Consent Management Platform):</strong> Lišta na webu je software pronajatý od platforem jako Didomi, OneTrust či Cookiebot.</li>
+<li><strong>TC String (kryptografická digitální známka):</strong> CMP vygeneruje binární, base64 kódovaný řetězec znaků (např. <code>CPz8...AAAEAA.YAAAAAAAA</code>). Tento řetězec obsahuje soupis toho, kterému z&nbsp;900 partnerů dáváte bianco šek na čtení zařízení.</li>
+<li><strong>Real-Time Bidding (RTB):</strong> TC String je v&nbsp;milisekundách odeslán do celosvětové aukční sítě RTB. Než prohlížeč vykreslí první titulek, proběhne blesková aukce: IP adresa, typ telefonu, rozlišení, GPS a&nbsp;historie jsou odvysílány stovkám firem přihazujícím haléře.</li>
 </ul>
-
-<p>Člověk stojící na zastávce v dešti nemá čas studovat 80 stránek právního žargonu a 900 přepínačů. Klikne na zelenou. Reklamní lobby pak před soudy vítězoslavně mává statistikami: <em>„Podívejte se, 85 % uživatelů nám dává dobrovolný a nadšený souhlas!“</em></p>
-
-<h3>IV. Zásah Soudního dvora EU: TCF označeno za nezákonné</h3>
-<p class="noindent">Tento gigantický podvod na půl miliardy Evropanů však narazil na tvrdý odpor nezávislých aktivistů (především organizace NOYB Maxe Schremse) a evropských regulátorů.</p>
-
-<p>Dne <strong>7. března 2024 vynesl Soudní dvůr Evropské unie (CJEU, věc C-604/22)</strong> přelomový rozsudek, který rozbil obranu reklamního průmyslu na prach:</p>
-
-<p><strong>1. TC String je osobní údaj:</strong> Soud rozhodl, že kódovaný řetězec zachycující preference uživatele je ve spojení s IP adresou plnohodnotným osobním údajem chráněným GDPR.</p>
-
-<p><strong>2. IAB Europe je společný správce (Joint Controller):</strong> IAB léta alibisticky tvrdila, že je jen „technickým tvůrcem standardu“ a s konkrétními daty nemá nic společného. Soud smetl tuto lež ze stolu: protože IAB nastavuje pravidla celého systému, nese plnou právní odpovědnost za nezákonné zpracování dat společně se všemi 900 vendory.</p>
-
-<p><strong>3. Fikce souhlasu padá:</strong> Z rozsudku jednoznačně vyplývá, že souhlas vynucený nepřehlednou spletí stovek firem a temnými vzorci <strong>není a nikdy nebyl platným souhlasem podle evropského práva</strong>.</p>
-
-<p>Nový <strong>Zákon o digitálních službách (Digital Services Act – DSA, čl. 25)</strong> navíc od roku 2024 přímo a výslovně zakazuje klamavá rozhraní (Dark Patterns). Tlačítko pro odmítnutí musí mít stejnou velikost, barvu a viditelnost jako tlačítko pro přijetí.</p>
-
-<h3>V. Proč to stále straší a co se chystá dál?</h3>
-<p class="noindent">Důvodem je tzv. <strong>Compliance Lag</strong> a kolosální setrvačnost kapitálu:</p>
-
-<p><strong>Pomalost vymáhání:</strong> Národní úřady (včetně českého ÚOOÚ) jsou personálně poddimenzované a velké mediální domy hrají o čas. Každý měsíc, kdy lišta funguje postaru, znamená miliony korun z programatické reklamy.</p>
-
-<p><strong>Nová finta: „Pay or Okay“:</strong> Když vydavatelé vidí, že lišty ztrácejí legální půdu pod nohama, přešli k vydírání: <em>„Buď nám zaplatíte 79 Kč měsíčně, nebo musíte kliknout na Souhlasím s předáním dat našim partnerům.“</em> Evropský sbor pro ochranu osobních údajů (EDPB) však v dubnu 2024 vydal stanovisko, že u dominantních platforem a velkých médií je i tento model v rozporu s GDPR.</p>
-
-<h4>Co se neúprosně chystá v letech 2026–2027?</h4>
-<p><strong>1. Zákonná povinnost respektovat signály prohlížeče (GPC):</strong> Konec klikání na lišty. Připravuje se evropské ukotvení standardu <strong>Global Privacy Control</strong>. Pokud máte v prohlížeči nebo operačním systému nastaveno <em>„Nesledovat“</em>, web nesmí žádné okno vůbec zobrazit a musí vás automaticky považovat za odmítnuté.</p>
-
-<p><strong>2. Konec cookies třetích stran a pád RTB:</strong> Architektura volného vysílání osobních údajů do aukčních systémů čelí likvidačním žalobám. Reklamní trh bude donucen vrátit se ke <strong>kontextové reklamě</strong> (když čtete o autech, zobrazí se reklama na pneumatiky, aniž by kdokoli musel vědět, kde jste spali a kolik máte na účtu).</p>
-
-<h3>VI. Obyčejná lidská sebeobrana na vlastním železe</h3>
-<p class="noindent">Zatímco se právníci v Bruselu přetahují o odstavce, my v naší dílně nečekáme na to, až korporace dostanou rozum. Proti 900 smlouvám jedním klikem existuje jediná spolehlivá obrana: <strong>technická suverenita na vlastním hardwaru</strong>:</p>
-
+<p>Mezi těmito 900 partnery jsou Criteo, LiveRamp, PubMatic, The Trade Desk, Outbrain, Google, Amazon a&nbsp;desítky neprůhledných datových brokerů.</p>
+<h4>III. KOGNITIVNÍ PAST: ÚNAVA A&nbsp;DARK PATTERNS</h4>
+<p>Jak je možné, že lidé takové šílenství potvrzují? Odpovědí je vyvolaná psychologická patologie zvaná <strong>Consent Fatigue (únava ze souhlasu)</strong> a&nbsp;nasazení <strong>Dark Patterns (klamavých rozhraní)</strong>:</p>
 <ul>
-<li><strong>Lokální DNS sinkhole (Pi-hole / AdGuard Home na uzlu <code>boxC</code>):</strong> Žádný požadavek na sledovací domény z TCF seznamu se z našich počítačů ani telefonů nedostane ven na internet. Domény brokerů končí v černé díře na IP adrese <code>0.0.0.0</code>.</li>
-<li><strong>uBlock Origin:</strong> Žádný kód CMP platformy se v našich prohlížečích nespustí.</li>
-<li><strong>Návrat k malému webu (Small-Web):</strong> Skutečné informace nepotřebují sledovací aparát. Týdeník Samizdat, Gopher, Gemini, čisté statické HTML bez jediného cizího skriptu.</li>
+<li><strong>Barevná asymetrie:</strong> Tlačítko pro schválení je velké, zářivě zelené pod palec. Tlačítko pro odmítnutí chybí nebo je maskováno jako šedý text.</li>
+<li><strong>Asymetrie námahy (Friction):</strong> K&nbsp;souhlasu stačí <strong>1 kliknutí</strong> (0.2 s). K&nbsp;odmítnutí musíte otevřít Nastavení a&nbsp;900× ručně kliknout na přepínač, nebo pátrat po skrytém odkazu.</li>
+<li><strong>Podvod jménem „Oprávněný zájem“:</strong> Reklamní systémy tvrdí, že sledovat vás za účelem profilování je jejich „oprávněným zájmem“, který platí automaticky, pokud proti němu nevznesete aktivní námitku u&nbsp;každého zvlášť.</li>
 </ul>
-
-<p>Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si: v té malé zelené ploše je zabalen digitální biřic, který vás chce prodat devíti stovkám překupníků. Neklikejte. Odmítněte, zablokujte — anebo ten web prostě zavřete. Svět za oknem, ranní mlha nad městem a horká káva v plecháčku mají mnohem větší hodnotu než jejich aukční algoritmy.</p>
-
-
-
-</div>
-
-
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:16px;">--τέχνη &amp; kof</p>
+<p>Člověk v&nbsp;dešti nemá čas studovat 80 stránek textu. Klikne na zelenou. Reklamní lobby pak před soudy mává statistikami: <em>„85 % uživatelů nám dává nadšený souhlas!“</em></p>
+<h4>IV. ZÁSAH SOUDNÍHO DVORA EU (BŘEZEN 2024)</h4>
+<p>Tento podvod však narazil na odpor nezávislých aktivistů (NOYB Maxe Schremse) a&nbsp;evropských regulátorů.</p>
+<p>Dne <strong>7. března 2024 vynesl Soudní dvůr EU (CJEU, věc C-604/22)</strong> přelomový rozsudek:</p>
+<ul>
+<li><strong>TC String je osobní údaj:</strong> Kódovaný řetězec zachycující preference je ve spojení s&nbsp;IP adresou plnohodnotným osobním údajem chráněným GDPR.</li>
+<li><strong>IAB Europe je společný správce (Joint Controller):</strong> IAB léta tvrdila, že je jen tvůrcem standardu. Soud to smetl: IAB nese plnou právní odpovědnost za nezákonné zpracování dat společně se všemi 900 vendory.</li>
+<li><strong>Fikce souhlasu padá:</strong> Souhlas vynucený nepřehlednou spletí stovek firem a&nbsp;temnými vzorci <strong>není a&nbsp;nikdy nebyl platným souhlasem podle práva</strong>.</li>
+</ul>
+<p>Zákon o&nbsp;digitálních službách (<strong>DSA, čl. 25</strong>) od roku 2024 navíc přímo zakazuje klamavá rozhraní. Tlačítko pro odmítnutí musí mít stejnou velikost a&nbsp;barvu jako tlačítko pro přijetí.</p>
+<h4>V. PROČ TO STÁLE STRAŠÍ A&nbsp;CO SE CHYSTÁ?</h4>
+<p>Důvodem je tzv. <strong>Compliance Lag</strong> a&nbsp;setrvačnost kapitálu:</p>
+<ul>
+<li><strong>Pomalost vymáhání:</strong> Národní úřady (včetně ÚOOÚ) jsou personálně poddimenzované a&nbsp;velká média hrají o&nbsp;čas.</li>
+<li><strong>Vyděračská finta „Pay or Okay“:</strong> Vydavatelé přešli k&nbsp;nátlaku: <em>„Buď zaplatíte 79 Kč měsíčně, nebo musíte souhlasit s&nbsp;předáním dat našim partnerům.“</em> EDPB však v&nbsp;dubnu 2024 vydal stanovisko, že u&nbsp;velkých platforem a&nbsp;médií je i&nbsp;tento model v&nbsp;rozporu s&nbsp;GDPR.</li>
+</ul>
+<h4>Co se neúprosně chystá v&nbsp;letech 2026–2027?</h4>
+<ul>
+<li><strong>Povinnost respektovat signály prohlížeče (GPC):</strong> Připravuje se evropské ukotvení standardu <em>Global Privacy Control</em>. Pokud máte v&nbsp;prohlížeči nastaveno „Nesledovat“, web nesmí žádné okno vůbec zobrazit a&nbsp;musí vás automaticky považovat za odmítnuté.</li>
+<li><strong>Pád sledovacího RTB:</strong> Reklamní trh bude donucen vrátit se ke <strong>kontextové reklamě</strong> (čtete o&nbsp;autech, vidíte reklamu na pneumatiky bez sledování identity).</li>
+</ul>
+<h4>VI. LIDSKÁ SEBEOBRANA NA VLASTNÍM ŽELEZE</h4>
+<p>Zatímco se právníci v&nbsp;Bruselu přetahují o&nbsp;odstavce, my v&nbsp;naší dílně nečekáme:</p>
+<ul>
+<li><strong>Lokální DNS sinkhole (Pi-hole / AdGuard na uzlu <code>boxC</code>):</strong> Žádný požadavek na sledovací domény z&nbsp;TCF seznamu se z&nbsp;našich počítačů nedostane ven. Domény končí v&nbsp;černé díře <code>0.0.0.0</code>.</li>
+<li><strong>uBlock Origin:</strong> Žádný kód CMP platformy se v&nbsp;prohlížeči nespustí.</li>
+<li><strong>Návrat k&nbsp;malému webu (Small-Web):</strong> Čisté statické HTML bez cizích skriptů.</li>
+</ul>
+<p>Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si: v&nbsp;té malé zelené ploše je zabalen digitální biřic, který vás chce prodat devíti stovkám překupníků. Neklikejte. Odmítněte, zablokujte — anebo ten komerční web prostě zavřete.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
 </body>
 </html>

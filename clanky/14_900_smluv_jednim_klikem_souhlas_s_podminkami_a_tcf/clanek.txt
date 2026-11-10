@@ -1,130 +1,81 @@
 ==============================================================================
-THE OBSERVATOŘ KONZDAT // KRITICKÁ ANALÝZA DOHLEDU XIV
-900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM
-Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to 
-vůbec právně a technicky možné, co na to evropská ochrana a co se chystá.
-Datum: 07. listopadu 2026 | Sazba: 78 sloupců | Anti-copyright CC0
+  THE OBSERVATOŘ KONZDAT // TRAKTÁT XIV
+  900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU
+  Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá
 ==============================================================================
 
-I. RANNÍ OPTICKÝ KLAM: ZELENÉ TLAČÍTKO NA ROHU ULICE
-Stojíte v ranní sychravé mlze na tramvajové zastávce na Seifertově ulici. 
-V jedné ruce držíte horký plecháček s kávou, druhou rukou v kapse vytáhnete 
-telefon, abyste se podívali, kdy jede devítka, nebo si přečetli zprávu.
+[Vyobrazení: Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.]
 
-Než se vám však načte jediná věta, displej ztmavne a přes celou obrazovku 
-se rozlije obrovské vyskakovací okno:
-"Vážíme si vašeho soukromí. My a naši partneři používáme cookies a další 
-technologie k personalizaci obsahu a analýze provozu."
+--- I. RANNÍ OPTICKÝ KLAM: ZELENÉ TLAČÍTKO ---
 
-V dolní části okna svítí velké, oblé, uklidňující a přátelsky zelené tlačítko: 
-"Rozumím a přijímám vše" (případně "Povolit vše" či "Souhlasím"). Hned vedle 
-něj -- nebo ještě lépe schovaný kdesi v rohu jako nevýrazný šedý text -- se 
-krčí odkaz: "Nastavení partnerů a oprávněný zájem".
+Stojíte v ranní sychravé mlze na tramvajové zastávce na Seifertově ulici. V jedné ruce držíte horký plecháček s kávou, druhou rukou v kapse vytáhnete telefon, abyste se podívali, kdy jede tramvaj, nebo si přečetli zprávu.
 
-Spěcháte. Tramvaj už drnčí na kolejích z kopce od Olšan. Prst automaticky 
-klepne na zelené tlačítko. Zabere to přesně dvě desetiny sekundy. Načte se 
-článek. Máte pocit, že jste povolili webu uložit malé textové razítko.
+Než se vám však načte jediná věta, displej ztmavne a přes celou obrazovku se rozlije obrovské vyskakovací okno:
 
-Ve skutečnosti jste však během těch dvou desetin sekundy právně podepsali 
-a ratifikovali mnohostrannou syndikovanou smlouvu o sdílení dat s 900 
-nezávislými korporacemi, datovými brokery a sledovacími agenturami po světě.
+> „Vážíme si vašeho soukromí. My a naši partneři používáme cookies a další technologie k personalizaci obsahu a analýze provozu.“
 
-II. ANATOMIE NEVIDITELNÉHO TRHU: CO JE TO TC STRING A TCF?
-Jak je technicky možné uzavřít stovky smluv jedním kliknutím? Za tímto 
-mechanismem nestojí jednotliví programátoři webových stránek, ale největší 
-mezinárodní kartel digitální reklamy na světě: IAB Europe.
+V dolní části okna svítí velké, oblé, uklidňující a přátelsky zelené tlačítko: „Rozumím a přijímám vše“. Hned vedle něj — nebo ještě lépe schovaný kdesi v rohu jako nevýrazný šedý text — se krčí odkaz: „Nastavení partnerů a oprávněný zájem“.
 
-Když v roce 2018 vstoupilo v platnost nařízení GDPR, reklamní průmysl 
-propadl panice. Základní axiom GDPR totiž zní: "Osobní údaje lze zpracovávat 
-pouze na základě svobodného, konkrétního, informovaného a jednoznačného 
-souhlasu." Kdyby se lidé museli u každého reklamního brokeru zvlášť rozhodnout, 
-99 % lidí by řeklo ne -- a stomiliardový byznys sledovacího kapitalismu 
-by přes noc zkolaboval.
+Spěcháte. Tramvaj už drnčí na kolejích. Prst automaticky klepne na zelené tlačítko. Zabere to přesně dvě desetiny sekundy. Načte se článek. Máte pocit, že jste povolili webu uložit malé textové razítko.
 
-Proto IAB Europe vymyslelo systém jménem TCF (Transparency and Consent 
-Framework):
+Ve skutečnosti jste však během těch dvou desetin sekundy právně podepsali mnohostrannou syndikovanou smlouvu o sdílení dat s 900 nezávislými korporacemi, datovými brokery a sledovacími agenturami po celém světě.
 
-1. Consent Management Platform (CMP): Ta zdánlivě nevinná lišta na webu není 
-   součástí redakčního systému. Je to software pronajatý od specializovaných 
-   platforem (Didomi, OneTrust, Cookiebot atd.).
-2. TC String (kryptografická digitální známka): Jakmile klepnete na zelené 
-   tlačítko, CMP vygeneruje binární, base64 kódovaný řetězec znaků (např. 
-   "CPz8...AAAEAA.YAAAAAAAA"). Tento řetězec obsahuje detailní soupis toho, 
-   kterému z 900 registrovaných partnerů dáváte bianco šek na čtení zařízení.
-3. Vysílání do éteru (Real-Time Bidding): Tento TC String je v milisekundách 
-   odeslán do celosvětové aukční sítě RTB. Než vám prohlížeč vykreslí první 
-   titulek, proběhne blesková aukce: vaše IP adresa, typ telefonu, rozlišení, 
-   poloha a historie jsou odvysílány stovkám firem přihazujícím haléře.
 
-Mezi těmito 900 partnery nejsou jen Google či Meta. Jsou tam obskurní 
-globální konglomeráty: Criteo, LiveRamp, PubMatic, The Trade Desk, Outbrain, 
-Taboola a desítky datových brokerů skládajících váš behaviorální profil.
+--- II. ANATOMIE NEVIDITELNÉHO TRHU: TC STRING ---
 
-III. KOGNITIVNÍ PAST: ÚNAVA ZE SOUHLASU A TEMNÉ VZORCE (DARK PATTERNS)
-Jak je možné, že lidé takové šílenství dobrovolně potvrzují? Odpovědí je 
-záměrně vyvolaná psychologická patologie zvaná Consent Fatigue a nasazení 
-Dark Patterns (klamavých uživatelských rozhraní):
+Jak je technicky možné uzavřít stovky smluv jedním kliknutím? Za tímto mechanismem nestojí jednotliví programátoři webu, ale největší mezinárodní kartel digitální reklamy: IAB Europe (Interactive Advertising Bureau).
 
-- Barevná asymetrie: Tlačítko pro schválení je velké, zářivě zelené nebo modré, 
-  přímo pod palec. Tlačítko pro odmítnutí buď chybí, nebo je maskováno.
-- Asymetrie námahy (Friction Asymmetry): K souhlasu vám stačí 1 kliknutí 
-  (0.2 s). K odmítnutí musíte otevřít Nastavení a 900x ručně kliknout na 
-  přepínač, nebo složitě pátrat po skrytém odkazu "Odmítnout vše".
-- Podvod jménem "Oprávněný zájem" (Legitimate Interest): I když jste v minulosti 
-  klikli na Odmítnout, reklamní systémy zavedly druhou záložku. Tam tvrdí, 
-  že sledovat vás za účelem profilování je jejich oprávněným zájmem, který 
-  platí automaticky, pokud proti němu nevznesete aktivní námitku u každého.
+Když v roce 2018 vstoupilo v platnost nařízení GDPR, reklamní průmysl propadl panice. Základní axiom GDPR totiž zní: „Osobní údaje lze zpracovávat pouze na základě svobodného, konkrétního, informovaného a jednoznačného souhlasu.“ Kdyby se lidé museli u každého reklamního brokeru zvlášť rozhodnout, 99 % lidí by řeklo ne — a stomiliardový byznys sledovacího kapitalismu by zkolaboval.
 
-Člověk na zastávce v dešti nemá čas studovat 80 stránek právního žargonu. 
-Klikne na zelenou. Reklamní lobby pak před soudy mává statistikami: 
-"Podívejte se, 85 % uživatelů nám dává dobrovolný a nadšený souhlas!"
+Proto IAB Europe vymyslelo systém jménem TCF (Transparency and Consent Framework):
+- CMP (Consent Management Platform): Lišta na webu je software pronajatý od platforem jako Didomi, OneTrust či Cookiebot.
+- TC String (kryptografická digitální známka): CMP vygeneruje binární, base64 kódovaný řetězec znaků (např. CPz8...AAAEAA.YAAAAAAAA). Tento řetězec obsahuje soupis toho, kterému z 900 partnerů dáváte bianco šek na čtení zařízení.
+- Real-Time Bidding (RTB): TC String je v milisekundách odeslán do celosvětové aukční sítě RTB. Než prohlížeč vykreslí první titulek, proběhne blesková aukce: IP adresa, typ telefonu, rozlišení, GPS a historie jsou odvysílány stovkám firem přihazujícím haléře.
 
-IV. ZÁSAH SOUDNÍHO DVORA EU: TCF OZNAČENO ZA NEZÁKONNÉ (BŘEZEN 2024)
-Tento podvod však narazil na odpor nezávislých aktivistů (především NOYB 
-Maxe Schremse) a evropských regulátorů.
+Mezi těmito 900 partnery jsou Criteo, LiveRamp, PubMatic, The Trade Desk, Outbrain, Google, Amazon a desítky neprůhledných datových brokerů.
 
-Dne 7. března 2024 vynesl Soudní dvůr Evropské unie (CJEU, věc C-604/22) 
-přelomový rozsudek, který rozbil obranu reklamního průmyslu na prach:
-1. TC String je osobní údaj: Kódovaný řetězec zachycující preference je 
-   ve spojení s IP adresou plnohodnotným osobním údajem chráněným GDPR.
-2. IAB Europe je společný správce (Joint Controller): IAB léta tvrdila, že 
-   je jen tvůrcem standardu. Soud to smetl: protože IAB nastavuje pravidla 
-   systému, nese plnou právní odpovědnost za nezákonné zpracování dat.
-3. Fikce souhlasu padá: Souhlas vynucený nepřehlednou spletí stovek firem 
-   a temnými vzorci není a nikdy nebyl platným souhlasem podle práva.
 
-Zákon o digitálních službách (Digital Services Act -- DSA, čl. 25) navíc od 
-roku 2024 přímo zakazuje klamavá rozhraní (Dark Patterns). Tlačítko pro 
-odmítnutí musí mít stejnou velikost, barvu a viditelnost jako pro přijetí.
+--- III. KOGNITIVNÍ PAST: ÚNAVA A DARK PATTERNS ---
 
-V. PROČ TO NA ČESKÉM WEBU STÁLE STRAŠÍ A CO SE CHYSTÁ DÁL?
-Důvodem je tzv. Compliance Lag a kolosální setrvačnost kapitálu:
-- Pomalost vymáhání: Národní úřady (včetně ÚOOÚ) jsou personálně poddimenzované 
-  a vydavatelé hrají o čas. Každý měsíc znamená miliony z reklamy.
-- Nová finta: "Pay or Okay": Vydavatelé přešli k ultimátu: "Buď zaplatíte 
-  79 Kč měsíčně, nebo musíte souhlasit s předáním dat našim partnerům." EDPB 
-  však v dubnu 2024 vydal stanovisko, že u dominantních platforem a médií je 
-  i tento model v rozporu s GDPR.
+Jak je možné, že lidé takové šílenství potvrzují? Odpovědí je vyvolaná psychologická patologie zvaná Consent Fatigue (únava ze souhlasu) a nasazení Dark Patterns (klamavých rozhraní):
+- Barevná asymetrie: Tlačítko pro schválení je velké, zářivě zelené pod palec. Tlačítko pro odmítnutí chybí nebo je maskováno jako šedý text.
+- Asymetrie námahy (Friction): K souhlasu stačí 1 kliknutí (0.2 s). K odmítnutí musíte otevřít Nastavení a 900× ručně kliknout na přepínač, nebo pátrat po skrytém odkazu.
+- Podvod jménem „Oprávněný zájem“: Reklamní systémy tvrdí, že sledovat vás za účelem profilování je jejich „oprávněným zájmem“, který platí automaticky, pokud proti němu nevznesete aktivní námitku u každého zvlášť.
 
-Co se neúprosně chystá v letech 2026-2027?
-1. Zákonná povinnost respektovat signály prohlížeče (Global Privacy Control -- 
-   GPC): Pokud máte v prohlížeči nastaveno "Nesledovat", web nesmí žádné okno 
-   zobrazit a musí vás automaticky považovat za odmítnuté.
-2. Konec cookies třetích stran a pád RTB: Reklamní trh bude donucen vrátit se 
-   ke kontextové reklamě (když čtete o autech, vidíte reklamu na pneumatiky, 
-   aniž by kdokoli musel sledovat vaši identitu).
+Člověk v dešti nemá čas studovat 80 stránek textu. Klikne na zelenou. Reklamní lobby pak před soudy mává statistikami: „85 % uživatelů nám dává nadšený souhlas!“
 
-VI. ZÁVĚR: OBYČEJNÁ LIDSKÁ SEBEOBRANA NA VLASTNÍM ŽELEZE
-Proti 900 smlouvám jedním klikem existuje jediná spolehlivá obrana: 
-technická suverenita na vlastním hardwaru:
-- Lokální DNS sinkhole (Pi-hole / AdGuard Home na uzlu boxC): Žádný požadavek 
-  na sledovací domény z TCF seznamu se z našich počítačů nedostane ven.
-- uBlock Origin: Žádný kód CMP platformy se v našich prohlížečích nespustí.
-- Návrat k malému webu (Small-Web) a textovým protokolům: Čisté statické 
-  HTML bez jediného cizího skriptu.
 
-Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si: v té malé 
-zelené ploše je zabalen digitální biřic, který vás chce prodat devíti stovkám 
-překupníků. Neklikejte. Odmítněte, zablokujte -- anebo ten web prostě zavřete.
+--- IV. ZÁSAH SOUDNÍHO DVORA EU (BŘEZEN 2024) ---
+
+Tento podvod však narazil na odpor nezávislých aktivistů (NOYB Maxe Schremse) a evropských regulátorů.
+
+Dne 7. března 2024 vynesl Soudní dvůr EU (CJEU, věc C-604/22) přelomový rozsudek:
+- TC String je osobní údaj: Kódovaný řetězec zachycující preference je ve spojení s IP adresou plnohodnotným osobním údajem chráněným GDPR.
+- IAB Europe je společný správce (Joint Controller): IAB léta tvrdila, že je jen tvůrcem standardu. Soud to smetl: IAB nese plnou právní odpovědnost za nezákonné zpracování dat společně se všemi 900 vendory.
+- Fikce souhlasu padá: Souhlas vynucený nepřehlednou spletí stovek firem a temnými vzorci není a nikdy nebyl platným souhlasem podle práva.
+
+Zákon o digitálních službách (DSA, čl. 25) od roku 2024 navíc přímo zakazuje klamavá rozhraní. Tlačítko pro odmítnutí musí mít stejnou velikost a barvu jako tlačítko pro přijetí.
+
+
+--- V. PROČ TO STÁLE STRAŠÍ A CO SE CHYSTÁ? ---
+
+Důvodem je tzv. Compliance Lag a setrvačnost kapitálu:
+- Pomalost vymáhání: Národní úřady (včetně ÚOOÚ) jsou personálně poddimenzované a velká média hrají o čas.
+- Vyděračská finta „Pay or Okay“: Vydavatelé přešli k nátlaku: „Buď zaplatíte 79 Kč měsíčně, nebo musíte souhlasit s předáním dat našim partnerům.“ EDPB však v dubnu 2024 vydal stanovisko, že u velkých platforem a médií je i tento model v rozporu s GDPR.
+
+
+--- CO SE NEÚPROSNĚ CHYSTÁ V LETECH 2026–2027? ---
+- Povinnost respektovat signály prohlížeče (GPC): Připravuje se evropské ukotvení standardu Global Privacy Control. Pokud máte v prohlížeči nastaveno „Nesledovat“, web nesmí žádné okno vůbec zobrazit a musí vás automaticky považovat za odmítnuté.
+- Pád sledovacího RTB: Reklamní trh bude donucen vrátit se ke kontextové reklamě (čtete o autech, vidíte reklamu na pneumatiky bez sledování identity).
+
+
+--- VI. LIDSKÁ SEBEOBRANA NA VLASTNÍM ŽELEZE ---
+
+Zatímco se právníci v Bruselu přetahují o odstavce, my v naší dílně nečekáme:
+- Lokální DNS sinkhole (Pi-hole / AdGuard na uzlu boxC): Žádný požadavek na sledovací domény z TCF seznamu se z našich počítačů nedostane ven. Domény končí v černé díře 0.0.0.0.
+- uBlock Origin: Žádný kód CMP platformy se v prohlížeči nespustí.
+- Návrat k malému webu (Small-Web): Čisté statické HTML bez cizích skriptů.
+
+Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si: v té malé zelené ploše je zabalen digitální biřic, který vás chce prodat devíti stovkám překupníků. Neklikejte. Odmítněte, zablokujte — anebo ten komerční web prostě zavřete.
 
 --τέχνη & kof

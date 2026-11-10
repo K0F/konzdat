@@ -2,94 +2,68 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>REDAKČNÍ ČLÁNKY // THE OBSERVATOŘ KONZDAT</title>
+    <title>REDAKČNÍ TRAKTÁTY & PEREX // THE OBSERVATOŘ KONZDAT</title>
     <style>
         body {
             background: #e3e3e3;
             color: #222;
             font-family: "IBM Plex Mono", monospace;
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
-            padding: 30px 20px;
+            padding: 28px 20px;
         }
         header {
             border-top: 3px solid #222;
             border-bottom: 2px solid #222;
             padding: 12px 0;
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
-        h1 {
-            font-size: 20pt;
-            margin: 0 0 6px 0;
+        h1 { font-size: 19pt; margin: 0 0 6px 0; }
+        .lead { font-size: 9pt; margin: 0; }
+        .top-nav {
+            background: #d4d4d4;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            margin-bottom: 18px;
+            font-size: 8.5pt;
+            display: flex;
+            justify-content: space-between;
         }
-        .lead {
-            font-size: 9.5pt;
-            margin: 0;
-        }
-        ul.art-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+        .top-nav a { color: #111; font-weight: bold; text-decoration: none; }
+        ul.art-list { list-style: none; padding: 0; margin: 0; }
         li.art-card {
             background: #d8d8d8;
-            border: 1px solid #777;
+            border: 1px solid #666;
             padding: 14px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            box-shadow: 2px 2px 0px #999;
         }
-        .art-header {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-        }
-        .badge {
-            background: #222;
-            color: #eee;
-            font-size: 9pt;
-            font-weight: bold;
-            padding: 2px 6px;
-        }
-        a.art-link {
-            color: #111;
-            font-weight: bold;
-            font-size: 11pt;
-            text-decoration: none;
-        }
-        a.art-link:hover {
-            text-decoration: underline;
-        }
+        .art-header { display: flex; align-items: baseline; gap: 10px; }
+        .badge { font-size: 8.5pt; font-weight: bold; padding: 2px 6px; }
+        a.art-link { color: #111; font-weight: bold; font-size: 10.5pt; text-decoration: none; }
+        a.art-link:hover { text-decoration: underline; }
         p.art-desc {
-            font-family: "Linux Libertine O", serif;
+            font-family: "Linux Libertine O", Georgia, serif;
             font-style: italic;
-            font-size: 11pt;
+            font-size: 10.5pt;
             margin: 6px 0 10px 0;
             color: #333;
         }
-        .formats {
-            display: flex;
-            gap: 8px;
-        }
+        .formats { display: flex; gap: 8px; flex-wrap: wrap; }
         .fmt-btn {
             font-size: 8pt;
-            padding: 3px 6px;
+            padding: 3px 7px;
             text-decoration: none;
             border: 1px solid #444;
             color: #222;
             background: #eee;
         }
-        .fmt-btn.pdf {
-            background: #222;
-            color: #fff;
-            border-color: #000;
-        }
-        .fmt-btn:hover {
-            background: #000;
-            color: #fff;
-        }
+        .fmt-btn.pdf { background: #222; color: #fff; border-color: #000; }
+        .fmt-btn:hover { background: #000; color: #fff; }
         footer {
-            margin-top: 30px;
-            border-top: 1px solid #777;
+            margin-top: 28px;
+            border-top: 2px solid #444;
             padding-top: 10px;
             text-align: center;
             font-size: 8.5pt;
@@ -97,239 +71,259 @@
     </style>
 </head>
 <body>
+    <div class="top-nav">
+        <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W46]</a>
+        <a href="/konzdat/perex/">[Samostatný Perex: /konzdat/perex/]</a>
+    </div>
     <header>
-        <h1>THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNKY</h1>
-        <p class="lead">AUTONOMNÍ DISPATCH | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY</p>
+        <h1>THE OBSERVATOŘ KONZDAT // REDAKČNÍ TRAKTÁTY</h1>
+        <p class="lead">SAMOSTATNÉ ČLÁNKY VYDÁNÍ LOG_26_W46 | SAZBA DO DVOJSLOUPCE S VERTIKÁLOU | 600 DPI</p>
     </header>
     <ul class="art-list">
-    <li class="art-card" style="border: 2px solid #222; background: #e8e8e8;">
-        <div class="art-header">
-            <span class="badge" style="background: #a00; color: #fff;">PEREX</span>
-            <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.html" class="art-link">KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM</a>
-        </div>
-        <p class="art-desc">Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě a čistotě lidského slova</p>
-        <div class="formats">
-            <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-
         
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">I</span>
-            <a href="01_prazdne_znaky_a_steganografie_botu/clanek.html" class="art-link">NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</a>
-        </div>
-        <p class="art-desc">Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti</p>
-        <div class="formats">
-            <a href="01_prazdne_znaky_a_steganografie_botu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="01_prazdne_znaky_a_steganografie_botu/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="01_prazdne_znaky_a_steganografie_botu/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="01_prazdne_znaky_a_steganografie_botu/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">II</span>
-            <a href="02_studentske_revoluce_statni_media/clanek.html" class="art-link">STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY</a>
-        </div>
-        <p class="art-desc">Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů</p>
-        <div class="formats">
-            <a href="02_studentske_revoluce_statni_media/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="02_studentske_revoluce_statni_media/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="02_studentske_revoluce_statni_media/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="02_studentske_revoluce_statni_media/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">III</span>
-            <a href="03_critical_engineering_manifesto_weise7/clanek.html" class="art-link">MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA</a>
-        </div>
-        <p class="art-desc">Kompletní autorizovaný překlad manifestu, mise Weise7 v Neuköllnu, policejní hrozby BKA pro PRISM a nejnovější intervence (2021–2026)</p>
-        <div class="formats">
-            <a href="03_critical_engineering_manifesto_weise7/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="03_critical_engineering_manifesto_weise7/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="03_critical_engineering_manifesto_weise7/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="03_critical_engineering_manifesto_weise7/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">IV</span>
-            <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html" class="art-link">ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY</a>
-        </div>
-        <p class="art-desc">Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka</p>
-        <div class="formats">
-            <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">V</span>
-            <a href="05_pad_burzy_v_nyc_spekulanti/clanek.html" class="art-link">PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</a>
-        </div>
-        <p class="art-desc">Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce</p>
-        <div class="formats">
-            <a href="05_pad_burzy_v_nyc_spekulanti/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="05_pad_burzy_v_nyc_spekulanti/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="05_pad_burzy_v_nyc_spekulanti/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="05_pad_burzy_v_nyc_spekulanti/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">VI</span>
-            <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.html" class="art-link">SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC</a>
-        </div>
-        <p class="art-desc">Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek</p>
-        <div class="formats">
-            <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">VII</span>
-            <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.html" class="art-link">BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA</a>
-        </div>
-        <p class="art-desc">Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“</p>
-        <div class="formats">
-            <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">VIII</span>
-            <a href="08_slevovy_kartel_lidl_albert_penny/clanek.html" class="art-link">SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ</a>
-        </div>
-        <p class="art-desc">Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem</p>
-        <div class="formats">
-            <a href="08_slevovy_kartel_lidl_albert_penny/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="08_slevovy_kartel_lidl_albert_penny/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="08_slevovy_kartel_lidl_albert_penny/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="08_slevovy_kartel_lidl_albert_penny/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">IX</span>
-            <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.html" class="art-link">KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</a>
-        </div>
-        <p class="art-desc">Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</p>
-        <div class="formats">
-            <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">X</span>
-            <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html" class="art-link">CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027</a>
-        </div>
-        <p class="art-desc">Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2</p>
-        <div class="formats">
-            <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">XI</span>
-            <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html" class="art-link">BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU</a>
-        </div>
-        <p class="art-desc">Hybridní anonymní vydírání na Letišti Václava Havla a technická analýza rizik kolapsu přenosové soustavy v metropoli</p>
-        <div class="formats">
-            <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">XII</span>
-            <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.html" class="art-link">SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ</a>
-        </div>
-        <p class="art-desc">Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární FM syntéza v SuperCollideru jako rituál</p>
-        <div class="formats">
-            <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">XIII</span>
-            <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html" class="art-link">ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A ROK 2014</a>
-        </div>
-        <p class="art-desc">O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství</p>
-        <div class="formats">
-            <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">XIV</span>
-            <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html" class="art-link">900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM</a>
-        </div>
-        <p class="art-desc">Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, IAB TCF mechanismus, rozsudek Soudního dvora EU a co se chystá v boji o naše data</p>
-        <div class="formats">
-            <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
-    <li class="art-card">
-        <div class="art-header">
-            <span class="badge">XV</span>
-            <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html" class="art-link">ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU</a>
-        </div>
-        <p class="art-desc">Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13</p>
-        <div class="formats">
-            <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
-            <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html" class="fmt-btn html">HTML</a>
-            <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.md" class="fmt-btn md">Markdown</a>
-            <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.txt" class="fmt-btn txt">ASCII</a>
-        </div>
-    </li>
-    
+        <li class="art-card" style="border: 2px solid #a00; background: #ece4e4;">
+            <div class="art-header">
+                <span class="badge" style="background:#a00; color:#fff;">PEREX</span>
+                <a href="/konzdat/perex/" class="art-link">KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM</a>
+            </div>
+            <p class="art-desc">Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě a čistotě lidského slova</p>
+            <div class="formats">
+                <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <a href="/konzdat/perex/" class="fmt-btn html" style="font-weight:bold; border-color:#a00; color:#a00;">Stálá adresa: /konzdat/perex/</a>
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">I</span>
+                <a href="01_prazdne_znaky_a_steganografie_botu/clanek.html" class="art-link">NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</a>
+            </div>
+            <p class="art-desc">Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti</p>
+            <div class="formats">
+                <a href="01_prazdne_znaky_a_steganografie_botu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="01_prazdne_znaky_a_steganografie_botu/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="01_prazdne_znaky_a_steganografie_botu/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="01_prazdne_znaky_a_steganografie_botu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">II</span>
+                <a href="02_studentske_revoluce_statni_media/clanek.html" class="art-link">STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY</a>
+            </div>
+            <p class="art-desc">Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů</p>
+            <div class="formats">
+                <a href="02_studentske_revoluce_statni_media/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="02_studentske_revoluce_statni_media/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="02_studentske_revoluce_statni_media/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="02_studentske_revoluce_statni_media/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">III</span>
+                <a href="03_critical_engineering_manifesto_weise7/clanek.html" class="art-link">MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA</a>
+            </div>
+            <p class="art-desc">Kompletní autorizovaný překlad manifestu, mise Weise7 v Neuköllnu, policejní hrozby BKA pro PRISM a nejnovější intervence (2021–2026)</p>
+            <div class="formats">
+                <a href="03_critical_engineering_manifesto_weise7/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="03_critical_engineering_manifesto_weise7/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="03_critical_engineering_manifesto_weise7/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="03_critical_engineering_manifesto_weise7/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">IV</span>
+                <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html" class="art-link">ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY</a>
+            </div>
+            <p class="art-desc">Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka</p>
+            <div class="formats">
+                <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">V</span>
+                <a href="05_pad_burzy_v_nyc_spekulanti/clanek.html" class="art-link">PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</a>
+            </div>
+            <p class="art-desc">Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce</p>
+            <div class="formats">
+                <a href="05_pad_burzy_v_nyc_spekulanti/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="05_pad_burzy_v_nyc_spekulanti/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="05_pad_burzy_v_nyc_spekulanti/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="05_pad_burzy_v_nyc_spekulanti/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">VI</span>
+                <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.html" class="art-link">SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC</a>
+            </div>
+            <p class="art-desc">Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek</p>
+            <div class="formats">
+                <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">VII</span>
+                <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.html" class="art-link">BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA</a>
+            </div>
+            <p class="art-desc">Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“</p>
+            <div class="formats">
+                <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">VIII</span>
+                <a href="08_slevovy_kartel_lidl_albert_penny/clanek.html" class="art-link">SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ</a>
+            </div>
+            <p class="art-desc">Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem</p>
+            <div class="formats">
+                <a href="08_slevovy_kartel_lidl_albert_penny/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="08_slevovy_kartel_lidl_albert_penny/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="08_slevovy_kartel_lidl_albert_penny/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="08_slevovy_kartel_lidl_albert_penny/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">IX</span>
+                <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.html" class="art-link">KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</a>
+            </div>
+            <p class="art-desc">Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</p>
+            <div class="formats">
+                <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">X</span>
+                <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html" class="art-link">CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027</a>
+            </div>
+            <p class="art-desc">Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2</p>
+            <div class="formats">
+                <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XI</span>
+                <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html" class="art-link">BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU</a>
+            </div>
+            <p class="art-desc">Hybridní anonymní vydírání na Letišti Václava Havla a technická analýza rizik kolapsu přenosové soustavy v metropoli</p>
+            <div class="formats">
+                <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XII</span>
+                <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.html" class="art-link">SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA</a>
+            </div>
+            <p class="art-desc">Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál</p>
+            <div class="formats">
+                <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XIII</span>
+                <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html" class="art-link">ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014</a>
+            </div>
+            <p class="art-desc">O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství</p>
+            <div class="formats">
+                <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XIV</span>
+                <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html" class="art-link">900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU</a>
+            </div>
+            <p class="art-desc">Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá</p>
+            <div class="formats">
+                <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
+        <li class="art-card" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XV</span>
+                <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html" class="art-link">ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU</a>
+            </div>
+            <p class="art-desc">Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13</p>
+            <div class="formats">
+                <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
+            </div>
+        </li>
+        
     </ul>
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // BOXC & T520 FLEET NODE
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
 </body>
 </html>

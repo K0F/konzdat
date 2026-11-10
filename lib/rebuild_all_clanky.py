@@ -1,0 +1,902 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Cleanly rebuilds all 16 standalone articles (00_perex + 01..15) in /home/kof/src/konzdat/clanky/:
+- Assigns bespoke, content-accurate 1-bit technical illustrations (../../assets/...)
+- Strips all leaked LaTeX tags from clanek.md, clanek.html, and clanek.txt
+- Converts Markdown and LaTeX formatting into proper HTML tags in clanek.html
+- Improves 2-column typesetting with a central vertical dividing line
+- Recompiles clanek.pdf via XeLaTeX
+"""
+
+import os
+import re
+import glob
+import subprocess
+import html as html_mod
+
+KONZDAT_ROOT = "/home/kof/src/konzdat"
+CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
+
+ARTICLE_META = {
+    "00_sedmidenni_kronika_flotily_a_metabolismus_casu": {
+        "num": "PEREX",
+        "title": "KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM",
+        "subtitle": "Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě a čistotě lidského slova",
+        "ill": "assets/plate_07_fleet_blueprint.png",
+        "caption": "Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí a přímou telemetrií bez korporátního cloudu."
+    },
+    "01_prazdne_znaky_a_steganografie_botu": {
+        "num": "I",
+        "title": "NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG",
+        "subtitle": "Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti",
+        "ill": "assets/art01_unicode_stego.png",
+        "caption": "Obr. 1: Anatomie neviditelného spektra Unicode (ZWSP U+200B, ZWNJ U+200C, BOM U+FEFF) a kolize v lexikálním analyzátoru."
+    },
+    "02_studentske_revoluce_statni_media": {
+        "num": "II",
+        "title": "STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY",
+        "subtitle": "Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů",
+        "ill": "assets/art02_kavci_hory_vysilac.png",
+        "caption": "Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026)."
+    },
+    "03_critical_engineering_manifesto_weise7": {
+        "num": "III",
+        "title": "MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA",
+        "subtitle": "Kompletní autorizovaný překlad manifestu, mise Weise7 v Neuköllnu, policejní hrozby BKA pro PRISM a nejnovější intervence (2021–2026)",
+        "ill": "assets/ce_logo_mono.png",
+        "caption": "Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin)."
+    },
+    "04_zprava_z_eldaru_klokanek_nebezpecna_kniha": {
+        "num": "IV",
+        "title": "ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY",
+        "subtitle": "Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka",
+        "ill": "assets/art04_eldar_nebezpecna_kniha.png",
+        "caption": "Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – jedenáctý rok příprav Nebezpečné knihy na serveru Eldar.cz."
+    },
+    "05_pad_burzy_v_nyc_spekulanti": {
+        "num": "V",
+        "title": "PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“",
+        "subtitle": "Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce",
+        "ill": "assets/art05_nyse_crash_vs_grid.png",
+        "caption": "Obr. 5: Kaskádový pád indexů S&P 500 a NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a pekařské pece."
+    },
+    "06_kuriozity_tydne_vyskov_zlodeji": {
+        "num": "VI",
+        "title": "SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC",
+        "subtitle": "Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek",
+        "ill": "assets/art06_vyskov_prechod.png",
+        "caption": "Obr. 6: Noční přechod pro chodce ve Vyškově – slušní lupiči děkující neoznačené policejní hlídce za přednost."
+    },
+    "07_bob_dylan_u_papeze_bologna_1997": {
+        "num": "VII",
+        "title": "BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA",
+        "subtitle": "Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“",
+        "ill": "assets/art07_dylan_bologna_1997.png",
+        "caption": "Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997)."
+    },
+    "08_slevovy_kartel_lidl_albert_penny": {
+        "num": "VIII",
+        "title": "SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ",
+        "subtitle": "Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem",
+        "ill": "assets/art08_slevovy_kartel_cyklus.png",
+        "caption": "Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací."
+    },
+    "09_kucharka_v_pascalu_heroutova_kamila": {
+        "num": "IX",
+        "title": "KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY",
+        "subtitle": "Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu",
+        "ill": "assets/plate_kucharka_kamila.png",
+        "caption": "Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové."
+    },
+    "10_ceny_benzinu_rocni_graf_predikce_2027": {
+        "num": "X",
+        "title": "CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027",
+        "subtitle": "Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2",
+        "ill": "assets/art10_benzin_krivka_2027.png",
+        "caption": "Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027."
+    },
+    "11_bombove_hrozby_ruzyne_a_prazsky_blackout": {
+        "num": "XI",
+        "title": "BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU",
+        "subtitle": "Hybridní anonymní vydírání na Letišti Václava Havla a technická analýza rizik kolapsu přenosové soustavy v metropoli",
+        "ill": "assets/art11_prazsky_blackout_uzly.png",
+        "caption": "Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a 120minutová kaskáda pražského blackoutu."
+    },
+    "12_sonifikace_po_ranu_probouzeni_site": {
+        "num": "XII",
+        "title": "SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA",
+        "subtitle": "Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál",
+        "ill": "assets/art12_sonifikace_50hz_rano.png",
+        "caption": "Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru."
+    },
+    "13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014": {
+        "num": "XIII",
+        "title": "ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014",
+        "subtitle": "O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství",
+        "ill": "assets/art13_markov_speech_2014.png",
+        "caption": "Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází."
+    },
+    "14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf": {
+        "num": "XIV",
+        "title": "900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU",
+        "subtitle": "Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá",
+        "ill": "assets/art14_tcf_900_vendoru.png",
+        "caption": "Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB."
+    },
+    "15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu": {
+        "num": "XV",
+        "title": "ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU",
+        "subtitle": "Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13",
+        "ill": "assets/art15_wanttocry_dmz_forensics.png",
+        "caption": "Obr. 15: Anatomie útoku EternalBlue (port 445/SMBv1), částečné šifrování 4096B hlavičky a forenzní záchrana dat přes Debian 13 Live."
+    }
+}
+
+
+def replace_latex_macro(text, macro, open_rep, close_rep):
+    r"""Safely replaces \macro{...} with open_rep...close_rep handling nested braces."""
+    pattern = "\\" + macro + "{"
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        idx = text.find(pattern, i)
+        if idx == -1:
+            out.append(text[i:])
+            break
+        out.append(text[i:idx])
+        start_brace = idx + len(pattern) - 1
+        depth = 0
+        j = start_brace
+        while j < n:
+            if text[j] == '{' and (j == 0 or text[j-1] != '\\'):
+                depth += 1
+            elif text[j] == '}' and (j == 0 or text[j-1] != '\\'):
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        if j < n and depth == 0:
+            inner = text[start_brace+1:j]
+            out.append(open_rep + inner + close_rep)
+            i = j + 1
+        else:
+            out.append(text[idx:start_brace+1])
+            i = start_brace + 1
+    return "".join(out)
+
+
+def latex_body_to_markdown(tex_body):
+    """Converts clean LaTeX article body to clean Markdown without any leaked LaTeX tags."""
+    s = tex_body
+    # Remove initial \begin{center}...\includegraphics...\end{center}
+    s = re.sub(r"\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\}\s*\\end\{center\}\s*(?:\\vspace\{.*?\})?", "", s, count=1, flags=re.DOTALL)
+    # Remove trailing flushright / signature
+    s = re.sub(r"\\begin\{flushright\}.*?\\end\{flushright\}", "", s, flags=re.DOTALL)
+    s = re.sub(r"\\par\\vspace\{[^}]*\}\\hfill\{\\footnotesize\\textbf\{--.*?\}\}", "", s)
+    s = re.sub(r"\\hfill\{\\footnotesize\\textbf\{--.*?\}\}", "", s)
+
+    # Convert center/minipage verbatim blocks into clean ```text blocks
+    def verb_repl(m):
+        code = m.group(1).strip("\n")
+        return f"\n```text\n{code}\n```\n"
+    s = re.sub(r"\\begin\{center\}\s*\\begin\{minipage\}\{[^}]*\}.*?\\begin\{verbatim\}(.*?)\\end\{verbatim\}\s*\\end\{minipage\}\s*\\end\{center\}", verb_repl, s, flags=re.DOTALL)
+    s = re.sub(r"\\begin\{verbatim\}(.*?)\\end\{verbatim\}", verb_repl, s, flags=re.DOTALL)
+
+    # Convert equation*
+    def eq_repl(m):
+        eq = m.group(1).strip()
+        return f"\n$$\n{eq}\n$$\n"
+    s = re.sub(r"\\begin\{equation\*\}(.*?)\\end\{equation\*\}", eq_repl, s, flags=re.DOTALL)
+
+    # Convert quote environments
+    def quote_repl(m):
+        inner = m.group(1)
+        inner = re.sub(r"\\(small|itshape|footnotesize|scriptsize)\b\s*", "", inner)
+        lines = [line.strip() for line in inner.strip().splitlines() if line.strip()]
+        return "\n" + "\n".join("> " + ln for ln in lines) + "\n"
+    s = re.sub(r"\\begin\{quote\}(.*?)\\end\{quote\}", quote_repl, s, flags=re.DOTALL)
+
+    # Convert headings
+    for hmacro in ["subsubsection*", "subsubsection", "subsection*", "subsection", "section*", "section"]:
+        s = replace_latex_macro(s, hmacro, "\n### ", "\n")
+
+    # Convert inline formatting macros repeatedly (for nesting)
+    for _ in range(3):
+        s = replace_latex_macro(s, "textbf", "**", "**")
+        s = replace_latex_macro(s, "emph", "*", "*")
+        s = replace_latex_macro(s, "textit", "*", "*")
+        s = replace_latex_macro(s, "texttt", "`", "`")
+
+    # Handle lists (itemize / enumerate, including nested)
+    s = re.sub(r"\\begin\{(itemize|enumerate)\}(\[.*?\])?", "", s)
+    s = re.sub(r"\\end\{(itemize|enumerate)\}", "", s)
+    s = re.sub(r"\\setlength\{\\itemsep\}\{[^}]*\}", "", s)
+    s = re.sub(r"\\setlength\{\\parskip\}\{[^}]*\}", "", s)
+    s = re.sub(r"\\setcounter\{enumi\}\{[^}]*\}", "", s)
+    s = re.sub(r"^\s*\\item\s+", "- ", s, flags=re.MULTILINE)
+
+    # Inline math cleanups
+    s = s.replace(r"$\pm 10\,\text{mHz}$", "±10 mHz")
+    s = s.replace(r"$\Delta f < 0$", "Δf < 0")
+    s = s.replace(r"$\times$", "×")
+    s = s.replace(r"$\otimes$", "⨂")
+
+    # Unescape LaTeX characters and spacing
+    s = s.replace(r"\textbackslash{}", "\\")
+    s = s.replace(r"\textasciitilde{}", "~")
+    s = s.replace(r"\textasciicircum{}", "^")
+    s = s.replace(r"\&", "&")
+    s = s.replace(r"\%", "%")
+    s = s.replace(r"\$", "$")
+    s = s.replace(r"\#", "#")
+    s = s.replace(r"\_", "_")
+    s = s.replace(r"\{", "{")
+    s = s.replace(r"\}", "}")
+    s = s.replace(r"\,", " ")
+    s = s.replace("~", " ")
+    s = s.replace("---", "—")
+    s = s.replace("--", "–")
+    s = s.replace(",,", "„")
+    s = s.replace("''", "“")
+
+    # Remove remaining layout commands
+    s = re.sub(r"\\par\b", "\n\n", s)
+    s = re.sub(r"\\vspace\{[^}]*\}", "", s)
+    s = re.sub(r"\\noindent\b\s*", "", s)
+    s = re.sub(r"\\(small|itshape|footnotesize|scriptsize|normalsize|large|Large)\b\s*", "", s)
+    s = re.sub(r"\\\\(\[[^\]]*\])?", "\n", s)
+
+    # Convert standalone bold paragraph headers like **Anatomie ...** at start of paragraph into ### subheadings
+    lines = s.splitlines()
+    cleaned_lines = []
+    for i, ln in enumerate(lines):
+        stripped = ln.strip()
+        # If a line is purely **Heading** and followed by text, make it ### Heading
+        m_h = re.match(r"^\*\*([^*]{4,95})\*\*$", stripped)
+        if m_h and (i == 0 or not lines[i-1].strip()):
+            cleaned_lines.append(f"### {m_h.group(1)}")
+        else:
+            cleaned_lines.append(ln)
+
+    s = "\n".join(cleaned_lines)
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    return s
+
+
+def inline_md_to_html(text):
+    """Converts inline Markdown (**bold**, *italic*, `code`, links) and strips any stray LaTeX."""
+    # Escape HTML entities first except where we construct tags
+    # Wait: preserve existing &nbsp; if any, or escape raw < > &
+    t = text.replace("&nbsp;", " ")
+    t = html_mod.escape(t, quote=False)
+
+    # Code spans `...`
+    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    # Bold **...**
+    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
+    # Italic *...*
+    t = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
+    # Links [label](url)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" style="color:#111; text-decoration:underline;">\1</a>', t)
+    # Czech non-breaking spaces after single-letter prepositions
+    t = re.sub(r"\b([KkSsVvZzOoUuAaIi])\s+", r"\1&nbsp;", t)
+    return t
+
+
+def markdown_to_html(md_text):
+    """Converts full Markdown body (headings, lists, code blocks, quotes, paragraphs) to HTML."""
+    lines = md_text.splitlines()
+    html_out = []
+    in_code = False
+    code_buf = []
+    in_ul = False
+    in_ol = False
+    in_quote = False
+    quote_buf = []
+    para_buf = []
+
+    def flush_para():
+        nonlocal para_buf
+        if para_buf:
+            joined = " ".join(para_buf).strip()
+            if joined in ["--kof", "--kof & τέχνη", "--τέχνη & kof"]:
+                html_out.append('<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>')
+            elif joined:
+                html_out.append(f"<p>{inline_md_to_html(joined)}</p>")
+            para_buf = []
+
+    def flush_lists():
+        nonlocal in_ul, in_ol
+        if in_ul:
+            html_out.append("</ul>")
+            in_ul = False
+        if in_ol:
+            html_out.append("</ol>")
+            in_ol = False
+
+    def flush_quote():
+        nonlocal in_quote, quote_buf
+        if in_quote and quote_buf:
+            html_out.append(f"<blockquote>{inline_md_to_html(' '.join(quote_buf))}</blockquote>")
+            quote_buf = []
+            in_quote = False
+
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        stripped = ln.strip()
+
+        # Fenced code block or $$ math block
+        if stripped.startswith("```"):
+            flush_para()
+            flush_lists()
+            flush_quote()
+            if not in_code:
+                in_code = True
+                code_buf = []
+            else:
+                html_out.append("<pre><code>" + html_mod.escape("\n".join(code_buf)) + "</code></pre>")
+                in_code = False
+            i += 1
+            continue
+
+        if in_code:
+            code_buf.append(ln)
+            i += 1
+            continue
+
+        if stripped == "$$":
+            flush_para()
+            flush_lists()
+            flush_quote()
+            eq_lines = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != "$$":
+                eq_lines.append(lines[i].strip())
+                i += 1
+            html_out.append(f'<div class="math-block" style="text-align:center; font-family:monospace; font-size:8.5pt; background:#dcdcdc; padding:4px 8px; margin:6px 0; border:1px solid #888;">{html_mod.escape(" ".join(eq_lines))}</div>')
+            i += 1
+            continue
+
+        if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
+            flush_para()
+            flush_lists()
+            flush_quote()
+            eq_txt = stripped[2:-2].strip()
+            html_out.append(f'<div class="math-block" style="text-align:center; font-family:monospace; font-size:8.5pt; background:#dcdcdc; padding:4px 8px; margin:6px 0; border:1px solid #888;">{html_mod.escape(eq_txt)}</div>')
+            i += 1
+            continue
+
+        if not stripped or stripped == "---":
+            flush_para()
+            flush_lists()
+            flush_quote()
+            i += 1
+            continue
+
+        # Headings
+        m_head = re.match(r"^(#{2,4})\s+(.*)", stripped)
+        if m_head:
+            flush_para()
+            flush_lists()
+            flush_quote()
+            h_txt = inline_md_to_html(m_head.group(2).strip())
+            html_out.append(f"<h4>{h_txt}</h4>")
+            i += 1
+            continue
+
+        # Blockquote
+        if stripped.startswith(">"):
+            flush_para()
+            flush_lists()
+            in_quote = True
+            q_clean = stripped.lstrip("> ").strip()
+            if q_clean:
+                quote_buf.append(q_clean)
+            i += 1
+            continue
+        else:
+            flush_quote()
+
+        # Unordered list
+        m_ul = re.match(r"^[-*•]\s+(.*)", stripped)
+        if m_ul:
+            flush_para()
+            if in_ol:
+                html_out.append("</ol>")
+                in_ol = False
+            if not in_ul:
+                html_out.append("<ul>")
+                in_ul = True
+            html_out.append(f"<li>{inline_md_to_html(m_ul.group(1).strip())}</li>")
+            i += 1
+            continue
+
+        # Ordered list
+        m_ol = re.match(r"^\d+\.\s+(.*)", stripped)
+        if m_ol:
+            flush_para()
+            if in_ul:
+                html_out.append("</ul>")
+                in_ul = False
+            if not in_ol:
+                html_out.append("<ol>")
+                in_ol = True
+            html_out.append(f"<li>{inline_md_to_html(m_ol.group(1).strip())}</li>")
+            i += 1
+            continue
+
+        # Normal paragraph line
+        flush_lists()
+        para_buf.append(stripped)
+        i += 1
+
+    flush_para()
+    flush_lists()
+    flush_quote()
+    return "\n".join(html_out)
+
+
+def markdown_to_txt(md_text):
+    """Converts Markdown body into clean 78-column ASCII text without any MD or LaTeX syntax."""
+    s = md_text
+    s = re.sub(r"```[a-zA-Z]*\n(.*?)\n```", lambda m: "\n" + m.group(1) + "\n", s, flags=re.DOTALL)
+    s = re.sub(r"^#{2,4}\s+(.*)", lambda m: "\n--- " + m.group(1).upper() + " ---", s, flags=re.MULTILINE)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
+    s = re.sub(r"\*([^*]+)\*", r"\1", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", s)
+    return s.strip()
+
+
+HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{num}. {title} — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {{
+            size: A4;
+            margin: 12mm;
+        }}
+        body {{
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }}
+        .nav-bar {{
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }}
+        .nav-bar a {{
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }}
+        .nav-bar a:hover {{
+            text-decoration: underline;
+        }}
+        header.masthead {{
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }}
+        h1 {{
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }}
+        .meta {{
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }}
+        .subtitle {{
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }}
+        .columns {{
+            column-count: 2;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }}
+        @media (max-width: 720px) {{
+            .columns {{
+                column-count: 1;
+                column-rule: none;
+            }}
+        }}
+        .illustration-box {{
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }}
+        .illustration-box img {{
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }}
+        .illustration-box figcaption {{
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }}
+        h4 {{
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }}
+        p {{
+            margin: 0 0 8px 0;
+        }}
+        ul, ol {{
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }}
+        li {{
+            margin-bottom: 4px;
+        }}
+        pre {{
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }}
+        code {{
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }}
+        pre code {{
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }}
+        blockquote {{
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }}
+        footer {{
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }}
+        @media print {{
+            body {{ background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }}
+            .nav-bar {{ display: none; }}
+        }}
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT {num}</p>
+        <h1>{title}</h1>
+        <p class="subtitle">{subtitle}</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../{ill}" alt="{title}">
+            <figcaption>{caption}</figcaption>
+        </figure>
+        <div class="article-body">
+            {body_html}
+        </div>
+    </main>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+</body>
+</html>
+"""
+
+
+def process_all_articles():
+    article_links = []
+    for slug in sorted(ARTICLE_META.keys()):
+        meta = ARTICLE_META[slug]
+        art_dir = os.path.join(CLANKY_ROOT, slug)
+        tex_path = os.path.join(art_dir, "clanek.tex")
+        if not os.path.exists(tex_path):
+            print(f"[WARN] Missing {tex_path}")
+            continue
+
+        with open(tex_path, "r", encoding="utf-8") as f:
+            tex_full = f.read()
+
+        # Update \setlength{\columnseprule} in clanek.tex to 0.8pt for crisp vertical dividing line
+        tex_full = re.sub(r"\\setlength\{\\columnseprule\}\{[^}]*\}", r"\\setlength{\\columnseprule}{0.8pt}", tex_full)
+
+        # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
+        ill_rel = f"../../{meta['ill']}"
+        ill_latex_block = (
+            "\\begin{multicols}{2}\n"
+            "\\begin{center}\n"
+            f"\\includegraphics[width=0.94\\linewidth]{{{ill_rel}}}\\\\[2pt]\n"
+            f"{{\\scriptsize\\foliofont {meta['caption'].replace('&', r'\\&').replace('%', r'\\%').replace('#', r'\\#')}}}\n"
+            "\\end{center}\\vspace{4pt}\n"
+        )
+
+        # Replace existing multicols opening + optional center image block
+        if "\\includegraphics" in tex_full:
+            tex_full = re.sub(
+                r"\\begin\{multicols\}\{2\}\s*\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\\end\{center\}\s*(?:\\vspace\{[^}]*\})?",
+                lambda _: ill_latex_block,
+                tex_full,
+                count=1,
+                flags=re.DOTALL
+            )
+        else:
+            tex_full = tex_full.replace("\\begin{multicols}{2}", ill_latex_block, 1)
+
+        with open(tex_path, "w", encoding="utf-8") as f:
+            f.write(tex_full)
+
+        # Extract inner body inside multicols
+        m_mc = re.search(r"\\begin\{multicols\}\{2\}(.*?)\\end\{multicols\}", tex_full, re.DOTALL)
+        tex_inner = m_mc.group(1).strip() if m_mc else ""
+
+        # Convert LaTeX inner body to clean Markdown
+        md_body = latex_body_to_markdown(tex_inner)
+        if not md_body.endswith("--τέχνη & kof"):
+            md_body = md_body.rstrip() + "\n\n--τέχνη & kof"
+
+        # Write clean clanek.md
+        md_full = (
+            f"# {meta['num']}. {meta['title']}\n"
+            f"> *{meta['subtitle']}*  \n"
+            f"> **The Observatoř Konzdat** | Redakční traktát | Listopad 2026\n\n"
+            f"![{meta['caption']}](../../{meta['ill']})\n\n"
+            f"{md_body}\n"
+        )
+        with open(os.path.join(art_dir, "clanek.md"), "w", encoding="utf-8") as f:
+            f.write(md_full)
+
+        # Convert clean Markdown to HTML
+        body_html = markdown_to_html(md_body)
+        html_full = HTML_ARTICLE_TEMPLATE.format(
+            num=meta["num"],
+            title=meta["title"],
+            subtitle=meta["subtitle"],
+            ill=meta["ill"],
+            caption=meta["caption"],
+            body_html=body_html
+        )
+        with open(os.path.join(art_dir, "clanek.html"), "w", encoding="utf-8") as f:
+            f.write(html_full)
+        with open(os.path.join(art_dir, "index.html"), "w", encoding="utf-8") as f:
+            f.write(html_full)
+
+        # Convert clean Markdown to ASCII txt
+        txt_body = markdown_to_txt(md_body)
+        txt_full = (
+            f"{'='*78}\n"
+            f"  THE OBSERVATOŘ KONZDAT // TRAKTÁT {meta['num']}\n"
+            f"  {meta['title']}\n"
+            f"  {meta['subtitle']}\n"
+            f"{'='*78}\n\n"
+            f"[Vyobrazení: {meta['caption']}]\n\n"
+            f"{txt_body}\n"
+        )
+        with open(os.path.join(art_dir, "clanek.txt"), "w", encoding="utf-8") as f:
+            f.write(txt_full)
+
+        # Compile clanek.pdf via xelatex
+        cmd = ["xelatex", "-interaction=nonstopmode", f"-output-directory={art_dir}", tex_path]
+        subprocess.run(cmd, cwd=art_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+        # If this is 00_perex, also populate /home/kof/src/konzdat/perex/ for dedicated /konzdat/perex/ URL
+        if slug.startswith("00_"):
+            import shutil
+            perex_dir = os.path.join(KONZDAT_ROOT, "perex")
+            os.makedirs(perex_dir, exist_ok=True)
+            perex_html = html_full.replace(f'src="../../{meta["ill"]}"', f'src="../{meta["ill"]}"')
+            with open(os.path.join(perex_dir, "index.html"), "w", encoding="utf-8") as f:
+                f.write(perex_html)
+            with open(os.path.join(perex_dir, "clanek.html"), "w", encoding="utf-8") as f:
+                f.write(perex_html)
+            with open(os.path.join(perex_dir, "clanek.md"), "w", encoding="utf-8") as f:
+                f.write(md_full.replace(f"](../../{meta['ill']})", f"](../{meta['ill']})"))
+            with open(os.path.join(perex_dir, "clanek.txt"), "w", encoding="utf-8") as f:
+                f.write(txt_full)
+            pdf_src = os.path.join(art_dir, "clanek.pdf")
+            if os.path.exists(pdf_src):
+                shutil.copyfile(pdf_src, os.path.join(perex_dir, "clanek.pdf"))
+
+        print(f"[OK] Rebuilt {slug} (MD, HTML, TXT, TEX, PDF)")
+        article_links.append((meta["num"], meta["title"], meta["subtitle"], slug))
+
+    # Rebuild clanky/index.html
+    cards = []
+    for num, title, subtitle, slug in article_links:
+        is_perex = (num == "PEREX")
+        badge_style = "background:#a00; color:#fff;" if is_perex else "background:#222; color:#eee;"
+        url_prefix = "/konzdat/perex/" if is_perex else f"{slug}/clanek.html"
+        cards.append(f"""
+        <li class="art-card" style="{'border: 2px solid #a00; background: #ece4e4;' if is_perex else ''}">
+            <div class="art-header">
+                <span class="badge" style="{badge_style}">{num}</span>
+                <a href="{url_prefix}" class="art-link">{title}</a>
+            </div>
+            <p class="art-desc">{subtitle}</p>
+            <div class="formats">
+                <a href="{slug}/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="{slug}/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="{slug}/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="{slug}/clanek.txt" class="fmt-btn txt">ASCII</a>
+                {'<a href="/konzdat/perex/" class="fmt-btn html" style="font-weight:bold; border-color:#a00; color:#a00;">Stálá adresa: /konzdat/perex/</a>' if is_perex else ''}
+            </div>
+        </li>
+        """)
+
+    index_html = f"""<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <title>REDAKČNÍ TRAKTÁTY & PEREX // THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        body {{
+            background: #e3e3e3;
+            color: #222;
+            font-family: "IBM Plex Mono", monospace;
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 20px;
+        }}
+        header {{
+            border-top: 3px solid #222;
+            border-bottom: 2px solid #222;
+            padding: 12px 0;
+            text-align: center;
+            margin-bottom: 20px;
+        }}
+        h1 {{ font-size: 19pt; margin: 0 0 6px 0; }}
+        .lead {{ font-size: 9pt; margin: 0; }}
+        .top-nav {{
+            background: #d4d4d4;
+            border: 1px solid #444;
+            padding: 6px 12px;
+            margin-bottom: 18px;
+            font-size: 8.5pt;
+            display: flex;
+            justify-content: space-between;
+        }}
+        .top-nav a {{ color: #111; font-weight: bold; text-decoration: none; }}
+        ul.art-list {{ list-style: none; padding: 0; margin: 0; }}
+        li.art-card {{
+            background: #d8d8d8;
+            border: 1px solid #666;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 2px 2px 0px #999;
+        }}
+        .art-header {{ display: flex; align-items: baseline; gap: 10px; }}
+        .badge {{ font-size: 8.5pt; font-weight: bold; padding: 2px 6px; }}
+        a.art-link {{ color: #111; font-weight: bold; font-size: 10.5pt; text-decoration: none; }}
+        a.art-link:hover {{ text-decoration: underline; }}
+        p.art-desc {{
+            font-family: "Linux Libertine O", Georgia, serif;
+            font-style: italic;
+            font-size: 10.5pt;
+            margin: 6px 0 10px 0;
+            color: #333;
+        }}
+        .formats {{ display: flex; gap: 8px; flex-wrap: wrap; }}
+        .fmt-btn {{
+            font-size: 8pt;
+            padding: 3px 7px;
+            text-decoration: none;
+            border: 1px solid #444;
+            color: #222;
+            background: #eee;
+        }}
+        .fmt-btn.pdf {{ background: #222; color: #fff; border-color: #000; }}
+        .fmt-btn:hover {{ background: #000; color: #fff; }}
+        footer {{
+            margin-top: 28px;
+            border-top: 2px solid #444;
+            padding-top: 10px;
+            text-align: center;
+            font-size: 8.5pt;
+        }}
+    </style>
+</head>
+<body>
+    <div class="top-nav">
+        <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W46]</a>
+        <a href="/konzdat/perex/">[Samostatný Perex: /konzdat/perex/]</a>
+    </div>
+    <header>
+        <h1>THE OBSERVATOŘ KONZDAT // REDAKČNÍ TRAKTÁTY</h1>
+        <p class="lead">SAMOSTATNÉ ČLÁNKY VYDÁNÍ LOG_26_W46 | SAZBA DO DVOJSLOUPCE S VERTIKÁLOU | 600 DPI</p>
+    </header>
+    <ul class="art-list">
+        {''.join(cards)}
+    </ul>
+    <footer>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
+    </footer>
+</body>
+</html>
+"""
+    with open(os.path.join(CLANKY_ROOT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(index_html)
+    print("[OK] Rebuilt clanky/index.html")
+
+
+if __name__ == "__main__":
+    process_all_articles()

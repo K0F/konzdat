@@ -2,7 +2,8 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>VIII. SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A&nbsp;DIGITÁLNÍ KLECE APLIKACÍ — THE OBSERVATOŘ KONZDAT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VIII. SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
             size: A4;
@@ -11,142 +12,224 @@
         body {
             background-color: #e3e3e3;
             color: #222;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 11pt;
-            line-height: 1.35;
-            margin: 0;
-            padding: 24px;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
             text-align: justify;
             text-justify: inter-word;
             hyphens: auto;
             -webkit-hyphens: auto;
             font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
         header.masthead {
             text-align: center;
-            border-top: 2px solid #222;
-            border-bottom: 2px solid #222;
-            padding: 8px 0;
-            margin-bottom: 16px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-size: 18pt;
-            margin: 4px 0;
-            line-height: 1.2;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
         }
         .meta {
-            font-size: 9pt;
+            font-size: 8.5pt;
             font-weight: bold;
             margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-size: 10.5pt;
+            font-size: 10pt;
             font-style: italic;
-            margin: 4px 0 0 0;
-            color: #444;
+            margin: 6px 0 0 0;
+            color: #333;
         }
         .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 1px solid #777;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
         }
         .illustration-box {
             text-align: center;
-            margin-bottom: 12px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
         .illustration-box img {
-            max-width: 95%;
+            max-width: 100%;
             height: auto;
             border: 1px solid #444;
             display: block;
-            margin: 0 auto 4px auto;
+            margin: 0 auto 6px auto;
         }
         .illustration-box figcaption {
             font-size: 8pt;
             font-family: "IBM Plex Mono", monospace;
-            color: #555;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
         }
         p {
             margin: 0 0 8px 0;
         }
         ul, ol {
-            margin: 4px 0 8px 16px;
+            margin: 4px 0 10px 18px;
             padding: 0;
         }
         li {
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
         pre {
             background: #d4d4d4;
-            padding: 6px;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border: 1px solid #888;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
             white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
         }
         blockquote {
             border-left: 3px solid #222;
-            margin: 6px 0;
-            padding-left: 8px;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
             font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            margin-top: 20px;
-            border-top: 1px solid #777;
+            margin-top: 22px;
+            border-top: 2px solid #333;
             padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
         }
         @media print {
-            body { background: #fff; padding: 0; }
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
         }
     </style>
 </head>
 <body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
     <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK VIII</p>
-        <h1>SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A&nbsp;DIGITÁLNÍ KLECE APLIKACÍ</h1>
-        <p class="subtitle">Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a&nbsp;obrana rodinným sešitem</p>
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT VIII</p>
+        <h1>SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ</h1>
+        <p class="subtitle">Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem</p>
     </header>
     <main class="columns">
         <figure class="illustration-box">
-            <img src="/home/kof/src/konzdat/assets/plate_w45_03_pekac_zebra_chleb.png" alt="SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A&nbsp;DIGITÁLNÍ KLECE APLIKACÍ">
-            <figcaption>Obr. 8: Pečicí plech a&nbsp;poctivý domácí chléb – nejlepší protilátka proti supermarketovému oligopolu.</figcaption>
+            <img src="../../assets/art08_slevovy_kartel_cyklus.png" alt="SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ">
+            <figcaption>Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací.</figcaption>
         </figure>
         <div class="article-body">
             <p>Česká republika drží v&nbsp;rámci celé Evropské unie jedno smutné, ponižující prvenství: více než šedesát procent veškerých potravin se v&nbsp;tuzemských obchodech prodá výhradně v&nbsp;tzv. „akčních slevách“. Žádná jiná země na kontinentu nepropadla tak brutální slevové psychóze jako my. Tato situace však není výsledkem přirozené konkurence na volném trhu, ale důsledkem dokonale zorganizovaného chování nadnárodního obchodního oligopolu.</p>
-<p><strong>Svatá trojice českého maloobchodu</strong>
-Trh s&nbsp;potravinami v&nbsp;ČR je pevně rozdělen mezi tři gigantické zahraniční holdingy:
-\begin{itemize</strong>
-<li><strong>Schwarz Gruppe (Německo):</strong> Provozuje diskontní řetězec <strong>Lidl</strong> a&nbsp;hypermarkety <strong>Kaufland</strong>.
-<li><strong>Ahold Delhaize (Nizozemsko):</strong> Provozuje supermarkety a&nbsp;hypermarkety <strong>Albert</strong>.
-<li><strong>REWE Group (Německo):</strong> Ovládá diskonty <strong>Penny Market</strong> a&nbsp;supermarkety <strong>Billa</strong>.
-\end{itemize</strong></p>
+<h4>Svatá trojice českého maloobchodu</h4>
+<p>Trh s&nbsp;potravinami v&nbsp;ČR je pevně rozdělen mezi tři gigantické zahraniční holdingy:</p>
+<ul>
+<li><strong>Schwarz Gruppe (Německo):</strong> Provozuje diskontní řetězec <strong>Lidl</strong> a&nbsp;hypermarkety <strong>Kaufland</strong>.</li>
+<li><strong>Ahold Delhaize (Nizozemsko):</strong> Provozuje supermarkety a&nbsp;hypermarkety <strong>Albert</strong>.</li>
+<li><strong>REWE Group (Německo):</strong> Ovládá diskonty <strong>Penny Market</strong> a&nbsp;supermarkety <strong>Billa</strong>.</li>
+</ul>
 <p>Tato skupina ovládá přes osmdesát procent distribuce potravin v&nbsp;zemi. Vztahy mezi nimi nenesou znaky otevřené tržní soutěže, ale tichého, algoritmicky řízeného kartelu.</p>
-<p><strong>Mechanismus letákové iluze a&nbsp;umělých marží</strong>
-Jak tato past funguje v&nbsp;praxi? Základní mechanismus spočívá v&nbsp;umělém nafukování tzv. „doporučených běžných cen“. Řetězec nasadí na kostku obyčejného másla absurdní regálovou cenu 75 Kč. Tuto cenu prakticky nikdo nekupuje a&nbsp;slouží pouze jako psychologická kotva. Následně řetězec vytiskne lesklý mnohastránkový leták, v&nbsp;němž velkolepě oznámí „NEUVĚŘITELNOU SLEVU 33 \%“ a&nbsp;nabídne máslo za 49,90 Kč.</p>
-<p>Když se podíváte na časovou osu letáků, spatříte dokonalou kartelovou choreografii:
-\begin{itemize</strong>
-<li><strong>1. týden:</strong> Slevu na máslo za 49,90 Kč nasadí Lidl. Zákazníci vezmou prodejny útokem.
-<li><strong>2. týden:</strong> Akce v&nbsp;Lidlu končí, máslo vrací na 75 Kč. Štafetu přebírá Albert s&nbsp;máslem za 49,90 Kč.
-<li><strong>3. týden:</strong> Albert zdražuje, slevu ohlašuje Penny Market.
-\end{itemize</strong>
-Zboží se točí v&nbsp;nekonečném cyklickém tanci. Zákazník je držen v&nbsp;permanentním stresu a&nbsp;pocitu nedostatku, kvůli němuž plánuje své týdenní cesty městem nikoli podle toho, co potřebuje, ale podle toho, který řetězec má zrovna „svůj slevový týden“.</p>
-<p><strong>Digitální klec: Od papíru k&nbsp;biometrickému profilování</strong>
-V&nbsp;posledních dvou letech prochází tento kartel zlověstnou mutací. Řetězce začaly masivně omezovat tištěné papírové letáky a&nbsp;nutí zákazníky instalovat mobilní aplikace: <em>Lidl Plus</strong>, <em>Můj Albert</strong>, <em>Penny karta</strong>.</p>
+<h4>Mechanismus letákové iluze a&nbsp;umělých marží</h4>
+<p>Jak tato past funguje v&nbsp;praxi? Základní mechanismus spočívá v&nbsp;umělém nafukování tzv. „doporučených běžných cen“. Řetězec nasadí na kostku obyčejného másla absurdní regálovou cenu 75 Kč. Tuto cenu prakticky nikdo nekupuje a&nbsp;slouží pouze jako psychologická kotva. Následně řetězec vytiskne lesklý mnohastránkový leták, v&nbsp;němž velkolepě oznámí „NEUVĚŘITELNOU SLEVU 33 %“ a&nbsp;nabídne máslo za 49,90 Kč.</p>
+<p>Když se podíváte na časovou osu letáků, spatříte dokonalou kartelovou choreografii:</p>
+<ul>
+<li><strong>1. týden:</strong> Slevu na máslo za 49,90 Kč nasadí Lidl. Zákazníci vezmou prodejny útokem.</li>
+<li><strong>2. týden:</strong> Akce v&nbsp;Lidlu končí, máslo vrací na 75 Kč. Štafetu přebírá Albert s&nbsp;máslem za 49,90 Kč.</li>
+<li><strong>3. týden:</strong> Albert zdražuje, slevu ohlašuje Penny Market.</li>
+</ul>
+<p>Zboží se točí v&nbsp;nekonečném cyklickém tanci. Zákazník je držen v&nbsp;permanentním stresu a&nbsp;pocitu nedostatku, kvůli němuž plánuje své týdenní cesty městem nikoli podle toho, co potřebuje, ale podle toho, který řetězec má zrovna „svůj slevový týden“.</p>
+<h4>Digitální klec: Od papíru k&nbsp;biometrickému profilování</h4>
+<p>V&nbsp;posledních dvou letech prochází tento kartel zlověstnou mutací. Řetězce začaly masivně omezovat tištěné papírové letáky a&nbsp;nutí zákazníky instalovat mobilní aplikace: <em>Lidl Plus</em>, <em>Můj Albert</em>, <em>Penny karta</em>.</p>
 <p>Mnoho lidí se domnívá, že jde o&nbsp;modernizaci a&nbsp;ekologii. Ve skutečnosti jde o&nbsp;brutální nástroj behaviorálního dohledu. Za slevu tří korun na litru mléka zákazník platí tím, že aplikaci povolí přístup k&nbsp;přesné GPS poloze, Bluetooth majákům na prodejně, identifikátoru telefonu a&nbsp;kompletní historii svých rodinných nákupů. Algoritmy dynamického naceňování přesně vědí, v&nbsp;kolik hodin přicházíte, jaké značce dáváte přednost a&nbsp;jakou maximální cenu jste ochotni zaplatit, než odejdete ke konkurenci.</p>
-<p><strong>Bezzubý ÚOHS a&nbsp;samizdatová obrana</strong>
-Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v&nbsp;Brně zůstává k&nbsp;tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v&nbsp;nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o&nbsp;cenách“. Že kartelové chování dnes neřídí ředitelé v&nbsp;zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v&nbsp;reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z&nbsp;nejvyšších v&nbsp;celé Evropě.</p>
+<h4>Bezzubý ÚOHS a&nbsp;samizdatová obrana</h4>
+<p>Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v&nbsp;Brně zůstává k&nbsp;tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v&nbsp;nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o&nbsp;cenách“. Že kartelové chování dnes neřídí ředitelé v&nbsp;zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v&nbsp;reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z&nbsp;nejvyšších v&nbsp;celé Evropě.</p>
 <p>Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z&nbsp;telefonů. Vrátit se k&nbsp;nákupu základních surovin od lokálních sedláků a&nbsp;farmářů. A&nbsp;především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a&nbsp;nekrmit algoritmickou hydru supermarketů.</p>
-            
-            <p class="signature" style="text-align:right; font-weight:bold; margin-top:16px;">--τέχνη &amp; kof</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT // 600 DPI PRINT SUITE
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
 </body>
 </html>

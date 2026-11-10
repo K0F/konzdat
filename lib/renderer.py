@@ -14,15 +14,19 @@ import sys
 import json
 import subprocess
 import re
+from lib.rebuild_all_clanky import markdown_to_html, markdown_to_txt, inline_md_to_html
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
-def load_reakce():
+def load_reakce(issue=None):
     try:
         p = os.path.join(REPO_ROOT, "reakce.json")
         if os.path.exists(p):
             with open(p, "r", encoding="utf-8") as f:
-                return json.load(f)
+                items = json.load(f)
+            if issue and issue.get("week_number", 0) >= 46:
+                items = [r for r in items if r.get("cas", "") >= "2026-11-06 16:00"]
+            return items
     except Exception:
         pass
     return []
@@ -185,74 +189,85 @@ def render_markdown(issue, output_path):
         md.append(f"> **{an.get('trees_summary', '')}**\n")
 
     # I. MANIFESTO
-    md.append("## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS")
-    md.append(f"{issue['manifesto']}\n")
+    if issue.get('manifesto'):
+        md.append("## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS")
+        md.append(f"{issue['manifesto']}\n")
 
     # II. OBSERVATOŘ TELEMETRY
-    md.append("## II. OBSERVATOŘ TELEMETRIE: 50 Hz KONTINENTÁLNÍ DECH")
-    md.append(f"{issue['observator_dispatches']['body']}\n")
+    if issue.get('observator_dispatches', {}).get('body'):
+        md.append("## II. OBSERVATOŘ TELEMETRIE: 50 Hz KONTINENTÁLNÍ DECH")
+        md.append(f"{issue['observator_dispatches']['body']}\n")
 
     # III. 1-BIT PLATES
-    md.append("## III. VYOBRAZENÍ A TECHNICKÉ ŠTÍTKY (1-BIT FLOYD-STEINBERG DITHER)")
-    for ill in issue.get('illustrations', []):
-        md.append(f"![{ill['caption']}](../../{ill['file']})")
-        md.append(f"*{ill['caption']}*\n")
+    if issue.get('illustrations'):
+        md.append("## III. VYOBRAZENÍ A TECHNICKÉ ŠTÍTKY (1-BIT FLOYD-STEINBERG DITHER)")
+        for ill in issue.get('illustrations', []):
+            md.append(f"![{ill['caption']}](../../{ill['file']})")
+            md.append(f"*{ill['caption']}*\n")
 
     # IV. ČAPKOVSKÝ FEJETON & ZÁPISNÍK Z TERÉNU
-    md.append("## IV. ČAPKOVSKÝ FEJETON & ZÁPISNÍK Z TERÉNU")
-    for item in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
-        md.append(f"### [{item.get('tag', '')}] {item['title']}")
-        md.append(f"*Autor: {item.get('author', '')}*\n")
-        md.append(f"{item['body']}\n")
+    if issue.get('lidove_noviny_1918_and_socialist_pamphlet'):
+        md.append("## IV. ČAPKOVSKÝ FEJETON & ZÁPISNÍK Z TERÉNU")
+        for item in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
+            md.append(f"### [{item.get('tag', '')}] {item['title']}")
+            md.append(f"*Autor: {item.get('author', '')}*\n")
+            md.append(f"{item['body']}\n")
 
     # V. CYPHERPUNKS & PERMAKULTURA
-    md.append("## V. CYPHER-PERMACULTURE ALLIANCE: MOLLISON (1978) ⨂ HUGHES (1993)")
-    for cp in issue.get('cypherpunks_and_permaculture', []):
-        md.append(f"### {cp['title']}")
-        md.append(f"**{cp.get('subtitle', '')}**\n")
-        md.append(f"{cp['text']}\n")
+    if issue.get('cypherpunks_and_permaculture'):
+        md.append("## V. CYPHER-PERMACULTURE ALLIANCE: MOLLISON (1978) ⨂ HUGHES (1993)")
+        for cp in issue.get('cypherpunks_and_permaculture', []):
+            md.append(f"### {cp['title']}")
+            md.append(f"**{cp.get('subtitle', '')}**\n")
+            md.append(f"{cp['text']}\n")
 
     # VI. VÝCHODNÍ COUNTERCULTURE & DUCH DNEŠKA
-    md.append("## VI. VÝCHODNÍ SAMIZDAT 80. LET & DUCH DNEŠKA (1984 / 2026)")
-    for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
-        md.append(f"### {ec['title']}")
-        md.append(f"**{ec.get('subtitle', '')}**\n")
-        md.append(f"{ec['text']}\n")
+    if issue.get('eastern_80s_counterculture_and_nowadays'):
+        md.append("## VI. VÝCHODNÍ SAMIZDAT 80. LET & DUCH DNEŠKA (1984 / 2026)")
+        for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
+            md.append(f"### {ec['title']}")
+            md.append(f"**{ec.get('subtitle', '')}**\n")
+            md.append(f"{ec['text']}\n")
 
     # VII. RADICAL SOFTWARE V LUNÁRNÍM CYKLU
-    md.append("## VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (SYNODICKÁ LUNACE #313)")
-    for rs in issue.get('radical_software_lunar', []):
-        md.append(f"### {rs['title']}")
-        md.append(f"> \"{rs['original_quote']}\"")
-        md.append(f"> — *{rs['original_attribution']}*\n")
-        md.append(f"**Český překlad:**\n> \"{rs['czech_translation']}\"\n")
-        md.append(f"{rs['lunar_commentary']}\n")
+    if issue.get('radical_software_lunar'):
+        md.append("## VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (SYNODICKÁ LUNACE #313)")
+        for rs in issue.get('radical_software_lunar', []):
+            md.append(f"### {rs['title']}")
+            md.append(f"> \"{rs['original_quote']}\"")
+            md.append(f"> — *{rs['original_attribution']}*\n")
+            md.append(f"**Český překlad:**\n> \"{rs['czech_translation']}\"\n")
+            md.append(f"{rs['lunar_commentary']}\n")
 
     # VIII. AI HACKING & REVOLUCE
-    md.append("## VIII. AI HACKING & REVOLUČNÍ KŘEMÍK (1-BIT WEIGHTS ON CPU)")
-    for ai in issue.get('ai_hacking_and_revolution', []):
-        md.append(f"### [{ai.get('tag', '')}] {ai['title']}")
-        md.append(f"{ai['body']}\n")
+    if issue.get('ai_hacking_and_revolution'):
+        md.append("## VIII. AI HACKING & REVOLUČNÍ KŘEMÍK (1-BIT WEIGHTS ON CPU)")
+        for ai in issue.get('ai_hacking_and_revolution', []):
+            md.append(f"### [{ai.get('tag', '')}] {ai['title']}")
+            md.append(f"{ai['body']}\n")
 
     # IX. YOUTUBE CITACE
-    md.append("## IX. HLASY Z PODZEMNÍHO RADIOSPEKTRA (YT PODZEMÍ 2026)")
-    for yt in issue.get('yt_subscript_quotes', []):
-        md.append(f"> \"{yt['quote']}\"")
-        md.append(f"> — **{yt['channel']}**\n")
+    if issue.get('yt_subscript_quotes'):
+        md.append("## IX. HLASY Z PODZEMNÍHO RADIOSPEKTRA (YT PODZEMÍ 2026)")
+        for yt in issue.get('yt_subscript_quotes', []):
+            md.append(f"> \"{yt['quote']}\"")
+            md.append(f"> — **{yt['channel']}**\n")
 
     # X. NEVIDITELNÝ PES & ANCESTORS
-    md.append("## X. Z ARCHIVU NEVIDITELNÉHO PSA & DEVADESÁTKOVÝ UNDERGROUND")
-    for np in issue.get('neviditelny_pes_and_ancestors', []):
-        md.append(f"### {np['title']}")
-        md.append(f"*Autor: {np['author']}*\n")
-        md.append(f"{np['text']}\n")
+    if issue.get('neviditelny_pes_and_ancestors'):
+        md.append("## X. Z ARCHIVU NEVIDITELNÉHO PSA & DEVADESÁTKOVÝ UNDERGROUND")
+        for np in issue.get('neviditelny_pes_and_ancestors', []):
+            md.append(f"### {np['title']}")
+            md.append(f"*Autor: {np['author']}*\n")
+            md.append(f"{np['text']}\n")
 
     # XI. WEB 1.0 MANIFESTY
-    md.append("## XI. HLASY MALÉHO WEBU & BBS SAMIZDATU (BILINGUAL 2026)")
-    for w in issue.get('web10_manifestos', []):
-        md.append(f"### {w['title']}")
-        md.append(f"*{w['origin']}*\n")
-        md.append(f"{w['body']}\n")
+    if issue.get('web10_manifestos'):
+        md.append("## XI. HLASY MALÉHO WEBU & BBS SAMIZDATU (BILINGUAL 2026)")
+        for w in issue.get('web10_manifestos', []):
+            md.append(f"### {w['title']}")
+            md.append(f"*{w['origin']}*\n")
+            md.append(f"{w['body']}\n")
 
     # XII. KULTURNÍ PODZEMÍ: DIVADLO, FILM, AKADEMIE, GALERIE
     tfa = issue.get('theatre_film_art_news', {})
@@ -293,23 +308,26 @@ def render_markdown(issue, output_path):
             md.append(f"{item['details']}\n")
 
     # XIII. HISTORICKÉ PARALELY
-    md.append("## XIII. HISTORICKÉ PARALELY A KYBERNETICKÁ LINIE")
-    for hp in issue.get('historical_parallels', []):
-        md.append(f"### {hp['title']}")
-        md.append(f"**{hp['subtitle']}**\n")
-        md.append(f"{hp['text']}\n")
+    if issue.get('historical_parallels'):
+        md.append("## XIII. HISTORICKÉ PARALELY A KYBERNETICKÁ LINIE")
+        for hp in issue.get('historical_parallels', []):
+            md.append(f"### {hp['title']}")
+            md.append(f"**{hp['subtitle']}**\n")
+            md.append(f"{hp['text']}\n")
 
     # XIV. HARDWARE & KERNEL HACKS
-    md.append("## XIV. RECENT HARDWARE & KERNEL HACKS")
-    for h in issue.get('distantly_related_hacks', []):
-        md.append(f"### {h['title']} (Op: {h['author']})")
-        md.append(f"{h['body']}\n")
+    if issue.get('distantly_related_hacks'):
+        md.append("## XIV. RECENT HARDWARE & KERNEL HACKS")
+        for h in issue.get('distantly_related_hacks', []):
+            md.append(f"### {h['title']} (Op: {h['author']})")
+            md.append(f"{h['body']}\n")
 
     # XV. ACADEMIC & ARXIV SPIKES
-    md.append("## XV. ACADEMIC SPIKES & WORLD INTELLECTUAL CURRENTS (arXiv.org / 2026)")
-    for a in issue.get('academic_intellectual_spikes', []):
-        md.append(f"### {a['thinker']} — {a['concept']}")
-        md.append(f"{a['reflection']}\n")
+    if issue.get('academic_intellectual_spikes'):
+        md.append("## XV. ACADEMIC SPIKES & WORLD INTELLECTUAL CURRENTS (arXiv.org / 2026)")
+        for a in issue.get('academic_intellectual_spikes', []):
+            md.append(f"### {a['thinker']} — {a['concept']}")
+            md.append(f"{a['reflection']}\n")
 
     # XV.B. COMPLETELY USELESS INFORMATION
     cui = issue.get('completely_useless_information', {})
@@ -370,12 +388,13 @@ def render_markdown(issue, output_path):
         md.append("```\n")
 
     # XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)
-    md.append("## XVI. SELLING BULLSHIT FROM FUTURE // NEKONVENČNÍ INZERCE")
-    md.append("*[WHOLE EARTH ACCESS CATALOG / INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]*\n")
-    for ad in issue.get('fake_classified_ads', []):
-        md.append(f"### [{ad['tag']}] {ad['title']}")
-        md.append(f"**CENA:** `{ad['price']}`\n")
-        md.append(f"{ad['copy']}\n")
+    if issue.get('fake_classified_ads'):
+        md.append("## XVI. SELLING BULLSHIT FROM FUTURE // NEKONVENČNÍ INZERCE")
+        md.append("*[WHOLE EARTH ACCESS CATALOG / INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]*\n")
+        for ad in issue.get('fake_classified_ads', []):
+            md.append(f"### [{ad['tag']}] {ad['title']}")
+            md.append(f"**CENA:** `{ad['price']}`\n")
+            md.append(f"{ad['copy']}\n")
 
     # XVII. KOSMICKÁ SMYČKA & HOROSKOP
     cel = issue.get('cosmic_endless_loop', {})
@@ -401,11 +420,12 @@ def render_markdown(issue, output_path):
             md.append(f"{entry['text']}\n")
 
     # ZÁVĚREČNÝ PEREX
-    md.append("## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ")
-    md.append(f"> {issue.get('perex', '')}\n")
+    if issue.get('perex'):
+        md.append("## ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ")
+        md.append(f"> {issue.get('perex', '')}\n")
 
     # REAKCE ČTENÁŘŮ (Web 1.0 Kniha návštěv)
-    reakce_list = load_reakce()
+    reakce_list = load_reakce(issue)
     md.append("## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV")
     md.append("*Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*\n")
     if reakce_list:
@@ -639,10 +659,90 @@ def render_html(issue, output_path):
     }
     .columns {
         display: flex;
-        gap: 16px;
+        gap: 20px;
     }
     .col {
         flex: 1;
+    }
+    .col + .col {
+        border-left: 2px solid #444444;
+        padding-left: 20px;
+    }
+    .art-two-col {
+        column-count: 2;
+        column-gap: 28px;
+        column-rule: 1.5px solid #444444;
+        text-align: justify;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        font-size: 8.4pt;
+        line-height: 1.44;
+        color: #222222;
+    }
+    @media (max-width: 760px) {
+        .art-two-col {
+            column-count: 1;
+            column-rule: none;
+        }
+        .columns {
+            flex-direction: column;
+        }
+        .col + .col {
+            border-left: none;
+            padding-left: 0;
+        }
+    }
+    .art-two-col h4 {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.8pt;
+        text-transform: uppercase;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin: 10px 0 5px 0;
+        color: #222222;
+        break-after: avoid;
+        text-align: left;
+    }
+    .art-two-col p {
+        margin: 0 0 7px 0;
+    }
+    .art-two-col ul, .art-two-col ol {
+        margin: 4px 0 8px 18px;
+        padding: 0;
+    }
+    .art-two-col li {
+        margin-bottom: 3px;
+    }
+    .art-two-col pre {
+        background: #d4d4d4;
+        border: 1px solid #555555;
+        padding: 6px 8px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.2pt;
+        line-height: 1.25;
+        white-space: pre-wrap;
+        overflow-x: auto;
+        break-inside: avoid;
+        text-align: left;
+    }
+    .art-two-col code {
+        font-family: 'IBM Plex Mono', monospace;
+        background: #d8d8d8;
+        padding: 0 3px;
+        font-size: 8pt;
+    }
+    .art-two-col pre code {
+        background: none;
+        padding: 0;
+        font-size: inherit;
+    }
+    .art-two-col blockquote {
+        border-left: 3px solid #333333;
+        background: #dadada;
+        margin: 6px 0;
+        padding: 5px 9px;
+        font-style: italic;
+        break-inside: avoid;
     }
     .box {
         border: 2px solid #555555;
@@ -840,6 +940,7 @@ def render_html(issue, output_path):
     for past in ["Log_26_W45", "Log_26_W44"]:
         if past != cur_code:
             html.append(f"<a href='/konzdat/{past}/' style='color:#444; margin-right:8px;'>[{past}]</a> ")
+    html.append("<a href='/konzdat/perex/' style='color:#004d40; font-weight:bold; margin-right:8px;'>[Perex: Kronika flotily]</a> ")
     html.append("<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> ")
     html.append("<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
     html.append("</div>")
@@ -847,7 +948,7 @@ def render_html(issue, output_path):
     # EDITORIAL
     html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
     html.append("<h2>EDITORIAL // SLOVA REDAKCE</h2>")
-    html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{issue.get('editorial', '')}</div>")
+    html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{inline_md_to_html(issue.get('editorial', ''))}</div>")
     html.append("</div>")
 
     # PEREX: SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES
@@ -861,23 +962,26 @@ def render_html(issue, output_path):
     if issue.get('articles'):
         html.append("<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>")
         html.append(f"<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}</h2>")
-        html.append("<div style='font-size:8pt; margin-bottom:12px; font-style:italic;'>Kompletní soubor patnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.</div>")
+        html.append("<div style='font-size:8pt; margin-bottom:12px; font-style:italic;'>Kompletní soubor patnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání (sazba do dvousloupce s vertikálou). Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>")
         for art in issue['articles']:
-            html.append("<article style='background:#f4f4f4; border:1px solid #777; padding:12px; margin-bottom:14px; box-shadow: 2px 2px 0px #aaa;'>")
-            html.append(f"<div style='display:flex; align-items:baseline; gap:8px; margin-bottom:4px;'><span style='background:#222; color:#fff; font-size:8pt; font-weight:bold; padding:2px 6px;'>{art.get('num', '')}</span><h3 style='margin:0; font-size:10pt;'>{art.get('title', '')}</h3></div>")
+            slug = art.get('slug', '')
+            html.append("<article style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>")
+            html.append("<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>")
+            html.append(f"<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>{art.get('num', '')}</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>{art.get('title', '')}</h3></div>")
+            if slug:
+                html.append(f"<div style='font-size:7.5pt; font-family:monospace;'><a href='/konzdat/clanky/{slug}/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/{slug}/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>")
+            html.append("</div>")
             if art.get('subtitle'):
-                html.append(f"<div style='font-size:8pt; font-style:italic; color:#444; margin-bottom:8px;'>{art['subtitle']}</div>")
+                html.append(f"<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>{inline_md_to_html(art['subtitle'])}</div>")
+            html.append("<div class='art-two-col'>")
             if art.get('illustration'):
                 ill_rel = art['illustration']
                 if os.path.isabs(ill_rel):
                     ill_rel = os.path.relpath(ill_rel, REPO_ROOT)
-                html.append(f"<div style='text-align:center; margin:8px 0;'><img src='../../{ill_rel}' style='max-width:100%; border:1px solid #444;' /><div style='font-size:7pt; font-style:italic; color:#555;'>{art.get('ill_caption', '')}</div></div>")
-            body_p = [p.strip() for p in art.get('body', '').split('\n\n') if p.strip()]
-            for p in body_p:
-                if p in ["--kof", "--kof & τέχνη", "--τέχνη & kof"]:
-                    html.append("<div style='text-align:right; font-weight:bold; font-size:8pt; margin-top:6px;'>--τέχνη &amp; kof</div>")
-                else:
-                    html.append(f"<p style='font-size:7.5pt; line-height:1.4; text-align:justify; margin-bottom:6px;'>{p.replace(chr(10), ' ')}</p>")
+                ill_rel = re.sub(r"^(\.\./)+", "", ill_rel)
+                html.append(f"<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../{ill_rel}' alt='{art.get('title', '')}' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>{inline_md_to_html(art.get('ill_caption', ''))}</figcaption></figure>")
+            html.append(markdown_to_html(art.get('body', '')))
+            html.append("</div>")
             html.append("</article>")
         html.append("</div>")
 
@@ -926,12 +1030,14 @@ def render_html(issue, output_path):
     if issue.get('author_village_dispatches'):
         html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
         html.append("<h2>HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ</h2>")
+        html.append("<div class='art-two-col'>")
         for d in issue['author_village_dispatches']:
-            html.append("<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px;'>")
+            html.append("<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px; break-inside:avoid;'>")
             html.append(f"<h3 style='margin-bottom:2px;'>{d['author']} // {d['locality']}</h3>")
-            html.append(f"<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: {d['environment_summary']}</div>")
-            html.append(f"<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>{d['text']}</p>")
+            html.append(f"<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: {inline_md_to_html(d['environment_summary'])}</div>")
+            html.append(f"<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>{inline_md_to_html(d['text'])}</p>")
             html.append("</div>")
+        html.append("</div>")
         html.append("</div>")
 
     # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
@@ -959,16 +1065,18 @@ def render_html(issue, output_path):
     html.append("<div class='col'>")
 
     # I. Manifesto
-    html.append("<div class='box-invert'>")
-    html.append("<h2>I. REVOLUČNÍ TECHNO-OPTIMISMUS</h2>")
-    html.append(f"<p style='font-size:8pt;'>{issue['manifesto']}</p>")
-    html.append("</div>")
+    if issue.get('manifesto'):
+        html.append("<div class='box-invert'>")
+        html.append("<h2>I. REVOLUČNÍ TECHNO-OPTIMISMUS</h2>")
+        html.append(f"<p style='font-size:8pt;'>{issue['manifesto']}</p>")
+        html.append("</div>")
 
     # II. Observatoř Telemetry
-    html.append("<div class='box'>")
-    html.append("<h2>II. OBSERVATOŘ: 50 Hz GRID BREATH</h2>")
-    html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{issue['observator_dispatches']['body']}</p>")
-    html.append("</div>")
+    if issue.get('observator_dispatches', {}).get('body'):
+        html.append("<div class='box'>")
+        html.append("<h2>II. OBSERVATOŘ: 50 Hz GRID BREATH</h2>")
+        html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{issue['observator_dispatches']['body']}</p>")
+        html.append("</div>")
 
     # Plate 1
     if len(issue.get('illustrations', [])) > 0:
@@ -979,13 +1087,14 @@ def render_html(issue, output_path):
         html.append("</div>")
 
     # IV. 1918 Lidové noviny & Socialist pamphlet
-    html.append("<div class='box'>")
-    html.append("<h2>IV. LIDOVÉ NOVINY (1918/2026) & SOCIALISTICKÝ LETÁK</h2>")
-    for ln in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
-        html.append(f"<h3>[{ln.get('tag', '')}] {ln['title']}</h3>")
-        html.append(f"<div style='font-size:7.5pt; font-style:italic;'>Autor: {ln.get('author', '')}</div>")
-        html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{ln['body']}</p>")
-    html.append("</div>")
+    if issue.get('lidove_noviny_1918_and_socialist_pamphlet'):
+        html.append("<div class='box'>")
+        html.append("<h2>IV. LIDOVÉ NOVINY (1918/2026) & SOCIALISTICKÝ LETÁK</h2>")
+        for ln in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
+            html.append(f"<h3>[{ln.get('tag', '')}] {ln['title']}</h3>")
+            html.append(f"<div style='font-size:7.5pt; font-style:italic;'>Autor: {ln.get('author', '')}</div>")
+            html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{ln['body']}</p>")
+        html.append("</div>")
 
     # Plate 2
     if len(issue.get('illustrations', [])) > 1:
@@ -996,32 +1105,35 @@ def render_html(issue, output_path):
         html.append("</div>")
 
     # V. Cypherpunks & Permaculture
-    html.append("<div class='box'>")
-    html.append("<h2>V. CYPHERPUNKS ⨂ PERMACULTURE</h2>")
-    for cp in issue.get('cypherpunks_and_permaculture', []):
-        html.append(f"<h3>{cp['title']}</h3>")
-        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{cp.get('subtitle', '')}</div>")
-        html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{cp['text']}</p>")
-    html.append("</div>")
+    if issue.get('cypherpunks_and_permaculture'):
+        html.append("<div class='box'>")
+        html.append("<h2>V. CYPHERPUNKS ⨂ PERMACULTURE</h2>")
+        for cp in issue.get('cypherpunks_and_permaculture', []):
+            html.append(f"<h3>{cp['title']}</h3>")
+            html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{cp.get('subtitle', '')}</div>")
+            html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{cp['text']}</p>")
+        html.append("</div>")
 
     # VI. Eastern Counterculture 80s
-    html.append("<div class='box'>")
-    html.append("<h2>VI. VÝCHODNÍ DRUHÁ KULTURA (1984 / 2026)</h2>")
-    for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
-        html.append(f"<h3>{ec['title']}</h3>")
-        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{ec.get('subtitle', '')}</div>")
-        html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{ec['text']}</p>")
-    html.append("</div>")
+    if issue.get('eastern_80s_counterculture_and_nowadays'):
+        html.append("<div class='box'>")
+        html.append("<h2>VI. VÝCHODNÍ DRUHÁ KULTURA (1984 / 2026)</h2>")
+        for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
+            html.append(f"<h3>{ec['title']}</h3>")
+            html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>{ec.get('subtitle', '')}</div>")
+            html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{ec['text']}</p>")
+        html.append("</div>")
 
     # VII. Radical Software Lunar
-    html.append("<div class='box'>")
-    html.append("<h2>VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU</h2>")
-    for rs in issue.get('radical_software_lunar', []):
-        html.append(f"<h3>{rs['title']}</h3>")
-        html.append(f"<div class='quote'>\"{rs['original_quote']}\"<br><strong>— {rs['original_attribution']}</strong></div>")
-        html.append(f"<div style='font-size:7.5pt; font-style:italic;'>Český překlad: \"{rs['czech_translation']}\"</div>")
-        html.append(f"<p style='font-size:8pt; white-space: pre-line; margin-top:4px;'>{rs['lunar_commentary']}</p>")
-    html.append("</div>")
+    if issue.get('radical_software_lunar'):
+        html.append("<div class='box'>")
+        html.append("<h2>VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU</h2>")
+        for rs in issue.get('radical_software_lunar', []):
+            html.append(f"<h3>{rs['title']}</h3>")
+            html.append(f"<div class='quote'>\"{rs['original_quote']}\"<br><strong>— {rs['original_attribution']}</strong></div>")
+            html.append(f"<div style='font-size:7.5pt; font-style:italic;'>Český překlad: \"{rs['czech_translation']}\"</div>")
+            html.append(f"<p style='font-size:8pt; white-space: pre-line; margin-top:4px;'>{rs['lunar_commentary']}</p>")
+        html.append("</div>")
 
     # In Memoriam
     im = issue.get('in_memoriam_departures', {})
@@ -1034,25 +1146,43 @@ def render_html(issue, output_path):
             html.append(f"<p style='font-size:7.5pt; line-height:1.25;'>{dep['eulogy']}</p>")
         html.append("</div>")
 
+    # XVIII. Very Early and Late Submissions (placed in Left Column for balanced 2-col layout)
+    els = issue.get('very_early_and_late_submissions', {})
+    if els:
+        html.append("<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>")
+        html.append(f"<h2>XVIII. {els.get('title', '')}</h2>")
+        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>{els.get('subtitle', '')}</div>")
+        html.append(f"<div style='font-size:7pt; font-style:italic; background:#dedede; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> {els.get('motto', '')}</div>")
+        html.append(f"<div style='font-size:7pt; color:#555555; margin-bottom:5px;'>{els.get('enclosure_note', '')}</div>")
+        for entry in els.get('entries', []):
+            html.append("<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>")
+            html.append(f"<div style='font-size:7pt; font-weight:bold;'>[{entry['timestamp']}] — {entry['heading']}</div>")
+            html.append(f"<div style='font-size:6.5pt; color:#666;'><em>Od: {entry['origin']}</em></div>")
+            html.append(f"<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>{entry['text']}</div>")
+            html.append("</div>")
+        html.append("</div>")
+
     html.append("</div>") # End left column
 
     # Right Column
     html.append("<div class='col'>")
 
     # VIII. AI Hacking
-    html.append("<div class='box'>")
-    html.append("<h2>VIII. AI HACKING: 1-BIT WEIGHTS ON CPU</h2>")
-    for ai in issue.get('ai_hacking_and_revolution', []):
-        html.append(f"<h3>[{ai.get('tag', '')}] {ai['title']}</h3>")
-        html.append(f"<p style='font-size:8pt;'>{ai['body']}</p>")
-    html.append("</div>")
+    if issue.get('ai_hacking_and_revolution'):
+        html.append("<div class='box'>")
+        html.append("<h2>VIII. AI HACKING: 1-BIT WEIGHTS ON CPU</h2>")
+        for ai in issue.get('ai_hacking_and_revolution', []):
+            html.append(f"<h3>[{ai.get('tag', '')}] {ai['title']}</h3>")
+            html.append(f"<p style='font-size:8pt;'>{ai['body']}</p>")
+        html.append("</div>")
 
     # IX. YouTube Underground
-    html.append("<div class='box'>")
-    html.append("<h2>IX. HLASY Z UNDERGROUNDOVÝCH KANÁLŮ</h2>")
-    for yt in issue.get('yt_subscript_quotes', []):
-        html.append(f"<div class='quote'>\"{yt['quote']}\"<br><strong>— {yt['channel']}</strong></div>")
-    html.append("</div>")
+    if issue.get('yt_subscript_quotes'):
+        html.append("<div class='box'>")
+        html.append("<h2>IX. HLASY Z UNDERGROUNDOVÝCH KANÁLŮ</h2>")
+        for yt in issue.get('yt_subscript_quotes', []):
+            html.append(f"<div class='quote'>\"{yt['quote']}\"<br><strong>— {yt['channel']}</strong></div>")
+        html.append("</div>")
 
     # Plate 3
     if len(issue.get('illustrations', [])) > 2:
@@ -1063,13 +1193,14 @@ def render_html(issue, output_path):
         html.append("</div>")
 
     # X. Neviditelný pes & Ancestors
-    html.append("<div class='box'>")
-    html.append("<h2>X. NEVIDITELNÝ PES & BOJKOT TELECOMU (1998)</h2>")
-    for np in issue.get('neviditelny_pes_and_ancestors', []):
-        html.append(f"<h3>{np['title']}</h3>")
-        html.append(f"<div style='font-size:7.5pt; font-style:italic;'>Autor: {np['author']}</div>")
-        html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{np['text']}</p>")
-    html.append("</div>")
+    if issue.get('neviditelny_pes_and_ancestors'):
+        html.append("<div class='box'>")
+        html.append("<h2>X. NEVIDITELNÝ PES & BOJKOT TELECOMU (1998)</h2>")
+        for np in issue.get('neviditelny_pes_and_ancestors', []):
+            html.append(f"<h3>{np['title']}</h3>")
+            html.append(f"<div style='font-size:7.5pt; font-style:italic;'>Autor: {np['author']}</div>")
+            html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{np['text']}</p>")
+        html.append("</div>")
 
     # XII. Cultural Underground & Academies
     tfa = issue.get('theatre_film_art_news', {})
@@ -1113,13 +1244,14 @@ def render_html(issue, output_path):
         html.append("</div>")
 
     # Hardware & Kernel Hacks
-    html.append("<div class='box'>")
-    html.append("<h2>XIV. RECENT HARDWARE & KERNEL HACKS</h2>")
-    for h in issue.get('distantly_related_hacks', []):
-        html.append(f"<h3>{h['title']}</h3>")
-        html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>OP: {h['author']}</div>")
-        html.append(f"<p style='font-size:8pt;'>{h['body']}</p>")
-    html.append("</div>")
+    if issue.get('distantly_related_hacks'):
+        html.append("<div class='box'>")
+        html.append("<h2>XIV. RECENT HARDWARE & KERNEL HACKS</h2>")
+        for h in issue.get('distantly_related_hacks', []):
+            html.append(f"<h3>{h['title']}</h3>")
+            html.append(f"<div style='font-size:7.5pt; font-weight:bold;'>OP: {h['author']}</div>")
+            html.append(f"<p style='font-size:8pt;'>{h['body']}</p>")
+        html.append("</div>")
 
     # Completely Useless Information
     cui = issue.get('completely_useless_information', {})
@@ -1194,18 +1326,19 @@ def render_html(issue, output_path):
         html.append("</div>")
 
     # XVI. Fake Classifieds (Selling Bullshit from Future)
-    html.append("<div class='box'>")
-    html.append("<h2>XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)</h2>")
-    html.append("<div style='font-size:7.5pt; font-style:italic; margin-bottom:6px;'>WHOLE EARTH ACCESS CATALOG // VÝMĚNNÝ BAZAR SPEKULACÍ</div>")
-    for ad in issue.get('fake_classified_ads', []):
-        html.append("<div class='ad-card'>")
-        html.append("<div class='ad-header'>")
-        html.append(f"<span>[{ad['tag']}] {ad['title']}</span>")
-        html.append(f"<span class='ad-price'>{ad['price']}</span>")
+    if issue.get('fake_classified_ads'):
+        html.append("<div class='box'>")
+        html.append("<h2>XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)</h2>")
+        html.append("<div style='font-size:7.5pt; font-style:italic; margin-bottom:6px;'>WHOLE EARTH ACCESS CATALOG // VÝMĚNNÝ BAZAR SPEKULACÍ</div>")
+        for ad in issue.get('fake_classified_ads', []):
+            html.append("<div class='ad-card'>")
+            html.append("<div class='ad-header'>")
+            html.append(f"<span>[{ad['tag']}] {ad['title']}</span>")
+            html.append(f"<span class='ad-price'>{ad['price']}</span>")
+            html.append("</div>")
+            html.append(f"<div class='ad-body'>{ad['copy']}</div>")
+            html.append("</div>")
         html.append("</div>")
-        html.append(f"<div class='ad-body'>{ad['copy']}</div>")
-        html.append("</div>")
-    html.append("</div>")
 
     # XVII. Cosmic Loop & Silicone Horoscope
     cel = issue.get('cosmic_endless_loop', {})
@@ -1217,22 +1350,6 @@ def render_html(issue, output_path):
         html.append("<h3 style='color:#e3e3e3;'>HOROSKOP KŘEMÍKOVÝCH DUŠÍ:</h3>")
         for sh in cel.get('silicon_horoscope', []):
             html.append(f"<div style='font-size:7.5pt; margin-bottom:3px;'><strong>• {sh['sign']}:</strong> {sh['prophecy']}</div>")
-        html.append("</div>")
-
-    # XVIII. Very Early and Late Submissions
-    els = issue.get('very_early_and_late_submissions', {})
-    if els:
-        html.append("<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>")
-        html.append(f"<h2>XVIII. {els.get('title', '')}</h2>")
-        html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>{els.get('subtitle', '')}</div>")
-        html.append(f"<div style='font-size:7pt; font-style:italic; background:#dedede; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> {els.get('motto', '')}</div>")
-        html.append(f"<div style='font-size:7pt; color:#555555; margin-bottom:5px;'>{els.get('enclosure_note', '')}</div>")
-        for entry in els.get('entries', []):
-            html.append("<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>")
-            html.append(f"<div style='font-size:7pt; font-weight:bold;'>[{entry['timestamp']}] — {entry['heading']}</div>")
-            html.append(f"<div style='font-size:6.5pt; color:#666;'><em>Od: {entry['origin']}</em></div>")
-            html.append(f"<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>{entry['text']}</div>")
-            html.append("</div>")
         html.append("</div>")
 
     # XIX. Redaction Contact
@@ -1250,13 +1367,14 @@ def render_html(issue, output_path):
     html.append("</div>") # End columns
 
     # ZÁVĚREČNÝ PEREX
-    html.append("<div class='box' style='border: 3px solid #555555; box-shadow: 4px 4px 0px #555555; margin-top: 14px;'>")
-    html.append("<h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>")
-    html.append(f"<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>{issue.get('perex', '')}</div>")
-    html.append("</div>")
+    if issue.get('perex'):
+        html.append("<div class='box' style='border: 3px solid #555555; box-shadow: 4px 4px 0px #555555; margin-top: 14px;'>")
+        html.append("<h2>ZÁVĚREČNÝ PEREX // SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ</h2>")
+        html.append(f"<div style='font-size:8.5pt; line-height:1.35; white-space: pre-line;'>{issue.get('perex', '')}</div>")
+        html.append("</div>")
 
     # REAKCE ČTENÁŘŮ (Web 1.0 Kniha návštěv)
-    reakce_list = load_reakce()
+    reakce_list = load_reakce(issue)
     html.append("<div id='reakce' class='box' style='border: 3px solid #000; background:#fdfdfd; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>")
     html.append("<h2>REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV</h2>")
     html.append("<div style='font-size:7.5pt; font-weight:bold; margin-bottom:10px;'>Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, žádné špehování, poctivý Web 1.0 styl</div>")
@@ -1457,9 +1575,7 @@ def render_ascii(issue, output_path):
             if art.get('subtitle'):
                 txt.append(f"    {art['subtitle']}")
             txt.append("-" * 76)
-            for p in art.get('body', '').split('\n\n'):
-                txt.append(p.strip())
-                txt.append("")
+            txt.append(markdown_to_txt(art.get('body', '')))
             txt.append("-" * 76)
 
     # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
@@ -1497,9 +1613,10 @@ def render_ascii(issue, output_path):
         txt.append("-" * 78)
 
     # I. MANIFEST
-    txt.append("\n[I. REVOLUČNÍ TECHNO-OPTIMISMUS]\n")
-    txt.append(issue['manifesto'])
-    txt.append("\n" + "-" * 78)
+    if issue.get('manifesto'):
+        txt.append("\n[I. REVOLUČNÍ TECHNO-OPTIMISMUS]\n")
+        txt.append(issue['manifesto'])
+        txt.append("\n" + "-" * 78)
 
     # HLASY Z MĚSTSKÉ VESNICE
     if issue.get('author_village_dispatches'):
@@ -1524,64 +1641,72 @@ def render_ascii(issue, output_path):
         txt.append("-" * 78)
 
     # II. OBSERVATOŘ TELEMETRY
-    txt.append("\n[II. OBSERVATOŘ TELEMETRIE: 50 Hz CONTINENTAL BREATH]\n")
-    txt.append(issue['observator_dispatches']['body'])
-    txt.append("\n" + "-" * 78)
+    if issue.get('observator_dispatches', {}).get('body'):
+        txt.append("\n[II. OBSERVATOŘ TELEMETRIE: 50 Hz CONTINENTAL BREATH]\n")
+        txt.append(issue['observator_dispatches']['body'])
+        txt.append("\n" + "-" * 78)
 
     # IV. LIDOVÉ NOVINY 1918 & SOCIALISTICKÝ LETÁK
-    txt.append("\n[IV. LIDOVÉ NOVINY 1918 & SOCIALISTICKÝ DĚLNICKÝ LETÁK]\n")
-    for ln in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
-        txt.append(f"=== [{ln.get('tag', '')}] {ln['title']} ===")
-        txt.append(f"Autor: {ln.get('author', '')}")
-        txt.append(ln['body'] + "\n")
-    txt.append("-" * 78)
+    if issue.get('lidove_noviny_1918_and_socialist_pamphlet'):
+        txt.append("\n[IV. LIDOVÉ NOVINY 1918 & SOCIALISTICKÝ DĚLNICKÝ LETÁK]\n")
+        for ln in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
+            txt.append(f"=== [{ln.get('tag', '')}] {ln['title']} ===")
+            txt.append(f"Autor: {ln.get('author', '')}")
+            txt.append(ln['body'] + "\n")
+        txt.append("-" * 78)
 
     # V. CYPHERPUNKS & PERMAKULTURA
-    txt.append("\n[V. CYPHERPUNKS ⨂ PERMAKULTURA (MOLLISON 1978 & HUGHES 1993)]\n")
-    for cp in issue.get('cypherpunks_and_permaculture', []):
-        txt.append(f"=== {cp['title']} ===")
-        txt.append(cp.get('subtitle', ''))
-        txt.append(cp['text'] + "\n")
-    txt.append("-" * 78)
+    if issue.get('cypherpunks_and_permaculture'):
+        txt.append("\n[V. CYPHERPUNKS ⨂ PERMAKULTURA (MOLLISON 1978 & HUGHES 1993)]\n")
+        for cp in issue.get('cypherpunks_and_permaculture', []):
+            txt.append(f"=== {cp['title']} ===")
+            txt.append(cp.get('subtitle', ''))
+            txt.append(cp['text'] + "\n")
+        txt.append("-" * 78)
 
     # VI. VÝCHODNÍ DRUHÁ KULTURA
-    txt.append("\n[VI. VÝCHODNÍ SAMIZDAT 80. LET A DUCH DNEŠKA (1984 / 2026)]\n")
-    for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
-        txt.append(f"=== {ec['title']} ===")
-        txt.append(ec.get('subtitle', ''))
-        txt.append(ec['text'] + "\n")
-    txt.append("-" * 78)
+    if issue.get('eastern_80s_counterculture_and_nowadays'):
+        txt.append("\n[VI. VÝCHODNÍ SAMIZDAT 80. LET A DUCH DNEŠKA (1984 / 2026)]\n")
+        for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
+            txt.append(f"=== {ec['title']} ===")
+            txt.append(ec.get('subtitle', ''))
+            txt.append(ec['text'] + "\n")
+        txt.append("-" * 78)
 
     # VII. RADICAL SOFTWARE LUNAR
-    txt.append("\n[VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (LUNACE #313)]\n")
-    for rs in issue.get('radical_software_lunar', []):
-        txt.append(f"=== {rs['title']} ===")
-        txt.append(f"Quote: \"{rs['original_quote']}\"")
-        txt.append(f"— {rs['original_attribution']}")
-        txt.append(f"Překlad: \"{rs['czech_translation']}\"")
-        txt.append(rs['lunar_commentary'] + "\n")
-    txt.append("-" * 78)
+    if issue.get('radical_software_lunar'):
+        txt.append("\n[VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU (LUNACE #313)]\n")
+        for rs in issue.get('radical_software_lunar', []):
+            txt.append(f"=== {rs['title']} ===")
+            txt.append(f"Quote: \"{rs['original_quote']}\"")
+            txt.append(f"— {rs['original_attribution']}")
+            txt.append(f"Překlad: \"{rs['czech_translation']}\"")
+            txt.append(rs['lunar_commentary'] + "\n")
+        txt.append("-" * 78)
 
     # VIII. AI HACKING
-    txt.append("\n[VIII. AI HACKING: 1-BIT LOCAL WEIGHTS ON CPU (ANTI-CUDA)]\n")
-    for ai in issue.get('ai_hacking_and_revolution', []):
-        txt.append(f">> [{ai.get('tag', '')}] {ai['title']}")
-        txt.append(ai['body'] + "\n")
-    txt.append("-" * 78)
+    if issue.get('ai_hacking_and_revolution'):
+        txt.append("\n[VIII. AI HACKING: 1-BIT LOCAL WEIGHTS ON CPU (ANTI-CUDA)]\n")
+        for ai in issue.get('ai_hacking_and_revolution', []):
+            txt.append(f">> [{ai.get('tag', '')}] {ai['title']}")
+            txt.append(ai['body'] + "\n")
+        txt.append("-" * 78)
 
     # IX. YT UNDERGROUND QUOTES
-    txt.append("\n[IX. HLASY Z UNDERGROUNDU (GEOHOT, TSODING, BENN JORDAN, LMNC)]\n")
-    for yt in issue.get('yt_subscript_quotes', []):
-        txt.append(f"* \"{yt['quote']}\" — {yt['channel']}")
-    txt.append("\n" + "-" * 78)
+    if issue.get('yt_subscript_quotes'):
+        txt.append("\n[IX. HLASY Z UNDERGROUNDU (GEOHOT, TSODING, BENN JORDAN, LMNC)]\n")
+        for yt in issue.get('yt_subscript_quotes', []):
+            txt.append(f"* \"{yt['quote']}\" — {yt['channel']}")
+        txt.append("\n" + "-" * 78)
 
     # X. NEVIDITELNÝ PES 1998
-    txt.append("\n[X. Z ARCHIVU NEVIDITELNÉHO PSA: BOJKOT TELECOMU 1998 & FIDONET]\n")
-    for np in issue.get('neviditelny_pes_and_ancestors', []):
-        txt.append(f"=== {np['title']} ===")
-        txt.append(f"Autor: {np['author']}")
-        txt.append(np['text'] + "\n")
-    txt.append("-" * 78)
+    if issue.get('neviditelny_pes_and_ancestors'):
+        txt.append("\n[X. Z ARCHIVU NEVIDITELNÉHO PSA: BOJKOT TELECOMU 1998 & FIDONET]\n")
+        for np in issue.get('neviditelny_pes_and_ancestors', []):
+            txt.append(f"=== {np['title']} ===")
+            txt.append(f"Autor: {np['author']}")
+            txt.append(np['text'] + "\n")
+        txt.append("-" * 78)
 
     # XII. KULTURNÍ PODZEMÍ: DIVADLO, FILM, AKADEMIE, ABSOLVENTI
     tfa = issue.get('theatre_film_art_news', {})
@@ -1683,12 +1808,13 @@ def render_ascii(issue, output_path):
         txt.append("="*78 + "\n")
 
     # XVI. SELLING BULLSHIT FROM FUTURE (ADS)
-    txt.append("\n[XVI. SELLING BULLSHIT FROM FUTURE // INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]\n")
-    for ad in issue.get('fake_classified_ads', []):
-        txt.append(f">> [{ad['tag']}] {ad['title']}")
-        txt.append(f"   CENA: {ad['price']}")
-        txt.append(f"   {ad['copy']}\n")
-    txt.append("-" * 78)
+    if issue.get('fake_classified_ads'):
+        txt.append("\n[XVI. SELLING BULLSHIT FROM FUTURE // INZERÁTY ZE SPEKULATIVNÍ BUDOUCNOSTI]\n")
+        for ad in issue.get('fake_classified_ads', []):
+            txt.append(f">> [{ad['tag']}] {ad['title']}")
+            txt.append(f"   CENA: {ad['price']}")
+            txt.append(f"   {ad['copy']}\n")
+        txt.append("-" * 78)
 
     # XVII. KOSMICKÁ SMYČKA & HOROSKOP
     cel = issue.get('cosmic_endless_loop', {})
@@ -1726,7 +1852,7 @@ def render_ascii(issue, output_path):
         txt.append("-" * 78)
 
     # REAKCE ČTENÁŘŮ (Web 1.0 Kniha návštěv)
-    reakce_list = load_reakce()
+    reakce_list = load_reakce(issue)
     if reakce_list:
         txt.append("\n[REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV]\n")
         txt.append("Nezcenzurované vzkazy, pozdravy z pavlačí a dopisy přátel\n")
@@ -1737,9 +1863,10 @@ def render_ascii(issue, output_path):
         txt.append("\n" + "-" * 78)
 
     # ZÁVĚREČNÝ PEREX
-    txt.append("\n[ZÁVĚREČNÝ PEREX: SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ]\n")
-    txt.append(issue.get('perex', ''))
-    txt.append("\n" + "=" * 78)
+    if issue.get('perex'):
+        txt.append("\n[ZÁVĚREČNÝ PEREX: SEDMIDENNÍ BILANCE FLOTILY A KRONIKA DNŮ]\n")
+        txt.append(issue.get('perex', ''))
+        txt.append("\n" + "=" * 78)
 
     txt.append("+" + "="*76 + "+")
     txt.append("|  UZÁVĚRKA PŘÍŠTÍHO VYDÁNÍ: PÁTEK 16:00 CET // DISTRIBUCE Z RUKY DO RUKY     |")
@@ -1780,10 +1907,14 @@ def render_latex(issue, output_path):
     tex.append(r"\definecolor{devitinab}{gray}{0.889}")
     tex.append(r"\usepackage{fancyhdr}")
     tex.append(r"\usepackage{titlesec}")
-    tex.append(r"\setlength{\columnsep}{16pt}")
-    tex.append(r"\setlength{\columnseprule}{0.5pt}")
+    tex.append(r"\sloppy")
+    tex.append(r"\emergencystretch=2.5em")
+    tex.append(r"\tolerance=2500")
+    tex.append(r"\hbadness=2500")
+    tex.append(r"\setlength{\columnsep}{18pt}")
+    tex.append(r"\setlength{\columnseprule}{0.8pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
-    tex.append(r"\setlength{\parskip}{3pt}")
+    tex.append(r"\setlength{\parskip}{3.5pt}")
     tex.append(r"\setlength{\fboxrule}{1.0pt}")
     tex.append(r"\setlength{\fboxsep}{4.0pt}")
     tex.append(r"\pagestyle{fancy}")
@@ -1834,44 +1965,46 @@ def render_latex(issue, output_path):
         tex.append(r"}}\par\vspace{3pt}")
         tex.append(r"{\scriptsize\textit{Kompletní soubor patnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}")
         for art in issue['articles']:
-            tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%")
-            tex.append(r"\textbf{\normalsize\headfont [" + latex_escape(art.get('num', '')) + r"] " + latex_escape(art.get('title', '')) + r"}\\[2pt]")
+            tex.append(r"\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}")
+            tex.append(r"\noindent\textbf{\normalsize\headfont [" + latex_escape(art.get('num', '')) + r"] " + latex_escape(art.get('title', '')) + r"}\par\vspace{2pt}")
             if art.get('subtitle'):
-                tex.append(r"{\scriptsize\foliofont \textit{" + latex_escape(art['subtitle']) + r"}}\\[2pt]")
-            tex.append(r"{\tiny\color{tretinas}\hrule}\vspace{3pt}")
+                tex.append(r"{\scriptsize\foliofont \textit{" + latex_escape(art['subtitle']) + r"}}\par\vspace{2pt}")
+            tex.append(r"{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}")
             if art.get('illustration'):
                 ill_rel = art['illustration']
                 if os.path.isabs(ill_rel):
                     ill_rel = os.path.relpath(ill_rel, REPO_ROOT)
+                ill_rel = re.sub(r"^(\.\./)+", "", ill_rel)
                 tex.append(r"\begin{center}")
-                tex.append(r"\includegraphics[width=0.96\linewidth]{../../" + latex_escape(ill_rel).replace(r'\_', '_') + r"}\\[1pt]")
+                tex.append(r"\includegraphics[width=0.94\linewidth]{../../" + latex_escape(ill_rel).replace(r'\_', '_') + r"}\\[1pt]")
                 tex.append(r"{\tiny\textit{" + latex_escape(art.get('ill_caption', '')) + r"}}")
-                tex.append(r"\end{center}\vspace{2pt}")
+                tex.append(r"\end{center}\vspace{3pt}")
             
             if art.get('text_latex'):
                 tex.append(sanitize_verbatim_for_parbox(art['text_latex']))
-                tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}")
+                tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par")
             else:
                 body_p = art.get('body', '').split('\n\n')
                 for p in body_p:
                     p_clean = p.strip()
                     if p_clean in ['--kof', '--kof & τέχνη', '--τέχνη & kof']:
-                        tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}")
+                        tex.append(r"\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par")
                     elif p_clean:
-                        tex.append(r"{\scriptsize " + latex_escape(p_clean).replace('\n', ' ') + r"}\par\vspace{2pt}")
-            tex.append(r"}}")
+                        tex.append(r"{\footnotesize " + latex_escape(p_clean).replace('\n', ' ') + r"}\par\vspace{2pt}")
             tex.append(r"\vspace{4pt}")
-        tex.append(r"\par{\color{tretinas}\hrule height 1pt}\vspace{6pt}")
+        tex.append(r"\par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}")
 
     # I. Manifesto
-    tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-    tex.append(r"\color{devitinab}\textbf{\large I. REVOLUČNÍ TECHNO-OPTIMISMUS}\\[2pt]")
-    tex.append(r"\color{devitinab}\small " + latex_escape(issue['manifesto']).replace('\n', r'\par ') + r"}}")
-    tex.append(r"\vspace{6pt}")
+    if issue.get('manifesto'):
+        tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
+        tex.append(r"\color{devitinab}\textbf{\large I. REVOLUČNÍ TECHNO-OPTIMISMUS}\\[2pt]")
+        tex.append(r"\color{devitinab}\small " + latex_escape(issue['manifesto']).replace('\n', r'\par ') + r"}}")
+        tex.append(r"\vspace{6pt}")
 
     # II. Observator Telemetry
-    tex.append(r"\textbf{\large II. OBSERVATOŘ: 50 Hz GRID BREATH}\\[2pt]")
-    tex.append(r"\small " + latex_escape(issue['observator_dispatches']['body']).replace('\n', r'\par ') + r"\par\vspace{6pt}")
+    if issue.get('observator_dispatches', {}).get('body'):
+        tex.append(r"\textbf{\large II. OBSERVATOŘ: 50 Hz GRID BREATH}\\[2pt]")
+        tex.append(r"\small " + latex_escape(issue['observator_dispatches']['body']).replace('\n', r'\par ') + r"\par\vspace{6pt}")
 
     # Plate 1
     if len(issue.get('illustrations', [])) > 0:
@@ -1882,12 +2015,13 @@ def render_latex(issue, output_path):
         tex.append(r"\end{center}\vspace{4pt}")
 
     # IV. 1918 Lidove Noviny & Socialist Pamphlet
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large IV. LIDOVÉ NOVINY (1918/2026) \& STÁVKOVÝ LETÁK}\\[2pt]")
-    for ln in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
-        tex.append(r"\textbf{[" + latex_escape(ln.get('tag', '')) + r"] " + latex_escape(ln['title']) + r"}\\")
-        tex.append(r"{\scriptsize \textit{Autor: " + latex_escape(ln.get('author', '')) + r"}}\\[2pt]")
-        tex.append(r"{\small " + latex_escape(ln['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+    if issue.get('lidove_noviny_1918_and_socialist_pamphlet'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large IV. LIDOVÉ NOVINY (1918/2026) \& STÁVKOVÝ LETÁK}\\[2pt]")
+        for ln in issue.get('lidove_noviny_1918_and_socialist_pamphlet', []):
+            tex.append(r"\textbf{[" + latex_escape(ln.get('tag', '')) + r"] " + latex_escape(ln['title']) + r"}\\")
+            tex.append(r"{\scriptsize \textit{Autor: " + latex_escape(ln.get('author', '')) + r"}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(ln['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # Plate 2
     if len(issue.get('illustrations', [])) > 1:
@@ -1898,32 +2032,33 @@ def render_latex(issue, output_path):
         tex.append(r"\end{center}\vspace{4pt}")
 
     # V. Cypherpunks & Permaculture
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large V. CYPHERPUNKS $\otimes$ PERMACULTURE}\\[2pt]")
-    for cp in issue.get('cypherpunks_and_permaculture', []):
-        tex.append(r"\textbf{" + latex_escape(cp['title']) + r"}\\")
-        tex.append(r"{\scriptsize \textbf{" + latex_escape(cp.get('subtitle', '')) + r"}}\\[2pt]")
-        tex.append(r"{\small " + latex_escape(cp['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+    if issue.get('cypherpunks_and_permaculture'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large V. CYPHERPUNKS $\otimes$ PERMACULTURE}\\[2pt]")
+        for cp in issue.get('cypherpunks_and_permaculture', []):
+            tex.append(r"\textbf{" + latex_escape(cp['title']) + r"}\\")
+            tex.append(r"{\scriptsize \textbf{" + latex_escape(cp.get('subtitle', '')) + r"}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(cp['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # VI. Eastern Counterculture 80s
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large VI. VÝCHODNÍ DRUHÁ KULTURA (1984 / 2026)}\\[2pt]")
-    for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
-        tex.append(r"\textbf{" + latex_escape(ec['title']) + r"}\\")
-        tex.append(r"{\scriptsize \textbf{" + latex_escape(ec.get('subtitle', '')) + r"}}\\[2pt]")
-        tex.append(r"{\small " + latex_escape(ec['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
-
-
+    if issue.get('eastern_80s_counterculture_and_nowadays'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large VI. VÝCHODNÍ DRUHÁ KULTURA (1984 / 2026)}\\[2pt]")
+        for ec in issue.get('eastern_80s_counterculture_and_nowadays', []):
+            tex.append(r"\textbf{" + latex_escape(ec['title']) + r"}\\")
+            tex.append(r"{\scriptsize \textbf{" + latex_escape(ec.get('subtitle', '')) + r"}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(ec['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # VII. Radical Software Lunar
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU}\\[2pt]")
-    for rs in issue.get('radical_software_lunar', []):
-        tex.append(r"\textbf{" + latex_escape(rs['title']) + r"}\\[2pt]")
-        tex.append(r"{\small \textit{``" + latex_escape(rs['original_quote']) + r"''}}\\[1pt]")
-        tex.append(r"{\scriptsize \textbf{--- " + latex_escape(rs['original_attribution']) + r"}}\\[2pt]")
-        tex.append(r"{\scriptsize \textit{Překlad: ``" + latex_escape(rs['czech_translation']) + r"''}}\\[2pt]")
-        tex.append(r"{\small " + latex_escape(rs['lunar_commentary']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+    if issue.get('radical_software_lunar'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU}\\[2pt]")
+        for rs in issue.get('radical_software_lunar', []):
+            tex.append(r"\textbf{" + latex_escape(rs['title']) + r"}\\[2pt]")
+            tex.append(r"{\small \textit{``" + latex_escape(rs['original_quote']) + r"''}}\\[1pt]")
+            tex.append(r"{\scriptsize \textbf{--- " + latex_escape(rs['original_attribution']) + r"}}\\[2pt]")
+            tex.append(r"{\scriptsize \textit{Překlad: ``" + latex_escape(rs['czech_translation']) + r"''}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(rs['lunar_commentary']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # In Memoriam
     im = issue.get('in_memoriam_departures', {})
@@ -1936,18 +2071,20 @@ def render_latex(issue, output_path):
         tex.append(r"}}\vspace{6pt}")
 
     # VIII. AI Hacking
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large VIII. AI HACKING: 1-BIT WEIGHTS ON CPU}\\[2pt]")
-    for ai in issue.get('ai_hacking_and_revolution', []):
-        tex.append(r"\textbf{[" + latex_escape(ai.get('tag', '')) + r"] " + latex_escape(ai['title']) + r"}\\[2pt]")
-        tex.append(r"{\small " + latex_escape(ai['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+    if issue.get('ai_hacking_and_revolution'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large VIII. AI HACKING: 1-BIT WEIGHTS ON CPU}\\[2pt]")
+        for ai in issue.get('ai_hacking_and_revolution', []):
+            tex.append(r"\textbf{[" + latex_escape(ai.get('tag', '')) + r"] " + latex_escape(ai['title']) + r"}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(ai['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # IX. YouTube Quotes
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large IX. HLASY Z UNDERGROUNDU}\\[2pt]")
-    for yt in issue.get('yt_subscript_quotes', []):
-        tex.append(r"{\small \textit{``" + latex_escape(yt['quote']) + r"''}}\\[1pt]")
-        tex.append(r"{\scriptsize \textbf{--- " + latex_escape(yt['channel']) + r"}}\\[3pt]")
+    if issue.get('yt_subscript_quotes'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large IX. HLASY Z UNDERGROUNDU}\\[2pt]")
+        for yt in issue.get('yt_subscript_quotes', []):
+            tex.append(r"{\small \textit{``" + latex_escape(yt['quote']) + r"''}}\\[1pt]")
+            tex.append(r"{\scriptsize \textbf{--- " + latex_escape(yt['channel']) + r"}}\\[3pt]")
 
     # Plate 3
     if len(issue.get('illustrations', [])) > 2:
@@ -1958,12 +2095,13 @@ def render_latex(issue, output_path):
         tex.append(r"\end{center}\vspace{4pt}")
 
     # X. Neviditelny Pes 1998
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large X. NEVIDITELNÝ PES \& BOJKOT TELECOMU (1998)}\\[2pt]")
-    for np in issue.get('neviditelny_pes_and_ancestors', []):
-        tex.append(r"\textbf{" + latex_escape(np['title']) + r"}\\[1pt]")
-        tex.append(r"{\scriptsize \textit{Autor: " + latex_escape(np['author']) + r"}}\\[2pt]")
-        tex.append(r"{\small " + latex_escape(np['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+    if issue.get('neviditelny_pes_and_ancestors'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large X. NEVIDITELNÝ PES \& BOJKOT TELECOMU (1998)}\\[2pt]")
+        for np in issue.get('neviditelny_pes_and_ancestors', []):
+            tex.append(r"\textbf{" + latex_escape(np['title']) + r"}\\[1pt]")
+            tex.append(r"{\scriptsize \textit{Autor: " + latex_escape(np['author']) + r"}}\\[2pt]")
+            tex.append(r"{\small " + latex_escape(np['text']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # XII. Cultural Underground & Academies
     tfa = issue.get('theatre_film_art_news', {})
@@ -2002,11 +2140,12 @@ def render_latex(issue, output_path):
         tex.append(r"\end{center}\vspace{4pt}")
 
     # Hacks
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large XIV. RECENT HARDWARE \& KERNEL HACKS}\\[2pt]")
-    for h in issue.get('distantly_related_hacks', []):
-        tex.append(r"\textbf{" + latex_escape(h['title']) + r"} (\textit{" + latex_escape(h['author']) + r"})\\[1pt]")
-        tex.append(r"{\small " + latex_escape(h['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
+    if issue.get('distantly_related_hacks'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large XIV. RECENT HARDWARE \& KERNEL HACKS}\\[2pt]")
+        for h in issue.get('distantly_related_hacks', []):
+            tex.append(r"\textbf{" + latex_escape(h['title']) + r"} (\textit{" + latex_escape(h['author']) + r"})\\[1pt]")
+            tex.append(r"{\small " + latex_escape(h['body']).replace('\n', r'\par ') + r"}\par\vspace{4pt}")
 
     # Completely Useless Information
     cui = issue.get('completely_useless_information', {})
@@ -2124,13 +2263,14 @@ def render_latex(issue, output_path):
         tex.append(r"\vspace{4pt}")
 
     # Classified Ads (Selling Bullshit from Future)
-    tex.append(r"\hrule\vspace{3pt}")
-    tex.append(r"\textbf{\large XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)}\\[2pt]")
-    for ad in issue.get('fake_classified_ads', []):
-        tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{")
-        tex.append(r"\textbf{[" + latex_escape(ad['tag']) + r"] " + latex_escape(ad['title']) + r"}\hfill \colorbox{black}{\color{white}\scriptsize " + latex_escape(ad['price']) + r"}\\[2pt]")
-        tex.append(r"{\scriptsize " + latex_escape(ad['copy']) + r"}}}")
-        tex.append(r"\vspace{3pt}")
+    if issue.get('fake_classified_ads'):
+        tex.append(r"\hrule\vspace{3pt}")
+        tex.append(r"\textbf{\large XVI. SELLING BULLSHIT FROM FUTURE (INZERCE)}\\[2pt]")
+        for ad in issue.get('fake_classified_ads', []):
+            tex.append(r"\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{")
+            tex.append(r"\textbf{[" + latex_escape(ad['tag']) + r"] " + latex_escape(ad['title']) + r"}\hfill \colorbox{black}{\color{white}\scriptsize " + latex_escape(ad['price']) + r"}\\[2pt]")
+            tex.append(r"{\scriptsize " + latex_escape(ad['copy']) + r"}}}")
+            tex.append(r"\vspace{3pt}")
 
     # Cosmic Loop
     cel = issue.get('cosmic_endless_loop', {})

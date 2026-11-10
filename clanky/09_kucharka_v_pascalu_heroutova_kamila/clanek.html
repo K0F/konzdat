@@ -1,154 +1,244 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<title>IX. KUCHAŘKA V PASCALU: HELENA HEROUTOVÁ A KAMILA PEŠEK // THE OBSERVATOŘ KONZDAT</title>
-<style>
-  @page { size: A4; margin: 12mm; }
-  body {
-    background-color: #ededed;
-    color: #222222;
-    font-family: "Linux Libertine O", "Linux Libertine", "Times New Roman", serif;
-    font-size: 9pt;
-    line-height: 1.35;
-    margin: 0;
-    padding: 15px;
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
-  }
-  .masthead {
-    border-top: 2px solid #222;
-    border-bottom: 2px solid #222;
-    padding: 6px 0;
-    margin-bottom: 12px;
-    text-align: center;
-    font-family: "IBM Plex Mono", monospace;
-  }
-  .masthead h2 { margin: 0 0 4px 0; font-size: 10pt; letter-spacing: 1px; }
-  .masthead h1 { margin: 0 0 4px 0; font-size: 14pt; text-transform: uppercase; }
-  .masthead .sub { font-size: 8pt; font-weight: bold; margin-bottom: 4px; }
-  .masthead .meta { border-top: 1px solid #222; padding-top: 3px; font-size: 7.5pt; }
-  .content {
-    column-count: 2;
-    column-gap: 16px;
-    column-rule: 0.5pt solid #222;
-  }
-  .figure {
-    text-align: center;
-    margin-bottom: 10px;
-  }
-  .figure img {
-    max-width: 85%;
-    border: 1px solid #222;
-    display: block;
-    margin: 0 auto 3px auto;
-  }
-  .figure caption {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 7pt;
-    display: block;
-  }
-  h3 {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 9pt;
-    margin: 8px 0 3px 0;
-    text-transform: uppercase;
-    border-bottom: 1px dotted #666;
-  }
-  p { margin: 0 0 6px 0; text-indent: 0; }
-  ul, ol { margin: 0 0 6px 0; padding-left: 14px; }
-  li { margin-bottom: 3px; }
-  pre {
-    background: #e0e0e0;
-    border: 1px solid #aaa;
-    padding: 4px 6px;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 7.5pt;
-    margin: 4px 0 6px 0;
-    overflow-x: auto;
-  }
-  .footer {
-    border-top: 1.5pt solid #222;
-    margin-top: 12px;
-    padding-top: 4px;
-    display: flex;
-    justify-content: space-between;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 7pt;
-  }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IX. KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
+        }
+    </style>
 </head>
 <body>
-
-<div class="masthead">
-  <h2>THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK IX</h2>
-  <h1>KUCHAŘKA V PASCALU: HELENA HEROUTOVÁ A KAMILA PEŠEK</h1>
-  <div class="sub">ARCHEOLOGIE KÓDŮ Z BAZINY A ALGORITMUS VAŘENÍ PODLE SUROVIN</div>
-  <div class="meta">DATUM: 07. LISTOPADU 2026 | DÉLKA: 1 STRANA A4 | SAZBA DO BLOKU | HISTORICKÉ SLITKY [HLIG+DLIG]</div>
-</div>
-
-<div class="content">
-  <div class="figure">
-    <img src="../../assets/plate_kucharka_kamila.png" alt="Sken receptu Kamily Pešek">
-    <caption>Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek.</caption>
-  </div>
-
-  <p>Při hloubkové archeologii archivních pevných disků stanice <code>bazina</code> (zejména svazku <code>/mnt/seagate/MIREK DATA/</code> a&nbsp;starých záloh DOSovských zdrojových kódů v&nbsp;<code>/mnt/data/archive/kof/dos/p/V/</code>) jsme učinili objev mimořádného významu. Ukázalo se, že rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a&nbsp;provozovaným softwarovým systémem, který propojoval programátorskou exaktnost s&nbsp;každodenní starostí o&nbsp;teplo domova a&nbsp;společný rodinný stůl.</p>
-
-  <h3>1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN</h3>
-  <p>V&nbsp;archivních souborech jednotky Turbo Pascalu (<code>POMUCKY.BAK</code>) jsme nalezli původní programátorskou stopu zakladatelky:</p>
-  <pre>const rec : array[1..3] of string =
-  ('S PRIPOMINKAMI SE OBRACEJTE:',
-   '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
-   '  Software-salon ALTAN, Vaclavkova 2, Praha 6');</pre>
-  <p>Ing.&nbsp;Helena Heroutová patřila k&nbsp;průkopnické generaci českých softwarových inženýrek, které v&nbsp;80. a&nbsp;90.&nbsp;letech tvořily základní procedurální knihovny pro Turbo Pascal a&nbsp;DOS v&nbsp;dejvickém ateliéru na Václavkově ulici. Když se pak na přelomu tisíciletí objevilo vývojové prostředí Borland Delphi, koncept rodinné kuchařky se přetavil do 32bitové aplikace <code>KUCHARKA.EXE</code> (nalezené v&nbsp;<code>/mnt/seagate/MIREK DATA/Kucharka 2/</code>).</p>
-
-  <h3>2. 510 zapsaných večeří a obědů: Kronika 1998–2021</h3>
-  <p>Společně s&nbsp;binárkou ležely v&nbsp;archivu databázové soubory <code>JIDLA.TXT</code> a&nbsp;<code>JIDLA-bohnice.TXT</code>. Jde o&nbsp;fascinující gastronomickou kroniku čítající 510 autentických záznamů:</p>
-  <ul>
-    <li><strong>3. srpna 1998:</strong> Zahájení zápisů v&nbsp;Bohnicích večeří: <em>„PIZZA“</em>.</li>
-    <li><strong>4. srpna 1998:</strong> <em>„Špenát, uzené maso, bramborový knedlík [večeře]“</em>.</li>
-    <li><strong>6. září 1998:</strong> Nezapomenutelný záznam z&nbsp;dětství: <em>„Kuře, nudle, ananas (KRYŠTOF) [oběd]“</em>.</li>
-    <li><strong>13. září 1998:</strong> Sváteční stůl: <em>„Maso &ndash; uzený jazyk, brambory [oslava]“</em>.</li>
-    <li><strong>2019–2021:</strong> Záznamy s&nbsp;typizací surovin: <em>„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“</em>, <em>„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“</em>, <em>„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“</em>.</li>
-  </ul>
-
-  <h3>3. Jádro algoritmu: „Vařit podle surovin“</h3>
-  <p>Při reverzním inženýrství formuláře <code>TForm1</code> a&nbsp;událostí <code>DoporucODblClick</code> a&nbsp;<code>DoporucDDblClick</code> v&nbsp;<code>KUCHARKA.EXE</code> vyšlo najevo, v&nbsp;čem spočívala skutečná síla programu:</p>
-  <ol>
-    <li><strong>Vaření podle surovin:</strong> Kuchař zadal, co má ve špajzu a&nbsp;lednici (<em>brambory, maso, smetana, vejce, špenát</em>). Algoritmus prohledal databázi a&nbsp;ohodnotil recepty podle počtu shodných surovin.</li>
-    <li><strong>Dávno nevařeno (<code>DoporucD</code>):</strong> Program spočítal čas od posledního navaření pokrmu a&nbsp;nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v&nbsp;kruhu.</li>
-    <li><strong>Oblíbená jídla (<code>DoporucO</code>):</strong> Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32&times;, milánské špagety 29&times;, domácí lečo 27&times;, rizoto 25&times;, řízek 24&times;, sekaná 23&times;, bramborák 22&times;).</li>
-  </ol>
-
-  <h3>4. Obnovený Free Pascal: kucharka.pas (2026)</h3>
-  <p>V&nbsp;duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu <code>kucharka.pas</code>, zkompilovaného pomocí Free Pascalu (<code>fpc -O2</code>) do binárky <code>kucharka</code>.</p>
-  <p>Program v&nbsp;terminálu spojuje:</p>
-  <ul>
-    <li><strong>Plné recepty z&nbsp;ručního sešitu Kamily Pešek</strong> s&nbsp;gramážemi a&nbsp;postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s&nbsp;rumovým krémem, Kočičí oči s&nbsp;rybízovou marmeládou, Kuře na česneku a&nbsp;slanině, Sváteční taštičky s&nbsp;vepřovým masem, Zapečené fleky se špenátem a&nbsp;Kuřecí srdíčka na smetaně s&nbsp;rýží.</li>
-    <li><strong>Algoritmus Vařit podle surovin:</strong> Interaktivní dotaz na zásoby ve špajzu s&nbsp;okamžitým vyčíslením shody ingrediencí.</li>
-    <li><strong>Doporučení Dávno nevařeno a&nbsp;Železnou statistiku oblíbených jídel.</strong></li>
-  </ul>
-
-  <h3>5. Živý webový emulátor: Turbo Pascal 7.0 CRT</h3>
-  <p>Pro okamžité vyzkoušení rodinného rozhodovacího systému a&nbsp;procházení receptáře Kamily Pešek byl vytvořen a&nbsp;nasazen samostatný interaktivní webový emulátor věrně simulující modré CRT rozhraní Borland Turbo Pascalu:</p>
-  <div style="background:#eee; border:1px solid #444; padding:8px 12px; margin:10px 0; font-family:monospace; font-size:10pt;">
-    <div>&bull; <strong>Živá aplikace v prohlížeči:</strong> <a href="https://pešek.com/kucharka/" target="_blank" style="color:#000; font-weight:bold; text-decoration:underline;">https://pešek.com/kucharka/</a></div>
-    <div>&bull; <strong>Git repozitář na boxC:</strong> <a href="https://git.pešek.com/kof/kucharka" target="_blank" style="color:#000; text-decoration:underline;">https://git.pešek.com/kof/kucharka</a></div>
-  </div>
-
-  <p>Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u&nbsp;teplého sporáku v&nbsp;Dejvicích a&nbsp;Bohnicích, z&nbsp;lásky k&nbsp;lidem a&nbsp;dobrému jídlu.</p>
-  
-  
-  <p class="signature" style="text-align:right; font-weight:bold; margin-top:16px;">--τέχνη &amp; kof</p>
-</div>
-
-<div class="footer">
-  <div>COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT</div>
-  <div>BROTHER DCP-J4120DW 600DPI MONOCHROME BROADSHEET</div>
-  <div>STRANA 1 / 1</div>
-</div>
-
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT IX</p>
+        <h1>KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</h1>
+        <p class="subtitle">Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/plate_kucharka_kamila.png" alt="KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY">
+            <figcaption>Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Pešek a Heleny Heroutové.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Při hloubkové archeologii archivních disků stanice <code>bazina</code> (svazek <code>/mnt/seagate/MIREK DATA/</code> a&nbsp;zálohy DOSovských kódů v&nbsp;<code>/mnt/data/archive/kof/dos/p/V/</code>) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a&nbsp;provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o&nbsp;teplo domova a&nbsp;společný stůl.</p>
+<h4>1. Nález v&nbsp;Dejvicích a&nbsp;Bohnicích: Software-salon ALTÁN</h4>
+<p>V&nbsp;archivních souborech jednotky Turbo Pascalu (<code>POMUCKY.BAK</code>) jsme nalezli původní stopu zakladatelky:</p>
+<pre><code>const rec : array[1..3] of string =
+  (&#x27;S PRIPOMINKAMI SE OBRACEJTE:&#x27;,
+   &#x27;  Ing. B. Mikulecky, CSc., Ing. H. Heroutova&#x27;,
+   &#x27;  Software-salon ALTAN, Vaclavkova 2, Praha 6&#x27;);</code></pre>
+<p>Ing. Helena Heroutová patřila k&nbsp;průkopnické generaci českých softwarových inženýrek, které v&nbsp;80. a&nbsp;90. letech tvořily procedurální knihovny pro Turbo Pascal a&nbsp;DOS v&nbsp;Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace <code>KUCHARKA.EXE</code> v&nbsp;Delphi 4 (nalezené v&nbsp;<code>/mnt/seagate/MIREK DATA/Kucharka 2/</code>).</p>
+<h4>2. 510 zapsaných večeří a&nbsp;obědů: Kronika 1998–2021</h4>
+<p>Společně s&nbsp;binárkou ležely v&nbsp;archivu databázové soubory <code>JIDLA.TXT</code> a&nbsp;<code>JIDLA-bohnice.TXT</code>. Jde o&nbsp;gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:</p>
+<ul>
+<li><strong>3. srpna 1998:</strong> Zahájení zápisů v&nbsp;Bohnicích večeří: <em>„PIZZA“</em>.</li>
+<li><strong>4. srpna 1998:</strong> <em>„Špenát, uzené maso, bramborový knedlík [večeře]“</em>.</li>
+<li><strong>6. září 1998:</strong> Záznam z&nbsp;dětství: <em>„Kuře, nudle, ananas (KRYŠTOF) [oběd]“</em>.</li>
+<li><strong>13. září 1998:</strong> Sváteční stůl: <em>„Maso – uzený jazyk, brambory [oslava]“</em>.</li>
+<li><strong>2019–2021:</strong> Záznamy s&nbsp;typizací surovin: <em>„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“</em>, <em>„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“</em>, <em>„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“</em>.</li>
+</ul>
+<h4>3. Jádro algoritmu: „Vařit podle surovin“</h4>
+<p>Při reverzním inženýrství formuláře <code>TForm1</code> a&nbsp;událostí <code>DoporucODblClick</code> a&nbsp;<code>DoporucDDblClick</code> v&nbsp;<code>KUCHARKA.EXE</code> vyšlo najevo, v&nbsp;čem spočívala skutečná síla programu:</p>
+<ul>
+<li><strong>Vaření podle surovin:</strong> Kuchař zadal, co má ve špajzu a&nbsp;lednici (<em>brambory, maso, smetana, vejce, špenát</em>). Algoritmus prohledal databázi a&nbsp;ohodnotil recepty podle počtu shodných surovin.</li>
+<li><strong>Dávno nevařeno (<code>DoporucD</code>):</strong> Program spočítal čas od posledního navaření pokrmu a&nbsp;nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v&nbsp;kruhu.</li>
+<li><strong>Oblíbená jídla (<code>DoporucO</code>):</strong> Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32×, milánské špagety 29×, domácí lečo 27×, rizoto 25×, řízek 24×, sekaná 23×, bramborák 22×).</li>
+</ul>
+<h4>4. Obnovený Free Pascal: kucharka.pas (2026)</h4>
+<p>V&nbsp;duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu <code>kucharka.pas</code>, zkompilovaného pomocí Free Pascalu (<code>fpc -O2</code>) do binárky <code>kucharka</code>.</p>
+<p>Program v&nbsp;terminálu spojuje:</p>
+<ul>
+<li><strong>Plné recepty z&nbsp;ručního sešitu Kamily Pešek</strong> s&nbsp;gramážemi a&nbsp;postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s&nbsp;rumovým krémem, Kočičí oči s&nbsp;rybízovou marmeládou, Kuře na česneku a&nbsp;slanině, Sváteční taštičky s&nbsp;vepřovým masem, Zapečené fleky se špenátem a&nbsp;Kuřecí srdíčka na smetaně s&nbsp;rýží.</li>
+<li><strong>Algoritmus Vařit podle surovin:</strong> Interaktivní dotaz na zásoby ve špajzu s&nbsp;okamžitým vyčíslením shody ingrediencí.</li>
+<li><strong>Doporučení Dávno nevařeno a&nbsp;Železnou statistiku oblíbených jídel.</strong></li>
+</ul>
+<p>Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u&nbsp;teplého sporáku v&nbsp;Dejvicích a&nbsp;Bohnicích, z&nbsp;lásky k&nbsp;lidem a&nbsp;dobrému jídlu.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
 </body>
 </html>

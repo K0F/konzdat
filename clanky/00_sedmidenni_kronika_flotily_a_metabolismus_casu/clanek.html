@@ -2,146 +2,222 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>REDAKČNÍ PEREX // THE OBSERVATOŘ KONZDAT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PEREX. KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
             size: A4;
-            margin: 14mm 12mm 15mm 12mm;
+            margin: 12mm;
         }
         body {
-            background-color: #ededed;
+            background-color: #e3e3e3;
             color: #222;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
-            margin: 0;
-            padding: 20px;
-        }
-        .masthead {
-            border-top: 2px solid #222;
-            border-bottom: 2px solid #222;
-            padding: 8px 0;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-        .masthead h1 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 15pt;
-            margin: 4px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .masthead .subtitle {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0 0 4px 0;
-        }
-        .masthead .meta {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            color: #444;
-            margin: 0;
-        }
-        .columns {
-            column-count: 2;
-            column-gap: 20px;
-            column-rule: 1px solid #777;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
             text-align: justify;
             text-justify: inter-word;
             hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
         }
         .illustration-box {
-            margin: 0 0 10px 0;
             text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
         .illustration-box img {
-            max-width: 95%;
+            max-width: 100%;
             height: auto;
             border: 1px solid #444;
             display: block;
-            margin: 0 auto 4px auto;
+            margin: 0 auto 6px auto;
         }
         .illustration-box figcaption {
             font-size: 8pt;
             font-family: "IBM Plex Mono", monospace;
-            color: #555;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
         }
         p {
             margin: 0 0 8px 0;
         }
-        h3 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            font-weight: bold;
-            margin: 10px 0 4px 0;
-            text-transform: uppercase;
-            border-bottom: 1px dashed #666;
-            padding-bottom: 2px;
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
         }
-        .signature {
-            text-align: right;
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-weight: bold;
-            margin-top: 15px;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
             break-inside: avoid;
         }
         footer {
-            margin-top: 20px;
-            border-top: 1px solid #777;
+            margin-top: 22px;
+            border-top: 2px solid #333;
             padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
         }
         @media print {
-            body { background: #fff; padding: 0; }
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
         }
     </style>
 </head>
 <body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
     <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ PEREX & KRONIKA FLOTILY</p>
-        <h1>KRONIKA ŽIVÉHO ČASU A&nbsp;METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A&nbsp;CHLEBEM</h1>
-        <p class="subtitle">Zápis o&nbsp;páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v&nbsp;Pascalu, 50Hz tepu sítě a&nbsp;čistotě lidského slova</p>
-        <p class="meta">10. LISTOPADU 2026 | PRAHA-ŽIŽKOV | BROTHER DCP-J4120DW 600 DPI PRINT SUITE</p>
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT PEREX</p>
+        <h1>KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM</h1>
+        <p class="subtitle">Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě a čistotě lidského slova</p>
     </header>
     <main class="columns">
         <figure class="illustration-box">
-            <img src="../../assets/plate_07_fleet_blueprint.png" alt="KRONIKA ŽIVÉHO ČASU A&nbsp;METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A&nbsp;CHLEBEM">
-            <figcaption>Obr. 0: Topologie a&nbsp;metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí a&nbsp;přímou telemetrií bez korporátního cloudu.</figcaption>
+            <img src="../../assets/plate_07_fleet_blueprint.png" alt="KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM">
+            <figcaption>Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí a přímou telemetrií bez korporátního cloudu.</figcaption>
         </figure>
         <div class="article-body">
-            <h3>1. Páteční uzávěrka a&nbsp;lunární ticho podkroví</h3>
+            <h4>1. Páteční uzávěrka a&nbsp;lunární ticho podkroví</h4>
 <p>Uzávěrka čísla W45 padla v&nbsp;pátek v&nbsp;16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v&nbsp;písmu IBM Plex Mono. První výtisky odešly po síti a&nbsp;do poštovních schránek, ale v&nbsp;naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do novoluní — synodická lunace #313 s&nbsp;nulovým osvětlením měsíčního disku. Za oknem žižkovského podkroví sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a&nbsp;na stole chladne plecháček s&nbsp;černou kávou. Vstupujeme do 46. týdne s&nbsp;vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a&nbsp;pronajatých cloudů, my držíme pevně v&nbsp;rukou čisté železo a&nbsp;svobodný kód.</p>
-<h3>2. Topologie pěti uzlů: KVM matice, nanosekundový čas a&nbsp;osvobozený Android</h3>
-<p>Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader:
-Centrální ThinkPad t520 (Arch Linux) s&nbsp;procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a&nbsp;schránku, ale i&nbsp;jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s&nbsp;přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a&nbsp;nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály.
-Pracovní stanice bazina (Debian GNU/Linux 13 Trixie) vlevo od středu, osazená grafickou kartou AMD Radeon RX 5700 XT, NBD ramdiskem pro swap a&nbsp;nově nainstalovaným Processingem 4.5.6 i&nbsp;plnou sadou vývojových knihoven.
-Hlavní úložný a&nbsp;serverový uzel boxC (Raspberry Pi OS) napravo, spravující 916GB disk /mnt/kof17, lokální Giteu a&nbsp;reverzní proxy.
-Mobilní terminál crostini / penguin (Debian kontejner na Chromebooku) pro pohotovou práci v&nbsp;terénu.
-A&nbsp;nově začleněný pátý uzel: mobilní telefon Xiaomi 12T Pro s&nbsp;Androidem 14 a&nbsp;Termuxem, umístěný na podstavci přímo pod spodní hranou displeje t520. Zkompilovali jsme a&nbsp;nasadili klienta Input Leaf / Deskflow přes bezdrátové ADB (192.168.1.103:5555). Myš sjíždí z&nbsp;dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše po lokální síti a&nbsp;systémový monitor otop byl zkompilován přímo pro Android Bionic aarch64 přes NDK s&nbsp;ošetřením SELinux oprávnění na /sys/devices. Sbohem jsme dali starému vysloužilému routeru ZyXEL; páteř sítě převzal Archer VR400 se zakázaným DMZ a&nbsp;zabezpečenými porty, kde ping do světa dosahuje stabilních 7.8 ms bez ztráty jediného paketu.</p>
-<h3>3. Archeologie rodinné paměti a&nbsp;osvobození repozitářů: Od Pascalu k&nbsp;poštovnímu Maildiru</h3>
-<p>Jedním z&nbsp;nejhlubších okamžiků uplynulého týdne byla záchrana digitální a&nbsp;lidské kontinuity:
-Na serveru boxC jsme z&nbsp;přetížené systémové SD karty přestěhovali všech 75 holých repozitářů na trvanlivé plotny /mnt/kof17. Uvolnili jsme 1.6 GB na kořenovém svazku, nastavili safe.directory se zachováním symbolických vazeb a&nbsp;repozitáře adoptovali do lokální instance Gitea pod uživatelem kof.
-Zároveň při archeologickém průzkumu archivních disků baziny spatřil světlo světa poklad: program KUCHARKA.EXE z&nbsp;let 1998–2021 a&nbsp;510 autentických záznamů rodinného stolu Heleny Heroutové a&nbsp;Kamily Pešek. Zrekonstruovali jsme zdrojový kód v&nbsp;čistém Free Pascalu (kucharka.pas), nasadili autentické CRT rozhraní Turbo Pascalu 7.0 na pešek.com/kucharka/ (repozitář #79 v&nbsp;Gitea) a&nbsp;nakrmili jej všemi 331 recepty a&nbsp;568 pokrmy včetně vyřešení matematických zlomků LaTeXu do čistého UTF-8 a&nbsp;českého fulltextového vyhledávače s&nbsp;flexí.
-Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a&nbsp;Dovecot převedeny na čistý formát Maildir, vyřešeny chybějící hlavičky a&nbsp;SPF záznamy pro doménu pešek.com a&nbsp;obnoven šifrovaný HTTPS certifikát pro rozhraní Malvína.</p>
-<h3>4. Termodynamika 50 Hz, rádiové vlny a&nbsp;ranní probouzení města</h3>
-<p>Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a&nbsp;démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a&nbsp;šestou hodinou, kdy pekaři zapínají pece na Seifertově ulici a&nbsp;z&nbsp;vozoven vyjíždějí první tramvaje linek 9 a&nbsp;26, zátěžový ráz srazí frekvenci k&nbsp;49.940 Hz a&nbsp;exponenciální syntezátor rozezní stůl hlubokým kovovým varováním.
-Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a&nbsp;nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V&nbsp;reálném čase odchytáváme telemetrické depeše Wireless M-Bus z&nbsp;poměrových měřidel tepla na radiátorech celého činžovního domu a&nbsp;ukládáme jejich spotřebu do strukturovaného archivu heat_meters.jsonl. Teplo a&nbsp;elektřina přestávají být anonymní komoditou z&nbsp;faktury; stávají se hmatatelným pulzem domu.</p>
-<h3>5. Zápas o&nbsp;čistotu textu a&nbsp;transpiler processing.h</h3>
-<p>Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v&nbsp;mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i&nbsp;skryté sledovací značky komerčních LLM.
-Na poli syntézy kódu jsme dosáhli monumentálního skoku v&nbsp;projektu processing.h: náš vlastní AST transpiler pde2c a&nbsp;systémová C knihovna zpracovávají historický korpus 168 reálných skic z&nbsp;roku 2010. Úspěšnost kompilace v&nbsp;čistém GCC vystoupala z&nbsp;původních 21 přes 29 a&nbsp;43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100% shodu testů na t520 i bazině a sjednotili 14 agentských pluginů napříč všemi stanicemi.</p>
-<h3>6. Fragilní lehkost všedního dne: Rohlík, káva a&nbsp;kalafuna</h3>
-<p>Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v&nbsp;C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru.
-Pravý smysl naší práce se ukazuje v&nbsp;křehké poezii obyčejného rána: v&nbsp;křupnutí čerstvého rohlíku koupeného v&nbsp;ranní večerce na Seifertově ulici, v&nbsp;teple plechového hrnku s&nbsp;kávou postaveného vedle vibrujícího transformátoru, v&nbsp;cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v&nbsp;noci a&nbsp;ve vůni kalafuny stoupající z&nbsp;horkého hrotu páječky.
-Technika v&nbsp;naší podkrovní dílně neslouží k&nbsp;útěku ze světa ani k&nbsp;budování digitální klece. Je nástrojem suverenity, záchrany paměti a&nbsp;čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a&nbsp;podepsané vlastní krví i&nbsp;křemíkem.</p>
-            <div class="signature">--τέχνη & kof</div>
+<h4>2. Topologie pěti uzlů: KVM matice, nanosekundový čas a&nbsp;osvobozený Android</h4>
+<p>Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader: Centrální ThinkPad t520 (Arch Linux) s&nbsp;procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a&nbsp;schránku, ale i&nbsp;jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s&nbsp;přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a&nbsp;nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály. Pracovní stanice bazina (Debian GNU/Linux 13 Trixie) vlevo od středu, osazená grafickou kartou AMD Radeon RX 5700 XT, NBD ramdiskem pro swap a&nbsp;nově nainstalovaným Processingem 4.5.6 i&nbsp;plnou sadou vývojových knihoven. Hlavní úložný a&nbsp;serverový uzel boxC (Raspberry Pi OS) napravo, spravující 916GB disk /mnt/kof17, lokální Giteu a&nbsp;reverzní proxy. Mobilní terminál crostini / penguin (Debian kontejner na Chromebooku) pro pohotovou práci v&nbsp;terénu. A&nbsp;nově začleněný pátý uzel: mobilní telefon Xiaomi 12T Pro s&nbsp;Androidem 14 a&nbsp;Termuxem, umístěný na podstavci přímo pod spodní hranou displeje t520. Zkompilovali jsme a&nbsp;nasadili klienta Input Leaf / Deskflow přes bezdrátové ADB (192.168.1.103:5555). Myš sjíždí z&nbsp;dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše po lokální síti a&nbsp;systémový monitor otop byl zkompilován přímo pro Android Bionic aarch64 přes NDK s&nbsp;ošetřením SELinux oprávnění na /sys/devices. Sbohem jsme dali starému vysloužilému routeru ZyXEL; páteř sítě převzal Archer VR400 se zakázaným DMZ a&nbsp;zabezpečenými porty, kde ping do světa dosahuje stabilních 7.8 ms bez ztráty jediného paketu.</p>
+<h4>3. Archeologie rodinné paměti a&nbsp;osvobození repozitářů: Od Pascalu k&nbsp;poštovnímu Maildiru</h4>
+<p>Jedním z&nbsp;nejhlubších okamžiků uplynulého týdne byla záchrana digitální a&nbsp;lidské kontinuity: Na serveru boxC jsme z&nbsp;přetížené systémové SD karty přestěhovali všech 75 holých repozitářů na trvanlivé plotny /mnt/kof17. Uvolnili jsme 1.6 GB na kořenovém svazku, nastavili safe.directory se zachováním symbolických vazeb a&nbsp;repozitáře adoptovali do lokální instance Gitea pod uživatelem kof. Zároveň při archeologickém průzkumu archivních disků baziny spatřil světlo světa poklad: program KUCHARKA.EXE z&nbsp;let 1998–2021 a&nbsp;510 autentických záznamů rodinného stolu Heleny Heroutové a&nbsp;Kamily Pešek. Zrekonstruovali jsme zdrojový kód v&nbsp;čistém Free Pascalu (kucharka.pas), nasadili autentické CRT rozhraní Turbo Pascalu 7.0 na pešek.com/kucharka/ (repozitář #79 v&nbsp;Gitea) a&nbsp;nakrmili jej všemi 331 recepty a&nbsp;568 pokrmy včetně vyřešení matematických zlomků LaTeXu do čistého UTF-8 a&nbsp;českého fulltextového vyhledávače s&nbsp;flexí. Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a&nbsp;Dovecot převedeny na čistý formát Maildir, vyřešeny chybějící hlavičky a&nbsp;SPF záznamy pro doménu pešek.com a&nbsp;obnoven šifrovaný HTTPS certifikát pro rozhraní Malvína.</p>
+<h4>4. Termodynamika 50 Hz, rádiové vlny a&nbsp;ranní probouzení města</h4>
+<p>Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a&nbsp;démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a&nbsp;šestou hodinou, kdy pekaři zapínají pece na Seifertově ulici a&nbsp;z&nbsp;vozoven vyjíždějí první tramvaje linek 9 a&nbsp;26, zátěžový ráz srazí frekvenci k&nbsp;49.940 Hz a&nbsp;exponenciální syntezátor rozezní stůl hlubokým kovovým varováním. Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a&nbsp;nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V&nbsp;reálném čase odchytáváme telemetrické depeše Wireless M-Bus z&nbsp;poměrových měřidel tepla na radiátorech celého činžovního domu a&nbsp;ukládáme jejich spotřebu do strukturovaného archivu heat_meters.jsonl. Teplo a&nbsp;elektřina přestávají být anonymní komoditou z&nbsp;faktury; stávají se hmatatelným pulzem domu.</p>
+<h4>5. Zápas o&nbsp;čistotu textu a&nbsp;transpiler processing.h</h4>
+<p>Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v&nbsp;mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i&nbsp;skryté sledovací značky komerčních LLM. Na poli syntézy kódu jsme dosáhli monumentálního skoku v&nbsp;projektu processing.h: náš vlastní AST transpiler pde2c a&nbsp;systémová C knihovna zpracovávají historický korpus 168 reálných skic z&nbsp;roku 2010. Úspěšnost kompilace v&nbsp;čistém GCC vystoupala z&nbsp;původních 21 přes 29 a&nbsp;43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100% shodu testů na t520 i&nbsp;bazině a&nbsp;sjednotili 14 agentských pluginů napříč všemi stanicemi.</p>
+<h4>6. Fragilní lehkost všedního dne: Rohlík, káva a&nbsp;kalafuna</h4>
+<p>Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v&nbsp;C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru. Pravý smysl naší práce se ukazuje v&nbsp;křehké poezii obyčejného rána: v&nbsp;křupnutí čerstvého rohlíku koupeného v&nbsp;ranní večerce na Seifertově ulici, v&nbsp;teple plechového hrnku s&nbsp;kávou postaveného vedle vibrujícího transformátoru, v&nbsp;cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v&nbsp;noci a&nbsp;ve vůni kalafuny stoupající z&nbsp;horkého hrotu páječky. Technika v&nbsp;naší podkrovní dílně neslouží k&nbsp;útěku ze světa ani k&nbsp;budování digitální klece. Je nástrojem suverenity, záchrany paměti a&nbsp;čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a&nbsp;podepsané vlastní krví i&nbsp;křemíkem.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT // 600 DPI PRINT SUITE
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
 </body>
 </html>

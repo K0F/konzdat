@@ -2,7 +2,8 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>VII. BOB DYLAN U&nbsp;PAPEŽE V&nbsp;BOLOGNI 1997: DECH DUCHA A&nbsp;SKEPSE KARDINÁLA RATZINGERA — THE OBSERVATOŘ KONZDAT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VII. BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
             size: A4;
@@ -11,137 +12,215 @@
         body {
             background-color: #e3e3e3;
             color: #222;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 11pt;
-            line-height: 1.35;
-            margin: 0;
-            padding: 24px;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
             text-align: justify;
             text-justify: inter-word;
             hyphens: auto;
             -webkit-hyphens: auto;
             font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
         header.masthead {
             text-align: center;
-            border-top: 2px solid #222;
-            border-bottom: 2px solid #222;
-            padding: 8px 0;
-            margin-bottom: 16px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-size: 18pt;
-            margin: 4px 0;
-            line-height: 1.2;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
         }
         .meta {
-            font-size: 9pt;
+            font-size: 8.5pt;
             font-weight: bold;
             margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-size: 10.5pt;
+            font-size: 10pt;
             font-style: italic;
-            margin: 4px 0 0 0;
-            color: #444;
+            margin: 6px 0 0 0;
+            color: #333;
         }
         .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 1px solid #777;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
         }
         .illustration-box {
             text-align: center;
-            margin-bottom: 12px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
         .illustration-box img {
-            max-width: 95%;
+            max-width: 100%;
             height: auto;
             border: 1px solid #444;
             display: block;
-            margin: 0 auto 4px auto;
+            margin: 0 auto 6px auto;
         }
         .illustration-box figcaption {
             font-size: 8pt;
             font-family: "IBM Plex Mono", monospace;
-            color: #555;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
         }
         p {
             margin: 0 0 8px 0;
         }
         ul, ol {
-            margin: 4px 0 8px 16px;
+            margin: 4px 0 10px 18px;
             padding: 0;
         }
         li {
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
         pre {
             background: #d4d4d4;
-            padding: 6px;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border: 1px solid #888;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
             white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
         }
         blockquote {
             border-left: 3px solid #222;
-            margin: 6px 0;
-            padding-left: 8px;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
             font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            margin-top: 20px;
-            border-top: 1px solid #777;
+            margin-top: 22px;
+            border-top: 2px solid #333;
             padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
         }
         @media print {
-            body { background: #fff; padding: 0; }
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
         }
     </style>
 </head>
 <body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
     <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK VII</p>
-        <h1>BOB DYLAN U&nbsp;PAPEŽE V&nbsp;BOLOGNI 1997: DECH DUCHA A&nbsp;SKEPSE KARDINÁLA RATZINGERA</h1>
-        <p class="subtitle">Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v&nbsp;papežském kázání a&nbsp;spor o&nbsp;„popového proroka“</p>
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT VII</p>
+        <h1>BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA</h1>
+        <p class="subtitle">Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“</p>
     </header>
     <main class="columns">
         <figure class="illustration-box">
-            <img src="/home/kof/src/konzdat/assets/plate_w45_02_mariansky_sloup.png" alt="BOB DYLAN U&nbsp;PAPEŽE V&nbsp;BOLOGNI 1997: DECH DUCHA A&nbsp;SKEPSE KARDINÁLA RATZINGERA">
-            <figcaption>Obr. 7: Sakrální vertikála města – kulisa duchovního dialogu mezi poezií vzdoru a&nbsp;autoritou církve.</figcaption>
+            <img src="../../assets/art07_dylan_bologna_1997.png" alt="BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA">
+            <figcaption>Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997).</figcaption>
         </figure>
         <div class="article-body">
             <p>Dne 27. září 1997 se italská Bologna stala dějištěm jednoho z&nbsp;nejneuvěřitelnějších, nejsurrealističtějších a&nbsp;zároveň nejhlubších kulturně-duchovních setkání 20. století. V&nbsp;rámci XXIII. Světového eucharistického kongresu vystoupil před třemi sty tisíci mladých katolíků a&nbsp;před zraky těžce nemocného papeže Jana Pavla II. americký židovský písničkář, básník a&nbsp;ikona kontrakultury šedesátých let Bob Dylan.</p>
-<p><strong>Vystoupení na eucharistickém pódiu</strong>
-Scéna měla téměř biblické rozměry. Dylan, oděný v&nbsp;tmavém obleku a&nbsp;s&nbsp;bílým kovbojským kloboukem naraženým hluboko do čela, přistoupil k&nbsp;mikrofonu se svou kapelou. Zahrál tři zásadní písně své kariéry: eschatologickou hymnu <em>Knockin' on Heaven's Door</strong>, apokalyptické varování <em>A Hard Rain's A-Gonna Fall</strong> a&nbsp;jako slavnostní přídavek píseň <em>Forever Young</strong>.</p>
+<h4>Vystoupení na eucharistickém pódiu</h4>
+<p>Scéna měla téměř biblické rozměry. Dylan, oděný v&nbsp;tmavém obleku a&nbsp;s&nbsp;bílým kovbojským kloboukem naraženým hluboko do čela, přistoupil k&nbsp;mikrofonu se svou kapelou. Zahrál tři zásadní písně své kariéry: eschatologickou hymnu <em>Knockin' on Heaven's&nbsp;Door</em>, apokalyptické varování <em>A&nbsp;Hard Rain's&nbsp;A-Gonna Fall</em> a&nbsp;jako slavnostní přídavek píseň <em>Forever Young</em>.</p>
 <p>Když dozněly poslední tóny elektrické kytary, Dylan sundal kovbojský klobouk, pomalým a&nbsp;uctivým krokem vystoupal po schodech na vyvýšenou tribunu k&nbsp;papežskému trůnu, hluboce se uklonil a&nbsp;podal ruku Janu Pavlu II. Polský papež, ač sám zlomený Parkinsonovou chorobou a&nbsp;únavou, se na amerického rebela vřele usmál a&nbsp;oběma rukama sevřel jeho dlaň.</p>
-<p><strong>Papežovo kázání: Kde vane vítr?</strong>
-Následovalo kázání, které vešlo do dějin moderní homiletiky. Jan Pavel II. odložil předem připravené teologické formule a&nbsp;ve své řeči přímo zareagoval na Dylanův nejslavnější protestsong <em>Blowin' in the Wind</strong>:
-\begin{quote</strong>
-<em>„Právě zde zazněla píseň vašeho přítele, v&nbsp;níž se říká, že odpověď vane ve větru. Ano, přátelé! Odpověď skutečně vane ve větru! Ale není to ten vítr, který věci odnáší do nicoty a&nbsp;prázdna; je to vítr, který je dechem a&nbsp;hlasem Ducha svatého, dechem života, hlasem, který volá a&nbsp;praví: Přijďte!</strong>\\
-<em>Ptáte se mě, kolik cest musí člověk ujít, než se stane mužem? Říkám vám: Je jen jedna jediná cesta pro člověka, a&nbsp;tou je cesta Ježíše Krista, který o&nbsp;sobě řekl: Já jsem Cesta, Pravda a&nbsp;Život.“</strong>
-\end{quote</strong>
-Tato schopnost propojit sekulární protestsong s&nbsp;teologií Ducha svatého vyvolala u&nbsp;třísettisícového davu nepopsatelné nadšení. Jan Pavel II. ukázal neobyčejnou pastorační velkorysost a&nbsp;porozumění pro existenciální úzkost moderního člověka.</p>
-<p><strong>Hněv kardinála Ratzingera a&nbsp;spor o&nbsp;popového proroka</strong>
-Ne všichni ve Vatikánu však sdíleli papežovo nadšení. V&nbsp;zákulisí kongresu zuřil ostrý teologický spor. V&nbsp;čele odporu stál tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější papež Benedikt XVI.).</p>
-<p>Ratzinger byl z&nbsp;přítomnosti Boba Dylana na eucharistické bohoslužbě hluboce znechucen. Ve svých pamětech z&nbsp;roku 2007 bez obalu přiznal, že vyvinul veškeré úsilí, aby vystoupení zabránil:
-\begin{quote</strong>
-<em>„Měl jsem vážné důvody k&nbsp;pochybnostem – a&nbsp;stále je mám – zda bylo správné nechat vystoupit tento typ proroků na takovém shromáždění. Dylan představuje zcela odlišný kulturní proud, popový fenomén, který je vnitřně cizí posvátnému charakteru eucharistie.“</strong>
-\end{quote</strong>
-Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, které potlačuje rozum a&nbsp;kontemplaci, a&nbsp;že Dylanovo poselství je relativistické a&nbsp;neslučitelné s&nbsp;katolickým dogmatem. Jan Pavel II. však svého prefekta rázně přehlasoval.</p>
+<h4>Papežovo kázání: Kde vane vítr?</h4>
+<p>Následovalo kázání, které vešlo do dějin moderní homiletiky. Jan Pavel II. odložil předem připravené teologické formule a&nbsp;ve své řeči přímo zareagoval na Dylanův nejslavnější protestsong <em>Blowin' in the Wind</em>:</p>
+<blockquote><em>„Právě zde zazněla píseň vašeho přítele, v&nbsp;níž se říká, že odpověď vane ve větru. Ano, přátelé! Odpověď skutečně vane ve větru! Ale není to ten vítr, který věci odnáší do nicoty a&nbsp;prázdna; je to vítr, který je dechem a&nbsp;hlasem Ducha svatého, dechem života, hlasem, který volá a&nbsp;praví: Přijďte!</em></blockquote>
+<blockquote><em>Ptáte se mě, kolik cest musí člověk ujít, než se stane mužem? Říkám vám: Je jen jedna jediná cesta pro člověka, a&nbsp;tou je cesta Ježíše Krista, který o&nbsp;sobě řekl: Já jsem Cesta, Pravda a&nbsp;Život.“</em></blockquote>
+<p>Tato schopnost propojit sekulární protestsong s&nbsp;teologií Ducha svatého vyvolala u&nbsp;třísettisícového davu nepopsatelné nadšení. Jan Pavel II. ukázal neobyčejnou pastorační velkorysost a&nbsp;porozumění pro existenciální úzkost moderního člověka.</p>
+<h4>Hněv kardinála Ratzingera a&nbsp;spor o&nbsp;popového proroka</h4>
+<p>Ne všichni ve Vatikánu však sdíleli papežovo nadšení. V&nbsp;zákulisí kongresu zuřil ostrý teologický spor. V&nbsp;čele odporu stál tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější papež Benedikt XVI.).</p>
+<p>Ratzinger byl z&nbsp;přítomnosti Boba Dylana na eucharistické bohoslužbě hluboce znechucen. Ve svých pamětech z&nbsp;roku 2007 bez obalu přiznal, že vyvinul veškeré úsilí, aby vystoupení zabránil:</p>
+<blockquote><em>„Měl jsem vážné důvody k&nbsp;pochybnostem – a&nbsp;stále je mám – zda bylo správné nechat vystoupit tento typ proroků na takovém shromáždění. Dylan představuje zcela odlišný kulturní proud, popový fenomén, který je vnitřně cizí posvátnému charakteru eucharistie.“</em></blockquote>
+<p>Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, které potlačuje rozum a&nbsp;kontemplaci, a&nbsp;že Dylanovo poselství je relativistické a&nbsp;neslučitelné s&nbsp;katolickým dogmatem. Jan Pavel II. však svého prefekta rázně přehlasoval.</p>
 <p>Tato historická epizoda demonstruje věčný vnitřní zápas církve i&nbsp;celé evropské kultury: na jedné straně stojí mystická, dialogická otevřenost, která dokáže najít zrnko božské pravdy i&nbsp;v&nbsp;chraplavém hlase židovského barda z&nbsp;Minnesoty, na straně druhé přísná dogmatická skepse, střežící čistotu tradice před vpádem profánního světa.</p>
-            
-            <p class="signature" style="text-align:right; font-weight:bold; margin-top:16px;">--τέχνη &amp; kof</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT // 600 DPI PRINT SUITE
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
 </body>
 </html>

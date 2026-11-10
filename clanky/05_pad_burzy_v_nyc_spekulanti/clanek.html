@@ -2,7 +2,8 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>V. PÁD BURZY V&nbsp;NEW YORKU: ŽIVÝ PŘENOS WALL STREET A&nbsp;FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“ — THE OBSERVATOŘ KONZDAT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V. PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“ — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
             size: A4;
@@ -11,133 +12,215 @@
         body {
             background-color: #e3e3e3;
             color: #222;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 11pt;
-            line-height: 1.35;
-            margin: 0;
-            padding: 24px;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
             text-align: justify;
             text-justify: inter-word;
             hyphens: auto;
             -webkit-hyphens: auto;
             font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
         header.masthead {
             text-align: center;
-            border-top: 2px solid #222;
-            border-bottom: 2px solid #222;
-            padding: 8px 0;
-            margin-bottom: 16px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-size: 18pt;
-            margin: 4px 0;
-            line-height: 1.2;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
         }
         .meta {
-            font-size: 9pt;
+            font-size: 8.5pt;
             font-weight: bold;
             margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-size: 10.5pt;
+            font-size: 10pt;
             font-style: italic;
-            margin: 4px 0 0 0;
-            color: #444;
+            margin: 6px 0 0 0;
+            color: #333;
         }
         .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 1px solid #777;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
         }
         .illustration-box {
             text-align: center;
-            margin-bottom: 12px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
         .illustration-box img {
-            max-width: 95%;
+            max-width: 100%;
             height: auto;
             border: 1px solid #444;
             display: block;
-            margin: 0 auto 4px auto;
+            margin: 0 auto 6px auto;
         }
         .illustration-box figcaption {
             font-size: 8pt;
             font-family: "IBM Plex Mono", monospace;
-            color: #555;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
         }
         p {
             margin: 0 0 8px 0;
         }
         ul, ol {
-            margin: 4px 0 8px 16px;
+            margin: 4px 0 10px 18px;
             padding: 0;
         }
         li {
-            margin-bottom: 3px;
+            margin-bottom: 4px;
         }
         pre {
             background: #d4d4d4;
-            padding: 6px;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border: 1px solid #888;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
             white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
         }
         blockquote {
             border-left: 3px solid #222;
-            margin: 6px 0;
-            padding-left: 8px;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
             font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            margin-top: 20px;
-            border-top: 1px solid #777;
+            margin-top: 22px;
+            border-top: 2px solid #333;
             padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
         }
         @media print {
-            body { background: #fff; padding: 0; }
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
         }
     </style>
 </head>
 <body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
     <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK V</p>
-        <h1>PÁD BURZY V&nbsp;NEW YORKU: ŽIVÝ PŘENOS WALL STREET A&nbsp;FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</h1>
-        <p class="subtitle">Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a&nbsp;nezlomná realita lidské práce</p>
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT V</p>
+        <h1>PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</h1>
+        <p class="subtitle">Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce</p>
     </header>
     <main class="columns">
         <figure class="illustration-box">
-            <img src="/home/kof/src/konzdat/assets/plate_04_substation_grid.png" alt="PÁD BURZY V&nbsp;NEW YORKU: ŽIVÝ PŘENOS WALL STREET A&nbsp;FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“">
-            <figcaption>Obr. 5: Elektrická transformační stanice – skutečná fyzická infrastruktura oproti finančním iluzím Wall Street.</figcaption>
+            <img src="../../assets/art05_nyse_crash_vs_grid.png" alt="PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“">
+            <figcaption>Obr. 5: Kaskádový pád indexů S&P 500 a NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a pekařské pece.</figcaption>
         </figure>
         <div class="article-body">
-            <p>V přímém televizním a&nbsp;internetovém přenosu z&nbsp;Manhattanu sledoval svět v&nbsp;těchto dnech fascinující podívanou. Jakmile renomované zpravodajské agentury potvrdily volební porážku Donalda Trumpa, masivní obrazovky na parketu Newyorské burzy cenných papírů (NYSE) a&nbsp;burzy NASDAQ se zbarvily do ruda. Algoritmické vysokofrekvenční obchodní systémy (HFT) zareagovaly v&nbsp;řádu milisekund a&nbsp;spustily kaskádový výprodej akciových futures.</p>
-<p>Během několika hodin se z&nbsp;globálních indexů S\&P 500 a&nbsp;Dow Jones vypařily stovky miliard dolarů nominální hodnoty. Globální televizní stanice okamžitě spustily panické vysílání: analytici ve střižených oblecích s&nbsp;vytřeštěnýma očima předpovídají zdražení ropy Brent, propad dolaru, skokové zdražení polovodičů, kolaps dodavatelských řetězců a&nbsp;zdražení základních potravin na celém světě.</p>
-<p><strong>Anatomie spekulativního šílenství</strong>
-Z&nbsp;pozice naší samizdatové dílny na pražském Žižkově sledujeme tento burzovní cirkus s&nbsp;klidným pobavením. Naše diagnóza je prostá a&nbsp;neměnná: <em>Spekulanti budou spekulovat.</strong></p>
+            <p>V&nbsp;přímém televizním a&nbsp;internetovém přenosu z&nbsp;Manhattanu sledoval svět v&nbsp;těchto dnech fascinující podívanou. Jakmile renomované zpravodajské agentury potvrdily volební porážku Donalda Trumpa, masivní obrazovky na parketu Newyorské burzy cenných papírů (NYSE) a&nbsp;burzy NASDAQ se zbarvily do ruda. Algoritmické vysokofrekvenční obchodní systémy (HFT) zareagovaly v&nbsp;řádu milisekund a&nbsp;spustily kaskádový výprodej akciových futures.</p>
+<p>Během několika hodin se z&nbsp;globálních indexů S&amp;P 500 a&nbsp;Dow Jones vypařily stovky miliard dolarů nominální hodnoty. Globální televizní stanice okamžitě spustily panické vysílání: analytici ve střižených oblecích s&nbsp;vytřeštěnýma očima předpovídají zdražení ropy Brent, propad dolaru, skokové zdražení polovodičů, kolaps dodavatelských řetězců a&nbsp;zdražení základních potravin na celém světě.</p>
+<h4>Anatomie spekulativního šílenství</h4>
+<p>Z&nbsp;pozice naší samizdatové dílny na pražském Žižkově sledujeme tento burzovní cirkus s&nbsp;klidným pobavením. Naše diagnóza je prostá a&nbsp;neměnná: <em>Spekulanti budou spekulovat.</em></p>
 <p>Moderní finanční trhy už nemají prakticky nic společného s&nbsp;reálnou ekonomikou, výrobou zboží ani lidskou prací. Staly se gigantickým globálním kasinem, v&nbsp;němž automatizované neuronové sítě a&nbsp;hedgové fondy obchodují deriváty postavené na jiných derivátech, sázky na nálady na sociálních sítích a&nbsp;vteřinové výkyvy volatility. Když spekulativní bublina splaskne a&nbsp;botům dojde marže, finančníci se okamžitě snaží přesvědčit celou planetu, že nastal konec světa a&nbsp;běžný občan musí za chléb, elektřinu a&nbsp;benzín zaplatit dvojnásobek, aby zalepil jejich virtuální ztráty.</p>
-<p><strong>Odtrženost od hmotné reality</strong>
-Tento burzovní propad obnažuje fatální křehkost neoliberalismu. Stačí jeden volební výsledek za oceánem, a&nbsp;podle burzovních tabulek má mít rázem tona pšenice na Moravě nebo kubík plynu v&nbsp;podzemním zásobníku v&nbsp;Dolních Bojanovicích úplně jinou hodnotu. Jenže hodnota věcí nevzniká na monitorech na Wall Street.</p>
-<p>Ať už burzovní křivky v&nbsp;New Yorku padají střemhlav dolů, nebo letí do nebes:
-\begin{itemize</strong>
-<li>Půda v&nbsp;polabské nížině stále vyžaduje poctivou orbu a&nbsp;setí ozimů bez ohledu na kurz indexu Nasdaq.
-<li>Pekař v&nbsp;pekařství na Seifertově ulici musí ve čtyři hodiny ráno vstát, zadělat kvas a&nbsp;sázet křupavé rohlíky do rozpálené pece.
-<li>Litinový radiátor pod oknem potřebuje teplou vodu ohřátou na 50 stupňů, kterou pohání oběhové čerpadlo napájené stabilním kmitočtem 50,000 Hz z&nbsp;kontinentální sítě.
-<li>Inženýr na ThinkPadu t520 musí napsat deterministický kód v&nbsp;jazyce C, zkompilovat jej a&nbsp;ověřit logickou integritu registrů.
-\end{itemize</strong></p>
+<h4>Odtrženost od hmotné reality</h4>
+<p>Tento burzovní propad obnažuje fatální křehkost neoliberalismu. Stačí jeden volební výsledek za oceánem, a&nbsp;podle burzovních tabulek má mít rázem tona pšenice na Moravě nebo kubík plynu v&nbsp;podzemním zásobníku v&nbsp;Dolních Bojanovicích úplně jinou hodnotu. Jenže hodnota věcí nevzniká na monitorech na Wall Street.</p>
+<p>Ať už burzovní křivky v&nbsp;New Yorku padají střemhlav dolů, nebo letí do nebes:</p>
+<ul>
+<li>Půda v&nbsp;polabské nížině stále vyžaduje poctivou orbu a&nbsp;setí ozimů bez ohledu na kurz indexu Nasdaq.</li>
+<li>Pekař v&nbsp;pekařství na Seifertově ulici musí ve čtyři hodiny ráno vstát, zadělat kvas a&nbsp;sázet křupavé rohlíky do rozpálené pece.</li>
+<li>Litinový radiátor pod oknem potřebuje teplou vodu ohřátou na 50 stupňů, kterou pohání oběhové čerpadlo napájené stabilním kmitočtem 50,000 Hz z&nbsp;kontinentální sítě.</li>
+<li>Inženýr na ThinkPadu t520 musí napsat deterministický kód v&nbsp;jazyce C, zkompilovat jej a&nbsp;ověřit logickou integritu registrů.</li>
+</ul>
 <p>Svět nestojí na spekulacích ani na panice burzovních makléřů, kteří se hroutí u&nbsp;skleněných pultů. Svět stojí a&nbsp;padá s&nbsp;fyzickou prací lidí, kteří umějí vzít do ruky šroubovák, lopatu, páječku a&nbsp;chléb. Ať si burzy padají třeba do pekla – naše dílna pracuje dál.</p>
-            
-            <p class="signature" style="text-align:right; font-weight:bold; margin-top:16px;">--τέχνη &amp; kof</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT // 600 DPI PRINT SUITE
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
 </body>
 </html>

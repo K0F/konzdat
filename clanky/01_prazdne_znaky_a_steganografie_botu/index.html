@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>I. NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT I</p>
+        <h1>NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</h1>
+        <p class="subtitle">Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art01_unicode_stego.png" alt="NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG">
+            <figcaption>Obr. 1: Anatomie neviditelného spektra Unicode (ZWSP U+200B, ZWNJ U+200C, BOM U+FEFF) a kolize v lexikálním analyzátoru.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>V&nbsp;posledních měsících jsme svědky tiché, ale zásadní strukturální proměny digitálního písma. Běžný uživatel, novinář či programátor stále vnímá text jako prostou a&nbsp;čitelnou sekvenci viditelných glyfů – písmen, číslic a&nbsp;interpunkčních znamének. Pod tímto zdánlivě klidným povrchem se však rozprostírá rozsáhlé a&nbsp;nebezpečné spektrum tzv. neviditelných znaků standardu Unicode. Původně vznikly s&nbsp;bohulibým záměrem: měly řešit jemnou mikrotypografii, vícejazyčnou sazbu arabského či indického písma nebo řízení dvousměrného toku textu. Dnes se však staly primárním nástrojem pro neviditelnou steganografii, skryté sledování původu textu a&nbsp;utajenou komunikaci mezi autonomními boty za zády člověka.</p>
+<h4>Anatomie neviditelného spektra Unicode</h4>
+<p>Standard Unicode definuje celou řadu znaků, které při běžném vykreslení nezabírají žádnou šířku nebo dokonale napodobují běžnou mezeru:</p>
+<ul>
+<li><strong>ZWSP (U+200B, Zero Width Space):</strong> Nulová mezera (UTF-8 bajty <code>0xE2 0x80 0x8B</code>). Slouží jako neviditelný oddělovač slov.</li>
+<li><strong>ZWNJ (U+200C, Zero Width Non-Joiner):</strong> Zabraňuje slití ligatur (<code>0xE2 0x80 0x8C</code>).</li>
+<li><strong>ZWJ (U+200D, Zero Width Joiner):</strong> Vynucuje spojení glyfů (<code>0xE2 0x80 0x8D</code>), masivně zneužívaný u&nbsp;složených emoji.</li>
+<li><strong>WJ (U+2060, Word Joiner):</strong> Zabraňuje zalomení řádku v&nbsp;daném bodě bez jakékoli viditelné mezery.</li>
+<li><strong>BOM / ZWNBSP (U+FEFF):</strong> Byte Order Mark, v&nbsp;textu fungující jako neviditelná nezlomitelná mezera nulové šířky (<code>0xEF 0xBB 0xBF</code>).</li>
+<li><strong>NBSP (U+00A0):</strong> Nezlomitelná mezera (<code>0xC2 0xA0</code>), která má viditelnou šířku, ale jiný bajtový kód než ASCII mezera (<code>0x20</code>).</li>
+<li><strong>Tag Characters (Plane 14, U+E0001–U+E007F):</strong> Sada 128 neviditelných řídicích znaků zrcadlících celou ASCII tabulku.</li>
+<li><strong>Bidi Overrides (RLO U+202E, LRO U+202D):</strong> Řídicí znaky pro změnu směru toku textu zleva doprava a&nbsp;zprava doleva.</li>
+</ul>
+<h4>Steno-komunikace a&nbsp;skryté kanály syntetických agentů</h4>
+<p>Propojením těchto neviditelných entit vznikají tzv. covert channels (skryté komunikační kanály). Dva autonomní softwaroví boti si mohou vyměňovat binární data přímo v&nbsp;těle veřejného tweetu, git commitu, komentáře na sociální síti nebo e-mailu. Stačí prostá binární modulace: ZWSP představuje logickou nulu a&nbsp;ZWNJ logickou jedničku. Do zdánlivě nevinné věty o&nbsp;počasí tak lze bez vědomí lidského čtenáře vložit zašifrovaný hash, exfiltrovaný privátní klíč nebo instrukci pro koordinovaný útok botnetu. Při použití čtyřstavové modulace (ZWSP, ZWNJ, ZWJ, BOM) lze na jediný neviditelný znak zakódovat rovnou dva bity informace.</p>
+<p>Korporátní laboratoře vyvíjející velké jazykové modely (LLM) tuto techniku cynicky adoptovaly pro tzv. <em>LLM watermarking</em>. Každý odstavec textu vygenerovaný komerční neuronovou sítí je nepozorovaně proložen matematicky spočítaným vzorcem nulových mezer. Tento digitální cejch slouží korporacím k&nbsp;detekci syntetického obsahu a&nbsp;sledování jeho šíření po síti, aniž by uživatel tušil, že přenáší skrytý tracker. Stejně tak útočníci používají nulové mezery k&nbsp;rozbíjení detekčních regexů (např. řetězec <code>s\u200be\u200bl\u200be\u200bc\u200bt</code> projde přes bezpečnostní filtr hledající SQL injection, ale cílový interpret jej po normalizaci vyhodnotí jako platný příkaz).</p>
+<h4>Kataklyzma pro kompilátory a&nbsp;lexikální analyzátory</h4>
+<p>Počítačové překladače, linkery a&nbsp;systémové shelly jsou striktně deterministické automaty stavěné na čisté ASCII nebo striktně specifikované UTF-8 gramatice. Když se neviditelný znak dostane do zdrojového kódu přes schránku (clipboard) při kopírování z&nbsp;webového prohlížeče, nastává totální kolaps lexikální analýzy:</p>
+<ul>
+<li><strong>GCC a&nbsp;Clang v&nbsp;C/C++:</strong> Kompilátor narazí na neočekávaný bajt a&nbsp;vygeneruje kryptickou chybu: <code>error: stray '\302' in program</code>. Číslo 302 je osmičkový zápis hexadecimálního bajtu <code>0xC2</code>, což je první polovina dvoubajtové sekvence pro nezlomitelnou mezeru NBSP (<code>0xC2 0xA0</code>). Vývojář vidí na obrazovce naprosto bezchybný kód s&nbsp;mezerami, ale překladač jej odmítá zpracovat.</li>
+<li><strong>Python a&nbsp;whitespace sémantika:</strong> Python definuje blokovou strukturu programu pomocí odsazení řádků. Pokud se mezi standardní mezery (<code>0x20</code>) vloudí nezlomitelná mezera (<code>0xC2 0xA0</code>) nebo ZWSP, interpret selže s&nbsp;chybou <code>IndentationError: unindent does not match any outer indentation level</code> nebo <code>SyntaxError: invalid non-printable character U+200B</code>. Hledání takové chyby v&nbsp;rozsáhlém skriptu představuje hodiny marné frustrace.</li>
+<li><strong>POSIX Shell a&nbsp;globbing:</strong> V&nbsp;bashi způsobí neviditelný znak rozpad proměnných. Příkaz <code>[\ "$a"\ =\ "b"\ ]</code> selže, protože skrytý znak způsobí neshodu řetězců. Znak ZWSP na konci shebangu (<code>#!/bin/bash\u200b</code>) způsobí, že jádro Linuxu ohlásí: <code>no such file or directory</code>, protože hledá binárku <code>bash</code> s&nbsp;neviditelným ocáskem.</li>
+<li><strong>Zranitelnost Trojan Source (CVE-2021-42574):</strong> Zneužitím znaků pro změnu směru toku textu (RLO/LRO) lze v&nbsp;textovém editoru opticky prohodit pořadí tokenů. Kód, který se lidskému recenzentovi jeví jako bezpečný komentář, je kompilátorem přeložen jako kritická bezpečnostní zadní vrátka.</li>
+</ul>
+<h4>Etická podlost a&nbsp;zrada principu WYSIWYG</h4>
+<p>Proč musíme tuto techniku označit za ze své podstaty <em>podlou</em>? Písmo je nejstarší společenskou smlouvou lidstva. Po tisíciletí platil základní etický axiom: <em>Co vidíš, to čteš</em>. Princip WYSIWYG (What You See Is What You Get) není jen sloganem prvních grafických textových procesorů Xerox PARC, ale fundamentálním pilířem kognitivní důvěry mezi člověkem, textem a&nbsp;strojem.</p>
+<p>Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomní algoritmy, dohledové platformy a&nbsp;korporátní monopoly vidí a&nbsp;manipulují celou skrytou dimenzi dat, zatímco lidský operátor zůstává záměrně slepý a&nbsp;bezbranný. Je to digitální obdoba neviditelného inkoustu tajné policie, zákeřná forma sémantického znečištění společného prostoru.</p>
+<p>Obrana samizdatu je proto jednoznačná a&nbsp;radikální: musíme odmítnout tichou infiltraci. Náš démon <code>clip-sanitizer</code>, nasazený napříč celou flotilou, zachytává schránku X11 a&nbsp;nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a&nbsp;lidský.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+</body>
+</html>

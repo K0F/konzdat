@@ -63,7 +63,10 @@ def load_all_articles(konzdat_root=None):
         konzdat_root = REPO_ROOT
     clanky_dir = os.path.join(konzdat_root, "clanky")
     articles = []
-    dirs = sorted([d for d in glob.glob(os.path.join(clanky_dir, "[0-9][0-9]_*")) if os.path.isdir(d)])
+    dirs = sorted([
+        d for d in glob.glob(os.path.join(clanky_dir, "[0-9][0-9]_*"))
+        if os.path.isdir(d) and not os.path.basename(d).startswith("00_")
+    ])
     for d in dirs:
         slug = os.path.basename(d)
         md_file = os.path.join(d, "clanek.md")
@@ -116,6 +119,15 @@ def load_all_articles(konzdat_root=None):
             m_tex = re.search(r"\\begin\{multicols\}\{2\}(.*?)\\end\{multicols\}", c, re.DOTALL)
             if m_tex:
                 text_latex = m_tex.group(1).strip()
+                text_latex = re.sub(
+                    r"^\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\\end\{center\}\s*(?:\\vspace\{[^}]*\})?",
+                    "",
+                    text_latex,
+                    count=1,
+                    flags=re.DOTALL
+                ).strip()
+                text_latex = re.sub(r"\\begin\{flushright\}.*?\\end\{flushright\}", "", text_latex, flags=re.DOTALL)
+                text_latex = re.sub(r"\\par\\vspace\{[^}]*\}\\hfill\{\\footnotesize\\textbf\{.*?\}\}", "", text_latex)
                 text_latex = re.sub(r"\\hfill\{\\footnotesize\\textbf\{.*?\}\}", "", text_latex)
                 text_latex = re.sub(r"(--kof|--τέχνη & kof|--kof & τέχνη)\s*$", "", text_latex.strip()).strip()
 
@@ -1652,14 +1664,60 @@ def build_issue(issue_code=None):
     }
     
     # Automatické začlenění dokončených příspěvků ze schránky (inbox)
+    inbox_entries = []
     try:
         from lib.inbox import get_finished_entries_for_issue
-        inbox_entries = get_finished_entries_for_issue(issue_id)
+        inbox_entries = get_finished_entries_for_issue(issue_id) or []
+    except Exception:
+        pass
+
+    if week_num >= 46:
+        # V novém čísle (W46+) skladujeme výhradně současné články a příspěvky daného týdne,
+        # žádné zděděné rubriky a články z minulých čísel (W44/W45).
+        # Perex je již samostatným článkem [00] v poli "articles".
+        legacy_keys = [
+            "perex",
+            "manifesto",
+            "web10_manifestos",
+            "illustrations",
+            "observator_dispatches",
+            "lidove_noviny_1918_and_socialist_pamphlet",
+            "cypherpunks_and_permaculture",
+            "eastern_80s_counterculture_and_nowadays",
+            "chrtan_archivu_dokoran",
+            "ai_hacking_and_revolution",
+            "yt_subscript_quotes",
+            "neviditelny_pes_and_ancestors",
+            "theatre_film_art_news",
+            "in_memoriam_departures",
+            "esoteric_orloj",
+            "lost_and_found",
+            "completely_useless_information",
+            "useful_life_hacks",
+            "varime_s_cibuli",
+            "zizkovske_legendy_a_bizar",
+            "easter_eggs_and_glitches",
+            "fake_classified_ads",
+            "cosmic_endless_loop",
+            "radical_software_lunar",
+            "historical_parallels",
+            "distantly_related_hacks",
+            "academic_intellectual_spikes",
+            "lidl_week_discounts",
+        ]
+        for k in legacy_keys:
+            issue.pop(k, None)
+
+        if inbox_entries:
+            issue["very_early_and_late_submissions"]["entries"] = inbox_entries
+        else:
+            issue.pop("very_early_and_late_submissions", None)
+    else:
+        # Starší čísla (W44/W45) neobsahují traktáty z W46
+        issue["articles"] = []
         if inbox_entries:
             issue["very_early_and_late_submissions"]["entries"].extend(inbox_entries)
-    except Exception as e:
-        pass
-    
+
     return issue
 
 build_issue_w44 = build_issue

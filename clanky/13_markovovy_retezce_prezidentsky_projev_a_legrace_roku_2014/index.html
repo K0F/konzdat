@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XIII. ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014 — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10.5pt;
+            line-height: 1.42;
+            max-width: 980px;
+            margin: 18px auto;
+            padding: 24px 28px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 28px;
+            column-rule: 1.5px solid #444;
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XIII</p>
+        <h1>ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014</h1>
+        <p class="subtitle">O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art13_markov_speech_2014.png" alt="ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014">
+            <figcaption>Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.</figcaption>
+        </figure>
+        <div class="article-body">
+            <h4>I. NÁLEZ V&nbsp;ARCHIVU: JEDEN STISK KLÁVESY</h4>
+<p>V&nbsp;hlubinách archivu našich neuronových experimentů (<code>MarkovSpeech.pde</code>, přímý potomek skic <code>markovChainGenerator.pde</code> a&nbsp;<code>markovsTTS.pde</code> z&nbsp;let 2014–2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis: \begin{center} <code>ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]</code> \end{center} Černá plocha plátna, monochromatické žluté písmo a&nbsp;jediné interakční pravidlo: stiskni mezerník. S&nbsp;každým stiskem tlačítka se z&nbsp;terminálu začne linout proud státnické řeči:</p>
+<blockquote>„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a&nbsp;společenský smír. Důvěra v&nbsp;instituce pramení z&nbsp;čistého svědomí a&nbsp;práce. Pravda a&nbsp;láska musí zvítězit nad lží a&nbsp;nenávistí v&nbsp;této chvíli, kdy hospodářská síla a&nbsp;technologická tvořivost tvoří budoucnost...“</blockquote>
+<p>Čtete to a&nbsp;v&nbsp;hlavě se vám okamžitě rozeznívá známý tón. Slyšíte slavnostní fanfáry z&nbsp;Libuše, vidíte červený koberec ve Španělském sále Pražského hradu a&nbsp;vážnou tvář prezidenta republiky pronášejícího novoroční poselství. Má to neotřesitelnou vážnost, má to bezchybnou českou gramatiku, správné pády i&nbsp;dokonalou rétorickou kadenci syntézy Masaryka, Havla, Klause a&nbsp;Zemana.</p>
+<p>Má to všechno — kromě jediné věci: nemá to ani stopový atom skutečného myšlenkového obsahu.</p>
+<h4>II. ANATOMIE STUPIDNÍHO ALGORITMU</h4>
+<p>Když ruský matematik Andrej Andrejevič Markov v&nbsp;roce 1906 počítal střídání samohlásek a&nbsp;souhlásek v&nbsp;Puškinově <em>Evženu Oněginovi</em>, zkoumal řetězce náhodných proměnných s&nbsp;naprostou absencí paměti:</p>
+<div class="math-block" style="text-align:center; font-family:monospace; font-size:8.5pt; background:#dcdcdc; padding:4px 8px; margin:6px 0; border:1px solid #888;">P(X_{t+1} = x \mid X_t = x_t, \dots, X_0 = x_0) = P(X_{t+1} = x \mid X_t = x_t)</div>
+<p>Markovův řetězec 1. řádu je výpočetně téměř urážlivě primitivní. Nemá žádné skryté stavy, žádnou sémantickou mapu světa, žádné povědomí o&nbsp;tom, co je stát, občan či inflace. Je to pouhá dvourozměrná tabulka — vážená matice přechodů mezi sousedními slovy.</p>
+<p>Pokud se generátor nachází ve stavu <code>historické</code>, s&nbsp;pravděpodobností 70 % skočí na slovo <code>křižovatce</code>. Když dorazí na <code>křižovatce</code>, hodí kostkou a&nbsp;vybere buď tečku, nebo spojku <code>kde</code>, anebo odbočí na vedlejší rétorickou větev o&nbsp;<code>společenském smíru</code>.</p>
+<p>Je to kulička kutálející se po nakloněné desce s&nbsp;hřebíky. Algoritmus je slepý, hluchý a&nbsp;v&nbsp;nejhlubším smyslu slova stupidní. Je to statistická mapa lokálního sousedství, která produkuje syntaktickou plausibilitu: text, který na povrchu „dává smysl“, ale uvnitř nenese žádné sdělení.</p>
+<h4>III. LEGRACE ROKU 2014: SMÍCH NAD DUTOSTÍ MOCI</h4>
+<p>Proč jsme z&nbsp;toho měli před deseti lety takovou neskonalou legraci? Proč se nad těmito Processingovými skicami v&nbsp;dílnách, ateliérech akademií a&nbsp;po žižkovských hospodách řvali smíchy lidé od výtvarného umění po teoretickou fyziku?</p>
+<p>Ten smích pramenil z&nbsp;okamžitého a&nbsp;nemilosrdného odhalení:</p>
+<p><strong>1. Smáli jsme se politikům, nikoli počítači:</strong> Vtip nespočíval v&nbsp;tom, jak je ten kód chytrý. Vtip byl v&nbsp;tom, jak primitivní je jazyk politické moci. Náš stostránkový korpus prezidentských projevů odhalil, že státníci na tribunách nemyslí o&nbsp;nic hlouběji než náš čtyřicetiřádkový skript v&nbsp;Javě. Celý ten majestátní aparát státu operoval v&nbsp;nízkoentropickém kruhu třiceti vyprázdněných frází. Politik nepromýšlí ontologii národa; provádí náhodnou procházku grafem bezpečných spojení. Jakmile řekne „stojíme na...“, pud sebezáchovy mu nedovolí říct nic jiného než „křižovatce“.</p>
+<p><strong>2. Dadaistická tradice a&nbsp;patafyzický automat:</strong> V&nbsp;roce 2014 jsme vnímali Markovovy generátory v&nbsp;přímé linii Tristana Tzary (stříhání novinových článků z&nbsp;klobouku), Raymonda Queneaua a&nbsp;skupiny Oulipo (<em>Sto tisíc miliard básní</em>). Byl to mechanický vtip. Patafyzický aparát, který zhmotnil absurditu byrokracie do jednoho kliknutí tlačítka. Každý věděl, že jde o&nbsp;trik, zrcadlo nastavené společenskému divadlu.</p>
+<p>Nikoho by tenkrát ani v&nbsp;nejdivočejším deliriu nenapadlo tvrdit, že ten Processingový sketch „myslí“, nebo že v&nbsp;něm dřímá zárodek obecné inteligence. Byla to veselá, osvobozující a&nbsp;drzá technická satira.</p>
+<h4>IV. KOCOVINA ROKU 2026: Z&nbsp;GROTESKY NÁBOŽENSTVÍ</h4>
+<p>A&nbsp;pak se stalo něco nepochopitelného. Uplynula dekáda — a&nbsp;globální technosféra ztratila smysl pro humor.</p>
+<p>Vezměte tentýž naprosto stupidní princip pravděpodobnostního přechodu mezi slovy:</p>
+<div class="math-block" style="text-align:center; font-family:monospace; font-size:8.5pt; background:#dcdcdc; padding:4px 8px; margin:6px 0; border:1px solid #888;">w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)</div>
+<p>Místo matice o&nbsp;rozměru $50 \times 50$ slov ji nafoukněte do matice o&nbsp;stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z&nbsp;vlastních elektráren. A&nbsp;na výstupu dostanete... přesně totéž.</p>
+<p>Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a&nbsp;působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.</p>
+<p>Jenže zatímco v&nbsp;roce 2014 byl „One-Button Presidential Speech“ otevřeným vtipem, v&nbsp;roce 2026 před tímto principem klečí generální ředitelé nadnárodních korporací, vládní zmocněnci a&nbsp;zástupy fascinovaných uživatelů, kteří v&nbsp;prázdné pravděpodobnostní mapě hledají orákulum.</p>
+<p>Z&nbsp;dadaistického gagu se stala nová teologie. A&nbsp;to je skutečná tragikomedie naší doby: když zapomenete, jak funguje triviální algoritmus přechodu stavů, začnete kukačkové hodiny považovat za živého boha.</p>
+<h4>V. ZÁCHRANA KRITICKÉHO ROZUMU</h4>
+<p>Proto se v&nbsp;naší dílně ke skriptu <code>MarkovSpeech.pde</code> stále vracíme. Ne jako k&nbsp;muzeálnímu kousku, ale jako k&nbsp;očistné lázni kritického inženýrství:</p>
+<p><strong>1. Průhlednost proti mýtu:</strong> Kód, který má 180 řádků a&nbsp;běží offline na starém notebooku bez kapky cloudu, nelze obestřít korporátní mystikou. Vidíte každou váhu, každý přechod, každé cinknutí kuličky mezi uzly sítě.</p>
+<p><strong>2. Hranice mezi formou a&nbsp;obsahem:</strong> Připomíná nám základní lidskou pravdu — to, že něco zní vznešeně, gramaticky správně a&nbsp;plynule, ještě neznamená, že je v&nbsp;tom přítomna pravda. Jazyk zbavený lidského těla, potu, chyb a&nbsp;politické odvahy je pouhým šumem v&nbsp;Markovově korytě.</p>
+<p>Až budete příště poslouchat slavnostní projev politika — ať už z&nbsp;televizní obrazovky, nebo vygenerovaný nejnovějším komerčním cloudovým modelem za miliardy dolarů — vzpomeňte si na žluté okno Processingu z&nbsp;roku 2014.</p>
+<p>Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spoluobčané stojí na křižovatce. A&nbsp;za tím vším je jen tiché, prázdné a&nbsp;nekonečně směšné cvakání mechanických relé.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+</body>
+</html>
