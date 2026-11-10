@@ -6,7 +6,7 @@
 
 [Vyobrazení: Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.]
 
-Hlavní doménou programovacích prostředí, jako je Processing nebo SuperCollider, je schopnost vytvářet „živé“ programy — tedy programy běžící v reálném čase, které přímo reagují na své okolí. Stejně jako jsem v knize o Processingu používal výraz syntetický obraz pro obraz složený z logických prvků v čase, pracujeme v naší žižkovské dílně se syntetickým zvukem, který v reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
+Hlavní doménou programovacích prostředí, jako je Processing nebo SuperCollider, je schopnost vytvářet „živé“ programy — tedy programy běžící v reálném čase, které přímo reagují na své okolí. Stejně jako jsem v knize o Processingu používal výraz syntetický obraz pro obraz složený z logických prvků v čase, pracujeme v naší dílně na periferii Vinohrad se syntetickým zvukem, který v reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
 
 
 --- CÍVKA U ZDI MÍSTO RANNÍHO BUDÍKU ---

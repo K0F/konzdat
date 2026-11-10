@@ -175,13 +175,10 @@ def cmd_status(args):
     print(f"  Next Release Cutoff: Every Friday 16:00 CET ({deadline.strftime('%Y-%m-%d %H:%M')})")
     print(f"  Time Remaining     : {remaining}")
     
-    # Moonphase
+    # Moonphase (direct call to moonphase script)
     try:
-        sys.path.insert(0, os.path.expanduser("~/bin"))
-        import moonphase
-        if hasattr(moonphase, 'get_moon_metrics'):
-            m = moonphase.get_moon_metrics()
-            print(f"  Lunar Phase Status : {m['summary']}")
+        mp_out = subprocess.check_output(["/home/kof/bin/moonphase", "--summary"], text=True).strip()
+        print(f"  Lunar Phase Status : {mp_out}")
     except Exception as e:
         print(f"  Lunar Phase Status : [unreachable: {e}]")
         

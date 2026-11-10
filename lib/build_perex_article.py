@@ -48,7 +48,7 @@ def run_vlna_html(text):
 ARTICLE_SECTIONS = [
     {
         "heading": "1. Páteční uzávěrka a lunární ticho podkroví",
-        "text": """Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do novoluní — synodická lunace #313 s nulovým osvětlením měsíčního disku. Za oknem žižkovského podkroví sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód."""
+        "text": """Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 2. měsíčního cyklu — do novoluní s tichým začátkem nové lunace. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód."""
     },
     {
         "heading": "2. Topologie pěti uzlů: KVM matice, nanosekundový čas a osvobozený Android",
@@ -68,7 +68,7 @@ Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a Dovecot p
     },
     {
         "heading": "4. Termodynamika 50 Hz, rádiové vlny a ranní probouzení města",
-        "text": """Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a šestou hodinou, kdy pekaři zapínají pece na Seifertově ulici a z vozoven vyjíždějí první tramvaje linek 9 a 26, zátěžový ráz srazí frekvenci k 49.940 Hz a exponenciální syntezátor rozezní stůl hlubokým kovovým varováním.
+        "text": """Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a šestou hodinou, kdy pekaři zapínají pece na Vinohradech a z vozoven vyjíždějí první tramvaje, zátěžový ráz srazí frekvenci k 49.940 Hz a exponenciální syntezátor rozezní stůl hlubokým kovovým varováním.
 Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V reálném čase odchytáváme telemetrické depeše Wireless M-Bus z poměrových měřidel tepla na radiátorech celého činžovního domu a ukládáme jejich spotřebu do strukturovaného archivu heat_meters.jsonl. Teplo a elektřina přestávají být anonymní komoditou z faktury; stávají se hmatatelným pulzem domu."""
     },
     {
@@ -79,7 +79,7 @@ Na poli syntézy kódu jsme dosáhli monumentálního skoku v projektu processin
     {
         "heading": "6. Fragilní lehkost všedního dne: Rohlík, káva a kalafuna",
         "text": """Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru.
-Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na Seifertově ulici, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky.
+Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na periferii Vinohrad, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky.
 Technika v naší podkrovní dílně neslouží k útěku ze světa ani k budování digitální klece. Je nástrojem suverenity, záchrany paměti a čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a podepsané vlastní krví i křemíkem."""
     }
 ]
@@ -158,7 +158,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \renewcommand{\headrulewidth}{1.2pt}
 \renewcommand{\footrulewidth}{1.2pt}
 \fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ PEREX}}
-\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
 \fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
 \fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
 
@@ -339,7 +339,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <p class="meta">THE OBSERVATOŘ KONZDAT // REDAKČNÍ PEREX & KRONIKA FLOTILY</p>
         <h1>__TITLE__</h1>
         <p class="subtitle">__SUBTITLE__</p>
-        <p class="meta">10. LISTOPADU 2026 | PRAHA-ŽIŽKOV | BROTHER DCP-J4120DW 600 DPI PRINT SUITE</p>
+        <p class="meta">10. LISTOPADU 2026 | PRAHA — PERIFERIE VINOHRAD | BROTHER DCP-J4120DW 600 DPI PRINT SUITE</p>
     </header>
     <main class="columns">
         <figure class="illustration-box">
@@ -385,7 +385,7 @@ txt_lines.append("=" * 76)
 txt_lines.append("THE OBSERVATOŘ KONZDAT // REDAKČNÍ PEREX & SEDMIDENNÍ KRONIKA FLOTILY")
 txt_lines.append(TITLE)
 txt_lines.append(SUBTITLE)
-txt_lines.append("Datum: 10. listopadu 2026 | Praha-Žižkov | Copyleft CC0 1.0 Universal")
+txt_lines.append("Datum: 10. listopadu 2026 | Praha — periferie Vinohrad | Copyleft CC0 1.0 Universal")
 txt_lines.append("=" * 76)
 txt_lines.append("")
 

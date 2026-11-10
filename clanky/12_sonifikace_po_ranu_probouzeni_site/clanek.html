@@ -210,7 +210,7 @@
             <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn" data-slug="12_sonifikace_po_ranu_probouzeni_site" onclick="toggleApproval('12_sonifikace_po_ranu_probouzeni_site')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <button type="button" class="approve-btn is-approved" data-slug="12_sonifikace_po_ranu_probouzeni_site" onclick="toggleApproval('12_sonifikace_po_ranu_probouzeni_site')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
             <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
             &nbsp;|&nbsp;
             <a href="clanek.md">[MD]</a>
@@ -229,7 +229,7 @@
             <figcaption>Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.</figcaption>
         </figure>
         <div class="article-body">
-            <p>Hlavní doménou programovacích prostředí, jako je <em>Processing</em> nebo <em>SuperCollider</em>, je schopnost vytvářet „živé“ programy — tedy programy běžící v&nbsp;reálném čase, které přímo reagují na své okolí. Stejně jako jsem v&nbsp;knize o&nbsp;<em>Processingu</em> používal výraz <em>syntetický obraz</em> pro obraz složený z&nbsp;logických prvků v&nbsp;čase, pracujeme v&nbsp;naší žižkovské dílně se <em>syntetickým zvukem</em>, který v&nbsp;reálném čase převádí do slyšitelné podoby chvění elektrické sítě.</p>
+            <p>Hlavní doménou programovacích prostředí, jako je <em>Processing</em> nebo <em>SuperCollider</em>, je schopnost vytvářet „živé“ programy — tedy programy běžící v&nbsp;reálném čase, které přímo reagují na své okolí. Stejně jako jsem v&nbsp;knize o&nbsp;<em>Processingu</em> používal výraz <em>syntetický obraz</em> pro obraz složený z&nbsp;logických prvků v&nbsp;čase, pracujeme v&nbsp;naší dílně na periferii Vinohrad se <em>syntetickým zvukem</em>, který v&nbsp;reálném čase převádí do slyšitelné podoby chvění elektrické sítě.</p>
 <h4>Cívka u&nbsp;zdi místo ranního budíku</h4>
 <p>Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu <code>t520</code> zvukový server <code>scsynth</code>, nepotřebujete k&nbsp;němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z&nbsp;vyřazeného telefonního relé, položená u&nbsp;zdi poblíž rozvodu 230 V. Program v&nbsp;reálném čase měří průchody nulou a&nbsp;s&nbsp;vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000 Hz.</p>
 <p>Samotnou frekvenci 50 Hz lidské ucho vnímá jen jako hluboké, jednotvárné bručení, na kterém nepoznáte změnu o&nbsp;několik setin hertzu. Vtip sonifikace spočívá v&nbsp;tom, že tuto nepatrnou odchylku Δ f = f - 50 Hz v&nbsp;programu zesílíme a&nbsp;navážeme na ni parametry zvukové syntézy.</p>
@@ -249,8 +249,8 @@
     </main>
     
     <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
-        <button type="button" class="approve-btn" data-slug="12_sonifikace_po_ranu_probouzeni_site" onclick="toggleApproval('12_sonifikace_po_ranu_probouzeni_site')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="12_sonifikace_po_ranu_probouzeni_site" onclick="toggleApproval('12_sonifikace_po_ranu_probouzeni_site')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
     </div>
     <footer>
         <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>

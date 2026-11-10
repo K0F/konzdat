@@ -319,7 +319,7 @@ def build_issue(issue_code=None):
     author_village_dispatches_w46 = [
         {
             "author": "Kof",
-            "locality": "Žižkovské podkroví // Čtyři obrazovky a kmitočet 50 Hz",
+            "locality": "Podkroví na periferii Vinohrad // Čtyři obrazovky a kmitočet 50 Hz",
             "environment_summary": "ThinkPad t520, Android 14 v podstavci pod ním s myší a schránkou ze Synergy, bezhlavý SuperCollider na tmpfs",
             "text": (
                 "Ranní probuzení před pátou hodinou má své nezaměnitelné kouzlo: v ulici je ještě tma, lampy vrhají dlouhé žluté stíny "
@@ -365,7 +365,7 @@ def build_issue(issue_code=None):
             "text": (
                 "V 5:15 ráno má město zvláštní zvuk. Než se probudí automobilová doprava a ulice zaplaví lidský hluk, "
                 "slyšíte v činžáku jen jemné vibrace topných trubek a hluboké, těžké zaúpění transformátoru ve dvoře. "
-                "To je moment, kdy se zapínají první pekárny na Žižkově a topná tělesa v bytech.\n\n"
+                "To je moment, kdy se zapínají první pekárny na Vinohradech a topná tělesa v bytech.\n\n"
                 "Pustili jsme tento signál přes analogový pásmový filtr na Krásovce. Není to šum — je to hudba kolektivního těla. "
                 "Město dýchá jako jediný obrovský organismus, a když se naučíte naslouchat jeho mikrozvukům, "
                 "přestanete se v něm cítit sami."
@@ -386,7 +386,7 @@ def build_issue(issue_code=None):
         },
         {
             "author": "Jakub",
-            "locality": "Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben",
+            "locality": "Půdní retranslátor a kryptografická mansarda // Periferie Vinohrad",
             "environment_summary": "Raspberry Pi boxC, lokální DNS sinkhole, analýza řetězců TC String z IAB TCF lišt",
             "text": (
                 "Pustili jsme se do analýzy tzv. cookie lišt. Člověk klikne na 'Souhlasím se vším' a v tu ránu se jeho digitální stopa "
@@ -403,7 +403,7 @@ def build_issue(issue_code=None):
     author_village_dispatches_w45 = [
         {
             "author": "Kof",
-            "locality": "Žižkovské podkroví // Pavlač nad kmitočtem sítě",
+            "locality": "Podkroví na periferii Vinohrad // Pavlač nad kmitočtem sítě",
             "environment_summary": "Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu",
             "text": (
                 "Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač "
@@ -583,7 +583,7 @@ def build_issue(issue_code=None):
 
     perex_w46 = (
         f"PEREX PŘIPRAVOVANÉHO ČÍSLA {log_code}: KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY [SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM — {now.strftime('%d. %m. %Y')}]:\n\n"
-        "Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do novoluní — synodická lunace #313 s nulovým osvětlením měsíčního disku. Za oknem žižkovského podkroví sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód.\n\n"
+        "Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 2. měsíčního cyklu — do novoluní s tichým začátkem nové lunace. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód.\n\n"
         "1. TOPOLOGIE PĚTI UZLŮ: KVM MATICE, NANOSEKUNDOVÝ ČAS A OSVOBOZENÝ ANDROID\n"
         "Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader: "
         "Centrální ThinkPad t520 (Arch Linux) s procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a schránku, ale i jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály. "
@@ -597,14 +597,14 @@ def build_issue(issue_code=None):
         "Zároveň při archeologickém průzkumu archivních disků baziny spatřil světlo světa poklad: program KUCHARKA.EXE z let 1998–2021 a 510 autentických záznamů rodinného stolu Heleny Heroutové a Kamily Peškové. Zrekonstruovali jsme zdrojový kód v čistém Free Pascalu (kucharka.pas), nasadili autentické CRT rozhraní Turbo Pascalu 7.0 na pešek.com/kucharka/ (repozitář #79 v Gitea) a nakrmili jej všemi 331 recepty a 568 pokrmy včetně vyřešení matematických zlomků LaTeXu do čistého UTF-8 a českého fulltextového vyhledávače s flexí. "
         "Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a Dovecot převedeny na čistý formát Maildir, vyřešeny chybějící hlavičky a SPF záznamy pro doménu pešek.com a obnoven šifrovaný HTTPS certifikát pro rozhraní Malvína.\n\n"
         "3. TERMODYNAMIKA 50 HZ, RÁDIOVÉ VLNY A RANNÍ PROBOUZENÍ MĚSTA\n"
-        "Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a šestou hodinou, kdy pekaři zapínají pece na Seifertově ulici a z vozoven vyjíždějí první tramvaje linek 9 a 26, zátěžový ráz srazí frekvenci k 49.940 Hz a exponenciální syntezátor rozezní stůl hlubokým kovovým varováním. "
+        "Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a šestou hodinou, kdy pekaři zapínají pece na Vinohradech a z vozoven vyjíždějí první tramvaje, zátěžový ráz srazí frekvenci k 49.940 Hz a exponenciální syntezátor rozezní stůl hlubokým kovovým varováním. "
         "Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V reálném čase odchytáváme telemetrické depeše Wireless M-Bus z poměrových měřidel tepla na radiátorech celého činžovního domu a ukládáme jejich spotřebu do strukturovaného archivu heat_meters.jsonl. Teplo a elektřina přestávají být anonymní komoditou z faktury; stávají se hmatatelným pulzem domu.\n\n"
         "4. ZÁPAS O ČISTOTU TEXTU A TRANSPILER PROCESSING.H\n"
         "Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i skryté sledovací značky komerčních LLM. "
         "Na poli syntézy kódu jsme dosáhli monumentálního skoku v projektu processing.h: náš vlastní AST transpiler pde2c a systémová C knihovna zpracovávají historický korpus 168 reálných skic z roku 2010. Úspěšnost kompilace v čistém GCC vystoupala z původních 21 přes 29 a 43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100% shodu testů na t520 i bazině a sjednotili 14 agentských pluginů napříč všemi stanicemi.\n\n"
         "5. FRAGILNÍ LEHKOST VŠEDNÍHO DNE: ROHLÍK, KÁVA A KALAFUNA\n"
         "Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru. "
-        "Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na Seifertově ulici, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky. "
+        "Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na periferii Vinohrad, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky. "
         "Technika v naší podkrovní dílně neslouží k útěku ze světa ani k budování digitální klece. Je nástrojem suverenity, záchrany paměti a čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a podepsané vlastní krví i křemíkem.\n\n"
         "--τέχνη & kof"
 
@@ -667,12 +667,12 @@ def build_issue(issue_code=None):
             "printer": "Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch",
             "distribution": "Z ruky do ruky, po přátelích, poštou, v kapse kabátu a po drátech",
             "price": "0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo",
-            "moonphase": context.get("lunar_metrics", {}).get("summary", "🌖 Ubývající Měsíc | Phase: 0.6038 | Illumination: 89.7%"),
-            "lunar_time": "DRŽTE LUNÁRNÍ ČAS: VRHÁ SVĚTLO NA SLUNCE TAM, KDE V TU CHVÍLI NENÍ",
+            "moonphase": context.get("lunar_metrics", {}).get("summary", "2. MĚSÍČNÍ CYKLUS | 🌑 Nov (New Moon) | Phase: 0.039 | Illumination: 1.5%"),
+            "lunar_time": "2. MĚSÍČNÍ CYKLUS // DRŽTE LUNÁRNÍ ČAS: VRHÁ SVĚTLO NA SLUNCE TAM, KDE V TU CHVÍLI NENÍ",
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "editorial": (
-            "List The Observatoř Konzdat vychází jako věcná kronika naší dílny, lokální sítě a společné práce. "
+            "List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. "
             "Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. "
             "Číslo Log_26_W46 přináší patnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, "
             "přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, "
@@ -689,7 +689,7 @@ def build_issue(issue_code=None):
         "articles": load_all_articles(REPO_ROOT, only_approved=True),
         "all_articles_meta": load_all_articles(REPO_ROOT, only_approved=False),
         "editorial_board": [
-            {"pseudonym": "Kof", "role": "Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
+            {"pseudonym": "Kof", "role": "Podkroví na periferii Vinohrad, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
             {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},
             {"pseudonym": "Bára", "role": "Půdní mikrobiologie, permakultura, temná komora, alchymie vývojek, byliny a ruční vazba"},
             {"pseudonym": "Lucia", "role": "Akustická fenomenologie, hydrofony, radiofrekvenční smog, Punctum Krásovka a mikrozvuky"},
@@ -1697,7 +1697,7 @@ def build_issue(issue_code=None):
             "channels": [
                 {
                     "medium": "POŠTOVNÍ SCHRÁNKA A DVEŘE",
-                    "coordinate": "Podkroví Žižkov — zaklepejte třikrát na dřevěné dveře, když se svítí",
+                    "coordinate": "Podkroví na periferii Vinohrad — zaklepejte třikrát na dřevěné dveře, když se svítí",
                     "protocol": "Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem."
                 },
                 {

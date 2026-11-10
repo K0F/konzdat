@@ -34,7 +34,7 @@
 \renewcommand{\headrulewidth}{1.2pt}
 \renewcommand{\footrulewidth}{1.2pt}
 \fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W46}}
-\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: [LUNA:NEW] Nov (New Moon)}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: 2. MĚSÍČNÍ CYKLUS}}
 \fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
 \fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
 \begin{document}
@@ -45,14 +45,195 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W46}}\par\vspace{3pt}
 {\small\foliofont \textbf{O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 04 - NOV 10, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA:NEW] Nov (New Moon) | Phase: 0.0386 | Illumination: 1.5\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 04 - NOV 10, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 2. MĚSÍČNÍ CYKLUS | [LUNA:NEW] Nov (New Moon) | Phase: 0.039 | Illumination: 1.5\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
 \textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
-{\itshape\small List The Observatoř Konzdat vychází jako věcná kronika naší dílny, lokální sítě a společné práce. Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. Číslo Log\_26\_W46 přináší patnáct samostatných textů --- od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí a noční záchranu dat ze starého počítače Dell. Vědomosti nesmí být privatizovány.\par\vspace{2pt} --- Redakce The Observatoř Konzdat.}}}
+{\itshape\small List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. Číslo Log\_26\_W46 přináší patnáct samostatných textů --- od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí a noční záchranu dat ze starého počítače Dell. Vědomosti nesmí být privatizovány.\par\vspace{2pt} --- Redakce The Observatoř Konzdat.}}}
 \vspace{6pt}
 \begin{multicols}{2}
+\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W46}
+}}\par\vspace{3pt}
+{\scriptsize\textit{Kompletní soubor patnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art01_unicode_stego.png}\\[1pt]
+{\tiny\textit{Obr. 1: Anatomie neviditelného spektra Unicode (ZWSP U+200B, ZWNJ U+200C, BOM U+FEFF) a kolize v lexikálním analyzátoru.}}
+\end{center}\vspace{3pt}
+Výchozím bodem při práci s~jakýmkoli textem na počítači byla po dlouhá desetiletí prostá úmluva: to, co vidíme na obrazovce, odpovídá tomu, co je uloženo v~paměti stroje. Člověk píše slova, odděluje je mezerou a~stroj tyto znaky jeden po druhém převádí do číselných hodnot. V~poslední době se však do této zdánlivě samozřejmé rovnováhy vkrádá zvláštní nešvar, který stojí za pozornější prozkoumání. Jde o~takzvané neviditelné neboli nulové znaky standardu Unicode.
+
+\textbf{K čemu slouží neviditelný znak?}
+Abychom byli spravedliví, tyto znaky nevznikly se zlým úmyslem. Standard Unicode musel obsáhnout stovky světových písem, z~nichž mnohá — například arabština nebo indická písma — vyžadují jemné řízení toho, zda se dvě sousední písmena v~tisku spojí do slitku, nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Za tímto účelem byly zavedeny řídicí znaky s~nulovou šířkou:
+\begin{itemize}
+\item \textbf{Zero-Width Space (U+200B, v~UTF-8 bajty \texttt{0xE2 0x80 0x8B}):} Znak pro mezislovní předěl, který na obrazovce nezabírá vůbec žádné místo.
+\item \textbf{Zero-Width Non-Joiner (U+200C) a~Joiner (U+200D):} Znaky řídící spojování sousedních glyfů.
+\item \textbf{Byte Order Mark (U+FEFF):} Značka pořadí bajtů, která se uprostřed věty chová jako neviditelná pevná mezera.
+\item \textbf{Bidi Overrides (U+202E, U+202D):} Znaky, které dokážou uprostřed řádku otočit směr čtení zleva doprava na směr zprava doleva.
+\end{itemize}
+
+\textbf{Když si stroje šeptají za zády čtenáře}
+Vtip — a~zároveň jistá záludnost — spočívá v~tom, že zatímco lidské oko tyto znaky v~textu vůbec nezaznamená, pro stroj jsou to plnohodnotné číselné hodnoty jako každé jiné písmeno. Zkusíme-li si představit, že znak \texttt{U+200B} znamená nulu a~znak \texttt{U+200C} jedničku, zjistíme, že do úplně obyčejné věty o~počasí lze mezi jednotlivá slova poschovávat celé věty v~binárním kódu.
+
+To, co dříve bývalo hříčkou kryptografů, dnes běžně využívají automatizované skripty a~velké jazykové modely jako neviditelný vodoznak (\emph{watermarking}). Zkopírujete-li si z~webu odstavec textu, často si s~ním do svého souboru přenesete i~skrytý otisk, podle něhož lze zpětně vysledovat, odkud text pochází a~kdo jej vygeneroval.
+
+\textbf{Zmatek v překladačích a příkazové řádce}
+Ještě nepříjemnější situace nastává, když takový text vložíme do zdrojového kódu programu. Počítačový překladač totiž není navržen k~tomu, aby odhadoval, co jsme měli na mysli; čte bajt po bajtu s~naprostou doslovností:
+\begin{itemize}
+\item \textbf{Překladače jazyka C (\texttt{gcc}, \texttt{clang}):} Narazí-li kompilátor v~kódu na nezlomitelnou mezeru (\texttt{0xC2 0xA0}) nebo nulový znak zkopírovaný z~prohlížeče, zastaví se s~hlášením \texttt{error: stray '\textbackslash{}302' in program}. Na obrazovce přitom vidíte zcela čistý řádek bez jediné chyby.
+\item \textbf{Python a~odsazování bloků:} V~jazyce Python určují mezery na začátku řádku samotnou logiku programu. Připlete-li se mezi běžné mezery (\texttt{0x20}) jediný neviditelný znak, program skončí chybou \texttt{SyntaxError: invalid non-printable character U+200B} a~začátečník i~zkušený programátor nad tím může strávit dlouhé minuty marného hledání.
+\item \textbf{Příkazový řádek (Bash):} Neviditelný znak na konci prvního řádku skriptu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že operační systém ohlásí \texttt{no such file or directory}. Hledá totiž program jménem \texttt{bash} s~neviditelným znakem na konci.
+\end{itemize}
+
+\textbf{Návrat k poctivému textu}
+Chceme-li si zachovat důvěru v~to, co čteme a~píšeme, musíme trvat na starém dobrém pravidle: co je v~souboru, má být vidět i~očima. V~naší síti jsme si proto napsali drobný nástroj \texttt{clip-sanitizer}, který při kopírování textu přes schránku všechny tyto skryté značky tiše odstraní. Text tak zůstává tím, čím má být — poctivým prostředkem dorozumění mezi lidmi i~se strojem.
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [III] MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Kompletní autorizovaný překlad manifestu, mise Weise7 v Neuköllnu, policejní hrozby BKA pro PRISM a nejnovější intervence (2021--2026)}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/ce_logo_mono.png}\\[1pt]
+{\tiny\textit{Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).}}
+\end{center}\vspace{3pt}
+Aniž bychom si to v~každodenním provozu plně uvědomovali, naše současná kultura i~způsob, jakým přemýšlíme, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé. Většinu programů a~zařízení jsme si zvykli pouze pasivně přijímat jako hotové krabičky. Přijmeme-li však roli pouhého spotřebitele, přijímáme s~ní nevědomky i~zájmy a~omezení toho, kdo daný přístroj zkonstruoval.
+
+Právě z~této úvahy vzešla v~říjnu roku 2011 v~berlínském ateliéru \emph{Weise7} práce trojice tvůrců — Juliana Olivera, Gordana Savičiće a~Danji Vasilieva — nazvaná \emph{The Critical Engineering Manifesto} (Manifest kritického inženýrství). Protože tento krátký text přesně vystihuje i~ducha naší práce v~Observatoři, uvádím zde jeho úplný český překlad:
+
+\begin{enumerate}
+\setcounter{enumi}{-1}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item Kritický inženýr považuje inženýrství za nejvlivnější jazyk naší doby, jenž utváří způsob, jakým se pohybujeme, komunikujeme a~přemýšlíme. Prací kritického inženýra je tento jazyk studovat a~využívat tak, aby odhaloval jeho dopady.
+\item Kritický inženýr považuje každou technologii, na které je člověk závislý, za výzvu a~zároveň hrozbu. Čím větší je závislost na určité technologii, tím větší je potřeba zkoumat a~odhalovat její vnitřní fungování — bez ohledu na to, komu patří nebo jaké zákony ji chrání.
+\item Kritický inženýr zvyšuje povědomí o~tom, že s~každým technologickým pokrokem přichází výzva pro naši technickou a~politickou gramotnost.
+\item Kritický inženýr dekonstruuje a~podněcuje podezření vůči bohatým uživatelským prožitkům.
+\item Kritický inženýr vidí skrze iluzi uživatelské přívětivosti až k~formám nesvobodného vlivu a~závislosti.
+\item Kritický inženýr ví, že každé inženýrské dílo v~sobě nese světonázor svého tvůrce.
+\item Kritický inženýr nepřijímá přirozenost technologií jako hotovou věc; chápe je jako pole neustálých společenských a~politických vyjednávání.
+\item Kritický inženýr sleduje vývoj technologií z~historického pohledu, aby pochopil, jak dnešní omezení vyrůstají z~dřívějších rozhodnutí.
+\item Kritický inženýr si je vědom, že psaný kód přesahuje do společenské a~psychologické roviny a~upravuje vztahy mezi lidmi a~stroji.
+\item Kritický inženýr považuje exploit — tedy využití nečekané chyby v~systému — za nejžádanější formu odhalení.
+\item Kritický inženýr považuje neochvějnou důvěru v~technologii za slabost, kterou je třeba podrobit zkoušce.
+\end{enumerate}
+
+\textbf{Empirická práce na hraně zákona}
+Za povšimnutí zde stojí zejména desátý bod: práce s~chybou a~přímým zásahem do sítě. Když skupina v~berlínském Neuköllnu na adrese Weisestraße~7 pracovala, nestavěla neškodné galerijní objekty. Jejich přístroj \emph{PRISM: The Beacon Frame} v~roce 2013 na festivalu Transmediale přímo v~sále zachytával rádiový provoz mobilních telefonů, aby návštěvníkům na vlastní oči ukázal, jak fungují státní odposlechy. Reakce na sebe nenechala dlouho čekat — spolková kriminální policie (BKA) tehdy autorům pohrozila okamžitým zabavením techniky a~trestním stíháním.
+
+I~po rozchodu původního berlínského ateliéru v~těchto přístupech všichni tři autoři pokračují — ať už jde o~klimatické a~síťové simulace Juliana Olivera, výzkum na univerzitě v~Salzburgu u~Gordana Savičiće, nebo rozbory síťové infrastruktury Danji Vasilieva. Jejich práce nám připomíná jednoduchou věc: chceme-li si v~dnešním světě udržet určitý stupeň svobody, nesmíme se bát otevřít kryt stroje a~podívat se, kam skutečně vedou jeho dráty.
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XII] SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art12_grid50_rano_waveform.png}\\[1pt]
+{\tiny\textit{Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.}}
+\end{center}\vspace{3pt}
+Hlavní doménou programovacích prostředí, jako je \emph{Processing} nebo \emph{SuperCollider}, je schopnost vytvářet „živé“ programy — tedy programy běžící v~reálném čase, které přímo reagují na své okolí. Stejně jako jsem v~knize o~\emph{Processingu} používal výraz \emph{syntetický obraz} pro obraz složený z~logických prvků v~čase, pracujeme v~naší dílně na periferii Vinohrad se \emph{syntetickým zvukem}, který v~reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
+
+\textbf{Cívka u zdi místo ranního budíku}
+Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu \texttt{t520} zvukový server \texttt{scsynth}, nepotřebujete k~němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z~vyřazeného telefonního relé, položená u~zdi poblíž rozvodu 230~V. Program v~reálném čase měří průchody nulou a~s~vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000~Hz.
+
+Samotnou frekvenci 50~Hz lidské ucho vnímá jen jako hluboké, jednotvárné bručení, na kterém nepoznáte změnu o~několik setin hertzu. Vtip sonifikace spočívá v~tom, že tuto nepatrnou odchylku $\Delta f = f - 50\text{ Hz}$ v~programu zesílíme a~navážeme na ni parametry zvukové syntézy.
+
+\textbf{1. Noční klid (03:30–04:45)}
+Mezi třetí a~pátou hodinou ranní celé město spí. Těžké parní a~vodní turbíny elektráren se otáčejí v~klidné rovnováze a~frekvence v~celoevropské síti plave jen v~úzkém rozmezí $\pm 10\,\text{mHz}$ kolem padesáti hertzů. Ve sluchátkách je v~tuto dobu slyšet klidný, čistý souzvuk s~velmi pomalými zázněji, které připomínají pravidelný dech spícího člověka.
+
+\textbf{2. Ranní záběr města (05:15–06:00)}
+Kolem čtvrt na šest se však obraz začne proměňovat. V~pekárnách se zapínají pece, v~měnírnách Dopravního podniku naskakují napaječe pro první ranní tramvaje a~v~tisících kuchyní se současně rozsvěcují světla a~varné konvice.
+
+Tento náhlý odběr si bere energii přímo z~setrvačnosti rotujících turbín v~elektrárnách. Otáčky generátorů nepatrně klesnou a~frekvence sítě se během několika minut propadne z~50,010~Hz k~hodnotě 49,940~Hz. V~našem programu se tato změna projeví ve třech krocích:
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item \textbf{Zrychlení záznějů (heterodyn):} Rozdíl mezi pevným vnitřním kmitočtem 50,000~Hz a~klesající frekvencí sítě zrychlí tepání zvuku na 6 až 8 pulzů za sekundu.
+\item \textbf{Otevření FM spektra:} Modulační index v~\emph{SuperCollideru} je navázán na druhou mocninu odchylky. Jak frekvence klesá, z~čistého tónu začnou vystupovat vyšší harmonické složky a~zvuk získá kovový, napjatý témbr.
+\item \textbf{Spodní rezonance:} Protože je odchylka záporná ($\Delta f < 0$), otevře program dolní propust se saturací (\texttt{tanh}), takže v~sluchátkách doslova cítíte, jak soustava zabrala do kopce.
+\end{enumerate}
+
+O~několik minut později naskočí do regulace přečerpávací elektrárny a~frekvence se pomalu vrací zpět k~50,000~Hz. Zvuk se znovu uklidní. Poslouchat po ránu tento přímý přenos z~elektrické zásuvky má zvláštní kouzlo: dříve než člověk otevře noviny nebo vyjde na ulici, slyší na vlastní uši, jak se celé město kolem něj probudilo do práce.
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XIII] ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku --- a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art13_markov_chain_matrix.png}\\[1pt]
+{\tiny\textit{Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.}}
+\end{center}\vspace{3pt}
+\subsubsection*{I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY}
+Procházíme-li starší adresáře v~našem \emph{sketchbooku} z~let 2014 až 2016, narazíme mezi tehdejšími experimenty v~\emph{Processingu} na drobný program nazvaný \texttt{MarkovSpeech.pde} (příbuzný skic \texttt{markovChainGenerator.pde} a~\texttt{markovsTTS.pde}). Program má po spuštění jen černé okno, žluté neproporcionální písmo a~krátký nadpis:
+
+\texttt{ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]}
+
+Ovládání je zredukováno na jedinou klávesu. Kdykoli stisknete mezerník, vypíše program do okna nový odstavec slavnostního projevu:
+\begin{quote}
+„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a~společenský smír. Důvěra v~instituce pramení z~čistého svědomí a~práce. Pravda a~láska musí zvítězit nad lží a~nenávistí v~této chvíli, kdy hospodářská síla a~technologická tvořivost tvoří budoucnost...“
+\end{quote}
+Čtete-li tyto věty nahlas, okamžitě v~nich uslyšíte známou kadenci novoročních projevů z~Pražského hradu — zvláštní směsici obratů T.~G.~Masaryka, Václava Havla, Václava Klause i~Miloše Zemana. Věty mají správnou českou stavbu, přirozeně plynou a~tváří se nesmírně závažně. Přitom v~nich není vůbec žádná myšlenka.
+
+\subsubsection*{II. JAK FUNGUJE MARKOVŮV ŘETĚZEC}
+To, co na obrazovce působí jako státnická úvaha, řídí ve skutečnosti jeden z~nejjednodušších statistických postupů vůbec. Když ruský matematik Andrej Andrejevič Markov v~roce 1906 ručně počítal střídání samohlásek a~souhlásek v~Puškinově \emph{Evženu Oněginovi}, popsal proces, v~němž pravděpodobnost následujícího stavu závisí pouze na stavu právě probíhajícím, nikoli na celé předchozí historii:
+\begin{equation*}
+\begin{aligned}
+P(X_{t+1} = x &\mid X_t = x_t, \dots, X_0 = x_0) \\
+&= P(X_{t+1} = x \mid X_t = x_t)
+\end{aligned}
+\end{equation*}
+Jednoduše řečeno, program si nejprve pomocí funkce \texttt{loadStrings()} načte textový soubor se starými projevy a~rozebere jej na dvojice sousedních slov. Zjistí například, že po slově \texttt{historické} následuje v~sedmdesáti procentech případů slovo \texttt{křižovatce} a~ve třiceti procentech slovo \texttt{chvíli}.
+
+Při generování pak stroj nedělá nic jiného, než že si u~každého slova hodí pomyslnou kostkou a~vybere jedno ze slov, která po něm v~původních projevech nejčastěji následovala. Jak jsem psal už v~úvodu příručky k~\emph{Processingu}: \emph{stroj neví, co počítá, ale dokáže spočítat i~to, co sami nevíte.}
+
+\subsubsection*{III. ČEMU JSME SE SMÁLI V ROCE 2014}
+Když jsme tento malý program před dvanácti lety pouštěli na dílnách na FAMU nebo večer s~přáteli, pokaždé vyvolal upřímný smích. Za povšimnutí stojí, čemu jsme se tehdy vlastně smáli:
+\begin{enumerate}
+\item \textbf{Ne chytrosti stroje, ale prázdnotě frází:} Vtip nespočíval v~tom, že by náš čtyřicetiřádkový kód v~\emph{Processingu} začal myslet. Vtip spočíval v~odhalení, jak strnulý a~předvídatelný je jazyk oficiální politiky. Ukázalo se, že slavnostní projevy se točí v~tak úzkém kruhu ustálených obratů, že je dokáže věrně napodobit i~obyčejná tabulka pravděpodobností.
+\item \textbf{Dadaistická hříčka v kapse:} Vnímali jsme to jako přímé pokračování dadaistických básní Tristana Tzary tahajících výstřižky z~klobouku nebo literárních dílen skupiny Oulipo. Nikoho v~místnosti by tehdy nenapadlo hledat v~takovém programu rozum nebo vědomí; byla to prostě názorná technická karikatura.
+\end{enumerate}
+
+\subsubsection*{IV. TÝŽ PRINCIP O DEKÁDU POZDĚJI}
+Podíváme-li se z~této perspektivy na dnešní velké jazykové modely (LLM), zjistíme, že základní matematická kostra zůstala překvapivě podobná:
+\begin{equation*}
+w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
+\end{equation*}
+Rozdíl je v~měřítku. Místo tabulky o~rozměru $50 \times 50$ slov operují dnešní sítě s~miliardami vah, místo jednoho souboru projevů zpracovaly většinu dostupných textů na internetu a~místo jediného předchozího slova berou v~úvahu dlouhé okno kontextu.
+
+Jako pracovní nástroj pro hledání souvislostí nebo psaní kódu je to nepochybně užitečná věc. Přesto je dobré mít v~paměti náš malý žlutý sketch z~roku 2014. Připomíná nám totiž, že plynulá a~gramaticky bezchybná věta ještě sama o~sobě neznamená prožitou zkušenost — a~že zaměňovat statistický odhad dalšího slova za lidské myšlení je omyl, před kterým nás nejlépe ochrání, když si takový malý generátor sami naprogramujeme.
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XIV] 900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art14_tcf_consent_fanout.png}\\[1pt]
+{\tiny\textit{Obr. 14: Architektura IAB Europe TCF -- jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.}}
+\end{center}\vspace{3pt}
+Otevřete-li si dnes na telefonu nebo v~prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek tabulka s~otázkou na soukromí. Dole svítí výrazné, přátelsky zelené tlačítko \emph{„Souhlasím a~přijímám vše“}, zatímco možnost takový souhlas odmítnout bývá schovaná v~nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.
+
+Většina lidí nad tím v~ranním spěchu mávne rukou a~na zelené tlačítko klikne, aby už měla klid a~mohla si přečíst text. Zkusme se ale podívat, co se v~tom zlomku sekundy pod povrchem stránky skutečně odehraje.
+
+\textbf{Co obsahuje řetězec TC String}
+Podíváme-li se na malé písmo v~záložce „Naši partneři“, najdeme tam obvykle seznam čítající 148 až 890 různých technologických a~reklamních společností po celém světě. Celý tento mechanismus běží na standardu nazvaném \textbf{TCF (Transparency and Consent Framework)}, který vyvinulo sdružení evropského reklamního průmyslu \emph{IAB Europe}.
+
+Kliknete-li na tlačítko „Přijímám vše“, vygeneruje skript ve vašem prohlížeči zakódovaný textový řetězec (\emph{TC String}). Ten slouží jako digitální plná moc, která stovkám přihlášených firem potvrzuje, že mohou sledovat vaši polohu, typ zařízení, historii čtení a~v~reálném čase (během několika desítek milisekund při načítání stránky v~systému \emph{Real-Time Bidding}) dražit vaši pozornost.
+
+\textbf{Právní i logický rozpor jednoho kliknutí}
+Ponecháme-li stranou samotnou technickou stránku věci, narazíme zde na pozoruhodný právní paradox. V~běžném životě platí, že smlouva nebo souhlas vyžadují svobodnou a~uvědomělou vůli. Kdyby před vás u~vchodu do trafiky postavili stoh devíti set papírových smluv v~angličtině a~řekli vám, že bez jejich podpisu vám neprodají noviny, patrně byste se otočili na podpatku.
+
+Na toto pokřivení původního smyslu ochrany osobních údajů (GDPR) již začal reagovat i~Soudní dvůr Evropské unie (rozsudek ve věci \emph{C-604/22 IAB Europe}) a~evropské spotřebitelské organizace. Soud potvrdil jednoduchou věc: samotný identifikační řetězec souhlasu je osobním údajem a~tvarování rozhraní tak, aby člověka únavou dotlačilo k~souhlasu (\emph{dark patterns}), odporuje zásadě svobodné volby.
+
+\textbf{Jak číst web v klidu}
+Než se tyto spory promítnou do praxe, můžeme si jako uživatelé pomoci sami. Dobrý blokovač skriptů v~prohlížeči (například otevřený \emph{uBlock Origin} se zapnutými filtry proti obtěžujícím lištám), případně čtení webů přes prosté kanály \emph{RSS} nebo textové protokoly nás této každodenní přetlačované se zeleným tlačítkem spolehlivě zbaví.
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}
 \hrule\vspace{3pt}
 \noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{white}\textbf{\large SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)}\\[1pt]
@@ -106,7 +287,7 @@
 \color{white}\textbf{\large HLASY Z MĚSTSKÉ VESNICE}\\[1pt]
 \color{white}\scriptsize \textit{Příspěvky autorů ze spekulativních prostředí}
 }}\vspace{3pt}
-\textbf{\foliofont [Kof // Žižkovské podkroví // Čtyři obrazovky a kmitočet 50 Hz]}\par\vspace{1pt}
+\textbf{\foliofont [Kof // Podkroví na periferii Vinohrad // Čtyři obrazovky a kmitočet 50 Hz]}\par\vspace{1pt}
 {\scriptsize \textit{Prostředí: ThinkPad t520, Android 14 v podstavci pod ním s myší a schránkou ze Synergy, bezhlavý SuperCollider na tmpfs}}\par\vspace{1pt}
 {\small Ranní probuzení před pátou hodinou má své nezaměnitelné kouzlo: v ulici je ještě tma, lampy vrhají dlouhé žluté stíny a v reproduktorech tiše hučí rozptylové pole transformátoru. Mezi pátou a šestou hodinou kmitočet sítě zakolísá k 49.982 Hz, jak v továrnách nabíhají pece a na trati se rozjíždějí první elektrické soupravy. V SuperCollideru máme otevřený lock-free buffer v /dev/shm a posloucháme tento metabolismus v přímém přenosu.\par\vspace{2pt} Pod centrální ThinkPad t520 jsme usadili telefon s Androidem 14 jako čtvrtou obrazovku flotily. Klient Input Leaf v Termuxu poslouchá na lokální síti 192.168.1.103; myš plynule sjíždí z dolního okraje monitoru t520 přímo na dotykový displej telefonu, texty z X11 schránky tečou do zpráv a není třeba sahat po žádném cloudu. Když nástroje poslouchají člověka, práce přestává bolet.}\par\vspace{3pt}
 \textbf{\foliofont [Pavel // Vápencový horizont // Barrandienské lomy a gigabitové kabely]}\par\vspace{1pt}
@@ -117,17 +298,17 @@
 {\small V podkroví jsme strávili hodiny nad novým náčrtem loga pro Lili. Přepočítali jsme křivky písmen f, c a z do přesné azurové a korálové palety, vysázeli reprezentativní manuál a odměnou nám byl poctivý domácí kuřecí řízek smažený na staré litinové pánvi. Žádné byrokratické faktury ani korporátní schvalovací procesy.\par\vspace{2pt} V temné komoře mezitím schne čerstvý tiskový arch. Každý řádek vysázený písmem IBM Plex Mono má v sobě váhu olova starých tiskařských dílen. Digitalizace nemusí znamenat ztrátu tělesnosti; stačí nezapomenout, že za každým písmenem stojí ruka, která ho napsala.}\par\vspace{3pt}
 \textbf{\foliofont [Lucia // Rezonanční světlík // Punctum Krásovka]}\par\vspace{1pt}
 {\scriptsize \textit{Prostředí: Světlík činžáku jako pasivní filtr, mikrofonní kapsle na skle, zachycení ranního náběhu 50Hz sítě}}\par\vspace{1pt}
-{\small V 5:15 ráno má město zvláštní zvuk. Než se probudí automobilová doprava a ulice zaplaví lidský hluk, slyšíte v činžáku jen jemné vibrace topných trubek a hluboké, těžké zaúpění transformátoru ve dvoře. To je moment, kdy se zapínají první pekárny na Žižkově a topná tělesa v bytech.\par\vspace{2pt} Pustili jsme tento signál přes analogový pásmový filtr na Krásovce. Není to šum --- je to hudba kolektivního těla. Město dýchá jako jediný obrovský organismus, a když se naučíte naslouchat jeho mikrozvukům, přestanete se v něm cítit sami.}\par\vspace{3pt}
+{\small V 5:15 ráno má město zvláštní zvuk. Než se probudí automobilová doprava a ulice zaplaví lidský hluk, slyšíte v činžáku jen jemné vibrace topných trubek a hluboké, těžké zaúpění transformátoru ve dvoře. To je moment, kdy se zapínají první pekárny na Vinohradech a topná tělesa v bytech.\par\vspace{2pt} Pustili jsme tento signál přes analogový pásmový filtr na Krásovce. Není to šum --- je to hudba kolektivního těla. Město dýchá jako jediný obrovský organismus, a když se naučíte naslouchat jeho mikrozvukům, přestanete se v něm cítit sami.}\par\vspace{3pt}
 \textbf{\foliofont [Matouš // Lampová garáž za tratí // Bunkr s osciloskopy pod Vítkovem]}\par\vspace{1pt}
 {\scriptsize \textit{Prostředí: Processing skica MarkovSpeech z roku 2014, lampový zesilovač Tesla, páječka a kalafuna}}\par\vspace{1pt}
 {\small Našli jsme ve starém archivu skicu One-Button Presidential Speech z roku 2014. Tehdy jsme se smáli tomu, jak naprosto stupidní Markovův řetězec dokáže generovat státnické projevy k nerozeznání od skutečných prezidentů. Stiskneš mezerník a vypadne pravda, láska, rozvaha a společenský smír.\par\vspace{2pt} A dnes? O dvanáct let později sedí korporátní svět na zadku před obřími jazykovými modely, které nedělají v principu nic jiného --- jen mají větší matici a sežerou při tom celou elektrárnu. Je osvobozující vědět, že za tím vším pozlátkem není žádný duch v stroji, jen statistická kulička padající po hřebících.}\par\vspace{3pt}
-\textbf{\foliofont [Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben]}\par\vspace{1pt}
+\textbf{\foliofont [Jakub // Půdní retranslátor a kryptografická mansarda // Periferie Vinohrad]}\par\vspace{1pt}
 {\scriptsize \textit{Prostředí: Raspberry Pi boxC, lokální DNS sinkhole, analýza řetězců TC String z IAB TCF lišt}}\par\vspace{1pt}
 {\small Pustili jsme se do analýzy tzv. cookie lišt. Člověk klikne na 'Souhlasím se vším' a v tu ránu se jeho digitální stopa rozletí do aukčních systémů 148 reklamních zprostředkovatelů po celém světě v řádu milisekund. Řetězec TC String přenáší consent flags a profiluje každé vaše nadechnutí na síti.\par\vspace{2pt} Naše odpověď na boxC a celé flotile je jednoduchá: lokální DNS sinkhole, blokování trackerů na úrovni kernelu a podpora automatických signálů Global Privacy Control. Suverenita nezačíná podpisem petice, ale správně nastaveným firewallem na vlastním železe.}\par\vspace{3pt}
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
 \textbf{\large XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU}\\[2pt]
 {\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
-{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví Žižkov --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
+{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
 {\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
 {\scriptsize \textbf{[ELEKTRONICKÁ POŠTA]}: \texttt{krystof.pesek@gmail.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
 {\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}

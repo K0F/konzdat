@@ -87,28 +87,66 @@ def harvest_dnes_journal(dnes_dir):
     except Exception:
         return []
 
+def _compute_moon_metrics(now=None):
+    import math, decimal
+    dec = decimal.Decimal
+    if now is None:
+        now = datetime.now()
+    diff = now - datetime(2001, 1, 1)
+    days = dec(diff.days) + (dec(diff.seconds) / dec(86400))
+    lunations = dec("0.20439731") + (days * dec("0.03386319269"))
+    pos = lunations % dec(1)
+    idx = int(math.floor((pos * dec(8)) + dec("0.5"))) & 7
+    p_en = {
+        0: "New Moon", 1: "Waxing Crescent", 2: "First Quarter", 3: "Waxing Gibbous",
+        4: "Full Moon", 5: "Waning Gibbous", 6: "Last Quarter", 7: "Waning Crescent"
+    }[idx]
+    p_cz = {
+        0: "Nov (New Moon)", 1: "Dorůstající srpek (Waxing Crescent)",
+        2: "První čtvrť (First Quarter)", 3: "Dorůstající Měsíc (Waxing Gibbous)",
+        4: "Úplněk (Full Moon)", 5: "Ubývající Měsíc (Waning Gibbous)",
+        6: "Poslední čtvrť (Last Quarter)", 7: "Ubývající srpek (Waning Crescent)"
+    }[idx]
+    icons = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"]
+    icon = icons[idx]
+    p_float = float(pos)
+    illum = round((1.0 - math.cos(p_float * 2.0 * math.pi)) / 2.0 * 100.0, 1)
+    roundedpos = round(p_float, 4)
+    return {
+        "datetime": now.isoformat(),
+        "position": roundedpos,
+        "phase_en": p_en,
+        "phase_cz": p_cz,
+        "illumination_pct": illum,
+        "icon": icon,
+        "lunation_est": 2,
+        "lunar_cycle": 2,
+        "summary": f"2. MĚSÍČNÍ CYKLUS | {icon} {p_cz} | Phase: {roundedpos} | Illumination: {illum}%"
+    }
+
 def harvest_all_context():
-    home = os.path.expanduser("~")
+    home = "/home/kof" if os.path.exists("/home/kof/src") else os.path.expanduser("~")
     observator_dir = os.path.join(home, "src", "observator")
     pj_dir = os.path.join(home, "src", "pijockey-sound")
     dnes_dir = os.path.join(home, "src", "dnes")
     
-    # Harvest exact moonphase metrics for this exact release moment
+    # Directly call moonphase script
     lunar_metrics = {}
-    try:
-        sys.path.insert(0, os.path.join(home, "bin"))
-        import moonphase
-        if hasattr(moonphase, 'get_moon_metrics'):
-            lunar_metrics = moonphase.get_moon_metrics()
-        else:
-            pos = float(moonphase.position())
-            lunar_metrics = {
-                "position": pos,
-                "phase_en": moonphase.phase(pos),
-                "summary": f"Phase: {pos}"
-            }
-    except Exception as e:
-        lunar_metrics = {"error": str(e), "position": 0.595, "phase_en": "Waning Gibbous"}
+    moonphase_candidates = [
+        "/home/kof/bin/moonphase",
+        "/usr/local/bin/moonphase",
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bin", "moonphase"),
+    ]
+    for mp_bin in moonphase_candidates:
+        if os.path.exists(mp_bin) and os.access(mp_bin, os.X_OK):
+            try:
+                out = subprocess.check_output([mp_bin, "--json"], text=True, stderr=subprocess.DEVNULL).strip()
+                lunar_metrics = json.loads(out)
+                break
+            except Exception:
+                pass
+    if not lunar_metrics:
+        lunar_metrics = _compute_moon_metrics()
     
     data = {
         "timestamp": datetime.now().isoformat(),

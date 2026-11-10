@@ -117,7 +117,7 @@ Z tohoto civilizačního zlomu vyvěrá nepřekonatelná situační komedie ned�
 
 Dálkový ovladač je pro jistotu stále pečlivě zataven v igelitovém sáčku, aby se nezamastil a neošoupala se tlačítka. Hlasitost je vytočena na stupeň 38. Na obrazovce rotuje nekonečná politická debata, dramatické znělky s basovým duněním a svítivě žlutá lišta hlásající „MIMOŘÁDNÁ ZPRÁVA: ZDRAŽENÍ MÁSLA“.
 
-Pokusíte se tátovi říct, co se děje v dílně na Žižkově, ale on vás rázně utne s rukou vytrčenou k obrazovce: \emph{„Pst! Počkej chvíli, teď mluví premiér! Musíme vědět, co nám dají!“}. Sedíte tam se starým ThinkPadem na kolenou nebo rozečtenou knihou a tiše pozorujete tu propast dvou světů. Dva světy, které dělí třicet let svobody, ale spojuje je jeden obývák a nezlomná láska k rodičům, kterým člověk odpustí i ten igelitem obalený televizní hypnotizér."""
+Pokusíte se tátovi říct, co se děje v dílně na periferii Vinohrad, ale on vás rázně utne s rukou vytrčenou k obrazovce: \emph{„Pst! Počkej chvíli, teď mluví premiér! Musíme vědět, co nám dají!“}. Sedíte tam se starým ThinkPadem na kolenou nebo rozečtenou knihou a tiše pozorujete tu propast dvou světů. Dva světy, které dělí třicet let svobody, ale spojuje je jeden obývák a nezlomná láska k rodičům, kterým člověk odpustí i ten igelitem obalený televizní hypnotizér."""
     },
     {
         "slug": "03_critical_engineering_manifesto_weise7",
@@ -208,7 +208,7 @@ Nebezpečná kniha tak po jedenácti letech zrání vstupuje do cílové rovinky
 Během několika hodin se z globálních indexů S\&P 500 a Dow Jones vypařily stovky miliard dolarů nominální hodnoty. Globální televizní stanice okamžitě spustily panické vysílání: analytici ve střižených oblecích s vytřeštěnýma očima předpovídají zdražení ropy Brent, propad dolaru, skokové zdražení polovodičů, kolaps dodavatelských řetězců a zdražení základních potravin na celém světě.
 
 \textbf{Anatomie spekulativního šílenství}
-Z pozice naší samizdatové dílny na pražském Žižkově sledujeme tento burzovní cirkus s klidným pobavením. Naše diagnóza je prostá a neměnná: \emph{Spekulanti budou spekulovat.}
+Z pozice naší samizdatové dílny na periferii pražských Vinohrad sledujeme tento burzovní cirkus s klidným pobavením. Naše diagnóza je prostá a neměnná: \emph{Spekulanti budou spekulovat.}
 
 Moderní finanční trhy už nemají prakticky nic společného s reálnou ekonomikou, výrobou zboží ani lidskou prací. Staly se gigantickým globálním kasinem, v němž automatizované neuronové sítě a hedgové fondy obchodují deriváty postavené na jiných derivátech, sázky na nálady na sociálních sítích a vteřinové výkyvy volatility. Když spekulativní bublina splaskne a botům dojde marže, finančníci se okamžitě snaží přesvědčit celou planetu, že nastal konec světa a běžný občan musí za chléb, elektřinu a benzín zaplatit dvojnásobek, aby zalepil jejich virtuální ztráty.
 
@@ -218,7 +218,7 @@ Tento burzovní propad obnažuje fatální křehkost neoliberalismu. Stačí jed
 Ať už burzovní křivky v New Yorku padají střemhlav dolů, nebo letí do nebes:
 \begin{itemize}
 \item Půda v polabské nížině stále vyžaduje poctivou orbu a setí ozimů bez ohledu na kurz indexu Nasdaq.
-\item Pekař v pekařství na Seifertově ulici musí ve čtyři hodiny ráno vstát, zadělat kvas a sázet křupavé rohlíky do rozpálené pece.
+\item Pekař v pekařství na Vinohradech musí ve čtyři hodiny ráno vstát, zadělat kvas a sázet křupavé rohlíky do rozpálené pece.
 \item Litinový radiátor pod oknem potřebuje teplou vodu ohřátou na 50 stupňů, kterou pohání oběhové čerpadlo napájené stabilním kmitočtem 50,000 Hz z kontinentální sítě.
 \item Inženýr na ThinkPadu t520 musí napsat deterministický kód v jazyce C, zkompilovat jej a ověřit logickou integritu registrů.
 \end{itemize}
@@ -449,7 +449,7 @@ Zatímco společnost spoléhající na bezbřehý cloud a nepřetržitý proud z
         "illustration": "/home/kof/src/konzdat/assets/plate_w45_01_boxc_hdmi.png",
         "ill_caption": "Obr. 15: Křemíková infrastruktura po noční bouři – uzel boxC a disky pod ochranou Debianu 13.",
         "text_latex": r"""\subsubsection*{I. NOČNÍ SKEN A ZRANITELNOST ETERNALBLUE / SMBv1}
-Noc v~digitální síti nikdy nespí. Zatímco za okny žižkovského ateliéru leží tiché ulice v~podzimní mlze a~z~dálky doléhá jen tlumené dunění nočních tramvají, po kabelech a~optických vláknech se neustále valí příboj automatizovaného násilí. Tisíce autonomních skenerů, botnetových červů a~skriptů křižují celý veřejný IPv4 prostor. Neúnavně, paket po paketu, buší na zavřené dveře každé adresy.
+Noc v~digitální síti nikdy nespí. Zatímco za okny ateliéru na periferii Vinohrad leží tiché ulice v~podzimní mlze a~z~dálky doléhá jen tlumené dunění nočních tramvají, po kabelech a~optických vláknech se neustále valí příboj automatizovaného násilí. Tisíce autonomních skenerů, botnetových červů a~skriptů křižují celý veřejný IPv4 prostor. Neúnavně, paket po paketu, buší na zavřené dveře každé adresy.
 
 Stačí jediná nepozornost. Jediný zapomenutý experiment v~administraci domácího směrovače — neopatrně aktivovaný příznak \textbf{DMZ (Demilitarized Zone)} nebo zapomenutý překlad portů (Port Forwarding) z~minulých síťových testů — a~dovnitř privátní sítě se otevře přímá trhlina z~globálního internetu.
 
@@ -697,7 +697,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \renewcommand{\headrulewidth}{1.2pt}
 \renewcommand{\footrulewidth}{1.2pt}
 \fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK __NUM__}}
-\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
 \fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
 \fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
 

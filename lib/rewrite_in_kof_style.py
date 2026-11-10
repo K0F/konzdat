@@ -20,7 +20,7 @@ CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
 BODIES_LATEX = {
     "00_sedmidenni_kronika_flotily_a_metabolismus_casu": r"""
 \subsubsection*{1. Páteční uzávěrka a klid na stole}
-Vážení čtenáři, tento zápis by měl sloužit jako stručný přehled toho, čím naše dílna žila v~uplynulých sedmi dnech. Minulé číslo jsme uzavřeli v~pátek v~šestnáct hodin. Z~tiskárny \texttt{Brother DCP-J4120DW} tehdy vyjely poslední teplé archy papíru a~nastalo krátké ticho, které provází každou dokončenou práci. Venku se mezitím přehoupla měsíční fáze do novoluní. Čas v~dílně se tím ale pochopitelně nezastavil; spíše se proměnil v~klidnější zkoumání toho, jak naše stroje vlastně spolupracují a~kde zbytečně ztrácejí sílu.
+Vážení čtenáři, tento zápis by měl sloužit jako stručný přehled toho, čím naše dílna na periferii Vinohrad žila v~uplynulých sedmi dnech. Minulé číslo jsme uzavřeli v~pátek v~šestnáct hodin. Z~tiskárny \texttt{Brother DCP-J4120DW} tehdy vyjely poslední teplé archy papíru a~nastalo krátké ticho, které provází každou dokončenou práci. Venku se mezitím přehoupl čas do 2.~měsíčního cyklu a~do novoluní. Čas v~dílně se tím ale pochopitelně nezastavil; spíše se proměnil v~klidnější zkoumání toho, jak naše stroje vlastně spolupracují a~kde zbytečně ztrácejí sílu.
 
 Hovořím-li zde o~strojích, mám na mysli pět vcelku obyčejných počítačů, které postupem let srostly v~jednu společnou síť. Termín \emph{stroj} používám záměrně, abych připomněl, že nejde o~žádné nehmotné úložiště v~oblacích, nýbrž o~konkrétní skříně z~plechu a~křemíku, které vrní pod stolem, hřejí a~občas také chybují.
 
@@ -139,11 +139,11 @@ Pokusíme-li se na tento jev podívat s~odstupem člověka, který pracuje se si
 Jakmile se v~takovém systému objeví nečekaný politický podnět, spustí se jednoduchá kladná zpětná vazba: první automat prodá, čímž sníží cenu, na což druhá řada automatů okamžitě zareaguje dalším prodejem. Říkáme tomu prostou větou: \emph{spekulanti budou spekulovat}. Stroj zde opět neví, co počítá — pouze s~obrovskou rychlostí násobí nervozitu svých tvůrců.
 
 \textbf{Dvě nesouměřitelné veličiny: burzovní index a 50 Hz}
-Pro názornost si můžeme vedle sebe položit dva grafy z~téhož odpoledne. Na prvním grafu z~Wall Street padají akcie o~procenta během několika minut, jako by se svět ocitl na pokraji zániku. Na druhém grafu, který v~týž okamžik vykresluje naše měřicí stanice v~Praze na Žižkově, běží frekvence evropské elektrické sítě na hodnotě 50,004~Hz.
+Pro názornost si můžeme vedle sebe položit dva grafy z~téhož odpoledne. Na prvním grafu z~Wall Street padají akcie o~procenta během několika minut, jako by se svět ocitl na pokraji zániku. Na druhém grafu, který v~týž okamžik vykresluje naše měřicí stanice v~Praze na periferii Vinohrad, běží frekvence evropské elektrické sítě na hodnotě 50,004~Hz.
 
 Rozdíl mezi těmito dvěma křivkami je poučný. Burzovní index je čistě dohodnutá abstrakce, která se může změnit jediným výrokem v~televizi. Frekvence 50~Hz v~zásuvce naproti tomu odráží skutečnou fyzikální práci: otáčky těžkých turbín, spotřebu soustruhů v~dílnách, rozjezd tramvají a~vyhřáté pece v~pekárnách.
 
-Když v~New Yorku spadne graf, pec v~pekárně na Seifertově ulici hřeje úplně stejně jako včera, kvásek v~kádích dál pracuje a~studený spoj na desce plošných spojů musíte stejně vzít do ruky a~přepájet. Pamatovat na tento rozdíl mezi účetní iluzí a~hmotnou prací je v~dnešní době docela dobrý způsob, jak si zachovat klidnou mysl.
+Když v~New Yorku spadne graf, pec v~pekárně na Vinohradech hřeje úplně stejně jako včera, kvásek v~kádích dál pracuje a~studený spoj na desce plošných spojů musíte stejně vzít do ruky a~přepájet. Pamatovat na tento rozdíl mezi účetní iluzí a~hmotnou prací je v~dnešní době docela dobrý způsob, jak si zachovat klidnou mysl.
 """,
 
     "06_kuriozity_tydne_vyskov_zlodeji": r"""
@@ -205,103 +205,50 @@ Cesta ven z~tohoto kolotoče nevyžaduje žádné složité opatření. Stačí 
 """,
 
     "09_kucharka_v_pascalu_heroutova_kamila": r"""
-V~polici nad pracovním stolem, hned vedle příruček k~jazyku C a~starých skicáků, leží ohmataný, ručně psaný sešit v~pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a~energické poznámky Kamily Peškové. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a~bramborové placky.
+Při hloubkové archeologii archivních disků stanice \texttt{bazina} (svazek \texttt{/mnt/seagate/MIREK DATA/} a~zálohy DOSovských kódů v~\texttt{/mnt/data/archive/kof/dos/p/V/}) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a~provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o~teplo domova a~společný stůl.
 
-Papír a~inkoust mají své neopakovatelné kouzlo, ale v~jedné věci jsou křehké: existují v~jediném exempláři. Proto jsme se rozhodli tento rodinný sešit přepsat do podoby, které rozumí i~stroj — a~zvolili jsme k~tomu jazyk \emph{Free Pascal}.
-
-\textbf{Proč zrovna Pascal?}
-Může se nabízet otázka, proč pro přepis kuchařky sahat po jazyce, který navrhl Niklaus Wirth v~roce 1970. Odpověď je jednoduchá: málokterý programovací jazyk je tak blízko přirozenému řádu kuchařského předpisu. Každý dobrý recept má totiž nejprve přesný seznam surovin a~nádobí (v~Pascalu blok \texttt{var} a~\texttt{const}) a~teprve poté samotný pracovní postup od prvního kroku do konce (\texttt{begin ... end.}).
-
-Pro ilustraci si uveďme, jak vypadá přepis přímo ze sešitu do zdrojového kódu \texttt{kucharka\_heroutova\_kamila.pas}:
-
-\begin{center}
-\begin{minipage}{0.96\linewidth}
+\textbf{1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN}
+V~archivních souborech jednotky Turbo Pascalu (\texttt{POMUCKY.BAK}) jsme nalezli původní stopu zakladatelky:
 \begin{verbatim}
-program KucharkaHeroutovaKamila;
-{$mode objfpc}{$H+}
-
-type
-  TSurovina = record
-    Nazev: string[48];
-    Mnozstvi: string[24];
-    Poznamka: string[64];
-  end;
-
-  TRecept = record
-    Cislo: Integer;
-    Nazev: string[80];
-    Autorka: string[40];
-    DobaMinut: Integer;
-    Postup: string;
-  end;
-
-const
-  PocetReceptu = 4;
-
-var
-  Seznam: array[1..PocetReceptu] of TRecept;
-  i: Integer;
-
-procedure NactiSesit;
-begin
-  with Seznam[1] do begin
-    Cislo := 1;
-    Nazev := 'Poctivy slepici vyvar s domacimi nudlemi';
-    Autorka := 'Helena Heroutova';
-    DobaMinut := 180;
-    Postup := 'Slepici zalijeme studenou vodou, pridame korenovou ' +
-              'zeleninu, cibuli ve slupce a cely pepr. Tahne se ' +
-              'na kraji plotny tri hodiny, nesmi zprudka vrit.';
-  end;
-
-  with Seznam[2] do begin
-    Cislo := 2;
-    Nazev := 'Kynute buchty s tvarohem a povidly';
-    Autorka := 'Kamila Peskova & Helena Heroutova';
-    DobaMinut := 95;
-    Postup := 'Z vlazneho mleka, drozdi a lzicic cukru nechame ' +
-              'vzejit kvasek. Zadela se hladke testo, po vykynuti ' +
-              'balime buchty a kazdou ze vsech stran potreme sadlem.';
-  end;
-
-  with Seznam[3] do begin
-    Cislo := 3;
-    Nazev := 'Zizkovska bramboracka s majorankou a houbami';
-    Autorka := 'Kamila Peskova';
-    DobaMinut := 45;
-    Postup := 'Susene lesni houby namocime. Na sadle udelame ' +
-              'tmavsi jizku, zalijeme vyvarem, pridame brambory, ' +
-              'korenovou zeleninu a na zaver utreny cesnek s majorankou.';
-  end;
-
-  with Seznam[4] do begin
-    Cislo := 4;
-    Nazev := 'Bramborove lokse / placky na sucho na platne';
-    Autorka := 'Helena Heroutova';
-    DobaMinut := 40;
-    Postup := 'Varene brambory ve slupce nastrouhame na jemno, ' +
-              'zapracujeme polohrubou mouku a sul. Valime tenke ' +
-              'placky, peceme na suchem litinovem talsi a mastime sadlem.';
-  end;
-end;
-
-begin
-  NactiSesit;
-  WriteLn('=== RODINNY SESIT RECEPTU (HEROUTOVA & PESEK) ===');
-  for i := 1 to PocetReceptu do
-  begin
-    WriteLn('[', Seznam[i].Cislo, '] ', Seznam[i].Nazev,
-            ' (', Seznam[i].Autorka, ', ', Seznam[i].DobaMinut, ' min)');
-    WriteLn('    ', Seznam[i].Postup);
-    WriteLn;
-  end;
-end.
+const rec : array[1..3] of string =
+  ('S PRIPOMINKAMI SE OBRACEJTE:',
+   '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
+   '  Software-salon ALTAN, Vaclavkova 2, Praha 6');
 \end{verbatim}
-\end{minipage}
-\end{center}
+Ing. Helena Heroutová patřila k~průkopnické generaci českých softwarových inženýrek, které v~80. a~90. letech tvořily procedurální knihovny pro Turbo Pascal a~DOS v~Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace \texttt{KUCHARKA.EXE} v~Delphi 4 (nalezené v~\texttt{/mnt/seagate/MIREK DATA/Kucharka 2/}).
 
-\textbf{Program, který nezestárne}
-Zkompilujeme-li tento soubor příkazem \texttt{fpc kucharka\_heroutova\_kamila.pas}, dostaneme malý, samostatný binární program bez jakýchkoli vnějších závislostí. Nepotřebuje internetové připojení, prohlížeč ani žádnou placenou službu. Poběží v~terminálu dnes úplně stejně jako za třicet let — a~spolu s~ním zůstane zachována i~přesná míra majoránky a~sádla, kterou si zapsaly naše maminky a~babičky.
+\textbf{2. 510 zapsaných večeří a obědů: Kronika 1998--2021}
+Společně s~binárkou ležely v~archivu databázové soubory \texttt{JIDLA.TXT} a~\texttt{JIDLA-bohnice.TXT}. Jde o~gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item \textbf{3. srpna 1998:} Zahájení zápisů v~Bohnicích večeří: \emph{„PIZZA“}.
+\item \textbf{4. srpna 1998:} \emph{„Špenát, uzené maso, bramborový knedlík [večeře]“}.
+\item \textbf{6. září 1998:} Záznam z~dětství: \emph{„Kuře, nudle, ananas (KRYŠTOF) [oběd]“}.
+\item \textbf{13. září 1998:} Sváteční stůl: \emph{„Maso -- uzený jazyk, brambory [oslava]“}.
+\item \textbf{2019--2021:} Záznamy s~typizací surovin: \emph{„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“}, \emph{„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“}, \emph{„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“}.
+\end{itemize}
+
+\textbf{3. Jádro algoritmu: „Vařit podle surovin“}
+Při reverzním inženýrství formuláře \texttt{TForm1} a~událostí \texttt{DoporucODblClick} a~\texttt{DoporucDDblClick} v~\texttt{KUCHARKA.EXE} vyšlo najevo, v~čem spočívala skutečná síla programu:
+\begin{enumerate}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item \textbf{Vaření podle surovin:} Kuchař zadal, co má ve špajzu a~lednici (\emph{brambory, maso, smetana, vejce, špenát}). Algoritmus prohledal databázi a~ohodnotil recepty podle počtu shodných surovin.
+\item \textbf{Dávno nevařeno (\texttt{DoporucD}):} Program spočítal čas od posledního navaření pokrmu a~nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v~kruhu.
+\item \textbf{Oblíbená jídla (\texttt{DoporucO}):} Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32$\times$, milánské špagety 29$\times$, domácí lečo 27$\times$, rizoto 25$\times$, řízek 24$\times$, sekaná 23$\times$, bramborák 22$\times$).
+\end{enumerate}
+
+\textbf{4. Obnovený Free Pascal: kucharka.pas (2026)}
+V~duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu \texttt{kucharka.pas}, zkompilovaného pomocí Free Pascalu (\texttt{fpc -O2}) do binárky \texttt{kucharka} a~nasazeného i~na webu \texttt{pešek.com/kucharka/}.
+
+Program v~terminálu spojuje:
+\begin{itemize}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
+\item \textbf{Plné recepty z ručního sešitu Kamily Peškové} s~gramážemi a~postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s~rumovým krémem, Kočičí oči s~rybízovou marmeládou, Kuře na česneku a~slanině, Sváteční taštičky s~vepřovým masem, Zapečené fleky se špenátem a~Kuřecí srdíčka na smetaně s~rýží.
+\item \textbf{Algoritmus Vařit podle surovin:} Interaktivní dotaz na zásoby ve špajzu s~okamžitým vyčíslením shody ingrediencí.
+\item \textbf{Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.}
+\end{itemize}
+
+Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u~teplého sporáku v~Dejvicích a~Bohnicích, z~lásky k~lidem a~dobrému jídlu.
 """,
 
     "10_ceny_benzinu_rocni_graf_predikce_2027": r"""
@@ -349,7 +296,7 @@ Nemá smysl z~toho propadat panice; přenosová soustava ČEPS je řízena velmi
 """,
 
     "12_sonifikace_po_ranu_probouzeni_site": r"""
-Hlavní doménou programovacích prostředí, jako je \emph{Processing} nebo \emph{SuperCollider}, je schopnost vytvářet „živé“ programy — tedy programy běžící v~reálném čase, které přímo reagují na své okolí. Stejně jako jsem v~knize o~\emph{Processingu} používal výraz \emph{syntetický obraz} pro obraz složený z~logických prvků v~čase, pracujeme v~naší žižkovské dílně se \emph{syntetickým zvukem}, který v~reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
+Hlavní doménou programovacích prostředí, jako je \emph{Processing} nebo \emph{SuperCollider}, je schopnost vytvářet „živé“ programy — tedy programy běžící v~reálném čase, které přímo reagují na své okolí. Stejně jako jsem v~knize o~\emph{Processingu} používal výraz \emph{syntetický obraz} pro obraz složený z~logických prvků v~čase, pracujeme v~naší dílně na periferii Vinohrad se \emph{syntetickým zvukem}, který v~reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
 
 \textbf{Cívka u zdi místo ranního budíku}
 Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu \texttt{t520} zvukový server \texttt{scsynth}, nepotřebujete k~němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z~vyřazeného telefonního relé, položená u~zdi poblíž rozvodu 230~V. Program v~reálném čase měří průchody nulou a~s~vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000~Hz.
@@ -480,6 +427,7 @@ def main():
             "\\end{multicols}"
         )
         new_tex = c[:m.start()] + header_part + "\n\n" + new_body.strip() + footer_part + c[m.end():]
+        new_tex = new_tex.replace("BRUTALIST ARCHIVE | PRAHA-ŽIŽKOV 2026", "BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026")
         with open(tex_path, "w", encoding="utf-8") as f:
             f.write(new_tex)
         print(f"[OK] Rewrote {slug} in Kof's processing_1 style")
