@@ -815,11 +815,12 @@ def process_all_articles():
 
         # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
         ill_rel = f"../../{meta['ill']}"
+        cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
         ill_latex_block = (
             "\\begin{multicols}{2}\n"
             "\\begin{center}\n"
             f"\\includegraphics[width=0.94\\linewidth]{{{ill_rel}}}\\\\[2pt]\n"
-            f"{{\\scriptsize\\foliofont {meta['caption'].replace('&', r'\\&').replace('%', r'\\%').replace('#', r'\\#')}}}\n"
+            f"{{\\scriptsize\\foliofont {cap_escaped}}}\n"
             "\\end{center}\\vspace{4pt}\n"
         )
 
