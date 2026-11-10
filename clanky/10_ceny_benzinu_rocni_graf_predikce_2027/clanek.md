@@ -2,7 +2,7 @@
 > *Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027.](../../assets/art10_benzin_krivka_2027.png)
+![Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027.](../../assets/art10_benzin_2026_2027_graf.png)
 
 Cena pohonných hmot na českých čerpacích stanicích (zejména nejprodávanějšího automobilového benzínu Natural 95 a motorové nafty) představuje seismografický záznam globálních krizí, ropné diplomacie a fiskální politiky. Pohled na roční cenovou křivku od listopadu 2025 do listopadu 2026 ukazuje, jak křehký je mýtus o energetické stabilitě v době rozpadajícího se bipolárního řádu.
 

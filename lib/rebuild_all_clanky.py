@@ -37,7 +37,7 @@ ARTICLE_META = {
         "num": "II",
         "title": "STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY",
         "subtitle": "Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů",
-        "ill": "assets/art02_kavci_hory_vysilac.png",
+        "ill": "assets/art02_vysilace_timeline.png",
         "caption": "Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026)."
     },
     "03_critical_engineering_manifesto_weise7": {
@@ -51,35 +51,35 @@ ARTICLE_META = {
         "num": "IV",
         "title": "ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY",
         "subtitle": "Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka",
-        "ill": "assets/art04_eldar_nebezpecna_kniha.png",
+        "ill": "assets/art04_eldar_topology.png",
         "caption": "Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – jedenáctý rok příprav Nebezpečné knihy na serveru Eldar.cz."
     },
     "05_pad_burzy_v_nyc_spekulanti": {
         "num": "V",
         "title": "PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“",
         "subtitle": "Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce",
-        "ill": "assets/art05_nyse_crash_vs_grid.png",
+        "ill": "assets/art05_nyse_crash_chart.png",
         "caption": "Obr. 5: Kaskádový pád indexů S&P 500 a NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a pekařské pece."
     },
     "06_kuriozity_tydne_vyskov_zlodeji": {
         "num": "VI",
         "title": "SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC",
         "subtitle": "Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek",
-        "ill": "assets/art06_vyskov_prechod.png",
+        "ill": "assets/art06_soudnicky_vyskov.png",
         "caption": "Obr. 6: Noční přechod pro chodce ve Vyškově – slušní lupiči děkující neoznačené policejní hlídce za přednost."
     },
     "07_bob_dylan_u_papeze_bologna_1997": {
         "num": "VII",
         "title": "BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA",
         "subtitle": "Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“",
-        "ill": "assets/art07_dylan_bologna_1997.png",
+        "ill": "assets/art07_bologna_1997.png",
         "caption": "Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997)."
     },
     "08_slevovy_kartel_lidl_albert_penny": {
         "num": "VIII",
         "title": "SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ",
         "subtitle": "Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem",
-        "ill": "assets/art08_slevovy_kartel_cyklus.png",
+        "ill": "assets/art08_slevovy_kartel_graf.png",
         "caption": "Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací."
     },
     "09_kucharka_v_pascalu_heroutova_kamila": {
@@ -93,35 +93,35 @@ ARTICLE_META = {
         "num": "X",
         "title": "CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027",
         "subtitle": "Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2",
-        "ill": "assets/art10_benzin_krivka_2027.png",
+        "ill": "assets/art10_benzin_2026_2027_graf.png",
         "caption": "Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027."
     },
     "11_bombove_hrozby_ruzyne_a_prazsky_blackout": {
         "num": "XI",
         "title": "BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU",
         "subtitle": "Hybridní anonymní vydírání na Letišti Václava Havla a technická analýza rizik kolapsu přenosové soustavy v metropoli",
-        "ill": "assets/art11_prazsky_blackout_uzly.png",
+        "ill": "assets/art11_blackout_chodov_schema.png",
         "caption": "Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a 120minutová kaskáda pražského blackoutu."
     },
     "12_sonifikace_po_ranu_probouzeni_site": {
         "num": "XII",
         "title": "SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA",
         "subtitle": "Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál",
-        "ill": "assets/art12_sonifikace_50hz_rano.png",
+        "ill": "assets/art12_grid50_rano_waveform.png",
         "caption": "Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru."
     },
     "13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014": {
         "num": "XIII",
         "title": "ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014",
         "subtitle": "O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství",
-        "ill": "assets/art13_markov_speech_2014.png",
+        "ill": "assets/art13_markov_chain_matrix.png",
         "caption": "Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází."
     },
     "14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf": {
         "num": "XIV",
         "title": "900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU",
         "subtitle": "Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá",
-        "ill": "assets/art14_tcf_900_vendoru.png",
+        "ill": "assets/art14_tcf_consent_fanout.png",
         "caption": "Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB."
     },
     "15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu": {
@@ -209,9 +209,9 @@ def latex_body_to_markdown(tex_body):
         s = replace_latex_macro(s, "textit", "*", "*")
         s = replace_latex_macro(s, "texttt", "`", "`")
 
-    # Handle lists (itemize / enumerate, including nested)
-    s = re.sub(r"\\begin\{(itemize|enumerate)\}(\[.*?\])?", "", s)
-    s = re.sub(r"\\end\{(itemize|enumerate)\}", "", s)
+    # Handle lists (itemize / enumerate, including nested) and remaining center environments
+    s = re.sub(r"\\begin\{(itemize|enumerate|center)\}(\[.*?\])?", "", s)
+    s = re.sub(r"\\end\{(itemize|enumerate|center)\}", "", s)
     s = re.sub(r"\\setlength\{\\itemsep\}\{[^}]*\}", "", s)
     s = re.sub(r"\\setlength\{\\parskip\}\{[^}]*\}", "", s)
     s = re.sub(r"\\setcounter\{enumi\}\{[^}]*\}", "", s)

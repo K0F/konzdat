@@ -2,7 +2,7 @@
 > *Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026).](../../assets/art02_kavci_hory_vysilac.png)
+![Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026).](../../assets/art02_vysilace_timeline.png)
 
 Listopadový vzduch nad Prahou je ostrý, vlhký a nese v sobě povědomou vůni dýmovnic, parafínu ze svíček a lidského odhodlání. Na Národní třídě, pod podloubím Kaňkova paláce a ve strmém stoupání z Podolí na Kavčí hory se v těchto dnech shromažďují tisíce studentů, pedagogů a občanů. V rukou drží narychlo vyrobené transparenty z vlnité lepenky od banánů, na nichž tlustý černý fix hlásá: *„Vysílače patří všem, ne holdingu!“*, *„Koncesionáři nejsou poddaní!“* a *„Ruce pryč od Kavčích hor!“*. Ostrý svist kovových píšťalek a rytmický cinkot svazků klíčů se odrážejí od chladných fasád činžovních domů.
 

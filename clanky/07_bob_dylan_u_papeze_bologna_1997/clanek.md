@@ -2,7 +2,7 @@
 > *Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o „popového proroka“*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997).](../../assets/art07_dylan_bologna_1997.png)
+![Obr. 7: Akustická kytara, foukací harmonika a papežská berla – teologický dialog Boba Dylana a Jana Pavla II. v Bologni (1997).](../../assets/art07_bologna_1997.png)
 
 Dne 27. září 1997 se italská Bologna stala dějištěm jednoho z nejneuvěřitelnějších, nejsurrealističtějších a zároveň nejhlubších kulturně-duchovních setkání 20. století. V rámci XXIII. Světového eucharistického kongresu vystoupil před třemi sty tisíci mladých katolíků a před zraky těžce nemocného papeže Jana Pavla II. americký židovský písničkář, básník a ikona kontrakultury šedesátých let Bob Dylan.
 

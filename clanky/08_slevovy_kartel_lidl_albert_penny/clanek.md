@@ -2,7 +2,7 @@
 > *Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací.](../../assets/art08_slevovy_kartel_cyklus.png)
+![Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací.](../../assets/art08_slevovy_kartel_graf.png)
 
 Česká republika drží v rámci celé Evropské unie jedno smutné, ponižující prvenství: více než šedesát procent veškerých potravin se v tuzemských obchodech prodá výhradně v tzv. „akčních slevách“. Žádná jiná země na kontinentu nepropadla tak brutální slevové psychóze jako my. Tato situace však není výsledkem přirozené konkurence na volném trhu, ale důsledkem dokonale zorganizovaného chování nadnárodního obchodního oligopolu.
 

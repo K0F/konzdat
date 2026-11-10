@@ -3,7 +3,7 @@
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
-  LUNÁRNÍ FÁZE: 🌑 Nov (New Moon) | Phase: 0.0353 | Illumination: 1.2%
+  LUNÁRNÍ FÁZE: 🌑 Nov (New Moon) | Phase: 0.0355 | Illumination: 1.2%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
@@ -469,9 +469,9 @@ Sedět v šeru za svítání u měřicího stolu s běžícím SuperColliderem a
 --- I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY ---
 
 V hlubinách archivu našich neuronových experimentů (MarkovSpeech.pde, přímý potomek skic markovChainGenerator.pde a markovsTTS.pde z let 2014–2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:
-\begin{center}
+
 ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]
-\end{center}
+
 Černá plocha plátna, monochromatické žluté písmo a jediné interakční pravidlo: stiskni mezerník. S každým stiskem tlačítka se z terminálu začne linout proud státnické řeči:
 
 > „Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a práce. Pravda a láska musí zvítězit nad lží a nenávistí v této chvíli, kdy hospodářská síla a technologická tvořivost tvoří budoucnost...“

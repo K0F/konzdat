@@ -2,7 +2,7 @@
 > *Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 5: Kaskádový pád indexů S&P 500 a NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a pekařské pece.](../../assets/art05_nyse_crash_vs_grid.png)
+![Obr. 5: Kaskádový pád indexů S&P 500 a NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a pekařské pece.](../../assets/art05_nyse_crash_chart.png)
 
 V přímém televizním a internetovém přenosu z Manhattanu sledoval svět v těchto dnech fascinující podívanou. Jakmile renomované zpravodajské agentury potvrdily volební porážku Donalda Trumpa, masivní obrazovky na parketu Newyorské burzy cenných papírů (NYSE) a burzy NASDAQ se zbarvily do ruda. Algoritmické vysokofrekvenční obchodní systémy (HFT) zareagovaly v řádu milisekund a spustily kaskádový výprodej akciových futures.
 

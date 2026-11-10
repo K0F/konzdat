@@ -2,7 +2,7 @@
 > *Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 6: Noční přechod pro chodce ve Vyškově – slušní lupiči děkující neoznačené policejní hlídce za přednost.](../../assets/art06_vyskov_prechod.png)
+![Obr. 6: Noční přechod pro chodce ve Vyškově – slušní lupiči děkující neoznačené policejní hlídce za přednost.](../../assets/art06_soudnicky_vyskov.png)
 
 České a moravské policejní svodky představují fascinující literární žánr. Kdyby dnes žil Karel Čapek, nemusel by chodit k pražskému policejnímu ředitelství na Karlově náměstí pro materiál do svých legendárních soudniček v Lidových novinách; stačilo by mu projít ranní hlášení z okresních měst. Uplynulý týden přinesl příběhy, v nichž se lidská pošetilost, bizar a nečekaná noblesa mísí do ryzí české grotesky.
 

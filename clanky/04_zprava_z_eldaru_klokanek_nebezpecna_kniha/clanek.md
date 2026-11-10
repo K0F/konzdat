@@ -2,7 +2,7 @@
 > *Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – jedenáctý rok příprav Nebezpečné knihy na serveru Eldar.cz.](../../assets/art04_eldar_nebezpecna_kniha.png)
+![Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – jedenáctý rok příprav Nebezpečné knihy na serveru Eldar.cz.](../../assets/art04_eldar_topology.png)
 
 Server `eldar.cz` funguje v českém internetovém prostoru jako nezlomný maják už od konce devadesátých let. V době, kdy korporátní sítě polykají osobní weby a nutí uživatele do sterilních šablon, zůstává Eldar svobodným archivem indimédií, filmů, orální historie, filosofie a partyzánského disentu. Nahlédli jsme do digitální dílny jeho správce Jakuba „Klokánka“ Goldmanna (filmového dokumentaristy, fotografa a pedagoga FAMU Honzy Šípka), abychom zjistili, na čem v těchto podzimních dnech pracuje.
 

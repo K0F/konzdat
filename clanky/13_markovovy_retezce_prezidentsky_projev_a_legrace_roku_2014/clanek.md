@@ -2,14 +2,14 @@
 > *O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.](../../assets/art13_markov_speech_2014.png)
+![Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.](../../assets/art13_markov_chain_matrix.png)
 
 ### I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY
 
 V hlubinách archivu našich neuronových experimentů (`MarkovSpeech.pde`, přímý potomek skic `markovChainGenerator.pde` a `markovsTTS.pde` z let 2014–2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:
-\begin{center}
+
 `ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]`
-\end{center}
+
 Černá plocha plátna, monochromatické žluté písmo a jediné interakční pravidlo: stiskni mezerník. S každým stiskem tlačítka se z terminálu začne linout proud státnické řeči:
 
 > „Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a práce. Pravda a láska musí zvítězit nad lží a nenávistí v této chvíli, kdy hospodářská síla a technologická tvořivost tvoří budoucnost...“

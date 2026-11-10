@@ -9,9 +9,9 @@
 --- I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY ---
 
 V hlubinách archivu našich neuronových experimentů (MarkovSpeech.pde, přímý potomek skic markovChainGenerator.pde a markovsTTS.pde z let 2014–2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:
-\begin{center}
+
 ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]
-\end{center}
+
 Černá plocha plátna, monochromatické žluté písmo a jediné interakční pravidlo: stiskni mezerník. S každým stiskem tlačítka se z terminálu začne linout proud státnické řeči:
 
 > „Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a práce. Pravda a láska musí zvítězit nad lží a nenávistí v této chvíli, kdy hospodářská síla a technologická tvořivost tvoří budoucnost...“

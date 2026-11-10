@@ -2,7 +2,7 @@
 > *Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.](../../assets/art14_tcf_900_vendoru.png)
+![Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.](../../assets/art14_tcf_consent_fanout.png)
 
 ### I. RANNÍ OPTICKÝ KLAM: ZELENÉ TLAČÍTKO
 
