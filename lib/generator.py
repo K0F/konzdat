@@ -8,10 +8,59 @@ V tradici Karla Čapka, Bohumila Hrabala, Ludvíka Vaculíka, Whole Earth Catalo
 import os
 import re
 import glob
+import json
+import subprocess
 from datetime import datetime, timedelta
 from lib.telemetry import harvest_all_context
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+
+def load_approved_map(konzdat_root=None, sync_from_remote=True):
+    if not konzdat_root:
+        konzdat_root = REPO_ROOT
+    clanky_dir = os.path.join(konzdat_root, "clanky")
+    os.makedirs(clanky_dir, exist_ok=True)
+    app_file = os.path.join(clanky_dir, "approved.json")
+    # Pull latest web approvals from boxC when running on workstation
+    if sync_from_remote and not os.environ.get("KONZDAT_NO_PULL_APPROVED") and not app_file.startswith("/var/www/"):
+        if os.path.isdir(os.path.expanduser("~/.ssh")):
+            try:
+                subprocess.run(
+                    ["rsync", "-az", "--timeout=3", "boxC:/var/www/html/konzdat/clanky/approved.json", app_file],
+                    capture_output=True,
+                    timeout=4
+                )
+            except Exception:
+                pass
+    approved = {}
+    if os.path.exists(app_file):
+        try:
+            with open(app_file, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    approved = {k: bool(v) for k, v in data.items()}
+        except Exception:
+            pass
+    return approved
+
+def set_article_approved(slug, is_approved=True, konzdat_root=None, sync_to_remote=True):
+    if not konzdat_root:
+        konzdat_root = REPO_ROOT
+    approved = load_approved_map(konzdat_root, sync_from_remote=sync_to_remote)
+    approved[slug] = bool(is_approved)
+    app_file = os.path.join(konzdat_root, "clanky", "approved.json")
+    with open(app_file, "w", encoding="utf-8") as f:
+        json.dump(approved, f, ensure_ascii=False, indent=2, sort_keys=True)
+    if sync_to_remote and not app_file.startswith("/var/www/") and os.path.isdir(os.path.expanduser("~/.ssh")):
+        try:
+            subprocess.run(
+                ["rsync", "-az", "--timeout=3", app_file, "boxC:/var/www/html/konzdat/clanky/approved.json"],
+                capture_output=True,
+                timeout=4
+            )
+        except Exception:
+            pass
+    return approved
 
 def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
     journal_path = os.path.join(dnes_dir, 'journal.md')
@@ -58,10 +107,11 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
     except Exception:
         return ""
 
-def load_all_articles(konzdat_root=None):
+def load_all_articles(konzdat_root=None, only_approved=True):
     if not konzdat_root:
         konzdat_root = REPO_ROOT
     clanky_dir = os.path.join(konzdat_root, "clanky")
+    approved_map = load_approved_map(konzdat_root)
     articles = []
     dirs = sorted([
         d for d in glob.glob(os.path.join(clanky_dir, "[0-9][0-9]_*"))
@@ -69,6 +119,9 @@ def load_all_articles(konzdat_root=None):
     ])
     for d in dirs:
         slug = os.path.basename(d)
+        is_approved = bool(approved_map.get(slug, False))
+        if only_approved and not is_approved:
+            continue
         md_file = os.path.join(d, "clanek.md")
         tex_file = os.path.join(d, "clanek.tex")
         if not os.path.exists(md_file):
@@ -145,7 +198,8 @@ def load_all_articles(konzdat_root=None):
             "ill_caption": ill_caption,
             "body": body,
             "text_latex": text_latex,
-            "author": "--τέχνη & kof"
+            "author": "--τέχνη & kof",
+            "approved": is_approved
         })
     return articles
 
@@ -632,7 +686,8 @@ def build_issue(issue_code=None):
         "perex": chosen_perex,
         "author_village_dispatches": chosen_village,
         "actors_network": load_actors_network(),
-        "articles": load_all_articles(REPO_ROOT),
+        "articles": load_all_articles(REPO_ROOT, only_approved=True),
+        "all_articles_meta": load_all_articles(REPO_ROOT, only_approved=False),
         "editorial_board": [
             {"pseudonym": "Kof", "role": "Žižkovské podkroví, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
             {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},

@@ -370,10 +370,17 @@ def cmd_deploy(args):
     clanky_dir = os.path.join(REPO_ROOT, "clanky")
     perex_dir = os.path.join(REPO_ROOT, "perex")
     assets_dir = os.path.join(REPO_ROOT, "assets")
+    lib_dir = os.path.join(REPO_ROOT, "lib")
+    approve_php = os.path.join(REPO_ROOT, "approve.php")
     print(f"[*] Rsyncing {log_code} to boxC:/var/www/html/konzdat/{log_code}/...")
     subprocess.run(["rsync", "-avz", "--delete", f"{issue_dir}/", f"boxc:/var/www/html/konzdat/{log_code}/"], check=True)
     print(f"[*] Rsyncing clanky to boxC:/var/www/html/konzdat/clanky/...")
     subprocess.run(["rsync", "-avz", f"{clanky_dir}/", "boxc:/var/www/html/konzdat/clanky/"], check=True)
+    if os.path.exists(lib_dir):
+        print(f"[*] Rsyncing lib to boxC:/var/www/html/konzdat/lib/...")
+        subprocess.run(["rsync", "-avz", f"{lib_dir}/", "boxc:/var/www/html/konzdat/lib/"], check=True)
+    if os.path.exists(approve_php):
+        subprocess.run(["rsync", "-avz", approve_php, "boxc:/var/www/html/konzdat/approve.php"], check=True)
     if os.path.exists(perex_dir):
         print(f"[*] Rsyncing perex to boxC:/var/www/html/konzdat/perex/...")
         subprocess.run(["rsync", "-avz", f"{perex_dir}/", "boxc:/var/www/html/konzdat/perex/"], check=True)
@@ -381,7 +388,7 @@ def cmd_deploy(args):
         print(f"[*] Rsyncing assets to boxC:/var/www/html/konzdat/assets/...")
         subprocess.run(["rsync", "-avz", f"{assets_dir}/", "boxc:/var/www/html/konzdat/assets/"], check=True)
     
-    # Update symlinks on boxC
+    # Update symlinks and permissions on boxC so www-data can toggle approvals and rebuild issue.html/md/txt
     ssh_cmds = (
         f"cd /var/www/html/konzdat && "
         f"ln -sfn {log_code} {legacy_code} && "
@@ -393,10 +400,22 @@ def cmd_deploy(args):
         f"ln -sfn {log_code}/issue.pdf latest.pdf && "
         f"ln -sfn {log_code}/issue.md issue.md && "
         f"ln -sfn {log_code}/issue.txt issue.txt && "
-        f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky perex assets"
+        f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky perex assets lib approve.php && "
+        f"chmod -R a+w {log_code} clanky/approved.json"
     )
     subprocess.run(["ssh", "boxc", ssh_cmds], check=True)
     print(f"[✓] Successfully deployed to http://pešek.com/konzdat/{log_code}/ (and aliases: {legacy_code}, {year_code})")
+
+def cmd_approve(args, is_approved=True):
+    from lib.generator import set_article_approved
+    os.environ["KONZDAT_NO_PULL_APPROVED"] = "1"
+    slug = args.slug.strip().rstrip("/")
+    if "/" in slug:
+        slug = os.path.basename(slug)
+    set_article_approved(slug, is_approved=is_approved, konzdat_root=REPO_ROOT, sync_to_remote=True)
+    state_str = "SCHVÁLEN (APPROVED)" if is_approved else "ODEBRÁN ZE SCHVÁLENÍ (UNAPPROVED)"
+    print(f"[✓] Článek '{slug}' byl {state_str}.")
+    cmd_deploy(argparse.Namespace(issue=getattr(args, 'issue', None) or "W46"))
 
 def main():
     parser = argparse.ArgumentParser(description="Samizdat Zine CLI")
@@ -445,12 +464,24 @@ def main():
     
     deploy_p = subparsers.add_parser("deploy", help="Deploy to boxC web server http://pešek.com/konzdat")
     deploy_p.add_argument("issue", nargs="?", default=None, help="Issue code (e.g. W45 or Log_26_W45, defaults to current week)")
+
+    app_p = subparsers.add_parser("approve", help="Approve an article to be included in the current issue")
+    app_p.add_argument("slug", help="Article slug (e.g. 01_prazdne_znaky_a_steganografie_botu)")
+    app_p.add_argument("--issue", default=None, help="Issue code (defaults to current week)")
+
+    unapp_p = subparsers.add_parser("unapprove", help="Unapprove an article and remove it from the current issue")
+    unapp_p.add_argument("slug", help="Article slug")
+    unapp_p.add_argument("--issue", default=None, help="Issue code (defaults to current week)")
     
     args = parser.parse_args()
     if args.subcommand == "build":
         cmd_build(args)
     elif args.subcommand == "deploy":
         cmd_deploy(args)
+    elif args.subcommand == "approve":
+        cmd_approve(args, is_approved=True)
+    elif args.subcommand == "unapprove":
+        cmd_approve(args, is_approved=False)
     elif args.subcommand == "draft":
         cmd_draft(args)
     elif args.subcommand == "inbox":

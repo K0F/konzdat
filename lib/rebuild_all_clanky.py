@@ -715,7 +715,35 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
         }}
         @media print {{
             body {{ background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }}
-            .nav-bar {{ display: none; }}
+            .nav-bar, .approval-box {{ display: none; }}
+        }}
+        .approve-btn {{
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }}
+        .approve-btn.is-approved {{
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }}
+        .approval-box {{
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
         }}
     </style>
 </head>
@@ -728,7 +756,8 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             &nbsp;|&nbsp;
             <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
-        <div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            {approve_top_html}
             <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
             &nbsp;|&nbsp;
             <a href="clanek.md">[MD]</a>
@@ -750,19 +779,28 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             {body_html}
         </div>
     </main>
+    {approve_bottom_html}
     <footer>
         <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
         <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
+    {approve_script_html}
 </body>
 </html>
 """
 
 
 def process_all_articles():
+    import sys
+    if KONZDAT_ROOT not in sys.path:
+        sys.path.insert(0, KONZDAT_ROOT)
+    from lib.generator import load_approved_map
+    approved_map = load_approved_map(KONZDAT_ROOT)
     article_links = []
     for slug in sorted(ARTICLE_META.keys()):
         meta = ARTICLE_META[slug]
+        is_perex_slug = slug.startswith("00_")
+        is_approved = bool(approved_map.get(slug, False))
         art_dir = os.path.join(CLANKY_ROOT, slug)
         tex_path = os.path.join(art_dir, "clanek.tex")
         if not os.path.exists(tex_path):
@@ -822,13 +860,82 @@ def process_all_articles():
 
         # Convert clean Markdown to HTML
         body_html = markdown_to_html(md_body)
+        if is_perex_slug:
+            approve_top_html = ""
+            approve_bottom_html = ""
+            approve_script_html = ""
+        else:
+            btn_cls = "approve-btn is-approved" if is_approved else "approve-btn"
+            btn_label = "✓ APPROVED (V SOUČASNÉM ČÍSLE)" if is_approved else "☐ APPROVE DO SOUČASNÉHO ČÍSLA"
+            status_desc = "Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46." if is_approved else "Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED."
+            approve_top_html = f'<button type="button" class="{btn_cls}" data-slug="{slug}" onclick="toggleApproval(\'{slug}\')">{btn_label}</button>'
+            approve_bottom_html = f'''
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> {status_desc}</div>
+        <button type="button" class="{btn_cls}" data-slug="{slug}" onclick="toggleApproval(\'{slug}\')">{btn_label}</button>
+    </div>'''
+            approve_script_html = f'''<script>
+function updateApprovalUI(isApproved) {{
+    var btns = document.querySelectorAll('.approve-btn[data-slug="{slug}"]');
+    btns.forEach(function(b) {{
+        b.disabled = false;
+        if (isApproved) {{
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        }} else {{
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }}
+    }});
+    var st = document.getElementById('approval-status-text');
+    if (st) {{
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }}
+}}
+function toggleApproval(slug) {{
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) {{ b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; }});
+    fetch('/konzdat/approve.php', {{
+        method: 'POST',
+        headers: {{'Content-Type': 'application/json'}},
+        body: JSON.stringify({{slug: slug, toggle: true}})
+    }})
+    .then(function(r) {{ return r.json(); }})
+    .then(function(data) {{
+        if (data && data.status === 'ok') {{
+            updateApprovalUI(!!data.approved);
+        }} else {{
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) {{ b.disabled = false; }});
+        }}
+    }})
+    .catch(function(err) {{
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) {{ b.disabled = false; }});
+    }});
+}}
+fetch('/konzdat/approve.php?slug={slug}')
+    .then(function(r) {{ return r.json(); }})
+    .then(function(data) {{
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {{
+            updateApprovalUI(!!data.approved);
+        }}
+    }})
+    .catch(function() {{}});
+</script>'''
+
         html_full = HTML_ARTICLE_TEMPLATE.format(
             num=meta["num"],
             title=meta["title"],
             subtitle=meta["subtitle"],
             ill=meta["ill"],
             caption=meta["caption"],
-            body_html=body_html
+            body_html=body_html,
+            approve_top_html=approve_top_html,
+            approve_bottom_html=approve_bottom_html,
+            approve_script_html=approve_script_html
         )
         with open(os.path.join(art_dir, "clanek.html"), "w", encoding="utf-8") as f:
             f.write(html_full)
@@ -872,14 +979,22 @@ def process_all_articles():
                 shutil.copyfile(pdf_src, os.path.join(perex_dir, "clanek.pdf"))
 
         print(f"[OK] Rebuilt {slug} (MD, HTML, TXT, TEX, PDF)")
-        article_links.append((meta["num"], meta["title"], meta["subtitle"], slug))
+        article_links.append((meta["num"], meta["title"], meta["subtitle"], slug, is_approved))
 
     # Rebuild clanky/index.html
     cards = []
-    for num, title, subtitle, slug in article_links:
+    app_total = sum(1 for n, _, _, _, ap in article_links if n != "PEREX" and ap)
+    non_perex_total = sum(1 for n, _, _, _, _ in article_links if n != "PEREX")
+    for num, title, subtitle, slug, is_approved in article_links:
         is_perex = (num == "PEREX")
         badge_style = "background:#a00; color:#fff;" if is_perex else "background:#222; color:#eee;"
         url_prefix = "/konzdat/perex/" if is_perex else f"{slug}/clanek.html"
+        if is_perex:
+            approve_btn_card = '<a href="/konzdat/perex/" class="fmt-btn html" style="font-weight:bold; border-color:#a00; color:#a00;">Stálá adresa: /konzdat/perex/ (mimo tisk čísla)</a>'
+        else:
+            b_cls = "fmt-btn approve-card-btn is-approved" if is_approved else "fmt-btn approve-card-btn"
+            b_txt = "✓ APPROVED (V ČÍSLE)" if is_approved else "☐ APPROVE DO ČÍSLA"
+            approve_btn_card = f'<button type="button" class="{b_cls}" data-slug="{slug}" onclick="toggleCardApproval(\'{slug}\', this)">{b_txt}</button>'
         cards.append(f"""
         <li class="art-card" style="{'border: 2px solid #a00; background: #ece4e4;' if is_perex else ''}">
             <div class="art-header">
@@ -888,11 +1003,11 @@ def process_all_articles():
             </div>
             <p class="art-desc">{subtitle}</p>
             <div class="formats">
+                {approve_btn_card}
                 <a href="{slug}/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="{slug}/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="{slug}/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="{slug}/clanek.txt" class="fmt-btn txt">ASCII</a>
-                {'<a href="/konzdat/perex/" class="fmt-btn html" style="font-weight:bold; border-color:#a00; color:#a00;">Stálá adresa: /konzdat/perex/</a>' if is_perex else ''}
             </div>
         </li>
         """)
@@ -951,15 +1066,19 @@ def process_all_articles():
         }}
         .formats {{ display: flex; gap: 8px; flex-wrap: wrap; }}
         .fmt-btn {{
+            font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
             padding: 3px 7px;
             text-decoration: none;
             border: 1px solid #444;
             color: #222;
             background: #eee;
+            cursor: pointer;
         }}
         .fmt-btn.pdf {{ background: #222; color: #fff; border-color: #000; }}
         .fmt-btn:hover {{ background: #000; color: #fff; }}
+        .approve-card-btn {{ font-weight: bold; border-width: 1.5px; }}
+        .approve-card-btn.is-approved {{ background: #004d40; color: #fff; border-color: #002b24; }}
         footer {{
             margin-top: 28px;
             border-top: 2px solid #444;
@@ -972,11 +1091,12 @@ def process_all_articles():
 <body>
     <div class="top-nav">
         <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W46]</a>
+        <span>STAV SCHVÁLENÍ DO ČÍSLA: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">{app_total} / {non_perex_total} APPROVED</b></span>
         <a href="/konzdat/perex/">[Samostatný Perex: /konzdat/perex/]</a>
     </div>
     <header>
         <h1>THE OBSERVATOŘ KONZDAT // REDAKČNÍ TRAKTÁTY</h1>
-        <p class="lead">SAMOSTATNÉ ČLÁNKY VYDÁNÍ LOG_26_W46 | SAZBA DO DVOJSLOUPCE S VERTIKÁLOU | 600 DPI</p>
+        <p class="lead">SAMOSTATNÉ ČLÁNKY VYDÁNÍ LOG_26_W46 | POUZE SCHVÁLENÉ (APPROVED) ČLÁNKY JDOU DO SOUČASNÉHO ČÍSLA</p>
     </header>
     <ul class="art-list">
         {''.join(cards)}
@@ -984,6 +1104,56 @@ def process_all_articles():
     <footer>
         COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
+    <script>
+    function refreshCatalogButtons(map) {{
+        var btns = document.querySelectorAll('.approve-card-btn');
+        var cnt = 0;
+        btns.forEach(function(b) {{
+            var slug = b.getAttribute('data-slug');
+            var ap = !!(map && map[slug]);
+            b.disabled = false;
+            if (ap) {{
+                cnt++;
+                b.classList.add('is-approved');
+                b.textContent = '✓ APPROVED (V ČÍSLE)';
+            }} else {{
+                b.classList.remove('is-approved');
+                b.textContent = '☐ APPROVE DO ČÍSLA';
+            }}
+        }});
+        var el = document.getElementById('catalog-app-count');
+        if (el) el.textContent = cnt + ' / ' + btns.length + ' APPROVED';
+    }}
+    function toggleCardApproval(slug, btn) {{
+        if (btn) {{ btn.disabled = true; btn.textContent = 'Ukládám...'; }}
+        fetch('/konzdat/approve.php', {{
+            method: 'POST',
+            headers: {{'Content-Type': 'application/json'}},
+            body: JSON.stringify({{slug: slug, toggle: true}})
+        }})
+        .then(function(r) {{ return r.json(); }})
+        .then(function(data) {{
+            if (data && data.status === 'ok' && data.map) {{
+                refreshCatalogButtons(data.map);
+            }} else {{
+                alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+                if (btn) btn.disabled = false;
+            }}
+        }})
+        .catch(function(err) {{
+            alert('Chyba spojení: ' + err);
+            if (btn) btn.disabled = false;
+        }});
+    }}
+    fetch('/konzdat/approve.php')
+        .then(function(r) {{ return r.json(); }})
+        .then(function(data) {{
+            if (data && data.status === 'ok' && data.map) {{
+                refreshCatalogButtons(data.map);
+            }}
+        }})
+        .catch(function() {{}});
+    </script>
 </body>
 </html>
 """
