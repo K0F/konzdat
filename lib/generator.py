@@ -618,11 +618,11 @@ def build_issue(issue_code=None):
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "editorial": (
-            "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "
-            "svobodné dílny a lidského úsilí. Číslo Log_26_W46 otevírá nový sedmidenní cyklus mohutným blokem "
-            "patnácti samostatných redakčních traktátů — od zrady neviditelného spektra Unicode přes boj o veřejnoprávní vysílače, "
-            "rekonstrukci rodinné kuchařky v Pascalu a ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců, "
-            "právní pitvu 900 smluv z reklamních aukcí dohledu a noční záchranu disků Dellu před ransomwarem Want to Cry. Žádný balast, žádný korporátní cloud, jen čisté železo a lidská práce.\n\n"
+            "List The Observatoř Konzdat vychází jako věcná kronika naší dílny, lokální sítě a společné práce. "
+            "Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. "
+            "Číslo Log_26_W46 přináší patnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, "
+            "přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, "
+            "rozbor smluv reklamních aukcí a noční záchranu dat ze starého počítače Dell. Vědomosti nesmí být privatizovány.\n\n"
             "— Redakce The Observatoř Konzdat."
         ) if week_num >= 46 else (
             "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "

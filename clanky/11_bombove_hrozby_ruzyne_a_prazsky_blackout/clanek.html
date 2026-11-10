@@ -200,35 +200,25 @@
             <figcaption>Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a 120minutová kaskáda pražského blackoutu.</figcaption>
         </figure>
         <div class="article-body">
-            <p>Uplynulý týden ukázal, jak nebezpečně zranitelná je moderní metropolitní infrastruktura vůči asymetrickým a&nbsp;hybridním útokům. Zatímco Letiště Václava Havla v&nbsp;Ruzyni čelilo masivní vlně anonymních bombových hrozeb, energetici v&nbsp;dispečinku ČEPS a&nbsp;PREdistribuce museli řešit souběh napěťových výkyvů a&nbsp;rizik, které by za nepříznivých okolností mohly vést k&nbsp;obávanému systémovému výpadku – celoměstskému blackoutu.</p>
-<h4>Ruzyňská hybridní operace: Levný útok, obrovské škody</h4>
-<p>První listopadové dny přinesly sérii koordinovaných e-mailových výhrůžek cílících na linková letadla mířící do Prahy nebo startující z&nbsp;ruzyňských drah. Neznámý útočník odeslal desítky zpráv varujících před instalovanými časovanými náložemi.</p>
-<p>Ačkoli se po důkladných pyrotechnických prohlídkách ukázalo, že šlo o&nbsp;planý poplach, dopady byly reálné a&nbsp;drtivé:</p>
+            <p>V&nbsp;uplynulých dnech muselo pražské Letiště Václava Havla na Ruzyni opakovaně čelit anonymním výhrůžkám o&nbsp;uložení výbušniny. Provoz se zastavil, na plochu vyjeli pyrotechnici a&nbsp;hasiči, cestující čekali v&nbsp;halách — a&nbsp;na druhém konci planety patrně seděl člověk, kterému k&nbsp;vyvolání celého tohoto manévru stačilo odeslat několik řádků textu přes anonymizovaný poštovní server.</p>
+<h4>Nepoměr nákladů v&nbsp;síťovém světě</h4>
+<p>Podíváme-li se na takovou událost očima systémového inženýra, vidíme v&nbsp;ní především obrovskou asymetrii. Odeslání falešné zprávy přes zřetězené VPN uzly nebo brány sítě Tor nestojí útočníka téměř žádnou práci ani peníze. Na straně fyzického světa však týž podnět ze zákona spouští složitý bezpečnostní protokol: výjezd desítek složek, odklon letadel a&nbsp;škody v&nbsp;řádu milionů korun.</p>
+<p>Je to obecnější vlastnost dnešních propojených systémů: čím je infrastruktura centralizovanější a&nbsp;složitější, tím snáze ji lze vyvést z&nbsp;rovnováhy nepatrným vnějším impulzem.</p>
+<h4>Jak je napájena Praha: tři klíčové rozvodny</h4>
+<p>Ještě zřetelněji se tato křehkost ukazuje u&nbsp;elektrické sítě. Praha jako město v&nbsp;sobě nemá žádný velký zdroj elektrického výkonu, který by ji dokázal samostatně uživit. Celá metropole je napájena zvenčí prostřednictvím nadřazené přenosové soustavy 400 kV a&nbsp;transformována do městského okruhu 110 kV ve třech hlavních uzlech:</p>
 <ul>
-<li>Zpoždění desítek mezinárodních spojů, odklon letadel na záložní letiště v&nbsp;Drážďanech a&nbsp;Vídni.</li>
-<li>Nouzová evakuace tisíců cestujících z&nbsp;obou terminálů do chladného podzimního počasí.</li>
-<li>Nasazení stovek policistů, zásahové jednotky, psovodů se psy na vyhledávání trhavin a&nbsp;operátorů Národní centrály proti terorismu a&nbsp;hybridním hrozbám (NCTH).</li>
+<li><strong>Rozvodna Chodov (400/110 kV):</strong> Klíčový jižní uzel, jehož porucha v&nbsp;minulosti již několikrát ukázala, jak rychle může zhasnout pravý břeh Vltavy.</li>
+<li><strong>Rozvodna Malešice / Běchovice:</strong> Východní napájecí větev pro průmyslové a&nbsp;obytné čtvrtě.</li>
+<li><strong>Rozvodna Řeporyje / Třeboradice:</strong> Západní a&nbsp;severní přívod do metropole.</li>
 </ul>
-<p>Podle stop digitální exkavace byl útok veden přes řetězec anonymních VPN a&nbsp;šifrovaných služeb ProtonMail a&nbsp;onion relay serverů. Jde o&nbsp;typickou ukázku moderní asymetrické subverze: útočníka stojí odeslání zprávy nula korun a&nbsp;pět minut času, zatímco napadený státní uzel vynaloží miliony korun na bezpečnostní manévry a&nbsp;utrpí těžké logistické škody.</p>
-<h4>Anatomie pražského blackoutu: Jak padá síť</h4>
-<p>Mnohem vážnějším, byť méně viditelným rizikem zůstává zranitelnost pražské elektroenergetické soustavy. Praha spotřebovává v&nbsp;zimních špičkách přes 1200 MW elektrického výkonu. Metropole přitom nemá na svém území žádný velký systémový zdroj elektřiny – je stoprocentně závislá na dálkovém napájení z&nbsp;přenosové soustavy 400 kV přes tři hlavní transformační uzly:</p>
+<h4>Co se děje při výpadku v&nbsp;prvních dvou hodinách</h4>
+<p>Zkusíme-li si představit současný výpadek dvou z&nbsp;těchto uzlů, zjistíme, že moderní město je vlastně soustavou čerpadel a&nbsp;relé závislých na nepřetržitém přísunu proudu:</p>
 <ul>
-<li><strong>Rozvodna Chodov (400/110 kV):</strong> Klíčový jižní napájecí uzel pro pravobřežní část Prahy a&nbsp;metro C.</li>
-<li><strong>Rozvodna Malešice (400/110 kV):</strong> Páteřní uzel pro východní a&nbsp;severovýchodní část města.</li>
-<li><strong>Rozvodna Řeporyje (400/110 kV):</strong> Západní brána napájející levý břeh Vltavy a&nbsp;letiště Ruzyně.</li>
+<li><strong>0. až 5. minuta:</strong> Zastavují se soupravy metra a&nbsp;tramvají, zhasíná řízení křižovatek. Nemocnice a&nbsp;letiště přecházejí plynule na dieselagregáty.</li>
+<li><strong>15. až 45. minuta:</strong> Vypadávají tlakové přečerpávací stanice vodovodní sítě ve vyšších patrech panelových a&nbsp;činžovních domů a&nbsp;oběhová čerpadla dálkového vytápění.</li>
+<li><strong>60. až 120. minuta:</strong> Dochází kapacita záložních baterií na běžných základnových stanicích mobilních operátorů (BTS). Jakmile zhasnou převaděče na střechách, přestávají fungovat mobilní telefony i&nbsp;platební terminály v&nbsp;obchodech.</li>
 </ul>
-<p>Představa, že k&nbsp;blackoutu je potřeba masivní fyzická sabotáž, je mylná. K&nbsp;rozpadu ostrova Prahy stačí kaskádový souběh událostí: například prudký pokles systémové frekvence v&nbsp;kontinentální síti ENTSO-E pod kritickou mez 49,800 Hz (způsobený náhlým výpadkem velké větrné farmy v&nbsp;Severním moři nebo přetížením německých severo-jižních koridorů), následovaný přetížením a&nbsp;automatickým odpojením transformátoru v&nbsp;Chodově ochranou proti přetížení.</p>
-<h4>Prvních 120 minut tmy</h4>
-<p>Pokud by došlo k&nbsp;odpojení všech tří uzlů, Praha se propadne do úplné tmy. Náš model ukazuje kaskádu prvních dvou hodin:</p>
-<ul>
-<li><strong>Minuta 0 až 5:</strong> Okamžité zastavení všech souprav metra v&nbsp;tunelech. Výpadek 650 světelných křižovatek v&nbsp;celé metropoli. Kolaps povrchové tramvajové dopravy (troleje bez napětí 600V DC). Autonomní náběh záložních dieselagregátů v&nbsp;nemocnicích (Motol, Královské Vinohrady, IKEM).</li>
-<li><strong>Minuta 15 až 30:</strong> Zastavení čerpadel vodárenské sítě (úpravna Želivka a&nbsp;Podolí). Tlak ve vodovodním řadu ve vyšších patrech pražských domů klesá k&nbsp;nule.</li>
-<li><strong>Minuta 60:</strong> Přetížení a&nbsp;vyčerpání záložních akumulátorů v&nbsp;základnových stanicích mobilních operátorů (BTS). Ztráta mobilního signálu a&nbsp;internetového připojení.</li>
-<li><strong>Minuta 120:</strong> Zastavení plynových kotelen kvůli absenci elektřiny pro oběhová čerpadla. Chladnutí bytů.</li>
-</ul>
-<h4>Samizdatová odolnost: Nezávislost na centrálním drátu</h4>
-<p>V&nbsp;naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technické zadání. Celá naše infrastruktura (<code>t520</code>, <code>bazina</code>, <code>boxC</code>) je navržena jako offline-first ekologie s&nbsp;vlastními bateriovými zálohami, nezávislými rádiovými spoji AX.25 (144,800 MHz) a&nbsp;manuálními nástroji.</p>
-<p>Zatímco společnost spoléhající na bezbřehý cloud a&nbsp;nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a&nbsp;samizdatovým tiskem si udrží čistou hlavu i&nbsp;plnou suverenitu.</p>
+<p>Nemá smysl z&nbsp;toho propadat panice; přenosová soustava ČEPS je řízena velmi zkušenými dispečery a&nbsp;má své kruhové zálohy. Přesto je dobré si čas od času připomenout, že všechny naše chytré aplikace končí přesně v&nbsp;okamžiku, kdy se v&nbsp;transformátoru na kraji města rozpojí jistič — a&nbsp;že mít v&nbsp;dílně nabitou baterii, kanystr vody, trochu hotovosti a&nbsp;funkční rádio na kličku není žádná výstřednost, ale prostá opatrnost.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>

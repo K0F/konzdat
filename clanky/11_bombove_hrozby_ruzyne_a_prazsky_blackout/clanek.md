@@ -4,36 +4,25 @@
 
 ![Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a 120minutová kaskáda pražského blackoutu.](../../assets/art11_blackout_chodov_schema.png)
 
-Uplynulý týden ukázal, jak nebezpečně zranitelná je moderní metropolitní infrastruktura vůči asymetrickým a hybridním útokům. Zatímco Letiště Václava Havla v Ruzyni čelilo masivní vlně anonymních bombových hrozeb, energetici v dispečinku ČEPS a PREdistribuce museli řešit souběh napěťových výkyvů a rizik, které by za nepříznivých okolností mohly vést k obávanému systémovému výpadku – celoměstskému blackoutu.
+V uplynulých dnech muselo pražské Letiště Václava Havla na Ruzyni opakovaně čelit anonymním výhrůžkám o uložení výbušniny. Provoz se zastavil, na plochu vyjeli pyrotechnici a hasiči, cestující čekali v halách — a na druhém konci planety patrně seděl člověk, kterému k vyvolání celého tohoto manévru stačilo odeslat několik řádků textu přes anonymizovaný poštovní server.
 
-### Ruzyňská hybridní operace: Levný útok, obrovské škody
-První listopadové dny přinesly sérii koordinovaných e-mailových výhrůžek cílících na linková letadla mířící do Prahy nebo startující z ruzyňských drah. Neznámý útočník odeslal desítky zpráv varujících před instalovanými časovanými náložemi.
+### Nepoměr nákladů v síťovém světě
+Podíváme-li se na takovou událost očima systémového inženýra, vidíme v ní především obrovskou asymetrii. Odeslání falešné zprávy přes zřetězené VPN uzly nebo brány sítě Tor nestojí útočníka téměř žádnou práci ani peníze. Na straně fyzického světa však týž podnět ze zákona spouští složitý bezpečnostní protokol: výjezd desítek složek, odklon letadel a škody v řádu milionů korun.
 
-Ačkoli se po důkladných pyrotechnických prohlídkách ukázalo, že šlo o planý poplach, dopady byly reálné a drtivé:
-- Zpoždění desítek mezinárodních spojů, odklon letadel na záložní letiště v Drážďanech a Vídni.
-- Nouzová evakuace tisíců cestujících z obou terminálů do chladného podzimního počasí.
-- Nasazení stovek policistů, zásahové jednotky, psovodů se psy na vyhledávání trhavin a operátorů Národní centrály proti terorismu a hybridním hrozbám (NCTH).
+Je to obecnější vlastnost dnešních propojených systémů: čím je infrastruktura centralizovanější a složitější, tím snáze ji lze vyvést z rovnováhy nepatrným vnějším impulzem.
 
-Podle stop digitální exkavace byl útok veden přes řetězec anonymních VPN a šifrovaných služeb ProtonMail a onion relay serverů. Jde o typickou ukázku moderní asymetrické subverze: útočníka stojí odeslání zprávy nula korun a pět minut času, zatímco napadený státní uzel vynaloží miliony korun na bezpečnostní manévry a utrpí těžké logistické škody.
+### Jak je napájena Praha: tři klíčové rozvodny
+Ještě zřetelněji se tato křehkost ukazuje u elektrické sítě. Praha jako město v sobě nemá žádný velký zdroj elektrického výkonu, který by ji dokázal samostatně uživit. Celá metropole je napájena zvenčí prostřednictvím nadřazené přenosové soustavy 400 kV a transformována do městského okruhu 110 kV ve třech hlavních uzlech:
+- **Rozvodna Chodov (400/110 kV):** Klíčový jižní uzel, jehož porucha v minulosti již několikrát ukázala, jak rychle může zhasnout pravý břeh Vltavy.
+- **Rozvodna Malešice / Běchovice:** Východní napájecí větev pro průmyslové a obytné čtvrtě.
+- **Rozvodna Řeporyje / Třeboradice:** Západní a severní přívod do metropole.
 
-### Anatomie pražského blackoutu: Jak padá síť
-Mnohem vážnějším, byť méně viditelným rizikem zůstává zranitelnost pražské elektroenergetické soustavy. Praha spotřebovává v zimních špičkách přes 1200 MW elektrického výkonu. Metropole přitom nemá na svém území žádný velký systémový zdroj elektřiny – je stoprocentně závislá na dálkovém napájení z přenosové soustavy 400 kV přes tři hlavní transformační uzly:
-- **Rozvodna Chodov (400/110 kV):** Klíčový jižní napájecí uzel pro pravobřežní část Prahy a metro C.
-- **Rozvodna Malešice (400/110 kV):** Páteřní uzel pro východní a severovýchodní část města.
-- **Rozvodna Řeporyje (400/110 kV):** Západní brána napájející levý břeh Vltavy a letiště Ruzyně.
+### Co se děje při výpadku v prvních dvou hodinách
+Zkusíme-li si představit současný výpadek dvou z těchto uzlů, zjistíme, že moderní město je vlastně soustavou čerpadel a relé závislých na nepřetržitém přísunu proudu:
+- **0. až 5. minuta:** Zastavují se soupravy metra a tramvají, zhasíná řízení křižovatek. Nemocnice a letiště přecházejí plynule na dieselagregáty.
+- **15. až 45. minuta:** Vypadávají tlakové přečerpávací stanice vodovodní sítě ve vyšších patrech panelových a činžovních domů a oběhová čerpadla dálkového vytápění.
+- **60. až 120. minuta:** Dochází kapacita záložních baterií na běžných základnových stanicích mobilních operátorů (BTS). Jakmile zhasnou převaděče na střechách, přestávají fungovat mobilní telefony i platební terminály v obchodech.
 
-Představa, že k blackoutu je potřeba masivní fyzická sabotáž, je mylná. K rozpadu ostrova Prahy stačí kaskádový souběh událostí: například prudký pokles systémové frekvence v kontinentální síti ENTSO-E pod kritickou mez 49,800 Hz (způsobený náhlým výpadkem velké větrné farmy v Severním moři nebo přetížením německých severo-jižních koridorů), následovaný přetížením a automatickým odpojením transformátoru v Chodově ochranou proti přetížení.
-
-### Prvních 120 minut tmy
-Pokud by došlo k odpojení všech tří uzlů, Praha se propadne do úplné tmy. Náš model ukazuje kaskádu prvních dvou hodin:
-- **Minuta 0 až 5:** Okamžité zastavení všech souprav metra v tunelech. Výpadek 650 světelných křižovatek v celé metropoli. Kolaps povrchové tramvajové dopravy (troleje bez napětí 600V DC). Autonomní náběh záložních dieselagregátů v nemocnicích (Motol, Královské Vinohrady, IKEM).
-- **Minuta 15 až 30:** Zastavení čerpadel vodárenské sítě (úpravna Želivka a Podolí). Tlak ve vodovodním řadu ve vyšších patrech pražských domů klesá k nule.
-- **Minuta 60:** Přetížení a vyčerpání záložních akumulátorů v základnových stanicích mobilních operátorů (BTS). Ztráta mobilního signálu a internetového připojení.
-- **Minuta 120:** Zastavení plynových kotelen kvůli absenci elektřiny pro oběhová čerpadla. Chladnutí bytů.
-
-### Samizdatová odolnost: Nezávislost na centrálním drátu
-V naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technické zadání. Celá naše infrastruktura (`t520`, `bazina`, `boxC`) je navržena jako offline-first ekologie s vlastními bateriovými zálohami, nezávislými rádiovými spoji AX.25 (144,800 MHz) a manuálními nástroji. 
-
-Zatímco společnost spoléhající na bezbřehý cloud a nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a samizdatovým tiskem si udrží čistou hlavu i plnou suverenitu.
+Nemá smysl z toho propadat panice; přenosová soustava ČEPS je řízena velmi zkušenými dispečery a má své kruhové zálohy. Přesto je dobré si čas od času připomenout, že všechny naše chytré aplikace končí přesně v okamžiku, kdy se v transformátoru na kraji města rozpojí jistič — a že mít v dílně nabitou baterii, kanystr vody, trochu hotovosti a funkční rádio na kličku není žádná výstřednost, ale prostá opatrnost.
 
 --τέχνη & kof

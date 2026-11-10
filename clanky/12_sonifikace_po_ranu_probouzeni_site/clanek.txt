@@ -6,35 +6,27 @@
 
 [Vyobrazení: Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.]
 
-Pátá hodina ranní v Praze na Žižkově. Okno do vnitrobloku je pootevřené na škvíru, dovnitř se vkrádá sychravý listopadový vzduch a pach chladnoucího kouře z komínů starých činžáků. V rohu stolu chladne plecháček s černou kávou bez cukru. Na stole nebzučí žádný komerční chytrý telefon naprogramovaný na syntetický dopaminový budík. Místo toho se v terminálu ThinkPadu t520 rozbíhá bezhlavý zvukový server scsynth.
-
-Na vstupní zvukovou kartu není připojen mikrofon snímající hluk ulice, nýbrž jednoduchá pasivní induktivní cívka – vyřazené vinutí relé z telefonní ústředny položené v těsné blízkosti stěnového vedení 230 V. Do sluchátek AKG začíná proudit živá sonifikace kontinentální energetické soustavy.
+Hlavní doménou programovacích prostředí, jako je Processing nebo SuperCollider, je schopnost vytvářet „živé“ programy — tedy programy běžící v reálném čase, které přímo reagují na své okolí. Stejně jako jsem v knize o Processingu používal výraz syntetický obraz pro obraz složený z logických prvků v čase, pracujeme v naší žižkovské dílně se syntetickým zvukem, který v reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
 
 
---- 1. NOČNÍ SPÁNEK A MRTVÉ PÁSMO SÍTĚ (03:30–04:45) ---
-Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a jaderných bloků se točí v líném setrvačném vakuu a frekvence v celoevropské soustavě ENTSO-E nepatrně plave v pásmu ± 10 mHz kolem nominálních 50,000 Hz.
+--- CÍVKA U ZDI MÍSTO RANNÍHO BUDÍKU ---
+Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu t520 zvukový server scsynth, nepotřebujete k němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z vyřazeného telefonního relé, položená u zdi poblíž rozvodu 230 V. Program v reálném čase měří průchody nulou a s vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000 Hz.
 
-V logaritmickém mapování SuperCollideru zní tato noční hodina jako hluboký, meditativní proud. Nelineární heterodyn vytváří zázněje s periodou desítek sekund – je to pomalý, organický dech krajiny. Sluch zachytává čistý sinusový tón bez vyšších harmonických, prostorově zakotvený přesně uprostřed stereofonní báze.
-
-
---- 2. ZÁTĚŽOVÝ RÁZ MEZI PÁTOU A ŠESTOU: MĚSTO SE PROBOUZÍ ---
-V 05:15 nastává zlom. Na Žižkově, v Karlíně i v průmyslových předměstích se rozsvěcují první okna. Pekaři v pekárnách na Seifertově ulici zapínají masivní elektrické rotační pece. V měnírnách Dopravního podniku na Olšanské cvakají usměrňovače pro ranní výjezd prvních tramvají linek 9 a 26. Sto tisíc lidí najednou zapíná rychlovarné konvice a průtokové ohřívače.
-
-Tento simultánní nápor spotřeby způsobí okamžitý deficit kinetické energie v soustavě. Frekvence sítě prudce padá: z 50,012 Hz přes 49,980 Hz až k hranici 49,940 Hz. Pokles o pouhých 60 mHz představuje pro přenosovou soustavu gigantický dynamický náraz o výkonu tisíců megawattů.
+Samotnou frekvenci 50 Hz lidské ucho vnímá jen jako hluboké, jednotvárné bručení, na kterém nepoznáte změnu o několik setin hertzu. Vtip sonifikace spočívá v tom, že tuto nepatrnou odchylku Δ f = f - 50 Hz v programu zesílíme a navážeme na ni parametry zvukové syntézy.
 
 
---- 3. AKUSTIKA EXPONENCIÁLNÍHO STRESU ---
-Zatímco lidské ucho by 49,940 Hz sluchem od 50,000 Hz nerozeznalo, náš exponenciální syntezátor reaguje jako seismograf:
-- Zrychlení heterodynu: Zázněj mezi virtuálním krystalem 50,000 Hz a živou sítí se díky mocninné funkci roztočí z nočního klidu do rytmického staccata 6 až 8 úderů za sekundu. Zvuk začíná mechanicky pulzovat.
-- Expanze FM spektra: Modulační index nosného tónu roste exponenciálně s druhou mocninou odchylky. Původně kulatý basový drone se tříští do ostrých bronzových a kovových postranních pásem – jako když se pod napětím chvějí vysokonapěťové keramické izolátory.
-- Subharmonické zahlcení (tanh saturace): Protože jde o zápornou odchylku (Δ f < 0), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a my to slyšíme v celé syrovosti.
-
-O několik minut později zareagují řídicí systémy: vodní přečerpávací elektrárna Dlouhé Stráně a vltavská kaskáda roztáčejí Francisovy turbíny, primární regulace začíná pumpovat megawatty zpět a frekvence stoupá. Disonance ustupuje, zvuk se vyhlazuje.
+--- 1. NOČNÍ KLID (03:30–04:45) ---
+Mezi třetí a pátou hodinou ranní celé město spí. Těžké parní a vodní turbíny elektráren se otáčejí v klidné rovnováze a frekvence v celoevropské síti plave jen v úzkém rozmezí ± 10 mHz kolem padesáti hertzů. Ve sluchátkách je v tuto dobu slyšet klidný, čistý souzvuk s velmi pomalými zázněji, které připomínají pravidelný dech spícího člověka.
 
 
---- 4. RANNÍ CYBERNETICKÝ RITUÁL PROTI ILUZI CLOUDU ---
-Většina moderní společnosti začíná den konzumací iluze: kontrolou notifikací, sociálních sítí a zpráv o abstraktní politice, servírovaných datacentry, která spotřebovávají gigawatty energie daleko za obzorem.
+--- 2. RANNÍ ZÁBĚR MĚSTA (05:15–06:00) ---
+Kolem čtvrt na šest se však obraz začne proměňovat. V pekárnách se zapínají pece, v měnírnách Dopravního podniku naskakují napaječe pro první ranní tramvaje a v tisících kuchyní se současně rozsvěcují světla a varné konvice.
 
-Sedět v šeru za svítání u měřicího stolu s běžícím SuperColliderem a poslouchat reálné chvění 50 Hz sítě je hlubokým uzemněním. Není to hudba pro zábavu ani dekorativní ambient. Je to termodynamická pravda v reálném čase. Poslech okamžitého energetického metabolismu lidského společenství v celé jeho zranitelnosti a síle. Než vyjdeme do ulic a nastoupíme do první ranní tramvaje, víme přesně, kolik uhlí a vody stálo její rozjetí.
+Tento náhlý odběr si bere energii přímo z setrvačnosti rotujících turbín v elektrárnách. Otáčky generátorů nepatrně klesnou a frekvence sítě se během několika minut propadne z 50,010 Hz k hodnotě 49,940 Hz. V našem programu se tato změna projeví ve třech krocích:
+- Zrychlení záznějů (heterodyn): Rozdíl mezi pevným vnitřním kmitočtem 50,000 Hz a klesající frekvencí sítě zrychlí tepání zvuku na 6 až 8 pulzů za sekundu.
+- Otevření FM spektra: Modulační index v SuperCollideru je navázán na druhou mocninu odchylky. Jak frekvence klesá, z čistého tónu začnou vystupovat vyšší harmonické složky a zvuk získá kovový, napjatý témbr.
+- Spodní rezonance: Protože je odchylka záporná (Δ f < 0), otevře program dolní propust se saturací (tanh), takže v sluchátkách doslova cítíte, jak soustava zabrala do kopce.
+
+O několik minut později naskočí do regulace přečerpávací elektrárny a frekvence se pomalu vrací zpět k 50,000 Hz. Zvuk se znovu uklidní. Poslouchat po ránu tento přímý přenos z elektrické zásuvky má zvláštní kouzlo: dříve než člověk otevře noviny nebo vyjde na ulici, slyší na vlastní uši, jak se celé město kolem něj probudilo do práce.
 
 --τέχνη & kof

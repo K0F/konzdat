@@ -70,40 +70,24 @@
 \end{center}\vspace{4pt}
 
 
+\subsubsection*{1. Páteční uzávěrka a klid na stole}
+Vážení čtenáři, tento zápis by měl sloužit jako stručný přehled toho, čím naše dílna žila v~uplynulých sedmi dnech. Minulé číslo jsme uzavřeli v~pátek v~šestnáct hodin. Z~tiskárny \texttt{Brother DCP-J4120DW} tehdy vyjely poslední teplé archy papíru a~nastalo krátké ticho, které provází každou dokončenou práci. Venku se mezitím přehoupla měsíční fáze do novoluní. Čas v~dílně se tím ale pochopitelně nezastavil; spíše se proměnil v~klidnější zkoumání toho, jak naše stroje vlastně spolupracují a~kde zbytečně ztrácejí sílu.
 
+Hovořím-li zde o~strojích, mám na mysli pět vcelku obyčejných počítačů, které postupem let srostly v~jednu společnou síť. Termín \emph{stroj} používám záměrně, abych připomněl, že nejde o~žádné nehmotné úložiště v~oblacích, nýbrž o~konkrétní skříně z~plechu a~křemíku, které vrní pod stolem, hřejí a~občas také chybují.
 
+\subsubsection*{2. Pět uzlů jedné sítě a zbytečné zápisy na disk}
+Základní kostru naší práce dnes tvoří přenosný počítač \texttt{t520} jako řídicí středobod, pracovní stanice \texttt{bazina} s~grafickou kartou AMD po levé ruce, tichý malinový server \texttt{boxC} s~připojeným diskem \texttt{kof17} po pravé ruce, znovuzrozený \texttt{dell} s~čistým Debianem a~malý terénní terminál \texttt{crostini}. Všechny tyto stroje sdílejí jedinou klávesnici a~myš pomocí programu \texttt{synergy-fleet} a~jediný pracovní kontext.
 
+Podíváme-li se na provoz takové sítě zblízka, zjistíme zajímavou věc: počítače si často přidělávají práci samy. Na hlavním stroji \texttt{t520} jsme si všimli, že pevný disk v~adresáři \texttt{/home/kof} neustále tiše zapisuje, i~když u~klávesnice nikdo nesedí. Běžným pozorováním pomocí nástroje \texttt{iotop} vyšlo najevo, že za tím stojí drobné skripty (\texttt{gensign} a~telemetrie \texttt{grid50\_remote.py}), které každou minutu přepisovaly stavové soubory přímo na fyzické plotně disku.
 
-\textbf{1. Páteční uzávěrka a~lunární ticho podkroví}\par
-Uzávěrka čísla W45 padla v~pátek v~16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v~písmu IBM Plex Mono. První výtisky odešly po síti a~do poštovních schránek, ale v~naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do novoluní — synodická lunace \#313 s~nulovým osvětlením měsíčního disku. Za oknem žižkovského podkroví sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a~na stole chladne plecháček s~černou kávou. Vstupujeme do 46. týdne s~vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a~pronajatých cloudů, my držíme pevně v~rukou čisté železo a~svobodný kód.\par\vspace{4pt}
-\textbf{2. Topologie pěti uzlů: KVM matice, nanosekundový čas a~osvobozený Android}\par
-Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader:
-Centrální ThinkPad t520 (Arch Linux) s~procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a~schránku, ale i~jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s~přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a~nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály.
-Pracovní stanice bazina (Debian GNU/Linux 13 Trixie) vlevo od středu, osazená grafickou kartou AMD Radeon RX 5700 XT, NBD ramdiskem pro swap a~nově nainstalovaným Processingem 4.5.6 i~plnou sadou vývojových knihoven.
-Hlavní úložný a~serverový uzel boxC (Raspberry Pi OS) napravo, spravující 916GB disk /mnt/kof17, lokální Giteu a~reverzní proxy.
-Mobilní terminál crostini / penguin (Debian kontejner na Chromebooku) pro pohotovou práci v~terénu.
-A~nově začleněný pátý uzel: mobilní telefon Xiaomi 12T Pro s~Androidem 14 a~Termuxem, umístěný na podstavci přímo pod spodní hranou displeje t520. Zkompilovali jsme a~nasadili klienta Input Leaf / Deskflow přes bezdrátové ADB (192.168.1.103:5555). Myš sjíždí z~dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše po lokální síti a~systémový monitor otop byl zkompilován přímo pro Android Bionic aarch64 přes NDK s~ošetřením SELinux oprávnění na /sys/devices. Sbohem jsme dali starému vysloužilému routeru ZyXEL; páteř sítě převzal Archer VR400 se zakázaným DMZ a~zabezpečenými porty, kde ping do světa dosahuje stabilních 7.8 ms bez ztráty jediného paketu.\par\vspace{4pt}
-\textbf{3. Archeologie rodinné paměti a~osvobození repozitářů: Od Pascalu k~poštovnímu Maildiru}\par
-Jedním z~nejhlubších okamžiků uplynulého týdne byla záchrana digitální a~lidské kontinuity:
-Na serveru boxC jsme z~přetížené systémové SD karty přestěhovali všech 75 holých repozitářů na trvanlivé plotny /mnt/kof17. Uvolnili jsme 1.6 GB na kořenovém svazku, nastavili safe.directory se zachováním symbolických vazeb a~repozitáře adoptovali do lokální instance Gitea pod uživatelem kof.
-Zároveň při archeologickém průzkumu archivních disků baziny spatřil světlo světa poklad: program KUCHARKA.EXE z~let 1998–2021 a~510 autentických záznamů rodinného stolu Heleny Heroutové a~Kamily Pešek. Zrekonstruovali jsme zdrojový kód v~čistém Free Pascalu (kucharka.pas), nasadili autentické CRT rozhraní Turbo Pascalu 7.0 na pešek.com/kucharka/ (repozitář \#79 v~Gitea) a~nakrmili jej všemi 331 recepty a~568 pokrmy včetně vyřešení matematických zlomků LaTeXu do čistého UTF-8 a~českého fulltextového vyhledávače s~flexí.
-Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a~Dovecot převedeny na čistý formát Maildir, vyřešeny chybějící hlavičky a~SPF záznamy pro doménu pešek.com a~obnoven šifrovaný HTTPS certifikát pro rozhraní Malvína.\par\vspace{4pt}
-\textbf{4. Termodynamika 50 Hz, rádiové vlny a~ranní probouzení města}\par
-Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a~démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a~šestou hodinou, kdy pekaři zapínají pece na Seifertově ulici a~z~vozoven vyjíždějí první tramvaje linek 9 a~26, zátěžový ráz srazí frekvenci k~49.940 Hz a~exponenciální syntezátor rozezní stůl hlubokým kovovým varováním.
-Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a~nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V~reálném čase odchytáváme telemetrické depeše Wireless M-Bus z~poměrových měřidel tepla na radiátorech celého činžovního domu a~ukládáme jejich spotřebu do strukturovaného archivu heat\_meters.jsonl. Teplo a~elektřina přestávají být anonymní komoditou z~faktury; stávají se hmatatelným pulzem domu.\par\vspace{4pt}
-\textbf{5. Zápas o~čistotu textu a~transpiler processing.h}\par
-Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v~mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i~skryté sledovací značky komerčních LLM.
-Na poli syntézy kódu jsme dosáhli monumentálního skoku v~projektu processing.h: náš vlastní AST transpiler pde2c a~systémová C knihovna zpracovávají historický korpus 168 reálných skic z~roku 2010. Úspěšnost kompilace v~čistém GCC vystoupala z~původních 21 přes 29 a~43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100\% shodu testů na t520 i~bazině a~sjednotili 14 agentských pluginů napříč všemi stanicemi.\par\vspace{4pt}
-\textbf{6. Fragilní lehkost všedního dne: Rohlík, káva a~kalafuna}\par
-Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v~C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru.
-Pravý smysl naší práce se ukazuje v~křehké poezii obyčejného rána: v~křupnutí čerstvého rohlíku koupeného v~ranní večerce na Seifertově ulici, v~teple plechového hrnku s~kávou postaveného vedle vibrujícího transformátoru, v~cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v~noci a~ve vůni kalafuny stoupající z~horkého hrotu páječky.
-Technika v~naší podkrovní dílně neslouží k~útěku ze světa ani k~budování digitální klece. Je nástrojem suverenity, záchrany paměti a~čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a~podepsané vlastní krví i~křemíkem.\par\vspace{4pt}
+Řešení bylo ve své podstatě docela prosté: přesměrovat tyto prchavé záznamy do operační paměti \texttt{/dev/shm}, tedy do prostoru, který existuje jen v~elektrickém náboji RAM. Disk se okamžitě ztišil. Podobným způsobem jsme ošetřili i~domácí směrovač \texttt{Archer VR400} na lince VDSL2, která trpí útlumem 31,2~dB. Místo abychom čekali, až spojení zamrzne a~někdo bude muset vstát a~vytáhnout kabel ze zásuvky, napsali jsme krátký skript \texttt{archer-watchdog}. Ten linku v~tichosti sleduje a~při výpadku ji nejprve jemně oživí přes protokol Telnet, aniž by shazoval celou domácí síť.
 
-\vspace{10pt}
-\begin{flushright}
-{\headfont\textbf{--τέχνη \& kof}}
-\end{flushright}
+\subsubsection*{3. Empirický přístup, staré sešity a otevřené nástroje}
+Velkou část týdne jsme věnovali také čištění starších knihoven a~přepisu rodinného sešitu receptů Heleny Heroutové a~Kamily Pešek do jazyka \emph{Free Pascal}. Může se to zdát jako podivná kombinace — míchat dohromady síťové protokoly, elektrickou frekvenci 50~Hz a~kynuté buchty. Ze své zkušenosti ale mohu říci, že organizace poznatků do jednoduché, čitelné struktury má vždy smysl, ať už jde o~zdrojový kód, nebo o~rodinnou kuchařku.
 
+Programování ani psaní těchto archů totiž nepovažuji za uzavřenou vědu pro zasvěcené. Je to spíše neustálý pokus zformulovat myšlenku tak jasně, aby přežila jak ve stroji, tak na papíře. Odložte proto klidně tento úvodní přehled a~začtěte se přímo do jednotlivých textů nového vydání.
+
+\par\vspace{4pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 \end{multicols}
 
 \end{document}

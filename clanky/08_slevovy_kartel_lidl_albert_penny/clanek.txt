@@ -6,38 +6,22 @@
 
 [Vyobrazení: Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací.]
 
-Česká republika drží v rámci celé Evropské unie jedno smutné, ponižující prvenství: více než šedesát procent veškerých potravin se v tuzemských obchodech prodá výhradně v tzv. „akčních slevách“. Žádná jiná země na kontinentu nepropadla tak brutální slevové psychóze jako my. Tato situace však není výsledkem přirozené konkurence na volném trhu, ale důsledkem dokonale zorganizovaného chování nadnárodního obchodního oligopolu.
+Zajdete-li dnes ráno pro chleba, máslo a mléko do kteréhokoli velkého obchodního řetězce — ať už se jmenuje Lidl, Albert nebo Penny — ocitnete se uvnitř zvláštního cenového představení. Kostka másla, která jeden týden stojí sedmdesát korun, se další týden pod červenou cedulí prodává za pětačtyřicet, aby se o týden později tatáž „sleva“ na haléř přesně přestěhovala do vedlejšího řetězce.
 
 
---- SVATÁ TROJICE ČESKÉHO MALOOBCHODU ---
-Trh s potravinami v ČR je pevně rozdělen mezi tři gigantické zahraniční holdingy:
-- Schwarz Gruppe (Německo): Provozuje diskontní řetězec Lidl a hypermarkety Kaufland.
-- Ahold Delhaize (Nizozemsko): Provozuje supermarkety a hypermarkety Albert.
-- REWE Group (Německo): Ovládá diskonty Penny Market a supermarkety Billa.
+--- PILOVÁ VLNA CEN A ILUZE SLEVY ---
+Vykreslíme-li si vývoj ceny základních potravin v čase do jednoduchého grafu, nedostaneme přímku ani plynulou křivku, ale pravidelnou pilovou vlnu. Princip této hry je přitom docela prostý. Obchodní řetězce nejprve na krátkou dobu vystřelí běžnou cenu vysoko nad skutečné výrobní náklady — často s marží přes sto procent. Z této uměle nastavené výšky pak spustí hlasitou slevovou akci o třicet či čtyřicet procent.
 
-Tato skupina ovládá přes osmdesát procent distribuce potravin v zemi. Vztahy mezi nimi nenesou znaky otevřené tržní soutěže, ale tichého, algoritmicky řízeného kartelu.
+Zákazník má pocit, že výhodně ušetřil, ačkoli ve skutečnosti zaplatil přesně tolik, kolik by daná věc měla stát v běžném, klidném provozu. Výrobci a zemědělci jsou přitom tlačeni k nejnižším výkupním cenám a většina zisku končí v marži prostředníka.
 
 
---- MECHANISMUS LETÁKOVÉ ILUZE A UMĚLÝCH MARŽÍ ---
-Jak tato past funguje v praxi? Základní mechanismus spočívá v umělém nafukování tzv. „doporučených běžných cen“. Řetězec nasadí na kostku obyčejného másla absurdní regálovou cenu 75 Kč. Tuto cenu prakticky nikdo nekupuje a slouží pouze jako psychologická kotva. Následně řetězec vytiskne lesklý mnohastránkový leták, v němž velkolepě oznámí „NEUVĚŘITELNOU SLEVU 33 %“ a nabídne máslo za 49,90 Kč.
+--- SLEDOVACÍ APLIKACE MÍSTO VĚRNOSTI ---
+V posledních letech přibyl k papírovým letákům ještě jeden nástroj: mobilní aplikace v telefonu. U pokladny dnes běžně vidíte dvojí cenovku — jednu přijatelnou pro majitele aplikace a druhou, citelně vyšší, pro člověka, který chce prostě zaplatit hotově a odejít.
 
-Když se podíváte na časovou osu letáků, spatříte dokonalou kartelovou choreografii:
-- 1. týden: Slevu na máslo za 49,90 Kč nasadí Lidl. Zákazníci vezmou prodejny útokem.
-- 2. týden: Akce v Lidlu končí, máslo vrací na 75 Kč. Štafetu přebírá Albert s máslem za 49,90 Kč.
-- 3. týden: Albert zdražuje, slevu ohlašuje Penny Market.
-
-Zboží se točí v nekonečném cyklickém tanci. Zákazník je držen v permanentním stresu a pocitu nedostatku, kvůli němuž plánuje své týdenní cesty městem nikoli podle toho, co potřebuje, ale podle toho, který řetězec má zrovna „svůj slevový týden“.
+Zde si musíme uvědomit, co se u pokladny vlastně směňuje. Ta zdánlivá sleva dvaceti korun na nákupu není darem; je to platba za to, že odevzdáte podrobný digitální záznam o svém životě. Stroj v databázi řetězce si spojí vaše telefonní číslo, bankovní kartu, přesný čas nákupu i složení vašeho košíku. Na základě těchto dat pak algoritmy nezkoumají, jak potraviny zlevnit, ale kam až lze cenu příště napnout, než zákazník přestane nakupovat.
 
 
---- DIGITÁLNÍ KLEC: OD PAPÍRU K BIOMETRICKÉMU PROFILOVÁNÍ ---
-V posledních dvou letech prochází tento kartel zlověstnou mutací. Řetězce začaly masivně omezovat tištěné papírové letáky a nutí zákazníky instalovat mobilní aplikace: Lidl Plus, Můj Albert, Penny karta.
-
-Mnoho lidí se domnívá, že jde o modernizaci a ekologii. Ve skutečnosti jde o brutální nástroj behaviorálního dohledu. Za slevu tří korun na litru mléka zákazník platí tím, že aplikaci povolí přístup k přesné GPS poloze, Bluetooth majákům na prodejně, identifikátoru telefonu a kompletní historii svých rodinných nákupů. Algoritmy dynamického naceňování přesně vědí, v kolik hodin přicházíte, jaké značce dáváte přednost a jakou maximální cenu jste ochotni zaplatit, než odejdete ke konkurenci.
-
-
---- BEZZUBÝ ÚOHS A SAMIZDATOVÁ OBRANA ---
-Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v Brně zůstává k tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o cenách“. Že kartelové chování dnes neřídí ředitelé v zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z nejvyšších v celé Evropě.
-
-Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z telefonů. Vrátit se k nákupu základních surovin od lokálních sedláků a farmářů. A především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a nekrmit algoritmickou hydru supermarketů.
+--- JEDNODUCHÁ OBRANA V DOMÁCNOSTI ---
+Cesta ven z tohoto kolotoče nevyžaduje žádné složité opatření. Stačí nepoužívat sledovací aplikace u pokladny, platit tam, kde to jde, hotovostí a základní suroviny — brambory, mouku, vejce či pečivo — brát přímo od menších pekařů a pěstitelů v okolí. Stejně jako u softwaru zde platí, že nejzdravější vztah vzniká tehdy, když mezi člověkem a výsledkem práce stojí co nejméně zbytečných prostředníků.
 
 --τέχνη & kof

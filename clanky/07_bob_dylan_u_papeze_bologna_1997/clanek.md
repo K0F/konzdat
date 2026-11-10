@@ -4,32 +4,25 @@
 
 ![Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).](../../assets/art07_bologna_1997.png)
 
-Ve středu 4. listopadu 2026, uprostřed italské zastávky podzimního turné *Rough and Rowdy Ways*, se v mramorových sálech vatikánského Apoštolského paláce odehrálo setkání, jehož fotografie okamžitě obletěla svět jako tichý, surrealistický rébus naší doby. Pětaosmdesátiletý americký písničkář, básník a nositel Nobelovy ceny za literaturu Bob Dylan předstoupil k soukromé audienci před současného papeže **Lva XIV.** (vlastním jménem Robert Francis Prevost, zvoleného v konkláve 8. května 2025 po odchodu papeže Františka jako vůbec prvního amerického pontifika v dějinách katolické církve).
+Ve středu 4. listopadu 2026 se v římském Apoštolském paláci odehrálo krátké setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář Bob Dylan si uprostřed italské části svého koncertního turné odskočil do Vatikánu, aby se v knihovně paláce soukromě setkal se současným papežem **Lvem XIV.** (vlastním jménem Robert Francis Prevost, který byl zvolen 8. května 2025 po odchodu papeže Františka jako vůbec první americký papež v dějinách).
 
-### Černá kapuce proti bílé klerice v Apoštolském paláci
-Vizuální kontrast obou postav na oficiálních snímcích Vatikánských médií nemohl být výmluvnější. Na jedné straně papež Lev XIV. v tradiční sněhobílé papežské klerice a solideu, s mírným, soustředěným úsměvem augustiniánského řeholníka. Proti němu Bob Dylan navlečený v těžkém černém kabátě, černých rukavicích a černé mikině s kapucí vytaženou hluboko do čela, připomínající středověkého potulného mnicha, tuláka z nákladního vlaku nebo postavu z Bergmanovy *Sedmé pečeti*, která si přišla do Vatikánu zahrát šachy o osud světa.
+### Černá kapuce a bílá klerika
+Podíváme-li se na snímek z tohoto setkání, zaujme nás nejprve jeho naprostá neokázalost. Proti papeži Lvu XIV. v tradiční bílé klerice stojí Bob Dylan v dlouhém černém kabátě, černých rukavicích a černé mikině s kapucí vytaženou vysoko na hlavu. Nevypadá jako slavná hudební hvězda na státní návštěvě, ale spíše jako starý potulný mnich nebo železniční tulák z balad třicátých let, který se zastavil na kus řeči.
 
-Žádné televizní kamery v přímém přenosu, žádné stadionové pódium — jen tiché podání rukou v knihovně Apoštolského paláce, kam si stárnoucí trubadúr odskočil mezi koncerty v Římě a Bologni.
+Za tímto obrazem se přitom skrývá docela prostá lidská blízkost. Proti sobě zde stáli dva muži z amerického Středozápadu, kteří dostali při narození totéž křestní jméno: **Robert Allen Zimmerman** z hornického městečka Hibbing v Minnesotě a **Robert Francis Prevost** z dělnického předměstí Chicaga v Illinois, augustiniánský řeholník, jenž strávil dlouhá léta jako misionář v Peru.
 
-### Dva Robertové z amerického Středozápadu
-Za zdánlivou bizarností okamžiku se však skrývala hluboká lidská i geografická spřízněnost. Proti sobě stáli dva muži z amerického Středozápadu nesoucí od narození totéž občanské křestní jméno: **Robert Allen Zimmerman** z drsného hornického městečka Hibbing v Minnesotě (narozen 1941) a **Robert Francis Prevost** z dělnického jižního předměstí Chicaga v Illinois (narozen 1955), syn knihovnice a pedagoga, jenž strávil desetiletí jako misionář a biskup mezi chudými v peruánském Chiclayu.
+### Růženec, Letopisy a zapomenutá píseň z roku 1963
+Setkání, které pomohl domluvit vatikánský teolog P. Antonio Spadaro, doprovodila tichá výměna darů. Papež Lev XIV. předal Dylanovi požehnaný růženec, zatímco Dylan věnoval papeži výtisk své vzpomínkové knihy *Chronicles: Volume One* (*Letopisy*).
 
-Setkání, které pomohl zprostředkovat vatikánský teolog kultury a jezuita P. Antonio Spadaro, vyvrcholilo symbolickou výměnou darů:
-- **Papežův dar:** Lev XIV. předal Dylanovi posvěcený papežský růženec — hmatatelný rytmický nástroj tiché modlitby.
-- **Dylanův dar:** Písničkář věnoval papeži vlastnoručně podepsaný výtisk svých pamětí *Chronicles: Volume One* (*Letopisy*), kroniku svého mládí v zamrzlé Minnesotě a nočním Greenwich Village počátku šedesátých let.
+Zajímavá je ale především nit, která oba muže propojila již o několik měsíců dříve. V červenci 2026 totiž papež Lev XIV. v předmluvě k vatikánské knize o míru citoval verše z Dylanova nevydaného protijaderného textu z roku 1963 *„Go Away You Bomb“* (*„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost...“*):
 
-### Protijaderné proroctví: „Go Away You Bomb“ (1963–2026)
-Listopadová audience nebyla náhodným diplomatickým rozmarem. Už v červenci 2026 vyvolal papež Lev XIV. ve světové veřejnosti rozruch, když v předmluvě k vatikánské publikaci o odzbrojení a míru přímo citoval verše z Dylanova zapomenutého, nevydaného protijaderného rukopisu z roku 1963 *„Go Away You Bomb“*, napsaného pro folkloristku Izzy Youngovou:
+> *„I hate a bomb that destroys humanity, I hate all this twisted insanity... Go away you bomb, dissolve in the rain!“*
 
-> *„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost, která nutí člověka stavět podzemní kryt místo domova... Odprejskni, ty bombo, rozpusť se v dešti!“*
+Je v tom kus tiché poezie dějin: text, který dvaadvacetiletý písničkář načrtl v roce 1963 na papír pro folkloristku Izzy Youngovou v newyorském Greenwich Village, se po třiašedesáti letech vrací v textu římského biskupa.
 
-V roce 2026, kdy svět znovu balancuje na hraně jaderného vydírání a zbrojní horečky, vytáhl první americký papež z archivu šedesát tři let starý papír dvacetiletého kluka z Minnesoty a učinil z něj součást papežského magisteria.
+### Oblouk devětadvaceti let: od Bologně 1997 k listopadu 2026
+Tato listopadová návštěva zároveň uzavírá oblouk, který začal před devětadvaceti lety. Když Dylan 27. září 1997 vystoupil na eucharistickém kongresu v Bologni před Janem Pavlem II. a třemi sty tisíci mladých lidí, zahrál tehdy *Knockin' on Heaven's Door* a *A Hard Rain's A-Gonna Fall*. Jan Pavel II. tehdy ve svém kázání odpověděl na *Blowin' in the Wind* myšlenkou, že odpověď skutečně vane ve větru — ale v dechu Ducha svatého. Tehdejší kardinál Joseph Ratzinger naproti tomu ve svých pamětech neskrýval pochybnosti, zda má „prorok pop-kultury“ na takovém shromáždění vůbec vystupovat.
 
-### Devětadvacetiletý oblouk: Od Bologně 1997 k Vatikánu 2026
-Soukromé setkání s Lvem XIV. tak uzavírá fascinující devětadvacetiletý oblouk. Když Dylan 27. září 1997 vystoupil na XXIII. Světovém eucharistickém kongresu v Bologni před třemi sty tisíci mladých katolíků a těžce nemocným papežem Janem Pavlem II., zahrál tehdy *Knockin' on Heaven's Door*, *A Hard Rain's A-Gonna Fall* a *Forever Young*. Jan Pavel II. tehdy v památné homilii navázal na *Blowin' in the Wind* slovy, že odpověď skutečně vane ve větru — v dechu a hlasu Ducha svatého.
-
-Tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější Benedikt XVI.), naproti tomu ve svých pamětech neskrýval odpor a pochyboval, zda bylo správné vpustit „popového proroka“ do posvátného prostoru eucharistického shromáždění.
-
-O devětadvacet let později, v mlhavém římském listopadu 2026, už nebylo třeba stadionových aparatur ani teologických půtek. Dva krajané ze Středozápadu — jeden v bílé klerice a druhý v černé kapuci — si v tichu Apoštolského paláce podali ruce. V době syntetického algoritmického hluku působilo toto setkání jako tiché svědectví, že poctivá lidská píseň a modlitba vyvěrají ze stejného pramene.
+V listopadu 2026 už o žádném sporu nebylo slyšet. Dva stárnoucí krajané ze Středozápadu si v tichu knihovny podali ruce — jako by chtěli připomenout, že dobrá píseň a tichá modlitba mají k sobě mnohem blíže, než se zvenčí zdá.
 
 --τέχνη & kof

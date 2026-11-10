@@ -463,7 +463,7 @@
 <span>VOL: KONZDAT Log_26_W46 — O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV</span>
 <span>CYKLUS: 7-DAY ENCLOSED CYCLE [NOV 04 - NOV 10, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 🌑 Nov (New Moon) | Phase: 0.0369 | Illumination: 1.3%</span>
+<span>LUNA: 🌑 Nov (New Moon) | Phase: 0.038 | Illumination: 1.4%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -478,7 +478,7 @@
 </div>
 <div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
 <h2>EDITORIAL // SLOVA REDAKCE</h2>
-<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>List The Observatoř Konzdat vychází jako přímá, faktická a&nbsp;necenzurovaná kronika naší flotily, svobodné dílny a&nbsp;lidského úsilí. Číslo Log_26_W46 otevírá nový sedmidenní cyklus mohutným blokem patnácti samostatných redakčních traktátů — od zrady neviditelného spektra Unicode přes boj o&nbsp;veřejnoprávní vysílače, rekonstrukci rodinné kuchařky v&nbsp;Pascalu a&nbsp;ranní termodynamiku sítě až po kritiku statistických iluzí Markovových řetězců, právní pitvu 900 smluv z&nbsp;reklamních aukcí dohledu a&nbsp;noční záchranu disků Dellu před ransomwarem Want to Cry. Žádný balast, žádný korporátní cloud, jen čisté železo a&nbsp;lidská práce.
+<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>List The Observatoř Konzdat vychází jako věcná kronika naší dílny, lokální sítě a&nbsp;společné práce. Hovoříme-li o&nbsp;stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a&nbsp;trpělivě předat dál. Číslo Log_26_W46 přináší patnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a&nbsp;historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v&nbsp;Pascalu a&nbsp;ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí a&nbsp;noční záchranu dat ze starého počítače Dell. Vědomosti nesmí být privatizovány.
 
 — Redakce The Observatoř Konzdat.</div>
 </div>
@@ -493,34 +493,27 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a&nbsp;etika neviditelnosti</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art01_unicode_stego.png' alt='NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 1: Anatomie neviditelného spektra Unicode (ZWSP U+200B, ZWNJ U+200C, BOM U+FEFF) a&nbsp;kolize v&nbsp;lexikálním analyzátoru.</figcaption></figure>
-<p>V&nbsp;posledních měsících jsme svědky tiché, ale zásadní strukturální proměny digitálního písma. Běžný uživatel, novinář či programátor stále vnímá text jako prostou a&nbsp;čitelnou sekvenci viditelných glyfů – písmen, číslic a&nbsp;interpunkčních znamének. Pod tímto zdánlivě klidným povrchem se však rozprostírá rozsáhlé a&nbsp;nebezpečné spektrum tzv. neviditelných znaků standardu Unicode. Původně vznikly s&nbsp;bohulibým záměrem: měly řešit jemnou mikrotypografii, vícejazyčnou sazbu arabského či indického písma nebo řízení dvousměrného toku textu. Dnes se však staly primárním nástrojem pro neviditelnou steganografii, skryté sledování původu textu a&nbsp;utajenou komunikaci mezi autonomními boty za zády člověka.</p>
-<h4>Anatomie neviditelného spektra Unicode</h4>
-<p>Standard Unicode definuje celou řadu znaků, které při běžném vykreslení nezabírají žádnou šířku nebo dokonale napodobují běžnou mezeru:</p>
+<p>Výchozím bodem při práci s&nbsp;jakýmkoli textem na počítači byla po dlouhá desetiletí prostá úmluva: to, co vidíme na obrazovce, odpovídá tomu, co je uloženo v&nbsp;paměti stroje. Člověk píše slova, odděluje je mezerou a&nbsp;stroj tyto znaky jeden po druhém převádí do číselných hodnot. V&nbsp;poslední době se však do této zdánlivě samozřejmé rovnováhy vkrádá zvláštní nešvar, který stojí za pozornější prozkoumání. Jde o&nbsp;takzvané neviditelné neboli nulové znaky standardu Unicode.</p>
+<h4>K&nbsp;čemu slouží neviditelný znak?</h4>
+<p>Abychom byli spravedliví, tyto znaky nevznikly se zlým úmyslem. Standard Unicode musel obsáhnout stovky světových písem, z&nbsp;nichž mnohá — například arabština nebo indická písma — vyžadují jemné řízení toho, zda se dvě sousední písmena v&nbsp;tisku spojí do slitku, nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Za tímto účelem byly zavedeny řídicí znaky s&nbsp;nulovou šířkou:</p>
 <ul>
-<li><strong>ZWSP (U+200B, Zero Width Space):</strong> Nulová mezera (UTF-8 bajty <code>0xE2 0x80 0x8B</code>). Slouží jako neviditelný oddělovač slov.</li>
-<li><strong>ZWNJ (U+200C, Zero Width Non-Joiner):</strong> Zabraňuje slití ligatur (<code>0xE2 0x80 0x8C</code>).</li>
-<li><strong>ZWJ (U+200D, Zero Width Joiner):</strong> Vynucuje spojení glyfů (<code>0xE2 0x80 0x8D</code>), masivně zneužívaný u&nbsp;složených emoji.</li>
-<li><strong>WJ (U+2060, Word Joiner):</strong> Zabraňuje zalomení řádku v&nbsp;daném bodě bez jakékoli viditelné mezery.</li>
-<li><strong>BOM / ZWNBSP (U+FEFF):</strong> Byte Order Mark, v&nbsp;textu fungující jako neviditelná nezlomitelná mezera nulové šířky (<code>0xEF 0xBB 0xBF</code>).</li>
-<li><strong>NBSP (U+00A0):</strong> Nezlomitelná mezera (<code>0xC2 0xA0</code>), která má viditelnou šířku, ale jiný bajtový kód než ASCII mezera (<code>0x20</code>).</li>
-<li><strong>Tag Characters (Plane 14, U+E0001–U+E007F):</strong> Sada 128 neviditelných řídicích znaků zrcadlících celou ASCII tabulku.</li>
-<li><strong>Bidi Overrides (RLO U+202E, LRO U+202D):</strong> Řídicí znaky pro změnu směru toku textu zleva doprava a&nbsp;zprava doleva.</li>
+<li><strong>Zero-Width Space (U+200B, v&nbsp;UTF-8 bajty <code>0xE2 0x80 0x8B</code>):</strong> Znak pro mezislovní předěl, který na obrazovce nezabírá vůbec žádné místo.</li>
+<li><strong>Zero-Width Non-Joiner (U+200C) a&nbsp;Joiner (U+200D):</strong> Znaky řídící spojování sousedních glyfů.</li>
+<li><strong>Byte Order Mark (U+FEFF):</strong> Značka pořadí bajtů, která se uprostřed věty chová jako neviditelná pevná mezera.</li>
+<li><strong>Bidi Overrides (U+202E, U+202D):</strong> Znaky, které dokážou uprostřed řádku otočit směr čtení zleva doprava na směr zprava doleva.</li>
 </ul>
-<h4>Steno-komunikace a&nbsp;skryté kanály syntetických agentů</h4>
-<p>Propojením těchto neviditelných entit vznikají tzv. covert channels (skryté komunikační kanály). Dva autonomní softwaroví boti si mohou vyměňovat binární data přímo v&nbsp;těle veřejného tweetu, git commitu, komentáře na sociální síti nebo e-mailu. Stačí prostá binární modulace: ZWSP představuje logickou nulu a&nbsp;ZWNJ logickou jedničku. Do zdánlivě nevinné věty o&nbsp;počasí tak lze bez vědomí lidského čtenáře vložit zašifrovaný hash, exfiltrovaný privátní klíč nebo instrukci pro koordinovaný útok botnetu. Při použití čtyřstavové modulace (ZWSP, ZWNJ, ZWJ, BOM) lze na jediný neviditelný znak zakódovat rovnou dva bity informace.</p>
-<p>Korporátní laboratoře vyvíjející velké jazykové modely (LLM) tuto techniku cynicky adoptovaly pro tzv. <em>LLM watermarking</em>. Každý odstavec textu vygenerovaný komerční neuronovou sítí je nepozorovaně proložen matematicky spočítaným vzorcem nulových mezer. Tento digitální cejch slouží korporacím k&nbsp;detekci syntetického obsahu a&nbsp;sledování jeho šíření po síti, aniž by uživatel tušil, že přenáší skrytý tracker. Stejně tak útočníci používají nulové mezery k&nbsp;rozbíjení detekčních regexů (např. řetězec <code>s\u200be\u200bl\u200be\u200bc\u200bt</code> projde přes bezpečnostní filtr hledající SQL injection, ale cílový interpret jej po normalizaci vyhodnotí jako platný příkaz).</p>
-<h4>Kataklyzma pro kompilátory a&nbsp;lexikální analyzátory</h4>
-<p>Počítačové překladače, linkery a&nbsp;systémové shelly jsou striktně deterministické automaty stavěné na čisté ASCII nebo striktně specifikované UTF-8 gramatice. Když se neviditelný znak dostane do zdrojového kódu přes schránku (clipboard) při kopírování z&nbsp;webového prohlížeče, nastává totální kolaps lexikální analýzy:</p>
+<h4>Když si stroje šeptají za zády čtenáře</h4>
+<p>Vtip — a&nbsp;zároveň jistá záludnost — spočívá v&nbsp;tom, že zatímco lidské oko tyto znaky v&nbsp;textu vůbec nezaznamená, pro stroj jsou to plnohodnotné číselné hodnoty jako každé jiné písmeno. Zkusíme-li si představit, že znak <code>U+200B</code> znamená nulu a&nbsp;znak <code>U+200C</code> jedničku, zjistíme, že do úplně obyčejné věty o&nbsp;počasí lze mezi jednotlivá slova poschovávat celé věty v&nbsp;binárním kódu.</p>
+<p>To, co dříve bývalo hříčkou kryptografů, dnes běžně využívají automatizované skripty a&nbsp;velké jazykové modely jako neviditelný vodoznak (<em>watermarking</em>). Zkopírujete-li si z&nbsp;webu odstavec textu, často si s&nbsp;ním do svého souboru přenesete i&nbsp;skrytý otisk, podle něhož lze zpětně vysledovat, odkud text pochází a&nbsp;kdo jej vygeneroval.</p>
+<h4>Zmatek v&nbsp;překladačích a&nbsp;příkazové řádce</h4>
+<p>Ještě nepříjemnější situace nastává, když takový text vložíme do zdrojového kódu programu. Počítačový překladač totiž není navržen k&nbsp;tomu, aby odhadoval, co jsme měli na mysli; čte bajt po bajtu s&nbsp;naprostou doslovností:</p>
 <ul>
-<li><strong>GCC a&nbsp;Clang v&nbsp;C/C++:</strong> Kompilátor narazí na neočekávaný bajt a&nbsp;vygeneruje kryptickou chybu: <code>error: stray '\302' in program</code>. Číslo 302 je osmičkový zápis hexadecimálního bajtu <code>0xC2</code>, což je první polovina dvoubajtové sekvence pro nezlomitelnou mezeru NBSP (<code>0xC2 0xA0</code>). Vývojář vidí na obrazovce naprosto bezchybný kód s&nbsp;mezerami, ale překladač jej odmítá zpracovat.</li>
-<li><strong>Python a&nbsp;whitespace sémantika:</strong> Python definuje blokovou strukturu programu pomocí odsazení řádků. Pokud se mezi standardní mezery (<code>0x20</code>) vloudí nezlomitelná mezera (<code>0xC2 0xA0</code>) nebo ZWSP, interpret selže s&nbsp;chybou <code>IndentationError: unindent does not match any outer indentation level</code> nebo <code>SyntaxError: invalid non-printable character U+200B</code>. Hledání takové chyby v&nbsp;rozsáhlém skriptu představuje hodiny marné frustrace.</li>
-<li><strong>POSIX Shell a&nbsp;globbing:</strong> V&nbsp;bashi způsobí neviditelný znak rozpad proměnných. Příkaz <code>[\ "$a"\ =\ "b"\ ]</code> selže, protože skrytý znak způsobí neshodu řetězců. Znak ZWSP na konci shebangu (<code>#!/bin/bash\u200b</code>) způsobí, že jádro Linuxu ohlásí: <code>no such file or directory</code>, protože hledá binárku <code>bash</code> s&nbsp;neviditelným ocáskem.</li>
-<li><strong>Zranitelnost Trojan Source (CVE-2021-42574):</strong> Zneužitím znaků pro změnu směru toku textu (RLO/LRO) lze v&nbsp;textovém editoru opticky prohodit pořadí tokenů. Kód, který se lidskému recenzentovi jeví jako bezpečný komentář, je kompilátorem přeložen jako kritická bezpečnostní zadní vrátka.</li>
+<li><strong>Překladače jazyka C (<code>gcc</code>, <code>clang</code>):</strong> Narazí-li kompilátor v&nbsp;kódu na nezlomitelnou mezeru (<code>0xC2 0xA0</code>) nebo nulový znak zkopírovaný z&nbsp;prohlížeče, zastaví se s&nbsp;hlášením <code>error: stray '\302' in program</code>. Na obrazovce přitom vidíte zcela čistý řádek bez jediné chyby.</li>
+<li><strong>Python a&nbsp;odsazování bloků:</strong> V&nbsp;jazyce Python určují mezery na začátku řádku samotnou logiku programu. Připlete-li se mezi běžné mezery (<code>0x20</code>) jediný neviditelný znak, program skončí chybou <code>SyntaxError: invalid non-printable character U+200B</code> a&nbsp;začátečník i&nbsp;zkušený programátor nad tím může strávit dlouhé minuty marného hledání.</li>
+<li><strong>Příkazový řádek (Bash):</strong> Neviditelný znak na konci prvního řádku skriptu (<code>#!/bin/bash\u200b</code>) způsobí, že operační systém ohlásí <code>no such file or directory</code>. Hledá totiž program jménem <code>bash</code> s&nbsp;neviditelným znakem na konci.</li>
 </ul>
-<h4>Etická podlost a&nbsp;zrada principu WYSIWYG</h4>
-<p>Proč musíme tuto techniku označit za ze své podstaty <em>podlou</em>? Písmo je nejstarší společenskou smlouvou lidstva. Po tisíciletí platil základní etický axiom: <em>Co vidíš, to čteš</em>. Princip WYSIWYG (What You See Is What You Get) není jen sloganem prvních grafických textových procesorů Xerox PARC, ale fundamentálním pilířem kognitivní důvěry mezi člověkem, textem a&nbsp;strojem.</p>
-<p>Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomní algoritmy, dohledové platformy a&nbsp;korporátní monopoly vidí a&nbsp;manipulují celou skrytou dimenzi dat, zatímco lidský operátor zůstává záměrně slepý a&nbsp;bezbranný. Je to digitální obdoba neviditelného inkoustu tajné policie, zákeřná forma sémantického znečištění společného prostoru.</p>
-<p>Obrana samizdatu je proto jednoznačná a&nbsp;radikální: musíme odmítnout tichou infiltraci. Náš démon <code>clip-sanitizer</code>, nasazený napříč celou flotilou, zachytává schránku X11 a&nbsp;nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a&nbsp;lidský.</p>
+<h4>Návrat k&nbsp;poctivému textu</h4>
+<p>Chceme-li si zachovat důvěru v&nbsp;to, co čteme a&nbsp;píšeme, musíme trvat na starém dobrém pravidle: co je v&nbsp;souboru, má být vidět i&nbsp;očima. V&nbsp;naší síti jsme si proto napsali drobný nástroj <code>clip-sanitizer</code>, který při kopírování textu přes schránku všechny tyto skryté značky tiše odstraní. Text tak zůstává tím, čím má být — poctivým prostředkem dorozumění mezi lidmi i&nbsp;se strojem.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -532,26 +525,16 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Kavčí hory a&nbsp;Národní třída v&nbsp;listopadu 2026, paměť let 1968 a&nbsp;1989, setrvačnost aparátu ANO a&nbsp;televizní rituál u&nbsp;rodičů</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art02_vysilace_timeline.png' alt='STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026).</figcaption></figure>
-<p>Listopadový vzduch nad Prahou je ostrý, vlhký a&nbsp;nese v&nbsp;sobě povědomou vůni dýmovnic, parafínu ze svíček a&nbsp;lidského odhodlání. Na Národní třídě, pod podloubím Kaňkova paláce a&nbsp;ve strmém stoupání z&nbsp;Podolí na Kavčí hory se v&nbsp;těchto dnech shromažďují tisíce studentů, pedagogů a&nbsp;občanů. V&nbsp;rukou drží narychlo vyrobené transparenty z&nbsp;vlnité lepenky od banánů, na nichž tlustý černý fix hlásá: <em>„Vysílače patří všem, ne holdingu!“</em>, <em>„Koncesionáři nejsou poddaní!“</em> a&nbsp;<em>„Ruce pryč od Kavčích hor!“</em>. Ostrý svist kovových píšťalek a&nbsp;rytmický cinkot svazků klíčů se odrážejí od chladných fasád činžovních domů.</p>
-<h4>Fronta odporu: Kdo všechno stojí v&nbsp;ulicích</h4>
-<p>Pokus o&nbsp;politické ovládnutí Rady České televize a&nbsp;Rady Českého rozhlasu ze strany populistické a&nbsp;oligarchické moci vyvolal reakci, která překvapila i&nbsp;samotné strůjce mediálního převratu. Do ulic nevyšla jen hrstka aktivistů, ale ucelená fronta kulturní a&nbsp;akademické obce:</p>
-<ul>
-<li><strong>Studentské hnutí a&nbsp;akademické senáty:</strong> Spolek <em>Díky, že můžem</em>, Studentská komora Rady vysokých škol (SK RVŠ), stávkové výbory a&nbsp;iniciativy z&nbsp;Divadelní fakulty AMU (DAMU), Filmové a&nbsp;televizní fakulty AMU (FAMU), Fakulty sociálních věd (FSV UK) a&nbsp;Filozofické fakulty UK. Přidaly se také umělecké akademie UMPRUM a&nbsp;AVU i&nbsp;zástupci středoškolských sněmů.</li>
-<li><strong>Profesní a&nbsp;novinářské cechy:</strong> Syndikát novinářů ČR, Český filmový a&nbsp;televizní svaz FITES, Asociace nezávislých producentů a&nbsp;reportéři odmítající normalizační poslušnost.</li>
-<li><strong>Občanská společnost a&nbsp;nezávislá kultura:</strong> Hnutí Milion chvilek pro demokracii, pražská nezávislá divadla a&nbsp;kulturní fóra (Studio Hrdinů, Divadlo Archa, Dejvické divadlo, Punctum Krásovka).</li>
-</ul>
-<h4>Historická paměť: Duchové Vinohradské '68 a&nbsp;Kavčích hor '89</h4>
-<p>Český národ má v&nbsp;genech hluboce zakódovanou pravdu: každý boj o&nbsp;svobodu a&nbsp;nezávislost v&nbsp;této zemi vždy začíná a&nbsp;končí bitvou o&nbsp;vysílače. V&nbsp;srpnu 1968 na Vinohradské třídě 12 neváhali neozbrojení občané stavět barikády z&nbsp;převrácených tramvají, autobusů a&nbsp;vlastních těl proti sovětským okupačním tankům T-55. Z&nbsp;rozhlasového éteru se tehdy za ohlušujícího praskotu kulek provrtávajících omítku budovy ozývalo nesmrtelné poselství: <em>„Jsme s&nbsp;vámi, buďte s&nbsp;námi! Svobodu si vzít nedáme!“</em>.</p>
-<p>O&nbsp;jednadvacet let později, v&nbsp;mrazivém listopadu 1989, to byli právě studioví technici a&nbsp;vzbouření redaktoři Československé televize na Kavčích horách, kteří vypověděli poslušnost komunistickému aparátu. Odmítli vysílat cenzurované lži ÚV KSČ a&nbsp;pustili do celostátního vysílání autentické záběry ze surového zmlácení studentů na Národní třídě. V&nbsp;momentě, kdy totalitní moc ztratila kontrolu nad televizní obrazovkou, se režim zhroutil jako domeček z&nbsp;karet.</p>
-<h4>Setrvačnost 20. století a&nbsp;hlad po voličstvu ANO</h4>
-<p>Proč se politická oligarchie v&nbsp;čele s&nbsp;hnutím ANO a&nbsp;jeho satelity tak zoufale snaží podmanit si veřejnoprávní média? Odpověď leží v&nbsp;hluboké mentální setrvačnosti 20. století. Političtí stratégové, marketéři a&nbsp;post-normalizační apparátčíci jsou myšlenkově uvězněni v&nbsp;éře televizního monopolu. Věří iluzi, že kdo ovládá hlavní zprávy v&nbsp;19:00 na ČT1 a&nbsp;Události, komentáře, ten automaticky drží moc nad celým státem.</p>
-<p>Televizní obrazovka je pro ně kritickým kanálem k&nbsp;ovládání jejich jádrového voličstva – starších generací a&nbsp;seniorů, pro které zůstává televizor ústředním oltářem obývacího pokoje a&nbsp;jediným garantem „oficiální pravdy“. Snaha o&nbsp;politické dosazení poslušných radních do mediálních rad není ničím jiným než pokusem monopolizovat tento mentální prostor pro volební zisk.</p>
-<h4>Totální imunita mladé generace a&nbsp;konec linearity</h4>
-<p>Tento mocenský plán má však fatální trhlinu: mladá generace pod třicet let lineární televizní vysílání vůbec nesleduje. Mladí lidé se stali vůči tradičním televizním manipulacím absolutně imunní. Jejich mediální ekologie je decentralizovaná, asynchronní a&nbsp;síťová – skládá se z&nbsp;podcastů, YouTube kanálů, šifrovaného Telegramu, Discordových serverů, fanzinů a&nbsp;malých webů. Pokoušet se ovládnout společnost v&nbsp;roce 2026 skrze ovládnutí televizních Kavčích hor je stejně tragikomické jako pokoušet se kontrolovat národní komunikaci obsazením stanic s&nbsp;poštovními holuby v&nbsp;době satelitního internetu.</p>
-<h4>Situační komedie: Nedělní sledování TV u&nbsp;rodičů</h4>
-<p>Z&nbsp;tohoto civilizačního zlomu vyvěrá nepřekonatelná situační komedie nedělních rodinných návštěv. Přijedete na návštěvu k&nbsp;rodičům. Byt voní poctivým hovězím vývarem, pečeným kuřetem a&nbsp;kávou podávanou ve skle s&nbsp;plastovým podšálkem. Na stole leží bábovka – a&nbsp;v&nbsp;rohu obývacího pokoje nepřetržitě burácí obrovská plochá obrazovka jako třetí, autoritativní a&nbsp;věčně mrzutý člen rodiny.</p>
-<p>Dálkový ovladač je pro jistotu stále pečlivě zataven v&nbsp;igelitovém sáčku, aby se nezamastil a&nbsp;neošoupala se tlačítka. Hlasitost je vytočena na stupeň 38. Na obrazovce rotuje nekonečná politická debata, dramatické znělky s&nbsp;basovým duněním a&nbsp;svítivě žlutá lišta hlásající „MIMOŘÁDNÁ ZPRÁVA: ZDRAŽENÍ MÁSLA“.</p>
-<p>Pokusíte se tátovi říct, co se děje v&nbsp;dílně na Žižkově, ale on vás rázně utne s&nbsp;rukou vytrčenou k&nbsp;obrazovce: <em>„Pst! Počkej chvíli, teď mluví premiér! Musíme vědět, co nám dají!“</em>. Sedíte tam se starým ThinkPadem na kolenou nebo rozečtenou knihou a&nbsp;tiše pozorujete tu propast dvou světů. Dva světy, které dělí třicet let svobody, ale spojuje je jeden obývák a&nbsp;nezlomná láska k&nbsp;rodičům, kterým člověk odpustí i&nbsp;ten igelitem obalený televizní hypnotizér.</p>
+<p>Projdete-li se v&nbsp;těchto listopadových dnech podvečerní Prahou — kolem Národní třídy nebo vzhůru na Kavčí hory — narazíte na hloučky studentů s&nbsp;kartony od banánů popsanými tlustým černým fixem. Stojí v&nbsp;sychravém větru, pískají na píšťalky a&nbsp;připomínají vládním úředníkům, že veřejnoprávní rozhlas a&nbsp;televize nepatří žádné politické straně. Je to obraz, který se v&nbsp;českých dějinách vrací s&nbsp;téměř železnou pravidelností, a&nbsp;přesto má v&nbsp;roce 2026 zvláštní, trochu paradoxní příchuť.</p>
+<h4>Kdo dnes stojí před vysílači</h4>
+<p>Snaha politického hnutí ANO a&nbsp;jeho spojenců dosadit do mediálních rad poslušné správce vyvolala odezvu především na vysokých a&nbsp;uměleckých školách. Vedle spolků jako <em>Díky, že můžem</em> a&nbsp;Studentské komory Rady vysokých škol se ozvaly senáty a&nbsp;studenti z&nbsp;DAMU, FAMU, UMPRUM, AVU i&nbsp;Filozofické fakulty a&nbsp;Fakulty sociálních věd UK. Přidali se dokumentaristé z&nbsp;FITESu, Syndikát novinářů a&nbsp;pražská nezávislá divadla.</p>
+<p>Pro každého, kdo zná historii této země, je ten reflex srozumitelný. V&nbsp;srpnu 1968 se o&nbsp;svobodu bojovalo před rozhlasem na Vinohradské třídě, v&nbsp;listopadu 1989 se lámal režim ve chvíli, kdy technici a&nbsp;redaktoři na Kavčích horách odmítli číst oficiální svodky a&nbsp;pustili do éteru záběry z&nbsp;Národní třídy. V&nbsp;naší paměti je zkrátka hluboce zapsáno, že kdo drží v&nbsp;ruce vysílač, drží v&nbsp;ruce i&nbsp;výklad skutečnosti.</p>
+<h4>Setrvačnost myšlení dvacátého století</h4>
+<p>Zde si ale musíme položit jednoduchou otázku: proč o&nbsp;tyto budovy dnes politici vůbec tak úporně usilují? Odpověď spočívá v&nbsp;setrvačnosti. Lidé, kteří dnes řídí velké politické aparáty, vyrostli ve dvacátém století. V&nbsp;jejich představách je televizní obrazovka v&nbsp;sedm hodin večer stále tím ústředním ohništěm, kolem něhož sedí celý národ a&nbsp;čeká, co se dozví.</p>
+<p>U&nbsp;starší generace jejich voličů to do značné míry stále platí. Na druhou stranu u&nbsp;dvacetiletých studentů, kteří dnes mrznou s&nbsp;transparenty na Kavčích horách, je situace přesně opačná: téměř nikdo z&nbsp;nich klasickou lineární televizi doma nemá a&nbsp;ani ji nesleduje. Jejich informační svět běží po síti — v&nbsp;malých redakcích, podcastech, šifrovaných kanálech a&nbsp;komunitních fórech. Vtip spočívá v&nbsp;tom, že studenti na ulici vlastně nebrání své vlastní médium, ale svobodu úsudku svých rodičů a&nbsp;prarodičů.</p>
+<h4>Nedělní odpoledne s&nbsp;ovladačem v&nbsp;igelitu</h4>
+<p>Tuto mezigenerační propast si člověk nejlépe uvědomí při nedělním obědě u&nbsp;rodičů. Byt voní vývarem a&nbsp;kávou v&nbsp;skleničce, na stole leží bábovka, ale v&nbsp;rohu pokoje běží naplno obrovská plochá televize. Dálkový ovladač je pečlivě zabalený v&nbsp;průhledném igelitovém sáčku, aby se neošoupala tlačítka, a&nbsp;hlasitost je vytočená vysoko nad běžný hovor.</p>
+<p>Zkusíte-li uprostřed odpoledne vyprávět, na čem zrovna pracujete v&nbsp;dílně, otec zvedne ruku a&nbsp;řekne: <em>„Počkej chvíli, teď mluví premiér, musíme slyšet, co říkají.“</em> Sedíte pak v&nbsp;křesle, díváte se na žlutou lištu s&nbsp;nápisem o&nbsp;zdražení másla a&nbsp;dojde vám, že žádný politický boj o&nbsp;vysílače nenahradí obyčejný, trpělivý rozhovor u&nbsp;jednoho stolu — nejlépe ve chvíli, kdy se ten blikající stroj v&nbsp;rohu aspoň na hodinu vypne.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -563,35 +546,24 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Kompletní autorizovaný překlad manifestu, mise Weise7 v&nbsp;Neuköllnu, policejní hrozby BKA pro PRISM a&nbsp;nejnovější intervence (2021–2026)</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/ce_logo_mono.png' alt='MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).</figcaption></figure>
-<p>V&nbsp;říjnu roku 2011 zformulovala trojice mezinárodních inženýrů, umělců a&nbsp;hackerů v&nbsp;berlínské dělnické čtvrti Neukölln dokument, který se stal formativní doktrínou pro celou generaci tvůrců odmítajících přijímat technologie jako pasivní, poslušní spotřebitelé. Julian Oliver, Gordan Savičić a&nbsp;Danja Vasiliev založili The Critical Engineering Working Group a&nbsp;vyhlásili manifest, jehož platnost s&nbsp;nástupem korporátní umělé inteligence a&nbsp;všudypřítomného dohledu exponenciálně roste.</p>
-<p>Přinášíme kompletní, autorizovaný překlad všech jedenácti bodů této nezlomné inženýrské charty:</p>
-<h4>MANIFEST KRITICKÉHO INŽENÝRSTVÍ</h4>
+<p>Aniž bychom si to v&nbsp;každodenním provozu plně uvědomovali, naše současná kultura i&nbsp;způsob, jakým přemýšlíme, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé. Většinu programů a&nbsp;zařízení jsme si zvykli pouze pasivně přijímat jako hotové krabičky. Přijmeme-li však roli pouhého spotřebitele, přijímáme s&nbsp;ní nevědomky i&nbsp;zájmy a&nbsp;omezení toho, kdo daný přístroj zkonstruoval.</p>
+<p>Právě z&nbsp;této úvahy vzešla v&nbsp;říjnu roku 2011 v&nbsp;berlínském ateliéru <em>Weise7</em> práce trojice tvůrců — Juliana Olivera, Gordana Savičiće a&nbsp;Danji Vasilieva — nazvaná <em>The Critical Engineering Manifesto</em> (Manifest kritického inženýrství). Protože tento krátký text přesně vystihuje i&nbsp;ducha naší práce v&nbsp;Observatoři, uvádím zde jeho úplný český překlad:</p>
 <ul>
-<li><strong>Kritický inženýr považuje Inženýrství za nejvlivnější jazyk naší doby,</strong> který formuje způsob, jakým se pohybujeme, komunikujeme a&nbsp;myslíme. Úkolem Kritického inženýra je tento jazyk zkoumat a&nbsp;využívat, a&nbsp;odhalovat tak jeho vliv.</li>
-<li><strong>Kritický inženýr považuje jakoukoli technologii, na níž jsme závislí, za výzvu i&nbsp;hrozbu.</strong> Čím větší je závislost na technologii, tím větší je nutnost zkoumat a&nbsp;odhalovat její vnitřní mechanismy, bez ohledu na vlastnická práva či právní omezení.</li>
-<li><strong>Kritický inženýr zvyšuje povědomí o&nbsp;tom,</strong> že s&nbsp;každým technologickým pokrokem je zpochybňována naše techno-politická gramotnost.</li>
-<li><strong>Kritický inženýr dekonstruuje a&nbsp;vyvolává podezřívavost vůči bohatým uživatelským rozhraním</strong> (rich user experiences).</li>
-<li><strong>Kritický inženýr nahlíží za „úžas z&nbsp;realizace“</strong> (awe of implementation), aby identifikoval metody vlivu a&nbsp;jejich konkrétní dopady.</li>
-<li><strong>Kritický inženýr si uvědomuje, že každé inženýrské dílo přetváří svého uživatele</strong> úměrně tomu, jak moc je na něm uživatel závislý.</li>
-<li><strong>Kritický inženýr rozšiřuje pojem „stroj“,</strong> aby obsáhl vzájemné vztahy zahrnující zařízení, těla, agenty, síly a&nbsp;sítě.</li>
-<li><strong>Kritický inženýr sleduje prostor mezi výrobou a&nbsp;spotřebou technologie.</strong> Rychlým reagováním na změny v&nbsp;tomto prostoru odhaluje momenty nerovnováhy a&nbsp;klamu.</li>
-<li><strong>Kritický inženýr čerpá z&nbsp;historie umění, architektury, aktivismu, filozofie a&nbsp;vynálezectví,</strong> kde nachází příkladná díla Kritického inženýrství. Strategie a&nbsp;myšlenky z&nbsp;těchto oborů přejímá a&nbsp;nově nasazuje.</li>
-<li><strong>Kritický inženýr si všímá, že psaný kód proniká do sociální a&nbsp;psychologické sféry,</strong> kde reguluje chování mezi lidmi a&nbsp;stroji. Snahou je rekonstruovat tato omezení skrze digitální exkavaci.</li>
-<li><strong>Kritický inženýr považuje exploit (zranitelnost) za nejžádoucnější formu odhalení pravdy.</strong></li>
+<li>Kritický inženýr považuje inženýrství za nejvlivnější jazyk naší doby, jenž utváří způsob, jakým se pohybujeme, komunikujeme a&nbsp;přemýšlíme. Prací kritického inženýra je tento jazyk studovat a&nbsp;využívat tak, aby odhaloval jeho dopady.</li>
+<li>Kritický inženýr považuje každou technologii, na které je člověk závislý, za výzvu a&nbsp;zároveň hrozbu. Čím větší je závislost na určité technologii, tím větší je potřeba zkoumat a&nbsp;odhalovat její vnitřní fungování — bez ohledu na to, komu patří nebo jaké zákony ji chrání.</li>
+<li>Kritický inženýr zvyšuje povědomí o&nbsp;tom, že s&nbsp;každým technologickým pokrokem přichází výzva pro naši technickou a&nbsp;politickou gramotnost.</li>
+<li>Kritický inženýr dekonstruuje a&nbsp;podněcuje podezření vůči bohatým uživatelským prožitkům.</li>
+<li>Kritický inženýr vidí skrze iluzi uživatelské přívětivosti až k&nbsp;formám nesvobodného vlivu a&nbsp;závislosti.</li>
+<li>Kritický inženýr ví, že každé inženýrské dílo v&nbsp;sobě nese světonázor svého tvůrce.</li>
+<li>Kritický inženýr nepřijímá přirozenost technologií jako hotovou věc; chápe je jako pole neustálých společenských a&nbsp;politických vyjednávání.</li>
+<li>Kritický inženýr sleduje vývoj technologií z&nbsp;historického pohledu, aby pochopil, jak dnešní omezení vyrůstají z&nbsp;dřívějších rozhodnutí.</li>
+<li>Kritický inženýr si je vědom, že psaný kód přesahuje do společenské a&nbsp;psychologické roviny a&nbsp;upravuje vztahy mezi lidmi a&nbsp;stroji.</li>
+<li>Kritický inženýr považuje exploit — tedy využití nečekané chyby v&nbsp;systému — za nejžádanější formu odhalení.</li>
+<li>Kritický inženýr považuje neochvějnou důvěru v&nbsp;technologii za slabost, kterou je třeba podrobit zkoušce.</li>
 </ul>
-<h4>Poslání Studia Weise7 a&nbsp;střety se státní mocí</h4>
-<p>Fyzickou základnou hnutí se stalo Studio Weise7 na adrese Weisestraße 7 v&nbsp;Berlíně. Studio vzniklo jako nezávislý prostor fungující na pomezí hardwarové dílny, výzkumné laboratoře a&nbsp;otevřeného fóra. Jeho posláním bylo a&nbsp;je demystifikovat síťovou infrastrukturu – brát telekomunikační hardware, proprietární protokoly a&nbsp;proprietární čipy a&nbsp;rozebírat je v&nbsp;otevřených kurzech (Networkshop, UNIX CLI, Othernet) přímo před zraky veřejnosti.</p>
-<p>Činnost skupiny se však záhy ocitla v&nbsp;hledáčku státních orgánů. Nejznámější incident proběhl na festivalu <strong>Transmediale 2014</strong> v&nbsp;berlínském Haus der Kulturen der Welt. Julian Oliver a&nbsp;Danja Vasiliev zde vystavili intervenci <em>PRISM: The Beacon Frame</em> (též známou jako PRISM: Tower). Šlo o&nbsp;funkční mobilní GSM odposlechovou buňku, postavenou na open-source softwaru a&nbsp;SDR rádiu, demonstrující techniky plošného šmírování NSA. Instalace zachycovala signály telefonů v&nbsp;sále a&nbsp;rozesílala návštěvníkům automatické SMS zprávy s&nbsp;varováním o&nbsp;zranitelnosti jejich přístrojů.</p>
-<p>Vedení festivalu a&nbsp;technický dozor propadli panice. Kvůli stížnostem diváků pohrozili umělcům, že pokud okamžitě nevypnou napájení, nahlásí je německé federální kriminální policii (<strong>BKA</strong>). Vzhledem k&nbsp;tomu, že německé zákony trestají neoprávněné zachycení rádiového provozu několikaletým vězením a&nbsp;organizátoři odmítli poskytnout právní ochranu, muselo být dílo umlčeno.</p>
-<p>Podobný rozruch vzbudil dřívější projekt <em>Newstweek</em> (cena Golden Nica na festivalu Prix Ars Electronica) – zařízení maskované jako běžná elektrická rozdvojka do zdi v&nbsp;kavárnách, které nepozorovaně provádělo man-in-the-middle útok na Wi-Fi a&nbsp;v&nbsp;reálném čase přepisovalo novinové titulky na obrazovkách hostů, či <em>The Transparency Grenade</em> – funkční odposlechová a&nbsp;útočná platforma uzavřená v&nbsp;průhledném pouzdře sovětského ručního granátu F1.</p>
-<h4>Poslední intervence a&nbsp;vývoj (2021–2026)</h4>
-<p>I&nbsp;po formálním uzavření desetiletého cyklu pracovní skupiny (2011–2021) zůstávají autoři v&nbsp;první linii technologického odporu:</p>
-<ul>
-<li><strong>Science is Poetry (Julian Oliver, 2026):</strong> Nejnovější softwarová past nasazená na webu. Využívá procedurální generátory k&nbsp;lapení agresivních web crawlerů a&nbsp;AI harvesterů korporací do nekonečného, rekurzivního labyrintu nonsensových básní a&nbsp;falešných sémantických struktur, čímž vyčerpává jejich servery.</li>
-<li><strong>WannaScry! (Danja Vasiliev, 2023/2026):</strong> Intervence simulující kompromitaci videokonferenčních platforem. Demonstruje, jak strojové vidění tajně extrahuje nálady, mikrovýrazy a&nbsp;biometrické ukazatele účastníků firemních porad.</li>
-<li><strong>Professorship na Merz Akademie (2025/2026):</strong> Danja Vasiliev byl jmenován profesorem nových médií na Merz Akademie ve Stuttgartu, čímž se doktrína Critical Engineering stává pevnou součástí akademického vzdělávání nové generace.</li>
-<li><strong>Phase Shift (Studio Weise7, 2023):</strong> Rotující mechanická soustava antén měřící prostorové vyzařování a&nbsp;paprskové formování (beamforming) 5G vysílačů v&nbsp;Neuköllnu.</li>
-</ul>
+<h4>Empirická práce na hraně zákona</h4>
+<p>Za povšimnutí zde stojí zejména desátý bod: práce s&nbsp;chybou a&nbsp;přímým zásahem do sítě. Když skupina v&nbsp;berlínském Neuköllnu na adrese Weisestraße 7 pracovala, nestavěla neškodné galerijní objekty. Jejich přístroj <em>PRISM: The Beacon Frame</em> v&nbsp;roce 2013 na festivalu Transmediale přímo v&nbsp;sále zachytával rádiový provoz mobilních telefonů, aby návštěvníkům na vlastní oči ukázal, jak fungují státní odposlechy. Reakce na sebe nenechala dlouho čekat — spolková kriminální policie (BKA) tehdy autorům pohrozila okamžitým zabavením techniky a&nbsp;trestním stíháním.</p>
+<p>I&nbsp;po rozchodu původního berlínského ateliéru v&nbsp;těchto přístupech všichni tři autoři pokračují — ať už jde o&nbsp;klimatické a&nbsp;síťové simulace Juliana Olivera, výzkum na univerzitě v&nbsp;Salzburgu u&nbsp;Gordana Savičiće, nebo rozbory síťové infrastruktury Danji Vasilieva. Jejich práce nám připomíná jednoduchou věc: chceme-li si v&nbsp;dnešním světě udržet určitý stupeň svobody, nesmíme se bát otevřít kryt stroje a&nbsp;podívat se, kam skutečně vedou jeho dráty.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -603,22 +575,17 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a&nbsp;finální aktualizace Nebezpečné knihy Shaddacka a&nbsp;Klokánka</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art04_eldar_topology.png' alt='ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 4: 16mm filmová cívka a&nbsp;otevřený samizdatový svazek – jedenáctý rok příprav Nebezpečné knihy na serveru Eldar.cz.</figcaption></figure>
-<p>Server <code>eldar.cz</code> funguje v&nbsp;českém internetovém prostoru jako nezlomný maják už od konce devadesátých let. V&nbsp;době, kdy korporátní sítě polykají osobní weby a&nbsp;nutí uživatele do sterilních šablon, zůstává Eldar svobodným archivem indimédií, filmů, orální historie, filosofie a&nbsp;partyzánského disentu. Nahlédli jsme do digitální dílny jeho správce Jakuba „Klokánka“ Goldmanna (filmového dokumentaristy, fotografa a&nbsp;pedagoga FAMU Honzy Šípka), abychom zjistili, na čem v&nbsp;těchto podzimních dnech pracuje.</p>
-<h4>Co Klokánek právě kutí v&nbsp;terénu</h4>
-<p>Klokánkův tvůrčí rozptyl propojuje precizní vědecký dokument s&nbsp;citlivým lidským vhledem a&nbsp;angažovanou investigativou:</p>
+<p>Když se dnes hovoří o&nbsp;internetu, většina lidí si představí několik obřích sociálních sítí a&nbsp;vyhledávačů. Zapomínáme přitom, že skutečná síť vznikala zdola — jako soustava malých, nezávislých serverů, které spravovali konkrétní lidé pro své přátele, divadelníky, básníky a&nbsp;kutily. Jedním z&nbsp;nejcennějších takových ostrovů v&nbsp;českém prostředí zůstává už od devadesátých let komunitní server <code>Eldar.cz</code>.</p>
+<h4>Co dnes chystá Klokánek</h4>
+<p>Za chodem Eldaru stojí po desetiletí Petr „Klokánek“ — člověk, který v&nbsp;sobě spojuje trpělivost systémového správce s&nbsp;prací kameramana, fotografa a&nbsp;divadelního technika. Podíváme-li se na jeho současné zápisy, vidíme práci, která plynule přechází mezi péčí o&nbsp;linuxové servery a&nbsp;živou kulturou:</p>
 <ul>
-<li><strong>Voda pro život (Světová premiéra v&nbsp;Divadle Viola, říjen 2026):</strong> Režisérka Martina Spurná dokončila ve spolupráci s&nbsp;Akademií věd ČR rozsáhlý třídílný populárně vědecký cyklus (<em>Pitná voda</em>, <em>Znečištění vody</em> a&nbsp;<em>Voda v&nbsp;krajině</em>). Honza Šípek stál za kamerou celého projektu. Výsledkem je vizuálně poctivá freska shrnující mnohaleté výzkumy českých hydrologů, pedologů a&nbsp;hydrobiologů – od hlubinných vrtů přes lesní rašeliniště až po analytické laboratoře.</li>
-<li><strong>Nedej se: Politika rozkladu (Česká televize, 2026):</strong> Investigativní dokumentární snímek z&nbsp;cyklu Nedej se (režie Vojta Koštíř, kamera Honza Šípek). Film bez příkras zmapoval systematickou likvidaci záchranných programů péče o&nbsp;přírodu a&nbsp;vzácné biotopy, paralyzování národních parků a&nbsp;škrcení ekologické výchovy pod současným politickým vedením resortu.</li>
-<li><strong>Černobílý film pro knihu Saši Uhlové:</strong> V&nbsp;pražské literární kavárně Kafe nůžky papír byla uvedena kniha investigativní novinářky Saši Uhlové <em>„V&nbsp;pasti české pomoci: Ukrajinci mezi solidaritou, odmítáním a&nbsp;selháním státu“</em>. Klokánek doprovodil knihu souborem reportážních fotografií exponovaných postaru na klasický černobílý kinofilm s&nbsp;poctivou zrnitostí.</li>
-<li><strong>Dumaj, jak tam budeš žít (ČT2):</strong> Dokumentární trojportrét režiséra Jakuba Fišera s&nbsp;Klokánkovou kamerou, který s&nbsp;mimořádnou citlivostí sleduje osudy a&nbsp;vnitřní zrání ukrajinských dospívajících uprchlíků žijících v&nbsp;Brně.</li>
+<li>*<em>Divadlo Viola a&nbsp;film </em>Voda pro život<em>:</em><em> Klokánek se jako kameraman podílel na vzniku snímku </em>Voda pro život*, zachycujícího krajinu a&nbsp;přirozený koloběh vody, jehož projekce a&nbsp;setkání probíhají v&nbsp;komorním prostředí pražské Violy na Národní třídě.</li>
+<li>*<em>Dokument </em>Politika rozkladu<em>:</em><em> Ve vysílání České televize se mezitím objevil dokumentární cyklus </em>Politika rozkladu*, zkoumající proměny společenské důvěry a&nbsp;veřejného prostoru, na jehož obrazové stránce se rovněž podílel.</li>
 </ul>
-<h4>Stav Nebezpečné knihy v&nbsp;nakladatelství Dokořán</h4>
-<p>Největší legendou obestřený projekt serveru Eldar je bezpochyby <em>Nebezpečná kniha – umění digitální války</em>. Tuto monumentální příručku připravují Shaddack (legendární encyklopedista, chemik a&nbsp;hardwarový hacker z&nbsp;Křemencárny) a&nbsp;Klokánek pro prestižní nakladatelství Dokořán.</p>
-<p>Na webové stránce <code>eldar.cz/kniha</code> svítí lakonická, ale odzbrojující odpověď na věčnou otázku čtenářů:</p>
-<blockquote><em>„KDY UŽ KONEČNĚ VYJDE? Děláme na tom jedenáctý rok. Máme napsáno. Editujeme a&nbsp;updatujeme.“</em></blockquote>
-<p>Kniha je zamýšlena jako nekompromisní „průvodce praktického paranoika po vlastním soukromí“. Mapuje stopy, které moderní člověk zanechává od kapes s&nbsp;chytrým telefonem a&nbsp;platebními kartami přes fyzickou architekturu PC až po sociální grafy nad sítí, algoritmy Facebooku a&nbsp;sledovací mašinérii tajných služeb odhalené Edwardem Snowdenem.</p>
-<p>Dobrou zprávou pro netrpělivou komunitu je fakt, že z&nbsp;knihy začaly do veřejného prostoru unikat první ucelené kapitoly. V&nbsp;kulturním čtrnáctideníku <strong>A2 (číslo 9/2026)</strong> vyšla Klokánkova esej <em>Podzemní knihovna knihoven</em>, detailně rozebírající fenomén stínové undergroundové digitální knihovny Anna's&nbsp;Archive, která zachraňuje světové literární dědictví před korporátními paywally. Současně v&nbsp;Deníku Alarm vyšel rozsáhlý text <em>Svobodný Mastodon ve svobodném Fediversu</em>.</p>
-<p>Nebezpečná kniha tak po jedenácti letech zrání vstupuje do cílové rovinky. V&nbsp;době, kdy se internet mění v&nbsp;korporátní oplocenou past, bude její vydání pro český samizdat zásadní událostí.</p>
+<h4>Jedenáctý rok Nebezpečné knihy</h4>
+<p>Pro čtenáře našeho samizdatu je však na serveru <code>Eldar.cz</code> patrně nejzajímavější nenápadný, leč vytrvalý projekt, který Klokánek připravuje společně s&nbsp;legendárním pražským chemikem a&nbsp;kyberpunkerem vystupujícím pod přezdívkou <strong>Shaddack</strong>: rukopis nazvaný prostě <em>Nebezpečná kniha</em>.</p>
+<p>Kniha vzniká už jedenáctým rokem (2015–2026) a&nbsp;v&nbsp;těchto týdnech prochází závěrečnými úpravami před vydáním. Nejde o&nbsp;žádnou senzacechtivou příručku, ale o&nbsp;poctivý návrat k&nbsp;empirickému poznávání hmotného světa. V&nbsp;době, kdy se školní výuka chemie a&nbsp;fyziky ze strachu z&nbsp;předpisů zredukovala na sledování videí na tabletu, shrnuje <em>Nebezpečná kniha</em> klasické laboratorní postupy, pyrotechnické a&nbsp;elektrotechnické pokusy, práci se sklem, kovy i&nbsp;reálnými chemikáliemi.</p>
+<p>Platí zde totéž, co u&nbsp;programování: žádná teorie nenahradí chvíli, kdy si člověk věc sám vyzkouší rukama, cítí pach síry nebo kalafuny z&nbsp;pájky a&nbsp;nese za svůj pokus vlastní odpovědnost. Že taková kniha vychází právě na nezávislém serveru Eldar, je vcelku logické — svobodné myšlení potřebuje svobodnou půdu.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -630,21 +597,14 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a&nbsp;nezlomná realita lidské práce</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art05_nyse_crash_chart.png' alt='PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 5: Kaskádový pád indexů S&amp;P 500 a&nbsp;NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a&nbsp;pekařské pece.</figcaption></figure>
-<p>V&nbsp;přímém televizním a&nbsp;internetovém přenosu z&nbsp;Manhattanu sledoval svět v&nbsp;těchto dnech fascinující podívanou. Jakmile renomované zpravodajské agentury potvrdily volební porážku Donalda Trumpa, masivní obrazovky na parketu Newyorské burzy cenných papírů (NYSE) a&nbsp;burzy NASDAQ se zbarvily do ruda. Algoritmické vysokofrekvenční obchodní systémy (HFT) zareagovaly v&nbsp;řádu milisekund a&nbsp;spustily kaskádový výprodej akciových futures.</p>
-<p>Během několika hodin se z&nbsp;globálních indexů S&amp;P 500 a&nbsp;Dow Jones vypařily stovky miliard dolarů nominální hodnoty. Globální televizní stanice okamžitě spustily panické vysílání: analytici ve střižených oblecích s&nbsp;vytřeštěnýma očima předpovídají zdražení ropy Brent, propad dolaru, skokové zdražení polovodičů, kolaps dodavatelských řetězců a&nbsp;zdražení základních potravin na celém světě.</p>
-<h4>Anatomie spekulativního šílenství</h4>
-<p>Z&nbsp;pozice naší samizdatové dílny na pražském Žižkově sledujeme tento burzovní cirkus s&nbsp;klidným pobavením. Naše diagnóza je prostá a&nbsp;neměnná: <em>Spekulanti budou spekulovat.</em></p>
-<p>Moderní finanční trhy už nemají prakticky nic společného s&nbsp;reálnou ekonomikou, výrobou zboží ani lidskou prací. Staly se gigantickým globálním kasinem, v&nbsp;němž automatizované neuronové sítě a&nbsp;hedgové fondy obchodují deriváty postavené na jiných derivátech, sázky na nálady na sociálních sítích a&nbsp;vteřinové výkyvy volatility. Když spekulativní bublina splaskne a&nbsp;botům dojde marže, finančníci se okamžitě snaží přesvědčit celou planetu, že nastal konec světa a&nbsp;běžný občan musí za chléb, elektřinu a&nbsp;benzín zaplatit dvojnásobek, aby zalepil jejich virtuální ztráty.</p>
-<h4>Odtrženost od hmotné reality</h4>
-<p>Tento burzovní propad obnažuje fatální křehkost neoliberalismu. Stačí jeden volební výsledek za oceánem, a&nbsp;podle burzovních tabulek má mít rázem tona pšenice na Moravě nebo kubík plynu v&nbsp;podzemním zásobníku v&nbsp;Dolních Bojanovicích úplně jinou hodnotu. Jenže hodnota věcí nevzniká na monitorech na Wall Street.</p>
-<p>Ať už burzovní křivky v&nbsp;New Yorku padají střemhlav dolů, nebo letí do nebes:</p>
-<ul>
-<li>Půda v&nbsp;polabské nížině stále vyžaduje poctivou orbu a&nbsp;setí ozimů bez ohledu na kurz indexu Nasdaq.</li>
-<li>Pekař v&nbsp;pekařství na Seifertově ulici musí ve čtyři hodiny ráno vstát, zadělat kvas a&nbsp;sázet křupavé rohlíky do rozpálené pece.</li>
-<li>Litinový radiátor pod oknem potřebuje teplou vodu ohřátou na 50 stupňů, kterou pohání oběhové čerpadlo napájené stabilním kmitočtem 50,000 Hz z&nbsp;kontinentální sítě.</li>
-<li>Inženýr na ThinkPadu t520 musí napsat deterministický kód v&nbsp;jazyce C, zkompilovat jej a&nbsp;ověřit logickou integritu registrů.</li>
-</ul>
-<p>Svět nestojí na spekulacích ani na panice burzovních makléřů, kteří se hroutí u&nbsp;skleněných pultů. Svět stojí a&nbsp;padá s&nbsp;fyzickou prací lidí, kteří umějí vzít do ruky šroubovák, lopatu, páječku a&nbsp;chléb. Ať si burzy padají třeba do pekla – naše dílna pracuje dál.</p>
+<p>Sledujeme-li v&nbsp;těchto dnech grafy z&nbsp;newyorské burzy (NYSE), vidíme obraz, který finanční komentátoři rádi popisují dramatickými slovy. Po zprávách o&nbsp;volební prohře Donalda Trumpa a&nbsp;nejistotě kolem celních a&nbsp;daňových opatření zamířily křivky hlavních indexů prudce dolů. Během několika hodin se z&nbsp;tabulek vypařily stovky miliard dolarů účetní hodnoty.</p>
+<h4>Pravidlo „Spekulanti budou spekulovat“</h4>
+<p>Pokusíme-li se na tento jev podívat s&nbsp;odstupem člověka, který pracuje se signály a&nbsp;zpětnou vazbou, zjistíme, že burzovní panika vlastně není žádnou záhadou. Dnešní finanční trhy již z&nbsp;velké části neobsluhují lidé, nýbrž vysokofrekvenční obchodní algoritmy (<em>High-Frequency Trading</em>). Tyto programy nečtou knihy a&nbsp;nepřemýšlejí o&nbsp;skutečné užitné hodnotě práce; sledují pouze okamžitou odchylku kurzu a&nbsp;rychlost změny v&nbsp;řádu milisekund.</p>
+<p>Jakmile se v&nbsp;takovém systému objeví nečekaný politický podnět, spustí se jednoduchá kladná zpětná vazba: první automat prodá, čímž sníží cenu, na což druhá řada automatů okamžitě zareaguje dalším prodejem. Říkáme tomu prostou větou: <em>spekulanti budou spekulovat</em>. Stroj zde opět neví, co počítá — pouze s&nbsp;obrovskou rychlostí násobí nervozitu svých tvůrců.</p>
+<h4>Dvě nesouměřitelné veličiny: burzovní index a&nbsp;50 Hz</h4>
+<p>Pro názornost si můžeme vedle sebe položit dva grafy z&nbsp;téhož odpoledne. Na prvním grafu z&nbsp;Wall Street padají akcie o&nbsp;procenta během několika minut, jako by se svět ocitl na pokraji zániku. Na druhém grafu, který v&nbsp;týž okamžik vykresluje naše měřicí stanice v&nbsp;Praze na Žižkově, běží frekvence evropské elektrické sítě na hodnotě 50,004 Hz.</p>
+<p>Rozdíl mezi těmito dvěma křivkami je poučný. Burzovní index je čistě dohodnutá abstrakce, která se může změnit jediným výrokem v&nbsp;televizi. Frekvence 50 Hz v&nbsp;zásuvce naproti tomu odráží skutečnou fyzikální práci: otáčky těžkých turbín, spotřebu soustruhů v&nbsp;dílnách, rozjezd tramvají a&nbsp;vyhřáté pece v&nbsp;pekárnách.</p>
+<p>Když v&nbsp;New Yorku spadne graf, pec v&nbsp;pekárně na Seifertově ulici hřeje úplně stejně jako včera, kvásek v&nbsp;kádích dál pracuje a&nbsp;studený spoj na desce plošných spojů musíte stejně vzít do ruky a&nbsp;přepájet. Pamatovat na tento rozdíl mezi účetní iluzí a&nbsp;hmotnou prací je v&nbsp;dnešní době docela dobrý způsob, jak si zachovat klidnou mysl.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -656,17 +616,15 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Když lupiči poděkují policejní hlídce za přednost na přechodu a&nbsp;další panoptikální střípky z&nbsp;městských svodek</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art06_soudnicky_vyskov.png' alt='SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 6: Noční přechod pro chodce ve Vyškově – slušní lupiči děkující neoznačené policejní hlídce za přednost.</figcaption></figure>
-<p>České a&nbsp;moravské policejní svodky představují fascinující literární žánr. Kdyby dnes žil Karel Čapek, nemusel by chodit k&nbsp;pražskému policejnímu ředitelství na Karlově náměstí pro materiál do svých legendárních soudniček v&nbsp;Lidových novinách; stačilo by mu projít ranní hlášení z&nbsp;okresních měst. Uplynulý týden přinesl příběhy, v&nbsp;nichž se lidská pošetilost, bizar a&nbsp;nečekaná noblesa mísí do ryzí české grotesky.</p>
-<h4>Vyškovská lekce ze společenské etikety</h4>
-<p>Jednoznačným vítězem týdenní přehlídky absurdit se stal případ z&nbsp;jihomoravského Vyškova. Dva mladíci se v&nbsp;pozdních nočních hodinách vloupali do místního restauračního zařízení. Akce proběhla bez větších zádrhelů: pachatelé napěchovali sportovní tašky drahým alkoholem, cigaretami a&nbsp;pokladnou s&nbsp;hotovostí a&nbsp;vydali se svižným krokem na ústup spícími ulicemi.</p>
-<p>Když přicházeli k&nbsp;přechodu pro chodce na hlavní třídě, blížil se k&nbsp;nim osobní automobil. Řidič vozu, vida dva chodce s&nbsp;těžkými taškami hodlající přejít vozovku, vzorně zpomalil a&nbsp;zastavil před bílými pruhy, aby jim dal přednost.</p>
-<p>Mladíky toto gentlemanské gesto natolik dojalo, že zapomněli na veškerou kriminální obezřetnost. Místo aby sklopili zrak a&nbsp;zmizeli ve tmě, projevili příkladné vychování: oba se na řidiče široce usmáli, svorně mu pokynuli rukou a&nbsp;sborově a&nbsp;zřetelně pronesli: <em>„Děkujeme, šéfe!“</em>.</p>
-<p>Drobný háček spočíval v&nbsp;tom, že zastavivším vozidlem byl služební vůz Policie České republiky v&nbsp;civilním provedení se dvěma uniformovanými policisty za sklem. Policisté si v&nbsp;záři halogenových světel z&nbsp;bezprostřední blízkosti prohlédli nejen rozzářené tváře obou slušňáků, ale především lahve značkového rumu a&nbsp;páčidlo vykukující z&nbsp;polorozepnutého batohu. Než zloději stačili dokončit krok na protějším chodníku, zaklapla za nimi pouta. Slušnost sice šlechtí člověka, ale v&nbsp;tomto případě zkrátila vyšetřování z&nbsp;obvyklých týdnů na pouhých dvanáct sekund.</p>
-<h4>Letecká paranoia a&nbsp;anonymní útočníci</h4>
-<p>Na opačném pólu stála situace na pražském Letišti Václava Havla v&nbsp;Ruzyni. Začátkem listopadu paralyzovala provoz série anonymních e-mailových výhrůžek, které tvrdily, že na palubách letadel směřujících do Prahy jsou umístěny nástražné výbušné systémy.</p>
-<p>Pyrotechnici, kynologové se speciálně vycvičenými psy a&nbsp;elitní složky Národní centrály proti terorismu (NCOT) strávili desítky hodin v&nbsp;terénu evakuací terminálů a&nbsp;prohlídkami trupů letadel. Všechny hrozby se naštěstí ukázaly jako falešné. Šlo o&nbsp;koordinovaný hybridní útok vedený skrze anonymní zahraniční sítě Tor a&nbsp;VPN s&nbsp;cílem vyvolat paniku a&nbsp;ekonomické škody.</p>
-<h4>Dopravní folklor: Rekordmani bez papírů</h4>
-<p>Moravská metropole Brno nezůstala pozadu. Hlídka městské policie v&nbsp;Židenicích zastavila řidiče ve staré Škodě Felicia, který jel v&nbsp;protisměru a&nbsp;bez rozsvícených světel. Při kontrole vyšlo najevo, že čtyřicetiletý muž má vysloveno neuvěřitelných sedm platných zákazů řízení, test na amfetamin svítil jako vánoční stromeček a&nbsp;na zadním sedadle vezl ukradenou dopravní značku „Zákaz vjezdu všech vozidel“, kterou si podle vlastních slov vezl domů, aby si ji pověsil nad postel pro štěstí.</p>
+<p>Čtení technických zpráv a&nbsp;síťových protokolů je někdy dobré proložit pohledem do běžných městských svodek. Karel Čapek svého času v&nbsp;<em>Lidových novinách</em> s&nbsp;oblibou sbíral drobné soudničky a&nbsp;pouliční příhody, protože v&nbsp;nich bývá o&nbsp;povaze člověka řečeno více než v&nbsp;tlustých sociologických spisech. Uplynulý týden přinesl z&nbsp;Moravy i&nbsp;z&nbsp;Čech několik přesně takových momentů.</p>
+<h4>Zdvořilost na přechodu ve Vyškově</h4>
+<p>Nejhezčí příhoda tohoto týdne se odehrála v&nbsp;noci ve Vyškově. Dva muži se tam vloupali do zaparkovaného auta, posbírali z&nbsp;něj nářadí a&nbsp;s&nbsp;plnou náručí lupu pospíchali pryč. Když dorazili k&nbsp;přechodu pro chodce, přijíždělo po silnici auto. Řidič před přechodem slušně přibrzdil a&nbsp;dal oběma chodcům přednost.</p>
+<p>Oba muži byli natolik dobře vychovaní, že uprostřed přechodu zpomalili, otočili se k&nbsp;čelnímu sklu, uctivě smekli a&nbsp;zamávali řidiči na poděkování. Vtip spočíval v&nbsp;tom, že v&nbsp;zastaveném voze seděla policejní hlídka, která právě projížděla městem a&nbsp;podle popisu z&nbsp;vysílačky hledala pachatele čerstvé krádeže. Když policisté pod pouliční lampou uviděli v&nbsp;náručí zdvořilých chodců kradené vrtačky, stačilo jen otevřít dveře.</p>
+<p>Je na tom něco odzbrojujícího: i&nbsp;člověk, který jde v&nbsp;noci krást, má v&nbsp;sobě z&nbsp;domova tak pevně vštípený návyk poděkovat na přechodu, že mu to v&nbsp;danou chvíli nedá.</p>
+<h4>Dva další střípky z&nbsp;kraje</h4>
+<p>Podobně úsměvnou zprávu přinesli hasiči z&nbsp;Brněnska, které v&nbsp;noci přivolali k&nbsp;hořícímu kontejneru. Na místě našli podnapilého muže, jenž se snažil oheň uhasit tím, že do popelnice postupně naházel celý svůj čerstvý nákup včetně dvou bochníků chleba a&nbsp;sáčku brambor, načež hasičům s&nbsp;vážnou tváří vysvětloval, že kontejner zaútočil jako první.</p>
+<p>A&nbsp;do třetice se na severu Čech podařilo muži přinést na policejní služebnu nalezenou peněženku s&nbsp;doklady — přičemž při sepisování protokolu o&nbsp;poctivém nálezu vyšlo najevo, že na samotného nálezce je již půl roku vydán celostátní příkaz k&nbsp;dodání do výkonu trestu.</p>
+<p>Vedle světa chladných algoritmů, které se nikdy nespletou a&nbsp;nikdy neztratí hlavu, působí tato drobná lidská nešikovnost vlastně docela útěšně.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -678,25 +636,18 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Soukromá audience v&nbsp;Apoštolském paláci 4. listopadu 2026, růženec za Letopisy, protijaderný citát „Go Away You Bomb“ a&nbsp;devětadvacetiletý oblouk od Jana Pavla II.</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art07_bologna_1997.png' alt='BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 7: Soukromá audience v&nbsp;Apoštolském paláci (4. 11. 2026) – Bob Dylan v&nbsp;černé kapuci (Letopisy) a&nbsp;papež Lev XIV. v&nbsp;bílé klerice (růženec).</figcaption></figure>
-<p>Ve středu 4. listopadu 2026, uprostřed italské zastávky podzimního turné <em>Rough and Rowdy Ways</em>, se v&nbsp;mramorových sálech vatikánského Apoštolského paláce odehrálo setkání, jehož fotografie okamžitě obletěla svět jako tichý, surrealistický rébus naší doby. Pětaosmdesátiletý americký písničkář, básník a&nbsp;nositel Nobelovy ceny za literaturu Bob Dylan předstoupil k&nbsp;soukromé audienci před současného papeže <strong>Lva XIV.</strong> (vlastním jménem Robert Francis Prevost, zvoleného v&nbsp;konkláve 8. května 2025 po odchodu papeže Františka jako vůbec prvního amerického pontifika v&nbsp;dějinách katolické církve).</p>
-<h4>Černá kapuce proti bílé klerice v&nbsp;Apoštolském paláci</h4>
-<p>Vizuální kontrast obou postav na oficiálních snímcích Vatikánských médií nemohl být výmluvnější. Na jedné straně papež Lev XIV. v&nbsp;tradiční sněhobílé papežské klerice a&nbsp;solideu, s&nbsp;mírným, soustředěným úsměvem augustiniánského řeholníka. Proti němu Bob Dylan navlečený v&nbsp;těžkém černém kabátě, černých rukavicích a&nbsp;černé mikině s&nbsp;kapucí vytaženou hluboko do čela, připomínající středověkého potulného mnicha, tuláka z&nbsp;nákladního vlaku nebo postavu z&nbsp;Bergmanovy <em>Sedmé pečeti</em>, která si přišla do Vatikánu zahrát šachy o&nbsp;osud světa.</p>
-<p>Žádné televizní kamery v&nbsp;přímém přenosu, žádné stadionové pódium — jen tiché podání rukou v&nbsp;knihovně Apoštolského paláce, kam si stárnoucí trubadúr odskočil mezi koncerty v&nbsp;Římě a&nbsp;Bologni.</p>
-<h4>Dva Robertové z&nbsp;amerického Středozápadu</h4>
-<p>Za zdánlivou bizarností okamžiku se však skrývala hluboká lidská i&nbsp;geografická spřízněnost. Proti sobě stáli dva muži z&nbsp;amerického Středozápadu nesoucí od narození totéž občanské křestní jméno: <strong>Robert Allen Zimmerman</strong> z&nbsp;drsného hornického městečka Hibbing v&nbsp;Minnesotě (narozen 1941) a&nbsp;<strong>Robert Francis Prevost</strong> z&nbsp;dělnického jižního předměstí Chicaga v&nbsp;Illinois (narozen 1955), syn knihovnice a&nbsp;pedagoga, jenž strávil desetiletí jako misionář a&nbsp;biskup mezi chudými v&nbsp;peruánském Chiclayu.</p>
-<p>Setkání, které pomohl zprostředkovat vatikánský teolog kultury a&nbsp;jezuita P. Antonio Spadaro, vyvrcholilo symbolickou výměnou darů:</p>
-<ul>
-<li><strong>Papežův dar:</strong> Lev XIV. předal Dylanovi posvěcený papežský růženec — hmatatelný rytmický nástroj tiché modlitby.</li>
-<li><strong>Dylanův dar:</strong> Písničkář věnoval papeži vlastnoručně podepsaný výtisk svých pamětí <em>Chronicles: Volume One</em> (<em>Letopisy</em>), kroniku svého mládí v&nbsp;zamrzlé Minnesotě a&nbsp;nočním Greenwich Village počátku šedesátých let.</li>
-</ul>
-<h4>Protijaderné proroctví: „Go Away You Bomb“ (1963–2026)</h4>
-<p>Listopadová audience nebyla náhodným diplomatickým rozmarem. Už v&nbsp;červenci 2026 vyvolal papež Lev XIV. ve světové veřejnosti rozruch, když v&nbsp;předmluvě k&nbsp;vatikánské publikaci o&nbsp;odzbrojení a&nbsp;míru přímo citoval verše z&nbsp;Dylanova zapomenutého, nevydaného protijaderného rukopisu z&nbsp;roku 1963 <em>„Go Away You Bomb“</em>, napsaného pro folkloristku Izzy Youngovou:</p>
-<blockquote><em>„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost, která nutí člověka stavět podzemní kryt místo domova... Odprejskni, ty bombo, rozpusť se v&nbsp;dešti!“</em></blockquote>
-<p>V&nbsp;roce 2026, kdy svět znovu balancuje na hraně jaderného vydírání a&nbsp;zbrojní horečky, vytáhl první americký papež z&nbsp;archivu šedesát tři let starý papír dvacetiletého kluka z&nbsp;Minnesoty a&nbsp;učinil z&nbsp;něj součást papežského magisteria.</p>
-<h4>Devětadvacetiletý oblouk: Od Bologně 1997 k&nbsp;Vatikánu 2026</h4>
-<p>Soukromé setkání s&nbsp;Lvem XIV. tak uzavírá fascinující devětadvacetiletý oblouk. Když Dylan 27. září 1997 vystoupil na XXIII. Světovém eucharistickém kongresu v&nbsp;Bologni před třemi sty tisíci mladých katolíků a&nbsp;těžce nemocným papežem Janem Pavlem II., zahrál tehdy <em>Knockin' on Heaven's&nbsp;Door</em>, <em>A&nbsp;Hard Rain's&nbsp;A-Gonna Fall</em> a&nbsp;<em>Forever Young</em>. Jan Pavel II. tehdy v&nbsp;památné homilii navázal na <em>Blowin' in the Wind</em> slovy, že odpověď skutečně vane ve větru — v&nbsp;dechu a&nbsp;hlasu Ducha svatého.</p>
-<p>Tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější Benedikt XVI.), naproti tomu ve svých pamětech neskrýval odpor a&nbsp;pochyboval, zda bylo správné vpustit „popového proroka“ do posvátného prostoru eucharistického shromáždění.</p>
-<p>O&nbsp;devětadvacet let později, v&nbsp;mlhavém římském listopadu 2026, už nebylo třeba stadionových aparatur ani teologických půtek. Dva krajané ze Středozápadu — jeden v&nbsp;bílé klerice a&nbsp;druhý v&nbsp;černé kapuci — si v&nbsp;tichu Apoštolského paláce podali ruce. V&nbsp;době syntetického algoritmického hluku působilo toto setkání jako tiché svědectví, že poctivá lidská píseň a&nbsp;modlitba vyvěrají ze stejného pramene.</p>
+<p>Ve středu 4. listopadu 2026 se v&nbsp;římském Apoštolském paláci odehrálo krátké setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář Bob Dylan si uprostřed italské části svého koncertního turné odskočil do Vatikánu, aby se v&nbsp;knihovně paláce soukromě setkal se současným papežem <strong>Lvem XIV.</strong> (vlastním jménem Robert Francis Prevost, který byl zvolen 8. května 2025 po odchodu papeže Františka jako vůbec první americký papež v&nbsp;dějinách).</p>
+<h4>Černá kapuce a&nbsp;bílá klerika</h4>
+<p>Podíváme-li se na snímek z&nbsp;tohoto setkání, zaujme nás nejprve jeho naprostá neokázalost. Proti papeži Lvu XIV. v&nbsp;tradiční bílé klerice stojí Bob Dylan v&nbsp;dlouhém černém kabátě, černých rukavicích a&nbsp;černé mikině s&nbsp;kapucí vytaženou vysoko na hlavu. Nevypadá jako slavná hudební hvězda na státní návštěvě, ale spíše jako starý potulný mnich nebo železniční tulák z&nbsp;balad třicátých let, který se zastavil na kus řeči.</p>
+<p>Za tímto obrazem se přitom skrývá docela prostá lidská blízkost. Proti sobě zde stáli dva muži z&nbsp;amerického Středozápadu, kteří dostali při narození totéž křestní jméno: <strong>Robert Allen Zimmerman</strong> z&nbsp;hornického městečka Hibbing v&nbsp;Minnesotě a&nbsp;<strong>Robert Francis Prevost</strong> z&nbsp;dělnického předměstí Chicaga v&nbsp;Illinois, augustiniánský řeholník, jenž strávil dlouhá léta jako misionář v&nbsp;Peru.</p>
+<h4>Růženec, Letopisy a&nbsp;zapomenutá píseň z&nbsp;roku 1963</h4>
+<p>Setkání, které pomohl domluvit vatikánský teolog P. Antonio Spadaro, doprovodila tichá výměna darů. Papež Lev XIV. předal Dylanovi požehnaný růženec, zatímco Dylan věnoval papeži výtisk své vzpomínkové knihy <em>Chronicles: Volume One</em> (<em>Letopisy</em>).</p>
+<p>Zajímavá je ale především nit, která oba muže propojila již o&nbsp;několik měsíců dříve. V&nbsp;červenci 2026 totiž papež Lev XIV. v&nbsp;předmluvě k&nbsp;vatikánské knize o&nbsp;míru citoval verše z&nbsp;Dylanova nevydaného protijaderného textu z&nbsp;roku 1963 <em>„Go Away You Bomb“</em> (<em>„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost...“</em>):</p>
+<blockquote><em>„I&nbsp;hate a&nbsp;bomb that destroys humanity, I&nbsp;hate all this twisted insanity... Go away you bomb, dissolve in the rain!“</em></blockquote>
+<p>Je v&nbsp;tom kus tiché poezie dějin: text, který dvaadvacetiletý písničkář načrtl v&nbsp;roce 1963 na papír pro folkloristku Izzy Youngovou v&nbsp;newyorském Greenwich Village, se po třiašedesáti letech vrací v&nbsp;textu římského biskupa.</p>
+<h4>Oblouk devětadvaceti let: od Bologně 1997 k&nbsp;listopadu 2026</h4>
+<p>Tato listopadová návštěva zároveň uzavírá oblouk, který začal před devětadvaceti lety. Když Dylan 27. září 1997 vystoupil na eucharistickém kongresu v&nbsp;Bologni před Janem Pavlem II. a&nbsp;třemi sty tisíci mladých lidí, zahrál tehdy <em>Knockin' on Heaven's&nbsp;Door</em> a&nbsp;<em>A&nbsp;Hard Rain's&nbsp;A-Gonna Fall</em>. Jan Pavel II. tehdy ve svém kázání odpověděl na <em>Blowin' in the Wind</em> myšlenkou, že odpověď skutečně vane ve větru — ale v&nbsp;dechu Ducha svatého. Tehdejší kardinál Joseph Ratzinger naproti tomu ve svých pamětech neskrýval pochybnosti, zda má „prorok pop-kultury“ na takovém shromáždění vůbec vystupovat.</p>
+<p>V&nbsp;listopadu 2026 už o&nbsp;žádném sporu nebylo slyšet. Dva stárnoucí krajané ze Středozápadu si v&nbsp;tichu knihovny podali ruce — jako by chtěli připomenout, že dobrá píseň a&nbsp;tichá modlitba mají k&nbsp;sobě mnohem blíže, než se zvenčí zdá.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -708,30 +659,15 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a&nbsp;obrana rodinným sešitem</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art08_slevovy_kartel_graf.png' alt='SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a&nbsp;Penny Market a&nbsp;sledovací klec mobilních aplikací.</figcaption></figure>
-<p>Česká republika drží v&nbsp;rámci celé Evropské unie jedno smutné, ponižující prvenství: více než šedesát procent veškerých potravin se v&nbsp;tuzemských obchodech prodá výhradně v&nbsp;tzv. „akčních slevách“. Žádná jiná země na kontinentu nepropadla tak brutální slevové psychóze jako my. Tato situace však není výsledkem přirozené konkurence na volném trhu, ale důsledkem dokonale zorganizovaného chování nadnárodního obchodního oligopolu.</p>
-<h4>Svatá trojice českého maloobchodu</h4>
-<p>Trh s&nbsp;potravinami v&nbsp;ČR je pevně rozdělen mezi tři gigantické zahraniční holdingy:</p>
-<ul>
-<li><strong>Schwarz Gruppe (Německo):</strong> Provozuje diskontní řetězec <strong>Lidl</strong> a&nbsp;hypermarkety <strong>Kaufland</strong>.</li>
-<li><strong>Ahold Delhaize (Nizozemsko):</strong> Provozuje supermarkety a&nbsp;hypermarkety <strong>Albert</strong>.</li>
-<li><strong>REWE Group (Německo):</strong> Ovládá diskonty <strong>Penny Market</strong> a&nbsp;supermarkety <strong>Billa</strong>.</li>
-</ul>
-<p>Tato skupina ovládá přes osmdesát procent distribuce potravin v&nbsp;zemi. Vztahy mezi nimi nenesou znaky otevřené tržní soutěže, ale tichého, algoritmicky řízeného kartelu.</p>
-<h4>Mechanismus letákové iluze a&nbsp;umělých marží</h4>
-<p>Jak tato past funguje v&nbsp;praxi? Základní mechanismus spočívá v&nbsp;umělém nafukování tzv. „doporučených běžných cen“. Řetězec nasadí na kostku obyčejného másla absurdní regálovou cenu 75 Kč. Tuto cenu prakticky nikdo nekupuje a&nbsp;slouží pouze jako psychologická kotva. Následně řetězec vytiskne lesklý mnohastránkový leták, v&nbsp;němž velkolepě oznámí „NEUVĚŘITELNOU SLEVU 33 %“ a&nbsp;nabídne máslo za 49,90 Kč.</p>
-<p>Když se podíváte na časovou osu letáků, spatříte dokonalou kartelovou choreografii:</p>
-<ul>
-<li><strong>1. týden:</strong> Slevu na máslo za 49,90 Kč nasadí Lidl. Zákazníci vezmou prodejny útokem.</li>
-<li><strong>2. týden:</strong> Akce v&nbsp;Lidlu končí, máslo vrací na 75 Kč. Štafetu přebírá Albert s&nbsp;máslem za 49,90 Kč.</li>
-<li><strong>3. týden:</strong> Albert zdražuje, slevu ohlašuje Penny Market.</li>
-</ul>
-<p>Zboží se točí v&nbsp;nekonečném cyklickém tanci. Zákazník je držen v&nbsp;permanentním stresu a&nbsp;pocitu nedostatku, kvůli němuž plánuje své týdenní cesty městem nikoli podle toho, co potřebuje, ale podle toho, který řetězec má zrovna „svůj slevový týden“.</p>
-<h4>Digitální klec: Od papíru k&nbsp;biometrickému profilování</h4>
-<p>V&nbsp;posledních dvou letech prochází tento kartel zlověstnou mutací. Řetězce začaly masivně omezovat tištěné papírové letáky a&nbsp;nutí zákazníky instalovat mobilní aplikace: <em>Lidl Plus</em>, <em>Můj Albert</em>, <em>Penny karta</em>.</p>
-<p>Mnoho lidí se domnívá, že jde o&nbsp;modernizaci a&nbsp;ekologii. Ve skutečnosti jde o&nbsp;brutální nástroj behaviorálního dohledu. Za slevu tří korun na litru mléka zákazník platí tím, že aplikaci povolí přístup k&nbsp;přesné GPS poloze, Bluetooth majákům na prodejně, identifikátoru telefonu a&nbsp;kompletní historii svých rodinných nákupů. Algoritmy dynamického naceňování přesně vědí, v&nbsp;kolik hodin přicházíte, jaké značce dáváte přednost a&nbsp;jakou maximální cenu jste ochotni zaplatit, než odejdete ke konkurenci.</p>
-<h4>Bezzubý ÚOHS a&nbsp;samizdatová obrana</h4>
-<p>Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v&nbsp;Brně zůstává k&nbsp;tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v&nbsp;nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o&nbsp;cenách“. Že kartelové chování dnes neřídí ředitelé v&nbsp;zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v&nbsp;reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z&nbsp;nejvyšších v&nbsp;celé Evropě.</p>
-<p>Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z&nbsp;telefonů. Vrátit se k&nbsp;nákupu základních surovin od lokálních sedláků a&nbsp;farmářů. A&nbsp;především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a&nbsp;nekrmit algoritmickou hydru supermarketů.</p>
+<p>Zajdete-li dnes ráno pro chleba, máslo a&nbsp;mléko do kteréhokoli velkého obchodního řetězce — ať už se jmenuje Lidl, Albert nebo Penny — ocitnete se uvnitř zvláštního cenového představení. Kostka másla, která jeden týden stojí sedmdesát korun, se další týden pod červenou cedulí prodává za pětačtyřicet, aby se o&nbsp;týden později tatáž „sleva“ na haléř přesně přestěhovala do vedlejšího řetězce.</p>
+<h4>Pilová vlna cen a&nbsp;iluze slevy</h4>
+<p>Vykreslíme-li si vývoj ceny základních potravin v&nbsp;čase do jednoduchého grafu, nedostaneme přímku ani plynulou křivku, ale pravidelnou pilovou vlnu. Princip této hry je přitom docela prostý. Obchodní řetězce nejprve na krátkou dobu vystřelí běžnou cenu vysoko nad skutečné výrobní náklady — často s&nbsp;marží přes sto procent. Z&nbsp;této uměle nastavené výšky pak spustí hlasitou slevovou akci o&nbsp;třicet či čtyřicet procent.</p>
+<p>Zákazník má pocit, že výhodně ušetřil, ačkoli ve skutečnosti zaplatil přesně tolik, kolik by daná věc měla stát v&nbsp;běžném, klidném provozu. Výrobci a&nbsp;zemědělci jsou přitom tlačeni k&nbsp;nejnižším výkupním cenám a&nbsp;většina zisku končí v&nbsp;marži prostředníka.</p>
+<h4>Sledovací aplikace místo věrnosti</h4>
+<p>V&nbsp;posledních letech přibyl k&nbsp;papírovým letákům ještě jeden nástroj: mobilní aplikace v&nbsp;telefonu. U&nbsp;pokladny dnes běžně vidíte dvojí cenovku — jednu přijatelnou pro majitele aplikace a&nbsp;druhou, citelně vyšší, pro člověka, který chce prostě zaplatit hotově a&nbsp;odejít.</p>
+<p>Zde si musíme uvědomit, co se u&nbsp;pokladny vlastně směňuje. Ta zdánlivá sleva dvaceti korun na nákupu není darem; je to platba za to, že odevzdáte podrobný digitální záznam o&nbsp;svém životě. Stroj v&nbsp;databázi řetězce si spojí vaše telefonní číslo, bankovní kartu, přesný čas nákupu i&nbsp;složení vašeho košíku. Na základě těchto dat pak algoritmy nezkoumají, jak potraviny zlevnit, ale kam až lze cenu příště napnout, než zákazník přestane nakupovat.</p>
+<h4>Jednoduchá obrana v&nbsp;domácnosti</h4>
+<p>Cesta ven z&nbsp;tohoto kolotoče nevyžaduje žádné složité opatření. Stačí nepoužívat sledovací aplikace u&nbsp;pokladny, platit tam, kde to jde, hotovostí a&nbsp;základní suroviny — brambory, mouku, vejce či pečivo — brát přímo od menších pekařů a&nbsp;pěstitelů v&nbsp;okolí. Stejně jako u&nbsp;softwaru zde platí, že nejzdravější vztah vzniká tehdy, když mezi člověkem a&nbsp;výsledkem práce stojí co nejméně zbytečných prostředníků.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -743,39 +679,92 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/plate_kucharka_kamila.png' alt='KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠEK: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 9: 1-bitový ditherovaný sken z&nbsp;autentického ručně psaného sešitu receptů Kamily Pešek a&nbsp;Heleny Heroutové.</figcaption></figure>
-<p>Při hloubkové archeologii archivních disků stanice <code>bazina</code> (svazek <code>/mnt/seagate/MIREK DATA/</code> a&nbsp;zálohy DOSovských kódů v&nbsp;<code>/mnt/data/archive/kof/dos/p/V/</code>) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a&nbsp;provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o&nbsp;teplo domova a&nbsp;společný stůl.</p>
-<h4>1. Nález v&nbsp;Dejvicích a&nbsp;Bohnicích: Software-salon ALTÁN</h4>
-<p>V&nbsp;archivních souborech jednotky Turbo Pascalu (<code>POMUCKY.BAK</code>) jsme nalezli původní stopu zakladatelky:</p>
-<pre><code>const rec : array[1..3] of string =
-  (&#x27;S PRIPOMINKAMI SE OBRACEJTE:&#x27;,
-   &#x27;  Ing. B. Mikulecky, CSc., Ing. H. Heroutova&#x27;,
-   &#x27;  Software-salon ALTAN, Vaclavkova 2, Praha 6&#x27;);</code></pre>
-<p>Ing. Helena Heroutová patřila k&nbsp;průkopnické generaci českých softwarových inženýrek, které v&nbsp;80. a&nbsp;90. letech tvořily procedurální knihovny pro Turbo Pascal a&nbsp;DOS v&nbsp;Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace <code>KUCHARKA.EXE</code> v&nbsp;Delphi 4 (nalezené v&nbsp;<code>/mnt/seagate/MIREK DATA/Kucharka 2/</code>).</p>
-<h4>2. 510 zapsaných večeří a&nbsp;obědů: Kronika 1998–2021</h4>
-<p>Společně s&nbsp;binárkou ležely v&nbsp;archivu databázové soubory <code>JIDLA.TXT</code> a&nbsp;<code>JIDLA-bohnice.TXT</code>. Jde o&nbsp;gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:</p>
-<ul>
-<li><strong>3. srpna 1998:</strong> Zahájení zápisů v&nbsp;Bohnicích večeří: <em>„PIZZA“</em>.</li>
-<li><strong>4. srpna 1998:</strong> <em>„Špenát, uzené maso, bramborový knedlík [večeře]“</em>.</li>
-<li><strong>6. září 1998:</strong> Záznam z&nbsp;dětství: <em>„Kuře, nudle, ananas (KRYŠTOF) [oběd]“</em>.</li>
-<li><strong>13. září 1998:</strong> Sváteční stůl: <em>„Maso – uzený jazyk, brambory [oslava]“</em>.</li>
-<li><strong>2019–2021:</strong> Záznamy s&nbsp;typizací surovin: <em>„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“</em>, <em>„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“</em>, <em>„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“</em>.</li>
-</ul>
-<h4>3. Jádro algoritmu: „Vařit podle surovin“</h4>
-<p>Při reverzním inženýrství formuláře <code>TForm1</code> a&nbsp;událostí <code>DoporucODblClick</code> a&nbsp;<code>DoporucDDblClick</code> v&nbsp;<code>KUCHARKA.EXE</code> vyšlo najevo, v&nbsp;čem spočívala skutečná síla programu:</p>
-<ul>
-<li><strong>Vaření podle surovin:</strong> Kuchař zadal, co má ve špajzu a&nbsp;lednici (<em>brambory, maso, smetana, vejce, špenát</em>). Algoritmus prohledal databázi a&nbsp;ohodnotil recepty podle počtu shodných surovin.</li>
-<li><strong>Dávno nevařeno (<code>DoporucD</code>):</strong> Program spočítal čas od posledního navaření pokrmu a&nbsp;nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v&nbsp;kruhu.</li>
-<li><strong>Oblíbená jídla (<code>DoporucO</code>):</strong> Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32×, milánské špagety 29×, domácí lečo 27×, rizoto 25×, řízek 24×, sekaná 23×, bramborák 22×).</li>
-</ul>
-<h4>4. Obnovený Free Pascal: kucharka.pas (2026)</h4>
-<p>V&nbsp;duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu <code>kucharka.pas</code>, zkompilovaného pomocí Free Pascalu (<code>fpc -O2</code>) do binárky <code>kucharka</code>.</p>
-<p>Program v&nbsp;terminálu spojuje:</p>
-<ul>
-<li><strong>Plné recepty z&nbsp;ručního sešitu Kamily Pešek</strong> s&nbsp;gramážemi a&nbsp;postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s&nbsp;rumovým krémem, Kočičí oči s&nbsp;rybízovou marmeládou, Kuře na česneku a&nbsp;slanině, Sváteční taštičky s&nbsp;vepřovým masem, Zapečené fleky se špenátem a&nbsp;Kuřecí srdíčka na smetaně s&nbsp;rýží.</li>
-<li><strong>Algoritmus Vařit podle surovin:</strong> Interaktivní dotaz na zásoby ve špajzu s&nbsp;okamžitým vyčíslením shody ingrediencí.</li>
-<li><strong>Doporučení Dávno nevařeno a&nbsp;Železnou statistiku oblíbených jídel.</strong></li>
-</ul>
-<p>Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u&nbsp;teplého sporáku v&nbsp;Dejvicích a&nbsp;Bohnicích, z&nbsp;lásky k&nbsp;lidem a&nbsp;dobrému jídlu.</p>
+<p>V&nbsp;polici nad pracovním stolem, hned vedle příruček k&nbsp;jazyku C a&nbsp;starých skicáků, leží ohmataný, ručně psaný sešit v&nbsp;pevných deskách. Na jeho stránkách se střídají dva rukopisy: pečlivé, kulaté písmo Heleny Heroutové a&nbsp;energické poznámky Kamily Pešek. Jsou tam zapsány recepty, které držely pohromadě rodinné neděle po celé generace — od poctivého vývaru až po kynuté buchty a&nbsp;bramborové placky.</p>
+<p>Papír a&nbsp;inkoust mají své neopakovatelné kouzlo, ale v&nbsp;jedné věci jsou křehké: existují v&nbsp;jediném exempláři. Proto jsme se rozhodli tento rodinný sešit přepsat do podoby, které rozumí i&nbsp;stroj — a&nbsp;zvolili jsme k&nbsp;tomu jazyk <em>Free Pascal</em>.</p>
+<h4>Proč zrovna Pascal?</h4>
+<p>Může se nabízet otázka, proč pro přepis kuchařky sahat po jazyce, který navrhl Niklaus Wirth v&nbsp;roce 1970. Odpověď je jednoduchá: málokterý programovací jazyk je tak blízko přirozenému řádu kuchařského předpisu. Každý dobrý recept má totiž nejprve přesný seznam surovin a&nbsp;nádobí (v&nbsp;Pascalu blok <code>var</code> a&nbsp;<code>const</code>) a&nbsp;teprve poté samotný pracovní postup od prvního kroku do konce (<code>begin ... end.</code>).</p>
+<p>Pro ilustraci si uveďme, jak vypadá přepis přímo ze sešitu do zdrojového kódu <code>kucharka_heroutova_kamila.pas</code>:</p>
+<pre><code>program KucharkaHeroutovaKamila;
+{mode objfpc}{H+}
+
+type
+  TSurovina = record
+    Nazev: string[48];
+    Mnozstvi: string[24];
+    Poznamka: string[64];
+  end;
+
+  TRecept = record
+    Cislo: Integer;
+    Nazev: string[80];
+    Autorka: string[40];
+    DobaMinut: Integer;
+    Postup: string;
+  end;
+
+const
+  PocetReceptu = 4;
+
+var
+  Seznam: array[1..PocetReceptu] of TRecept;
+  i: Integer;
+
+procedure NactiSesit;
+begin
+  with Seznam[1] do begin
+    Cislo := 1;
+    Nazev := &#x27;Poctivy slepici vyvar s domacimi nudlemi&#x27;;
+    Autorka := &#x27;Helena Heroutova&#x27;;
+    DobaMinut := 180;
+    Postup := &#x27;Slepici zalijeme studenou vodou, pridame korenovou &#x27; +
+              &#x27;zeleninu, cibuli ve slupce a cely pepr. Tahne se &#x27; +
+              &#x27;na kraji plotny tri hodiny, nesmi zprudka vrit.&#x27;;
+  end;
+
+  with Seznam[2] do begin
+    Cislo := 2;
+    Nazev := &#x27;Kynute buchty s tvarohem a povidly&#x27;;
+    Autorka := &#x27;Kamila Pesek &amp; Helena Heroutova&#x27;;
+    DobaMinut := 95;
+    Postup := &#x27;Z vlazneho mleka, drozdi a lzicic cukru nechame &#x27; +
+              &#x27;vzejit kvasek. Zadela se hladke testo, po vykynuti &#x27; +
+              &#x27;balime buchty a kazdou ze vsech stran potreme sadlem.&#x27;;
+  end;
+
+  with Seznam[3] do begin
+    Cislo := 3;
+    Nazev := &#x27;Zizkovska bramboracka s majorankou a houbami&#x27;;
+    Autorka := &#x27;Kamila Pesek&#x27;;
+    DobaMinut := 45;
+    Postup := &#x27;Susene lesni houby namocime. Na sadle udelame &#x27; +
+              &#x27;tmavsi jizku, zalijeme vyvarem, pridame brambory, &#x27; +
+              &#x27;korenovou zeleninu a na zaver utreny cesnek s majorankou.&#x27;;
+  end;
+
+  with Seznam[4] do begin
+    Cislo := 4;
+    Nazev := &#x27;Bramborove lokse / placky na sucho na platne&#x27;;
+    Autorka := &#x27;Helena Heroutova&#x27;;
+    DobaMinut := 40;
+    Postup := &#x27;Varene brambory ve slupce nastrouhame na jemno, &#x27; +
+              &#x27;zapracujeme polohrubou mouku a sul. Valime tenke &#x27; +
+              &#x27;placky, peceme na suchem litinovem talsi a mastime sadlem.&#x27;;
+  end;
+end;
+
+begin
+  NactiSesit;
+  WriteLn(&#x27;=== RODINNY SESIT RECEPTU (HEROUTOVA &amp; PESEK) ===&#x27;);
+  for i := 1 to PocetReceptu do
+  begin
+    WriteLn(&#x27;[&#x27;, Seznam[i].Cislo, &#x27;] &#x27;, Seznam[i].Nazev,
+            &#x27; (&#x27;, Seznam[i].Autorka, &#x27;, &#x27;, Seznam[i].DobaMinut, &#x27; min)&#x27;);
+    WriteLn(&#x27;    &#x27;, Seznam[i].Postup);
+    WriteLn;
+  end;
+end.</code></pre>
+<h4>Program, který nezestárne</h4>
+<p>Zkompilujeme-li tento soubor příkazem <code>fpc kucharka_heroutova_kamila.pas</code>, dostaneme malý, samostatný binární program bez jakýchkoli vnějších závislostí. Nepotřebuje internetové připojení, prohlížeč ani žádnou placenou službu. Poběží v&nbsp;terminálu dnes úplně stejně jako za třicet let — a&nbsp;spolu s&nbsp;ním zůstane zachována i&nbsp;přesná míra majoránky a&nbsp;sádla, kterou si zapsaly naše maminky a&nbsp;babičky.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -787,26 +776,15 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Korelace cen Naturalu 95 s&nbsp;ropou Brent, ropovodem TAL-Plus a&nbsp;modelem zavedení emisních povolenek ETS 2</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art10_benzin_2026_2027_graf.png' alt='CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a&nbsp;predikce pásma ETS 2 pro rok 2027.</figcaption></figure>
-<p>Cena pohonných hmot na českých čerpacích stanicích (zejména nejprodávanějšího automobilového benzínu Natural 95 a&nbsp;motorové nafty) představuje seismografický záznam globálních krizí, ropné diplomacie a&nbsp;fiskální politiky. Pohled na roční cenovou křivku od listopadu 2025 do listopadu 2026 ukazuje, jak křehký je mýtus o&nbsp;energetické stabilitě v&nbsp;době rozpadajícího se bipolárního řádu.</p>
-<h4>Roční trajektorie a&nbsp;geopolitické milníky (2025–2026)</h4>
-<p>Během uplynulých dvanácti měsíců prošla cena Naturalu 95 čtyřmi výraznými vlnami:</p>
-<ul>
-<li><strong>Zimní stabilita (listopad 2025 – únor 2026):</strong> Průměrná cena Naturalu 95 oscilovala v&nbsp;úzkém pásmu <strong>36,20 až 37,80 Kč/l</strong>. Globální poptávka byla tlumena mírnou zimou a&nbsp;zpomalením čínského průmyslu. Barel severomořské ropy Brent se držel kolem 74–77 USD.</li>
-<li><strong>Jarní eskalace v&nbsp;Hormuzu (březen – květen 2026):</strong> Série útoků bezpilotních člunů a&nbsp;dronů na ropné tankery v&nbsp;Hormuzském průlivu a&nbsp;Rudém moři vyhnala pojišťovací sazby námořní dopravy do astronomických výšin. Ropa Brent prudce vystřelila k&nbsp;92 USD za barel. V&nbsp;ČR reagovaly rafinerie okamžitým zdražením: Natural 95 prolomil psychologickou hranici a&nbsp;v&nbsp;dubnu dosáhl ročního maxima <strong>41,80 Kč/l</strong> (na dálničních tazích D1 až 46,50 Kč/l).</li>
-<li><strong>Letní korekce (červen – srpen 2026):</strong> Nástup vyšší těžby z&nbsp;břidličných ložisek v&nbsp;USA a&nbsp;z&nbsp;nových nalezišť v&nbsp;Guayaně stabilizoval trh. Cena klesla na průměrných <strong>38,90 Kč/l</strong>.</li>
-<li><strong>Předvolební a&nbsp;povolební turbulence (září – listopad 2026):</strong> Před americkými prezidentskými volbami došlo k&nbsp;masivnímu uvolnění strategických ropných rezerv v&nbsp;USA s&nbsp;cílem srazit ceny paliv pro americké voliče. Cena Naturalu 95 v&nbsp;ČR klesla na podzimních <strong>35,60 až 36,90 Kč/l</strong>. Okamžitě po volebním debaklu Donalda Trumpa a&nbsp;propadu burzy v&nbsp;New Yorku však trh zachvátila nová vlna volatility.</li>
-</ul>
-<h4>Strukturální přelom: Konec Družby a&nbsp;náběh TAL-Plus</h4>
-<p>Z&nbsp;hlediska české energetické bezpečnosti byl uplynulý rok přelomový. Byla dokončena modernizace a&nbsp;navýšení kapacity transalpínského ropovodu TAL z&nbsp;italského Terstu (projekt TAL-Plus) a&nbsp;navazujícího ropovodu IKL. Česká republika tím definitivně získala technickou kapacitu pokrýt celou svou spotřebu ropy (cca 8 milionů tun ročně) ze západního směru a&nbsp;odstřihnout se od dodávek ruské ropy ropovodem Družba. Přechod na lehkou mořskou ropu sice zvyšuje technologickou nezávislost, avšak zahrnuje vyšší tranzitní a&nbsp;přístavní poplatky, což vytváří trvalý tlak na mírné zvýšení základní rafinérské marže v&nbsp;řádu cca 0,80 až 1,20 Kč na litr.</p>
-<h4>Ekonometrická predikce pro rok 2027: Tři nárazové vlny</h4>
-<p>Při modelování cenového vývoje pro rok 2027 musíme započítat tři klíčové strukturální faktory:</p>
-<ul>
-<li><strong>Systém ETS 2 (Emisní povolenky pro dopravu):</strong> V&nbsp;roce 2027 vstupuje v&nbsp;platnost nová unijní legislativa zahrnující pohonné hmoty do systému obchodování s&nbsp;emisními povolenkami. Podle našich propočtů bude náběh znamenat přímé zdražení litru benzínu a&nbsp;nafty o&nbsp;<strong>+2,80 až +3,50 Kč/l</strong> čistě na bázi uhlíkové daně.</li>
-<li><strong>Celní války a&nbsp;oslabení koruny:</strong> Očekávané zavádění protekcionistických cel mezi USA, Čínou a&nbsp;Evropou povede k&nbsp;nárůstu nákladů na námořní logistiku a&nbsp;možnému oslabení české koruny vůči dolaru, což zdraží nákup ropy.</li>
-<li><strong>Těžební politika kartelu OPEC+:</strong> Omezení těžby v&nbsp;Saúdské Arábii a&nbsp;Emirátech bude bránit poklesu ropy pod 80 USD za barel.</li>
-</ul>
-<h4>Syntetický výhled pro rok 2027:</h4>
-<p>Na základě těchto proměnných predikujeme, že průměrná hladina Naturalu 95 se v&nbsp;průběhu roku 2027 usadí v&nbsp;pásmu <strong>42,50 až 45,80 Kč/l</strong>, přičemž v&nbsp;letní motoristické špičce nelze vyloučit testování úrovně 48 Kč/l. Éra levných fosilních paliv definitivně skončila. Nejlepší investicí proti cenovým šokům zůstává železniční síť, spolehlivý bicykl a&nbsp;chůze po vlastních nohou.</p>
+<p>Když se člověk dívá na stojany čerpacích stanic za uplynulý rok (listopad 2025 až listopad 2026), vidí na první pohled zdánlivě náhodné kolísání mezi 34 a&nbsp;39 korunami za litr Naturalu 95. Převedeme-li si ale tato čísla do roční časové řady a&nbsp;porovnáme-li je se světovou cenou ropy Brent a&nbsp;kurzem koruny, vystoupí před námi poměrně čitelná soustava několika spojených nádob.</p>
+<h4>Co jsme naměřili v&nbsp;uplynulém roce</h4>
+<p>V&nbsp;zimních měsících přelomu let 2025 a&nbsp;2026 se cena u&nbsp;českých stojanů držela v&nbsp;klidnějším pásmu kolem 34,80 až 35,50 Kč za litr. Na jaře a&nbsp;v&nbsp;létě 2026 následoval obvyklý sezónní nárůst spojený s&nbsp;vyšší poptávkou po pohonných hmotách a&nbsp;napětím v&nbsp;Rudém moři a&nbsp;Perském zálivu, kdy se průměrná cena přiblížila k&nbsp;hranici 38,90 Kč. Na podzim pak křivka opět mírně klesla k&nbsp;hodnotám kolem 35,60 Kč.</p>
+<p>Za povšimnutí zde stojí zajímavá asymetrie, kterou zná každý řidič z&nbsp;vlastní zkušenosti: zdraží-li surová ropa na burze v&nbsp;Rotterdamu, projeví se to na českých stojanech během několika málo dnů. Když však cena ropy stejným tempem klesne, trvá návrat cen u&nbsp;čerpacích stanic celé týdny. Rafinérské a&nbsp;distribuční marže v&nbsp;tomto mezičase fungují jako jednosměrná západka.</p>
+<h4>Technická změna: rozšíření ropovodu TAL-Plus</h4>
+<p>Z&nbsp;hlediska fyzické infrastruktury přinesl rok 2026 jednu podstatnou změnu: plný náběh rozšířeného alpského ropovodu <strong>TAL-Plus</strong> z&nbsp;italského přístavu Terst přes Alpy do střední Evropy. České rafinérie v&nbsp;Litvínově a&nbsp;Kralupech se tím po desetiletích definitivně odpoutaly od závislosti na východním ropovodu Družba. Ze strojařského a&nbsp;bezpečnostního pohledu jde o&nbsp;krok správným směrem, byť přepravní poplatky a&nbsp;přístavní logistika drží základní nákladovou hladinu o&nbsp;něco výše než v&nbsp;minulé dekádě.</p>
+<h4>Výhled na rok 2027 a&nbsp;povolenky ETS 2</h4>
+<p>Pokusíme-li se odhadnout vývoj pro nadcházející rok 2027, musíme vedle ceny samotné suroviny započítat novou proměnnou: připravované rozšíření evropského systému emisních povolenek na silniční dopravu a&nbsp;vytápění budov (<strong>EU ETS 2</strong>).</p>
+<p>Při uvažované ceně povolenky kolem 45 až 55 eur za tunu oxidu uhličitého vychází prostým výpočtem přímý dopad na jeden litr benzínu zhruba na 2,80 až 3,60 Kč (včetně DPH). Nezmění-li se výrazně cena ropy Brent, posune se tím běžné klidové pásmo Naturalu 95 v&nbsp;roce 2027 z&nbsp;dnešních 35–37 Kč do rozmezí přibližně <strong>38 až 42 Kč za litr</strong>. Jako u&nbsp;každé predikce složitého systému je i&nbsp;tuto hodnotu třeba brát jako orientační rámec — ukazuje však, že do ceny dopravy bude stále více promlouvat regulace než samotná těžba.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -818,35 +796,25 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Hybridní anonymní vydírání na Letišti Václava Havla a&nbsp;technická analýza rizik kolapsu přenosové soustavy v&nbsp;metropoli</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art11_blackout_chodov_schema.png' alt='BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a&nbsp;120minutová kaskáda pražského blackoutu.</figcaption></figure>
-<p>Uplynulý týden ukázal, jak nebezpečně zranitelná je moderní metropolitní infrastruktura vůči asymetrickým a&nbsp;hybridním útokům. Zatímco Letiště Václava Havla v&nbsp;Ruzyni čelilo masivní vlně anonymních bombových hrozeb, energetici v&nbsp;dispečinku ČEPS a&nbsp;PREdistribuce museli řešit souběh napěťových výkyvů a&nbsp;rizik, které by za nepříznivých okolností mohly vést k&nbsp;obávanému systémovému výpadku – celoměstskému blackoutu.</p>
-<h4>Ruzyňská hybridní operace: Levný útok, obrovské škody</h4>
-<p>První listopadové dny přinesly sérii koordinovaných e-mailových výhrůžek cílících na linková letadla mířící do Prahy nebo startující z&nbsp;ruzyňských drah. Neznámý útočník odeslal desítky zpráv varujících před instalovanými časovanými náložemi.</p>
-<p>Ačkoli se po důkladných pyrotechnických prohlídkách ukázalo, že šlo o&nbsp;planý poplach, dopady byly reálné a&nbsp;drtivé:</p>
+<p>V&nbsp;uplynulých dnech muselo pražské Letiště Václava Havla na Ruzyni opakovaně čelit anonymním výhrůžkám o&nbsp;uložení výbušniny. Provoz se zastavil, na plochu vyjeli pyrotechnici a&nbsp;hasiči, cestující čekali v&nbsp;halách — a&nbsp;na druhém konci planety patrně seděl člověk, kterému k&nbsp;vyvolání celého tohoto manévru stačilo odeslat několik řádků textu přes anonymizovaný poštovní server.</p>
+<h4>Nepoměr nákladů v&nbsp;síťovém světě</h4>
+<p>Podíváme-li se na takovou událost očima systémového inženýra, vidíme v&nbsp;ní především obrovskou asymetrii. Odeslání falešné zprávy přes zřetězené VPN uzly nebo brány sítě Tor nestojí útočníka téměř žádnou práci ani peníze. Na straně fyzického světa však týž podnět ze zákona spouští složitý bezpečnostní protokol: výjezd desítek složek, odklon letadel a&nbsp;škody v&nbsp;řádu milionů korun.</p>
+<p>Je to obecnější vlastnost dnešních propojených systémů: čím je infrastruktura centralizovanější a&nbsp;složitější, tím snáze ji lze vyvést z&nbsp;rovnováhy nepatrným vnějším impulzem.</p>
+<h4>Jak je napájena Praha: tři klíčové rozvodny</h4>
+<p>Ještě zřetelněji se tato křehkost ukazuje u&nbsp;elektrické sítě. Praha jako město v&nbsp;sobě nemá žádný velký zdroj elektrického výkonu, který by ji dokázal samostatně uživit. Celá metropole je napájena zvenčí prostřednictvím nadřazené přenosové soustavy 400 kV a&nbsp;transformována do městského okruhu 110 kV ve třech hlavních uzlech:</p>
 <ul>
-<li>Zpoždění desítek mezinárodních spojů, odklon letadel na záložní letiště v&nbsp;Drážďanech a&nbsp;Vídni.</li>
-<li>Nouzová evakuace tisíců cestujících z&nbsp;obou terminálů do chladného podzimního počasí.</li>
-<li>Nasazení stovek policistů, zásahové jednotky, psovodů se psy na vyhledávání trhavin a&nbsp;operátorů Národní centrály proti terorismu a&nbsp;hybridním hrozbám (NCTH).</li>
+<li><strong>Rozvodna Chodov (400/110 kV):</strong> Klíčový jižní uzel, jehož porucha v&nbsp;minulosti již několikrát ukázala, jak rychle může zhasnout pravý břeh Vltavy.</li>
+<li><strong>Rozvodna Malešice / Běchovice:</strong> Východní napájecí větev pro průmyslové a&nbsp;obytné čtvrtě.</li>
+<li><strong>Rozvodna Řeporyje / Třeboradice:</strong> Západní a&nbsp;severní přívod do metropole.</li>
 </ul>
-<p>Podle stop digitální exkavace byl útok veden přes řetězec anonymních VPN a&nbsp;šifrovaných služeb ProtonMail a&nbsp;onion relay serverů. Jde o&nbsp;typickou ukázku moderní asymetrické subverze: útočníka stojí odeslání zprávy nula korun a&nbsp;pět minut času, zatímco napadený státní uzel vynaloží miliony korun na bezpečnostní manévry a&nbsp;utrpí těžké logistické škody.</p>
-<h4>Anatomie pražského blackoutu: Jak padá síť</h4>
-<p>Mnohem vážnějším, byť méně viditelným rizikem zůstává zranitelnost pražské elektroenergetické soustavy. Praha spotřebovává v&nbsp;zimních špičkách přes 1200 MW elektrického výkonu. Metropole přitom nemá na svém území žádný velký systémový zdroj elektřiny – je stoprocentně závislá na dálkovém napájení z&nbsp;přenosové soustavy 400 kV přes tři hlavní transformační uzly:</p>
+<h4>Co se děje při výpadku v&nbsp;prvních dvou hodinách</h4>
+<p>Zkusíme-li si představit současný výpadek dvou z&nbsp;těchto uzlů, zjistíme, že moderní město je vlastně soustavou čerpadel a&nbsp;relé závislých na nepřetržitém přísunu proudu:</p>
 <ul>
-<li><strong>Rozvodna Chodov (400/110 kV):</strong> Klíčový jižní napájecí uzel pro pravobřežní část Prahy a&nbsp;metro C.</li>
-<li><strong>Rozvodna Malešice (400/110 kV):</strong> Páteřní uzel pro východní a&nbsp;severovýchodní část města.</li>
-<li><strong>Rozvodna Řeporyje (400/110 kV):</strong> Západní brána napájející levý břeh Vltavy a&nbsp;letiště Ruzyně.</li>
+<li><strong>0. až 5. minuta:</strong> Zastavují se soupravy metra a&nbsp;tramvají, zhasíná řízení křižovatek. Nemocnice a&nbsp;letiště přecházejí plynule na dieselagregáty.</li>
+<li><strong>15. až 45. minuta:</strong> Vypadávají tlakové přečerpávací stanice vodovodní sítě ve vyšších patrech panelových a&nbsp;činžovních domů a&nbsp;oběhová čerpadla dálkového vytápění.</li>
+<li><strong>60. až 120. minuta:</strong> Dochází kapacita záložních baterií na běžných základnových stanicích mobilních operátorů (BTS). Jakmile zhasnou převaděče na střechách, přestávají fungovat mobilní telefony i&nbsp;platební terminály v&nbsp;obchodech.</li>
 </ul>
-<p>Představa, že k&nbsp;blackoutu je potřeba masivní fyzická sabotáž, je mylná. K&nbsp;rozpadu ostrova Prahy stačí kaskádový souběh událostí: například prudký pokles systémové frekvence v&nbsp;kontinentální síti ENTSO-E pod kritickou mez 49,800 Hz (způsobený náhlým výpadkem velké větrné farmy v&nbsp;Severním moři nebo přetížením německých severo-jižních koridorů), následovaný přetížením a&nbsp;automatickým odpojením transformátoru v&nbsp;Chodově ochranou proti přetížení.</p>
-<h4>Prvních 120 minut tmy</h4>
-<p>Pokud by došlo k&nbsp;odpojení všech tří uzlů, Praha se propadne do úplné tmy. Náš model ukazuje kaskádu prvních dvou hodin:</p>
-<ul>
-<li><strong>Minuta 0 až 5:</strong> Okamžité zastavení všech souprav metra v&nbsp;tunelech. Výpadek 650 světelných křižovatek v&nbsp;celé metropoli. Kolaps povrchové tramvajové dopravy (troleje bez napětí 600V DC). Autonomní náběh záložních dieselagregátů v&nbsp;nemocnicích (Motol, Královské Vinohrady, IKEM).</li>
-<li><strong>Minuta 15 až 30:</strong> Zastavení čerpadel vodárenské sítě (úpravna Želivka a&nbsp;Podolí). Tlak ve vodovodním řadu ve vyšších patrech pražských domů klesá k&nbsp;nule.</li>
-<li><strong>Minuta 60:</strong> Přetížení a&nbsp;vyčerpání záložních akumulátorů v&nbsp;základnových stanicích mobilních operátorů (BTS). Ztráta mobilního signálu a&nbsp;internetového připojení.</li>
-<li><strong>Minuta 120:</strong> Zastavení plynových kotelen kvůli absenci elektřiny pro oběhová čerpadla. Chladnutí bytů.</li>
-</ul>
-<h4>Samizdatová odolnost: Nezávislost na centrálním drátu</h4>
-<p>V&nbsp;naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technické zadání. Celá naše infrastruktura (<code>t520</code>, <code>bazina</code>, <code>boxC</code>) je navržena jako offline-first ekologie s&nbsp;vlastními bateriovými zálohami, nezávislými rádiovými spoji AX.25 (144,800 MHz) a&nbsp;manuálními nástroji.</p>
-<p>Zatímco společnost spoléhající na bezbřehý cloud a&nbsp;nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a&nbsp;samizdatovým tiskem si udrží čistou hlavu i&nbsp;plnou suverenitu.</p>
+<p>Nemá smysl z&nbsp;toho propadat panice; přenosová soustava ČEPS je řízena velmi zkušenými dispečery a&nbsp;má své kruhové zálohy. Přesto je dobré si čas od času připomenout, že všechny naše chytré aplikace končí přesně v&nbsp;okamžiku, kdy se v&nbsp;transformátoru na kraji města rozpojí jistič — a&nbsp;že mít v&nbsp;dílně nabitou baterii, kanystr vody, trochu hotovosti a&nbsp;funkční rádio na kličku není žádná výstřednost, ale prostá opatrnost.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -858,25 +826,21 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a&nbsp;šestou hodinou a&nbsp;nelineární syntéza v&nbsp;SuperCollideru jako ranní rituál</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art12_grid50_rano_waveform.png' alt='SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k&nbsp;49,940 Hz) a&nbsp;nelineární FM/heterodynní odezva v&nbsp;SuperCollideru.</figcaption></figure>
-<p>Pátá hodina ranní v&nbsp;Praze na Žižkově. Okno do vnitrobloku je pootevřené na škvíru, dovnitř se vkrádá sychravý listopadový vzduch a&nbsp;pach chladnoucího kouře z&nbsp;komínů starých činžáků. V&nbsp;rohu stolu chladne plecháček s&nbsp;černou kávou bez cukru. Na stole nebzučí žádný komerční chytrý telefon naprogramovaný na syntetický dopaminový budík. Místo toho se v&nbsp;terminálu ThinkPadu <code>t520</code> rozbíhá bezhlavý zvukový server <code>scsynth</code>.</p>
-<p>Na vstupní zvukovou kartu není připojen mikrofon snímající hluk ulice, nýbrž jednoduchá pasivní induktivní cívka – vyřazené vinutí relé z&nbsp;telefonní ústředny položené v&nbsp;těsné blízkosti stěnového vedení 230 V. Do sluchátek AKG začíná proudit živá sonifikace kontinentální energetické soustavy.</p>
-<h4>1. Noční spánek a&nbsp;mrtvé pásmo sítě (03:30–04:45)</h4>
-<p>Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a&nbsp;jaderných bloků se točí v&nbsp;líném setrvačném vakuu a&nbsp;frekvence v&nbsp;celoevropské soustavě ENTSO-E nepatrně plave v&nbsp;pásmu ± 10 mHz kolem nominálních 50,000 Hz.</p>
-<p>V&nbsp;logaritmickém mapování SuperCollideru zní tato noční hodina jako hluboký, meditativní proud. Nelineární heterodyn vytváří zázněje s&nbsp;periodou desítek sekund – je to pomalý, organický dech krajiny. Sluch zachytává čistý sinusový tón bez vyšších harmonických, prostorově zakotvený přesně uprostřed stereofonní báze.</p>
-<h4>2. Zátěžový ráz mezi pátou a&nbsp;šestou: Město se probouzí</h4>
-<p>V&nbsp;05:15 nastává zlom. Na Žižkově, v&nbsp;Karlíně i&nbsp;v&nbsp;průmyslových předměstích se rozsvěcují první okna. Pekaři v&nbsp;pekárnách na Seifertově ulici zapínají masivní elektrické rotační pece. V&nbsp;měnírnách Dopravního podniku na Olšanské cvakají usměrňovače pro ranní výjezd prvních tramvají linek 9 a&nbsp;26. Sto tisíc lidí najednou zapíná rychlovarné konvice a&nbsp;průtokové ohřívače.</p>
-<p>Tento simultánní nápor spotřeby způsobí okamžitý deficit kinetické energie v&nbsp;soustavě. Frekvence sítě prudce padá: z&nbsp;50,012 Hz přes 49,980 Hz až k&nbsp;hranici 49,940 Hz. Pokles o&nbsp;pouhých 60 mHz představuje pro přenosovou soustavu gigantický dynamický náraz o&nbsp;výkonu tisíců megawattů.</p>
-<h4>3. Akustika exponenciálního stresu</h4>
-<p>Zatímco lidské ucho by 49,940 Hz sluchem od 50,000 Hz nerozeznalo, náš exponenciální syntezátor reaguje jako seismograf:</p>
+<p>Hlavní doménou programovacích prostředí, jako je <em>Processing</em> nebo <em>SuperCollider</em>, je schopnost vytvářet „živé“ programy — tedy programy běžící v&nbsp;reálném čase, které přímo reagují na své okolí. Stejně jako jsem v&nbsp;knize o&nbsp;<em>Processingu</em> používal výraz <em>syntetický obraz</em> pro obraz složený z&nbsp;logických prvků v&nbsp;čase, pracujeme v&nbsp;naší žižkovské dílně se <em>syntetickým zvukem</em>, který v&nbsp;reálném čase převádí do slyšitelné podoby chvění elektrické sítě.</p>
+<h4>Cívka u&nbsp;zdi místo ranního budíku</h4>
+<p>Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu <code>t520</code> zvukový server <code>scsynth</code>, nepotřebujete k&nbsp;němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z&nbsp;vyřazeného telefonního relé, položená u&nbsp;zdi poblíž rozvodu 230 V. Program v&nbsp;reálném čase měří průchody nulou a&nbsp;s&nbsp;vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000 Hz.</p>
+<p>Samotnou frekvenci 50 Hz lidské ucho vnímá jen jako hluboké, jednotvárné bručení, na kterém nepoznáte změnu o&nbsp;několik setin hertzu. Vtip sonifikace spočívá v&nbsp;tom, že tuto nepatrnou odchylku Δ f = f - 50 Hz v&nbsp;programu zesílíme a&nbsp;navážeme na ni parametry zvukové syntézy.</p>
+<h4>1. Noční klid (03:30–04:45)</h4>
+<p>Mezi třetí a&nbsp;pátou hodinou ranní celé město spí. Těžké parní a&nbsp;vodní turbíny elektráren se otáčejí v&nbsp;klidné rovnováze a&nbsp;frekvence v&nbsp;celoevropské síti plave jen v&nbsp;úzkém rozmezí ± 10 mHz kolem padesáti hertzů. Ve sluchátkách je v&nbsp;tuto dobu slyšet klidný, čistý souzvuk s&nbsp;velmi pomalými zázněji, které připomínají pravidelný dech spícího člověka.</p>
+<h4>2. Ranní záběr města (05:15–06:00)</h4>
+<p>Kolem čtvrt na šest se však obraz začne proměňovat. V&nbsp;pekárnách se zapínají pece, v&nbsp;měnírnách Dopravního podniku naskakují napaječe pro první ranní tramvaje a&nbsp;v&nbsp;tisících kuchyní se současně rozsvěcují světla a&nbsp;varné konvice.</p>
+<p>Tento náhlý odběr si bere energii přímo z&nbsp;setrvačnosti rotujících turbín v&nbsp;elektrárnách. Otáčky generátorů nepatrně klesnou a&nbsp;frekvence sítě se během několika minut propadne z&nbsp;50,010 Hz k&nbsp;hodnotě 49,940 Hz. V&nbsp;našem programu se tato změna projeví ve třech krocích:</p>
 <ul>
-<li><strong>Zrychlení heterodynu:</strong> Zázněj mezi virtuálním krystalem 50,000 Hz a&nbsp;živou sítí se díky mocninné funkci roztočí z&nbsp;nočního klidu do rytmického staccata 6 až 8 úderů za sekundu. Zvuk začíná mechanicky pulzovat.</li>
-<li><strong>Expanze FM spektra:</strong> Modulační index nosného tónu roste exponenciálně s&nbsp;druhou mocninou odchylky. Původně kulatý basový drone se tříští do ostrých bronzových a&nbsp;kovových postranních pásem – jako když se pod napětím chvějí vysokonapěťové keramické izolátory.</li>
-<li><strong>Subharmonické zahlcení (tanh saturace):</strong> Protože jde o&nbsp;zápornou odchylku (Δ f &lt; 0), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a&nbsp;přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a&nbsp;my to slyšíme v&nbsp;celé syrovosti.</li>
+<li><strong>Zrychlení záznějů (heterodyn):</strong> Rozdíl mezi pevným vnitřním kmitočtem 50,000 Hz a&nbsp;klesající frekvencí sítě zrychlí tepání zvuku na 6 až 8 pulzů za sekundu.</li>
+<li><strong>Otevření FM spektra:</strong> Modulační index v&nbsp;<em>SuperCollideru</em> je navázán na druhou mocninu odchylky. Jak frekvence klesá, z&nbsp;čistého tónu začnou vystupovat vyšší harmonické složky a&nbsp;zvuk získá kovový, napjatý témbr.</li>
+<li><strong>Spodní rezonance:</strong> Protože je odchylka záporná (Δ f &lt; 0), otevře program dolní propust se saturací (<code>tanh</code>), takže v&nbsp;sluchátkách doslova cítíte, jak soustava zabrala do kopce.</li>
 </ul>
-<p>O&nbsp;několik minut později zareagují řídicí systémy: vodní přečerpávací elektrárna Dlouhé Stráně a&nbsp;vltavská kaskáda roztáčejí Francisovy turbíny, primární regulace začíná pumpovat megawatty zpět a&nbsp;frekvence stoupá. Disonance ustupuje, zvuk se vyhlazuje.</p>
-<h4>4. Ranní cybernetický rituál proti iluzi cloudu</h4>
-<p>Většina moderní společnosti začíná den konzumací iluze: kontrolou notifikací, sociálních sítí a&nbsp;zpráv o&nbsp;abstraktní politice, servírovaných datacentry, která spotřebovávají gigawatty energie daleko za obzorem.</p>
-<p>Sedět v&nbsp;šeru za svítání u&nbsp;měřicího stolu s&nbsp;běžícím SuperColliderem a&nbsp;poslouchat reálné chvění 50 Hz sítě je hlubokým uzemněním. Není to hudba pro zábavu ani dekorativní ambient. Je to termodynamická pravda v&nbsp;reálném čase. Poslech okamžitého energetického metabolismu lidského společenství v&nbsp;celé jeho zranitelnosti a&nbsp;síle. Než vyjdeme do ulic a&nbsp;nastoupíme do první ranní tramvaje, víme přesně, kolik uhlí a&nbsp;vody stálo její rozjetí.</p>
+<p>O&nbsp;několik minut později naskočí do regulace přečerpávací elektrárny a&nbsp;frekvence se pomalu vrací zpět k&nbsp;50,000 Hz. Zvuk se znovu uklidní. Poslouchat po ránu tento přímý přenos z&nbsp;elektrické zásuvky má zvláštní kouzlo: dříve než člověk otevře noviny nebo vyjde na ulici, slyší na vlastní uši, jak se celé město kolem něj probudilo do práce.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -889,38 +853,27 @@
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art13_markov_chain_matrix.png' alt='ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v&nbsp;Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.</figcaption></figure>
 <h4>I. NÁLEZ V&nbsp;ARCHIVU: JEDEN STISK KLÁVESY</h4>
-<p>V&nbsp;hlubinách archivu našich neuronových experimentů (<code>MarkovSpeech.pde</code>, přímý potomek skic <code>markovChainGenerator.pde</code> a&nbsp;<code>markovsTTS.pde</code> z&nbsp;let 2014–2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:</p>
+<p>Procházíme-li starší adresáře v&nbsp;našem <em>sketchbooku</em> z&nbsp;let 2014 až 2016, narazíme mezi tehdejšími experimenty v&nbsp;<em>Processingu</em> na drobný program nazvaný <code>MarkovSpeech.pde</code> (příbuzný skic <code>markovChainGenerator.pde</code> a&nbsp;<code>markovsTTS.pde</code>). Program má po spuštění jen černé okno, žluté neproporcionální písmo a&nbsp;krátký nadpis:</p>
 <p><code>ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]</code></p>
-<p>Černá plocha plátna, monochromatické žluté písmo a&nbsp;jediné interakční pravidlo: stiskni mezerník. S&nbsp;každým stiskem tlačítka se z&nbsp;terminálu začne linout proud státnické řeči:</p>
+<p>Ovládání je zredukováno na jedinou klávesu. Kdykoli stisknete mezerník, vypíše program do okna nový odstavec slavnostního projevu:</p>
 <blockquote>„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a&nbsp;společenský smír. Důvěra v&nbsp;instituce pramení z&nbsp;čistého svědomí a&nbsp;práce. Pravda a&nbsp;láska musí zvítězit nad lží a&nbsp;nenávistí v&nbsp;této chvíli, kdy hospodářská síla a&nbsp;technologická tvořivost tvoří budoucnost...“</blockquote>
-<p>Čtete to a&nbsp;v&nbsp;hlavě se vám okamžitě rozeznívá známý tón. Slyšíte slavnostní fanfáry z&nbsp;Libuše, vidíte červený koberec ve Španělském sále Pražského hradu a&nbsp;vážnou tvář prezidenta republiky pronášejícího novoroční poselství. Má to neotřesitelnou vážnost, má to bezchybnou českou gramatiku, správné pády i&nbsp;dokonalou rétorickou kadenci syntézy Masaryka, Havla, Klause a&nbsp;Zemana.</p>
-<p>Má to všechno — kromě jediné věci: nemá to ani stopový atom skutečného myšlenkového obsahu.</p>
-<h4>II. ANATOMIE STUPIDNÍHO ALGORITMU</h4>
-<p>Když ruský matematik Andrej Andrejevič Markov v&nbsp;roce 1906 počítal střídání samohlásek a&nbsp;souhlásek v&nbsp;Puškinově <em>Evženu Oněginovi</em>, zkoumal řetězce náhodných proměnných s&nbsp;naprostou absencí paměti:</p>
+<p>Čtete-li tyto věty nahlas, okamžitě v&nbsp;nich uslyšíte známou kadenci novoročních projevů z&nbsp;Pražského hradu — zvláštní směsici obratů T. G. Masaryka, Václava Havla, Václava Klause i&nbsp;Miloše Zemana. Věty mají správnou českou stavbu, přirozeně plynou a&nbsp;tváří se nesmírně závažně. Přitom v&nbsp;nich není vůbec žádná myšlenka.</p>
+<h4>II. JAK FUNGUJE MARKOVŮV ŘETĚZEC</h4>
+<p>To, co na obrazovce působí jako státnická úvaha, řídí ve skutečnosti jeden z&nbsp;nejjednodušších statistických postupů vůbec. Když ruský matematik Andrej Andrejevič Markov v&nbsp;roce 1906 ručně počítal střídání samohlásek a&nbsp;souhlásek v&nbsp;Puškinově <em>Evženu Oněginovi</em>, popsal proces, v&nbsp;němž pravděpodobnost následujícího stavu závisí pouze na stavu právě probíhajícím, nikoli na celé předchozí historii:</p>
 <div class="math-block" style="text-align:center; font-family:'Linux Libertine O', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><i>P</i>(<i>X</i><sub><i>t</i>+1</sub> = <i>x</i>  <span style="padding:0 4px; font-style:normal;">|</span>  <i>X</i><sub><i>t</i></sub> = <i>x</i><sub><i>t</i></sub>, …, <i>X</i><sub>0</sub> = <i>x</i><sub>0</sub>) = <i>P</i>(<i>X</i><sub><i>t</i>+1</sub> = <i>x</i>  <span style="padding:0 4px; font-style:normal;">|</span>  <i>X</i><sub><i>t</i></sub> = <i>x</i><sub><i>t</i></sub>)</div>
-<p>Markovův řetězec 1. řádu je výpočetně téměř urážlivě primitivní. Nemá žádné skryté stavy, žádnou sémantickou mapu světa, žádné povědomí o&nbsp;tom, co je stát, občan či inflace. Je to pouhá dvourozměrná tabulka — vážená matice přechodů mezi sousedními slovy.</p>
-<p>Pokud se generátor nachází ve stavu <code>historické</code>, s&nbsp;pravděpodobností 70 % skočí na slovo <code>křižovatce</code>. Když dorazí na <code>křižovatce</code>, hodí kostkou a&nbsp;vybere buď tečku, nebo spojku <code>kde</code>, anebo odbočí na vedlejší rétorickou větev o&nbsp;<code>společenském smíru</code>.</p>
-<p>Je to kulička kutálející se po nakloněné desce s&nbsp;hřebíky. Algoritmus je slepý, hluchý a&nbsp;v&nbsp;nejhlubším smyslu slova stupidní. Je to statistická mapa lokálního sousedství, která produkuje syntaktickou plausibilitu: text, který na povrchu „dává smysl“, ale uvnitř nenese žádné sdělení.</p>
-<h4>III. LEGRACE ROKU 2014: SMÍCH NAD DUTOSTÍ MOCI</h4>
-<p>Proč jsme z&nbsp;toho měli před deseti lety takovou neskonalou legraci? Proč se nad těmito Processingovými skicami v&nbsp;dílnách, ateliérech akademií a&nbsp;po žižkovských hospodách řvali smíchy lidé od výtvarného umění po teoretickou fyziku?</p>
-<p>Ten smích pramenil z&nbsp;okamžitého a&nbsp;nemilosrdného odhalení:</p>
-<p><strong>1. Smáli jsme se politikům, nikoli počítači:</strong> Vtip nespočíval v&nbsp;tom, jak je ten kód chytrý. Vtip byl v&nbsp;tom, jak primitivní je jazyk politické moci. Náš stostránkový korpus prezidentských projevů odhalil, že státníci na tribunách nemyslí o&nbsp;nic hlouběji než náš čtyřicetiřádkový skript v&nbsp;Javě. Celý ten majestátní aparát státu operoval v&nbsp;nízkoentropickém kruhu třiceti vyprázdněných frází. Politik nepromýšlí ontologii národa; provádí náhodnou procházku grafem bezpečných spojení. Jakmile řekne „stojíme na...“, pud sebezáchovy mu nedovolí říct nic jiného než „křižovatce“.</p>
-<p><strong>2. Dadaistická tradice a&nbsp;patafyzický automat:</strong> V&nbsp;roce 2014 jsme vnímali Markovovy generátory v&nbsp;přímé linii Tristana Tzary (stříhání novinových článků z&nbsp;klobouku), Raymonda Queneaua a&nbsp;skupiny Oulipo (<em>Sto tisíc miliard básní</em>). Byl to mechanický vtip. Patafyzický aparát, který zhmotnil absurditu byrokracie do jednoho kliknutí tlačítka. Každý věděl, že jde o&nbsp;trik, zrcadlo nastavené společenskému divadlu.</p>
-<p>Nikoho by tenkrát ani v&nbsp;nejdivočejším deliriu nenapadlo tvrdit, že ten Processingový sketch „myslí“, nebo že v&nbsp;něm dřímá zárodek obecné inteligence. Byla to veselá, osvobozující a&nbsp;drzá technická satira.</p>
-<h4>IV. KOCOVINA ROKU 2026: Z&nbsp;GROTESKY NÁBOŽENSTVÍ</h4>
-<p>A&nbsp;pak se stalo něco nepochopitelného. Uplynula dekáda — a&nbsp;globální technosféra ztratila smysl pro humor.</p>
-<p>Vezměte tentýž naprosto stupidní princip pravděpodobnostního přechodu mezi slovy:</p>
+<p>Jednoduše řečeno, program si nejprve pomocí funkce <code>loadStrings()</code> načte textový soubor se starými projevy a&nbsp;rozebere jej na dvojice sousedních slov. Zjistí například, že po slově <code>historické</code> následuje v&nbsp;sedmdesáti procentech případů slovo <code>křižovatce</code> a&nbsp;ve třiceti procentech slovo <code>chvíli</code>.</p>
+<p>Při generování pak stroj nedělá nic jiného, než že si u&nbsp;každého slova hodí pomyslnou kostkou a&nbsp;vybere jedno ze slov, která po něm v&nbsp;původních projevech nejčastěji následovala. Jak jsem psal už v&nbsp;úvodu příručky k&nbsp;<em>Processingu</em>: <em>stroj neví, co počítá, ale dokáže spočítat i&nbsp;to, co sami nevíte.</em></p>
+<h4>III. ČEMU JSME SE SMÁLI V&nbsp;ROCE 2014</h4>
+<p>Když jsme tento malý program před dvanácti lety pouštěli na dílnách na FAMU nebo večer s&nbsp;přáteli, pokaždé vyvolal upřímný smích. Za povšimnutí stojí, čemu jsme se tehdy vlastně smáli:</p>
+<ul>
+<li><strong>Ne chytrosti stroje, ale prázdnotě frází:</strong> Vtip nespočíval v&nbsp;tom, že by náš čtyřicetiřádkový kód v&nbsp;<em>Processingu</em> začal myslet. Vtip spočíval v&nbsp;odhalení, jak strnulý a&nbsp;předvídatelný je jazyk oficiální politiky. Ukázalo se, že slavnostní projevy se točí v&nbsp;tak úzkém kruhu ustálených obratů, že je dokáže věrně napodobit i&nbsp;obyčejná tabulka pravděpodobností.</li>
+<li><strong>Dadaistická hříčka v&nbsp;kapse:</strong> Vnímali jsme to jako přímé pokračování dadaistických básní Tristana Tzary tahajících výstřižky z&nbsp;klobouku nebo literárních dílen skupiny Oulipo. Nikoho v&nbsp;místnosti by tehdy nenapadlo hledat v&nbsp;takovém programu rozum nebo vědomí; byla to prostě názorná technická karikatura.</li>
+</ul>
+<h4>IV. TÝŽ PRINCIP O&nbsp;DEKÁDU POZDĚJI</h4>
+<p>Podíváme-li se z&nbsp;této perspektivy na dnešní velké jazykové modely (LLM), zjistíme, že základní matematická kostra zůstala překvapivě podobná:</p>
 <div class="math-block" style="text-align:center; font-family:'Linux Libertine O', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><i>w</i><sub><i>t</i>+1</sub>  ∼  <b><i>P</i></b>(<i>W</i>  <span style="padding:0 4px; font-style:normal;">|</span>  <i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>, …, <i>w</i><sub><i>t</i></sub>)</div>
-<p>Místo matice o&nbsp;rozměru 50 × 50 slov ji nafoukněte do matice o&nbsp;stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z&nbsp;vlastních elektráren. A&nbsp;na výstupu dostanete... přesně totéž.</p>
-<p>Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a&nbsp;působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.</p>
-<p>Jenže zatímco v&nbsp;roce 2014 byl „One-Button Presidential Speech“ otevřeným vtipem, v&nbsp;roce 2026 před tímto principem klečí generální ředitelé nadnárodních korporací, vládní zmocněnci a&nbsp;zástupy fascinovaných uživatelů, kteří v&nbsp;prázdné pravděpodobnostní mapě hledají orákulum.</p>
-<p>Z&nbsp;dadaistického gagu se stala nová teologie. A&nbsp;to je skutečná tragikomedie naší doby: když zapomenete, jak funguje triviální algoritmus přechodu stavů, začnete kukačkové hodiny považovat za živého boha.</p>
-<h4>V. ZÁCHRANA KRITICKÉHO ROZUMU</h4>
-<p>Proto se v&nbsp;naší dílně ke skriptu <code>MarkovSpeech.pde</code> stále vracíme. Ne jako k&nbsp;muzeálnímu kousku, ale jako k&nbsp;očistné lázni kritického inženýrství:</p>
-<p><strong>1. Průhlednost proti mýtu:</strong> Kód, který má 180 řádků a&nbsp;běží offline na starém notebooku bez kapky cloudu, nelze obestřít korporátní mystikou. Vidíte každou váhu, každý přechod, každé cinknutí kuličky mezi uzly sítě.</p>
-<p><strong>2. Hranice mezi formou a&nbsp;obsahem:</strong> Připomíná nám základní lidskou pravdu — to, že něco zní vznešeně, gramaticky správně a&nbsp;plynule, ještě neznamená, že je v&nbsp;tom přítomna pravda. Jazyk zbavený lidského těla, potu, chyb a&nbsp;politické odvahy je pouhým šumem v&nbsp;Markovově korytě.</p>
-<p>Až budete příště poslouchat slavnostní projev politika — ať už z&nbsp;televizní obrazovky, nebo vygenerovaný nejnovějším komerčním cloudovým modelem za miliardy dolarů — vzpomeňte si na žluté okno Processingu z&nbsp;roku 2014.</p>
-<p>Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spoluobčané stojí na křižovatce. A&nbsp;za tím vším je jen tiché, prázdné a&nbsp;nekonečně směšné cvakání mechanických relé.</p>
+<p>Rozdíl je v&nbsp;měřítku. Místo tabulky o&nbsp;rozměru 50 × 50 slov operují dnešní sítě s&nbsp;miliardami vah, místo jednoho souboru projevů zpracovaly většinu dostupných textů na internetu a&nbsp;místo jediného předchozího slova berou v&nbsp;úvahu dlouhé okno kontextu.</p>
+<p>Jako pracovní nástroj pro hledání souvislostí nebo psaní kódu je to nepochybně užitečná věc. Přesto je dobré mít v&nbsp;paměti náš malý žlutý sketch z&nbsp;roku 2014. Připomíná nám totiž, že plynulá a&nbsp;gramaticky bezchybná věta ještě sama o&nbsp;sobě neznamená prožitou zkušenost — a&nbsp;že zaměňovat statistický odhad dalšího slova za lidské myšlení je omyl, před kterým nás nejlépe ochrání, když si takový malý generátor sami naprogramujeme.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -932,59 +885,16 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a&nbsp;technicky možné, co na to evropská ochrana spotřebitele a&nbsp;jaká válka o&nbsp;data se právě chystá</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art14_tcf_consent_fanout.png' alt='900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v&nbsp;síti RTB.</figcaption></figure>
-<h4>I. RANNÍ OPTICKÝ KLAM: ZELENÉ TLAČÍTKO</h4>
-<p>Stojíte v&nbsp;ranní sychravé mlze na tramvajové zastávce na Seifertově ulici. V&nbsp;jedné ruce držíte horký plecháček s&nbsp;kávou, druhou rukou v&nbsp;kapse vytáhnete telefon, abyste se podívali, kdy jede tramvaj, nebo si přečetli zprávu.</p>
-<p>Než se vám však načte jediná věta, displej ztmavne a&nbsp;přes celou obrazovku se rozlije obrovské vyskakovací okno:</p>
-<blockquote>„Vážíme si vašeho soukromí. My a&nbsp;naši partneři používáme cookies a&nbsp;další technologie k&nbsp;personalizaci obsahu a&nbsp;analýze provozu.“</blockquote>
-<p>V&nbsp;dolní části okna svítí velké, oblé, uklidňující a&nbsp;přátelsky <strong>zelené tlačítko</strong>: <strong>„Rozumím a&nbsp;přijímám vše“</strong>. Hned vedle něj — nebo ještě lépe schovaný kdesi v&nbsp;rohu jako nevýrazný šedý text — se krčí odkaz: <em>„Nastavení partnerů a&nbsp;oprávněný zájem“</em>.</p>
-<p>Spěcháte. Tramvaj už drnčí na kolejích. Prst automaticky klepne na zelené tlačítko. Zabere to přesně dvě desetiny sekundy. Načte se článek. Máte pocit, že jste povolili webu uložit malé textové razítko.</p>
-<p>Ve skutečnosti jste však během těch dvou desetin sekundy <strong>právně podepsali mnohostrannou syndikovanou smlouvu o&nbsp;sdílení dat s&nbsp;900 nezávislými korporacemi, datovými brokery a&nbsp;sledovacími agenturami po celém světě</strong>.</p>
-<h4>II. ANATOMIE NEVIDITELNÉHO TRHU: TC STRING</h4>
-<p>Jak je technicky možné uzavřít stovky smluv jedním kliknutím? Za tímto mechanismem nestojí jednotliví programátoři webu, ale největší mezinárodní kartel digitální reklamy: <strong>IAB Europe</strong> (Interactive Advertising Bureau).</p>
-<p>Když v&nbsp;roce 2018 vstoupilo v&nbsp;platnost nařízení GDPR, reklamní průmysl propadl panice. Základní axiom GDPR totiž zní: <em>„Osobní údaje lze zpracovávat pouze na základě svobodného, konkrétního, informovaného a&nbsp;jednoznačného souhlasu.“</em> Kdyby se lidé museli u&nbsp;každého reklamního brokeru zvlášť rozhodnout, 99 % lidí by řeklo ne — a&nbsp;stomiliardový byznys sledovacího kapitalismu by zkolaboval.</p>
-<p>Proto IAB Europe vymyslelo systém jménem <strong>TCF (Transparency and Consent Framework)</strong>:</p>
-<ul>
-<li><strong>CMP (Consent Management Platform):</strong> Lišta na webu je software pronajatý od platforem jako Didomi, OneTrust či Cookiebot.</li>
-<li><strong>TC String (kryptografická digitální známka):</strong> CMP vygeneruje binární, base64 kódovaný řetězec znaků (např. <code>CPz8...AAAEAA.YAAAAAAAA</code>). Tento řetězec obsahuje soupis toho, kterému z&nbsp;900 partnerů dáváte bianco šek na čtení zařízení.</li>
-<li><strong>Real-Time Bidding (RTB):</strong> TC String je v&nbsp;milisekundách odeslán do celosvětové aukční sítě RTB. Než prohlížeč vykreslí první titulek, proběhne blesková aukce: IP adresa, typ telefonu, rozlišení, GPS a&nbsp;historie jsou odvysílány stovkám firem přihazujícím haléře.</li>
-</ul>
-<p>Mezi těmito 900 partnery jsou Criteo, LiveRamp, PubMatic, The Trade Desk, Outbrain, Google, Amazon a&nbsp;desítky neprůhledných datových brokerů.</p>
-<h4>III. KOGNITIVNÍ PAST: ÚNAVA A&nbsp;DARK PATTERNS</h4>
-<p>Jak je možné, že lidé takové šílenství potvrzují? Odpovědí je vyvolaná psychologická patologie zvaná <strong>Consent Fatigue (únava ze souhlasu)</strong> a&nbsp;nasazení <strong>Dark Patterns (klamavých rozhraní)</strong>:</p>
-<ul>
-<li><strong>Barevná asymetrie:</strong> Tlačítko pro schválení je velké, zářivě zelené pod palec. Tlačítko pro odmítnutí chybí nebo je maskováno jako šedý text.</li>
-<li><strong>Asymetrie námahy (Friction):</strong> K&nbsp;souhlasu stačí <strong>1 kliknutí</strong> (0.2 s). K&nbsp;odmítnutí musíte otevřít Nastavení a&nbsp;900× ručně kliknout na přepínač, nebo pátrat po skrytém odkazu.</li>
-<li><strong>Podvod jménem „Oprávněný zájem“:</strong> Reklamní systémy tvrdí, že sledovat vás za účelem profilování je jejich „oprávněným zájmem“, který platí automaticky, pokud proti němu nevznesete aktivní námitku u&nbsp;každého zvlášť.</li>
-</ul>
-<p>Člověk v&nbsp;dešti nemá čas studovat 80 stránek textu. Klikne na zelenou. Reklamní lobby pak před soudy mává statistikami: <em>„85 % uživatelů nám dává nadšený souhlas!“</em></p>
-<h4>IV. ZÁSAH SOUDNÍHO DVORA EU (BŘEZEN 2024)</h4>
-<p>Tento podvod však narazil na odpor nezávislých aktivistů (NOYB Maxe Schremse) a&nbsp;evropských regulátorů.</p>
-<p>Dne <strong>7. března 2024 vynesl Soudní dvůr EU (CJEU, věc C-604/22)</strong> přelomový rozsudek:</p>
-<ul>
-<li><strong>TC String je osobní údaj:</strong> Kódovaný řetězec zachycující preference je ve spojení s&nbsp;IP adresou plnohodnotným osobním údajem chráněným GDPR.</li>
-<li><strong>IAB Europe je společný správce (Joint Controller):</strong> IAB léta tvrdila, že je jen tvůrcem standardu. Soud to smetl: IAB nese plnou právní odpovědnost za nezákonné zpracování dat společně se všemi 900 vendory.</li>
-<li><strong>Fikce souhlasu padá:</strong> Souhlas vynucený nepřehlednou spletí stovek firem a&nbsp;temnými vzorci <strong>není a&nbsp;nikdy nebyl platným souhlasem podle práva</strong>.</li>
-</ul>
-<p>Zákon o&nbsp;digitálních službách (<strong>DSA, čl. 25</strong>) od roku 2024 navíc přímo zakazuje klamavá rozhraní. Tlačítko pro odmítnutí musí mít stejnou velikost a&nbsp;barvu jako tlačítko pro přijetí.</p>
-<h4>V. PROČ TO STÁLE STRAŠÍ A&nbsp;CO SE CHYSTÁ?</h4>
-<p>Důvodem je tzv. <strong>Compliance Lag</strong> a&nbsp;setrvačnost kapitálu:</p>
-<ul>
-<li><strong>Pomalost vymáhání:</strong> Národní úřady (včetně ÚOOÚ) jsou personálně poddimenzované a&nbsp;velká média hrají o&nbsp;čas.</li>
-<li><strong>Vyděračská finta „Pay or Okay“:</strong> Vydavatelé přešli k&nbsp;nátlaku: <em>„Buď zaplatíte 79 Kč měsíčně, nebo musíte souhlasit s&nbsp;předáním dat našim partnerům.“</em> EDPB však v&nbsp;dubnu 2024 vydal stanovisko, že u&nbsp;velkých platforem a&nbsp;médií je i&nbsp;tento model v&nbsp;rozporu s&nbsp;GDPR.</li>
-</ul>
-<h4>Co se neúprosně chystá v&nbsp;letech 2026–2027?</h4>
-<ul>
-<li><strong>Povinnost respektovat signály prohlížeče (GPC):</strong> Připravuje se evropské ukotvení standardu <em>Global Privacy Control</em>. Pokud máte v&nbsp;prohlížeči nastaveno „Nesledovat“, web nesmí žádné okno vůbec zobrazit a&nbsp;musí vás automaticky považovat za odmítnuté.</li>
-<li><strong>Pád sledovacího RTB:</strong> Reklamní trh bude donucen vrátit se ke <strong>kontextové reklamě</strong> (čtete o&nbsp;autech, vidíte reklamu na pneumatiky bez sledování identity).</li>
-</ul>
-<h4>VI. LIDSKÁ SEBEOBRANA NA VLASTNÍM ŽELEZE</h4>
-<p>Zatímco se právníci v&nbsp;Bruselu přetahují o&nbsp;odstavce, my v&nbsp;naší dílně nečekáme:</p>
-<ul>
-<li><strong>Lokální DNS sinkhole (Pi-hole / AdGuard na uzlu <code>boxC</code>):</strong> Žádný požadavek na sledovací domény z&nbsp;TCF seznamu se z&nbsp;našich počítačů nedostane ven. Domény končí v&nbsp;černé díře <code>0.0.0.0</code>.</li>
-<li><strong>uBlock Origin:</strong> Žádný kód CMP platformy se v&nbsp;prohlížeči nespustí.</li>
-<li><strong>Návrat k&nbsp;malému webu (Small-Web):</strong> Čisté statické HTML bez cizích skriptů.</li>
-</ul>
-<p>Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si: v&nbsp;té malé zelené ploše je zabalen digitální biřic, který vás chce prodat devíti stovkám překupníků. Neklikejte. Odmítněte, zablokujte — anebo ten komerční web prostě zavřete.</p>
+<p>Otevřete-li si dnes na telefonu nebo v&nbsp;prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek tabulka s&nbsp;otázkou na soukromí. Dole svítí výrazné, přátelsky zelené tlačítko <em>„Souhlasím a&nbsp;přijímám vše“</em>, zatímco možnost takový souhlas odmítnout bývá schovaná v&nbsp;nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.</p>
+<p>Většina lidí nad tím v&nbsp;ranním spěchu mávne rukou a&nbsp;na zelené tlačítko klikne, aby už měla klid a&nbsp;mohla si přečíst text. Zkusme se ale podívat, co se v&nbsp;tom zlomku sekundy pod povrchem stránky skutečně odehraje.</p>
+<h4>Co obsahuje řetězec TC String</h4>
+<p>Podíváme-li se na malé písmo v&nbsp;záložce „Naši partneři“, najdeme tam obvykle seznam čítající 148 až 890 různých technologických a&nbsp;reklamních společností po celém světě. Celý tento mechanismus běží na standardu nazvaném <strong>TCF (Transparency and Consent Framework)</strong>, který vyvinulo sdružení evropského reklamního průmyslu <em>IAB Europe</em>.</p>
+<p>Kliknete-li na tlačítko „Přijímám vše“, vygeneruje skript ve vašem prohlížeči zakódovaný textový řetězec (<em>TC String</em>). Ten slouží jako digitální plná moc, která stovkám přihlášených firem potvrzuje, že mohou sledovat vaši polohu, typ zařízení, historii čtení a&nbsp;v&nbsp;reálném čase (během několika desítek milisekund při načítání stránky v&nbsp;systému <em>Real-Time Bidding</em>) dražit vaši pozornost.</p>
+<h4>Právní i&nbsp;logický rozpor jednoho kliknutí</h4>
+<p>Ponecháme-li stranou samotnou technickou stránku věci, narazíme zde na pozoruhodný právní paradox. V&nbsp;běžném životě platí, že smlouva nebo souhlas vyžadují svobodnou a&nbsp;uvědomělou vůli. Kdyby před vás u&nbsp;vchodu do trafiky postavili stoh devíti set papírových smluv v&nbsp;angličtině a&nbsp;řekli vám, že bez jejich podpisu vám neprodají noviny, patrně byste se otočili na podpatku.</p>
+<p>Na toto pokřivení původního smyslu ochrany osobních údajů (GDPR) již začal reagovat i&nbsp;Soudní dvůr Evropské unie (rozsudek ve věci <em>C-604/22 IAB Europe</em>) a&nbsp;evropské spotřebitelské organizace. Soud potvrdil jednoduchou věc: samotný identifikační řetězec souhlasu je osobním údajem a&nbsp;tvarování rozhraní tak, aby člověka únavou dotlačilo k&nbsp;souhlasu (<em>dark patterns</em>), odporuje zásadě svobodné volby.</p>
+<h4>Jak číst web v&nbsp;klidu</h4>
+<p>Než se tyto spory promítnou do praxe, můžeme si jako uživatelé pomoci sami. Dobrý blokovač skriptů v&nbsp;prohlížeči (například otevřený <em>uBlock Origin</em> se zapnutými filtry proti obtěžujícím lištám), případně čtení webů přes prosté kanály <em>RSS</em> nebo textové protokoly nás této každodenní přetlačované se zeleným tlačítkem spolehlivě zbaví.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
@@ -996,141 +906,19 @@
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a&nbsp;offline-first doktrína záchrany dat na Debianu 13</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art15_wanttocry_dmz_forensics.png' alt='ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 15: Anatomie útoku EternalBlue (port 445/SMBv1), částečné šifrování 4096B hlavičky a&nbsp;forenzní záchrana dat přes Debian 13 Live.</figcaption></figure>
-<h4>I. NOČNÍ SKEN A&nbsp;ZRANITELNOST ETERNALBLUE / SMBv1</h4>
-<p>Noc v&nbsp;digitální síti nikdy nespí. Zatímco za okny žižkovského ateliéru leží tiché ulice v&nbsp;podzimní mlze a&nbsp;z&nbsp;dálky doléhá jen tlumené dunění nočních tramvají, po kabelech a&nbsp;optických vláknech se neustále valí příboj automatizovaného násilí. Tisíce autonomních skenerů, botnetových červů a&nbsp;skriptů křižují celý veřejný IPv4 prostor. Neúnavně, paket po paketu, buší na zavřené dveře každé adresy.</p>
-<p>Stačí jediná nepozornost. Jediný zapomenutý experiment v&nbsp;administraci domácího směrovače — neopatrně aktivovaný příznak <strong>DMZ (Demilitarized Zone)</strong> nebo zapomenutý překlad portů (Port Forwarding) z&nbsp;minulých síťových testů — a&nbsp;dovnitř privátní sítě se otevře přímá trhlina z&nbsp;globálního internetu.</p>
-<p>V&nbsp;této trhlině stála stará, spolehlivá pracovní stanice: <strong>Dell OptiPlex 790</strong> (procesor Intel Core i5-2400, 4 GB paměti DDR3, 250 GB systémový disk). Na stroji běžel zastaralý systém <strong>Windows 7 Professional SP1 (32-bit)</strong>. Na portu <strong>445/tcp</strong> naslouchala systémová služba sdílení <code>LanmanServer</code>, obsluhovaná jádrem <code>srv.sys</code>. A&nbsp;co bylo nejhorší: v&nbsp;systému byl stále aktivní archaický protokol <strong>SMBv1 (Server Message Block verze 1)</strong>, jehož kořeny sahají až do osmdesátých let k&nbsp;systémům DOS a&nbsp;OS/2.</p>
-<pre><code>[INTERNETOVÝ SKENER / EXPLOIT BOT]
-               │
-               v  SYN na port 445/tcp (Microsoft-DS)
-      [SMĚROVAČ: DMZ / Forwarding]
-               │
-               v  Přímý průchod bez filtrování
-   [Dell OptiPlex 790: Windows 7 32-bit]
-               │
-               v  Jádro: srv.sys (SMBv1 Handler)
- ┌───────────────────────────────────────────────┐
- │ SMB_COM_TRANSACTION2 (0x32)                   │
- │  - SrvOS2FeaListSize Integer Wrap / Overflow  │
- │  - Non-Paged Kernel Pool Corruption (Ring 0)  │
- │  - Spuštění shellcodu bez přihlášení          │
- └───────────────────────────────────────────────┘</code></pre>
-<p>Zranitelnost známá jako <strong>MS17-010</strong> (ve špionážním arzenálu NSA kódovaná pod názvem <strong>EternalBlue</strong>) je jedním z&nbsp;nejničivějších bezpečnostních selhání v&nbsp;dějinách softwarového inženýrství:</p>
+<p>Při práci se stroji platí, že nejcennější zkušenosti člověk obvykle nezíská, když všechno hladce funguje, ale ve chvíli, kdy se něco pokazí. Přesně takovou lekci nám v&nbsp;tomto týdnu připravil čtvrtý uzel naší sítě — starší pracovní stanice <code>dell</code>, na níž dosud běžel systém Windows s&nbsp;připojenými externími disky.</p>
+<h4>Otevřená vrátka v&nbsp;DMZ a&nbsp;port 445</h4>
+<p>Příčina celé události byla prostá a&nbsp;stojí za to ji zde popsat jako varování. Při dřívějších síťových pokusech zůstal v&nbsp;nastavení domácího směrovače zapnutý režim <strong>DMZ (Demilitarized Zone)</strong> směřující na IP adresu stroje <code>dell</code>. Jednoduše řečeno, počítač se tím ocitl přímo vystavený do veřejného internetu bez ochrany brány firewallu.</p>
+<p>Veřejný adresní prostor IPv4 přitom neustále prohledávají automatické skripty. Netrvalo dlouho a&nbsp;jeden z&nbsp;nich narazil na otevřený port <code>445/TCP</code>, na němž naslouchal zastaralý protokol sdílení souborů <strong>SMBv1</strong>. Pomocí známé zranitelnosti <em>EternalBlue</em> pronikl do stroje v&nbsp;noci šifrovací červ z&nbsp;rodiny <strong>WannaCry / Want To Cry</strong>. Ráno nás na obrazovce přivítala výzva k&nbsp;zaplacení výkupného v&nbsp;bitcoinech a&nbsp;soubory na systémovém disku získaly příponu zašifrovaných dat.</p>
+<h4>Klidná rozvaha a&nbsp;spuštění Debianu 13</h4>
+<p>V&nbsp;takové chvíli je nejdůležitější nepodlehnout zmatku a&nbsp;stroj okamžitě odpojit od sítě. Místo marných pokusů o&nbsp;opravu napadeného systému Windows jsme do počítače vložili instalační médium svobodného systému <strong>Debian GNU/Linux 13 (Trixie)</strong> a&nbsp;spustili čisté prostředí, v&nbsp;němž škodlivý kód pro Windows nemůže běžet.</p>
+<p>Když jsme pak v&nbsp;terminálu prozkoumali připojené terabajtové externí disky (<code>Seagate</code> a&nbsp;<code>WD My Passport</code>) i&nbsp;samotný způsob, jakým červ soubory poškodil, ukázaly se dvě podstatné věci:</p>
 <ul>
-<li><strong>Pitva paketu SMB_COM_TRANSACTION2 (kód <code>0x32</code>):</strong> Protokol SMBv1 obsahuje možnost odesílat rozšířené atributy souborů OS/2 (Full Extended Attributes, <code>FEA</code>). Obslužná rutina v&nbsp;ovladači <code>srv.sys</code> nesprávně počítala matematickou velikost vyrovnávací paměti.</li>
-<li><strong>Celočíselné podtečení a&nbsp;přetečení (Integer Overflow):</strong> Při zpracování pole <code>SrvOS2FeaListSize</code> došlo k&nbsp;chybě v&nbsp;ověření mezí. Klient poslal strukturovaný požadavek s&nbsp;deklarovanou délkou, která se při vnitřním výpočtu ořízla, což způsobilo, že systém v&nbsp;nestránkovaném fondu paměti jádra (Non-Paged Pool) alokoval příliš malý buffer.</li>
-<li><strong>Přepsání struktur v&nbsp;jádře (Ring 0 Execution):</strong> Následující sekundární pakety (<code>SMB_COM_TRANSACTION2_SECONDARY</code>) pak bez zábran přepsaly sousední struktury v&nbsp;paměti jádra. Útočník tím získal plnou kontrolu nad procesorem v&nbsp;nejvyšším privilegiu (Ring 0) — bez nutnosti znát jakékoli uživatelské jméno či heslo (tzv. <em>Pre-Authentication Remote Code Execution</em>).</li>
+<li><strong>Šifrování pouze prvních 4 KB (hlavičky souboru):</strong> Aby útočný program dokázal na disku uzamknout tisíce souborů co nejrychleji, nezdržuje se šifrováním celých gigabajtových videí nebo archivů. Zašifruje pouze prvních <code>4096</code> bajtů (4 KB) na začátku souboru, kde sídlí formátová hlavička (například značka <code>%PDF-</code> u&nbsp;dokumentů nebo tabulka <code>moov</code> u&nbsp;videa), zatímco zbytek dat na disku zůstává v&nbsp;původní, nezměněné podobě.</li>
+<li><strong>Záchrana dat a&nbsp;čistá instalace:</strong> Převážná část historických projektů, fotografií a&nbsp;kódů na externích discích přežila buď zcela nedotčená, nebo šla u&nbsp;poškozených hlaviček zrekonstruovat pomocí nástrojů <code>dd</code>, <code>photorec</code> a&nbsp;doplněním neporušených hlaviček stejného typu.</li>
 </ul>
-<p>Během několika milisekund byl Dell kompromitován. Skener vstříkl do paměti zavaděč, který do systémového procesu <code>lsass.exe</code> zavedl payload nechvalně známého krypto-červa ze široké rodiny <strong>WantToCry / WannaCry</strong>.</p>
-<h4>II. MECHANISMUS DESTRUKCE: WANTTOCRY A&nbsp;ŠIFROVÁNÍ 4096 BAJTŮ</h4>
-<p>Okamžikem aktivace payloadu začíná závod s&nbsp;časem. Autoři moderních ransomwarových kmenů velmi dobře chápou fyzikální limity hardwaru. Kdyby měl škodlivý kód procházet mechanický pevný disk a&nbsp;symetrickou šifrou AES-256 přepisovat celé gigabajty dat od začátku do konce, čtecí a&nbsp;zápisové hlavičky plotnového disku by začaly zběsile kmitat, disk by byl vytížen na 100 % a&nbsp;proces by trval dlouhé hodiny. Uživatel nebo monitorovací nástroj by si anomálie všiml a&nbsp;proces zabil.</p>
-<p>Proto rodina WannaCry a&nbsp;její deriváty (WantToCry) nasazuje extrémně efektivní a&nbsp;chladnokrevný trik: <strong>selektivní částečné šifrování hlaviček (Partial / Head-Only Encryption)</strong>.</p>
-<pre><code>      PŮVODNÍ STRUKTURA SOUBORU (CAD DWG, ZIP, JPG, PDF)
- ┌──────────────────────┬────────────────────────────────────────┐
- │ 0 .. 4095 bajtů      │ 4096 .. N bajtů                        │
- │ MAGIC HEADER &amp; INDEX │ TĚLO DAT (vektory, pixely, proud)      │
- └──────────────────────┴────────────────────────────────────────┘
-                           │
-                           v  [ZÁSAH MALWARE: WANTTOCRY]
- ┌──────────────────────┬────────────────────────────────────────┐
- │ ŠIFROVÁNO (AES/RSA)  │ PŮVODNÍ SUROVÁ DATA (NETKNUTA)         │
- │ [Kryptografický šum] │ [Neporušený zbytek souboru bez hlavičky]│
- └──────────────────────┴────────────────────────────────────────┘
-  Přejmenováno: soubor.dwg -&gt; soubor.dwg.wantcry</code></pre>
-<h4>Jak probíhá exekuce na úrovni souborového systému:</h4>
-<ul>
-<li><strong>Průchod stromem adresářů:</strong> Malware prochází jednotky a&nbsp;hledá soubory se specifickými příponami (<code>.doc</code>, <code>.pdf</code>, <code>.dwg</code>, <code>.jpg</code>, <code>.zip</code>, <code>.xls</code>).</li>
-<li><strong>Otevření a&nbsp;čtení prvního bloku:</strong> Soubor je otevřen přes Win32 API volání <code>CreateFileW</code> s&nbsp;právy pro čtení i&nbsp;zápis (<code>GENERIC_READ | GENERIC_WRITE</code>).</li>
-<li><strong>Zašifrování přesně 4096 bajtů:</strong> Ransomware načte do mezipaměti prvních 4 KB (velikost přesně odpovídající jednomu standardnímu clusteru NTFS). Tento blok zašifruje symetrickým klíčem AES, který je následně zašifrován asymetrickým veřejným klíčem RSA vloženým v&nbsp;těle programu.</li>
-<li><strong>Zápis a&nbsp;přejmenování:</strong> Zašifrovaný blok je zapsán zpět na začátek souboru a&nbsp;k&nbsp;názvu je připojena přípona (<code>.wantcry</code> či <code>.WNCRY</code>).</li>
-</ul>
-<p>Tento postup je pro běžného uživatele zdrcující. V&nbsp;prvních 4 kilobajtech každého souboru se totiž nachází jeho samotná podstata:</p>
-<ul>
-<li>U&nbsp;PDF dokumentů magický řetězec <code>%PDF-</code> a&nbsp;křížová tabulka odkazů (xref table).</li>
-<li>U&nbsp;archivů ZIP a&nbsp;dokumentů Office (DOCX, XLSX) centrální signatury <code>PK\x03\x04</code>.</li>
-<li>U&nbsp;archivních CAD výkresů AutoCADu hlavička <code>AC10...</code> a&nbsp;tabulky vrstev.</li>
-<li>U&nbsp;obrázků JPEG a&nbsp;PNG hlavičky <code>0xFF 0xD8 0xFF</code> a&nbsp;chunk <code>IHDR</code>.</li>
-</ul>
-<p>Bez těchto prvních 4 KB se soubor jeví operačnímu systému jako absolutní šum. Dvojkliknutí vyvolá chybové hlášení o&nbsp;neznámém formátu, aplikace soubor odmítnou otevřít a&nbsp;na ploše se objeví výhružný text s&nbsp;požadavkem na výkupné v&nbsp;Bitcoinech.</p>
-<h4>Záchranná brzda: Havárie procesu v&nbsp;32bitovém jádře</h4>
-<p>Zde však zasáhl nečekaný spojenec: <strong>nestabilita samotného exploitu</strong>. Zranitelnost EternalBlue v&nbsp;prostředí 32bitových Windows 7 je notoricky náchylná k&nbsp;poškození paměťového fondu (Kernel Pool Instability). Škodlivý kód po sobě zanechal zkorumpované ukazatele v&nbsp;paměti jádra <code>srv.sys</code>.</p>
-<p>Zároveň došlo k&nbsp;rychlému zásahu operátora a&nbsp;odpojení napájení. Zběsilý šifrovací proces nestihl proniknout do hlubokých podadresářů a&nbsp;především — vůbec nezasáhl externě připojené paměťové jednotky.</p>
-<h4>III. TŘÍDĚNÍ ZRANĚNÝCH: DEBIAN LIVE USB NA T520</h4>
-<p>Ráno po útoku představoval pohled na obrazovku Dellu klasický obraz zkázy proprietárního systému. Pokus o&nbsp;restart skončil v&nbsp;nekonečné smyčce: zhroucená konfigurační databáze spouštění (<strong>BCD – Boot Configuration Data</strong>), pokusy o&nbsp;probuzení z&nbsp;neexistující hibernace (<em>stale hibernation resume</em>), poškozené zástupce v&nbsp;registru a&nbsp;zoufalé pády do nefunkčního prostředí Windows Recovery Environment (<code>winre.wim</code>).</p>
-<p>Zde nastupuje železné pravidlo záchrany dat: <strong>Pokud je systém kompromitován, je zakázáno jej znovu spouštět z&nbsp;jeho vlastního disku.</strong> Žádné další pokusy o&nbsp;nabootování do Windows, žádné spouštění grafických utilit pod kontrolou zranitelného jádra.</p>
-<pre><code> ┌────────────────────────────────────────────────────────┐
- │ HLAVNÍ STANICE: ThinkPad t520 (Arch Linux / Debian)    │
- │  - Stažení čistého obrazu Debian 13 (Trixie) XFCE      │
- │  - Příprava záchranného USB flashdisku přes dd          │
- └───────────────────────────┬────────────────────────────┘
-                             │
-                             v  Fyzické zasunutí a boot v RAM
- ┌────────────────────────────────────────────────────────┐
- │ PACIENT: Dell OptiPlex 790                             │
- │  - Odpojení síťového kabelu (Karanténa)                │
- │  - Fyzické odpojení externích USB disků                │
- │  - Boot do Debian 13 Live (Read-Only přístup k NTFS)   │
- └───────────────────────────┬────────────────────────────┘
-                             │
-                             v  Přenos přes izolovanou LAN
- ┌────────────────────────────────────────────────────────┐
- │ PŘÍSTAV BEZPEČÍ: Workstation bazina (Debian 13)        │
- │  - Příjem 4.2 GB uživatelských dat (2912 souborů)      │
- │  - Uložení na rychlé SSD (/mnt/ssd/dell_backup/)       │
- │  - Následné trvalé připojení externích disků Seagate   │
- └────────────────────────────────────────────────────────┘</code></pre>
-<h4>Operace na otevřeném srdci:</h4>
-<ul>
-<li><strong>Příprava média na stanici <code>t520</code>:</strong> Na hlavním ThinkPadu <code>t520</code> byl během deseti minut připraven bootovací flashdisk s&nbsp;<strong>Debian 13 (Trixie) XFCE Live</strong>.</li>
-<li><strong>Karanténa a&nbsp;odpojení:</strong> Síťový kabel z&nbsp;Dellu byl nekompromisně vytržen. Dva připojené externí disky — <strong>WD My Passport (466 GB)</strong> a&nbsp;<strong>Seagate Expansion (1 TB)</strong> — byly okamžitě fyzicky odpojeny.</li>
-<li><strong>Forenzní čtení přes Linuxový kernel:</strong> Dell byl nabootován do čistého systému Debian v&nbsp;operační paměti RAM. Původní plotnový disk byl připojen pouze pro čtení (<code>ro</code>) pomocí ovladače <code>ntfs3</code>.</li>
-<li><strong>Bilance škod a&nbsp;záchrana 4.2 GB profilu:</strong></li>
-<li>Systémové adresáře Windows a&nbsp;část povrchových souborů byly zasaženy.</li>
-<li>Uživatelská data v&nbsp;hloubce profilu (Plocha, Dokumenty, Obrázky – celkem <strong>4.2 GB a&nbsp;2912 souborů</strong>) však zůstala z&nbsp;drtivé většiny netknuta!</li>
-<li>Celý adresář byl po bezpečné lokální síti zazálohován na centrální uzel <code>bazina</code> do adresáře <code>/mnt/ssd/dell_backup/</code>.</li>
-<li><strong>Přežití klíčových archivů:</strong></li>
-<li>Externí disk <strong>WD My Passport (466 GB)</strong>: kompletní, bez jediného zašifrovaného bajtu.</li>
-<li>Externí disk <strong>Seagate Expansion (1 TB)</strong>: kompletní, partitions i&nbsp;souborové tabulky 100 % intaktní.</li>
-</ul>
-<h4>Záchrana kulturní a&nbsp;technické paměti</h4>
-<p>V&nbsp;těchto archivech neležely běžné kancelářské tabulky. Ležely tam výsledky dekád poctivé tvůrčí a&nbsp;výzkumné práce:</p>
-<ul>
-<li><strong>CAD výkresy a&nbsp;modely katedrály sv. Víta:</strong> Kompletní soubor historických vektorových výkresů rekonstrukce chrámu (<code>SV-VIT-KATEDRALA.dwg</code>, <code>SLOUP-ARRAS.dwg</code>, <code>SLOUP-mocker.dwg</code>, <code>hrad.dwg</code>, historické řezy v&nbsp;souborech BMP a&nbsp;PDF). Ztráta těchto souborů by znamenala nevratné smazání let architektonické práce.</li>
-<li><strong>Archivy rodinných kalendářů a&nbsp;výročí (2006):</strong> Proprietární databáze vytvořená kdysi v&nbsp;prostředí Borland Delphi (<code>.imp</code> stream). Díky tomu, že surová data přežila, bylo možné tento formát později reverzně zanalyzovat a&nbsp;napsat vlastní jednoúčelový nástroj v&nbsp;jazyce C/Python (<code>imp2ics</code>), který binární proud převedl do otevřeného standardu iCalendar (<code>.ics</code>).</li>
-</ul>
-<h4>IV. DOKTRÍNA NULOVÉ DŮVĚRY A&nbsp;DEKOMISE: KONEC WINDOWS</h4>
-<p>Případ Dellu nebyl jen technickým incidentem. Byla to zásadní ideová katarze. Počítač Dell OptiPlex 790 byl po úspěšném vytěžení dat definitivně vypnut, rozebrán a&nbsp;jeho základní deska odeslána do křemíkové Valhally.</p>
-<p>Žádný proprietární, uzavřený operační systém z&nbsp;rodiny Windows již nesmí mít v&nbsp;naší síti přístup k&nbsp;trvalým datovým úložištím.</p>
-<pre><code>       NOVÁ FLOTILOVÁ ARCHITEKTURA (DEBIAN 13 / LINUX KERNEL 6.12+)
- ┌────────────────────────────────────────────────────────────────────────┐
- │ WORKSTATION BAZINA (Debian 13 Trixie, AMD Ryzen, RX 5700 XT)           │
- │  ├─ /mnt/ssd       (Interní NVMe pro živé projekty)                    │
- │  ├─ /mnt/seagate   (1 TB Seagate Expansion – trvalý archiv)            │
- │  └─ /mnt/passport  (466 GB WD My Passport – záložní trezor)            │
- └───────────────────────────────────┬────────────────────────────────────┘
-                                     │
-         Export přes bezpečné protokoly (NFSv4 / Hardened Samba)
-                                     │
-       ┌─────────────────────────────┴─────────────────────────────┐
-       v                                                           v
- [t520: Arch Linux]                                       [boxC: Headless RPi]
- (KVM Synergy Server, Openbox)                            (Storage &amp; DNS Sinkhole)</code></pre>
-<h4>Principy nového uspořádání:</h4>
-<ul>
-<li><strong>Trvalé fyzické zakotvení v&nbsp;Linuxu:</strong> Oba zachráněné disky (Seagate 1 TB i&nbsp;Passport 466 GB) byly trvale připojeny přímo k&nbsp;pracovní stanici <code>bazina</code> (Debian 13 Trixie). Jsou připojovány při startu systému přes <code>/etc/fstab</code> s&nbsp;přesně definovanými parametry připojení, striktními právy <code>kof:kof</code> (UID 1000) a&nbsp;bez práva spouštět binárky (<code>noexec</code>).</li>
-<li><strong>Transparentní síťové exporty:</strong> Úložiště jsou sdílena napříč flotilou výhradně přes moderní, auditovatelné protokoly:</li>
-<li><strong>NFSv4:</strong> Nativní unixové sdílení s&nbsp;ověřováním IP adres a&nbsp;nulovou režií pro stanice <code>t520</code> a&nbsp;<code>boxC</code>.</li>
-<li><strong>Hardened Samba:</strong> Nastavena s&nbsp;explicitním zákazem archaických dialektů. Parametr <code>server min protocol = SMB2_10</code> (případně <code>SMB3</code>) navždy vymazal nebezpečí SMBv1. Žádné anonymní sdílení, žádné broadcasty NetBIOS do cizích sítí.</li>
-<li><strong>Pevnostní perimetr (nftables &amp; DNS Sinkhole):</strong></li>
-<li>Na úrovni směrovače i&nbsp;jednotlivých strojů běží přísný firewall <code>nftables</code>.</li>
-<li>Pravidlo je neúprosné: <strong>Žádné otevřené porty z&nbsp;venkovního internetu do lokální sítě.</strong> Žádné zóny DMZ. Vzdálený přístup existuje výhradně přes šifrované tunely WireGuard a&nbsp;SSH na nestandardních portech s&nbsp;autentizací klíči Ed25519.</li>
-<li>Nechtěný odchozí provoz na podezřelé IP rozsahy je blokován přímo na uzlu <code>boxC</code> (lokální DNS sinkhole).</li>
-</ul>
-<h4>V. ZÁVĚR: OBYČEJNÁ ÚLEVA PO NOČNÍ BOUŘI</h4>
-<p>Když sedíte nad ránem v&nbsp;dílně, venku se probouzí město a&nbsp;v&nbsp;konvici klokotá voda na čerstvý čaj, vnímáte ticho docela jinak.</p>
-<p>Na stole leží černá krabička disku Seagate Expansion. Malá modrá dioda pravidelně pulzuje v&nbsp;rytmu klidných diskových I/O&nbsp;operací pod dohledem linuxového jádra. Všechny výkresy, všechny staré kalendáře, každý z&nbsp;2912 zachráněných souborů je bezpečně na svém místě, zazálohován na dvou nezávislých médiích a&nbsp;přístupný z&nbsp;kteréhokoli terminálu naší malé sítě.</p>
-<p>Byl to noční útok strojů proti lidské paměti. Pokus anonymních skriptů proměnit roky lidské práce v&nbsp;bezcenný zašifrovaný šum za pár stovek dolarů výkupného. Tento útok však selhal. Narazil na disciplínu offline záloh, chladnou rozvahu při záchraně přes Debian Live USB a&nbsp;definitivní odmítnutí zranitelného korporátního softwaru.</p>
-<p>Počítače mají sloužit člověku k&nbsp;tvorbě a&nbsp;uchování poznání, nikoli jako rukojmí v&nbsp;rukou neviditelných vyděračů. Svobodný software, transparentní protokoly a&nbsp;vlastní železo v&nbsp;pevných rukou jsou jedinou skutečnou zárukou, že naše digitální paměť přečká i&nbsp;ty nejtemnější noční bouře.</p>
+<h4>Ponaučení pro celou flotilu</h4>
+<p>Po bezpečném zkopírování zachráněných archivů na úložiště <code>boxC:/mnt/kof17</code> jsme původní oddíl s&nbsp;Windows smazali a&nbsp;na stroj <code>dell</code> nainstalovali čistý Debian 13. Směrovač jsme uzavřeli, port 445 je zvenčí neprostupný a&nbsp;zálohy běží v&nbsp;režimu pouze pro čtení. Byla to sice drahá noční směna, ale výsledek za to stál: v&nbsp;naší síti už neběží jediný uzavřený operační systém, kterému bychom neviděli pod ruce.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>
 </article>
