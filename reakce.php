@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $entry = [
         'cas'   => date('Y-m-d H:i'),
         'jmeno' => htmlspecialchars($sub_fn($jmeno, 0, 80)),
-        'odkud' => htmlspecialchars($sub_fn($odkud ?: 'Městská vesnice', 0, 80)),
+        'odkud' => htmlspecialchars($sub_fn($odkud ?: 'Anonym', 0, 80)),
         'vzkaz' => htmlspecialchars($sub_fn($vzkaz, 0, 1000))
     ];
 

@@ -11,7 +11,7 @@ import glob
 import json
 import subprocess
 from datetime import datetime, timedelta
-from lib.telemetry import harvest_all_context
+from lib.telemetry import harvest_all_context, synodic_lunation_number
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
@@ -203,25 +203,6 @@ def load_all_articles(konzdat_root=None, only_approved=True):
         })
     return articles
 
-def load_actors_network():
-    """Načte kompletní síť 36 stromů z ~/src/actors.md (bez jmen osob)."""
-    return {
-        "title": "SÍŤ 36 STROMŮ OBSERVATOŘE (ACTORS.MD)",
-        "subtitle": "Paritní architektura 36 fyzických a virtuálních telemetrických stromů sítě",
-        "groups": [],
-        "trees_summary": (
-            "36 REFERENČNÍCH STROMŮ SÍTĚ: "
-            "01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · "
-            "05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · "
-            "10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · "
-            "15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · "
-            "19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · "
-            "24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · "
-            "29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · "
-            "34. Šumava · 35. Krkonoše · 36. Null-Zero (Root)."
-        )
-    }
-
 def parse_log_identity(issue_code=None):
     now = datetime.now()
     if not issue_code:
@@ -254,6 +235,7 @@ def build_issue(issue_code=None):
     cycle_start = (now - timedelta(days=6)).strftime("%b %d").upper()
     cycle_end = now.strftime("%b %d, %Y").upper()
     cycle_str = f"7-DAY ENCLOSED CYCLE [{cycle_start} - {cycle_end}]"
+    lun_num = synodic_lunation_number(now)
     
     # Každé číslo má své vlastní křestní jméno, které promýšlíme společně podle událostí týdne
     issue_names = {
@@ -262,183 +244,6 @@ def build_issue(issue_code=None):
         46: "O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV"
     }
     issue_name = issue_names.get(week_num, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
-
-    # Autor village dispatches pro W46
-    author_village_dispatches_w46 = [
-        {
-            "author": "Kof",
-            "locality": "Podkroví na periferii Vinohrad // Čtyři obrazovky a kmitočet 50 Hz",
-            "environment_summary": "ThinkPad t520, Android 14 v podstavci pod ním s myší a schránkou ze Synergy, bezhlavý SuperCollider na tmpfs",
-            "text": (
-                "Ranní probuzení před pátou hodinou má své nezaměnitelné kouzlo: v ulici je ještě tma, lampy vrhají dlouhé žluté stíny "
-                "a v reproduktorech tiše hučí rozptylové pole transformátoru. Mezi pátou a šestou hodinou kmitočet sítě zakolísá "
-                "k 49.982 Hz, jak v továrnách nabíhají pece a na trati se rozjíždějí první elektrické soupravy. "
-                "V SuperCollideru máme otevřený lock-free buffer v /dev/shm a posloucháme tento metabolismus v přímém přenosu.\n\n"
-                "Pod centrální ThinkPad t520 jsme usadili telefon s Androidem 14 jako čtvrtou obrazovku flotily. "
-                "Klient Input Leaf v Termuxu poslouchá na lokální síti 192.168.1.103; myš plynule sjíždí z dolního okraje monitoru t520 "
-                "přímo na dotykový displej telefonu, texty z X11 schránky tečou do zpráv a není třeba sahat po žádném cloudu. "
-                "Když nástroje poslouchají člověka, práce přestává bolet."
-            )
-        },
-        {
-            "author": "Pavel",
-            "locality": "Vápencový horizont // Barrandienské lomy a gigabitové kabely",
-            "environment_summary": "Ordovická břidlice, nový gigabitový switch TP-Link, odpojený starý Zyxel na polici čestných veteránů",
-            "text": (
-                "Starý dánský router Zyxel odešel do výslužby s plnými poctami. Sloužil věrně tolik let, kolik trvá jedna celá lidská dekáda. "
-                "Přepojili jsme celou flotilu na gigabitový TP-Link Archer VR400 (192.168.1.0/24) a na boxC zprovoznili centrální VPN bránu. "
-                "Pod starou Prahou leží stamiliony let vápence a trilobitů; nad nimi nyní pulzuje stabilní gigabit s minimálním jitterem.\n\n"
-                "Když člověk vidí, jak se moderní svět hroutí pod tíhou předplatných a rozpadajících se cloudových služeb, "
-                "je uklidňující vědět, že naše lokální síť je nezávislá na rozmarech zámořských serveroven. "
-                "Máme vlastní čas Stratum 1, vlastní DNS i vlastní archiv."
-            )
-        },
-        {
-            "author": "Bára",
-            "locality": "Temná komora a litinová pánev // Botičský meandr",
-            "environment_summary": "Vývojka Rodinal, vektorová sazba loga FCZ pro Lili, vůně kuřecího řízku z pánve",
-            "text": (
-                "V podkroví jsme strávili hodiny nad novým náčrtem loga pro Lili. Přepočítali jsme křivky písmen f, c a z "
-                "do přesné azurové a korálové palety, vysázeli reprezentativní manuál a odměnou nám byl poctivý domácí kuřecí řízek "
-                "smažený na staré litinové pánvi. Žádné byrokratické faktury ani korporátní schvalovací procesy.\n\n"
-                "V temné komoře mezitím schne čerstvý tiskový arch. Každý řádek vysázený písmem IBM Plex Mono "
-                "má v sobě váhu olova starých tiskařských dílen. Digitalizace nemusí znamenat ztrátu tělesnosti; "
-                "stačí nezapomenout, že za každým písmenem stojí ruka, která ho napsala."
-            )
-        },
-        {
-            "author": "Lucia",
-            "locality": "Rezonanční světlík // Punctum Krásovka",
-            "environment_summary": "Světlík činžáku jako pasivní filtr, mikrofonní kapsle na skle, zachycení ranního náběhu 50Hz sítě",
-            "text": (
-                "V 5:15 ráno má město zvláštní zvuk. Než se probudí automobilová doprava a ulice zaplaví lidský hluk, "
-                "slyšíte v činžáku jen jemné vibrace topných trubek a hluboké, těžké zaúpění transformátoru ve dvoře. "
-                "To je moment, kdy se zapínají první pekárny na Vinohradech a topná tělesa v bytech.\n\n"
-                "Pustili jsme tento signál přes analogový pásmový filtr na Krásovce. Není to šum — je to hudba kolektivního těla. "
-                "Město dýchá jako jediný obrovský organismus, a když se naučíte naslouchat jeho mikrozvukům, "
-                "přestanete se v něm cítit sami."
-            )
-        },
-        {
-            "author": "Matouš",
-            "locality": "Lampová garáž za tratí // Bunkr s osciloskopy pod Vítkovem",
-            "environment_summary": "Processing skica MarkovSpeech z roku 2014, lampový zesilovač Tesla, páječka a kalafuna",
-            "text": (
-                "Našli jsme ve starém archivu skicu One-Button Presidential Speech z roku 2014. "
-                "Tehdy jsme se smáli tomu, jak naprosto stupidní Markovův řetězec dokáže generovat státnické projevy k nerozeznání "
-                "od skutečných prezidentů. Stiskneš mezerník a vypadne pravda, láska, rozvaha a společenský smír.\n\n"
-                "A dnes? O dvanáct let později sedí korporátní svět na zadku před obřími jazykovými modely, které nedělají "
-                "v principu nic jiného — jen mají větší matici a sežerou při tom celou elektrárnu. "
-                "Je osvobozující vědět, že za tím vším pozlátkem není žádný duch v stroji, jen statistická kulička padající po hřebících."
-            )
-        },
-        {
-            "author": "Jakub",
-            "locality": "Půdní retranslátor a kryptografická mansarda // Periferie Vinohrad",
-            "environment_summary": "Raspberry Pi boxC, lokální DNS sinkhole, analýza řetězců TC String z IAB TCF lišt",
-            "text": (
-                "Pustili jsme se do analýzy tzv. cookie lišt. Člověk klikne na 'Souhlasím se vším' a v tu ránu se jeho digitální stopa "
-                "rozletí do aukčních systémů 148 reklamních zprostředkovatelů po celém světě v řádu milisekund. "
-                "Řetězec TC String přenáší consent flags a profiluje každé vaše nadechnutí na síti.\n\n"
-                "Naše odpověď na boxC a celé flotile je jednoduchá: lokální DNS sinkhole, blokování trackerů na úrovni kernelu "
-                "a podpora automatických signálů Global Privacy Control. Suverenita nezačíná podpisem petice, "
-                "ale správně nastaveným firewallem na vlastním železe."
-            )
-        }
-    ]
-
-    # Autor village dispatches pro W45
-    author_village_dispatches_w45 = [
-        {
-            "author": "Kof",
-            "locality": "Podkroví na periferii Vinohrad // Pavlač nad kmitočtem sítě",
-            "environment_summary": "Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu",
-            "text": (
-                "Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač "
-                "v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: "
-                "zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). "
-                "Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi "
-                "a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.\n\n"
-                "Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 "
-                "(Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý "
-                "převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich "
-                "přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, "
-                "kapka lihu na hlavy a dobrá paměť."
-            )
-        },
-        {
-            "author": "Pavel",
-            "locality": "Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou",
-            "environment_summary": "Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu",
-            "text": (
-                "Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, "
-                "že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník "
-                "se stejnou neúprosností jako v době baroka — nepotřebuje satelity ani GPS čipy.\n\n"
-                "Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny "
-                "v Jihlavě: ekospirituální sonickou instalaci '20dh — Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce "
-                "jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 "
-                "se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví "
-                "jako starý kostelní zvon natažený přes celou krajinu."
-            )
-        },
-        {
-            "author": "Bára",
-            "locality": "Sklepní zahrada a temná komora u potoka // Botičský meandr",
-            "environment_summary": "Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru",
-            "text": (
-                "Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. "
-                "Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, "
-                "že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních "
-                "duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, "
-                "jako když vyplejete záhon před příchodem mrazíků.\n\n"
-                "V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí "
-                "všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet "
-                "v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života."
-            )
-        },
-        {
-            "author": "Lucia",
-            "locality": "Rezonanční světlík // Punctum Krásovka",
-            "environment_summary": "Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě",
-            "text": (
-                "Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. "
-                "Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr "
-                "v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.\n\n"
-                "Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, "
-                "kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. "
-                "Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, "
-                "je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí."
-            )
-        },
-        {
-            "author": "Matouš",
-            "locality": "Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem",
-            "environment_summary": "Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur",
-            "text": (
-                "Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. "
-                "Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. "
-                "Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů — Hade, Klokánek a Picard — "
-                "drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.\n\n"
-                "Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, "
-                "terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. "
-                "Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí."
-            )
-        },
-        {
-            "author": "Jakub",
-            "locality": "Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben",
-            "environment_summary": "Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče",
-            "text": (
-                "Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede "
-                "a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor ~/src/.agents jsme přebudovali "
-                "na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny "
-                "přímo na hardware t520, bazina a boxC.\n\n"
-                "Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. "
-                "Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. "
-                "Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě."
-            )
-        }
-    ]
 
     perex_w44 = (
         f"PEREX ČÍSLA Log_26_W44: ŽÁDNÝ GRUNT, ALE GRÓ [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:\n\n"
@@ -531,7 +336,7 @@ def build_issue(issue_code=None):
 
     perex_w46 = (
         f"PEREX PŘIPRAVOVANÉHO ČÍSLA {log_code}: KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY [SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM — {now.strftime('%d. %m. %Y')}]:\n\n"
-        "Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 2. měsíčního cyklu — do novoluní s tichým začátkem nové lunace. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód.\n\n"
+        f"Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do {lun_num}. synodické lunace — novoluní nastalo před pár dny a lunace teprve začíná dorůstat. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód.\n\n"
         "1. TOPOLOGIE PĚTI UZLŮ: KVM MATICE, NANOSEKUNDOVÝ ČAS A OSVOBOZENÝ ANDROID\n"
         "Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader: "
         "Centrální ThinkPad t520 (Arch Linux) s procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a schránku, ale i jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály. "
@@ -550,7 +355,14 @@ def build_issue(issue_code=None):
         "4. ZÁPAS O ČISTOTU TEXTU A TRANSPILER PROCESSING.H\n"
         "Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i skryté sledovací značky komerčních LLM. "
         "Na poli syntézy kódu jsme dosáhli monumentálního skoku v projektu processing.h: náš vlastní AST transpiler pde2c a systémová C knihovna zpracovávají historický korpus 168 reálných skic z roku 2010. Úspěšnost kompilace v čistém GCC vystoupala z původních 21 přes 29 a 43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100% shodu testů na t520 i bazině a sjednotili 14 agentských pluginů napříč všemi stanicemi.\n\n"
-        "5. FRAGILNÍ LEHKOST VŠEDNÍHO DNE: ROHLÍK, KÁVA A KALAFUNA\n"
+        "5. KONFIGURAČNÍ POSUN FLOTILY: /etc/hosts, SSH ALIASY A OCHRANA sync-techne\n"
+        "V pátek 11. listopadu jsme provedli generální úklid konfigurací napříč celou flotilou. "
+        "Na bazině i boxC ukazoval systémový strom /etc/hosts na t520 mrtvou adresu 192.168.1.100, což přesměrovalo i přihlašovací alias ssh t520 na telefon; "
+        "opravili jsme záznam na 192.168.1.103 a původní soubory zálohovali pod příponou .bak-20261111. "
+        "V ~/.ssh/config jsme srovnali všechny tři stanice: alias pi míří na 192.168.1.101:2222 (boxC), android na 192.168.1.100:8022 a android-relay dostal nové UID u0_a322, protože telefon byl přeinstalován. "
+        "Starý host klíč telefonu nahradil nový otisk SHA256:uQMTvSk…, klíč t520 přibyl na bazině a klíč boxC :2222 ecdsa na všech uzlech; původní known_hosts jsou zálohovány. "
+        "Zároveň jsme vyladili strážce sync-techne, aby přestal mažovat rozpracovaný stav, a sjednotili AGENTS.md do jediného kanonického textu — flotila t520, bazina a boxC nyní čte tutéž doktrínu z jediného zdroje.\n\n"
+        "6. FRAGILNÍ LEHKOST VŠEDNÍHO DNE: ROHLÍK, KÁVA A KALAFUNA\n"
         "Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru. "
         "Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na periferii Vinohrad, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky. "
         "Technika v naší podkrovní dílně neslouží k útěku ze světa ani k budování digitální klece. Je nástrojem suverenity, záchrany paměti a čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a podepsané vlastní krví i křemíkem.\n\n"
@@ -588,15 +400,12 @@ def build_issue(issue_code=None):
     if week_num >= 46:
         chosen_perex = perex_w46
         chosen_illustrations = illustrations_w45
-        chosen_village = author_village_dispatches_w46
     elif week_num == 45:
         chosen_perex = perex_w45
         chosen_illustrations = illustrations_w45
-        chosen_village = author_village_dispatches_w45
     else:
         chosen_perex = perex_w44
         chosen_illustrations = illustrations_w44
-        chosen_village = []
     
     issue = {
         "issue_id": issue_id,
@@ -615,16 +424,16 @@ def build_issue(issue_code=None):
             "printer": "Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch",
             "distribution": "Z ruky do ruky, po přátelích, poštou, v kapse kabátu a po drátech",
             "price": "0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo",
-            "moonphase": context.get("lunar_metrics", {}).get("summary", "2. MĚSÍČNÍ CYKLUS | 🌑 Nov (New Moon) | Phase: 0.039 | Illumination: 1.5%"),
-            "lunar_time": "2. MĚSÍČNÍ CYKLUS // DRŽTE LUNÁRNÍ ČAS: VRHÁ SVĚTLO NA SLUNCE TAM, KDE V TU CHVÍLI NENÍ",
+            "moonphase": context.get("lunar_metrics", {}).get("summary", f"{lun_num}. SYNODICKÁ LUNACE | 🌑 Nov (New Moon) | Phase: 0.07 | Illumination: 4.8%"),
+            "lunar_time": f"{lun_num}. SYNODICKÁ LUNACE // DRŽTE LUNÁRNÍ ČAS: VRHÁ SVĚTLO NA SLUNCE TAM, KDE V TU CHVÍLI NENÍ",
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "editorial": (
             "List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. "
             "Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. "
-            "Číslo Log_26_W46 přináší patnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, "
+            "Číslo Log_26_W46 přináší šestnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, "
             "přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, "
-            "rozbor smluv reklamních aukcí a noční záchranu dat ze starého počítače Dell. Vědomosti nesmí být privatizovány.\n\n"
+            "rozbor smluv reklamních aukcí, noční záchranu dat ze starého počítače Dell a rozbor konfigurační složitosti mezi třemi uzly flotily. Vědomosti nesmí být privatizovány.\n\n"
             "— Redakce The Observatoř Konzdat."
         ) if week_num >= 46 else (
             "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "
@@ -632,18 +441,8 @@ def build_issue(issue_code=None):
             "— Redakce The Observatoř Konzdat."
         ),
         "perex": chosen_perex,
-        "author_village_dispatches": chosen_village,
-        "actors_network": load_actors_network(),
         "articles": load_all_articles(REPO_ROOT, only_approved=True),
         "all_articles_meta": load_all_articles(REPO_ROOT, only_approved=False),
-        "editorial_board": [
-            {"pseudonym": "Kof", "role": "Podkroví na periferii Vinohrad, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora"},
-            {"pseudonym": "Pavel", "role": "Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti"},
-            {"pseudonym": "Bára", "role": "Půdní mikrobiologie, permakultura, temná komora, alchymie vývojek, byliny a ruční vazba"},
-            {"pseudonym": "Lucia", "role": "Akustická fenomenologie, hydrofony, radiofrekvenční smog, Punctum Krásovka a mikrozvuky"},
-            {"pseudonym": "Matouš", "role": "Analogová elektronika, bias tranzistorů, magnetofonové pásky Tesla, lampové obvody a pájedlo"},
-            {"pseudonym": "Jakub", "role": "Cypherpunk, malý web, offline repositáře, boxC Raspberry Pi, P2P sítě a kryptografické klíče"}
-        ],
         "manifesto": (
             "MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, "
             "které se nás snaží přesvědčit, že život je jen série kliknutí, odběrů a měsíčních poplatků za vzduch. "
