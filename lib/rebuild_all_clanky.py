@@ -208,12 +208,16 @@ def latex_body_to_markdown(tex_body):
     for hmacro in ["subsubsection*", "subsubsection", "subsection*", "subsection", "section*", "section"]:
         s = replace_latex_macro(s, hmacro, "\n### ", "\n")
 
+    # Convert horizontal rules (\rule{...}{...}) to ***
+    s = re.sub(r"(?:\\noindent\s*)?\\rule\{[^}]*\}\{[^}]*\}", "\n\n***\n\n", s)
+
     # Convert inline formatting macros repeatedly (for nesting)
     for _ in range(3):
         s = replace_latex_macro(s, "textbf", "**", "**")
         s = replace_latex_macro(s, "emph", "*", "*")
         s = replace_latex_macro(s, "textit", "*", "*")
         s = replace_latex_macro(s, "texttt", "`", "`")
+        s = replace_latex_macro(s, "textsuperscript", "", "")
 
     # Handle lists (itemize / enumerate, including nested) and remaining center environments
     s = re.sub(r"\\begin\{(itemize|enumerate|center)\}(\[.*?\])?", "", s)
@@ -371,6 +375,8 @@ def inline_md_to_html(text):
     t = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
     # Links [label](url)
     t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" style="color:#111; text-decoration:underline;">\1</a>', t)
+    # Footnote markers [1], [2] in running text (not inside <strong>[1]</strong>)
+    t = re.sub(r"(?<!<strong>)\[(\d{1,2})\](?!</strong>|\()", r'<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[\1]</sup>', t)
     # Czech non-breaking spaces after single-letter prepositions
     t = re.sub(r"\b([KkSsVvZzOoUuAaIi])\s+", r"\1&nbsp;", t)
     return t
@@ -462,6 +468,14 @@ def markdown_to_html(md_text):
             i += 1
             continue
 
+        if stripped == "***":
+            flush_para()
+            flush_lists()
+            flush_quote()
+            html_out.append('<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">')
+            i += 1
+            continue
+
         if not stripped or stripped == "---":
             flush_para()
             flush_lists()
@@ -535,6 +549,7 @@ def markdown_to_html(md_text):
 def markdown_to_txt(md_text):
     """Converts Markdown body into clean 78-column ASCII text without any MD or LaTeX syntax."""
     s = md_text
+    s = re.sub(r"^\*\*\*\s*$", "-" * 76, s, flags=re.MULTILINE)
     s = re.sub(r"\$\$\s*(.*?)\s*\$\$", lambda m: "\n    [ " + latex_math_to_plain(m.group(1)) + " ]\n", s, flags=re.DOTALL)
     s = re.sub(r"```[a-zA-Z]*\n(.*?)\n```", lambda m: "\n" + m.group(1) + "\n", s, flags=re.DOTALL)
     s = re.sub(r"^#{2,4}\s+(.*)", lambda m: "\n--- " + m.group(1).upper() + " ---", s, flags=re.MULTILINE)

@@ -1,0 +1,50 @@
+Při práci se stroji platí stará zkušenost, že nejcennější poznatky člověk obvykle nezíská tehdy, když všechno na stole hladce vrní, ale ve chvíli, kdy se něco vážně pokazí. Přesně takovou nečekanou noční zkoušku nám připravil čtvrtý uzel naší sítě — starší stolní počítač \textbf{Dell OptiPlex 790} (procesor Intel Core i5-2400, 4~GB paměti DDR3), na němž dosud z~historických důvodů běžel 32bitový systém Windows~7 Professional s~připojenými externími disky.
+
+\textbf{1. Otevřená vrátka v DMZ a zapomenutý port 445/TCP (SMBv1)}
+Příčina celé události byla prostá a~zapisujeme ji sem bez příkras jako inženýrské varování. Při dřívějších síťových pokusech na starém směrovači zůstal v~konfigurační tabulce nepozorovaně zapnutý režim \textbf{DMZ (\emph{Demilitarized Zone})} směřující přímo na vnitřní IP adresu počítače \texttt{dell}. Jednoduše řečeno, router přestal pro tento stroj filtrovat příchozí pakety a~vystavil všechny jeho síťové porty přímo do veřejného internetu IPv4.
+
+Veřejný adresní prostor internetu přitom nemá jedinou vteřinu klidu; nepřetržitě jej křižují automatické skenery a~botnetoví červi. Netrvalo dlouho a~jeden z~nich v~noci narazil na otevřený port \texttt{445/TCP} (\texttt{Microsoft-DS}), na němž v~jádře systému Windows naslouchal ovladač \texttt{srv.sys} se zapnutým zastaralým protokolem sdílení souborů \textbf{SMBv1}\textsuperscript{[1]}. Pomocí známého přetečení vyrovnávací paměti v~obsluze transakčních rámců \texttt{SMB\_COM\_TRANSACTION2} (zranitelnost \textbf{MS17-010 / EternalBlue}, CVE-2017-0144)\textsuperscript{[1]} pronikl do stroje bez jediné interakce uživatele šifrovací červ z~rodiny \textbf{WannaCry / Want To Cry}:
+\begin{verbatim}
+[INTERNETOVÝ SKENER] ──(SYN 445/TCP)──> [SMĚROVAČ: Aktivní DMZ]
+                                                 │
+     [Šifrovací vlákno: Prvních 4096 B] <── [srv.sys: SMBv1 MS17-010]
+\end{verbatim}
+Ráno nás na monitoru přivítalo červené okno s~odpočtem času, výzvou k~zaplacení výkupného v~bitcoinech a~tisíce souborů na systémovém disku získaly příponu zašifrovaných dat.
+
+\textbf{2. Klidná rozvaha: Odpojení kabelu a zavedení Debianu 13 (Trixie)}
+V~takové chvíli platí v~dílně jediné pravidlo: nepodlehnout zmatku, nespouštět v~napadeném systému žádné čisticí programy a~okamžitě vytáhnout síťový i~napájecí kabel, aby se přerušilo případné šifrování na pozadí.
+
+Místo marných pokusů o~léčení kompromitovaného systému Windows jsme do počítače vložili instalační USB médium svobodného operačního systému \textbf{Debian GNU/Linux 13 (Trixie)}\textsuperscript{[2]} a~zavedli čisté linuxové jádro. V~prostředí Linuxu je škodlivý binární kód pro Windows (\texttt{.exe} a~\texttt{.dll}) zcela mrtvým shlukem bajtů, který se nemůže spustit ani bránit prozkoumání. Připojené terabajtové externí disky (\texttt{Seagate Expansion 1TB} a~\texttt{WD My Passport 1TB}) jsme okamžitě připojili v~přísném režimu \textbf{pouze pro čtení} (\texttt{mount -o ro,noexec}).
+
+\textbf{3. Forenzní nález v hexadecimálním výpisu: Šifrování prvních 4 KB}
+Když jsme pak v~terminálu pomocí nástrojů \texttt{hexdump -C}, \texttt{file} a~výpočtu bajtové entropie prozkoumali strukturu zasažených souborů a~porovnali je se zdravými zálohami, ukázala se nesmírně zajímavá technická věc\textsuperscript{[3]}.
+
+Aby totiž vyděračský program dokázal na pomalém plotnovém disku uzamknout desítky tisíc fotografií, dokumentů, zvukových nahrávek a~videí během několika málo minut dříve, než si uživatel útoku všimne, nezdržuje se u~mnoha variant kompletním šifrováním celých stomegabajtových souborů. Místo toho uplatňuje takzvané \textbf{parciální šifrování hlavičky (\emph{intermittent / header-only encryption})}\textsuperscript{[3]}:
+\begin{equation*}
+F_{\text{zasažený}}[0 \dots L-1] = \underbrace{E_{\text{AES/RSA}}\!\left(F[0 \dots 4095]\right)}_{\text{Zašifrovaná 4KB hlavička}} \;\Vert\; \underbrace{F[4096 \dots L-1]}_{\text{Neporušená surová data}}
+\end{equation*}
+Program přepíše šifrou pouze prvních \textbf{4\,096 bajtů (4~KB)} na začátku souboru, kde sídlí formátová signatura (\emph{magic bytes}, např. \texttt{\%PDF-1.5} u~dokumentů, \texttt{RIFF....WAVE} u~zvuku nebo kontejnerová hlavička u~videa), a~na konec souboru přilepí vlastní patičku. Běžný prohlížeč ve Windows pak při pokusu o~otevření souboru ohlásí, že je soubor poškozený a~nečitelný — ačkoli $99\,\%$ skutečných obrazových či zvukových dat od offsetu \texttt{0x1000} dále leží na plotně disku v~původní, nezašifrované podobě!
+
+\textbf{4. Záchrana dat pomocí \texttt{dd} a kompletní přechod na Linux}
+Jakmile jsme tento mechanismus prokoukli, změnila se zdánlivá katastrofa v~trpělivou inženýrskou rekonstrukci:
+\begin{enumerate}
+\item \textbf{Přežití externích archivů:} Ukázalo se, že velká část historických rodinných archivů, skic z~let 2006–2017 a~instalačních sad na externích discích přežila útok buď zcela nedotčená, nebo s~neporušeným datovým tělem.
+\item \textbf{Chirurgická náhrada 4KB hlaviček a \texttt{photorec}:} U~souborů se známou pevnou strukturou (např. nekomprimované zvukové záznamy \texttt{WAV/PCM} se vzorkovací frekvencí $44{,}1\text{ kHz}$ nebo sekvenční snímky) stačilo pomocí unixového nástroje \texttt{dd} odříznout zničených prvních 4\,096 bajtů a~dosadit na jejich místo čistou standardní hlavičku:
+\begin{verbatim}
+dd if=zdrava_hlavicka.bin of=obnoveny.wav bs=4096 count=1
+dd if=zasazeny_soubor.wncry of=obnoveny.wav bs=4096 skip=1 seek=1
+\end{verbatim}
+Soubory s~vnitřními bloky jsme pak vyzdvihli přímo ze surových sektorů disku pomocí svobodného forenzního nástroje \texttt{PhotoRec / TestDisk}\textsuperscript{[4]}.
+\end{enumerate}
+
+Po bezpečném zkopírování všech zachráněných dat po lokální gigabitové síti na úložiště \texttt{boxC:/mnt/kof17} a~\texttt{bazina:/mnt/seagate} jsme ze stroje \texttt{dell} natrvalo vymazali oddíl s~Windows a~nainstalovali na něj čistý \textbf{Debian GNU/Linux~13}. Na směrovači jsme zakázali DMZ, uzavřeli veškeré příchozí porty v~\texttt{nftables} a~nasadili zálohování přes snímky pouze pro čtení. Byla to sice dlouhá noční směna, ale její výsledek je trvalý: v~celé naší flotile už dnes neběží jediný uzavřený operační systém, kterému bychom neviděli do zdrojového kódu.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Microsoft Security Bulletin MS17-010 (březen 2017) \& CVE-2017-0144: \emph{Windows SMBv1 Remote Code Execution Vulnerability (EternalBlue — přetečení bufferu v~jaderném ovladači \texttt{srv.sys} při zpracování paketů \texttt{SMB\_COM\_TRANSACTION2})}.
+\item \textbf{[2]} The Debian Project: \emph{Debian GNU/Linux 13 (Trixie) Installation and System Administration Manual}, 2025–2026 (\texttt{https://www.debian.org/doc/}).
+\item \textbf{[3]} Kharraz, Amin et al.: \emph{Cutting the Gordian Knot: A Look Under the Hood of Ransomware Attacks}. Detection of Intrusions and Malware, and Vulnerability Assessment (DIMVA), LNCS sv.~9148, Springer 2015 (analýza parciálního šifrování počátečních bloků souborů pro maximalizaci I/O rychlosti).
+\item \textbf{[4]} Grenier, Christophe: \emph{TestDisk \& PhotoRec — Open-Source File Carving and Data Recovery Utilities} (CGSecurity, GPLv2+, \texttt{https://www.cgsecurity.org}).
+\end{itemize}

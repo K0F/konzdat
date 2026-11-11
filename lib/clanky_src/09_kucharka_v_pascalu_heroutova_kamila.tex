@@ -1,0 +1,63 @@
+Kuře, nudle, ananas. Tak zní záznam z~neděle 6.~září 1998 a~v~závorce za ním stojí velkými písmeny „KRYŠTOF“. Našli jsme ho tento týden při hloubkové archeologii archivních disků stanice \texttt{bazina}. Kopali jsme ve svazku \texttt{/mnt/seagate/MIREK DATA/} a~v~zálohách starých DOSovských kódů v~\texttt{/mnt/data/archive/kof/dos/p/V/}\textsuperscript{[1]}. Čekali jsme staré ovladače a~poškozené archivy. Místo toho jsme vykopali rodinnou kuchařku.
+
+Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a~denně provozovaný softwarový systém, který se v~naší rodině předával po generace. Spojoval inženýrskou přesnost se starostí o~teplo domova a~společný stůl. Jinde se dědí příbory. U~nás se dědil zdrojový kód.
+
+\textbf{1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN (Turbo Pascal)}
+Nejstarší vrstva leží uvnitř zdrojové jednotky jazyka Turbo Pascal, v~souborech \texttt{POMUCKY.BAK} a~\texttt{POMUCKY.PAS}\textsuperscript{[2]}. Tam jsme našli původní autorský otisk zakladatelky:
+\begin{verbatim}
+const rec : array[1..3] of string =
+  ('S PRIPOMINKAMI SE OBRACEJTE:',
+   '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
+   '  Software-salon ALTAN, Vaclavkova 2, Praha 6');
+\end{verbatim}
+Konstanta s~adresou pro připomínky. Dnes by to byl ticketovací systém se třemi úrovněmi eskalace. Tehdy stačila ulice a~číslo popisné.
+
+Ing.~Helena Heroutová patřila k~průkopnické generaci českých softwarových inženýrek. V~osmdesátých a~devadesátých letech navrhovaly strukturované procedurální knihovny, textová rozhraní a~databázové pomůcky. Psaly je pro překladač Borland Turbo Pascal pod systémem MS-DOS v~pražských Dejvicích, ve Václavkově ulici č.~2 nedaleko Hradčanské. Salon se jmenoval ALTÁN. Lepší jméno pro dílnu, kde se ladí kód, si lze těžko představit.
+
+Na přelomu tisíciletí přešel koncept rodinné databáze z~textového režimu DOSu do 32bitového prostředí Borland Delphi~4. Vznikl spustitelný program \texttt{KUCHARKA.EXE} o~velikosti \texttt{457\,216} bajtů, přeložený z~jednotek \texttt{Kucharka.dpr} a~\texttt{Unit1.pas}. Vyzdvihli jsme ho neporušený z~adresáře \texttt{/mnt/seagate/MIREK DATA/Kucharka 2/}\textsuperscript{[1]}. Čtvrt století na disku a~ani jeden vadný bajt. Některé knedlíky tolik nevydrží.
+
+\textbf{2. Kronika 510 zapsaných večeří a obědů (1998–2021)}
+Vedle binárky ležely v~archivu čisté textové databázové soubory \texttt{JIDLA.TXT}, \texttt{JIDLA-bohnice.TXT} a~seznamy receptů. Dohromady čítají \textbf{331 strukturovaných receptů} a~\textbf{568 pokrmů}\textsuperscript{[3]}. Samotný deník jídelníčku je unikátní gastronomická a~rodinná kronika. Má \textbf{510 autentických záznamů} rozložených přes více než dvě desetiletí:
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{3. srpna 1998 (pondělí):} Zahájení elektronických zápisů v~Bohnicích stručnou večeří: \emph{„PIZZA“}.
+\item \textbf{4. srpna 1998 (úterý):} \emph{„Špenát, uzené maso, bramborový knedlík [večeře]“}.
+\item \textbf{6. září 1998 (neděle):} Záznam z~dětství s~explicitní poznámkou v~závorce: \emph{„Kuře, nudle, ananas (KRYŠTOF) [oběd]“}.
+\item \textbf{13. září 1998 (neděle):} Sváteční rodinný stůl: \emph{„Maso -- uzený jazyk, brambory [oslava]“}.
+\item \textbf{Období 2019–2021:} Pozdější zápisy již nesou důslednou ontologickou typizaci výchozích surovin velkými písmeny pro vyhledávací algoritmus: \emph{„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“}, \emph{„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“} či \emph{„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“}.
+\end{itemize}
+Databáze se tedy otevřela pizzou. Každý velký systém potřebuje jednoduchý první test. Hned druhý den přišel špenát s~uzeným a~knedlíkem, tedy zátěžový test v~plném provozu.
+
+\textbf{3. Jádro algoritmu v KUCHARKA.EXE: „Vařit podle surovin“}
+Binárku \texttt{KUCHARKA.EXE} jsme podrobili reverznímu rozboru. Prošli jsme symboly formuláře \texttt{TForm1} a~obslužné procedury událostí \texttt{DoporucODblClick}, \texttt{DoporucDDblClick} a~\texttt{SeznamSurovinClick}\textsuperscript{[4]}. Vyšlo najevo, jak důvtipně byl program navržen. Nebyl to čtecí prohlížeč. Byl to rozhodovací systém nad množinou zásob ve špajzu:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{Průnik zásob a receptů (Vaření podle surovin):} Kuchař zadal množinu dostupných surovin $S_{\text{špajz}}$, které má právě doma v~lednici a~ve sklepě (\emph{brambory, maso, smetana, vejce, špenát, cibule}). Program pro každý recept $R_k$ vyčíslil skóre shody $w(R_k) = |S_{\text{špajz}} \cap S(R_k)|$ a~seřadil pokrmy podle toho, co lze uvařit okamžitě bez cesty do obchodu.
+\item \textbf{Časový filtr „Dávno nevařeno“ (\texttt{DoporucD}):} Program měřil interval $\Delta t = t_{\text{dnes}} - t_{\text{poslední}}(R_k)$ od posledního výskytu jídla v~\texttt{JIDLA.TXT} a~doporučoval pokrmy s~nejdelší dobou klidu, aby se rodinný jídelníček neopakoval v~krátkém kruhu.
+\item \textbf{Frekvenční statistika „Oblíbená jídla“ (\texttt{DoporucO}):} Empirická četnost za 23 let provozu vynesla na povrch železné stálice rodinného stolu: \emph{smažený sýr} ($32\times$), \emph{milánské špagety} ($29\times$), \emph{domácí lečo} ($27\times$), \emph{rizoto} ($25\times$), \emph{kuřecí a~vepřový řízek} ($24\times$), \emph{domácí sekaná} ($23\times$) a~\emph{bramborák s~majoránkou} ($22\times$).
+\end{enumerate}
+První funkce je průnik množin. Druhá je ochrana proti monotónnosti. Třetí je statistika oblíbenosti. Dnešní startupy by z~toho udělaly tři aplikace s~předplatným a~jednu konferenci. Tady to obstaral jeden formulář a~dvojklik.
+
+Vítězem po třiadvaceti letech měření je smažený sýr. Statistika je neúprosná a~tatarská omáčka s~ní souhlasí.
+
+\textbf{4. Obnovený Free Pascal (\texttt{kucharka.pas}) a ruční sešit Kamily Peškové}
+Druhou větví nálezu byly naskenované listy ručně psaného sešitu receptů \textbf{Kamily Peškové} a~\textbf{Heleny Heroutové} (sešit \texttt{KAMILA\_KUCHARKA})\textsuperscript{[5]}. Jsou psané kulatým inkoustovým písmem. Obsahují rodinné klenoty: \emph{Zavářenou kmínovou polévku pro dva}, \emph{Dělové koule}, \emph{Vosí hnízda s~rumovým krémem}, \emph{Kočičí oči s~rybízovou marmeládou}, \emph{Babiččino kuře na česneku a~slanině} a~\emph{Sváteční taštičky z~listového těsta}.
+
+Sešit nemá žádnou verzi, žádný changelog a~žádný bug. Má jen pár mastných skvrn, a~ty jsou svým způsobem nejpoctivější dokumentace.
+
+Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v~zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu \texttt{kucharka.pas} pro překladač \emph{Free Pascal} (\texttt{fpc -O2})\textsuperscript{[6]}. Současně jsme postavili živé webové rozhraní v~autentickém textovém stylu CRT obrazovky Turbo Pascalu~7.0. Má modrý podklad \texttt{\#0000AA}, žluté nadpisy \texttt{\#FFFF55} a~český fulltextový vyhledávač se skloňováním. Běží na adrese \texttt{https://pešek.com/kucharka/}.
+
+\textbf{5. Kde se doopravdy programuje}
+Nález dokazuje prostou věc. Skutečné programátorské řemeslo u~nás nevzniklo v~korporátních kancelářích. Vzniklo u~teplého sporáku v~Dejvicích a~Bohnicích — z~lásky k~rodině, řádu a~dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas na dělové koule.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Archivní svazek stanice \texttt{bazina}: \texttt{/mnt/seagate/MIREK DATA/Kucharka 2/KUCHARKA.EXE} (Borland Delphi~4 PE32 executable, 1998–2001) a~záloha na \texttt{boxC:/mnt/kof17}.
+\item \textbf{[2]} Heroutová, Helena, Ing. \& Mikulecký, B., Ing., CSc.: \emph{POMUCKY.PAS / POMUCKY.BAK — Knihovna procedur pro Turbo Pascal}, Software-salon ALTÁN, Václavkova~2, Praha~6 – Dejvice (\texttt{/mnt/data/archive/kof/dos/p/V/}).
+\item \textbf{[3]} Databázové soubory \texttt{JIDLA.TXT}, \texttt{JIDLA-bohnice.TXT} (510 záznamů z~let 1998–2021) a~korpus 331 receptů převedených z~kódování CP1250/CP852 a~LaTeXových zlomků do čistého UTF-8 JSONu.
+\item \textbf{[4]} Wirth, Niklaus: \emph{Algorithms + Data Structures = Programs}. Prentice-Hall, Englewood Cliffs 1976 (základní principy záznamových struktur \texttt{record} a~množinového vyhledávání v~jazyce Pascal).
+\item \textbf{[5]} Rukopisný sešit receptů Kamily Peškové a~Heleny Heroutové (\texttt{KAMILA\_KUCHARKA}), 1-bitová ditherovaná reprodukce v~\texttt{assets/plate\_kucharka\_kamila.png}.
+\item \textbf{[6]} Repozitář \texttt{/home/kof/src/kucharka} (Gitea uzel \texttt{boxC}, repozitář č.~79) a~živá aplikace v~režimu Turbo Pascal 7.0 CRT na \texttt{https://pešek.com/kucharka/}.
+\end{itemize}
