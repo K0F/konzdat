@@ -119,7 +119,7 @@ def render_markdown(issue, output_path):
     # REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA
     if issue.get('articles'):
         md.append(f"## REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}\n")
-        md.append("> Kompletní soubor patnácti samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.\n")
+        md.append(f"> Soubor {len(issue['articles'])} schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.\n")
         for art in issue['articles']:
             md.append(f"### [TRAKTÁT {art['num']}] {art['title']}")
             if art.get('subtitle'):
@@ -2015,7 +2015,7 @@ def render_latex(issue, output_path):
         tex.append(r"\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
         tex.append(r"\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA " + latex_escape(issue['issue_code']) + r"}")
         tex.append(r"}}\par\vspace{3pt}")
-        tex.append(r"{\scriptsize\textit{Kompletní soubor patnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}")
+        tex.append(r"{\scriptsize\textit{Soubor " + str(len(issue['articles'])) + r" schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}")
         for art in issue['articles']:
             tex.append(r"\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}")
             tex.append(r"\noindent\textbf{\normalsize\headfont [" + latex_escape(art.get('num', '')) + r"] " + latex_escape(art.get('title', '')) + r"}\par\vspace{2pt}")
