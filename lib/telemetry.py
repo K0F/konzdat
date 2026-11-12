@@ -87,6 +87,14 @@ def harvest_dnes_journal(dnes_dir):
     except Exception:
         return []
 
+def synodic_lunation_number(now=None):
+    """Synodické číslo lunace dle Meeuse: k = 0 → novoluní 6. 1. 2000."""
+    if now is None:
+        now = datetime.now()
+    jd = now.timestamp() / 86400.0 + 2440587.5
+    k = (jd - 2451550.09766) / 29.530588861
+    return int(k // 1)
+
 def _compute_moon_metrics(now=None):
     import math, decimal
     dec = decimal.Decimal
@@ -112,6 +120,7 @@ def _compute_moon_metrics(now=None):
     p_float = float(pos)
     illum = round((1.0 - math.cos(p_float * 2.0 * math.pi)) / 2.0 * 100.0, 1)
     roundedpos = round(p_float, 4)
+    lun = synodic_lunation_number(now)
     return {
         "datetime": now.isoformat(),
         "position": roundedpos,
@@ -119,9 +128,9 @@ def _compute_moon_metrics(now=None):
         "phase_cz": p_cz,
         "illumination_pct": illum,
         "icon": icon,
-        "lunation_est": 2,
-        "lunar_cycle": 2,
-        "summary": f"2. MĚSÍČNÍ CYKLUS | {icon} {p_cz} | Phase: {roundedpos} | Illumination: {illum}%"
+        "lunation_est": lun,
+        "lunar_cycle": lun,
+        "summary": f"{lun}. SYNODICKÁ LUNACE | {icon} {p_cz} | Phase: {roundedpos} | Illumination: {illum}%"
     }
 
 def harvest_all_context():
@@ -147,6 +156,17 @@ def harvest_all_context():
                 pass
     if not lunar_metrics:
         lunar_metrics = _compute_moon_metrics()
+    else:
+        # Externí /home/kof/bin/moonphase drží historické číslo cyklu (2); přepočítej
+        # skutečnou synodickou lunaci, aby hlavička čísla nelhala.
+        lun = synodic_lunation_number()
+        lunar_metrics["lunation_est"] = lun
+        lunar_metrics["lunar_cycle"] = lun
+        lunar_metrics["summary"] = (
+            f"{lun}. SYNODICKÁ LUNACE | {lunar_metrics.get('icon', '')} "
+            f"{lunar_metrics.get('phase_cz', '')} | Phase: {lunar_metrics.get('position', '')} "
+            f"| Illumination: {lunar_metrics.get('illumination_pct', '')}%"
+        )
     
     data = {
         "timestamp": datetime.now().isoformat(),

@@ -163,31 +163,6 @@ def render_markdown(issue, output_path):
             md.append(f"### {folio['ref']}\n")
             md.append(f"{folio['text']}\n")
 
-    # HLASY Z MĚSTSKÉ VESNICE
-    if issue.get('author_village_dispatches'):
-        md.append("## HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ\n")
-        for d in issue['author_village_dispatches']:
-            md.append(f"### {d['author']} // {d['locality']}")
-            md.append(f"*Prostředí: {d['environment_summary']}*\n")
-            md.append(f"{d['text']}\n")
-
-    # REDAKČNÍ RADA & SÍŤ 36 PŘISPĚVATELŮ (ACTORS.MD)
-    md.append("## REDAKČNÍ RADA // EDITORIAL BOARD")
-    for ed in issue.get('editorial_board', []):
-        md.append(f"- **{ed['pseudonym']}** — *{ed['role']}*")
-    md.append("")
-
-    an = issue.get('actors_network', {})
-    if an:
-        md.append(f"## {an.get('title', 'SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ')}")
-        md.append(f"*{an.get('subtitle', '')}*\n")
-        for grp in an.get('groups', []):
-            md.append(f"### {grp['category']}")
-            for m in grp.get('members', []):
-                md.append(f"- **{m['num']:02d}. {m['name']}** ({m['city']}) — {m['role']}")
-            md.append("")
-        md.append(f"> **{an.get('trees_summary', '')}**\n")
-
     # I. MANIFESTO
     if issue.get('manifesto'):
         md.append("## I. MANIFEST: REVOLUČNÍ TECHNO-OPTIMISMUS")
@@ -430,7 +405,7 @@ def render_markdown(issue, output_path):
     md.append("*Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*\n")
     if reakce_list:
         for r in reakce_list:
-            md.append(f"### [{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} // {r.get('odkud', 'Městská vesnice')}")
+            md.append(f"### [{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} // {r.get('odkud', 'Anonym')}")
             md.append(f"> {r.get('vzkaz', '')}\n")
     else:
         md.append("> *Zatím žádné vzkazy. Buďte první!*\n")
@@ -1078,38 +1053,6 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
             html.append(f"<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>{folio['text']}</p>")
         html.append("</div>")
 
-    # HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ
-    if issue.get('author_village_dispatches'):
-        html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
-        html.append("<h2>HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ</h2>")
-        html.append("<div class='art-two-col'>")
-        for d in issue['author_village_dispatches']:
-            html.append("<div style='margin-bottom:12px; border-left:3px solid #555555; padding-left:10px; break-inside:avoid;'>")
-            html.append(f"<h3 style='margin-bottom:2px;'>{d['author']} // {d['locality']}</h3>")
-            html.append(f"<div style='font-size:7.5pt; font-style:italic; color:#444; margin-bottom:4px;'>Prostředí: {inline_md_to_html(d['environment_summary'])}</div>")
-            html.append(f"<p style='font-size:8.2pt; line-height:1.4; white-space: pre-line;'>{inline_md_to_html(d['text'])}</p>")
-            html.append("</div>")
-        html.append("</div>")
-        html.append("</div>")
-
-    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
-    an = issue.get('actors_network', {})
-    if an:
-        html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
-        html.append(f"<h2>{an.get('title', 'SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE')}</h2>")
-        html.append(f"<div style='font-family:FolioMedium,sans-serif; font-size:8pt; margin-bottom:8px; color:#555555;'>{an.get('subtitle', '')}</div>")
-        html.append("<div class='columns' style='gap:12px;'>")
-        for grp in an.get('groups', []):
-            html.append("<div class='col' style='border:1px solid #555555; padding:8px; background:#dedede;'>")
-            html.append(f"<h3 style='margin-top:0; border-bottom:1px solid #555555; padding-bottom:3px; font-size:9pt;'>{grp['category']}</h3>")
-            html.append("<div style='font-size:7.6pt; line-height:1.35;'>")
-            for m in grp.get('members', []):
-                html.append(f"<div style='margin-bottom:2px;'><strong>{m['num']:02d}. {m['name']}</strong> <em>({m['city']})</em> — {m['role']}</div>")
-            html.append("</div></div>")
-        html.append("</div>")
-        html.append(f"<div style='margin-top:8px; padding:6px 8px; border-top:1px dashed #555555; font-family:FolioMedium,sans-serif; font-size:7.6pt; line-height:1.35;'><strong>{an.get('trees_summary', '')}</strong></div>")
-        html.append("</div>")
-
     # 2-column body
     html.append("<div class='columns'>")
     
@@ -1435,7 +1378,7 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
         html.append("<div style='display:flex; flex-direction:column; gap:8px; margin-bottom:14px;'>")
         for r in reakce_list:
             html.append("<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>")
-            html.append(f"<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} <span style='font-weight:normal; color:#666;'>// {r.get('odkud', 'Městská vesnice')}</span></div>")
+            html.append(f"<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} <span style='font-weight:normal; color:#666;'>// {r.get('odkud', 'Anonym')}</span></div>")
             html.append(f"<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>{r.get('vzkaz', '')}</div>")
             html.append("</div>")
         html.append("</div>")
@@ -1464,7 +1407,7 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
 
     # Footer
     html.append("<footer>")
-    html.append(f"<span>REDAKCE: {', '.join([e['pseudonym'] for e in issue.get('editorial_board', [])])}</span>")
+    html.append(f"<span>REDAKCE: --τéχνη & kof</span>")
     html.append(f"<span>UZÁVĚRKA PŘÍŠTÍHO ČÍSLA: KAŽDÝ PÁTEK 16:00 CET</span>")
     html.append(f"<span>TISK: {issue['masthead']['printer']}</span>")
     html.append("</footer>")
@@ -1669,28 +1612,6 @@ def render_ascii(issue, output_path):
         txt.append("\n[I. REVOLUČNÍ TECHNO-OPTIMISMUS]\n")
         txt.append(issue['manifesto'])
         txt.append("\n" + "-" * 78)
-
-    # HLASY Z MĚSTSKÉ VESNICE
-    if issue.get('author_village_dispatches'):
-        txt.append("\n[HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ]\n")
-        for d in issue['author_village_dispatches']:
-            txt.append(f"=== {d['author']} // {d['locality']} ===")
-            txt.append(f"Prostředí: {d['environment_summary']}")
-            txt.append(d['text'] + "\n")
-        txt.append("-" * 78)
-
-    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ
-    an = issue.get('actors_network', {})
-    if an:
-        txt.append(f"\n[{an.get('title', 'SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ')}]\n")
-        txt.append(an.get('subtitle', '') + "\n")
-        for grp in an.get('groups', []):
-            txt.append(f"--- {grp['category']} ---")
-            for m in grp.get('members', []):
-                txt.append(f"  {m['num']:02d}. {m['name']} ({m['city']}) — {m['role']}")
-            txt.append("")
-        txt.append(an.get('trees_summary', '') + "\n")
-        txt.append("-" * 78)
 
     # II. OBSERVATOŘ TELEMETRY
     if issue.get('observator_dispatches', {}).get('body'):
@@ -1909,7 +1830,7 @@ def render_ascii(issue, output_path):
         txt.append("\n[REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV]\n")
         txt.append("Nezcenzurované vzkazy, pozdravy z pavlačí a dopisy přátel\n")
         for r in reakce_list:
-            txt.append(f">> [{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} // {r.get('odkud', 'Městská vesnice')}")
+            txt.append(f">> [{r.get('cas', '')}] {r.get('jmeno', 'Anonym')} // {r.get('odkud', 'Anonym')}")
             txt.append(f"   \"{r.get('vzkaz', '')}\"\n")
         txt.append("Vzkaz lze poslat na: http://pešek.com/konzdat/#reakce (Web 1.0 captcha 3+4)")
         txt.append("\n" + "-" * 78)
@@ -2247,33 +2168,6 @@ def render_latex(issue, output_path):
             tex.append(r"\textbf{" + latex_escape(rec['dish']) + r"}\\[1pt]")
             tex.append(r"{\scriptsize \textbf{Bez cibule (omyl):} \textit{" + latex_escape(rec['bourgeois_version']) + r"}}\\[1pt]")
             tex.append(r"{\small \textbf{Náprava s cibulí:} " + latex_escape(rec['proletarian_cure']).replace('\n', r'\par ') + r"}\par\vspace{3pt}")
-
-    # SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
-    an = issue.get('actors_network', {})
-    if an:
-        tex.append(r"\hrule\vspace{3pt}")
-        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-        tex.append(r"\color{white}\textbf{\large " + latex_escape(an.get('title', 'SÍŤ PŘISPĚVATELŮ')) + r"}\\[1pt]")
-        tex.append(r"\color{white}\scriptsize\foliofont " + latex_escape(an.get('subtitle', '')))
-        tex.append(r"}}\vspace{3pt}")
-        for grp in an.get('groups', []):
-            tex.append(r"\textbf{\scriptsize\headfont " + latex_escape(grp['category']) + r"}\par\vspace{1pt}")
-            for m in grp.get('members', []):
-                tex.append(r"{\scriptsize \textbf{" + f"{m['num']:02d}. " + latex_escape(m['name']) + r"} (\textit{" + latex_escape(m['city']) + r"}) --- " + latex_escape(m['role']) + r"}\par\vspace{1pt}")
-            tex.append(r"\vspace{2pt}")
-        tex.append(r"{\scriptsize\foliofont \textbf{" + latex_escape(an.get('trees_summary', '')) + r"}}\par\vspace{3pt}")
-
-    # HLASY Z MĚSTSKÉ VESNICE
-    if issue.get('author_village_dispatches'):
-        tex.append(r"\hrule\vspace{3pt}")
-        tex.append(r"\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%")
-        tex.append(r"\color{white}\textbf{\large HLASY Z MĚSTSKÉ VESNICE}\\[1pt]")
-        tex.append(r"\color{white}\scriptsize \textit{Příspěvky autorů ze spekulativních prostředí}")
-        tex.append(r"}}\vspace{3pt}")
-        for d in issue['author_village_dispatches']:
-            tex.append(r"\textbf{\foliofont [" + latex_escape(d['author']) + r" // " + latex_escape(d['locality']) + r"]}\par\vspace{1pt}")
-            tex.append(r"{\scriptsize \textit{Prostředí: " + latex_escape(d['environment_summary']) + r"}}\par\vspace{1pt}")
-            tex.append(r"{\small " + latex_escape(d['text']).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}\par\vspace{3pt}")
 
     # CHŘTÁN ARCHIVU DOKOŘÁN! KAREL BRZOBOHATÝ: KLÁŠTER (1989)
     cad = issue.get('chrtan_archivu_dokoran', {})

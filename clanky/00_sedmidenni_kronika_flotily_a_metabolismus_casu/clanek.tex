@@ -55,9 +55,9 @@
 {\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
 {\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // REDAKČNÍ PEREX}}\par\vspace{2pt}
 {\LARGE \headfont \textbf{KRONIKA ŽIVÉHO ČASU A~METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A~CHLEBEM}}\par\vspace{3pt}
-{\small\foliofont \textbf{Zápis o~páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v~Pascalu, 50Hz tepu sítě a~čistotě lidského slova}}\par\vspace{3pt}
+{\small\foliofont \textbf{Zápis o~páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v~Pascalu, 50Hz tepu sítě, úklidu devíti kopií jedné doktríny a noci, kdy se na úložišti objevily soubory .want\_to\_cry}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{DATUM: 10. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{DATUM: 12. LISTOPADU 2026 | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}
 
@@ -71,8 +71,12 @@
 
 
 
+
+
+
+
 \subsubsection*{1. Páteční uzávěrka a klid na stole}
-Vážení čtenáři, tento zápis by měl sloužit jako stručný přehled toho, čím naše dílna na periferii Vinohrad žila v~uplynulých sedmi dnech. Minulé číslo jsme uzavřeli v~pátek v~šestnáct hodin. Z~tiskárny \texttt{Brother DCP-J4120DW} tehdy vyjely poslední teplé archy papíru a~nastalo krátké ticho, které provází každou dokončenou práci. Venku se mezitím přehoupl čas do 2.~měsíčního cyklu a~do novoluní. Čas v~dílně se tím ale pochopitelně nezastavil; spíše se proměnil v~klidnější zkoumání toho, jak naše stroje vlastně spolupracují a~kde zbytečně ztrácejí sílu.
+Vážení čtenáři, tento zápis by měl sloužit jako stručný přehled toho, čím naše dílna na periferii Vinohrad žila v~uplynulých sedmi dnech. Minulé číslo jsme uzavřeli v~pátek v~šestnáct hodin. Z~tiskárny \texttt{Brother DCP-J4120DW} tehdy vyjely poslední teplé archy papíru a~nastalo krátké ticho, které provází každou dokončenou práci. Venku se mezitím synodický čas přehoupl do \textbf{332.~lunace} našeho listu; Měsíc dorůstá do srpku s~osvětlením pouhých 8,8~\% a~fází 0,096. Čas v~dílně se tím ale pochopitelně nezastavil; spíše se proměnil v~klidnější zkoumání toho, jak naše stroje vlastně spolupracují a~kde zbytečně ztrácejí sílu.
 
 Hovořím-li zde o~strojích, mám na mysli pět vcelku obyčejných počítačů, které postupem let srostly v~jednu společnou síť. Termín \emph{stroj} používám záměrně, abych připomněl, že nejde o~žádné nehmotné úložiště v~oblacích, nýbrž o~konkrétní skříně z~plechu a~křemíku, které vrní pod stolem, hřejí a~občas také chybují.
 
@@ -85,6 +89,13 @@ Podíváme-li se na provoz takové sítě zblízka, zjistíme zajímavou věc: p
 
 \subsubsection*{3. Empirický přístup, staré sešity a otevřené nástroje}
 Velkou část týdne jsme věnovali také čištění starších knihoven a~přepisu rodinného sešitu receptů Heleny Heroutové a~Kamily Peškové do jazyka \emph{Free Pascal}. Může se to zdát jako podivná kombinace — míchat dohromady síťové protokoly, elektrickou frekvenci 50~Hz a~kynuté buchty. Ze své zkušenosti ale mohu říci, že organizace poznatků do jednoduché, čitelné struktury má vždy smysl, ať už jde o~zdrojový kód, nebo o~rodinnou kuchařku.
+
+\subsubsection*{4. Devět kopií jedné doktríny a noc, kdy se na úložišti objevily soubory .want\_to\_cry}
+Když se tři počítače domlouvají o~tom, jak vypadá svět, nemusí to být hádka. Stačí, aby každý z~nich měl o~tom světě vlastní soubor. Ukázalo se to při generálním úklidu konfigurací v~pátek 11.~listopadu. V~souboru \texttt{/etc/hosts} na \texttt{bazině} i~na \texttt{boxC} zůstala pro \texttt{t520} mrtvá adresa \texttt{192.168.1.100}, kterou mezitím dostal telefon. Příkaz \texttt{ssh t520} se tak dovolával na mobil, a~když neodpověděl, chybová hláška poslala člověka hledat závadu do firewallu, do sshd a~do oprávnění. Zapsali jsme správnou adresu \texttt{192.168.1.103}, srovnali klíče v~\texttt{known\_hosts} a~původní soubory uložili pod příponou \texttt{.bak-20261111}. Zároveň jsme zjistili, že doktrína flotily \texttt{AGENTS.md} existovala ve~třech kopiích na každém ze~tří uzlů. Devět souborů, z~nichž každý měl ambici být tím kanonickým. Sjednotili jsme je na jediný text o~velikosti 14\,228 bajtů a~otiskem \texttt{ca8b65ba}. Podrobnou anatomii tohoto driftu přináší traktát~XVI.
+
+Druhá polovina téhož týdne byla méně uklizená. Ve~středu 12.~listopadu jsme na diskovém poli \texttt{/mnt/kof17} serveru \texttt{boxC} napočítali \textbf{212\,160 souborů} s~příponou \texttt{.want\_to\_cry} a~vyděračský text \texttt{!want\_to\_cry.txt}. Časová razítka ukázala, že šifrování proběhlo už 4.~listopadu mezi 08:19 a~09:13, tedy několik dní předtím, než si ho někdo všiml. Vstupní branou nebyla žádná zázračná zranitelnost. Bylo to sdílení Samba s~položkami \texttt{[kof17]} a~\texttt{[usb]}, nastavenými jako \texttt{guest ok = yes} a~zapisovatelné, s~portem \texttt{445} vystaveným do internetu. V~protokolech zůstaly stovky adres z~celého světa, které se o~ten port zajímaly. Zavřeli jsme hosty (\texttt{guest = no}, \texttt{map to guest = never}, \texttt{read only}, \texttt{valid users = kof}), omezili exporty NFS na adresy \texttt{192.168.1.103--105} a~\texttt{10.39.10.3--4} s~\texttt{root\_squash} a~původní konfigurace uložili jako \texttt{smb.conf.pre-wtc-2026-11-12} a~\texttt{/etc/exports.pre-wtc-2026-11-12}. Seznam nálezů leží v~\texttt{/mnt/kof17/backupBoxC/wtc\_hits-2026-11-12.txt}, archiv na USB. Zbývá zavřít přesměrování portů \texttt{445}, \texttt{139} a~\texttt{2049} na routeru, nastavit heslo přes \texttt{smbpasswd} a~ověřit zálohy. Výkupné neplatíme. Data, která přežila, jsou důležitější než data, která nám někdo slibuje vrátit.
+
+Poučení z~obou událostí je stejné a~není technické. Každý údaj, který existuje ve~více kopiích, potřebuje jediný zdroj pravdy, nebo pravidelnou kontrolu. Každá veřejná služba potřebuje zavřené dveře, i~když je to jen starý port, na~který si už nikdo nevzpomněl. A~co není v~commitu nebo v~záloze, jako by neexistovalo. Síť, která patří nám, není bezpečnější tím, že je naše. Je bezpečnější jen tehdy, když ji někdo pravidelně prochází očima.
 
 Programování ani psaní těchto archů totiž nepovažuji za uzavřenou vědu pro zasvěcené. Je to spíše neustálý pokus zformulovat myšlenku tak jasně, aby přežila jak ve stroji, tak na papíře. Odložte proto klidně tento úvodní přehled a~začtěte se přímo do jednotlivých textů nového vydání.
 

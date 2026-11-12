@@ -5,20 +5,20 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W46 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 2. MĚSÍČNÍ CYKLUS | 🌒 Dorůstající srpek (Waxing Crescent) |  ║
+║  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌒 Dorůstající srpek (Waxing Crescent ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ```
 
 ## EDITORIAL // SLOVA REDAKCE
-> List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. Číslo Log_26_W46 přináší patnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí a noční záchranu dat ze starého počítače Dell. Vědomosti nesmí být privatizovány.
+> List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. Číslo Log_26_W46 přináší šestnáct samostatných textů — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí, noční záchranu dat ze starého počítače Dell a rozbor konfigurační složitosti mezi třemi uzly flotily. Vědomosti nesmí být privatizovány.
 
 — Redakce The Observatoř Konzdat.
 
 ## REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W46
 
-> Soubor 7 schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.
+> Soubor 8 schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.
 
 ### [TRAKTÁT I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG
 > *Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti*
@@ -271,62 +271,89 @@ Než se tyto spory promítnou do praxe, můžeme si jako uživatelé pomoci sami
 
 ---
 
-## HLASY Z MĚSTSKÉ VESNICE // PŘÍSPĚVKY AUTORŮ ZE SPEKULATIVNÍCH PROSTŘEDÍ
+### [TRAKTÁT XVI] SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH
+> *Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do mrtvé sítě Zyxelů a hodiny, které přepíšou rozpracovanou práci*
 
-### Kof // Podkroví na periferii Vinohrad // Čtyři obrazovky a kmitočet 50 Hz
-*Prostředí: ThinkPad t520, Android 14 v podstavci pod ním s myší a schránkou ze Synergy, bezhlavý SuperCollider na tmpfs*
+![Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.](../../../../assets/art16_triple_node_config_drift.png)
+*Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.*
 
-Ranní probuzení před pátou hodinou má své nezaměnitelné kouzlo: v ulici je ještě tma, lampy vrhají dlouhé žluté stíny a v reproduktorech tiše hučí rozptylové pole transformátoru. Mezi pátou a šestou hodinou kmitočet sítě zakolísá k 49.982 Hz, jak v továrnách nabíhají pece a na trati se rozjíždějí první elektrické soupravy. V SuperCollideru máme otevřený lock-free buffer v /dev/shm a posloucháme tento metabolismus v přímém přenosu.
+Existuje zvláštní druh poruchy, který nezpůsobí žádný vir, žádný výpadek proudu ani žádná chyba v jádru systému. Způsobí ho něco mnohem tiššího: skutečnost, že si tři počítače v průběhu jednoho týdne řekly o světě tři mírně odlišné věci. Každý z nich měl pravdu podle svého vlastního souboru. Dohromady vytvořily zmatek, který vypadal jako záhada.
 
-Pod centrální ThinkPad t520 jsme usadili telefon s Androidem 14 jako čtvrtou obrazovku flotily. Klient Input Leaf v Termuxu poslouchá na lokální síti 192.168.1.103; myš plynule sjíždí z dolního okraje monitoru t520 přímo na dotykový displej telefonu, texty z X11 schránky tečou do zpráv a není třeba sahat po žádném cloudu. Když nástroje poslouchají člověka, práce přestává bolet.
+Tento text není o jednom konkrétním incidentu. Je o architektuře, kterou jsme si v naší dílně postavili sami, protože jsme chtěli mít všechno pod kontrolou a na žádném cizím cloudu. Ukazuje se však, že svoboda mít vlastní servery s sebou nese i povinnost mít vlastní kázeň. A kázeň se nepozná podle toho, jak hezky vypadá konfigurační soubor, ale podle toho, jak se zachová ve chvíli, kdy se tři kopie téhož textu rozejdou o tři týdny.
 
-### Pavel // Vápencový horizont // Barrandienské lomy a gigabitové kabely
-*Prostředí: Ordovická břidlice, nový gigabitový switch TP-Link, odpojený starý Zyxel na polici čestných veteránů*
+### Tři uzly a šest adres
 
-Starý dánský router Zyxel odešel do výslužby s plnými poctami. Sloužil věrně tolik let, kolik trvá jedna celá lidská dekáda. Přepojili jsme celou flotilu na gigabitový TP-Link Archer VR400 (192.168.1.0/24) a na boxC zprovoznili centrální VPN bránu. Pod starou Prahou leží stamiliony let vápence a trilobitů; nad nimi nyní pulzuje stabilní gigabit s minimálním jitterem.
+Flotila, o níž je řeč, není datové centrum. Jsou to tři obyčejné stroje: pracovní stanice `t520` s drátovým rozhraním `enp0s25` a bezdrátovým `wlp3s0`, domácí server `bazina` a skříň `boxC`, která slouží jako úložiště, poštovní a webový uzel. K tomu telefon s Androidem, který se občas připojí přes USB nebo bezdrátově, a starý stroj `dell`, jenž po nedávné reinstalaci slouží jako čistý Debian.
 
-Když člověk vidí, jak se moderní svět hroutí pod tíhou předplatných a rozpadajících se cloudových služeb, je uklidňující vědět, že naše lokální síť je nezávislá na rozmarech zámořských serveroven. Máme vlastní čas Stratum 1, vlastní DNS i vlastní archiv.
+Problém začíná už v samotném počtu adres. Jeden stroj jich má běžně víc než jednu: drátovou, bezdrátovou, adresu ve starším rozsahu `10.0.0.0/24` a případně tunel. Když se k tomu přidá jméno v souboru `/etc/hosts`, záznam v DHCP, položka v DNS a alias v `\textasciitilde/.ssh/config`, vznikne síť, v níž každý uzel zná několik pravd o tomtéž sousedovi. Stačí, aby jedna z nich zestárla, a příkaz, který ráno fungoval, večer zamíří jinam.
 
-### Bára // Temná komora a litinová pánev // Botičský meandr
-*Prostředí: Vývojka Rodinal, vektorová sazba loga FCZ pro Lili, vůně kuřecího řízku z pánve*
+### 192.168.1.100: adresa, která patřila telefonu
 
-V podkroví jsme strávili hodiny nad novým náčrtem loga pro Lili. Přepočítali jsme křivky písmen f, c a z do přesné azurové a korálové palety, vysázeli reprezentativní manuál a odměnou nám byl poctivý domácí kuřecí řízek smažený na staré litinové pánvi. Žádné byrokratické faktury ani korporátní schvalovací procesy.
+Konkrétní podnět k tomuto textu byl banální. V souboru `/etc/hosts` na `bazině` i na `boxC` zůstal záznam, podle něhož je `t520` na adrese `192.168.1.100`. Jenže tuto adresu už dávno dostal telefon. Když jsme se tedy z jiného stroje přihlašovali na `t520`, ssh se ve skutečnosti dovolávalo na telefon, který na portu `22` nic nenabízel. Chybová hláška přitom nemluvila o špatné adrese. Mluvila o odmítnutém spojení, což je formulace, která člověka pošle hledat problém do firewallu, do sshd a do oprávnění, tedy všude jinde než do souboru, který měl pravdu naposledy před třemi týdny.
 
-V temné komoře mezitím schne čerstvý tiskový arch. Každý řádek vysázený písmem IBM Plex Mono má v sobě váhu olova starých tiskařských dílen. Digitalizace nemusí znamenat ztrátu tělesnosti; stačí nezapomenout, že za každým písmenem stojí ruka, která ho napsala.
+Náprava byla nakonec triviální: zapsat `192.168.1.103`, tedy skutečnou drátovou adresu `t520`, a původní soubory uložit pod příponou `.bak-20261111`. Záznam v `/etc/hosts` je přitom pozůstatek dobrého zvyku z doby, kdy sítě neměly DNS. Je to malý lokální telefonní seznam, který má přednost před vším ostatním. Právě proto je tak užitečný a právě proto tak nebezpečný, když zestárne.
 
-### Lucia // Rezonanční světlík // Punctum Krásovka
-*Prostředí: Světlík činžáku jako pasivní filtr, mikrofonní kapsle na skle, zachycení ranního náběhu 50Hz sítě*
+### Aliasy pi, android a penguin: kdo kam doopravdy míří
 
-V 5:15 ráno má město zvláštní zvuk. Než se probudí automobilová doprava a ulice zaplaví lidský hluk, slyšíte v činžáku jen jemné vibrace topných trubek a hluboké, těžké zaúpění transformátoru ve dvoře. To je moment, kdy se zapínají první pekárny na Vinohradech a topná tělesa v bytech.
+Druhá vrstva zmatku žije v `\textasciitilde/.ssh/config`. Tam jsme měli aliasy, které vznikaly postupně podle toho, co bylo zrovna potřeba: `pi` pro malý jednodeskový počítač, `android` pro telefon, `penguin` pro starý stroj. V průběhu let se však změnily adresy i porty a aliasy zůstaly. Výsledkem bylo, že `ssh pi` nemířilo na Raspberry Pi, nýbrž na `boxC` na portu `2222`, a `ssh android` na adresu `192.168.1.100:8022`, tedy na telefon, který se mezitím přeinstaloval.
 
-Pustili jsme tento signál přes analogový pásmový filtr na Krásovce. Není to šum — je to hudba kolektivního těla. Město dýchá jako jediný obrovský organismus, a když se naučíte naslouchat jeho mikrozvukům, přestanete se v něm cítit sami.
+Reinstalace telefonu přinesla ještě jednu jemnou komplikaci. Změnil se nejen otisk hostitelského klíče, ale i identifikátor aplikace, pod nímž v systému běží ssh server: z původního čísla na `u0_a322`. Starý klíč v `known_hosts` pak vyvolával varování o možném útoku, i když šlo o totéž zařízení v novém kabátě. Všechny tři stanice jsme proto srovnali: klíč `t520` přibyl na `bazině`, klíč `boxC` na portu `2222` na všech uzlech a původní soubory `known_hosts` jsme zazálohovali. Není to vzrušující práce. Je to přesně ten druh práce, který nikdo neocení, dokud jednou nezachrání večer.
 
-### Matouš // Lampová garáž za tratí // Bunkr s osciloskopy pod Vítkovem
-*Prostředí: Processing skica MarkovSpeech z roku 2014, lampový zesilovač Tesla, páječka a kalafuna*
+### Devět kopií jednoho dokumentu
 
-Našli jsme ve starém archivu skicu One-Button Presidential Speech z roku 2014. Tehdy jsme se smáli tomu, jak naprosto stupidní Markovův řetězec dokáže generovat státnické projevy k nerozeznání od skutečných prezidentů. Stiskneš mezerník a vypadne pravda, láska, rozvaha a společenský smír.
+Nejzajímavější část celé historie se netýká sítě, nýbrž textu. Doktrína flotily, soubor `AGENTS.md`, existovala ve třech kopiích na každém ze tří uzlů: v `\textasciitilde/src`, v `\textasciitilde/.agents` a v `\textasciitilde/.gemini`. Devět souborů, z nichž každý měl ambici být tím kanonickým. Když se do jednoho z nich přidala nová věta, zbylých osm o ní nevědělo. Rozdíly se hromadily tiše, protože nikdo neporovnává devět souborů ručně.
 
-A dnes? O dvanáct let později sedí korporátní svět na zadku před obřími jazykovými modely, které nedělají v principu nic jiného — jen mají větší matici a sežerou při tom celou elektrárnu. Je osvobozující vědět, že za tím vším pozlátkem není žádný duch v stroji, jen statistická kulička padající po hřebících.
+Řešení nebylo v novém nástroji, ale v jednoduchém pravidle: jeden kanonický text a všude jinde pouze odkaz nebo kontrolovaná kopie. Sjednotili jsme `AGENTS.md` na všech třech uzlech na obsah o velikosti `14228` bajtů s otiskem `ca8b65ba` a stejně tak `actors.md` na `9459d1ec`. Soubory v `\textasciitilde/.agents` jsou nyní čisté repozitáře na jednom revizním bodu. Není to dokonalé, ale je to měřitelné. A co je měřitelné, to lze ověřit.
 
-### Jakub // Půdní retranslátor a kryptografická mansarda // Periferie Vinohrad
-*Prostředí: Raspberry Pi boxC, lokální DNS sinkhole, analýza řetězců TC String z IAB TCF lišt*
+### Broadcast do mrtvé sítě a pojistka v hostname
 
-Pustili jsme se do analýzy tzv. cookie lišt. Člověk klikne na 'Souhlasím se vším' a v tu ránu se jeho digitální stopa rozletí do aukčních systémů 148 reklamních zprostředkovatelů po celém světě v řádu milisekund. Řetězec TC String přenáší consent flags a profiluje každé vaše nadechnutí na síti.
+Synchronizační skript `sync-techne` měl jeden zlozvyk zděděný z doby, kdy flotila používala starou síť `10.0.0.0/24` postavenou na routeru Zyxel. Skript rozesílal změny na adresy `10.0.0.18`, `10.0.0.15` a `10.0.0.14`. Tyto adresy už neexistují. Broadcast tedy tiše selhával a my jsme měli dojem, že se konfigurace šíří, zatímco se nešířilo nic. Mrtvá adresa je horší než žádná adresa, protože vypadá jako práce, která proběhla.
 
-Naše odpověď na boxC a celé flotile je jednoduchá: lokální DNS sinkhole, blokování trackerů na úrovni kernelu a podpora automatických signálů Global Privacy Control. Suverenita nezačíná podpisem petice, ale správně nastaveným firewallem na vlastním železe.
+Dnes skript míří přes aliasy v ssh config a před zápisem na vzdálený stroj ověřuje jeho `hostname`. Je to malá, ale podstatná pojistka: neposílej konfiguraci tam, kde si nejsi jistý, že je to skutečně ten stroj, kterého se to týká. V síti, kde se adresy mění a telefon dědí jména po serverech, je kontrola totožnosti levnější než důvěra.
 
-## REDAKČNÍ RADA // EDITORIAL BOARD
-- **Kof** — *Podkroví na periferii Vinohrad, pájka, ThinkPad t520, SuperCollider DSP, poslech 50Hz sítě a fotokomora*
-- **Pavel** — *Hluboký čas zemský, prvohorní Barrandien pod Prahou, lomy, sedimenty a trilobiti*
-- **Bára** — *Půdní mikrobiologie, permakultura, temná komora, alchymie vývojek, byliny a ruční vazba*
-- **Lucia** — *Akustická fenomenologie, hydrofony, radiofrekvenční smog, Punctum Krásovka a mikrozvuky*
-- **Matouš** — *Analogová elektronika, bias tranzistorů, magnetofonové pásky Tesla, lampové obvody a pájedlo*
-- **Jakub** — *Cypherpunk, malý web, offline repositáře, boxC Raspberry Pi, P2P sítě a kryptografické klíče*
+### cp -f versus cp -uf: starší soubor, který přepíše novější
 
-## SÍŤ 36 STROMŮ OBSERVATOŘE (ACTORS.MD)
-*Paritní architektura 36 fyzických a virtuálních telemetrických stromů sítě*
+Další drobnost měla překvapivě velké následky. Kopírování přes `cp -f` přepisuje cílový soubor bez ohledu na to, který z nich je novější. Když se tedy omylem spustil starší skript, přepsal novější konfiguraci verzí, kterou měl v sobě. Náprava spočívala v přechodu na `cp -uf`, kde `-u` znamená *update*: kopíruj jen tehdy, je-li zdroj novější než cíl. Je to jedno písmeno v příkazu a zároveň celá filosofie. Synchronizace nemá být aktem víry, nýbrž rozhodnutím na základě časové známky.
 
-> **36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).**
+### Syncthing, dnes done a hodiny, které mažou
+
+Nejbolestivější zkušenost přišla ve chvíli, kdy se do hry vložil Syncthing. Ten drží soubory v souladu mezi uzly a dělá to dobře — možná až příliš dobře. Rozpracované poznámky v souboru `resume.md` nebyly v žádném commitu. V 18:24 proto Syncthing rozhodl, že novější verze je ta z druhého uzlu, a nepotvrzené úpravy přepsal. Nebyla to chyba programu. Byla to chyba našeho pracovního postupu, který spoléhal na to, že soubor na disku je totéž co soubor v historii.
+
+Zároveň jsme zjistili, že nástroj `dnes done` ukládá do gitu pouze `journal.md`. Všechny ostatní editace zůstávají necommitnuté a jsou vydány na milost a nemilost synchronizaci. Řešením byl malý post-commit hook `dnes-konzdat-sync`, který při každém commitu v deníku znovu sestaví číslo Konzdatu, a pravidlo, že `resume.md` se přidává do indexu ručně. Zní to jako byrokracie. Ve skutečnosti je to jediná obrana proti tomu, aby hodiny na dvou strojích rozhodly o tom, která verze textu přežije.
+
+### Malá matematika driftu
+
+Složitost tohoto uspořádání lze zkusit vyjádřit i formálně. Máme-li N uzlů, z nichž každý drží K kopií dokumentu a každý je dosažitelný A adresami, vzniká přibližně
+
+$$
+S = N \cdot (K + A)
+$$
+
+nezávislých míst, kde se může stav rozejít. Pro naši flotilu N=3, K=3 (tři umístění dokumentu) a A=2 (drát a bezdrát), takže S = 3 \cdot (3+2) = 15 míst. Když k tomu připočteme ještě aliasy v ssh config a položky v `known_hosts`, dostaneme číslo, které roste rychleji, než jsme ochotni kontrolovat ručně.
+
+Pravděpodobnost, že alespoň jedno z těchto míst zestárne během týdne, není malá. Označíme-li p pravděpodobnost, že konkrétní místo zůstane aktuální, a budeme-li je považovat za nezávislá, je pravděpodobnost, že celý systém zůstane v souladu, roven p^{S}. Pro S=15 a p=0{,}98 vychází přibližně 0{,}74. To znamená, že i při velmi slušné kázni se přibližně jednou za čtyři týdny někde rozejdeme. A to je přesně to, co jsme zažili.
+
+### Poučení, které není o nástrojích
+
+Nejde o to, že bychom měli přestat používat `/etc/hosts`, ssh aliasy nebo Syncthing. Všechny tyto nástroje jsou dobré a dělají přesně to, k čemu byly navrženy. Poučení je jinde: každý údaj, který existuje ve více kopiích, potřebuje buď jediný zdroj pravdy, nebo pravidelnou kontrolu, která kopie porovná. A každá automatická synchronizace potřebuje vědět, co je novější, protože jinak rozhoduje náhoda nebo hodiny.
+
+V naší dílně jsme proto zavedli tři jednoduchá pravidla. Za prvé, kanonický text je jen jeden a ostatní jsou odvozené. Za druhé, každý zápis do vzdáleného stroje ověřuje jeho totožnost. Za třetí, co není v commitu, jako by neexistovalo. Nejsou to pravidla nijak půvabná. Ale jsou to pravidla, která lze zkontrolovat, a to je víc, než nabízí většina elegantních architektur.
+
+Tři uzly mezi sebou budou mít vždycky o něco složitější vztah než jeden. Není to vada. Je to cena za to, že síť patří nám a ne nějaké firmě s cizím účtem. Platíme ji drobnou, pravidelnou prací: porovnat, ověřit, zapsat. A občas, když se tři kopie rozejdou, si sednout a říct si, která z nich má pravdu. Nejlepší je, když se to stane dřív, než se z toho stane záhada.
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** OpenBSD Project: *ssh_config(5)* a *known_hosts(5)* — manuálové stránky OpenSSH, verze 10.0.
+- **[2]** RFC 952 (1985) a RFC 1123 (1989): *DoD Internet Host Table Specification* a *Requirements for Internet Hosts*.
+- **[3]** Syncthing Documentation: *Versioning, Conflicts and File Resolution*, syncthing.net.
+- **[4]** Git Project: *githooks(5)* — `post-commit` a `pre-commit` hooks.
+- **[5]** Beyer, Betsy; Jones, Chris; Petoff, Jennifer; Murphy, Niall Richard (eds.): *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016, kapitola o konfiguračním driftu a idempotenci.
+- **[6]** Vlastní provozní protokoly flotily: `\textasciitilde/src/dnes/journal.md`, záznamy 2026-11-11 (18:13, 18:23, 18:32) a 2026-11-12 (11:52, 12:10, 12:30).
+
+--τέχνη & kof
+
+---
 
 ## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV
 *Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*

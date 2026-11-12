@@ -1,0 +1,151 @@
+\documentclass[a4paper,8pt]{extarticle}
+\usepackage[a4paper,top=11mm,bottom=11mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // KONFIGURACE XVI}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XVI}}\par\vspace{1pt}
+{\Large \headfont \textbf{SLOŽITOST NA SERVERU MEZI TŘEMI UZLY}}\par\vspace{1pt}
+{\large \headfont \textbf{DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do sítě Zyxelů a hodiny, které přepíšou rozpracovanou práci.}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 12. LISTOPADU 2026 | SPRÁVA SÍTĚ, SSH \& KONFIGURAČNÍ DRIFT | AUTOR: KOF}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art16_triple_node_config_drift.png}\\[2pt]
+{\scriptsize\foliofont Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.}
+\end{center}\vspace{4pt}
+
+
+
+
+
+Existuje zvláštní druh poruchy, který nezpůsobí žádný vir, žádný výpadek proudu ani žádná chyba v~jádru systému. Způsobí ho něco mnohem tiššího: skutečnost, že si tři počítače v~průběhu jednoho týdne řekly o~světě tři mírně odlišné věci. Každý z~nich měl pravdu podle svého vlastního souboru. Dohromady vytvořily zmatek, který vypadal jako záhada.
+
+Tento text není o~jednom konkrétním incidentu. Je o~architektuře, kterou jsme si v~naší dílně postavili sami, protože jsme chtěli mít všechno pod kontrolou a~na žádném cizím cloudu. Ukazuje se však, že svoboda mít vlastní servery s~sebou nese i~povinnost mít vlastní kázeň. A~kázeň se nepozná podle toho, jak hezky vypadá konfigurační soubor, ale podle toho, jak se zachová ve chvíli, kdy se tři kopie téhož textu rozejdou o~tři týdny.
+
+\textbf{Tři uzly a šest adres}
+
+Flotila, o~níž je řeč, není datové centrum. Jsou to tři obyčejné stroje: pracovní stanice \texttt{t520} s~drátovým rozhraním \texttt{enp0s25} a~bezdrátovým \texttt{wlp3s0}, domácí server \texttt{bazina} a~skříň \texttt{boxC}, která slouží jako úložiště, poštovní a~webový uzel. K~tomu telefon s~Androidem, který se občas připojí přes USB nebo bezdrátově, a~starý stroj \texttt{dell}, jenž po nedávné reinstalaci slouží jako čistý Debian.
+
+Problém začíná už v~samotném počtu adres. Jeden stroj jich má běžně víc než jednu: drátovou, bezdrátovou, adresu ve starším rozsahu \texttt{10.0.0.0/24} a~případně tunel. Když se k~tomu přidá jméno v~souboru \texttt{/etc/hosts}, záznam v~DHCP, položka v~DNS a~alias v~\texttt{\textasciitilde/.ssh/config}, vznikne síť, v~níž každý uzel zná několik pravd o~tomtéž sousedovi. Stačí, aby jedna z~nich zestárla, a~příkaz, který ráno fungoval, večer zamíří jinam.
+
+\textbf{192.168.1.100: adresa, která patřila telefonu}
+
+Konkrétní podnět k~tomuto textu byl banální. V~souboru \texttt{/etc/hosts} na \texttt{bazině} i~na \texttt{boxC} zůstal záznam, podle něhož je \texttt{t520} na adrese \texttt{192.168.1.100}. Jenže tuto adresu už dávno dostal telefon. Když jsme se tedy z~jiného stroje přihlašovali na \texttt{t520}, ssh se ve skutečnosti dovolávalo na telefon, který na portu \texttt{22} nic nenabízel. Chybová hláška přitom nemluvila o~špatné adrese. Mluvila o~odmítnutém spojení, což je formulace, která člověka pošle hledat problém do firewallu, do sshd a~do oprávnění, tedy všude jinde než do souboru, který měl pravdu naposledy před třemi týdny.
+
+Náprava byla nakonec triviální: zapsat \texttt{192.168.1.103}, tedy skutečnou drátovou adresu \texttt{t520}, a~původní soubory uložit pod příponou \texttt{.bak-20261111}. Záznam v~\texttt{/etc/hosts} je přitom pozůstatek dobrého zvyku z~doby, kdy sítě neměly DNS. Je to malý lokální telefonní seznam, který má přednost před vším ostatním. Právě proto je tak užitečný a~právě proto tak nebezpečný, když zestárne.
+
+\textbf{Aliasy pi, android a penguin: kdo kam doopravdy míří}
+
+Druhá vrstva zmatku žije v~\texttt{\textasciitilde/.ssh/config}. Tam jsme měli aliasy, které vznikaly postupně podle toho, co bylo zrovna potřeba: \texttt{pi} pro malý jednodeskový počítač, \texttt{android} pro telefon, \texttt{penguin} pro starý stroj. V~průběhu let se však změnily adresy i~porty a~aliasy zůstaly. Výsledkem bylo, že \texttt{ssh pi} nemířilo na Raspberry Pi, nýbrž na \texttt{boxC} na portu \texttt{2222}, a~\texttt{ssh android} na adresu \texttt{192.168.1.100:8022}, tedy na telefon, který se mezitím přeinstaloval.
+
+Reinstalace telefonu přinesla ještě jednu jemnou komplikaci. Změnil se nejen otisk hostitelského klíče, ale i~identifikátor aplikace, pod nímž v~systému běží ssh server: z~původního čísla na \texttt{u0\_a322}. Starý klíč v~\texttt{known\_hosts} pak vyvolával varování o~možném útoku, i~když šlo o~totéž zařízení v~novém kabátě. Všechny tři stanice jsme proto srovnali: klíč \texttt{t520} přibyl na \texttt{bazině}, klíč \texttt{boxC} na portu \texttt{2222} na všech uzlech a~původní soubory \texttt{known\_hosts} jsme zazálohovali. Není to vzrušující práce. Je to přesně ten druh práce, který nikdo neocení, dokud jednou nezachrání večer.
+
+\textbf{Devět kopií jednoho dokumentu}
+
+Nejzajímavější část celé historie se netýká sítě, nýbrž textu. Doktrína flotily, soubor \texttt{AGENTS.md}, existovala ve třech kopiích na každém ze tří uzlů: v~\texttt{\textasciitilde/src}, v~\texttt{\textasciitilde/.agents} a~v~\texttt{\textasciitilde/.gemini}. Devět souborů, z~nichž každý měl ambici být tím kanonickým. Když se do jednoho z~nich přidala nová věta, zbylých osm o~ní nevědělo. Rozdíly se hromadily tiše, protože nikdo neporovnává devět souborů ručně.
+
+Řešení nebylo v~novém nástroji, ale v~jednoduchém pravidle: jeden kanonický text a~všude jinde pouze odkaz nebo kontrolovaná kopie. Sjednotili jsme \texttt{AGENTS.md} na všech třech uzlech na obsah o~velikosti \texttt{14228} bajtů s~otiskem \texttt{ca8b65ba} a~stejně tak \texttt{actors.md} na \texttt{9459d1ec}. Soubory v~\texttt{\textasciitilde/.agents} jsou nyní čisté repozitáře na jednom revizním bodu. Není to dokonalé, ale je to měřitelné. A~co je měřitelné, to lze ověřit.
+
+\textbf{Broadcast do mrtvé sítě a pojistka v hostname}
+
+Synchronizační skript \texttt{sync-techne} měl jeden zlozvyk zděděný z~doby, kdy flotila používala starou síť \texttt{10.0.0.0/24} postavenou na routeru Zyxel. Skript rozesílal změny na adresy \texttt{10.0.0.18}, \texttt{10.0.0.15} a~\texttt{10.0.0.14}. Tyto adresy už neexistují. Broadcast tedy tiše selhával a~my jsme měli dojem, že se konfigurace šíří, zatímco se nešířilo nic. Mrtvá adresa je horší než žádná adresa, protože vypadá jako práce, která proběhla.
+
+Dnes skript míří přes aliasy v~ssh config a~před zápisem na vzdálený stroj ověřuje jeho \texttt{hostname}. Je to malá, ale podstatná pojistka: neposílej konfiguraci tam, kde si nejsi jistý, že je to skutečně ten stroj, kterého se to týká. V~síti, kde se adresy mění a~telefon dědí jména po serverech, je kontrola totožnosti levnější než důvěra.
+
+\textbf{cp -f versus cp -uf: starší soubor, který přepíše novější}
+
+Další drobnost měla překvapivě velké následky. Kopírování přes \texttt{cp -f} přepisuje cílový soubor bez ohledu na to, který z~nich je novější. Když se tedy omylem spustil starší skript, přepsal novější konfiguraci verzí, kterou měl v~sobě. Náprava spočívala v~přechodu na \texttt{cp -uf}, kde \texttt{-u} znamená \emph{update}: kopíruj jen tehdy, je-li zdroj novější než cíl. Je to jedno písmeno v~příkazu a~zároveň celá filosofie. Synchronizace nemá být aktem víry, nýbrž rozhodnutím na základě časové známky.
+
+\textbf{Syncthing, dnes done a hodiny, které mažou}
+
+Nejbolestivější zkušenost přišla ve chvíli, kdy se do hry vložil Syncthing. Ten drží soubory v~souladu mezi uzly a~dělá to dobře — možná až příliš dobře. Rozpracované poznámky v~souboru \texttt{resume.md} nebyly v~žádném commitu. V~18:24 proto Syncthing rozhodl, že novější verze je ta z~druhého uzlu, a~nepotvrzené úpravy přepsal. Nebyla to chyba programu. Byla to chyba našeho pracovního postupu, který spoléhal na to, že soubor na disku je totéž co soubor v~historii.
+
+Zároveň jsme zjistili, že nástroj \texttt{dnes done} ukládá do gitu pouze \texttt{journal.md}. Všechny ostatní editace zůstávají necommitnuté a~jsou vydány na milost a~nemilost synchronizaci. Řešením byl malý post-commit hook \texttt{dnes-konzdat-sync}, který při každém commitu v~deníku znovu sestaví číslo Konzdatu, a~pravidlo, že \texttt{resume.md} se přidává do indexu ručně. Zní to jako byrokracie. Ve skutečnosti je to jediná obrana proti tomu, aby hodiny na dvou strojích rozhodly o~tom, která verze textu přežije.
+
+\textbf{Malá matematika driftu}
+
+Složitost tohoto uspořádání lze zkusit vyjádřit i~formálně. Máme-li $N$ uzlů, z~nichž každý drží $K$ kopií dokumentu a~každý je dosažitelný $A$ adresami, vzniká přibližně
+\begin{equation*}
+S = N \cdot (K + A)
+\end{equation*}
+nezávislých míst, kde se může stav rozejít. Pro naši flotilu $N=3$, $K=3$ (tři umístění dokumentu) a~$A=2$ (drát a~bezdrát), takže $S = 3 \cdot (3+2) = 15$ míst. Když k~tomu připočteme ještě aliasy v~ssh config a~položky v~\texttt{known\_hosts}, dostaneme číslo, které roste rychleji, než jsme ochotni kontrolovat ručně.
+
+Pravděpodobnost, že alespoň jedno z~těchto míst zestárne během týdne, není malá. Označíme-li $p$ pravděpodobnost, že konkrétní místo zůstane aktuální, a~budeme-li je považovat za nezávislá, je pravděpodobnost, že celý systém zůstane v~souladu, roven $p^{S}$. Pro $S=15$ a~$p=0{,}98$ vychází přibližně $0{,}74$. To znamená, že i~při velmi slušné kázni se přibližně jednou za čtyři týdny někde rozejdeme. A~to je přesně to, co jsme zažili.
+
+\textbf{Poučení, které není o nástrojích}
+
+Nejde o~to, že bychom měli přestat používat \texttt{/etc/hosts}, ssh aliasy nebo Syncthing. Všechny tyto nástroje jsou dobré a~dělají přesně to, k~čemu byly navrženy. Poučení je jinde: každý údaj, který existuje ve více kopiích, potřebuje buď jediný zdroj pravdy, nebo pravidelnou kontrolu, která kopie porovná. A~každá automatická synchronizace potřebuje vědět, co je novější, protože jinak rozhoduje náhoda nebo hodiny.
+
+V~naší dílně jsme proto zavedli tři jednoduchá pravidla. Za prvé, kanonický text je jen jeden a~ostatní jsou odvozené. Za druhé, každý zápis do vzdáleného stroje ověřuje jeho totožnost. Za třetí, co není v~commitu, jako by neexistovalo. Nejsou to pravidla nijak půvabná. Ale jsou to pravidla, která lze zkontrolovat, a~to je víc, než nabízí většina elegantních architektur.
+
+Tři uzly mezi sebou budou mít vždycky o~něco složitější vztah než jeden. Není to vada. Je to cena za to, že síť patří nám a~ne nějaké firmě s~cizím účtem. Platíme ji drobnou, pravidelnou prací: porovnat, ověřit, zapsat. A~občas, když se tři kopie rozejdou, si sednout a~říct si, která z~nich má pravdu. Nejlepší je, když se to stane dřív, než se z~toho stane záhada.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} OpenBSD Project: \emph{ssh\_config(5)} a~\emph{known\_hosts(5)} — manuálové stránky OpenSSH, verze 10.0.
+\item \textbf{[2]} RFC 952 (1985) a~RFC 1123 (1989): \emph{DoD Internet Host Table Specification} a~\emph{Requirements for Internet Hosts}.
+\item \textbf{[3]} Syncthing Documentation: \emph{Versioning, Conflicts and File Resolution}, syncthing.net.
+\item \textbf{[4]} Git Project: \emph{githooks(5)} — \texttt{post-commit} a~\texttt{pre-commit} hooks.
+\item \textbf{[5]} Beyer, Betsy; Jones, Chris; Petoff, Jennifer; Murphy, Niall Richard (eds.): \emph{Site Reliability Engineering: How Google Runs Production Systems}. O'Reilly Media, 2016, kapitola o~konfiguračním driftu a~idempotenci.
+\item \textbf{[6]} Vlastní provozní protokoly flotily: \texttt{\textasciitilde/src/dnes/journal.md}, záznamy 2026-11-11 (18:13, 18:23, 18:32) a~2026-11-12 (11:52, 12:10, 12:30).
+\end{itemize}
+
+\par\vspace{4pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+\end{multicols}
+
+\end{document}
