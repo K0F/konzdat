@@ -253,6 +253,85 @@ Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzni
 
 ---
 
+### [TRAKTÁT VII] BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997
+> *Soukromá audience v Apoštolském paláci 4. listopadu 2026, růženec za Letopisy, protijaderný citát „Go Away You Bomb“ a devětadvacetiletý oblouk od Jana Pavla II.*
+
+![Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).](../../../../assets/art07_bologna_1997.png)
+*Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).*
+
+Ve středu 4. listopadu 2026 se v římském Apoštolském paláci odehrálo krátké setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář Bob Dylan si uprostřed italské části svého koncertního turné odskočil do Vatikánu, aby se v knihovně paláce soukromě setkal se současným papežem **Lvem XIV.** (vlastním jménem Robert Francis Prevost, který byl zvolen 8. května 2025 po odchodu papeže Františka jako vůbec první americký papež v dějinách).
+
+### Černá kapuce a bílá klerika
+Podíváme-li se na snímek z tohoto setkání, zaujme nás nejprve jeho naprostá neokázalost. Proti papeži Lvu XIV. v tradiční bílé klerice stojí Bob Dylan v dlouhém černém kabátě, černých rukavicích a černé mikině s kapucí vytaženou vysoko na hlavu. Nevypadá jako slavná hudební hvězda na státní návštěvě, ale spíše jako starý potulný mnich nebo železniční tulák z balad třicátých let, který se zastavil na kus řeči.
+
+Za tímto obrazem se přitom skrývá docela prostá lidská blízkost. Proti sobě zde stáli dva muži z amerického Středozápadu, kteří dostali při narození totéž křestní jméno: **Robert Allen Zimmerman** z hornického městečka Hibbing v Minnesotě a **Robert Francis Prevost** z dělnického předměstí Chicaga v Illinois, augustiniánský řeholník, jenž strávil dlouhá léta jako misionář v Peru.
+
+### Růženec, Letopisy a zapomenutá píseň z roku 1963
+Setkání, které pomohl domluvit vatikánský teolog P. Antonio Spadaro, doprovodila tichá výměna darů. Papež Lev XIV. předal Dylanovi požehnaný růženec, zatímco Dylan věnoval papeži výtisk své vzpomínkové knihy *Chronicles: Volume One* (*Letopisy*).
+
+Zajímavá je ale především nit, která oba muže propojila již o několik měsíců dříve. V červenci 2026 totiž papež Lev XIV. v předmluvě k vatikánské knize o míru citoval verše z Dylanova nevydaného protijaderného textu z roku 1963 *„Go Away You Bomb“* (*„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost...“*):
+
+> *„I hate a bomb that destroys humanity, I hate all this twisted insanity... Go away you bomb, dissolve in the rain!“*
+
+Je v tom kus tiché poezie dějin: text, který dvaadvacetiletý písničkář načrtl v roce 1963 na papír pro folkloristku Izzy Youngovou v newyorském Greenwich Village, se po třiašedesáti letech vrací v textu římského biskupa.
+
+### Oblouk devětadvaceti let: od Bologně 1997 k listopadu 2026
+Tato listopadová návštěva zároveň uzavírá oblouk, který začal před devětadvaceti lety. Když Dylan 27. září 1997 vystoupil na eucharistickém kongresu v Bologni před Janem Pavlem II. a třemi sty tisíci mladých lidí, zahrál tehdy *Knockin' on Heaven's Door* a *A Hard Rain's A-Gonna Fall*. Jan Pavel II. tehdy ve svém kázání odpověděl na *Blowin' in the Wind* myšlenkou, že odpověď skutečně vane ve větru — ale v dechu Ducha svatého. Tehdejší kardinál Joseph Ratzinger naproti tomu ve svých pamětech neskrýval pochybnosti, zda má „prorok pop-kultury“ na takovém shromáždění vůbec vystupovat.
+
+V listopadu 2026 už o žádném sporu nebylo slyšet. Dva stárnoucí krajané ze Středozápadu si v tichu knihovny podali ruce — jako by chtěli připomenout, že dobrá píseň a tichá modlitba mají k sobě mnohem blíže, než se zvenčí zdá.
+
+--τέχνη & kof
+
+---
+
+### [TRAKTÁT IX] KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY
+> *Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu*
+
+![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.](../../../../assets/plate_kucharka_kamila.png)
+*Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.*
+
+Při hloubkové archeologii archivních disků stanice `bazina` (svazek `/mnt/seagate/MIREK DATA/` a zálohy DOSovských kódů v `/mnt/data/archive/kof/dos/p/V/`) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o teplo domova a společný stůl.
+
+### 1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN
+V archivních souborech jednotky Turbo Pascalu (`POMUCKY.BAK`) jsme nalezli původní stopu zakladatelky:
+
+```text
+const rec : array[1..3] of string =
+  ('S PRIPOMINKAMI SE OBRACEJTE:',
+   '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
+   '  Software-salon ALTAN, Vaclavkova 2, Praha 6');
+```
+
+Ing. Helena Heroutová patřila k průkopnické generaci českých softwarových inženýrek, které v 80. a 90. letech tvořily procedurální knihovny pro Turbo Pascal a DOS v Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace `KUCHARKA.EXE` v Delphi 4 (nalezené v `/mnt/seagate/MIREK DATA/Kucharka 2/`).
+
+### 2. 510 zapsaných večeří a obědů: Kronika 1998–2021
+Společně s binárkou ležely v archivu databázové soubory `JIDLA.TXT` a `JIDLA-bohnice.TXT`. Jde o gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:
+- **3. srpna 1998:** Zahájení zápisů v Bohnicích večeří: *„PIZZA“*.
+- **4. srpna 1998:** *„Špenát, uzené maso, bramborový knedlík [večeře]“*.
+- **6. září 1998:** Záznam z dětství: *„Kuře, nudle, ananas (KRYŠTOF) [oběd]“*.
+- **13. září 1998:** Sváteční stůl: *„Maso – uzený jazyk, brambory [oslava]“*.
+- **2019–2021:** Záznamy s typizací surovin: *„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“*, *„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“*, *„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“*.
+
+### 3. Jádro algoritmu: „Vařit podle surovin“
+Při reverzním inženýrství formuláře `TForm1` a událostí `DoporucODblClick` a `DoporucDDblClick` v `KUCHARKA.EXE` vyšlo najevo, v čem spočívala skutečná síla programu:
+- **Vaření podle surovin:** Kuchař zadal, co má ve špajzu a lednici (*brambory, maso, smetana, vejce, špenát*). Algoritmus prohledal databázi a ohodnotil recepty podle počtu shodných surovin.
+- **Dávno nevařeno (`DoporucD`):** Program spočítal čas od posledního navaření pokrmu a nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v kruhu.
+- **Oblíbená jídla (`DoporucO`):** Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32×, milánské špagety 29×, domácí lečo 27×, rizoto 25×, řízek 24×, sekaná 23×, bramborák 22×).
+
+### 4. Obnovený Free Pascal: kucharka.pas (2026)
+V duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu `kucharka.pas`, zkompilovaného pomocí Free Pascalu (`fpc -O2`) do binárky `kucharka` a nasazeného i na webu `pešek.com/kucharka/`.
+
+Program v terminálu spojuje:
+- **Plné recepty z ručního sešitu Kamily Peškové** s gramážemi a postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s rumovým krémem, Kočičí oči s rybízovou marmeládou, Kuře na česneku a slanině, Sváteční taštičky s vepřovým masem, Zapečené fleky se špenátem a Kuřecí srdíčka na smetaně s rýží.
+- **Algoritmus Vařit podle surovin:** Interaktivní dotaz na zásoby ve špajzu s okamžitým vyčíslením shody ingrediencí.
+- **Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.**
+
+Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
+
+--τέχνη & kof
+
+---
+
 ### [TRAKTÁT XII] SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA
 > *Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál*
 
