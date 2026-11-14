@@ -3,7 +3,7 @@
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
-  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌒 Dorůstající srpek (Waxing Crescent) | Phase: 0.166 | Illumination: 24.8%
+  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌒 Dorůstající srpek (Waxing Crescent) | Phase: 0.167 | Illumination: 25.0%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
@@ -245,11 +245,11 @@ Druhou větví nálezu byly naskenované listy ručně psaného sešitu receptů
 
 Sešit nemá žádnou verzi, žádný changelog a žádný bug. Má jen pár mastných skvrn, a ty jsou svým způsobem nejpoctivější dokumentace.
 
-Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu kucharka.pas pro překladač Free Pascal (fpc -O2)[6]. Současně jsme postavili živé webové rozhraní v autentickém textovém stylu CRT obrazovky Turbo Pascalu 7.0. Má modrý podklad #0000AA, žluté nadpisy #FFFF55 a český fulltextový vyhledávač se skloňováním. Běží na adrese https://pešek.com/kucharka/.
+Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu kucharka.pas pro překladač Free Pascal (fpc -O2)[6]. Současně jsme postavili živý interaktivní online simulátor kuchařky v autentickém textovém stylu CRT obrazovky Turbo Pascalu 7.0. Má modrý podklad #0000AA, žluté nadpisy #FFFF55, klávesové zkratky F1–F10, algoritmus Vařit podle surovin a český fulltextový vyhledávač se skloňováním. Online simulátor běží živě na adrese https://pešek.com/kucharka/.
 
 
 --- 5. KDE SE DOOPRAVDY PROGRAMUJE ---
-Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzniklo v korporátních kancelářích. Vzniklo u teplého sporáku v Dejvicích a Bohnicích — z lásky k rodině, řádu a dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas na dělové koule.
+Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzniklo v korporátních kancelářích. Vzniklo u teplého sporáku v Dejvicích a Bohnicích — z lásky k rodině, řádu a dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas otevřít simulátor na https://pešek.com/kucharka/ a zadat dělové koule.
 
 ----------------------------------------------------------------------------
 

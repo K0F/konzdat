@@ -210,7 +210,7 @@
             <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn is-approved" data-slug="09_kucharka_v_pascalu_heroutova_kamila" onclick="toggleApproval('09_kucharka_v_pascalu_heroutova_kamila')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="/kucharka/" target="_blank" style="background:#0000aa; color:#ffff55; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[💻 ONLINE SIMULÁTOR KUCHAŘKY (/kucharka/)]</a><button type="button" class="approve-btn is-approved" data-slug="09_kucharka_v_pascalu_heroutova_kamila" onclick="toggleApproval('09_kucharka_v_pascalu_heroutova_kamila')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
             <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
             &nbsp;|&nbsp;
             <a href="clanek.md">[MD]</a>
@@ -262,9 +262,9 @@
 <h4>4. Obnovený Free Pascal (<code>kucharka.pas</code>) a&nbsp;ruční sešit Kamily Peškové</h4>
 <p>Druhou větví nálezu byly naskenované listy ručně psaného sešitu receptů <strong>Kamily Peškové</strong> a&nbsp;<strong>Heleny Heroutové</strong> (sešit <code>KAMILA_KUCHARKA</code>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>. Jsou psané kulatým inkoustovým písmem. Obsahují rodinné klenoty: <em>Zavářenou kmínovou polévku pro dva</em>, <em>Dělové koule</em>, <em>Vosí hnízda s&nbsp;rumovým krémem</em>, <em>Kočičí oči s&nbsp;rybízovou marmeládou</em>, <em>Babiččino kuře na česneku a&nbsp;slanině</em> a&nbsp;<em>Sváteční taštičky z&nbsp;listového těsta</em>.</p>
 <p>Sešit nemá žádnou verzi, žádný changelog a&nbsp;žádný bug. Má jen pár mastných skvrn, a&nbsp;ty jsou svým způsobem nejpoctivější dokumentace.</p>
-<p>Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v&nbsp;zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu <code>kucharka.pas</code> pro překladač <em>Free Pascal</em> (<code>fpc -O2</code>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[6]</sup>. Současně jsme postavili živé webové rozhraní v&nbsp;autentickém textovém stylu CRT obrazovky Turbo Pascalu 7.0. Má modrý podklad <code>#0000AA</code>, žluté nadpisy <code>#FFFF55</code> a&nbsp;český fulltextový vyhledávač se skloňováním. Běží na adrese <code>https://pešek.com/kucharka/</code>.</p>
+<p>Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v&nbsp;zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu <code>kucharka.pas</code> pro překladač <em>Free Pascal</em> (<code>fpc -O2</code>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[6]</sup>. Současně jsme postavili živý interaktivní <strong>online simulátor kuchařky</strong> v&nbsp;autentickém textovém stylu CRT obrazovky Turbo Pascalu 7.0. Má modrý podklad <code>#0000AA</code>, žluté nadpisy <code>#FFFF55</code>, klávesové zkratky <code>F1</code>–<code>F10</code>, algoritmus <em>Vařit podle surovin</em> a&nbsp;český fulltextový vyhledávač se skloňováním. Online simulátor běží živě na adrese <a&nbsp;href="https://xn--peek-h6a.com/kucharka/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/kucharka/</code></a>.</p>
 <h4>5. Kde se doopravdy programuje</h4>
-<p>Nález dokazuje prostou věc. Skutečné programátorské řemeslo u&nbsp;nás nevzniklo v&nbsp;korporátních kancelářích. Vzniklo u&nbsp;teplého sporáku v&nbsp;Dejvicích a&nbsp;Bohnicích — z&nbsp;lásky k&nbsp;rodině, řádu a&nbsp;dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas na dělové koule.</p>
+<p>Nález dokazuje prostou věc. Skutečné programátorské řemeslo u&nbsp;nás nevzniklo v&nbsp;korporátních kancelářích. Vzniklo u&nbsp;teplého sporáku v&nbsp;Dejvicích a&nbsp;Bohnicích — z&nbsp;lásky k&nbsp;rodině, řádu a&nbsp;dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas otevřít simulátor na <a&nbsp;href="https://xn--peek-h6a.com/kucharka/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/kucharka/</code></a> a&nbsp;zadat dělové koule.</p>
 <hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
 <h4>Zdroje a&nbsp;poznámky pod čarou</h4>
 <ul>
@@ -273,7 +273,7 @@
 <li><strong>[3]</strong> Databázové soubory <code>JIDLA.TXT</code>, <code>JIDLA-bohnice.TXT</code> (510 záznamů z&nbsp;let 1998–2021) a&nbsp;korpus 331 receptů převedených z&nbsp;kódování CP1250/CP852 a&nbsp;LaTeXových zlomků do čistého UTF-8 JSONu.</li>
 <li><strong>[4]</strong> Wirth, Niklaus: <em>Algorithms + Data Structures = Programs</em>. Prentice-Hall, Englewood Cliffs 1976 (základní principy záznamových struktur <code>record</code> a&nbsp;množinového vyhledávání v&nbsp;jazyce Pascal).</li>
 <li><strong>[5]</strong> Rukopisný sešit receptů Kamily Peškové a&nbsp;Heleny Heroutové (<code>KAMILA_KUCHARKA</code>), 1-bitová ditherovaná reprodukce v&nbsp;<code>assets/plate_kucharka_kamila.png</code>.</li>
-<li><strong>[6]</strong> Repozitář <code>/home/kof/src/kucharka</code> (Gitea uzel <code>boxC</code>, repozitář č. 79) a&nbsp;živá aplikace v&nbsp;režimu Turbo Pascal 7.0 CRT na <code>https://pešek.com/kucharka/</code>.</li>
+<li><strong>[6]</strong> Repozitář <code>/home/kof/src/kucharka</code> (Gitea uzel <code>boxC</code>, repozitář č. 79) a&nbsp;živá aplikace v&nbsp;režimu Turbo Pascal 7.0 CRT na <a&nbsp;href="https://xn--peek-h6a.com/kucharka/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/kucharka/</code></a>.</li>
 </ul>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>

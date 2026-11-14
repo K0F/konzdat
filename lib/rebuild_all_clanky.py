@@ -374,14 +374,30 @@ def inline_md_to_html(text):
     t = text.replace("&nbsp;", " ")
     t = html_mod.escape(t, quote=False)
 
-    # Code spans `...`
-    t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+    # Code spans `...` (if it's a URL, wrap in clickable <a>)
+    def code_or_link_repl(m):
+        inner = m.group(1)
+        if re.match(r"^https?://\S+$", inner):
+            href = inner.replace("pešek.com", "xn--peek-h6a.com")
+            return f'<a href="{href}" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>{inner}</code></a>'
+        return f"<code>{inner}</code>"
+    t = re.sub(r"`([^`]+)`", code_or_link_repl, t)
     # Bold **...**
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     # Italic *...*
     t = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
     # Links [label](url)
-    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" style="color:#111; text-decoration:underline;">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" target="_blank" style="color:#111; text-decoration:underline;">\1</a>', t)
+    # Bare URLs not already inside href="..." or <code>...</code>
+    def bare_url_repl(m):
+        url = m.group(1)
+        trail = ""
+        while url and url[-1] in ".,;:!?)":
+            trail = url[-1] + trail
+            url = url[:-1]
+        href = url.replace("pešek.com", "xn--peek-h6a.com")
+        return f'<a href="{href}" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">{url}</a>{trail}'
+    t = re.sub(r'(?<!href=")(?<!<code>)(https?://[^\s<"]+)', bare_url_repl, t)
     # Footnote markers [1], [2] in running text (not inside <strong>[1]</strong>)
     t = re.sub(r"(?<!<strong>)\[(\d{1,2})\](?!</strong>|\()", r'<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[\1]</sup>', t)
     # Czech non-breaking spaces after single-letter prepositions
@@ -891,7 +907,8 @@ def process_all_articles():
             btn_cls = "approve-btn is-approved" if is_approved else "approve-btn"
             btn_label = "✓ APPROVED (V SOUČASNÉM ČÍSLE)" if is_approved else "☐ APPROVE DO SOUČASNÉHO ČÍSLA"
             status_desc = "Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46." if is_approved else "Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED."
-            approve_top_html = f'<button type="button" class="{btn_cls}" data-slug="{slug}" onclick="toggleApproval(\'{slug}\')">{btn_label}</button>'
+            sim_btn_top = '<a href="/kucharka/" target="_blank" style="background:#0000aa; color:#ffff55; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[💻 ONLINE SIMULÁTOR KUCHAŘKY (/kucharka/)]</a>' if "kucharka" in slug else ""
+            approve_top_html = f'{sim_btn_top}<button type="button" class="{btn_cls}" data-slug="{slug}" onclick="toggleApproval(\'{slug}\')">{btn_label}</button>'
             approve_bottom_html = f'''
     <div class="approval-box">
         <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> {status_desc}</div>
@@ -1017,7 +1034,8 @@ fetch('/konzdat/approve.php?slug={slug}')
         else:
             b_cls = "fmt-btn approve-card-btn is-approved" if is_approved else "fmt-btn approve-card-btn"
             b_txt = "✓ APPROVED (V ČÍSLE)" if is_approved else "☐ APPROVE DO ČÍSLA"
-            approve_btn_card = f'<button type="button" class="{b_cls}" data-slug="{slug}" onclick="toggleCardApproval(\'{slug}\', this)">{b_txt}</button>'
+            sim_card_btn = '<a href="/kucharka/" target="_blank" class="fmt-btn" style="background:#0000aa; color:#ffff55; font-weight:bold; border-color:#000;">💻 ONLINE SIMULÁTOR (/kucharka/)</a> ' if "kucharka" in slug else ""
+            approve_btn_card = f'{sim_card_btn}<button type="button" class="{b_cls}" data-slug="{slug}" onclick="toggleCardApproval(\'{slug}\', this)">{b_txt}</button>'
         cards.append(f"""
         <li class="art-card" style="{'border: 2px solid #a00; background: #ece4e4;' if is_perex else ''}">
             <div class="art-header">
