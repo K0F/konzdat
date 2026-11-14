@@ -437,20 +437,12 @@ def build_issue(issue_code=None):
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "editorial": (
-            "List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. "
-            "Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. "
-            "Číslo Log_26_W47 přináší jediný, soustředěný redakční traktát — rozbor konfigurační složitosti mezi třemi uzly flotily: "
-            "mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií jednoho dokumentu, broadcast do mrtvé sítě Zyxelů "
-            "a hodiny, které přepíšou rozpracovanou práci. Vědomosti nesmí být privatizovány.\n\n"
-            "— Redakce The Observatoř Konzdat."
-        ) if week_num >= 47 else (
-            "List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. "
-            "Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. "
-            "Číslo Log_26_W46 přináší šestnáct samostatných textů a aktualizovaný Perex — od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, "
-            "přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, "
-            "rozbor smluv reklamních aukcí, noční záchranu dat ze starého počítače Dell, rozbor konfigurační složitosti mezi třemi uzly flotily "
-            "a oživení vertikálního V-plotteru Drkota (gomotor) na stanici bazina. Vědomosti nesmí být privatizovány.\n\n"
-            "— Redakce The Observatoř Konzdat."
+            "Dámstvo a panstvo, zdravím vás z editorialu nově vycházejícího online i samodomo tištěného Zinu Konzdat, ConZine? nevím...\n\n"
+            "Je to stále humor! Self-hosted server jede na pozadí posledního progresu neuronek revolucí každého dne. V taktu atomových hodin tahá za vzdálené, domácí, pájené i placené evropské, čínské, atlantické i tvrdě lokální Spagetti Monster uzlu v Observatoři.\n\n"
+            "Zároveň vás vybízím ke přátelské kolaboraci ve smyslu jakýchkoli podnětů nebo námětů na články do dalšího čísla, vzniká a vychází každý týden v pátek v 16:00.\n\n"
+            "Zdravím všechny a příjemnou zábavu přeju.\n\n"
+            "Pojďme to trochu rozbít))\n\n"
+            "Kof"
         ) if week_num >= 46 else (
             "List The Observatoř Konzdat vychází jako přímá, faktická a necenzurovaná kronika naší flotily, "
             "svobodné dílny a lidského úsilí. Žádný balast, žádný korporátní cloud, jen čisté železo, lidská setkání a svobodná data.\n\n"
