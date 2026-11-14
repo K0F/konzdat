@@ -4,25 +4,40 @@
 
 ![Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a 120minutová kaskáda pražského blackoutu.](../../assets/art11_blackout_chodov_schema.png)
 
-V uplynulých dnech muselo pražské Letiště Václava Havla na Ruzyni opakovaně čelit anonymním výhrůžkám o uložení výbušniny. Provoz se zastavil, na plochu vyjeli pyrotechnici a hasiči, cestující čekali v halách — a na druhém konci planety patrně seděl člověk, kterému k vyvolání celého tohoto manévru stačilo odeslat několik řádků textu přes anonymizovaný poštovní server.
+V uplynulých dnech muselo pražské Letiště Václava Havla v Ruzyni opakovaně čelit vlně anonymních elektronických výhrůžek o uložení výbušniny na palubách letadel a v odbavovacích halách[1]. Provoz na ranvejích se zastavil, k letadlům vyjeli policejní pyrotechnici, kynologové se psy a letištní hasiči, tisíce cestujících čekaly v chladném větru před terminály — a na druhém konci planety patrně seděl u obrazovky člověk nebo automatizovaný skript, kterému k vyvolání celého tohoto manévru stačilo odeslat několik řádků textu přes řetězec anonymních serverů.
 
-### Nepoměr nákladů v síťovém světě
-Podíváme-li se na takovou událost očima systémového inženýra, vidíme v ní především obrovskou asymetrii. Odeslání falešné zprávy přes zřetězené VPN uzly nebo brány sítě Tor nestojí útočníka téměř žádnou práci ani peníze. Na straně fyzického světa však týž podnět ze zákona spouští složitý bezpečnostní protokol: výjezd desítek složek, odklon letadel a škody v řádu milionů korun.
+### Asymetrie nákladů v síťovém světě
+Podíváme-li se na takovou událost očima systémového inženýra, vidíme v ní především obrovskou energetickou a nákladovou asymetrii. Odeslání podvržené výhrůžné zprávy přes zřetězené uzly VPN, šifrované brány nebo síť Tor stojí útočníka v podstatě nulovou práci a několik vteřin času. Na straně fyzického světa však týž nepatrný datový podnět ze zákona spouští masivní bezpečnostní protokol: odklon mezinárodních letů na záložní letiště v Drážďanech či Vídni, uzavření dálničních přivaděčů a přímé hospodářské škody v řádu desítek milionů korun.
 
-Je to obecnější vlastnost dnešních propojených systémů: čím je infrastruktura centralizovanější a složitější, tím snáze ji lze vyvést z rovnováhy nepatrným vnějším impulzem.
+Vyjádříme-li tento nepoměr jako pákový koeficient asymetrie A_{asym} = \frac{E_{obrana}}{E_{útok}}, zjišťujeme, že u dnešních vysoce centralizovaných dopravních a informačních uzlů dosahuje tento poměr hodnot 10^6 a vyšších. Čím je totiž systém složitější, těsněji provázaný a řízený z jediného bodu, tím snáze jej lze vyvést z rovnováhy nepatrným vnějším impulzem.
 
-### Jak je napájena Praha: tři klíčové rozvodny
-Ještě zřetelněji se tato křehkost ukazuje u elektrické sítě. Praha jako město v sobě nemá žádný velký zdroj elektrického výkonu, který by ji dokázal samostatně uživit. Celá metropole je napájena zvenčí prostřednictvím nadřazené přenosové soustavy 400 kV a transformována do městského okruhu 110 kV ve třech hlavních uzlech:
-- **Rozvodna Chodov (400/110 kV):** Klíčový jižní uzel, jehož porucha v minulosti již několikrát ukázala, jak rychle může zhasnout pravý břeh Vltavy.
-- **Rozvodna Malešice / Běchovice:** Východní napájecí větev pro průmyslové a obytné čtvrtě.
-- **Rozvodna Řeporyje / Třeboradice:** Západní a severní přívod do metropole.
+### Jak je napájena Praha: Tři klíčové rozvodny 400/110 kV
+Ještě zřetelněji než u letectví se tato strukturální křehkost ukazuje u metropolitní elektrické sítě. Málokterý obyvatel Prahy si při rozsvícení kuchyňské lampy uvědomí, že hlavní město — které v zimní špičce spotřebovává přes **1 200 MW** elektrického výkonu — nemá na svém území žádnou velkou systémovou elektrárnu, jež by je dokázala v ostrovním režimu uživit[2].
 
-### Co se děje při výpadku v prvních dvou hodinách
-Zkusíme-li si představit současný výpadek dvou z těchto uzlů, zjistíme, že moderní město je vlastně soustavou čerpadel a relé závislých na nepřetržitém přísunu proudu:
-- **0. až 5. minuta:** Zastavují se soupravy metra a tramvají, zhasíná řízení křižovatek. Nemocnice a letiště přecházejí plynule na dieselagregáty.
-- **15. až 45. minuta:** Vypadávají tlakové přečerpávací stanice vodovodní sítě ve vyšších patrech panelových a činžovních domů a oběhová čerpadla dálkového vytápění.
-- **60. až 120. minuta:** Dochází kapacita záložních baterií na běžných základnových stanicích mobilních operátorů (BTS). Jakmile zhasnou převaděče na střechách, přestávají fungovat mobilní telefony i platební terminály v obchodech.
+Celá pražská aglomerace je napájena zvenčí z nadřazené přenosové soustavy zvlášť vysokého napětí **400 kV** (provozované společností ČEPS) a transformována do městského distribučního okruhu **110 kV** (PREdistribuce) v několika klíčových uzlových rozvodnách[2]:
+- **Rozvodna Chodov (400/110 kV, jihovýchodní uzel):** Nejdůležitější napájecí bod pro pravý břeh Vltavy, Pankrác, Vinohrady, Vršovice, Spořilov a trakční měnírny metra trasy C. Když v minulosti došlo v rozvodně Chodov k technické poruše a požáru transformátoru, ukázalo se v přímém přenosu, jak během zlomku sekundy zhasne polovina metropole[3].
+- **Rozvodna Malešice / Běchovice (400/220/110 kV, východní uzel):** Páteřní přívod pro průmyslovou a obytnou východní a severovýchodní část Prahy, napojený na koridor ze středních Čech.
+- **Rozvodna Řeporyje a Třeboradice (400/110 kV, západní a severní uzel):** Napájecí brány pro levý břeh Vltavy, Dejvice, Smíchov, Ruzyni a severní terasy města.
 
-Nemá smysl z toho propadat panice; přenosová soustava ČEPS je řízena velmi zkušenými dispečery a má své kruhové zálohy. Přesto je dobré si čas od času připomenout, že všechny naše chytré aplikace končí přesně v okamžiku, kdy se v transformátoru na kraji města rozpojí jistič — a že mít v dílně nabitou baterii, kanystr vody, trochu hotovosti a funkční rádio na kličku není žádná výstřednost, ale prostá opatrnost.
+### Anatomie prvních 120 minut pražského blackoutu
+K rozpadu městské sítě přitom vůbec není nutný fyzický útok. V propojené kontinentální soustavě ENTSO-E stačí nepříznivý kaskádový souběh (porušení kritéria N-1): například prudký přetok výkonu ze severoněmeckých větrných parků kombinovaný s výpadkem některého z transformátorů 400/110 kV a následným zásahem nadproudových a podfrekvenčních ochran při poklesu kmitočtu pod 49{,}0 Hz[4].
+
+Zkusíme-li si krok za krokem projít, co se v moderním velkoměstě odehraje v prvních dvou hodinách po úplném odpojení napájení (*blackoutu*), zjistíme, že město je ve skutečnosti obrovskou soustavou elektrických čerpadel a relé:
+- **0. až 5. minuta:** V podzemí se zastavují soupravy metra a na ulicích tramvaje i trolejbusy. Zhasíná všech 650 světelných křižovatek v Praze a dopravní tepny se během čtvrthodiny ucpou. Nemocnice, řízení letového provozu a ústředny přecházejí plynule na záložní dieselagregáty.
+- **15. až 45. minuta:** Vypadávají elektrické tlakové přečerpávací stanice vodovodní sítě. Zatímco v níže položených čtvrtích u Vltavy teče voda samospádem z vodojemů ještě několik hodin, ve vyšších patrech činžovních a panelových domů na kopcích přestávají téct kohoutky a nelze splachovat. Současně se zastavují oběhová čerpadla výměníkových stanic dálkového vytápění.
+- **60. až 120. minuta:** Dochází kapacita olověných a lithiových záložních baterií na běžných střešních základnových stanicích mobilních operátorů (BTS)[4]. Jakmile postupně zhasnou převaděče v jednotlivých čtvrtích, ztratí chytré telefony signál, přestanou fungovat mobilní data, platební terminály v obchodech i bankomaty. Člověk, který má v kapse jen telefon s platební aplikací, si v tu chvíli nekoupí ani bochník chleba.
+
+### Klidná připravenost místo paniky
+Nemá nejmenší smysl z těchto scénářů propadat úzkosti; dispečeři přenosové soustavy ČEPS i pražské distribuce patří k nejzkušenějším inženýrům v zemi a mají vypracované přesné plány pro start ze tmy (*black start* za pomoci přečerpávacích a vodních elektráren Štěchovice a Dlouhé stráně).
+
+Přesto je pro každého z nás užitečné si čas od času připomenout, že všechny naše chytré cloudové služby končí přesně v okamžiku, kdy se v rozvodně na kraji města rozpojí výkonový vypínač. Mít v dílně a v domácnosti nabitý akumulátor 12 V, kanystr pitné vody, svíčky, trochu hotovosti v drobných bankovkách, papírovou mapu a obyčejné bateriové rádio naladěné na střední nebo velmi krátké vlny není žádná podivínská výstřednost — je to prostě zdravý selský rozum a úcta k fyzikálním zákonům.
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** Policie ČR — Ředitelství služby cizinecké policie a Letiště Praha, a.s.: protokoly o mimořádných bezpečnostních opatřeních na Letišti Václava Havla Praha při anonymních bombových hrozbách, listopad 2026.
+- **[2]** ČEPS, a.s. & PREdistribuce, a.s.: *Schéma přenosové a distribuční soustavy ČR (uzlové rozvodny 400/110 kV Chodov, Malešice, Řeporyje, Třeboradice a desetiletý plán rozvoje soustavy)*.
+- **[3]** Energetický regulační úřad (ERÚ) & Magistrát hl. m. Prahy: *Analýza výpadku rozvodny 110 kV Chodov a krizový plán hl. m. Prahy pro případ rozsáhlého přerušení dodávek elektrické energie (Blackout)*.
+- **[4]** ENTSO-E: *Network Code on Emergency and Restoration (NC ER, Nařízení Komise EU 2017/2196)* — prahové kmitočty automatického odlehčování sítě (UFLS při 49,0 Hz) a autonomie záložních zdrojů telekomunikačních uzlů.
 
 --τέχνη & kof

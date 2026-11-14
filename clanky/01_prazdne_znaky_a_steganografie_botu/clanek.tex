@@ -68,32 +68,63 @@
 \end{center}\vspace{4pt}
 
 
-Výchozím bodem při práci s~jakýmkoli textem na počítači byla po dlouhá desetiletí prostá úmluva: to, co vidíme na obrazovce, odpovídá tomu, co je uloženo v~paměti stroje. Člověk píše slova, odděluje je mezerou a~stroj tyto znaky jeden po druhém převádí do číselných hodnot. V~poslední době se však do této zdánlivě samozřejmé rovnováhy vkrádá zvláštní nešvar, který stojí za pozornější prozkoumání. Jde o~takzvané neviditelné neboli nulové znaky standardu Unicode.
+Zkopírujete z~webu jeden řádek kódu, vložíte ho do terminálu a~překladač zahlásí chybu na místě, kde nic není. Díváte se na čistý řádek. Překladač se dívá na tři bajty, které vy nevidíte. Oba máte pravdu, jen jeden z~vás je člověk.
 
-\textbf{K čemu slouží neviditelný znak?}
-Abychom byli spravedliví, tyto znaky nevznikly se zlým úmyslem. Standard Unicode musel obsáhnout stovky světových písem, z~nichž mnohá — například arabština nebo indická písma — vyžadují jemné řízení toho, zda se dvě sousední písmena v~tisku spojí do slitku, nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Za tímto účelem byly zavedeny řídicí znaky s~nulovou šířkou:
+Po desetiletí platila při práci s~textem prostá úmluva: co vidíme na obrazovce nebo na papíře, odpovídá tomu, co leží v~paměti stroje. Člověk píše slova, odděluje je mezerou a~počítač převádí znaky jeden po druhém na čísla. V~době sedmibitového kódu ASCII (1963–1968) nebylo v~tabulce mnoho místa pro nejasnosti. Každé číslo od \texttt{32} do \texttt{126} mělo svůj jasný grafický tvar\textsuperscript{[1]}.
+
+Do této rovnováhy se v~posledních letech vkrádá zvláštní nešvar. Jde o~takzvané neviditelné neboli nulové znaky standardu Unicode. Nenápadně ruší starou zásadu \emph{WYSIWYG} (\emph{What You See Is What You Get}). Dnes by se spíš hodilo \emph{What You See Is Roughly What You Get}.
+
+\textbf{Neviditelný znak s~dobrými úmysly}
+Buďme k~tvůrcům norem spravedliví: tyto znaky nevznikly ze zlého úmyslu. Konsorcium Unicode na počátku devadesátých let navrhovalo jednotné kódování pro všechny jazyky světa\textsuperscript{[2]}. Muselo obsáhnout stovky odlišných písem.
+
+Mnohá z~nich, například arabština, perština nebo indické písmo dévanágarí, vyžadují jemné řízení spojování písmen. Dvě sousední písmena se v~tisku buď spojí do jednoho grafického slitku (ligatury), nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Pro tento typografický účel přibyla do tabulky celá rodina řídicích znaků s~nulovou šířkou:
 \begin{itemize}
-\item \textbf{Zero-Width Space (U+200B, v~UTF-8 bajty \texttt{0xE2 0x80 0x8B}):} Znak pro mezislovní předěl, který na obrazovce nezabírá vůbec žádné místo.
-\item \textbf{Zero-Width Non-Joiner (U+200C) a~Joiner (U+200D):} Znaky řídící spojování sousedních glyfů.
-\item \textbf{Byte Order Mark (U+FEFF):} Značka pořadí bajtů, která se uprostřed věty chová jako neviditelná pevná mezera.
-\item \textbf{Bidi Overrides (U+202E, U+202D):} Znaky, které dokážou uprostřed řádku otočit směr čtení zleva doprava na směr zprava doleva.
+\item \textbf{Zero-Width Space (ZWSP, \texttt{U+200B}, v~UTF-8 bajty \texttt{0xE2 0x80 0x8B}):} Znak pro povolený mezislovní zlom řádku, který na obrazovce nezabírá vůbec žádné místo.
+\item \textbf{Zero-Width Non-Joiner (ZWNJ, \texttt{U+200C}) a~Zero-Width Joiner (ZWJ, \texttt{U+200D}):} Neviditelné značky, které přikazují sazečskému stroji rozpojit nebo naopak spojit dva sousední znaky.
+\item \textbf{Word Joiner (\texttt{U+2060}) a~Byte Order Mark (BOM, \texttt{U+FEFF}):} Značka pořadí bajtů, která se při vložení doprostřed věty chová jako neviditelná nezlomitelná mezera.
+\item \textbf{Bidirectional Overrides (\texttt{U+202A} až \texttt{U+202E}, \texttt{U+2066} až \texttt{U+2069}):} Řídicí znaky pro obousměrnou sazbu, které dokážou uprostřed řádku nepozorovaně otočit směr čtení zleva doprava na směr zprava doleva.
+\item \textbf{Variation Selectors (\texttt{U+FE00} až \texttt{U+FE0F}, \texttt{U+E0100} až \texttt{U+E01EF}):} Hladina šestnácti a~posléze dvou set padesáti šesti neviditelných příznaků, které se lepí za předchozí písmeno.
 \end{itemize}
 
-\textbf{Když si stroje šeptají za zády čtenáře}
-Vtip — a~zároveň jistá záludnost — spočívá v~tom, že zatímco lidské oko tyto znaky v~textu vůbec nezaznamená, pro stroj jsou to plnohodnotné číselné hodnoty jako každé jiné písmeno. Zkusíme-li si představit, že znak \texttt{U+200B} znamená nulu a~znak \texttt{U+200C} jedničku, zjistíme, že do úplně obyčejné věty o~počasí lze mezi jednotlivá slova poschovávat celé věty v~binárním kódu.
+\textbf{Šeptanda mezi stroji}
+Záludnost je v~tom, že lidské oko tyto znaky nezaznamená, kdežto pro stroj jsou to plnohodnotná čísla jako každé jiné písmeno. Představme si, že znak \texttt{U+200B} znamená binární nulu ($0$) a~znak \texttt{U+200C} binární jedničku ($1$). K~zakódování jednoho bajtu tajné informace pak stačí osm neviditelných značek.
 
-To, co dříve bývalo hříčkou kryptografů, dnes běžně využívají automatizované skripty a~velké jazykové modely jako neviditelný vodoznak (\emph{watermarking}). Zkopírujete-li si z~webu odstavec textu, často si s~ním do svého souboru přenesete i~skrytý otisk, podle něhož lze zpětně vysledovat, odkud text pochází a~kdo jej vygeneroval.
+Do obyčejné věty o~počasí lze tak mezi slova poschovávat celé věty v~binárním kódu. Věta „Zítra bude pod mrakem“ může nést víc informací než celá předpověď. Při přenosu $N$ neviditelných znaků s~abecedou o~velikosti $k$ nese každý znak $\log_2(k)$ bitů. Při použití šestnácti selektorů variant \texttt{U+FE00..U+FE0F} je $k=16$, takže každý neviditelný znak nese přesně $\log_2(16) = 4$~bity skryté informace:
+\begin{equation*}
+C_{\text{stego}} = N \cdot \log_2(k)\quad [\text{bitů na odstavec}]
+\end{equation*}
+Kdysi to byla akademická hříčka kryptografů\textsuperscript{[3]}. Dnes ji masově využívají automatizované skripty, reklamní sítě a~velké jazykové modely jako neviditelný vodoznak (\emph{syntactic watermarking}).
 
-\textbf{Zmatek v překladačích a příkazové řádce}
-Ještě nepříjemnější situace nastává, když takový text vložíme do zdrojového kódu programu. Počítačový překladač totiž není navržen k~tomu, aby odhadoval, co jsme měli na mysli; čte bajt po bajtu s~naprostou doslovností:
+Zkopírujete-li z~webového rozhraní odstavec do poznámkového bloku, často si s~ním přenesete i~skrytý identifikátor relace, časovou známku nebo instrukci pro dalšího robota. Stroje si začaly psát poznámky na okraj lidského jazyka. Čtenář ani autor o~nich nemají tušení, což je u~poznámek na okraji novinka.
+
+\textbf{Trojský kůň v~překladači a~v~terminálu}
+Horší je, když se takto okořeněný text dostane do zdrojového kódu nebo do příkazového řádku. Překladač neodhaduje lidské pohnutky. Jeho lexikální analyzátor (\emph{lexer}) čte proud bajtů s~mechanickou doslovností úředníka, který nepřijme formulář s~kaňkou:
 \begin{itemize}
-\item \textbf{Překladače jazyka C (\texttt{gcc}, \texttt{clang}):} Narazí-li kompilátor v~kódu na nezlomitelnou mezeru (\texttt{0xC2 0xA0}) nebo nulový znak zkopírovaný z~prohlížeče, zastaví se s~hlášením \texttt{error: stray '\textbackslash{}302' in program}. Na obrazovce přitom vidíte zcela čistý řádek bez jediné chyby.
-\item \textbf{Python a~odsazování bloků:} V~jazyce Python určují mezery na začátku řádku samotnou logiku programu. Připlete-li se mezi běžné mezery (\texttt{0x20}) jediný neviditelný znak, program skončí chybou \texttt{SyntaxError: invalid non-printable character U+200B} a~začátečník i~zkušený programátor nad tím může strávit dlouhé minuty marného hledání.
-\item \textbf{Příkazový řádek (Bash):} Neviditelný znak na konci prvního řádku skriptu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že operační systém ohlásí \texttt{no such file or directory}. Hledá totiž program jménem \texttt{bash} s~neviditelným znakem na konci.
+\item \textbf{Překladače jazyka C (\texttt{gcc}, \texttt{clang}):} Narazí-li kompilátor v~kódu mimo textový řetězec na nezlomitelnou mezeru (\texttt{0xC2 0xA0}) nebo na nulový znak \texttt{U+200B} zkopírovaný z~webové dokumentace, okamžitě zastaví překlad s~chybovým hlášením \texttt{error: stray '\textbackslash{}342' in program}. V~běžném editoru přitom vidíte čistý řádek bez jediné chyby.
+\item \textbf{Python a~odsazování bloků:} V~jazyce Python určují prázdné znaky na začátku řádku samotnou logiku a~strukturu programu. Připlete-li se mezi běžné mezery (\texttt{0x20}) jediný neviditelný znak, skončí skript chybou \texttt{SyntaxError: invalid non-printable character U+200B}.
+\item \textbf{Příkazový řádek (Bash / POSIX sh):} Neviditelný znak přilepený na konec prvního řádku skriptu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že jádro Linuxu při spuštění ohlásí zdánlivě nesmyslnou chybu \texttt{bad interpreter: No such file or directory}. Systém totiž na disku hledá program, jehož jméno končí třemi neviditelnými bajty. Nenajde ho a~má pravdu.
+\item \textbf{Útok typu Trojan Source (CVE-2021-42574):} Jak popsali výzkumníci z~univerzity v~Cambridge\textsuperscript{[4]}, pomocí obousměrných znaků \texttt{U+202E} (Right-to-Left Override) lze napsat zdrojový kód v~jazyce~C nebo Rust tak, že lidský kontrolor vidí na obrazovce neškodnou poznámku v~komentáři, zatímco překladač vidí a~přeloží výkonný příkaz, který přeskočí ověření hesla.
 \end{itemize}
 
-\textbf{Návrat k poctivému textu}
-Chceme-li si zachovat důvěru v~to, co čteme a~píšeme, musíme trvat na starém dobrém pravidle: co je v~souboru, má být vidět i~očima. V~naší síti jsme si proto napsali drobný nástroj \texttt{clip-sanitizer}, který při kopírování textu přes schránku všechny tyto skryté značky tiše odstraní. Text tak zůstává tím, čím má být — poctivým prostředkem dorozumění mezi lidmi i~se strojem.
+\textbf{Hygiena textu: filtr v~rouře}
+Chceme-li důvěřovat tomu, co čteme, píšeme a~kompilujeme, musíme trvat na starém inženýrském pravidle. Co je uloženo v~souboru, musí být vidět i~očima. Černé pasažéry v~souboru odhalíte, když ho v~terminálu proženete klasickým unixovým filtrem \texttt{cat -A} nebo \texttt{od -tx1 -tc}. Tam se neviditelné znaky konečně ukážou v~celé své nahotě, jako osmičkové kódy.
+
+V~naší síti jsme šli o~krok dál. Nasadili jsme drobný démon \texttt{clip-sanitizer}\textsuperscript{[5]}. Sleduje události schránky X11 přes \texttt{clipnotify} a~každý zkopírovaný text v~milisekundě očistí od nulových a~řídicích znaků Unicode:
+\begin{verbatim}
+sed 's/[\xe2\x80\x8b-\xe2\x80\x8f\xe2\x80\xaa-\xe2\x80\xae\xef\xbb\xbf]//g'
+\end{verbatim}
+Zní to jako drobná technická obrana. Jde ale o~elementární hygienu myšlení. Text má zůstat tím, čím byl od vynálezu knihtisku: poctivým a~čitelným záznamem lidské řeči. Ne neviditelným kanálem pro šepot cizích automatů. Ti ať si šeptají někde jinde, nejlépe v~sedmibitovém ASCII.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} American Standards Association: \emph{USA Standard Code for Information Interchange (USASCII, ANSI X3.4-1968)}. Základní 7bitová tabulka tisknutelných a~řídicích znaků.
+\item \textbf{[2]} The Unicode Consortium: \emph{The Unicode Standard, Version 15.1 — Core Specification}, kap.~23 (\emph{Special Areas and Format Characters: Zero-Width Spaces, Joiners, and Bidirectional Ordering}), Mountain View, CA.
+\item \textbf{[3]} Petitcolas, Fabien A.~P., Anderson, Ross J. \& Kuhn, Markus G.: \emph{Information Hiding — A Survey}. Proceedings of the IEEE, roč.~87, č.~7, s.~1062–1078, červenec 1999.
+\item \textbf{[4]} Boucher, Nicholas \& Anderson, Ross: \emph{Trojan Source: Invisible Vulnerabilities}. University of Cambridge Computer Laboratory, CVE-2021-42574 / CVE-2021-42694, listopad 2021.
+\item \textbf{[5]} Zdrojový skript \texttt{/home/kof/bin/clip-sanitizer} a~služba \texttt{clip-sanitizer.service} běžící nad X11 schránkou flotily (\texttt{t520}, \texttt{bazina}), listopad 2026.
+\end{itemize}
 
 \par\vspace{4pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 \end{multicols}

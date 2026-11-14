@@ -39,12 +39,24 @@ Při archeologickém průzkumu starých disků na stanici \texttt{bazina} jsme o
 
 Míchat na jednom stole síťové protokoly, kolísání frekvence 50~Hz, překladače C a~kynuté buchty se švestkovými povidly se může zdát podivné. Z~vlastní zkušenosti ale vím, že uspořádat poznatky do jednoduché, trvanlivé a~otevřené struktury má vždy týž smysl. Ať jde o~zdrojový kód jádra, nebo o~rodinnou kuchařku. Rozdíl je hlavně v~tom, že kuchařka se při chybě nezkompiluje, ale připálí.
 
-\subsubsection*{6. Razítko APPROVED}
-Programování ani psaní těchto archů nepovažuji za uzavřenou vědu pro zasvěcené. Je to trpělivý pokus zformulovat myšlenku tak jasně, aby přežila v~paměti stroje i~na papíře.
+\subsubsection*{6. Devět kopií doktríny, zamčená Samba a záchrana Btrfs}
+Druhá polovina týdne přinesla lekci z~pokory před vlastní složitostí. Zjistili jsme, že na uzlech \texttt{bazina} a~\texttt{boxC} zůstala v~\texttt{/etc/hosts} mrtvá adresa staré sítě (\texttt{192.168.1.100}), takže příkaz \texttt{ssh t520} mířil místo na hlavní notebook do telefonu na stole. Srovnali jsme proto adresní tabulky (\texttt{t520} na \texttt{.103}, \texttt{bazina} na \texttt{.104}, \texttt{boxC} na \texttt{.101}), přidali do skriptu \texttt{sync-techne} ověření vzdáleného jména stroje a~sjednotili devět rozrůzněných kopií souboru \texttt{AGENTS.md} do jediného zdroje pravdy.
+
+Na úložišti \texttt{/mnt/kof17} serveru \texttt{boxC} jsme zároveň uzavřeli forenzní vyšetřování nočního incidentu ze 4.~listopadu, kdy otevřený port 445 a~přístup \texttt{guest ok = yes} v~Sambě umožnil automatizovanému skriptu přepsat hlavičky souborů příponou \texttt{.want\_to\_cry}. Sambu jsme okamžitě uzamkli do režimu pouze pro čtení ověřenému uživateli \texttt{kof}, exporty NFS omezili výhradně na ověřené adresy lokální sítě a~seznamy zasažených cest uložili na šifrované zálohy USB. Na stanici \texttt{bazina} jsme mezitím aktivovali trvalý komprimovaný swap \texttt{/dev/zram0} (\textbf{7,8~GB} algoritmem \texttt{zstd} s~prioritou 100) a~na \texttt{t520} povýšili živý snímek Btrfs (ID~261) na kanonický kořenový podsvazek \texttt{@} v~zavaděči GRUB.
+
+\subsubsection*{7. Návrat kreslicího stroje Drkota, sluchátka a 7\,774 písní}
+Sobotní odpoledne patřilo mechanice, inkoustu a~zvuku. Z~archivních adresářů všech tří počítačů jsme do repozitáře \texttt{\textasciitilde{}/src/gomotor} shromáždili veškeré generace vertikálního V-plotteru \textbf{Drkota} (\texttt{motorizovanaKresba01..05}, \texttt{legacy\_2023} i~firmware pro Arduino Uno s~CNC Shieldem~V3)\textsuperscript{[7]}. Přesným měřením na papíře jsme zkalibrovali kinematiku na \textbf{10\,000 kroků = 52,5~mm} ($\text{StepsPerMm} = 190{,}4762$) a~rozteč úchytů gondoly na \textbf{45,0~mm}.
+
+Záškuby krokových motorů jsme odstranili přímým zápisem do registrů \texttt{PORTD} a~odpojením časovače \texttt{Timer1} během pohybu. Aby servo pera fungovalo bez ohledu na to, do kterého konektoru na desce CNC Shield~V3 je zrovna zapojené, vysílá nyní firmware řídicí pulz současně na všech osm kandidátních pinů (\texttt{9, 10, 11, 12, 13, 4, 7, A3}). Nouzové zastavení (\emph{E-Stop} / \texttt{Ctrl+C}) okamžitě zvedne pero (\texttt{P1}) a~vynuluje souřadnicový počátek (\texttt{Z0}) přímo v~bodě zastavení. Plotr jsme fyzicky přepojili na uzel \texttt{bazina} (\texttt{/dev/ttyUSB0}), vybavili jej lokálním jazykovým subagentem \texttt{drkota-qwen} (model \texttt{Qwen3-8B} na portu \texttt{8080}) a~celoflotilovým skillem \texttt{tiskni-na-drkote}.
+
+Nakonec jsme na serveru \texttt{boxC} odstranili zapomenutý soubor \texttt{\textasciitilde{}/.asoundrc}, který posílal zvuk do neexistující třetí zvukové karty, a~probudili sluchátkový výstup \texttt{bcm2835 Headphones} z~$-56\,\text{dB}$ na plných $0\,\text{dB}$. Na stanici \texttt{bazina} jsme pak spustili hudebního démona \texttt{mpd} napojeného na archiv \textbf{7\,774 skladeb} v~\texttt{/mnt/data/Music}.
+
+\subsubsection*{8. Razítko APPROVED}
+Programování, kreslení plotrem ani psaní těchto archů nepovažuji za uzavřenou vědu pro zasvěcené. Je to trpělivý pokus zformulovat myšlenku tak jasně, aby přežila v~paměti stroje i~na papíře.
 
 Aby do čísla vstupovaly jen texty, které jsme skutečně prošli a~ověřili, přidali jsme do webového rozhraní každého článku přepínač \texttt{[ APPROVED ]}. Do tisku a~hlavního vydání tak procházejí pouze schválené traktáty. Byrokracie dorazila i~do samizdatu, aspoň má podobu jednoho tlačítka.
 
-Odložte proto klidně tento přehled a~začtěte se přímo do patnácti textů nového čísla. Disk spí, linka drží a~Měsíc je v~RAM.
+Odložte proto klidně tento přehled a~začtěte se přímo do šestnácti textů nového čísla. Disk spí, linka drží, Drkota kreslí a~Měsíc je v~RAM.
 
 \par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
 \subsubsection*{Zdroje a poznámky pod čarou}
@@ -53,7 +65,8 @@ Odložte proto klidně tento přehled a~začtěte se přímo do patnácti textů
 \item \textbf{[1]} Pešek, Kryštof (\emph{Kof}): \emph{Processing Beta — Syntetický obraz, algoritmus a interakce}. Open-source rukopis a archiv skic, Praha, repozitář \texttt{https://github.com/K0F/processing\_1}.
 \item \textbf{[2]} Palmer, Sean B. \& Pešek, K.: \emph{moonphase — Výpočet synodické lunace a osvětlení měsíčního disku}. Skript \texttt{/home/kof/bin/moonphase --json} (2. měsíční cyklus Konzdatu, listopad 2026).
 \item \textbf{[3]} IEEE Standard 1588-2008: \emph{Precision Clock Synchronization Protocol for Networked Measurement and Control Systems (PTP)}. Konfigurace \texttt{ptp4l} / \texttt{phc2sys} na rozhraní Intel 82579LM (\texttt{/dev/ptp0}, uzel \texttt{t520}).
-\item \textbf{[4]} Systémový žurnál flotily \texttt{\textasciitilde{}/src/dnes/journal.md} a repozitář příkazů \texttt{home:repos/now.git}, záznamy z~6.–10.~listopadu 2026 (optimalizace \texttt{tmpfs} v~\texttt{/dev/shm}).
+\item \textbf{[4]} Systémový žurnál flotily \texttt{\textasciitilde{}/src/dnes/journal.md} a repozitář příkazů \texttt{home:repos/now.git}, záznamy z~6.–14.~listopadu 2026 (optimalizace \texttt{tmpfs} v~\texttt{/dev/shm}, \texttt{sync-techne}, \texttt{zram0} a~uzavření Samby).
 \item \textbf{[5]} Telemetrický protokol modemu TP-Link Archer VR400 (Broadcom xDSL CLI): parametry linky VDSL2 profilu 17a, skripty \texttt{/home/kof/bin/archer-ctl} a~\texttt{archer-watchdog.service}.
 \item \textbf{[6]} Projekt \texttt{processing.h} a transpiler \texttt{pde2c}: modulární hlavičkové soubory v~\texttt{/home/kof/src/processing.h/include/}, verifikováno na uzlech \texttt{t520} (Arch Linux) a~\texttt{bazina} (Debian 13).
+\item \textbf{[7]} Vertikální V-plotter \emph{Drkota} (\texttt{gomotor}): repozitář \texttt{/home/kof/src/gomotor}, firmware \texttt{drkota\_firmware.ino} na uzlu \texttt{bazina:/dev/ttyUSB0}, ovladač \texttt{drkota-qwen} (\texttt{Qwen3-8B}) a~skill \texttt{tiskni-na-drkote}.
 \end{itemize}

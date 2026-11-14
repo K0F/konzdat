@@ -22,7 +22,7 @@ ARTICLE_META = {
     "00_sedmidenni_kronika_flotily_a_metabolismus_casu": {
         "num": "PEREX",
         "title": "KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM",
-        "subtitle": "Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě a čistotě lidského slova",
+        "subtitle": "Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě, úklidu devíti kopií jedné doktríny, souborech .want_to_cry a návratu kreslicího stroje Drkota na bazině",
         "ill": "assets/plate_07_fleet_blueprint.png",
         "caption": "Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí a přímou telemetrií bez korporátního cloudu."
     },
@@ -130,6 +130,13 @@ ARTICLE_META = {
         "subtitle": "Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13",
         "ill": "assets/art15_wanttocry_dmz_forensics.png",
         "caption": "Obr. 15: Anatomie útoku EternalBlue (port 445/SMBv1), částečné šifrování 4096B hlavičky a forenzní záchrana dat přes Debian 13 Live."
+    },
+    "16_slozitost_serveru_mezi_trema_uzly": {
+        "num": "XVI",
+        "title": "SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH",
+        "subtitle": "Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do mrtvé sítě Zyxelů a hodiny, které přepíšou rozpracovanou práci",
+        "ill": "assets/art16_triple_node_config_drift.png",
+        "caption": "Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází."
     }
 }
 

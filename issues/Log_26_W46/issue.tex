@@ -45,18 +45,18 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W46}}\par\vspace{3pt}
 {\small\foliofont \textbf{O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 07 - NOV 13, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající srpek (Waxing Crescent) | Phase: 0.133 | Illumination: 16.4\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 08 - NOV 14, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající srpek (Waxing Crescent) | Phase: 0.165 | Illumination: 24.6\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
 \textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
-{\itshape\small List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. Číslo Log\_26\_W46 přináší šestnáct samostatných textů --- od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí, noční záchranu dat ze starého počítače Dell a rozbor konfigurační složitosti mezi třemi uzly flotily. Vědomosti nesmí být privatizovány.\par\vspace{2pt} --- Redakce The Observatoř Konzdat.}}}
+{\itshape\small List The Observatoř Konzdat vychází jako věcná kronika naší dílny na periferii Vinohrad, lokální sítě a společné práce. Hovoříme-li o stroji, míníme tím otevřenou soustavu, jejíž vnitřní chod si dokážeme ověřit, opravit a trpělivě předat dál. Číslo Log\_26\_W46 přináší šestnáct samostatných textů a aktualizovaný Perex --- od filtrování neviditelných znaků Unicode ve schránce a historie veřejnoprávních vysílačů, přes rekonstrukci rodinné kuchařky v Pascalu a ranní měření kmitočtu 50Hz sítě, až po jednoduchou statistiku Markovových řetězců, rozbor smluv reklamních aukcí, noční záchranu dat ze starého počítače Dell, rozbor konfigurační složitosti mezi třemi uzly flotily a oživení vertikálního V-plotteru Drkota (gomotor) na stanici bazina. Vědomosti nesmí být privatizovány.\par\vspace{2pt} --- Redakce The Observatoř Konzdat.}}}
 \vspace{6pt}
 \begin{multicols}{2}
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W46}
 }}\par\vspace{3pt}
-{\scriptsize\textit{Kompletní soubor šestnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+{\scriptsize\textit{Soubor 8 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
 \noindent\textbf{\normalsize\headfont [I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG}\par\vspace{2pt}
 {\scriptsize\foliofont \textit{Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti}}\par\vspace{2pt}
@@ -65,32 +65,62 @@
 \includegraphics[width=0.94\linewidth]{../../assets/art01_unicode_stego.png}\\[1pt]
 {\tiny\textit{Obr. 1: Anatomie neviditelného spektra Unicode (ZWSP U+200B, ZWNJ U+200C, BOM U+FEFF) a kolize v lexikálním analyzátoru.}}
 \end{center}\vspace{3pt}
-Výchozím bodem při práci s~jakýmkoli textem na počítači byla po dlouhá desetiletí prostá úmluva: to, co vidíme na obrazovce, odpovídá tomu, co je uloženo v~paměti stroje. Člověk píše slova, odděluje je mezerou a~stroj tyto znaky jeden po druhém převádí do číselných hodnot. V~poslední době se však do této zdánlivě samozřejmé rovnováhy vkrádá zvláštní nešvar, který stojí za pozornější prozkoumání. Jde o~takzvané neviditelné neboli nulové znaky standardu Unicode.
+Zkopírujete z~webu jeden řádek kódu, vložíte ho do terminálu a~překladač zahlásí chybu na místě, kde nic není. Díváte se na čistý řádek. Překladač se dívá na tři bajty, které vy nevidíte. Oba máte pravdu, jen jeden z~vás je člověk.
 
-\textbf{K čemu slouží neviditelný znak?}
-Abychom byli spravedliví, tyto znaky nevznikly se zlým úmyslem. Standard Unicode musel obsáhnout stovky světových písem, z~nichž mnohá — například arabština nebo indická písma — vyžadují jemné řízení toho, zda se dvě sousední písmena v~tisku spojí do slitku, nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Za tímto účelem byly zavedeny řídicí znaky s~nulovou šířkou:
+Po desetiletí platila při práci s~textem prostá úmluva: co vidíme na obrazovce nebo na papíře, odpovídá tomu, co leží v~paměti stroje. Člověk píše slova, odděluje je mezerou a~počítač převádí znaky jeden po druhém na čísla. V~době sedmibitového kódu ASCII (1963–1968) nebylo v~tabulce mnoho místa pro nejasnosti. Každé číslo od \texttt{32} do \texttt{126} mělo svůj jasný grafický tvar\textsuperscript{[1]}.
+
+Do této rovnováhy se v~posledních letech vkrádá zvláštní nešvar. Jde o~takzvané neviditelné neboli nulové znaky standardu Unicode. Nenápadně ruší starou zásadu \emph{WYSIWYG} (\emph{What You See Is What You Get}). Dnes by se spíš hodilo \emph{What You See Is Roughly What You Get}.
+
+\textbf{Neviditelný znak s~dobrými úmysly}
+Buďme k~tvůrcům norem spravedliví: tyto znaky nevznikly ze zlého úmyslu. Konsorcium Unicode na počátku devadesátých let navrhovalo jednotné kódování pro všechny jazyky světa\textsuperscript{[2]}. Muselo obsáhnout stovky odlišných písem.
+
+Mnohá z~nich, například arabština, perština nebo indické písmo dévanágarí, vyžadují jemné řízení spojování písmen. Dvě sousední písmena se v~tisku buď spojí do jednoho grafického slitku (ligatury), nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Pro tento typografický účel přibyla do tabulky celá rodina řídicích znaků s~nulovou šířkou:
 \begin{itemize}
-\item \textbf{Zero-Width Space (U+200B, v~UTF-8 bajty \texttt{0xE2 0x80 0x8B}):} Znak pro mezislovní předěl, který na obrazovce nezabírá vůbec žádné místo.
-\item \textbf{Zero-Width Non-Joiner (U+200C) a~Joiner (U+200D):} Znaky řídící spojování sousedních glyfů.
-\item \textbf{Byte Order Mark (U+FEFF):} Značka pořadí bajtů, která se uprostřed věty chová jako neviditelná pevná mezera.
-\item \textbf{Bidi Overrides (U+202E, U+202D):} Znaky, které dokážou uprostřed řádku otočit směr čtení zleva doprava na směr zprava doleva.
+\item \textbf{Zero-Width Space (ZWSP, \texttt{U+200B}, v~UTF-8 bajty \texttt{0xE2 0x80 0x8B}):} Znak pro povolený mezislovní zlom řádku, který na obrazovce nezabírá vůbec žádné místo.
+\item \textbf{Zero-Width Non-Joiner (ZWNJ, \texttt{U+200C}) a~Zero-Width Joiner (ZWJ, \texttt{U+200D}):} Neviditelné značky, které přikazují sazečskému stroji rozpojit nebo naopak spojit dva sousední znaky.
+\item \textbf{Word Joiner (\texttt{U+2060}) a~Byte Order Mark (BOM, \texttt{U+FEFF}):} Značka pořadí bajtů, která se při vložení doprostřed věty chová jako neviditelná nezlomitelná mezera.
+\item \textbf{Bidirectional Overrides (\texttt{U+202A} až \texttt{U+202E}, \texttt{U+2066} až \texttt{U+2069}):} Řídicí znaky pro obousměrnou sazbu, které dokážou uprostřed řádku nepozorovaně otočit směr čtení zleva doprava na směr zprava doleva.
+\item \textbf{Variation Selectors (\texttt{U+FE00} až \texttt{U+FE0F}, \texttt{U+E0100} až \texttt{U+E01EF}):} Hladina šestnácti a~posléze dvou set padesáti šesti neviditelných příznaků, které se lepí za předchozí písmeno.
 \end{itemize}
 
-\textbf{Když si stroje šeptají za zády čtenáře}
-Vtip — a~zároveň jistá záludnost — spočívá v~tom, že zatímco lidské oko tyto znaky v~textu vůbec nezaznamená, pro stroj jsou to plnohodnotné číselné hodnoty jako každé jiné písmeno. Zkusíme-li si představit, že znak \texttt{U+200B} znamená nulu a~znak \texttt{U+200C} jedničku, zjistíme, že do úplně obyčejné věty o~počasí lze mezi jednotlivá slova poschovávat celé věty v~binárním kódu.
+\textbf{Šeptanda mezi stroji}
+Záludnost je v~tom, že lidské oko tyto znaky nezaznamená, kdežto pro stroj jsou to plnohodnotná čísla jako každé jiné písmeno. Představme si, že znak \texttt{U+200B} znamená binární nulu ($0$) a~znak \texttt{U+200C} binární jedničku ($1$). K~zakódování jednoho bajtu tajné informace pak stačí osm neviditelných značek.
 
-To, co dříve bývalo hříčkou kryptografů, dnes běžně využívají automatizované skripty a~velké jazykové modely jako neviditelný vodoznak (\emph{watermarking}). Zkopírujete-li si z~webu odstavec textu, často si s~ním do svého souboru přenesete i~skrytý otisk, podle něhož lze zpětně vysledovat, odkud text pochází a~kdo jej vygeneroval.
+Do obyčejné věty o~počasí lze tak mezi slova poschovávat celé věty v~binárním kódu. Věta „Zítra bude pod mrakem“ může nést víc informací než celá předpověď. Při přenosu $N$ neviditelných znaků s~abecedou o~velikosti $k$ nese každý znak $\log_2(k)$ bitů. Při použití šestnácti selektorů variant \texttt{U+FE00..U+FE0F} je $k=16$, takže každý neviditelný znak nese přesně $\log_2(16) = 4$~bity skryté informace:
+\begin{equation*}
+C_{\text{stego}} = N \cdot \log_2(k)\quad [\text{bitů na odstavec}]
+\end{equation*}
+Kdysi to byla akademická hříčka kryptografů\textsuperscript{[3]}. Dnes ji masově využívají automatizované skripty, reklamní sítě a~velké jazykové modely jako neviditelný vodoznak (\emph{syntactic watermarking}).
 
-\textbf{Zmatek v překladačích a příkazové řádce}
-Ještě nepříjemnější situace nastává, když takový text vložíme do zdrojového kódu programu. Počítačový překladač totiž není navržen k~tomu, aby odhadoval, co jsme měli na mysli; čte bajt po bajtu s~naprostou doslovností:
+Zkopírujete-li z~webového rozhraní odstavec do poznámkového bloku, často si s~ním přenesete i~skrytý identifikátor relace, časovou známku nebo instrukci pro dalšího robota. Stroje si začaly psát poznámky na okraj lidského jazyka. Čtenář ani autor o~nich nemají tušení, což je u~poznámek na okraji novinka.
+
+\textbf{Trojský kůň v~překladači a~v~terminálu}
+Horší je, když se takto okořeněný text dostane do zdrojového kódu nebo do příkazového řádku. Překladač neodhaduje lidské pohnutky. Jeho lexikální analyzátor (\emph{lexer}) čte proud bajtů s~mechanickou doslovností úředníka, který nepřijme formulář s~kaňkou:
 \begin{itemize}
-\item \textbf{Překladače jazyka C (\texttt{gcc}, \texttt{clang}):} Narazí-li kompilátor v~kódu na nezlomitelnou mezeru (\texttt{0xC2 0xA0}) nebo nulový znak zkopírovaný z~prohlížeče, zastaví se s~hlášením \texttt{error: stray '\textbackslash{}302' in program}. Na obrazovce přitom vidíte zcela čistý řádek bez jediné chyby.
-\item \textbf{Python a~odsazování bloků:} V~jazyce Python určují mezery na začátku řádku samotnou logiku programu. Připlete-li se mezi běžné mezery (\texttt{0x20}) jediný neviditelný znak, program skončí chybou \texttt{SyntaxError: invalid non-printable character U+200B} a~začátečník i~zkušený programátor nad tím může strávit dlouhé minuty marného hledání.
-\item \textbf{Příkazový řádek (Bash):} Neviditelný znak na konci prvního řádku skriptu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že operační systém ohlásí \texttt{no such file or directory}. Hledá totiž program jménem \texttt{bash} s~neviditelným znakem na konci.
+\item \textbf{Překladače jazyka C (\texttt{gcc}, \texttt{clang}):} Narazí-li kompilátor v~kódu mimo textový řetězec na nezlomitelnou mezeru (\texttt{0xC2 0xA0}) nebo na nulový znak \texttt{U+200B} zkopírovaný z~webové dokumentace, okamžitě zastaví překlad s~chybovým hlášením \texttt{error: stray '\textbackslash{}342' in program}. V~běžném editoru přitom vidíte čistý řádek bez jediné chyby.
+\item \textbf{Python a~odsazování bloků:} V~jazyce Python určují prázdné znaky na začátku řádku samotnou logiku a~strukturu programu. Připlete-li se mezi běžné mezery (\texttt{0x20}) jediný neviditelný znak, skončí skript chybou \texttt{SyntaxError: invalid non-printable character U+200B}.
+\item \textbf{Příkazový řádek (Bash / POSIX sh):} Neviditelný znak přilepený na konec prvního řádku skriptu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že jádro Linuxu při spuštění ohlásí zdánlivě nesmyslnou chybu \texttt{bad interpreter: No such file or directory}. Systém totiž na disku hledá program, jehož jméno končí třemi neviditelnými bajty. Nenajde ho a~má pravdu.
+\item \textbf{Útok typu Trojan Source (CVE-2021-42574):} Jak popsali výzkumníci z~univerzity v~Cambridge\textsuperscript{[4]}, pomocí obousměrných znaků \texttt{U+202E} (Right-to-Left Override) lze napsat zdrojový kód v~jazyce~C nebo Rust tak, že lidský kontrolor vidí na obrazovce neškodnou poznámku v~komentáři, zatímco překladač vidí a~přeloží výkonný příkaz, který přeskočí ověření hesla.
 \end{itemize}
 
-\textbf{Návrat k poctivému textu}
-Chceme-li si zachovat důvěru v~to, co čteme a~píšeme, musíme trvat na starém dobrém pravidle: co je v~souboru, má být vidět i~očima. V~naší síti jsme si proto napsali drobný nástroj \texttt{clip-sanitizer}, který při kopírování textu přes schránku všechny tyto skryté značky tiše odstraní. Text tak zůstává tím, čím má být — poctivým prostředkem dorozumění mezi lidmi i~se strojem.
+\textbf{Hygiena textu: filtr v~rouře}
+Chceme-li důvěřovat tomu, co čteme, píšeme a~kompilujeme, musíme trvat na starém inženýrském pravidle. Co je uloženo v~souboru, musí být vidět i~očima. Černé pasažéry v~souboru odhalíte, když ho v~terminálu proženete klasickým unixovým filtrem \texttt{cat -A} nebo \texttt{od -tx1 -tc}. Tam se neviditelné znaky konečně ukážou v~celé své nahotě, jako osmičkové kódy.
+
+V~naší síti jsme šli o~krok dál. Nasadili jsme drobný démon \texttt{clip-sanitizer}\textsuperscript{[5]}. Sleduje události schránky X11 přes \texttt{clipnotify} a~každý zkopírovaný text v~milisekundě očistí od nulových a~řídicích znaků Unicode:
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent sed 's/[\textbackslash\{\}xe2\textbackslash\{\}x80\textbackslash\{\}x8b-\textbackslash\{\}xe2\textbackslash\{\}x80\textbackslash\{\}x8f\textbackslash\{\}xe2\textbackslash\{\}x80\textbackslash\{\}xaa-\textbackslash\{\}xe2\textbackslash\{\}x80\textbackslash\{\}xae\textbackslash\{\}xef\textbackslash\{\}xbb\textbackslash\{\}xbf]//g'\par\vspace{2pt}}
+Zní to jako drobná technická obrana. Jde ale o~elementární hygienu myšlení. Text má zůstat tím, čím byl od vynálezu knihtisku: poctivým a~čitelným záznamem lidské řeči. Ne neviditelným kanálem pro šepot cizích automatů. Ti ať si šeptají někde jinde, nejlépe v~sedmibitovém ASCII.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} American Standards Association: \emph{USA Standard Code for Information Interchange (USASCII, ANSI X3.4-1968)}. Základní 7bitová tabulka tisknutelných a~řídicích znaků.
+\item \textbf{[2]} The Unicode Consortium: \emph{The Unicode Standard, Version 15.1 — Core Specification}, kap.~23 (\emph{Special Areas and Format Characters: Zero-Width Spaces, Joiners, and Bidirectional Ordering}), Mountain View, CA.
+\item \textbf{[3]} Petitcolas, Fabien A.~P., Anderson, Ross J. \& Kuhn, Markus G.: \emph{Information Hiding — A Survey}. Proceedings of the IEEE, roč.~87, č.~7, s.~1062–1078, červenec 1999.
+\item \textbf{[4]} Boucher, Nicholas \& Anderson, Ross: \emph{Trojan Source: Invisible Vulnerabilities}. University of Cambridge Computer Laboratory, CVE-2021-42574 / CVE-2021-42694, listopad 2021.
+\item \textbf{[5]} Zdrojový skript \texttt{/home/kof/bin/clip-sanitizer} a~služba \texttt{clip-sanitizer.service} běžící nad X11 schránkou flotily (\texttt{t520}, \texttt{bazina}), listopad 2026.
+\end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -101,30 +131,52 @@ Chceme-li si zachovat důvěru v~to, co čteme a~píšeme, musíme trvat na star
 \includegraphics[width=0.94\linewidth]{../../assets/ce_logo_mono.png}\\[1pt]
 {\tiny\textit{Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).}}
 \end{center}\vspace{3pt}
-Aniž bychom si to v~každodenním provozu plně uvědomovali, naše současná kultura i~způsob, jakým přemýšlíme, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé. Většinu programů a~zařízení jsme si zvykli pouze pasivně přijímat jako hotové krabičky. Přijmeme-li však roli pouhého spotřebitele, přijímáme s~ní nevědomky i~zájmy a~omezení toho, kdo daný přístroj zkonstruoval.
+Aniž bychom si to v~každodenním provozu plně uvědomovali, naše současná kultura, jazyk i~způsob, jakým přemýšlíme o~světě, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé\textsuperscript{[1]}. Většinu programů, sítí a~zařízení jsme si zvykli přijímat pouze pasivně jako uzavřené černé skříňky (\emph{black boxes}), jejichž povrch je vyleštěný do přívětivého uživatelského rozhraní. Přijmeme-li však roli pouhého poslušného spotřebitele, přijímáme s~ní nevědomky i~zájmy, předsudky a~omezení toho, kdo daný přístroj zkonstruoval.
 
-Právě z~této úvahy vzešla v~říjnu roku 2011 v~berlínském ateliéru \emph{Weise7} práce trojice tvůrců — Juliana Olivera, Gordana Savičiće a~Danji Vasilieva — nazvaná \emph{The Critical Engineering Manifesto} (Manifest kritického inženýrství). Protože tento krátký text přesně vystihuje i~ducha naší práce v~Observatoři, uvádím zde jeho úplný český překlad:
+Právě z~této úvahy vzešla v~říjnu roku 2011 v~berlínské čtvrti Neukölln práce trojice inženýrů, umělců a~hackerů — Juliana Olivera, Gordana Savičiće a~Danji Vasilieva — nazvaná \emph{The Critical Engineering Manifesto} (Manifest kritického inženýrství)\textsuperscript{[2]}. Protože tento programový text tvoří už patnáct let jeden ze základních pilířů naší práce v~Observatoři a~v~repozitáři \texttt{\textasciitilde{}/src}, uvádíme zde jeho úplný český překlad všech jedenácti bodů (číslovaných po programátorském způsobu od nuly):
 
 \begin{enumerate}
 \setcounter{enumi}{-1}
-\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
-\item Kritický inženýr považuje inženýrství za nejvlivnější jazyk naší doby, jenž utváří způsob, jakým se pohybujeme, komunikujeme a~přemýšlíme. Prací kritického inženýra je tento jazyk studovat a~využívat tak, aby odhaloval jeho dopady.
-\item Kritický inženýr považuje každou technologii, na které je člověk závislý, za výzvu a~zároveň hrozbu. Čím větší je závislost na určité technologii, tím větší je potřeba zkoumat a~odhalovat její vnitřní fungování — bez ohledu na to, komu patří nebo jaké zákony ji chrání.
-\item Kritický inženýr zvyšuje povědomí o~tom, že s~každým technologickým pokrokem přichází výzva pro naši technickou a~politickou gramotnost.
-\item Kritický inženýr dekonstruuje a~podněcuje podezření vůči bohatým uživatelským prožitkům.
-\item Kritický inženýr vidí skrze iluzi uživatelské přívětivosti až k~formám nesvobodného vlivu a~závislosti.
-\item Kritický inženýr ví, že každé inženýrské dílo v~sobě nese světonázor svého tvůrce.
-\item Kritický inženýr nepřijímá přirozenost technologií jako hotovou věc; chápe je jako pole neustálých společenských a~politických vyjednávání.
-\item Kritický inženýr sleduje vývoj technologií z~historického pohledu, aby pochopil, jak dnešní omezení vyrůstají z~dřívějších rozhodnutí.
-\item Kritický inženýr si je vědom, že psaný kód přesahuje do společenské a~psychologické roviny a~upravuje vztahy mezi lidmi a~stroji.
-\item Kritický inženýr považuje exploit — tedy využití nečekané chyby v~systému — za nejžádanější formu odhalení.
-\item Kritický inženýr považuje neochvějnou důvěru v~technologii za slabost, kterou je třeba podrobit zkoušce.
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item Kritický inženýr považuje Inženýrství za nejvlivnější jazyk naší doby, jenž utváří způsob, jakým se pohybujeme, komunikujeme a~myslíme. Prací Kritického inženýra je tento jazyk studovat a~využívat tak, aby odhaloval jeho vliv.
+\item Kritický inženýr považuje každou technologii, na které je člověk závislý, za výzvu a~zároveň za hrozbu. Čím větší je závislost na určité technologii, tím větší je potřeba zkoumat a~odhalovat její vnitřní fungování — bez ohledu na vlastnická práva či zákonná omezení.
+\item Kritický inženýr zvyšuje povědomí o~tom, že s~každým technologickým pokrokem je zpochybňována naše technicko-politická gramotnost.
+\item Kritický inženýr dekonstruuje a~podněcuje podezření vůči bohatým uživatelským prožitkům (\emph{rich user experiences}).
+\item Kritický inženýr vidí skrze „úžas z~provedení“ (\emph{awe of implementation}), aby určil metody vlivu a~jejich konkrétní dopady.
+\item Kritický inženýr si uvědomuje, že každé inženýrské dílo přetváří svého uživatele úměrně tomu, jak moc je na něm uživatel závislý.
+\item Kritický inženýr rozšiřuje pojem „stroj“, aby obsáhl vzájemné vztahy zahrnující zařízení, těla, agenty, síly a~sítě.
+\item Kritický inženýr sleduje prostor mezi výrobou a~spotřebou technologie. Rychlým reagováním na změny v~tomto prostoru odhaluje momenty nerovnováhy a~klamu.
+\item Kritický inženýr čerpá z~dějin umění, architektury, aktivismu, filozofie a~vynálezectví, kde nachází příkladná díla Kritického inženýrství. Strategie a~myšlenky z~těchto oborů přejímá a~nově nasazuje.
+\item Kritický inženýr si všímá, že psaný kód proniká do společenské a~psychologické roviny, kde upravuje chování mezi lidmi a~stroji. Snahou je rekonstruovat tato omezení skrze digitální vykopávky (\emph{digital excavation}).
+\item Kritický inženýr považuje \emph{exploit} — tedy využití nečekané zranitelnosti v~systému — za nejžádoucnější formu odhalení pravdy.
 \end{enumerate}
 
-\textbf{Empirická práce na hraně zákona}
-Za povšimnutí zde stojí zejména desátý bod: práce s~chybou a~přímým zásahem do sítě. Když skupina v~berlínském Neuköllnu na adrese Weisestraße~7 pracovala, nestavěla neškodné galerijní objekty. Jejich přístroj \emph{PRISM: The Beacon Frame} v~roce 2013 na festivalu Transmediale přímo v~sále zachytával rádiový provoz mobilních telefonů, aby návštěvníkům na vlastní oči ukázal, jak fungují státní odposlechy. Reakce na sebe nenechala dlouho čekat — spolková kriminální policie (BKA) tehdy autorům pohrozila okamžitým zabavením techniky a~trestním stíháním.
+\textbf{Ateliér Weise7 v Neuköllnu: Dílna místo bílé galerie}
+Fyzickou základnou této pracovní skupiny se stal ateliér \textbf{Studio Weise7} na adrese Weisestraße~7 v~berlínském Neuköllnu\textsuperscript{[3]}. Za povšimnutí zde stojí, jak zásadně se jejich přístup lišil od běžného „novomediálního umění“, které často jen nekriticky oslavuje nejnovější komerční hračky a~projekční plochy.
 
-I~po rozchodu původního berlínského ateliéru v~těchto přístupech všichni tři autoři pokračují — ať už jde o~klimatické a~síťové simulace Juliana Olivera, výzkum na univerzitě v~Salzburgu u~Gordana Savičiće, nebo rozbory síťové infrastruktury Danji Vasilieva. Jejich práce nám připomíná jednoduchou věc: chceme-li si v~dnešním světě udržet určitý stupeň svobody, nesmíme se bát otevřít kryt stroje a~podívat se, kam skutečně vedou jeho dráty.
+Členové Weise7 pracovali jako skuteční systémoví inženýři: brali telekomunikační protokoly, směrovače, rádiové spektrum a~síťové pakety jako sochařský materiál. Ve svých otevřených dílnách (\emph{Networkshop}, \emph{UNIX CLI}, \emph{Othernet}) učili lidi číst surový síťový provoz v~programu \texttt{tcpdump}, stavět nezávislé lokální sítě a~rozumět tomu, co jejich přístroje dělají ve chvíli, kdy se nikdo nedívá.
+
+\textbf{Když inženýrské dílo narazí na kriminální policii (PRISM a Newstweek)}
+Důsledné naplňování prvního a~desátého bodu manifestu — tedy zkoumání technologií bez ohledu na vlastnická práva a~využívání zranitelností jako nástroje poznání — přivedlo skupinu několikrát do přímého střetu se státní mocí:
+\begin{itemize}
+\item \textbf{Newstweek (2011, Zlatá Nica na Prix Ars Electronica):} Julian Oliver a~Danja Vasiliev zkonstruovali nenápadnou krabičku vypadající jako obyčejná elektrická rozdvojka nebo nabíječka do zásuvky. Když ji zapojili ve veřejné kavárně, krabička začala na místní síti Wi-Fi provádět směrovací zásah (\emph{ARP spoofing}) a~lidem, kteří si v~kavárně četli zpravodajské servery, v~reálném čase přepisovala titulky a~fotografie v~prohlížeči\textsuperscript{[4]}. Ukázali tak názorně, jak křehká je iluze důvěryhodnosti nešifrovaného webu.
+\item \textbf{The Transparency Grenade (2012):} Funkční miniaturní počítač se směrovým mikrofonem a~síťovým skenerem uzavřený v~průhledném odlitku sovětského ručního granátu F1. Po „odjištění“ pojistky začal přístroj zachytávat okolní zvuk i~síťové pakety a~vynášet je z~uzavřených jednacích místností na veřejný server.
+\item \textbf{PRISM: The Beacon Frame (Transmediale 2014) a zásah BKA:} Největší rozruch vyvolala instalace na berlínském festivalu Transmediale v~Domě kultur světa (HKW) v~lednu 2014, krátce po odhaleních Edwarda Snowdena. Autoři v~sále postavili funkční věž se softwarově definovaným rádiem (SDR) a~základnovou stanicí GSM (\emph{IMSI-catcher}), která v~reálném čase demonstrovala, jak státní zpravodajské služby plošně zachytávají identifikátory mobilních telefonů a~posílají na ně varovné SMS. Vedení budovy tehdy propadlo panice a~pod pohrůžkou okamžitého zásahu německé Spolkové kriminální policie (\textbf{BKA}) a~trestního stíhání za nelegální provoz vysílače donutilo autory přístroj odpojit\textsuperscript{[5]}.
+\end{itemize}
+
+\textbf{Pokračování myšlenky v roce 2026}
+I~po uzavření původní desetileté etapy společného berlínského ateliéru (2011–2021) zůstává myšlenka kritického inženýrství živá — ať už v~environmentálních a~síťových pracích Juliana Olivera (např. obranné pasti proti korporátním AI crawlerům), ve výzkumu Gordana Savičiće v~Salzburgu, nebo v~pedagogické práci Danji Vasilieva na Merz Akademie ve Stuttgartu. Jejich manifest nám připomíná jednoduchou pravdu: svoboda v~digitálním věku nezačíná prosbou o~lepší podmínky služby, ale odvahou vzít do ruky šroubovák, otevřít kryt stroje a~podívat se, kam skutečně vedou jeho dráty.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Pešek, Kryštof: \emph{Processing Beta}, kap. \emph{Úvodem — Hovoříme-li o stroji} (o~vztahu mezi tvůrcem algoritmu, nástrojem a~myšlenkovým prostorem uživatele), Praha 2014/2026.
+\item \textbf{[2]} Oliver, Julian, Savičić, Gordan \& Vasiliev, Danja: \emph{The Critical Engineering Manifesto}. Berlín, říjen 2011, publikováno pod licencí Creative Commons Attribution-NoDerivs 3.0 Unported (\texttt{https://criticalengineering.org}).
+\item \textbf{[3]}Oliver, J., Savičić, G. \& Vasiliev, D. (eds.): \emph{The Critical Engineering Working Group: 2011–2021}. Monografie a~dokumentace projektů ateliéru Studio Weise7 (Weisestraße~7, Berlin-Neukölln).
+\item \textbf{[4]} Archiv Prix Ars Electronica 2011, Linec: dokumentace vítězného projektu \emph{Newstweek} v~kategorii Interactive Art (manipulace paketů přes ARP spoofing na lokální bezdrátové síti).
+\item \textbf{[5]} Dokumentace festivalu \emph{Transmediale 2014: Afterglow}, Haus der Kulturen der Welt (HKW), Berlín, leden 2014: záznam o~odpojení instalace \emph{PRISM: The Beacon Frame} pod hrozbou zásahu Spolkového kriminálního úřadu (Bundeskriminalamt, BKA) podle §~148 německého telekomunikačního zákona (TKG).
+\end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -135,26 +187,49 @@ I~po rozchodu původního berlínského ateliéru v~těchto přístupech všichn
 \includegraphics[width=0.94\linewidth]{../../assets/art07_bologna_1997.png}\\[1pt]
 {\tiny\textit{Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) -- Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).}}
 \end{center}\vspace{3pt}
-Ve středu 4.~listopadu 2026 se v~římském Apoštolském paláci odehrálo krátké setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář Bob Dylan si uprostřed italské části svého koncertního turné odskočil do Vatikánu, aby se v~knihovně paláce soukromě setkal se současným papežem \textbf{Lvem XIV.} (vlastním jménem Robert Francis Prevost, který byl zvolen 8.~května 2025 po odchodu papeže Františka jako vůbec první americký papež v~dějinách).
+Ve středu 4.~listopadu 2026 se v~římském Apoštolském paláci odehrálo krátké, neokázalé setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář a~básník Bob Dylan si uprostřed italské části svého koncertního turné \emph{Rough and Rowdy Ways} odskočil do Vatikánu, aby se v~knihovně paláce soukromě setkal se současným papežem \textbf{Lvem XIV.} (vlastním jménem Robert Francis Prevost, který byl zvolen 8.~května 2025 po odchodu papeže Františka jako vůbec první americký papež v~dějinách církve)\textsuperscript{[1]}.
 
-\textbf{Černá kapuce a bílá klerika}
-Podíváme-li se na snímek z~tohoto setkání, zaujme nás nejprve jeho naprostá neokázalost. Proti papeži Lvu XIV. v~tradiční bílé klerice stojí Bob Dylan v~dlouhém černém kabátě, černých rukavicích a~černé mikině s~kapucí vytaženou vysoko na hlavu. Nevypadá jako slavná hudební hvězda na státní návštěvě, ale spíše jako starý potulný mnich nebo železniční tulák z~balad třicátých let, který se zastavil na kus řeči.
+\textbf{Černá kapuce tuláka a bílá klerika: Dva muži ze Středozápadu}
+Podíváme-li se na snímek z~tohoto listopadového přijetí, zaujme nás na první pohled jeho naprostá civilnost a~nepřítomnost jakéhokoli protokolárního divadla. Proti papeži Lvu XIV. v~tradiční bílé klerice stojí Bob Dylan v~dlouhém černém kabátě, černých rukavicích a~černé mikině s~kapucí vytaženou vysoko na hlavu. Nevypadá jako slavná hudební hvězda s~Nobelovou cenou za literaturu na státní návštěvě, ale spíše jako starý potulný mnich nebo železniční tulák z~balad Woodyho Guthrieho ze třicátých let, který se cestou kolem zastavil v~teple knihovny na kus řeči.
 
-Za tímto obrazem se přitom skrývá docela prostá lidská blízkost. Proti sobě zde stáli dva muži z~amerického Středozápadu, kteří dostali při narození totéž křestní jméno: \textbf{Robert Allen Zimmerman} z~hornického městečka Hibbing v~Minnesotě a~\textbf{Robert Francis Prevost} z~dělnického předměstí Chicaga v~Illinois, augustiniánský řeholník, jenž strávil dlouhá léta jako misionář v~Peru.
+Za tímto obrazem se přitom skrývá docela prostá lidská a~zeměpisná blízkost. Proti sobě zde stáli dva muži téměř stejného věku, kteří vyrostli jen pár set mil od sebe na americkém Středozápadě u~Velkých jezer a~dostali při narození totéž křestní jméno:
+\begin{itemize}
+\item \textbf{Robert Allen Zimmerman (nar. 24.~května 1941 v~Duluthu, vyrůstal v~hornickém městečku Hibbing v~Minnesotě):} Syn židovských obchodníků z~kraje železné rudy, který v~devatenácti letech odjel s~kytarou do New Yorku a~proměnil americkou lidovou píseň v~jazyk biblických podobenství.
+\item \textbf{Robert Francis Prevost, OSA (nar. 14.~září 1955 v~Chicagu v~Illinois):} Syn z~dělnického předměstí Dolton na jihu Chicaga, jenž vystudoval matematiku na Villanova University, vstoupil k~řádu svatého Augustina a~strávil dlouhá desetiletí jako misionář a~biskup v~chudých severoperuánských diecézích Chulucanas a~Chiclayo\textsuperscript{[2]}.
+\end{itemize}
 
-\textbf{Růženec, Letopisy a zapomenutá píseň z roku 1963}
-Setkání, které pomohl domluvit vatikánský teolog P.~Antonio Spadaro, doprovodila tichá výměna darů. Papež Lev XIV. předal Dylanovi požehnaný růženec, zatímco Dylan věnoval papeži výtisk své vzpomínkové knihy \emph{Chronicles: Volume One} (\emph{Letopisy}).
+\textbf{Růženec za Letopisy a zapomenutá píseň z roku 1963}
+Soukromou audienci, kterou pomohl zprostředkovat vatikánský teolog a~publicista P.~Antonio Spadaro, doprovodila tichá výměna darů. Papež Lev XIV. předal Dylanovi osobně požehnaný růženec, zatímco Dylan věnoval papeži výtisk své vzpomínkové knihy \emph{Chronicles: Volume One} (\emph{Letopisy})\textsuperscript{[3]}.
 
-Zajímavá je ale především nit, která oba muže propojila již o~několik měsíců dříve. V~červenci 2026 totiž papež Lev XIV. v~předmluvě k~vatikánské knize o~míru citoval verše z~Dylanova nevydaného protijaderného textu z~roku 1963 \emph{„Go Away You Bomb“} (\emph{„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu zvrácenou šílenost...“}):
+Zajímavá je ale především vnitřní nit, která oba muže propojila již o~několik měsíců dříve. V~červenci 2026 totiž papež Lev XIV. v~předmluvě k~vatikánské publikaci o~odzbrojení a~míru citoval verše z~Dylanova téměř zapomenutého protijaderného textu z~roku 1963 nazvaného \emph{„Go Away You Bomb“}\textsuperscript{[4]}:
 \begin{quote}
-\emph{„I hate a bomb that destroys humanity, I hate all this twisted insanity... Go away you bomb, dissolve in the rain!“}
+\emph{„I hate a bomb that destroys humanity, I hate all this twisted insanity... Go away you bomb, dissolve in the rain!“}\\
+(\emph{„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu pokroucenou šílenost... Jdi pryč, ty bombo, rozpusť se v~dešti!“})
 \end{quote}
-Je v~tom kus tiché poezie dějin: text, který dvaadvacetiletý písničkář načrtl v~roce 1963 na papír pro folkloristku Izzy Youngovou v~newyorském Greenwich Village, se po třiašedesáti letech vrací v~textu římského biskupa.
+Za povšimnutí stojí historie tohoto úryvku: dvaadvacetiletý Dylan jej načrtl v~roce 1963 na kus papíru pro folkloristku Izzy Youngovou do jejího sešitu v~\emph{Folklore Center} v~newyorském Greenwich Village. Píseň tehdy nikdy nevyšla na žádné oficiální desce. A~přesto se po třiašedesáti letech tato syrová věta mladého písničkáře vrací v~oficiálním textu římského biskupa.
 
-\textbf{Oblouk devětadvaceti let: od Bologně 1997 k listopadu 2026}
-Tato listopadová návštěva zároveň uzavírá oblouk, který začal před devětadvaceti lety. Když Dylan 27.~září 1997 vystoupil na eucharistickém kongresu v~Bologni před Janem Pavlem II. a~třemi sty tisíci mladých lidí, zahrál tehdy \emph{Knockin' on Heaven's Door} a~\emph{A~Hard Rain's A-Gonna Fall}. Jan Pavel II. tehdy ve svém kázání odpověděl na \emph{Blowin' in the Wind} myšlenkou, že odpověď skutečně vane ve větru — ale v~dechu Ducha svatého. Tehdejší kardinál Joseph Ratzinger naproti tomu ve svých pamětech neskrýval pochybnosti, zda má „prorok pop-kultury“ na takovém shromáždění vůbec vystupovat.
+\textbf{Oblouk devětadvaceti let: Od Bologně 1997 k listopadu 2026}
+Tato tichá listopadová návštěva zároveň uzavírá pozoruhodný dějinný oblouk, který začal přesně před devětadvaceti lety. Když Bob Dylan 27.~září 1997 vystoupil na XXIII.~Světovém eucharistickém kongresu v~italské Bologni před Janem Pavlem II. a~třemi sty tisíci mladých lidí, měl na hlavě bílý kovbojský klobouk a~zahrál s~kapelou tři písně: \emph{Knockin' on Heaven's Door}, \emph{A~Hard Rain's A-Gonna Fall} a~\emph{Forever Young}\textsuperscript{[5]}.
 
-V~listopadu 2026 už o~žádném sporu nebylo slyšet. Dva stárnoucí krajané ze Středozápadu si v~tichu knihovny podali ruce — jako by chtěli připomenout, že dobrá píseň a~tichá modlitba mají k~sobě mnohem blíže, než se zvenčí zdá.
+Tehdejší setkání provázelo velké teologické napětí:
+\begin{enumerate}
+\item \textbf{Homilie Jana Pavla II.:} Polský papež tehdy Dylanovi vřele stiskl ruku a~ve svém kázání přímo navázal na verše z~\emph{Blowin' in the Wind}: \emph{„Ptáte se, kolik cest musí člověk ujít, než pozná, že je člověkem? Odpověď skutečně vane ve větru — ale ne ve větru, který věci odnáší do prázdna, nýbrž v~dechu a~hlase Ducha svatého.“}
+\item \textbf{Pochybnosti kardinála Ratzingera:} Naproti tomu tehdejší prefekt Kongregace pro nauku víry Joseph Ratzinger (pozdější papež Benedikt XVI.) ve svých pamětech z~roku 2007 otevřeně napsal, že měl vážné pochybnosti, zda bylo správné nechat na eucharistickém shromáždění vystupovat „tento typ proroka pop-kultury“, jehož hudební svět považoval za cizí liturgickému řádu\textsuperscript{[6]}.
+\end{enumerate}
+
+V~listopadu roku 2026 už v~knihovně Apoštolského paláce o~žádném takovém sporu nebylo slyšet. Dylana — jehož alba od \emph{Slow Train Coming} (1979) přes \emph{Oh Mercy} (1989) až po \emph{Tempest} (2012) jsou doslova protkána obrazy z~knihy Izajáš, Žalmů a~Zjevení Janova — nepřijal Vatikán jako cizorodou atrakci, ale jako starého poutníka. Dva stárnoucí krajané ze Středozápadu si v~tichu mezi knihami podali ruce — jako by chtěli dnešnímu rozkřičenému světu připomenout, že poctivá píseň a~tichá modlitba mají k~sobě mnohem blíže, než se zvenčí zdá.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Bollettino della Sala Stampa della Santa Sede \& L'Osservatore Romano: zpráva o~soukromém přijetí Boba Dylana u~papeže Lva XIV. v~Apoštolském paláci, Vatikán, 4.~listopadu 2026.
+\item \textbf{[2]} Biografický archiv Řádu sv. Augustina (Ordo Sancti Augustini): služba Roberta Francise Prevosta (papeže Lva XIV., zvoleného v~konkláve 8.~května 2025) v~Chicagu a~v~peruánském Chiclayo.
+\item \textbf{[3]} Dylan, Bob: \emph{Chronicles: Volume One}. Simon \& Schuster, New York 2004 (česky \emph{Letopisy}, Argo, Praha 2005).
+\item \textbf{[4]} Dylan, Bob: rukopis textu \emph{„Go Away You Bomb“} (1963) pro archiv Izzy Youngové (\emph{Folklore Center}, Greenwich Village, New York); citováno papežem Lvem XIV. v~červenci 2026.
+\item \textbf{[5]} Jan Pavel II.: \emph{Homilie na závěr XXIII. národního eucharistického kongresu v Bologni}, 27.–28.~září 1997, publikováno v~\emph{Insegnamenti di Giovanni Paolo II}, Vatikán 1997.
+\item \textbf{[6]} Ratzinger, Joseph (Benedikt XVI.): \emph{Milestones: Memoirs / Erinnerungen}, 1997–2007 (pasáž o~eucharistickém kongresu v~Bologni a~vystoupení Boba Dylana).
+\end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -165,49 +240,68 @@ V~listopadu 2026 už o~žádném sporu nebylo slyšet. Dva stárnoucí krajané 
 \includegraphics[width=0.94\linewidth]{../../assets/plate_kucharka_kamila.png}\\[1pt]
 {\tiny\textit{Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.}}
 \end{center}\vspace{3pt}
-Při hloubkové archeologii archivních disků stanice \texttt{bazina} (svazek \texttt{/mnt/seagate/MIREK DATA/} a~zálohy DOSovských kódů v~\texttt{/mnt/data/archive/kof/dos/p/V/}) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a~provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o~teplo domova a~společný stůl.
+Kuře, nudle, ananas. Tak zní záznam z~neděle 6.~září 1998 a~v~závorce za ním stojí velkými písmeny „KRYŠTOF“. Našli jsme ho tento týden při hloubkové archeologii archivních disků stanice \texttt{bazina}. Kopali jsme ve svazku \texttt{/mnt/seagate/MIREK DATA/} a~v~zálohách starých DOSovských kódů v~\texttt{/mnt/data/archive/kof/dos/p/V/}\textsuperscript{[1]}. Čekali jsme staré ovladače a~poškozené archivy. Místo toho jsme vykopali rodinnou kuchařku.
 
-\textbf{1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN}
-V~archivních souborech jednotky Turbo Pascalu (\texttt{POMUCKY.BAK}) jsme nalezli původní stopu zakladatelky:
+Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a~denně provozovaný softwarový systém, který se v~naší rodině předával po generace. Spojoval inženýrskou přesnost se starostí o~teplo domova a~společný stůl. Jinde se dědí příbory. U~nás se dědil zdrojový kód.
+
+\textbf{1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN (Turbo Pascal)}
+Nejstarší vrstva leží uvnitř zdrojové jednotky jazyka Turbo Pascal, v~souborech \texttt{POMUCKY.BAK} a~\texttt{POMUCKY.PAS}\textsuperscript{[2]}. Tam jsme našli původní autorský otisk zakladatelky:
 {\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
 \noindent const rec : array[1..3] of string =\par
 \noindent \ \ ('S PRIPOMINKAMI SE OBRACEJTE:',\par
 \noindent \ \ \ '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',\par
 \noindent \ \ \ '  Software-salon ALTAN, Vaclavkova 2, Praha 6');\par\vspace{2pt}}
-Ing. Helena Heroutová patřila k~průkopnické generaci českých softwarových inženýrek, které v~80. a~90. letech tvořily procedurální knihovny pro Turbo Pascal a~DOS v~Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace \texttt{KUCHARKA.EXE} v~Delphi 4 (nalezené v~\texttt{/mnt/seagate/MIREK DATA/Kucharka 2/}).
+Konstanta s~adresou pro připomínky. Dnes by to byl ticketovací systém se třemi úrovněmi eskalace. Tehdy stačila ulice a~číslo popisné.
 
-\textbf{2. 510 zapsaných večeří a obědů: Kronika 1998--2021}
-Společně s~binárkou ležely v~archivu databázové soubory \texttt{JIDLA.TXT} a~\texttt{JIDLA-bohnice.TXT}. Jde o~gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:
+Ing.~Helena Heroutová patřila k~průkopnické generaci českých softwarových inženýrek. V~osmdesátých a~devadesátých letech navrhovaly strukturované procedurální knihovny, textová rozhraní a~databázové pomůcky. Psaly je pro překladač Borland Turbo Pascal pod systémem MS-DOS v~pražských Dejvicích, ve Václavkově ulici č.~2 nedaleko Hradčanské. Salon se jmenoval ALTÁN. Lepší jméno pro dílnu, kde se ladí kód, si lze těžko představit.
+
+Na přelomu tisíciletí přešel koncept rodinné databáze z~textového režimu DOSu do 32bitového prostředí Borland Delphi~4. Vznikl spustitelný program \texttt{KUCHARKA.EXE} o~velikosti \texttt{457\,216} bajtů, přeložený z~jednotek \texttt{Kucharka.dpr} a~\texttt{Unit1.pas}. Vyzdvihli jsme ho neporušený z~adresáře \texttt{/mnt/seagate/MIREK DATA/Kucharka 2/}\textsuperscript{[1]}. Čtvrt století na disku a~ani jeden vadný bajt. Některé knedlíky tolik nevydrží.
+
+\textbf{2. Kronika 510 zapsaných večeří a obědů (1998–2021)}
+Vedle binárky ležely v~archivu čisté textové databázové soubory \texttt{JIDLA.TXT}, \texttt{JIDLA-bohnice.TXT} a~seznamy receptů. Dohromady čítají \textbf{331 strukturovaných receptů} a~\textbf{568 pokrmů}\textsuperscript{[3]}. Samotný deník jídelníčku je unikátní gastronomická a~rodinná kronika. Má \textbf{510 autentických záznamů} rozložených přes více než dvě desetiletí:
 \begin{itemize}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{3. srpna 1998:} Zahájení zápisů v~Bohnicích večeří: \emph{„PIZZA“}.
-\item \textbf{4. srpna 1998:} \emph{„Špenát, uzené maso, bramborový knedlík [večeře]“}.
-\item \textbf{6. září 1998:} Záznam z~dětství: \emph{„Kuře, nudle, ananas (KRYŠTOF) [oběd]“}.
-\item \textbf{13. září 1998:} Sváteční stůl: \emph{„Maso -- uzený jazyk, brambory [oslava]“}.
-\item \textbf{2019--2021:} Záznamy s~typizací surovin: \emph{„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“}, \emph{„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“}, \emph{„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“}.
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{3. srpna 1998 (pondělí):} Zahájení elektronických zápisů v~Bohnicích stručnou večeří: \emph{„PIZZA“}.
+\item \textbf{4. srpna 1998 (úterý):} \emph{„Špenát, uzené maso, bramborový knedlík [večeře]“}.
+\item \textbf{6. září 1998 (neděle):} Záznam z~dětství s~explicitní poznámkou v~závorce: \emph{„Kuře, nudle, ananas (KRYŠTOF) [oběd]“}.
+\item \textbf{13. září 1998 (neděle):} Sváteční rodinný stůl: \emph{„Maso -- uzený jazyk, brambory [oslava]“}.
+\item \textbf{Období 2019–2021:} Pozdější zápisy již nesou důslednou ontologickou typizaci výchozích surovin velkými písmeny pro vyhledávací algoritmus: \emph{„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“}, \emph{„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“} či \emph{„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“}.
 \end{itemize}
+Databáze se tedy otevřela pizzou. Každý velký systém potřebuje jednoduchý první test. Hned druhý den přišel špenát s~uzeným a~knedlíkem, tedy zátěžový test v~plném provozu.
 
-\textbf{3. Jádro algoritmu: „Vařit podle surovin“}
-Při reverzním inženýrství formuláře \texttt{TForm1} a~událostí \texttt{DoporucODblClick} a~\texttt{DoporucDDblClick} v~\texttt{KUCHARKA.EXE} vyšlo najevo, v~čem spočívala skutečná síla programu:
+\textbf{3. Jádro algoritmu v KUCHARKA.EXE: „Vařit podle surovin“}
+Binárku \texttt{KUCHARKA.EXE} jsme podrobili reverznímu rozboru. Prošli jsme symboly formuláře \texttt{TForm1} a~obslužné procedury událostí \texttt{DoporucODblClick}, \texttt{DoporucDDblClick} a~\texttt{SeznamSurovinClick}\textsuperscript{[4]}. Vyšlo najevo, jak důvtipně byl program navržen. Nebyl to čtecí prohlížeč. Byl to rozhodovací systém nad množinou zásob ve špajzu:
 \begin{enumerate}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Vaření podle surovin:} Kuchař zadal, co má ve špajzu a~lednici (\emph{brambory, maso, smetana, vejce, špenát}). Algoritmus prohledal databázi a~ohodnotil recepty podle počtu shodných surovin.
-\item \textbf{Dávno nevařeno (\texttt{DoporucD}):} Program spočítal čas od posledního navaření pokrmu a~nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v~kruhu.
-\item \textbf{Oblíbená jídla (\texttt{DoporucO}):} Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32$\times$, milánské špagety 29$\times$, domácí lečo 27$\times$, rizoto 25$\times$, řízek 24$\times$, sekaná 23$\times$, bramborák 22$\times$).
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{Průnik zásob a receptů (Vaření podle surovin):} Kuchař zadal množinu dostupných surovin $S_{\text{špajz}}$, které má právě doma v~lednici a~ve sklepě (\emph{brambory, maso, smetana, vejce, špenát, cibule}). Program pro každý recept $R_k$ vyčíslil skóre shody $w(R_k) = |S_{\text{špajz}} \cap S(R_k)|$ a~seřadil pokrmy podle toho, co lze uvařit okamžitě bez cesty do obchodu.
+\item \textbf{Časový filtr „Dávno nevařeno“ (\texttt{DoporucD}):} Program měřil interval $\Delta t = t_{\text{dnes}} - t_{\text{poslední}}(R_k)$ od posledního výskytu jídla v~\texttt{JIDLA.TXT} a~doporučoval pokrmy s~nejdelší dobou klidu, aby se rodinný jídelníček neopakoval v~krátkém kruhu.
+\item \textbf{Frekvenční statistika „Oblíbená jídla“ (\texttt{DoporucO}):} Empirická četnost za 23 let provozu vynesla na povrch železné stálice rodinného stolu: \emph{smažený sýr} ($32\times$), \emph{milánské špagety} ($29\times$), \emph{domácí lečo} ($27\times$), \emph{rizoto} ($25\times$), \emph{kuřecí a~vepřový řízek} ($24\times$), \emph{domácí sekaná} ($23\times$) a~\emph{bramborák s~majoránkou} ($22\times$).
 \end{enumerate}
+První funkce je průnik množin. Druhá je ochrana proti monotónnosti. Třetí je statistika oblíbenosti. Dnešní startupy by z~toho udělaly tři aplikace s~předplatným a~jednu konferenci. Tady to obstaral jeden formulář a~dvojklik.
 
-\textbf{4. Obnovený Free Pascal: kucharka.pas (2026)}
-V~duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu \texttt{kucharka.pas}, zkompilovaného pomocí Free Pascalu (\texttt{fpc -O2}) do binárky \texttt{kucharka} a~nasazeného i~na webu \texttt{pešek.com/kucharka/}.
+Vítězem po třiadvaceti letech měření je smažený sýr. Statistika je neúprosná a~tatarská omáčka s~ní souhlasí.
 
-Program v~terminálu spojuje:
+\textbf{4. Obnovený Free Pascal (\texttt{kucharka.pas}) a ruční sešit Kamily Peškové}
+Druhou větví nálezu byly naskenované listy ručně psaného sešitu receptů \textbf{Kamily Peškové} a~\textbf{Heleny Heroutové} (sešit \texttt{KAMILA\_KUCHARKA})\textsuperscript{[5]}. Jsou psané kulatým inkoustovým písmem. Obsahují rodinné klenoty: \emph{Zavářenou kmínovou polévku pro dva}, \emph{Dělové koule}, \emph{Vosí hnízda s~rumovým krémem}, \emph{Kočičí oči s~rybízovou marmeládou}, \emph{Babiččino kuře na česneku a~slanině} a~\emph{Sváteční taštičky z~listového těsta}.
+
+Sešit nemá žádnou verzi, žádný changelog a~žádný bug. Má jen pár mastných skvrn, a~ty jsou svým způsobem nejpoctivější dokumentace.
+
+Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v~zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu \texttt{kucharka.pas} pro překladač \emph{Free Pascal} (\texttt{fpc -O2})\textsuperscript{[6]}. Současně jsme postavili živé webové rozhraní v~autentickém textovém stylu CRT obrazovky Turbo Pascalu~7.0. Má modrý podklad \texttt{\#0000AA}, žluté nadpisy \texttt{\#FFFF55} a~český fulltextový vyhledávač se skloňováním. Běží na adrese \texttt{https://pešek.com/kucharka/}.
+
+\textbf{5. Kde se doopravdy programuje}
+Nález dokazuje prostou věc. Skutečné programátorské řemeslo u~nás nevzniklo v~korporátních kancelářích. Vzniklo u~teplého sporáku v~Dejvicích a~Bohnicích — z~lásky k~rodině, řádu a~dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas na dělové koule.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
 \begin{itemize}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Plné recepty z ručního sešitu Kamily Peškové} s~gramážemi a~postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s~rumovým krémem, Kočičí oči s~rybízovou marmeládou, Kuře na česneku a~slanině, Sváteční taštičky s~vepřovým masem, Zapečené fleky se špenátem a~Kuřecí srdíčka na smetaně s~rýží.
-\item \textbf{Algoritmus Vařit podle surovin:} Interaktivní dotaz na zásoby ve špajzu s~okamžitým vyčíslením shody ingrediencí.
-\item \textbf{Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Archivní svazek stanice \texttt{bazina}: \texttt{/mnt/seagate/MIREK DATA/Kucharka 2/KUCHARKA.EXE} (Borland Delphi~4 PE32 executable, 1998–2001) a~záloha na \texttt{boxC:/mnt/kof17}.
+\item \textbf{[2]} Heroutová, Helena, Ing. \& Mikulecký, B., Ing., CSc.: \emph{POMUCKY.PAS / POMUCKY.BAK — Knihovna procedur pro Turbo Pascal}, Software-salon ALTÁN, Václavkova~2, Praha~6 – Dejvice (\texttt{/mnt/data/archive/kof/dos/p/V/}).
+\item \textbf{[3]} Databázové soubory \texttt{JIDLA.TXT}, \texttt{JIDLA-bohnice.TXT} (510 záznamů z~let 1998–2021) a~korpus 331 receptů převedených z~kódování CP1250/CP852 a~LaTeXových zlomků do čistého UTF-8 JSONu.
+\item \textbf{[4]} Wirth, Niklaus: \emph{Algorithms + Data Structures = Programs}. Prentice-Hall, Englewood Cliffs 1976 (základní principy záznamových struktur \texttt{record} a~množinového vyhledávání v~jazyce Pascal).
+\item \textbf{[5]} Rukopisný sešit receptů Kamily Peškové a~Heleny Heroutové (\texttt{KAMILA\_KUCHARKA}), 1-bitová ditherovaná reprodukce v~\texttt{assets/plate\_kucharka\_kamila.png}.
+\item \textbf{[6]} Repozitář \texttt{/home/kof/src/kucharka} (Gitea uzel \texttt{boxC}, repozitář č.~79) a~živá aplikace v~režimu Turbo Pascal 7.0 CRT na \texttt{https://pešek.com/kucharka/}.
 \end{itemize}
-
-Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u~teplého sporáku v~Dejvicích a~Bohnicích, z~lásky k~lidem a~dobrému jídlu.
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -218,28 +312,64 @@ Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchopr
 \includegraphics[width=0.94\linewidth]{../../assets/art12_grid50_rano_waveform.png}\\[1pt]
 {\tiny\textit{Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.}}
 \end{center}\vspace{3pt}
-Hlavní doménou programovacích prostředí, jako je \emph{Processing} nebo \emph{SuperCollider}, je schopnost vytvářet „živé“ programy — tedy programy běžící v~reálném čase, které přímo reagují na své okolí. Stejně jako jsem v~knize o~\emph{Processingu} používal výraz \emph{syntetický obraz} pro obraz složený z~logických prvků v~čase, pracujeme v~naší dílně na periferii Vinohrad se \emph{syntetickým zvukem}, který v~reálném čase převádí do slyšitelné podoby chvění elektrické sítě.
+Je pět hodin ráno, káva ještě nevychladla a~ze sluchátek se ozývá něco, co zní jako dech spícího obra. Tím obrem je kontinentální elektrická síť. Prostředí jako \emph{Processing} nebo \emph{SuperCollider} umějí vytvářet „živé“ programy — programy běžící v~reálném čase, které přímo komunikují se svým okolím\textsuperscript{[1]}. My jim dáváme poslouchat zeď.
 
-\textbf{Cívka u zdi místo ranního budíku}
-Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu \texttt{t520} zvukový server \texttt{scsynth}, nepotřebujete k~němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z~vyřazeného telefonního relé, položená u~zdi poblíž rozvodu 230~V. Program v~reálném čase měří průchody nulou a~s~vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000~Hz.
+V~knize o~\emph{Processingu} jsem používal výraz \emph{syntetický obraz}. Myslel jsem tím obraz, který není statickou kresbou, ale rodí se v~čase ze soustavy logických pravidel a~vstupních dat. V~naší dílně na periferii Vinohrad dnes pracujeme se \emph{syntetickým zvukem}. Ten v~reálném čase převádí do slyšitelné podoby jemné chvění kontinentální sítě. Je to rozhlas, jehož jediným moderátorem je fyzika.
 
-Samotnou frekvenci 50~Hz lidské ucho vnímá jen jako hluboké, jednotvárné bručení, na kterém nepoznáte změnu o~několik setin hertzu. Vtip sonifikace spočívá v~tom, že tuto nepatrnou odchylku $\Delta f = f - 50\text{ Hz}$ v~programu zesílíme a~navážeme na ni parametry zvukové syntézy.
+\textbf{Fyzika kmitočtu 50 Hz: Evropa jako jeden velký setrvačník}
+Abychom rozuměli tomu, co po ránu ve sluchátkách posloucháme, musíme si připomenout jednu věc z~elektrotechniky. Napětí v~zásuvce nekmitá na frekvenci $50{,}000\text{ Hz}$ proto, že by ji někde řídil krystalový oscilátor jako v~hodinkách. Žádný centrální metronom v~Bruselu není.
 
-\textbf{1. Noční klid (03:30–04:45)}
-Mezi třetí a~pátou hodinou ranní celé město spí. Těžké parní a~vodní turbíny elektráren se otáčejí v~klidné rovnováze a~frekvence v~celoevropské síti plave jen v~úzkém rozmezí $\pm 10\,\text{mHz}$ kolem padesáti hertzů. Ve sluchátkách je v~tuto dobu slyšet klidný, čistý souzvuk s~velmi pomalými zázněji, které připomínají pravidelný dech spícího člověka.
+Kmitočet v~evropské propojené soustavě ENTSO-E (od Portugalska až po Polsko a~Turecko) je přímým mechanickým odrazem otáček synchronních generátorů. Točí se v~parních, jaderných a~vodních elektrárnách, které jsou zrovna k~síti připojeny. Všechny dohromady tvoří jediný obří setrvačník rozložený přes půl kontinentu. Platí pro něj pohybová rovnice rotujících hmot (\emph{swing equation})\textsuperscript{[2]}:
+\begin{equation*}
+\frac{df(t)}{dt} = \frac{f_0}{2 H S_{\text{celk}}} \left( P_{\text{výroba}}(t) - P_{\text{spotřeba}}(t) \right)
+\end{equation*}
+kde $f_0 = 50\text{ Hz}$ je jmenovitý kmitočet, $H$ je celková konstanta mechanické setrvačnosti turbín a~$S_{\text{celk}}$ je celkový instalovaný výkon soustavy.
 
-\textbf{2. Ranní záběr města (05:15–06:00)}
-Kolem čtvrt na šest se však obraz začne proměňovat. V~pekárnách se zapínají pece, v~měnírnách Dopravního podniku naskakují napaječe pro první ranní tramvaje a~v~tisících kuchyní se současně rozsvěcují světla a~varné konvice.
+Lidsky řečeno: když domácnosti a~továrny chtějí víc, než elektrárny právě dodávají ($P_{\text{spotřeba}} > P_{\text{výroba}}$), chybějící energie se vezme z~kinetické energie rotujících ocelových válců turbín. Všechny generátory v~Evropě nepatrně zpomalí. Kmitočet v~zásuvce klesne třeba na $49{,}965\text{ Hz}$. Je-li proudu naopak přebytek, turbíny se o~zlomek otáčky rozběhnou a~frekvence stoupne nad $50{,}000\text{ Hz}$. Síť tedy nemá žádnou skrytou rezervu v~šuplíku. Půjčuje si přímo ze své vlastní hybnosti.
 
-Tento náhlý odběr si bere energii přímo z~setrvačnosti rotujících turbín v~elektrárnách. Otáčky generátorů nepatrně klesnou a~frekvence sítě se během několika minut propadne z~50,010~Hz k~hodnotě 49,940~Hz. V~našem programu se tato změna projeví ve třech krocích:
+\textbf{Cívka u zdi a sdílená paměť místo budíku}
+Spustíte-li kolem páté ranní na našem ThinkPadu \texttt{t520} zvukový server \texttt{scsynth} a~měřicí démon \texttt{grid50-reflector}\textsuperscript{[3]}, mikrofon nepotřebujete. Jako čidlo slouží obyčejná induktivní cívka z~vyřazeného telefonního relé. Leží u~zdi poblíž rozvodu 230~V a~po letech v~ústředně si konečně užívá klidnou penzi u~radiátoru.
+
+Program s~vysokou přesností měří časové intervaly mezi průchody napětí nulou (\emph{zero-crossing detection}). Naměřenou odchylku $\Delta f(t) = f(t) - 50\text{ Hz}$ zapisuje přes bezuzávěrový (\emph{lock-free}) kruhový buffer přímo do sdílené paměti \texttt{/dev/shm}\textsuperscript{[4]}. Data tak nikdy nesáhnou na disk. Ten si může dál spát, i~když my už nespíme.
+
+\textbf{Jak zesílit tisícinu hertzu}
+Samotných $50\text{ Hz}$ slyší lidské ucho jen jako hluboké, jednotvárné bručení transformátoru. Změnu o~několik tisícin hertzu v~něm pouhým sluchem nepoznáte. Proto tuto nepatrnou odchylku $\Delta f$ v~programu mnohonásobně zesílíme. Pak na ni navážeme parametry syntézy v~prostředí \emph{SuperCollider}\textsuperscript{[5]}:
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent // SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz\par
+\noindent SynthDef(\textbackslash\{\}grid50\_morning, \{ |freq\_grid = 50.000, amp = 0.25|\par
+\noindent \ \ \ \ var df = freq\_grid - 50.0;\par
+\noindent \ \ \ \ var beat\_freq = df.abs * 120.0; // Zesílení záznějů 120x\par
+\noindent \ \ \ \ var mod\_idx = (df * 100.0).squared.clip(0.0, 18.0);\par
+\noindent \ \ \ \ var carrier = SinOsc.ar(100.0 + [0, beat\_freq],\par
+\noindent \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ SinOsc.ar(50.0) * mod\_idx);\par
+\noindent \ \ \ \ var sub = (SinOsc.ar(50.0 + (df * 40.0)) * (1.0 + (df.neg.max(0) * 30.0))).tanh;\par
+\noindent \ \ \ \ var sig = LPF.ar(carrier + (sub * 0.6), 400.0 + (mod\_idx * 180.0));\par
+\noindent \ \ \ \ Out.ar(0, sig * amp);\par
+\noindent \}).add;\par\vspace{2pt}}
+Odchylka tedy řídí tři věci najednou: rychlost záznějů, jas modulace a~hrubost spodního vrčení. Čím víc síť trpí, tím víc to slyšíte.
+
+\textbf{Dvě dějství: od spánku k~první tramvaji}
+Posloucháte-li tento živý zvukový obraz před svítáním se šálkem horké kávy v~ruce, zažijete dvě odlišná dějství:
 \begin{enumerate}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Zrychlení záznějů (heterodyn):} Rozdíl mezi pevným vnitřním kmitočtem 50,000~Hz a~klesající frekvencí sítě zrychlí tepání zvuku na 6 až 8 pulzů za sekundu.
-\item \textbf{Otevření FM spektra:} Modulační index v~\emph{SuperCollideru} je navázán na druhou mocninu odchylky. Jak frekvence klesá, z~čistého tónu začnou vystupovat vyšší harmonické složky a~zvuk získá kovový, napjatý témbr.
-\item \textbf{Spodní rezonance:} Protože je odchylka záporná ($\Delta f < 0$), otevře program dolní propust se saturací (\texttt{tanh}), takže v~sluchátkách doslova cítíte, jak soustava zabrala do kopce.
+\item \textbf{Noční rovnováha (03:30–04:45 CET):} Mezi třetí a~pátou hodinou ranní město spí. Těžké turbíny se otáčejí v~klidné rovnováze. Frekvence sítě plave jen v~úzkém pásmu $\pm 8\text{ mHz}$ kolem padesáti hertzů. Ve sluchátkách zní čistý souzvuk dvou blízkých tónů s~velmi pomalými zázněji. Připomínají pravidelný dech spícího člověka, který ještě neví, že mu za chvíli zazvoní budík.
+\item \textbf{Ranní záběr města (05:15–06:00 CET):} Kolem čtvrt na šest se obraz prudce mění. V~pekárnách se zapínají elektrické pece. V~měnírnách Dopravního podniku naskakují trakční napaječe pro první ranní tramvaje. V~továrnách se rozbíhají kompresory a~v~desítkách tisíc kuchyní se současně rozsvěcují světla a~varné konvice. Tento náhlý odběr srazí frekvenci sítě během několika minut na \textbf{49,940~Hz}. V~syntezátoru se heterodynní tepání zrychlí na 7~pulzů za sekundu. Kvadratický modulační index otevře vyšší harmonické. Hyperbolický tangens (\texttt{tanh}) ve spodním pásmu rozezní stůl hlubokým, kovovým vrčením. Doslova slyšíte, jak celá soustava zabrala do kopce.
 \end{enumerate}
 
-O~několik minut později naskočí do regulace přečerpávací elektrárny a~frekvence se pomalu vrací zpět k~50,000~Hz. Zvuk se znovu uklidní. Poslouchat po ránu tento přímý přenos z~elektrické zásuvky má zvláštní kouzlo: dříve než člověk otevře noviny nebo vyjde na ulici, slyší na vlastní uši, jak se celé město kolem něj probudilo do práce.
+\textbf{Konvice proti turbínám, stav 1:0}
+O~deset minut později naskočí do sekundární regulace vodní a~přečerpávací elektrárny. Vyrovnají výkonový schodek a~zvuk se znovu ztiší do klidného souzvuku. Kontinent si oddechne, varná konvice vyhrála jen první poločas.
+
+Poslouchat po ránu tento přímý přenos ze zdi má zvláštní poezii. Dřív než člověk otevře okno nebo vyjde na ulici, slyší na vlastní uši, že město kolem něj žije a~pustilo se do práce. Je to nejpoctivější zpravodajství, jaké znám. Neobsahuje reklamu, nemá názor a~moderátorovi nikdy nepřeskočí hlas — jen mu občas o~šedesát tisícin hertzu klesne.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Pešek, Kryštof (\emph{Kof}): \emph{Processing Beta}, kap. \emph{Syntetický obraz a práce v reálném čase}, Praha (\texttt{https://github.com/K0F/processing\_1}).
+\item \textbf{[2]} Kundur, Prabha: \emph{Power System Stability and Control}. McGraw-Hill, New York 1994 (odvození pohybové rovnice synchronního stroje — \emph{Swing Equation} a~primární/sekundární frekvenční regulace v~soustavě ENTSO-E).
+\item \textbf{[3]} Projekt \texttt{observator} (\texttt{/home/kof/src/observator}): démon \texttt{grid50-reflector} a~telemetrický osciloskop \texttt{otop} v~čistém jazyce~C.
+\item \textbf{[4]} Pešek, Kryštof: \texttt{XYScope} — bezuzávěrový POSIX IPC kruhový buffer v~\texttt{/dev/shm} pro přenos audio-rate signálů ze serveru \texttt{scsynth}.
+\item \textbf{[5]} McCartney, James: \emph{Rethinking the Computer Music Language: SuperCollider}. Computer Music Journal, roč.~26, č.~4, s.~61–68, MIT Press 2002.
+\end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -250,44 +380,78 @@ O~několik minut později naskočí do regulace přečerpávací elektrárny a~f
 \includegraphics[width=0.94\linewidth]{../../assets/art13_markov_chain_matrix.png}\\[1pt]
 {\tiny\textit{Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.}}
 \end{center}\vspace{3pt}
-\subsubsection*{I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY}
-Procházíme-li starší adresáře v~našem \emph{sketchbooku} z~let 2014 až 2016, narazíme mezi tehdejšími experimenty v~\emph{Processingu} na drobný program nazvaný \texttt{MarkovSpeech.pde} (příbuzný skic \texttt{markovChainGenerator.pde} a~\texttt{markovsTTS.pde}). Program má po spuštění jen černé okno, žluté neproporcionální písmo a~krátký nadpis:
+\subsubsection*{I. NÁLEZ V ARCHIVU: PREZIDENT NA MEZERNÍK}
+Ve starších adresářích našeho \emph{sketchbooku} z~let 2014 až 2016 leží mezi pokusy v~prostředí \emph{Processing} drobný, sotva padesátiřádkový program. Jmenuje se \texttt{MarkovSpeech.pde} a~patří do rodiny skic \texttt{markovChainGenerator.pde} a~\texttt{markovsTTS.pde}\textsuperscript{[1]}. Po spuštění ukáže malé černé okno o~rozměru $640 \times 480$ bodů, žluté neproporcionální písmo a~krátký nadpis v~záhlaví:
 
-\texttt{ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]}
+\texttt{ONE-BUTTON PRESIDENTIAL SPEECH [STATISTICAL AUTOMATON]}
 
-Ovládání je zredukováno na jedinou klávesu. Kdykoli stisknete mezerník, vypíše program do okna nový odstavec slavnostního projevu:
+Ovládání celého stroje je zredukováno na jedinou klávesu. Stisknete mezerník a~program vypíše do okna i~do hlasového syntezátoru nový odstavec slavnostního státnického projevu:
 \begin{quote}
-„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a~společenský smír. Důvěra v~instituce pramení z~čistého svědomí a~práce. Pravda a~láska musí zvítězit nad lží a~nenávistí v~této chvíli, kdy hospodářská síla a~technologická tvořivost tvoří budoucnost...“
+„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a~společenský smír. Důvěra v~instituce pramení z~čistého svědomí a~poctivé práce. Pravda a~láska musí zvítězit nad lží a~nenávistí v~této nelehké chvíli, kdy hospodářská síla a~technologická tvořivost tvoří naši společnou budoucnost...“
 \end{quote}
-Čtete-li tyto věty nahlas, okamžitě v~nich uslyšíte známou kadenci novoročních projevů z~Pražského hradu — zvláštní směsici obratů T.~G.~Masaryka, Václava Havla, Václava Klause i~Miloše Zemana. Věty mají správnou českou stavbu, přirozeně plynou a~tváří se nesmírně závažně. Přitom v~nich není vůbec žádná myšlenka.
+Přečtěte si to nahlas s~náležitou pomlkou za každou tečkou. Okamžitě uslyšíte důvěrně známou kadenci novoročních projevů z~Pražského hradu. Je to statistická slitina obratů T.~G.~Masaryka, Václava Havla, Václava Klause i~Miloše Zemana. Věty mají bezchybnou českou stavbu, plynou a~tváří se nesmírně závažně. Není v~nich přitom žádná myšlenka, žádný záměr a~žádný prožitý osud. Jen kravata bez krku.
 
-\subsubsection*{II. JAK FUNGUJE MARKOVŮV ŘETĚZEC}
-To, co na obrazovce působí jako státnická úvaha, řídí ve skutečnosti jeden z~nejjednodušších statistických postupů vůbec. Když ruský matematik Andrej Andrejevič Markov v~roce 1906 ručně počítal střídání samohlásek a~souhlásek v~Puškinově \emph{Evženu Oněginovi}, popsal proces, v~němž pravděpodobnost následujícího stavu závisí pouze na stavu právě probíhajícím, nikoli na celé předchozí historii:
+\subsubsection*{II. MATEMATICKÁ KOSTRA: KOSTKA, KTERÁ ČETLA PUŠKINA}
+Co na nepřipraveného posluchače působí jako hluboká státnická úvaha, řídí jeden z~nejprostších pravděpodobnostních mechanismů vůbec. Ruský matematik Andrej Andrejevič Markov v~roce 1906 ručně počítal střídání dvaceti tisíc samohlásek a~souhlásek v~Puškinově veršovaném románu \emph{Evžen Oněgin}\textsuperscript{[2]}. Kalkulačku neměl, trpělivost ano. Popsal stochastický proces s~diskrétním časem. Podmíněná pravděpodobnost následujícího stavu $X_{t+1}$ v~něm závisí výhradně na přítomném stavu $X_t$ (či konečné n-tici předchozích slov), nikoli na celé předchozí historii systému:
 \begin{equation*}
 \begin{aligned}
-P(X_{t+1} = x &\mid X_t = x_t, \dots, X_0 = x_0) \\
-&= P(X_{t+1} = x \mid X_t = x_t)
+P(X_{t+1} = x &\mid X_t = x_t, X_{t-1} = x_{t-1}, \dots, X_0 = x_0) \\
+&= P(X_{t+1} = x \mid X_t = x_t) = p_{x_t, x}
 \end{aligned}
 \end{equation*}
-Jednoduše řečeno, program si nejprve pomocí funkce \texttt{loadStrings()} načte textový soubor se starými projevy a~rozebere jej na dvojice sousedních slov. Zjistí například, že po slově \texttt{historické} následuje v~sedmdesáti procentech případů slovo \texttt{křižovatce} a~ve třiceti procentech slovo \texttt{chvíli}.
+o~přechodové matici $\mathbf{P} = (p_{ij})$, kde součet pravděpodobností v~každém řádku je roven jedné ($\sum_j p_{ij} = 1$).
 
-Při generování pak stroj nedělá nic jiného, než že si u~každého slova hodí pomyslnou kostkou a~vybere jedno ze slov, která po něm v~původních projevech nejčastěji následovala. Jak jsem psal už v~úvodu příručky k~\emph{Processingu}: \emph{stroj neví, co počítá, ale dokáže spočítat i~to, co sami nevíte.}
+Stroj tedy nemá paměť delší než jedno slovo. U~politického projevu to, jak uvidíme, kupodivu nevadí.
 
-\subsubsection*{III. ČEMU JSME SE SMÁLI V ROCE 2014}
-Když jsme tento malý program před dvanácti lety pouštěli na dílnách na FAMU nebo večer s~přáteli, pokaždé vyvolal upřímný smích. Za povšimnutí stojí, čemu jsme se tehdy vlastně smáli:
+\subsubsection*{III. HASHMAPA JAKO TISKOVÝ MLUVČÍ}
+Náš program v~\emph{Processingu} dělá při startu v~proceduře \texttt{setup()} jen tohle. Funkcí \texttt{loadStrings("projevy.txt")} načte textový soubor se starými projevy. Rozseká jej podle mezer na jednotlivá slova. Do asociativní tabulky (\texttt{HashMap<String, ArrayList<String>>}) si ke každému slovu uloží seznam všech slov, která po něm kdy v~původním textu následovala:
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent // Jádro generátoru MarkovSpeech.pde (Processing, 2014)\par
+\noindent HashMap<String, ArrayList<String>> chain = new HashMap<String, ArrayList<String>>();\par
+\noindent \par
+\noindent void trainMarkov(String[] words) \{\par
+\noindent \ \ for (int i = 0; i < words.length - 1; i++) \{\par
+\noindent \ \ \ \ String w = words[i];\par
+\noindent \ \ \ \ if (!chain.containsKey(w)) chain.put(w, new ArrayList<String>());\par
+\noindent \ \ \ \ chain.get(w).add(words[i + 1]);\par
+\noindent \ \ \}\par
+\noindent \}\par
+\noindent \par
+\noindent String nextWord(String current) \{\par
+\noindent \ \ ArrayList<String> opts = chain.get(current);\par
+\noindent \ \ if (opts == null || opts.size() == 0) return "občané";\par
+\noindent \ \ return opts.get(int(random(opts.size())));\par
+\noindent \}\par\vspace{2pt}}
+Všimněte si nouzového východu: když stroj neví kudy kam, řekne „občané“. Tuto strategii nevynalezl on.
+
+Dejme tomu, že po slově \texttt{historické} následovalo v~projevech sedmkrát slovo \texttt{křižovatce} a~třikrát \texttt{zkoušce}. Seznam pak má deset položek. Funkce \texttt{random()} hodí pomyslnou kostkou a~vytáhne z~klobouku další slovo. Jak jsem psal už v~úvodu knihy \emph{Processing Beta}\textsuperscript{[1]}: \emph{stroj neví, co počítá, ale dokáže spočítat i~to, co sami nevíte.}
+
+\subsubsection*{IV. ČEMU JSME SE SMÁLI V ROCE 2014}
+Před dvanácti lety jsme program pouštěli na dílnách, na FAMU i~večer s~přáteli u~stolu. Pokaždé vyvolal upřímný, osvobozující smích. Stojí za to říct, čemu jsme se vlastně smáli:
 \begin{enumerate}
-\item \textbf{Ne chytrosti stroje, ale prázdnotě frází:} Vtip nespočíval v~tom, že by náš čtyřicetiřádkový kód v~\emph{Processingu} začal myslet. Vtip spočíval v~odhalení, jak strnulý a~předvídatelný je jazyk oficiální politiky. Ukázalo se, že slavnostní projevy se točí v~tak úzkém kruhu ustálených obratů, že je dokáže věrně napodobit i~obyčejná tabulka pravděpodobností.
-\item \textbf{Dadaistická hříčka v kapse:} Vnímali jsme to jako přímé pokračování dadaistických básní Tristana Tzary tahajících výstřižky z~klobouku nebo literárních dílen skupiny Oulipo. Nikoho v~místnosti by tehdy nenapadlo hledat v~takovém programu rozum nebo vědomí; byla to prostě názorná technická karikatura.
+\item \textbf{Prázdnotě politických frází, ne chytrosti stroje:} Náš třicetiřádkový kód v~Javě nenabyl vědomí a~nezačal státnicky uvažovat. Byl to empirický důkaz, jak vyprázdněný, strnulý a~mechanický je jazyk oficiální moci. Slavnostní projevy mají tak nízkou informační entropii (ve smyslu Claudea Shannona\textsuperscript{[3]}), že je k~nerozeznání napodobí i~hloupá tabulka pravděpodobnostních přechodů prvního řádu. Řečníka nahradil hrnec se slovy.
+\item \textbf{Tradici dadaismu a~dílny Oulipo:} Brali jsme experiment jako pokračování dadaistického návodu Tristana Tzary z~roku 1920 (\emph{Jak udělat dadaistickou báseň} taháním vystřižených novinových slov z~klobouku). Dále prvního počítačového generátoru milostných dopisů Christophera Stracheyho na sálovém počítači Manchester Mark~1 z~roku 1952\textsuperscript{[4]}. A~kombinatorických her francouzské skupiny \emph{Oulipo} (Raymond Queneau, Italo Calvino). Nikoho by tehdy nenapadlo pokleknout před obrazovkou a~tvrdit, že se v~tabulce \texttt{HashMap} zrodila myslící bytost.
 \end{enumerate}
 
-\subsubsection*{IV. TÝŽ PRINCIP O DEKÁDU POZDĚJI}
-Podíváme-li se z~této perspektivy na dnešní velké jazykové modely (LLM), zjistíme, že základní matematická kostra zůstala překvapivě podobná:
+\subsubsection*{V. TÝŽ PRINCIP O DVANÁCT LET POZDĚJI: OD HŘÍČKY K NÁBOŽENSTVÍ}
+Z~této střízlivé perspektivy se podívejme na dnešní velké jazykové modely (LLM) roku 2026. Transformátorové sítě s~mechanismem pozornosti (\emph{self-attention})\textsuperscript{[5]} jsou architektonicky nesrovnatelně složitější. Základní úloha stroje však zůstala překvapivě totožná: autoregresivní odhad rozdělení pravděpodobnosti následujícího tokenu $w_{t+1}$ vzhledem k~předchozí posloupnosti:
 \begin{equation*}
-w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
+w_{t+1} \sim \mathcal{P}_{\Theta}(W \mid w_1, w_2, \dots, w_t) = \text{softmax}\!\left(\frac{\mathbf{h}_t \mathbf{W}_e^\top}{\tau}\right)
 \end{equation*}
-Rozdíl je v~měřítku. Místo tabulky o~rozměru $50 \times 50$ slov operují dnešní sítě s~miliardami vah, místo jednoho souboru projevů zpracovaly většinu dostupných textů na internetu a~místo jediného předchozího slova berou v~úvahu dlouhé okno kontextu.
+Rozdíl mezi lety 2014 a~2026 je hlavně v~měřítku a~ve společenské psychologii. Místo tabulky o~několika kilobajtech dnes sítě násobí matice s~desítkami miliard parametrů $\Theta$. Spotřebovávají přitom elektrický výkon celých měst. Kostka zůstala, jen se z~ní stal kasinový stůl.
 
-Jako pracovní nástroj pro hledání souvislostí nebo psaní kódu je to nepochybně užitečná věc. Přesto je dobré mít v~paměti náš malý žlutý sketch z~roku 2014. Připomíná nám totiž, že plynulá a~gramaticky bezchybná věta ještě sama o~sobě neznamená prožitou zkušenost — a~že zaměňovat statistický odhad dalšího slova za lidské myšlení je omyl, před kterým nás nejlépe ochrání, když si takový malý generátor sami naprogramujeme.
+Jako inženýrský nástroj pro třídění textu, hledání v~dokumentaci nebo psaní pomocného kódu je to užitečný vynález. Sami ho v~dílně denně používáme. Přesto je zdravé mít v~paměti malý žlutý sketch \texttt{MarkovSpeech.pde}. Připomíná, co lingvista Noam Chomsky a~filozofové jazyka zdůrazňují po desetiletí. Hladce plynoucí, statisticky pravděpodobná věta ještě neznamená pravdu ani prožitou lidskou zkušenost. A~nejlepší obranou proti uctívání „umělé inteligence“ je sednout si k~terminálu a~takový pravděpodobnostní mlýnek na slova si naprogramovat vlastníma rukama. Po padesáti řádcích se zbožnost obvykle rozplyne.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Pešek, Kryštof (\emph{Kof}): \emph{Processing Beta — Syntetický obraz, algoritmus a interakce}, Praha 2014, repozitář \texttt{https://github.com/K0F/processing\_1} a~archiv skic \texttt{MarkovSpeech.pde} / \texttt{markovsTTS.pde}.
+\item \textbf{[2]} Markov, Andrej Andrejevič: \emph{Příklad statistického zkoumání textu Evžena Oněgina ilustrující propojení pokusů v řetěz (Пример статистического исследования над текстом «Евгения Онегина»)}. Izvestija Imperatorskoj Akademii Nauk, série~VI, sv.~7, č.~3, s.~153–162, Petrohrad 1913 (předneseno 1906).
+\item \textbf{[3]} Shannon, Claude Elwood: \emph{A Mathematical Theory of Communication}. Bell System Technical Journal, roč.~27, č.~3, s.~379–423, červenec 1948 (kapitola o~aproximaci přirozeného jazyka Markovovými procesy n-tého řádu).
+\item \textbf{[4]} Strachey, Christopher: \emph{The „Thinking“ Machine (Love Letter Generator on the Ferranti Mark~I)}. Encounter, říjen 1954; srov. Bender, Emily M., Gebru, Timnit et al.: \emph{On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?}, FAccT 2021.
+\item \textbf{[5]} Vaswani, Ashish et al.: \emph{Attention Is All You Need}. Advances in Neural Information Processing Systems (NeurIPS 30), 2017.
+\end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -298,22 +462,130 @@ Jako pracovní nástroj pro hledání souvislostí nebo psaní kódu je to nepoc
 \includegraphics[width=0.94\linewidth]{../../assets/art14_tcf_consent_fanout.png}\\[1pt]
 {\tiny\textit{Obr. 14: Architektura IAB Europe TCF -- jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.}}
 \end{center}\vspace{3pt}
-Otevřete-li si dnes na telefonu nebo v~prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek tabulka s~otázkou na soukromí. Dole svítí výrazné, přátelsky zelené tlačítko \emph{„Souhlasím a~přijímám vše“}, zatímco možnost takový souhlas odmítnout bývá schovaná v~nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.
+Otevřete-li si dnes na telefonu nebo v~počítačovém prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek rozměrná tabulka s~otázkou na soukromí. Dole svítí velké, přátelsky zelené tlačítko \emph{„Souhlasím a~přijímám vše“}, zatímco možnost takový souhlas odmítnout bývá schovaná v~nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.
 
-Většina lidí nad tím v~ranním spěchu mávne rukou a~na zelené tlačítko klikne, aby už měla klid a~mohla si přečíst text. Zkusme se ale podívat, co se v~tom zlomku sekundy pod povrchem stránky skutečně odehraje.
+Většina čtenářů nad tím v~ranním spěchu mávne rukou a~na zelené tlačítko klikne, aby už měla klid a~mohla si přečíst pět vět o~počasí nebo o~dopravě. Zkusme se ale podívat s~lupou v~ruce na to, co se v~tom zlomku sekundy pod povrchem webové stránky technicky a~právně odehraje.
 
-\textbf{Co obsahuje řetězec TC String}
-Podíváme-li se na malé písmo v~záložce „Naši partneři“, najdeme tam obvykle seznam čítající 148 až 890 různých technologických a~reklamních společností po celém světě. Celý tento mechanismus běží na standardu nazvaném \textbf{TCF (Transparency and Consent Framework)}, který vyvinulo sdružení evropského reklamního průmyslu \emph{IAB Europe}.
+\textbf{Anatomie jednoho kliknutí: Standard IAB TCF a řetězec TC String}
+Rozkliknete-li si na takové liště drobný odkaz „Naši partneři“ (\emph{Vendors}), nenajdete tam redakci daných novin, ale abecední seznam čítající obvykle \textbf{148 až 890 různých reklamních, analytických a~datových korporací} rozesetých od Delaware a~Londýna až po Singapur\textsuperscript{[1]}. Celý tento mechanismus běží na průmyslovém standardu nazvaném \textbf{TCF (Transparency and Consent Framework, verze~2.2)}, který vyvinulo bruselské sdružení digitálního reklamního průmyslu \emph{IAB Europe}.
 
-Kliknete-li na tlačítko „Přijímám vše“, vygeneruje skript ve vašem prohlížeči zakódovaný textový řetězec (\emph{TC String}). Ten slouží jako digitální plná moc, která stovkám přihlášených firem potvrzuje, že mohou sledovat vaši polohu, typ zařízení, historii čtení a~v~reálném čase (během několika desítek milisekund při načítání stránky v~systému \emph{Real-Time Bidding}) dražit vaši pozornost.
+Ve chvíli, kdy stisknete zelené tlačítko, sestaví JavaScriptová knihovna (\emph{Consent Management Platform, CMP}) ve vašem prohlížeči binární bitové pole zakódované do znaků Base64, nazývané \textbf{TC String} (\emph{Transparency and Consent String})\textsuperscript{[1]}:
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent CPz8wAAPz8wAAEsACBENApCsAP\_AAH\_AAAqIDgF5gC7gG2g...\par
+\noindent ├── Bit 0..35:   Časová známka (Timestamp) a ID formuláře CMP\par
+\noindent ├── Bit 36..179: 24 účelů zpracování (sledování polohy, profilování...)\par
+\noindent └── Bit 180..N:  Bitový vektor 1..890 schválených dodavatelů (Vendors)\par\vspace{2pt}}
+Tento krátký textový řetězec se okamžitě uloží do vašeho prohlížeče a~v~následujících \textbf{50 až 120 milisekundách} — ještě dříve, než se na obrazovce vůbec vykreslí první odstavec článku — se rozletí do globální sítě okamžitých reklamních dražeb (\emph{Real-Time Bidding, RTB})\textsuperscript{[2]}.
 
-\textbf{Právní i logický rozpor jednoho kliknutí}
-Ponecháme-li stranou samotnou technickou stránku věci, narazíme zde na pozoruhodný právní paradox. V~běžném životě platí, že smlouva nebo souhlas vyžadují svobodnou a~uvědomělou vůli. Kdyby před vás u~vchodu do trafiky postavili stoh devíti set papírových smluv v~angličtině a~řekli vám, že bez jejich podpisu vám neprodají noviny, patrně byste se otočili na podpatku.
+V~této bleskové aukci se stovkám přihlášených zprostředkovatelů (\emph{data brokers}) předá nejen váš čerstvě „podepsaný“ řetězec souhlasu, ale spolu s~ním i~vaše IP adresa, rozlišení obrazovky, stav baterie, seznam nainstalovaných písem (\emph{browser fingerprinting}) a~přesná adresa článku, který se právě chystáte číst. Jediným pohybem ukazováčku jste tak de facto uzavřeli stovky souběžných smluv o~zpracování osobních údajů se subjekty, jejichž jména jste v~životě neslyšeli.
 
-Na toto pokřivení původního smyslu ochrany osobních údajů (GDPR) již začal reagovat i~Soudní dvůr Evropské unie (rozsudek ve věci \emph{C-604/22 IAB Europe}) a~evropské spotřebitelské organizace. Soud potvrdil jednoduchou věc: samotný identifikační řetězec souhlasu je osobním údajem a~tvarování rozhraní tak, aby člověka únavou dotlačilo k~souhlasu (\emph{dark patterns}), odporuje zásadě svobodné volby.
+\textbf{Právní fikce a přelomový rozsudek Soudního dvora EU (C-604/22)}
+Ponecháme-li na chvíli stranou síťovou techniku a~podíváme-li se na věc očima klasického občanského práva, narazíme na naprostý logický rozpor. Základním pilířem každého právního jednání i~samotného evropského nařízení o~ochraně osobních údajů (\textbf{GDPR}, čl.~4 odst.~11 a~čl.~7)\textsuperscript{[3]} je požadavek, aby byl souhlas \emph{svobodný, konkrétní, informovaný a~jednoznačný}.
 
-\textbf{Jak číst web v klidu}
-Než se tyto spory promítnou do praxe, můžeme si jako uživatelé pomoci sami. Dobrý blokovač skriptů v~prohlížeči (například otevřený \emph{uBlock Origin} se zapnutými filtry proti obtěžujícím lištám), případně čtení webů přes prosté kanály \emph{RSS} nebo textové protokoly nás této každodenní přetlačované se zeleným tlačítkem spolehlivě zbaví.
+Zkusme si položit jednoduchou kontrolní otázku: kdyby praxe vyžadovala přečíst si podmínky každého z~890 partnerů (každé o~délce přibližně deset stran právního textu), musel by čtenář před otevřením jednoho novinového článku prostudovat přibližně \textbf{8\,900 stran textu}, což při běžné rychlosti čtení zabere zhruba pětatřicet pracovních dnů. Тvrdit, že člověk klikající za půl vteřiny na zelené tlačítko udělil „informovaný a~konkrétní souhlas“ osmi stům firmám, je čistá právní fikce vynucená únavou uživatele (\emph{consent fatigue}) a~manipulativním návrhem rozhraní (\emph{dark patterns}).
+
+Právě proti této praxi zasáhl v~březnu 2024 přelomovým rozsudkem \textbf{Soudní dvůr Evropské unie ve věci C-604/22 (\emph{IAB Europe v.~Gegevensbeschermingsautoriteit})}\textsuperscript{[4]}, na nějž v~letech 2025 a~2026 navázala rozhodnutí belgického odvolacího soudu a~Evropského sboru pro ochranu osobních údajů (EDPB)\textsuperscript{[5]}. Soudní dvůr v~Lucemburku postavil najisto dvě zásadní věci:
+\begin{enumerate}
+\item \textbf{Samotný řetězec TC String je osobním údajem:} Protože lze tento kód ve spojení s~IP adresou přiřadit ke konkrétnímu člověku a~jeho preferencím, podléhá plné ochraně podle GDPR.
+\item \textbf{Sdružení IAB Europe nese odpovědnost jako společný správce:} Ten, kdo navrhne a~vynucuje technický standard pro hromadný sběr souhlasů, se nemůže vymlouvat, že je jen neutrálním tvůrcem šablony. Současně sbor EDPB ve svém stanovisku ke schématu \emph{„Pay or Okay“} potvrdil, že stavět občana před volbu „buď odevzdáš své soukromí stovkám reklamních firem, nebo zaplať“ narušuje samotnou podstatu svobodného souhlasu\textsuperscript{[5]}.
+\end{enumerate}
+
+\textbf{Praktická sebeobrana v prohlížeči a na síti}
+Než se však tyto soudní rozsudky plně propíší do každodenní reality internetu, nemusíme čekat se založenýma rukama. V~naší síti řešíme tento problém přímo u~kořene ve třech vrstvách: na směrovači a~uzlu \texttt{boxC} blokujeme domény reklamních dražeb na úrovni překladu jmen (DNS sinkhole), v~prohlížečích používáme otevřený filtr \textbf{uBlock Origin} se zapnutými seznamy \emph{EasyList Cookie} a~rozšířením \emph{Consent-O-Matic} (které lišty automaticky odmítá), a~tam, kde to jde, odebíráme články přímo přes čistý protokol \textbf{RSS}. Svoboda čtení totiž nezačíná kliknutím na zelené tlačítko, ale čistou trubkou bez sledovacích přílepků.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} IAB Europe \& IAB Tech Lab: \emph{Transparency and Consent Framework (TCF v2.2) — Technical Specification for the Transparency and Consent String and Global Vendor List Format}, Brusel / New York 2023–2026.
+\item \textbf{[2]} Ryan, Johnny (Irish Council for Civil Liberties, ICCL): \emph{The Biggest Data Breach: ICCL Report on Scale of Real-Time Bidding (RTB) Data Broadcasts in Europe and the US}, Dublin 2022–2025.
+\item \textbf{[3]} Nařízení Evropského parlamentu a~Rady (EU) 2016/679 ze dne 27.~dubna 2016 (Obecné nařízení o~ochraně osobních údajů — GDPR), čl.~4 odst.~11, čl.~5, čl.~6 a~čl.~7.
+\item \textbf{[4]} Rozsudek Soudního dvora Evropské unie (čtvrtého senátu) ze dne 7.~března 2024 ve věci \textbf{C-604/22}, \emph{IAB Europe proti Gegevensbeschermingsautoriteit (APD/GBA)}, ECLI:EU:C:2024:214.
+\item \textbf{[5]} European Data Protection Board (EDPB): \emph{Opinion 08/2024 on Valid Consent in the Context of „Consent or Pay“ Models Implemented by Large Online Platforms}, přijato 17.~dubna 2024, Brusel.
+\end{itemize}
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XVI] SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do mrtvé sítě Zyxelů a hodiny, které přepíšou rozpracovanou práci}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art16_triple_node_config_drift.png}\\[1pt]
+{\tiny\textit{Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.}}
+\end{center}\vspace{3pt}
+Existuje zvláštní druh poruchy, který nezpůsobí žádný vir, žádný výpadek proudu ani žádná chyba v~jádru systému. Způsobí ho něco mnohem tiššího: skutečnost, že si tři počítače v~průběhu jednoho týdne řekly o~světě tři mírně odlišné věci. Každý z~nich měl pravdu podle svého vlastního souboru. Dohromady vytvořily zmatek, který vypadal jako záhada.
+
+Tento text není o~jednom konkrétním incidentu. Je o~architektuře, kterou jsme si v~naší dílně postavili sami, protože jsme chtěli mít všechno pod kontrolou a~na žádném cizím cloudu. Ukazuje se však, že svoboda mít vlastní servery s~sebou nese i~povinnost mít vlastní kázeň. A~kázeň se nepozná podle toho, jak hezky vypadá konfigurační soubor, ale podle toho, jak se zachová ve chvíli, kdy se tři kopie téhož textu rozejdou o~tři týdny.
+
+\textbf{Tři uzly a šest adres}
+
+Flotila, o~níž je řeč, není datové centrum. Jsou to tři obyčejné stroje: pracovní stanice \texttt{t520} s~drátovým rozhraním \texttt{enp0s25} a~bezdrátovým \texttt{wlp3s0}, domácí server \texttt{bazina} a~skříň \texttt{boxC}, která slouží jako úložiště, poštovní a~webový uzel. K~tomu telefon s~Androidem, který se občas připojí přes USB nebo bezdrátově, a~starý stroj \texttt{dell}, jenž po nedávné reinstalaci slouží jako čistý Debian.
+
+Problém začíná už v~samotném počtu adres. Jeden stroj jich má běžně víc než jednu: drátovou, bezdrátovou, adresu ve starším rozsahu \texttt{10.0.0.0/24} a~případně tunel. Když se k~tomu přidá jméno v~souboru \texttt{/etc/hosts}, záznam v~DHCP, položka v~DNS a~alias v~\texttt{\textasciitilde/.ssh/config}, vznikne síť, v~níž každý uzel zná několik pravd o~tomtéž sousedovi. Stačí, aby jedna z~nich zestárla, a~příkaz, který ráno fungoval, večer zamíří jinam.
+
+\textbf{192.168.1.100: adresa, která patřila telefonu}
+
+Konkrétní podnět k~tomuto textu byl banální. V~souboru \texttt{/etc/hosts} na \texttt{bazině} i~na \texttt{boxC} zůstal záznam, podle něhož je \texttt{t520} na adrese \texttt{192.168.1.100}. Jenže tuto adresu už dávno dostal telefon. Když jsme se tedy z~jiného stroje přihlašovali na \texttt{t520}, ssh se ve skutečnosti dovolávalo na telefon, který na portu \texttt{22} nic nenabízel. Chybová hláška přitom nemluvila o~špatné adrese. Mluvila o~odmítnutém spojení, což je formulace, která člověka pošle hledat problém do firewallu, do sshd a~do oprávnění, tedy všude jinde než do souboru, který měl pravdu naposledy před třemi týdny.
+
+Náprava byla nakonec triviální: zapsat \texttt{192.168.1.103}, tedy skutečnou drátovou adresu \texttt{t520}, a~původní soubory uložit pod příponou \texttt{.bak-20261111}. Záznam v~\texttt{/etc/hosts} je přitom pozůstatek dobrého zvyku z~doby, kdy sítě neměly DNS. Je to malý lokální telefonní seznam, který má přednost před vším ostatním. Právě proto je tak užitečný a~právě proto tak nebezpečný, když zestárne.
+
+\textbf{Aliasy pi, android a penguin: kdo kam doopravdy míří}
+
+Druhá vrstva zmatku žije v~\texttt{\textasciitilde/.ssh/config}. Tam jsme měli aliasy, které vznikaly postupně podle toho, co bylo zrovna potřeba: \texttt{pi} pro malý jednodeskový počítač, \texttt{android} pro telefon, \texttt{penguin} pro starý stroj. V~průběhu let se však změnily adresy i~porty a~aliasy zůstaly. Výsledkem bylo, že \texttt{ssh pi} nemířilo na Raspberry Pi, nýbrž na \texttt{boxC} na portu \texttt{2222}, a~\texttt{ssh android} na adresu \texttt{192.168.1.100:8022}, tedy na telefon, který se mezitím přeinstaloval.
+
+Reinstalace telefonu přinesla ještě jednu jemnou komplikaci. Změnil se nejen otisk hostitelského klíče, ale i~identifikátor aplikace, pod nímž v~systému běží ssh server: z~původního čísla na \texttt{u0\_a322}. Starý klíč v~\texttt{known\_hosts} pak vyvolával varování o~možném útoku, i~když šlo o~totéž zařízení v~novém kabátě. Všechny tři stanice jsme proto srovnali: klíč \texttt{t520} přibyl na \texttt{bazině}, klíč \texttt{boxC} na portu \texttt{2222} na všech uzlech a~původní soubory \texttt{known\_hosts} jsme zazálohovali. Není to vzrušující práce. Je to přesně ten druh práce, který nikdo neocení, dokud jednou nezachrání večer.
+
+\textbf{Devět kopií jednoho dokumentu}
+
+Nejzajímavější část celé historie se netýká sítě, nýbrž textu. Doktrína flotily, soubor \texttt{AGENTS.md}, existovala ve třech kopiích na každém ze tří uzlů: v~\texttt{\textasciitilde/src}, v~\texttt{\textasciitilde/.agents} a~v~\texttt{\textasciitilde/.gemini}. Devět souborů, z~nichž každý měl ambici být tím kanonickým. Když se do jednoho z~nich přidala nová věta, zbylých osm o~ní nevědělo. Rozdíly se hromadily tiše, protože nikdo neporovnává devět souborů ručně.
+
+Řešení nebylo v~novém nástroji, ale v~jednoduchém pravidle: jeden kanonický text a~všude jinde pouze odkaz nebo kontrolovaná kopie. Sjednotili jsme \texttt{AGENTS.md} na všech třech uzlech na obsah o~velikosti \texttt{14228} bajtů s~otiskem \texttt{ca8b65ba} a~stejně tak \texttt{actors.md} na \texttt{9459d1ec}. Soubory v~\texttt{\textasciitilde/.agents} jsou nyní čisté repozitáře na jednom revizním bodu. Není to dokonalé, ale je to měřitelné. A~co je měřitelné, to lze ověřit.
+
+\textbf{Broadcast do mrtvé sítě a pojistka v hostname}
+
+Synchronizační skript \texttt{sync-techne} měl jeden zlozvyk zděděný z~doby, kdy flotila používala starou síť \texttt{10.0.0.0/24} postavenou na routeru Zyxel. Skript rozesílal změny na adresy \texttt{10.0.0.18}, \texttt{10.0.0.15} a~\texttt{10.0.0.14}. Tyto adresy už neexistují. Broadcast tedy tiše selhával a~my jsme měli dojem, že se konfigurace šíří, zatímco se nešířilo nic. Mrtvá adresa je horší než žádná adresa, protože vypadá jako práce, která proběhla.
+
+Dnes skript míří přes aliasy v~ssh config a~před zápisem na vzdálený stroj ověřuje jeho \texttt{hostname}. Je to malá, ale podstatná pojistka: neposílej konfiguraci tam, kde si nejsi jistý, že je to skutečně ten stroj, kterého se to týká. V~síti, kde se adresy mění a~telefon dědí jména po serverech, je kontrola totožnosti levnější než důvěra.
+
+\textbf{cp -f versus cp -uf: starší soubor, který přepíše novější}
+
+Další drobnost měla překvapivě velké následky. Kopírování přes \texttt{cp -f} přepisuje cílový soubor bez ohledu na to, který z~nich je novější. Když se tedy omylem spustil starší skript, přepsal novější konfiguraci verzí, kterou měl v~sobě. Náprava spočívala v~přechodu na \texttt{cp -uf}, kde \texttt{-u} znamená \emph{update}: kopíruj jen tehdy, je-li zdroj novější než cíl. Je to jedno písmeno v~příkazu a~zároveň celá filosofie. Synchronizace nemá být aktem víry, nýbrž rozhodnutím na základě časové známky.
+
+\textbf{Syncthing, dnes done a hodiny, které mažou}
+
+Nejbolestivější zkušenost přišla ve chvíli, kdy se do hry vložil Syncthing. Ten drží soubory v~souladu mezi uzly a~dělá to dobře — možná až příliš dobře. Rozpracované poznámky v~souboru \texttt{resume.md} nebyly v~žádném commitu. V~18:24 proto Syncthing rozhodl, že novější verze je ta z~druhého uzlu, a~nepotvrzené úpravy přepsal. Nebyla to chyba programu. Byla to chyba našeho pracovního postupu, který spoléhal na to, že soubor na disku je totéž co soubor v~historii.
+
+Zároveň jsme zjistili, že nástroj \texttt{dnes done} ukládá do gitu pouze \texttt{journal.md}. Všechny ostatní editace zůstávají necommitnuté a~jsou vydány na milost a~nemilost synchronizaci. Řešením byl malý post-commit hook \texttt{dnes-konzdat-sync}, který při každém commitu v~deníku znovu sestaví číslo Konzdatu, a~pravidlo, že \texttt{resume.md} se přidává do indexu ručně. Zní to jako byrokracie. Ve skutečnosti je to jediná obrana proti tomu, aby hodiny na dvou strojích rozhodly o~tom, která verze textu přežije.
+
+\textbf{Malá matematika driftu}
+
+Složitost tohoto uspořádání lze zkusit vyjádřit i~formálně. Máme-li $N$ uzlů, z~nichž každý drží $K$ kopií dokumentu a~každý je dosažitelný $A$ adresami, vzniká přibližně
+\begin{equation*}
+S = N \cdot (K + A)
+\end{equation*}
+nezávislých míst, kde se může stav rozejít. Pro naši flotilu $N=3$, $K=3$ (tři umístění dokumentu) a~$A=2$ (drát a~bezdrát), takže $S = 3 \cdot (3+2) = 15$ míst. Když k~tomu připočteme ještě aliasy v~ssh config a~položky v~\texttt{known\_hosts}, dostaneme číslo, které roste rychleji, než jsme ochotni kontrolovat ručně.
+
+Pravděpodobnost, že alespoň jedno z~těchto míst zestárne během týdne, není malá. Označíme-li $p$ pravděpodobnost, že konkrétní místo zůstane aktuální, a~budeme-li je považovat za nezávislá, je pravděpodobnost, že celý systém zůstane v~souladu, roven $p^{S}$. Pro $S=15$ a~$p=0{,}98$ vychází přibližně $0{,}74$. To znamená, že i~při velmi slušné kázni se přibližně jednou za čtyři týdny někde rozejdeme. A~to je přesně to, co jsme zažili.
+
+\textbf{Poučení, které není o nástrojích}
+
+Nejde o~to, že bychom měli přestat používat \texttt{/etc/hosts}, ssh aliasy nebo Syncthing. Všechny tyto nástroje jsou dobré a~dělají přesně to, k~čemu byly navrženy. Poučení je jinde: každý údaj, který existuje ve více kopiích, potřebuje buď jediný zdroj pravdy, nebo pravidelnou kontrolu, která kopie porovná. A~každá automatická synchronizace potřebuje vědět, co je novější, protože jinak rozhoduje náhoda nebo hodiny.
+
+V~naší dílně jsme proto zavedli tři jednoduchá pravidla. Za prvé, kanonický text je jen jeden a~ostatní jsou odvozené. Za druhé, každý zápis do vzdáleného stroje ověřuje jeho totožnost. Za třetí, co není v~commitu, jako by neexistovalo. Nejsou to pravidla nijak půvabná. Ale jsou to pravidla, která lze zkontrolovat, a~to je víc, než nabízí většina elegantních architektur.
+
+Tři uzly mezi sebou budou mít vždycky o~něco složitější vztah než jeden. Není to vada. Je to cena za to, že síť patří nám a~ne nějaké firmě s~cizím účtem. Platíme ji drobnou, pravidelnou prací: porovnat, ověřit, zapsat. A~občas, když se tři kopie rozejdou, si sednout a~říct si, která z~nich má pravdu. Nejlepší je, když se to stane dřív, než se z~toho stane záhada.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} OpenBSD Project: \emph{ssh\_config(5)} a~\emph{known\_hosts(5)} — manuálové stránky OpenSSH, verze 10.0.
+\item \textbf{[2]} RFC 952 (1985) a~RFC 1123 (1989): \emph{DoD Internet Host Table Specification} a~\emph{Requirements for Internet Hosts}.
+\item \textbf{[3]} Syncthing Documentation: \emph{Versioning, Conflicts and File Resolution}, syncthing.net.
+\item \textbf{[4]} Git Project: \emph{githooks(5)} — \texttt{post-commit} a~\texttt{pre-commit} hooks.
+\item \textbf{[5]} Beyer, Betsy; Jones, Chris; Petoff, Jennifer; Murphy, Niall Richard (eds.): \emph{Site Reliability Engineering: How Google Runs Production Systems}. O'Reilly Media, 2016, kapitola o~konfiguračním driftu a~idempotenci.
+\item \textbf{[6]} Vlastní provozní protokoly flotily: \texttt{\textasciitilde/src/dnes/journal.md}, záznamy 2026-11-11 (18:13, 18:23, 18:32) a~2026-11-12 (11:52, 12:10, 12:30).
+\end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}

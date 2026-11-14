@@ -68,19 +68,44 @@
 \end{center}\vspace{4pt}
 
 
-Sledujeme-li v~těchto dnech grafy z~newyorské burzy (NYSE), vidíme obraz, který finanční komentátoři rádi popisují dramatickými slovy. Po zprávách o~volební prohře Donalda Trumpa a~nejistotě kolem celních a~daňových opatření zamířily křivky hlavních indexů prudce dolů. Během několika hodin se z~tabulek vypařily stovky miliard dolarů účetní hodnoty.
+Sledujeme-li v~těchto listopadových dnech přímé přenosy a~grafy z~newyorské burzy cenných papírů (NYSE) a~technologického trhu NASDAQ, vidíme obraz, který finanční komentátoři s~oblibou popisují téměř apokalyptickými slovy. Po zprávách o~volebním obratu ve Spojených státech, politické prohře Donalda Trumpa a~náhlé nejistotě kolem budoucích celních, daňových a~emisních sazeb zamířily křivky hlavních akciových indexů střemhlav dolů\textsuperscript{[1]}. Během několika málo obchodních hodin se z~burzovních tabulek vypařily stovky miliard dolarů účetní hodnoty.
 
-\textbf{Pravidlo „Spekulanti budou spekulovat“}
-Pokusíme-li se na tento jev podívat s~odstupem člověka, který pracuje se signály a~zpětnou vazbou, zjistíme, že burzovní panika vlastně není žádnou záhadou. Dnešní finanční trhy již z~velké části neobsluhují lidé, nýbrž vysokofrekvenční obchodní algoritmy (\emph{High-Frequency Trading}). Tyto programy nečtou knihy a~nepřemýšlejí o~skutečné užitné hodnotě práce; sledují pouze okamžitou odchylku kurzu a~rychlost změny v~řádu milisekund.
+\textbf{Pravidlo „Spekulanti budou spekulovat“ a kladná zpětná vazba}
+Pokusíme-li se na tento jev podívat s~chladným odstupem člověka, který pracuje se signály, regulací a~zpětnou vazbou, zjistíme, že burzovní panika vlastně není žádnou ekonomickou záhadou. Dnešní finanční trhy již z~drtivé většiny (přes $70\,\%$ denního objemu příkazů na amerických trzích) neobsluhují lidé z~masa a~kostí, nýbrž plně automatizované vysokofrekvenční obchodní algoritmy (\emph{High-Frequency Trading, HFT})\textsuperscript{[2]}.
 
-Jakmile se v~takovém systému objeví nečekaný politický podnět, spustí se jednoduchá kladná zpětná vazba: první automat prodá, čímž sníží cenu, na což druhá řada automatů okamžitě zareaguje dalším prodejem. Říkáme tomu prostou větou: \emph{spekulanti budou spekulovat}. Stroj zde opět neví, co počítá — pouze s~obrovskou rychlostí násobí nervozitu svých tvůrců.
+Tyto programy, umístěné na serverech přímo v~těsném sousedství burzovních ústředen v~New Jersey, aby ušetřily několik mikrosekund zpoždění v~optickém kabelu, nečtou knihy, nechodí do továren a~nepřemýšlejí o~skutečné užitné hodnotě lidské práce. Sledují pouze okamžitou odchylku kurzu, sklon derivace ceny v~čase a~proud klíčových slov ve zpravodajských agenturách.
 
-\textbf{Dvě nesouměřitelné veličiny: burzovní index a 50 Hz}
-Pro názornost si můžeme vedle sebe položit dva grafy z~téhož odpoledne. Na prvním grafu z~Wall Street padají akcie o~procenta během několika minut, jako by se svět ocitl na pokraji zániku. Na druhém grafu, který v~týž okamžik vykresluje naše měřicí stanice v~Praze na periferii Vinohrad, běží frekvence evropské elektrické sítě na hodnotě 50,004~Hz.
+Jakmile se v~takto napjaté soustavě objeví nečekaný politický podnět, spustí se učebnicová \textbf{kladná zpětná vazba}:
+\begin{equation*}
+\frac{dP(t)}{dt} = -\alpha \cdot V_{\text{algo}}(t) \cdot \max\!\left(0,\, P_{\text{stop}} - P(t)\right)
+\end{equation*}
+První řada automatů vyhodnotí zvýšenou nejistotu a~v~milisekundě prodá balík kontraktů, čímž srazí cenu $P(t)$ pod nastavené prahové zarážky (\emph{stop-loss} hladiny $P_{\text{stop}}$) druhé řady automatů. Ty na pokles okamžitě zareagují dalším automatickým výprodejem. V~akustice a~elektrotechnice tomuto jevu říkáme pískání mikrofonu přiloženého k~reproduktoru; na Wall Street se tomu říká „tržní korekce“. V~naší dílně to shrnujeme prostou větou: \emph{spekulanti budou spekulovat}. Stroj zde opět neví, co počítá — pouze s~rychlostí světla v~křemíku násobí nervozitu a~chamtivost svých tvůrců.
 
-Rozdíl mezi těmito dvěma křivkami je poučný. Burzovní index je čistě dohodnutá abstrakce, která se může změnit jediným výrokem v~televizi. Frekvence 50~Hz v~zásuvce naproti tomu odráží skutečnou fyzikální práci: otáčky těžkých turbín, spotřebu soustruhů v~dílnách, rozjezd tramvají a~vyhřáté pece v~pekárnách.
+\textbf{Dvě nesouměřitelné veličiny: Burzovní index a 50,000 Hz}
+Pro názornost si můžeme na pracovním stole položit vedle sebe dva grafy z~téhož listopadového odpoledne. Na prvním grafu z~Manhattanu padají indexy S\&P~500 a~Dow Jones o~celá procenta během několika minut, zatímco v~televizních studiích analytici s~vážnou tváří vysvětlují, proč kvůli tomu musí na druhém konci světa podražit dřevo, pšenice i~bydlení.
 
-Když v~New Yorku spadne graf, pec v~pekárně na Vinohradech hřeje úplně stejně jako včera, kvásek v~kádích dál pracuje a~studený spoj na desce plošných spojů musíte stejně vzít do ruky a~přepájet. Pamatovat na tento rozdíl mezi účetní iluzí a~hmotnou prací je v~dnešní době docela dobrý způsob, jak si zachovat klidnou mysl.
+Na druhém grafu, který v~týž okamžik v~reálném čase vykresluje náš program \texttt{otop} v~podkrovní dílně na periferii Vinohrad, běží frekvence kontinentální evropské elektrické sítě na hodnotě \textbf{50,004~Hz}\textsuperscript{[3]}.
+
+Rozdíl mezi těmito dvěma křivkami je hluboce poučný. Burzovní index je čistě dohodnutá účetní abstrakce (\emph{fiktivní kapitál}), v~níž se obchodují očekávání budoucích očekávání a~která se může změnit o~desetinu hodnoty jediným výrokem na tiskové konferenci\textsuperscript{[4]}. Frekvence $50\text{ Hz}$ v~elektrické zásuvce naproti tomu odráží neoklamatelnou fyzikální a~termodynamickou skutečnost: otáčky stoosmdesátitunových ocelových rotorů parních a~vodních turbín, skutečný příkon soustruhů v~továrnách, záběr trakčních motorů tramvají stoupajících do kopce a~vyhřáté pece v~pekárnách.
+
+\textbf{Co zůstává, když se vypne monitor}
+Zkusme si připomenout, co se ve skutečném, hmatatelném světě změní ve chvíli, kdy v~New Yorku zčervená burzovní tabule:
+\begin{itemize}
+\item Hlína na polích v~Polabí a~na Hané má pořád stejnou vlhkost a~ozimá pšenice v~ní klíčí naprosto stejným tempem bez ohledu na to, jakou cenu jí zrovna přiřadil derivátový automat v~Chicagu.
+\item Pekař v~pekárně na Vinohradech musí ve čtyři hodiny ráno úplně stejně vstát, zkontrolovat teplotu kvasu, vymísit těsto a~nasázet rohlíky do pece.
+\item Studený pájený spoj na desce zesilovače nebo přerušený kabel v~síti se sám od sebe neopraví žádnou finanční spekulací — musíte vzít do ruky měřák, kalafunu a~páječku a~poctivě jej propájet.
+\end{itemize}
+V~době, kdy se nás finanční zpravodajství snaží udržovat v~neustálém napětí z~virtuálních grafů, je pamatovat na tento elementární rozdíl mezi účetní iluzí a~skutečnou hmotnou prací docela dobrý způsob, jak si zachovat klidnou mysl a~pevné ruce.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} New York Stock Exchange (NYSE) \& NASDAQ Market Data: záznamy intradenní volatility indexů S\&P~500 a~NASDAQ Composite po amerických volbách, listopad 2026.
+\item \textbf{[2]} Aldridge, Irene: \emph{High-Frequency Trading: A Practical Guide to Algorithmic Strategies and Trading Systems} (2nd ed., Wiley, 2013); srov. zprávy komise SEC o~kaskádových algoritmických výprodejích (\emph{Flash Crash mechanics}).
+\item \textbf{[3]} Telemetrický archiv Observatoře (\texttt{\textasciitilde{}/src/observator/otop}): kontinuální měření fázového driftu a~frekvence 50Hz soustavy ČEPS / ENTSO-E v~Praze na periferii Vinohrad, listopad 2026.
+\item \textbf{[4]} Polanyi, Karl: \emph{Velká transformace (The Great Transformation)}, 1944 (analýza tzv. fiktivních komodit a~odtržení finančních trhů od hmotné reprodukce společnosti).
+\end{itemize}
 
 \par\vspace{4pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 \end{multicols}

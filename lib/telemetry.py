@@ -156,6 +156,17 @@ def harvest_all_context():
                 pass
     if not lunar_metrics:
         lunar_metrics = _compute_moon_metrics()
+    else:
+        # Externí /home/kof/bin/moonphase drží historické číslo cyklu (2); přepočítej
+        # skutečnou synodickou lunaci, aby hlavička čísla nelhala.
+        lun = synodic_lunation_number()
+        lunar_metrics["lunation_est"] = lun
+        lunar_metrics["lunar_cycle"] = lun
+        lunar_metrics["summary"] = (
+            f"{lun}. SYNODICKÁ LUNACE | {lunar_metrics.get('icon', '')} "
+            f"{lunar_metrics.get('phase_cz', '')} | Phase: {lunar_metrics.get('position', '')} "
+            f"| Illumination: {lunar_metrics.get('illumination_pct', '')}%"
+        )
     
     data = {
         "timestamp": datetime.now().isoformat(),

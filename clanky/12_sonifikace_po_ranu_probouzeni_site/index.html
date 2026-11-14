@@ -229,21 +229,49 @@
             <figcaption>Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.</figcaption>
         </figure>
         <div class="article-body">
-            <p>Hlavní doménou programovacích prostředí, jako je <em>Processing</em> nebo <em>SuperCollider</em>, je schopnost vytvářet „živé“ programy — tedy programy běžící v&nbsp;reálném čase, které přímo reagují na své okolí. Stejně jako jsem v&nbsp;knize o&nbsp;<em>Processingu</em> používal výraz <em>syntetický obraz</em> pro obraz složený z&nbsp;logických prvků v&nbsp;čase, pracujeme v&nbsp;naší dílně na periferii Vinohrad se <em>syntetickým zvukem</em>, který v&nbsp;reálném čase převádí do slyšitelné podoby chvění elektrické sítě.</p>
-<h4>Cívka u&nbsp;zdi místo ranního budíku</h4>
-<p>Spustíte-li brzy ráno kolem páté hodiny na starém ThinkPadu <code>t520</code> zvukový server <code>scsynth</code>, nepotřebujete k&nbsp;němu připojovat mikrofon. Jako čidlo nám slouží obyčejná induktivní cívka z&nbsp;vyřazeného telefonního relé, položená u&nbsp;zdi poblíž rozvodu 230 V. Program v&nbsp;reálném čase měří průchody nulou a&nbsp;s&nbsp;vysokou přesností sleduje, jak se síťová frekvence odchyluje od jmenovité hodnoty 50,000 Hz.</p>
-<p>Samotnou frekvenci 50 Hz lidské ucho vnímá jen jako hluboké, jednotvárné bručení, na kterém nepoznáte změnu o&nbsp;několik setin hertzu. Vtip sonifikace spočívá v&nbsp;tom, že tuto nepatrnou odchylku Δ f = f - 50 Hz v&nbsp;programu zesílíme a&nbsp;navážeme na ni parametry zvukové syntézy.</p>
-<h4>1. Noční klid (03:30–04:45)</h4>
-<p>Mezi třetí a&nbsp;pátou hodinou ranní celé město spí. Těžké parní a&nbsp;vodní turbíny elektráren se otáčejí v&nbsp;klidné rovnováze a&nbsp;frekvence v&nbsp;celoevropské síti plave jen v&nbsp;úzkém rozmezí ± 10 mHz kolem padesáti hertzů. Ve sluchátkách je v&nbsp;tuto dobu slyšet klidný, čistý souzvuk s&nbsp;velmi pomalými zázněji, které připomínají pravidelný dech spícího člověka.</p>
-<h4>2. Ranní záběr města (05:15–06:00)</h4>
-<p>Kolem čtvrt na šest se však obraz začne proměňovat. V&nbsp;pekárnách se zapínají pece, v&nbsp;měnírnách Dopravního podniku naskakují napaječe pro první ranní tramvaje a&nbsp;v&nbsp;tisících kuchyní se současně rozsvěcují světla a&nbsp;varné konvice.</p>
-<p>Tento náhlý odběr si bere energii přímo z&nbsp;setrvačnosti rotujících turbín v&nbsp;elektrárnách. Otáčky generátorů nepatrně klesnou a&nbsp;frekvence sítě se během několika minut propadne z&nbsp;50,010 Hz k&nbsp;hodnotě 49,940 Hz. V&nbsp;našem programu se tato změna projeví ve třech krocích:</p>
+            <p>Je pět hodin ráno, káva ještě nevychladla a&nbsp;ze sluchátek se ozývá něco, co zní jako dech spícího obra. Tím obrem je kontinentální elektrická síť. Prostředí jako <em>Processing</em> nebo <em>SuperCollider</em> umějí vytvářet „živé“ programy — programy běžící v&nbsp;reálném čase, které přímo komunikují se svým okolím<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. My jim dáváme poslouchat zeď.</p>
+<p>V&nbsp;knize o&nbsp;<em>Processingu</em> jsem používal výraz <em>syntetický obraz</em>. Myslel jsem tím obraz, který není statickou kresbou, ale rodí se v&nbsp;čase ze soustavy logických pravidel a&nbsp;vstupních dat. V&nbsp;naší dílně na periferii Vinohrad dnes pracujeme se <em>syntetickým zvukem</em>. Ten v&nbsp;reálném čase převádí do slyšitelné podoby jemné chvění kontinentální sítě. Je to rozhlas, jehož jediným moderátorem je fyzika.</p>
+<h4>Fyzika kmitočtu 50 Hz: Evropa jako jeden velký setrvačník</h4>
+<p>Abychom rozuměli tomu, co po ránu ve sluchátkách posloucháme, musíme si připomenout jednu věc z&nbsp;elektrotechniky. Napětí v&nbsp;zásuvce nekmitá na frekvenci 50{,}000 Hz proto, že by ji někde řídil krystalový oscilátor jako v&nbsp;hodinkách. Žádný centrální metronom v&nbsp;Bruselu není.</p>
+<p>Kmitočet v&nbsp;evropské propojené soustavě ENTSO-E (od Portugalska až po Polsko a&nbsp;Turecko) je přímým mechanickým odrazem otáček synchronních generátorů. Točí se v&nbsp;parních, jaderných a&nbsp;vodních elektrárnách, které jsou zrovna k&nbsp;síti připojeny. Všechny dohromady tvoří jediný obří setrvačník rozložený přes půl kontinentu. Platí pro něj pohybová rovnice rotujících hmot (<em>swing equation</em>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>:</p>
+<div class="math-block" style="text-align:center; font-family:'Linux Libertine O', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">\frac{df(<i>t</i>)}{dt} = \frac{<i>f</i><sub>0</sub>}{2 <i>H</i> <i>S</i><sub>@@UPRIGHT:celk@@</sub>} ≤ft( <i>P</i><sub>@@UPRIGHT:výroba@@</sub>(<i>t</i>) - <i>P</i><sub>@@UPRIGHT:spotřeba@@</sub>(<i>t</i>) \right)</div>
+<p>kde f_0 = 50 Hz je jmenovitý kmitočet, H je celková konstanta mechanické setrvačnosti turbín a&nbsp;S_{celk} je celkový instalovaný výkon soustavy.</p>
+<p>Lidsky řečeno: když domácnosti a&nbsp;továrny chtějí víc, než elektrárny právě dodávají (P_{spotřeba} &gt; P_{výroba}), chybějící energie se vezme z&nbsp;kinetické energie rotujících ocelových válců turbín. Všechny generátory v&nbsp;Evropě nepatrně zpomalí. Kmitočet v&nbsp;zásuvce klesne třeba na 49{,}965 Hz. Je-li proudu naopak přebytek, turbíny se o&nbsp;zlomek otáčky rozběhnou a&nbsp;frekvence stoupne nad 50{,}000 Hz. Síť tedy nemá žádnou skrytou rezervu v&nbsp;šuplíku. Půjčuje si přímo ze své vlastní hybnosti.</p>
+<h4>Cívka u&nbsp;zdi a&nbsp;sdílená paměť místo budíku</h4>
+<p>Spustíte-li kolem páté ranní na našem ThinkPadu <code>t520</code> zvukový server <code>scsynth</code> a&nbsp;měřicí démon <code>grid50-reflector</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>, mikrofon nepotřebujete. Jako čidlo slouží obyčejná induktivní cívka z&nbsp;vyřazeného telefonního relé. Leží u&nbsp;zdi poblíž rozvodu 230 V&nbsp;a&nbsp;po letech v&nbsp;ústředně si konečně užívá klidnou penzi u&nbsp;radiátoru.</p>
+<p>Program s&nbsp;vysokou přesností měří časové intervaly mezi průchody napětí nulou (<em>zero-crossing detection</em>). Naměřenou odchylku Δ f(t) = f(t) - 50 Hz zapisuje přes bezuzávěrový (<em>lock-free</em>) kruhový buffer přímo do sdílené paměti <code>/dev/shm</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>. Data tak nikdy nesáhnou na disk. Ten si může dál spát, i&nbsp;když my už nespíme.</p>
+<h4>Jak zesílit tisícinu hertzu</h4>
+<p>Samotných 50 Hz slyší lidské ucho jen jako hluboké, jednotvárné bručení transformátoru. Změnu o&nbsp;několik tisícin hertzu v&nbsp;něm pouhým sluchem nepoznáte. Proto tuto nepatrnou odchylku Δ f v&nbsp;programu mnohonásobně zesílíme. Pak na ni navážeme parametry syntézy v&nbsp;prostředí <em>SuperCollider</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>:</p>
+<pre><code>// SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz
+SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25|
+    var df = freq_grid - 50.0;
+    var beat_freq = df.abs * 120.0; // Zesílení záznějů 120x
+    var mod_idx = (df * 100.0).squared.clip(0.0, 18.0);
+    var carrier = SinOsc.ar(100.0 + [0, beat_freq],
+                            SinOsc.ar(50.0) * mod_idx);
+    var sub = (SinOsc.ar(50.0 + (df * 40.0)) * (1.0 + (df.neg.max(0) * 30.0))).tanh;
+    var sig = LPF.ar(carrier + (sub * 0.6), 400.0 + (mod_idx * 180.0));
+    Out.ar(0, sig * amp);
+}).add;</code></pre>
+<p>Odchylka tedy řídí tři věci najednou: rychlost záznějů, jas modulace a&nbsp;hrubost spodního vrčení. Čím víc síť trpí, tím víc to slyšíte.</p>
+<h4>Dvě dějství: od spánku k&nbsp;první tramvaji</h4>
+<p>Posloucháte-li tento živý zvukový obraz před svítáním se šálkem horké kávy v&nbsp;ruce, zažijete dvě odlišná dějství:</p>
 <ul>
-<li><strong>Zrychlení záznějů (heterodyn):</strong> Rozdíl mezi pevným vnitřním kmitočtem 50,000 Hz a&nbsp;klesající frekvencí sítě zrychlí tepání zvuku na 6 až 8 pulzů za sekundu.</li>
-<li><strong>Otevření FM spektra:</strong> Modulační index v&nbsp;<em>SuperCollideru</em> je navázán na druhou mocninu odchylky. Jak frekvence klesá, z&nbsp;čistého tónu začnou vystupovat vyšší harmonické složky a&nbsp;zvuk získá kovový, napjatý témbr.</li>
-<li><strong>Spodní rezonance:</strong> Protože je odchylka záporná (Δ f &lt; 0), otevře program dolní propust se saturací (<code>tanh</code>), takže v&nbsp;sluchátkách doslova cítíte, jak soustava zabrala do kopce.</li>
+<li><strong>Noční rovnováha (03:30–04:45 CET):</strong> Mezi třetí a&nbsp;pátou hodinou ranní město spí. Těžké turbíny se otáčejí v&nbsp;klidné rovnováze. Frekvence sítě plave jen v&nbsp;úzkém pásmu ± 8 mHz kolem padesáti hertzů. Ve sluchátkách zní čistý souzvuk dvou blízkých tónů s&nbsp;velmi pomalými zázněji. Připomínají pravidelný dech spícího člověka, který ještě neví, že mu za chvíli zazvoní budík.</li>
+<li><strong>Ranní záběr města (05:15–06:00 CET):</strong> Kolem čtvrt na šest se obraz prudce mění. V&nbsp;pekárnách se zapínají elektrické pece. V&nbsp;měnírnách Dopravního podniku naskakují trakční napaječe pro první ranní tramvaje. V&nbsp;továrnách se rozbíhají kompresory a&nbsp;v&nbsp;desítkách tisíc kuchyní se současně rozsvěcují světla a&nbsp;varné konvice. Tento náhlý odběr srazí frekvenci sítě během několika minut na <strong>49,940 Hz</strong>. V&nbsp;syntezátoru se heterodynní tepání zrychlí na 7 pulzů za sekundu. Kvadratický modulační index otevře vyšší harmonické. Hyperbolický tangens (<code>tanh</code>) ve spodním pásmu rozezní stůl hlubokým, kovovým vrčením. Doslova slyšíte, jak celá soustava zabrala do kopce.</li>
 </ul>
-<p>O&nbsp;několik minut později naskočí do regulace přečerpávací elektrárny a&nbsp;frekvence se pomalu vrací zpět k&nbsp;50,000 Hz. Zvuk se znovu uklidní. Poslouchat po ránu tento přímý přenos z&nbsp;elektrické zásuvky má zvláštní kouzlo: dříve než člověk otevře noviny nebo vyjde na ulici, slyší na vlastní uši, jak se celé město kolem něj probudilo do práce.</p>
+<h4>Konvice proti turbínám, stav 1:0</h4>
+<p>O&nbsp;deset minut později naskočí do sekundární regulace vodní a&nbsp;přečerpávací elektrárny. Vyrovnají výkonový schodek a&nbsp;zvuk se znovu ztiší do klidného souzvuku. Kontinent si oddechne, varná konvice vyhrála jen první poločas.</p>
+<p>Poslouchat po ránu tento přímý přenos ze zdi má zvláštní poezii. Dřív než člověk otevře okno nebo vyjde na ulici, slyší na vlastní uši, že město kolem něj žije a&nbsp;pustilo se do práce. Je to nejpoctivější zpravodajství, jaké znám. Neobsahuje reklamu, nemá názor a&nbsp;moderátorovi nikdy nepřeskočí hlas — jen mu občas o&nbsp;šedesát tisícin hertzu klesne.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Pešek, Kryštof (<em>Kof</em>): <em>Processing Beta</em>, kap. <em>Syntetický obraz a&nbsp;práce v&nbsp;reálném čase</em>, Praha (<code>https://github.com/K0F/processing_1</code>).</li>
+<li><strong>[2]</strong> Kundur, Prabha: <em>Power System Stability and Control</em>. McGraw-Hill, New York 1994 (odvození pohybové rovnice synchronního stroje — <em>Swing Equation</em> a&nbsp;primární/sekundární frekvenční regulace v&nbsp;soustavě ENTSO-E).</li>
+<li><strong>[3]</strong> Projekt <code>observator</code> (<code>/home/kof/src/observator</code>): démon <code>grid50-reflector</code> a&nbsp;telemetrický osciloskop <code>otop</code> v&nbsp;čistém jazyce C.</li>
+<li><strong>[4]</strong> Pešek, Kryštof: <code>XYScope</code> — bezuzávěrový POSIX IPC kruhový buffer v&nbsp;<code>/dev/shm</code> pro přenos audio-rate signálů ze serveru <code>scsynth</code>.</li>
+<li><strong>[5]</strong> McCartney, James: <em>Rethinking the Computer Music Language: SuperCollider</em>. Computer Music Journal, roč. 26, č. 4, s. 61–68, MIT Press 2002.</li>
+</ul>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>
