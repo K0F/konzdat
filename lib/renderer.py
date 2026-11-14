@@ -917,6 +917,8 @@ def render_html(issue, output_path):
             html.append(f"<a href='/konzdat/{past}/' style='color:#444; margin-right:8px;'>[{past}]</a> ")
     html.append("<a href='/konzdat/perex/' style='color:#004d40; font-weight:bold; margin-right:8px;'>[Perex: Kronika flotily]</a> ")
     html.append("<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> ")
+    html.append("<a href='/konzdat/admin.php' style='color:#fff; background:#222; padding:1px 6px; font-weight:bold; margin-right:8px; text-decoration:none;'>[⚙️ Redakční pult / Přispět (admin.php)]</a> ")
+    html.append("<a href='#reakce' style='color:#222; font-weight:bold; margin-right:8px;'>[💬 Kniha návštěv]</a> ")
     html.append("<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
     html.append("</div>")
 
@@ -924,6 +926,13 @@ def render_html(issue, output_path):
     html.append("<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>")
     html.append("<h2>EDITORIAL // SLOVA REDAKCE</h2>")
     html.append(f"<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>{inline_md_to_html(issue.get('editorial', ''))}</div>")
+    html.append("<div style='margin-top:10px; padding-top:8px; border-top:1px dashed #555; font-family:monospace; font-size:8pt; font-style:normal; display:flex; flex-wrap:wrap; gap:8px; align-items:center;'>")
+    html.append("<strong>⚡ ZAPOJTE SE DO PŘÍŠTÍHO ČÍSLA (PÁTEK 16:00):</strong>")
+    html.append("<a href='/konzdat/admin.php' style='background:#222; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[1. Redakční pult & Štěrbina u kamen (/konzdat/admin.php)]</a>")
+    html.append("<a href='/konzdat/clanky/' style='background:#004d40; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[2. Schvalování traktátů [APPROVED] (/konzdat/clanky/)]</a>")
+    html.append("<a href='#reakce' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[3. Rychlý vzkaz pod čarou (#reakce)]</a>")
+    html.append("<a href='mailto:kof@xn--peek-h6a.com?subject=Konzdat%20-%20namet%20do%20cisla' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[4. E-mail: kof@pešek.com]</a>")
+    html.append("</div>")
     html.append("</div>")
 
     # PEREX: SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES

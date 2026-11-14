@@ -2,9 +2,16 @@
 header('Content-Type: text/html; charset=utf-8');
 
 $dir = __DIR__;
+$active_issue = 'Log_' . date('y') . '_W' . date('W');
+if (is_link($dir . '/current')) {
+    $target = basename(readlink($dir . '/current'));
+    if ($target) $active_issue = $target;
+}
 $issue_file = $dir . '/issue.html';
 $index_file = $dir . '/index.html';
-$w44_file   = $dir . '/W44/issue.html';
+$active_issue_file = is_dir($dir . '/' . $active_issue)
+    ? ($dir . '/' . $active_issue . '/issue.html')
+    : ($dir . '/issues/' . $active_issue . '/issue.html');
 $inbox_dir  = $dir . '/inbox';
 
 if (!is_dir($inbox_dir)) {
@@ -108,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             'title' => $title,
             'author' => $author,
             'rubric' => $rubric,
-            'issue' => 'W44',
+            'issue' => $active_issue,
             'status' => ($action === 'draft_instant') ? 'finished' : 'pending',
             'raw_text' => $raw_text,
             'finished_heading' => '',
@@ -122,10 +129,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $ts = date('H:i') . ' CET // DEPEŠE ZE SCHRÁNKY';
             insert_into_html_file($issue_file, $ts, $h, $author, $t);
             insert_into_html_file($index_file, $ts, $h, $author, $t);
-            if (file_exists($w44_file)) {
-                insert_into_html_file($w44_file, $ts, $h, $author, $t);
+            if (file_exists($active_issue_file)) {
+                insert_into_html_file($active_issue_file, $ts, $h, $author, $t);
+                @copy($active_issue_file, dirname($active_issue_file) . '/index.html');
             }
-            $msg = "⚡ Příspěvek <strong>\"" . htmlspecialchars($title) . "\"</strong> byl okamžitě autorsky dokončen a zařazen do vydání W44!";
+            $msg = "⚡ Příspěvek <strong>\"" . htmlspecialchars($title) . "\"</strong> byl okamžitě autorsky dokončen a zařazen do vydání " . htmlspecialchars($active_issue) . "!";
         } else {
             $msg = "📥 Koncept <strong>\"" . htmlspecialchars($title) . "\"</strong> byl bezpečně uložen do schránky (ID: <code>$draft_id</code>). Můžete jej nechat dokončit rovnou tlačítkem níže, nebo kdykoli zadat v chatu s asistentem: <code>dodělej koncept $draft_id</code>.";
         }
@@ -149,10 +157,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $ts = date('H:i') . ' CET // DEPEŠE ZE SCHRÁNKY';
             insert_into_html_file($issue_file, $ts, $h, $data['author'], $t);
             insert_into_html_file($index_file, $ts, $h, $data['author'], $t);
-            if (file_exists($w44_file)) {
-                insert_into_html_file($w44_file, $ts, $h, $data['author'], $t);
+            if (file_exists($active_issue_file)) {
+                insert_into_html_file($active_issue_file, $ts, $h, $data['author'], $t);
+                @copy($active_issue_file, dirname($active_issue_file) . '/index.html');
             }
-            $msg = "⚡ Koncept <strong>\"" . htmlspecialchars($data['title']) . "\"</strong> byl dokončen a zařazen do čísla!";
+            $msg = "⚡ Koncept <strong>\"" . htmlspecialchars($data['title']) . "\"</strong> byl dokončen a zařazen do čísla " . htmlspecialchars($active_issue) . "!";
         }
     }
     
@@ -172,15 +181,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         if (file_exists($issue_file)) copy($issue_file, $issue_file . '.bak');
         file_put_contents($issue_file, $content);
         file_put_contents($index_file, $content);
-        if (is_dir($dir . '/W44')) @file_put_contents($w44_file, $content);
+        if (file_exists($active_issue_file)) {
+            @file_put_contents($active_issue_file, $content);
+            @copy($active_issue_file, dirname($active_issue_file) . '/index.html');
+        }
         $msg = '✅ Vydání bylo úspěšně uloženo na disk (' . strlen($content) . ' bytů).';
     }
     
     // 5. REBUILD
     elseif ($action === 'rebuild') {
-        $cmd = 'python3 /home/kof/src/konzdat/bin/samizdat build W44 2>&1';
+        $rebuild_script = __DIR__ . '/lib/rebuild_issue_fast.py';
+        $cmd = 'python3 ' . escapeshellarg($rebuild_script) . ' ' . escapeshellarg($active_issue) . ' 2>&1';
         $output = shell_exec($cmd);
-        $msg = '🔨 Rebuild dokončen:<br><pre style="background:#222;color:#0f0;padding:8px;font-size:11px;">' . htmlspecialchars($output) . '</pre>';
+        $msg = '🔨 Rebuild čísla ' . htmlspecialchars($active_issue) . ' dokončen:<br><pre style="background:#222;color:#0f0;padding:8px;font-size:11px;">' . htmlspecialchars($output) . '</pre>';
     }
 }
 
@@ -371,14 +384,15 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
 <body>
 
     <div class="header">
-        <h1>KONZDAT — REDAKČNÍ PULT // SCHRÁNKA A SPRÁVA ARCHU</h1>
-        <div>Systém pro rychlé zadání nedopsaných postřehů, okamžité i pozdější autorské dopracování a tisk do vydání.</div>
+        <h1>KONZDAT (CONZINE) — REDAKČNÍ &amp; KOLABORAČNÍ PULT // <?= htmlspecialchars($active_issue) ?></h1>
+        <div>Otevřená dílna pro přátele, čtenáře a spolupracovníky: pošlete námět na článek, surovou depeši z terénu, inzerát z budoucnosti nebo recept. Uzávěrka každého čísla: <strong>pátek v 16:00 CET</strong>.</div>
         <div class="nav">
-            <a href="issue.html" target="_blank">🌐 Webové vydání (issue.html)</a>
+            <a href="issue.html" target="_blank">🌐 Aktuální vydání (<?= htmlspecialchars($active_issue) ?>)</a>
+            <a href="clanky/" target="_blank">🗳️ Katalog traktátů &amp; [APPROVED]</a>
+            <a href="perex/" target="_blank">🧭 Perex (Kronika flotily)</a>
             <a href="issue.pdf" target="_blank">📄 Tiskové PDF (600 DPI)</a>
             <a href="issue.txt" target="_blank">📜 Čistý text (ASCII)</a>
             <a href="issue.md" target="_blank">📝 Markdown</a>
-            <a href="klaster.pdf" target="_blank">📚 Faksimile Klášter (1989)</a>
         </div>
     </div>
 
@@ -388,43 +402,47 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
 
     <!-- 1. NOVÝ PŘÍSPĚVEK (INBOX / ŠTĚRBINA U KAMEN) -->
     <div class="card">
-        <h2>📭 1. ŠTĚRBINA U KAMEN // ZADAT NEDOPSANÝ PŘÍSPĚVEK NEBO DEPEŠI</h2>
+        <h2>📭 1. ŠTĚRBINA U KAMEN // POSLAT NÁMĚT, ČLÁNEK NEBO DEPEŠI DO ZINU</h2>
         <p style="margin: 4px 0 12px 0; font-size:12px; color:#555;">
-            Vypište si nápady, hrubé odrážky, noční postřeh nebo surovou depeši z terénu. Můžete ji buď <strong>uložit do schránky k pozdějšímu dopracování</strong> (v chatu s asistentem), nebo ji <strong>nechat rozepsat a zařadit rovnou</strong> do čísla.
+            Vypište svůj námět, hrubé odrážky, noční postřeh z ulice nebo celý text. Můžete jej buď <strong>uložit do redakční schránky</strong> (kde jej Kof &amp; neuronka v Observatoři rozpracují do 2sloupcového traktátu s 1-bitovou ilustrací), nebo jej <strong>okamžitě publikovat rovnou do aktuálního čísla <?= htmlspecialchars($active_issue) ?></strong>.
         </p>
 
         <form method="post" action="admin.php">
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                 <div class="form-row" style="flex: 2; min-width: 250px;">
-                    <label>Pracovní název / Titulek:</label>
-                    <input type="text" name="title" placeholder="Např. O ranní mlze pod Vítkovem / Nález na půdě..." required>
+                    <label>Název příspěvku / Námět:</label>
+                    <input type="text" name="title" placeholder="Např. O ranní mlze / Námět na rozbor / Inzerát z roku 2038..." required>
                 </div>
                 <div class="form-row" style="flex: 1; min-width: 180px;">
-                    <label>Autor / Odesilatel:</label>
-                    <input type="text" name="author" value="Kof // Podkroví Žižkov">
+                    <label>Autor / Přezdívka &amp; Místo:</label>
+                    <input type="text" name="author" placeholder="Např. Kof // Vinohrady" value="Čtenář // Terén">
                 </div>
-                <div class="form-row" style="flex: 1; min-width: 200px;">
+                <div class="form-row" style="flex: 1; min-width: 220px;">
                     <label>Cílová rubrika:</label>
                     <select name="rubric">
-                        <option value="very_early_and_late_submissions">XVIII. Depeše na hraně uzávěrky (výchozí)</option>
-                        <option value="lidove_noviny">IV. Fejeton v duchu Karla Čapka</option>
-                        <option value="web10_manifestos">V. Chvála starého železa & nástrojů</option>
-                        <option value="varime_s_cibuli">XI. Vaříme s cibulí & Rytmus</option>
+                        <option value="very_early_and_late_submissions">XVIII. Depeše z terénu &amp; podněty (výchozí)</option>
+                        <option value="traktat_namet">I–XVI. Námět na hlavní redakční traktát (2 strany PDF)</option>
+                        <option value="lidove_noviny">IV. Fejeton / Soudnička v duchu Karla Čapka</option>
+                        <option value="inzerce_budoucnost">XVI. Selling Bullshit from Future (Inzerát z budoucnosti)</option>
+                        <option value="ztraty_a_nalezy">XII.D Ztráty a nálezy z rozbitého času</option>
+                        <option value="web10_manifestos">V. Chvála starého železa, svobodných nástrojů &amp; hacků</option>
+                        <option value="varime_s_cibuli">XI. Vaříme s cibulí &amp; Kuchyňská alchymie</option>
+                        <option value="drkota_plot">✒️ Vzkaz k vykreslení na V-plotteru Drkota (bazina)</option>
                     </select>
                 </div>
             </div>
 
             <div class="form-row">
-                <label>Surový text / nedopsané myšlenky / odrážky z terénu:</label>
-                <textarea name="raw_text" class="raw-input" placeholder="Ráno v pět byla mlha jak mlíko. Železničáři klepali do kolejnic a z komína voněly brikety. Žádná velká filosofie, jen tichý dech města..." required></textarea>
+                <label>Text příspěvku / námět / odrážky / odkazy:</label>
+                <textarea name="raw_text" class="raw-input" placeholder="Sem napište svůj námět, postřeh, surové odrážky nebo hotový text. Pojďme to trochu rozbít..." required></textarea>
             </div>
 
             <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;">
                 <button type="submit" name="action" value="draft_save" class="btn btn-yellow" style="font-size:12px; padding:8px 14px;">
-                    📥 ULOŽIT DO SCHRÁNKY (DODĚLAT POZDĚJI V CHATU)
+                    📥 ULOŽIT NÁMĚT DO SCHRÁNKY REDAKCE (PRO PÁTEČNÍ VYDÁNÍ)
                 </button>
                 <button type="submit" name="action" value="draft_instant" class="btn btn-green" style="font-size:12px; padding:8px 14px;">
-                    ⚡ DOKONČIT ROVNOU A ZAŘADIT DO ČÍSLA W44
+                    ⚡ ROVNOU DOKONČIT A ZAŘADIT DO ČÍSLA <?= htmlspecialchars($active_issue) ?>
                 </button>
             </div>
         </form>
@@ -513,10 +531,10 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
 
     <!-- 5. GENERÁTOR -->
     <div class="card">
-        <h2>🔨 5. PŘESTAVBA GENERÁTOREM</h2>
-        <form method="post" action="admin.php" onsubmit="return confirm('Přestavět celé číslo? Tím se znovuvygenerují texty ze zdrojových skriptů.');">
+        <h2>🔨 5. PŘESTAVBA GENERÁTOREM (<?= htmlspecialchars($active_issue) ?>)</h2>
+        <form method="post" action="admin.php" onsubmit="return confirm('Přestavět celé číslo <?= htmlspecialchars($active_issue) ?>? Tím se znovuvygenerují texty ze zdrojových skriptů.');">
             <input type="hidden" name="action" value="rebuild">
-            <button type="submit" class="btn btn-red">🔨 ZNOVU PŘESTAVĚT VYDÁNÍ W44</button>
+            <button type="submit" class="btn btn-red">🔨 ZNOVU PŘESTAVĚT VYDÁNÍ <?= htmlspecialchars($active_issue) ?></button>
         </form>
     </div>
 

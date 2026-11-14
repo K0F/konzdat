@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'created_at' => date('Y-m-d H:i:s'),
                 'author' => $entry['jmeno'] . ' // ' . $entry['odkud'],
                 'raw_text' => $entry['vzkaz'],
-                'issue' => 'W45',
+                'issue' => 'Log_' . date('y') . '_W' . date('W'),
                 'rubric' => 'very_early_and_late_submissions',
                 'status' => 'draft'
             ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
