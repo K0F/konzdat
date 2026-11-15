@@ -137,6 +137,13 @@ ARTICLE_META = {
         "subtitle": "Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do mrtvé sítě Zyxelů a hodiny, které přepíšou rozpracovanou práci",
         "ill": "assets/art16_triple_node_config_drift.png",
         "caption": "Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází."
+    },
+    "17_jak_bych_to_jeste_jen_nevzpomnel": {
+        "num": "XVII",
+        "title": "JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE",
+        "subtitle": "Co se stane s živým unixovým systémem při skoku o hodinu zpět nebo při plynulém chodu pozpátku: kauzální inverze v make, dekanová vlna 1.00.00 dh36, akustická předtucha v Račím kánonu a bijektivní procesy s nulovou entropií",
+        "ill": "assets/art17_jak_bych_to_jeste_jen_nevzpomnel.png",
+        "caption": "Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a akustická inverze dozvuku (pre-echo) v bodě zrcadla."
     }
 }
 
@@ -907,7 +914,7 @@ def process_all_articles():
             btn_cls = "approve-btn is-approved" if is_approved else "approve-btn"
             btn_label = "✓ APPROVED (V SOUČASNÉM ČÍSLE)" if is_approved else "☐ APPROVE DO SOUČASNÉHO ČÍSLA"
             status_desc = "Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46." if is_approved else "Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED."
-            sim_btn_top = '<a href="/kucharka/" target="_blank" style="background:#0000aa; color:#ffff55; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[💻 ONLINE SIMULÁTOR KUCHAŘKY (/kucharka/)]</a>' if "kucharka" in slug else ""
+            sim_btn_top = '<a href="/kucharka/" target="_blank" style="background:#0000aa; color:#ffff55; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[💻 ONLINE SIMULÁTOR KUCHAŘKY (/kucharka/)]</a>' if "kucharka" in slug else ('<a href="../../assets/palindrome_borges.wav" target="_blank" style="background:#222; color:#fff; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[🔊 CANON CANCRIZANS WAV (13.3 s, 48 kHz)]</a>' if "17_jak_bych" in slug else "")
             approve_top_html = f'{sim_btn_top}<button type="button" class="{btn_cls}" data-slug="{slug}" onclick="toggleApproval(\'{slug}\')">{btn_label}</button>'
             approve_bottom_html = f'''
     <div class="approval-box">

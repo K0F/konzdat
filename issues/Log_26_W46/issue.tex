@@ -45,7 +45,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W46}}\par\vspace{3pt}
 {\small\foliofont \textbf{O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 08 - NOV 14, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající srpek (Waxing Crescent) | Phase: 0.167 | Illumination: 25.0\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 09 - NOV 15, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající srpek (Waxing Crescent) | Phase: 0.184 | Illumination: 29.9\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -56,7 +56,7 @@
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W46}
 }}\par\vspace{3pt}
-{\scriptsize\textit{Soubor 8 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+{\scriptsize\textit{Soubor 9 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
 \noindent\textbf{\normalsize\headfont [I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG}\par\vspace{2pt}
 {\scriptsize\foliofont \textit{Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti}}\par\vspace{2pt}
@@ -585,6 +585,91 @@ Tři uzly mezi sebou budou mít vždycky o~něco složitější vztah než jeden
 \item \textbf{[4]} Git Project: \emph{githooks(5)} — \texttt{post-commit} a~\texttt{pre-commit} hooks.
 \item \textbf{[5]} Beyer, Betsy; Jones, Chris; Petoff, Jennifer; Murphy, Niall Richard (eds.): \emph{Site Reliability Engineering: How Google Runs Production Systems}. O'Reilly Media, 2016, kapitola o~konfiguračním driftu a~idempotenci.
 \item \textbf{[6]} Vlastní provozní protokoly flotily: \texttt{\textasciitilde/src/dnes/journal.md}, záznamy 2026-11-11 (18:13, 18:23, 18:32) a~2026-11-12 (11:52, 12:10, 12:30).
+\end{itemize}
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XVII] JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Co se stane s živým unixovým systémem při skoku o hodinu zpět nebo při plynulém chodu pozpátku: kauzální inverze v make, dekanová vlna 1.00.00 dh36, akustická předtucha v Račím kánonu a bijektivní procesy s nulovou entropií}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art17_jak_bych_to_jeste_jen_nevzpomnel.png}\\[1pt]
+{\tiny\textit{Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a akustická inverze dozvuku (pre-echo) v bodě zrcadla.}}
+\end{center}\vspace{3pt}
+Kolem čtvrté hodiny ranní, kdy venku za oknem na Žižkově svítí jen mlha a~v~terminálu na \texttt{t520} tiše tepe padesátihertzová odchylka rozvodné sítě v~\texttt{/dev/shm/grid50.json}, napadne člověka zdánlivě nevinná technická otázka: \emph{Co by se vlastně v~živém linuxovém systému pokazilo, kdybychom ho teď vrátili o~hodinu dozadu? A~co kdybychom udělali fork systému, který se od této vteřiny rozběhne pozpátku?}
+
+V~běžném světě je paměť to, co sahá do minulosti. V~operačním systému, jehož hodiny se otočí proti směru příčin a~následků, se však minulost a~budoucnost prohodí: soubory, které jsme před deseti minutami uložili na disk, leží náhle před námi jako ještě nenarozené události. Člověk se na ně dívá ve výpisu \texttt{ls -l} a~říká si s~tím podivným pocitem déj\`a vu naruby: \emph{jak bych to ještě jen nevzpomněl, vždyť se to přece stane až za čtyřicet minut.}
+
+\textbf{Anatomie jedné hodiny v protisměru}
+
+Moderní linuxové jádro má pro přežití časových otřesů chytrou pojistku: rozlišuje dvě nezávislé časové osy. První z~nich, \texttt{CLOCK\_MONOTONIC}, tiká v~nanosekundách od okamžiku startu počítače a~nikdy nesmí couvnout — drží při životě plánovač procesů, TCP/IP retransmise, \texttt{epoll()} smyčky i~\texttt{nanosleep()}. Druhá osa, \texttt{CLOCK\_REALTIME}, je občanský čas světa, který se zapisuje do metadat souborů (\texttt{mtime}, \texttt{ctime}), do hlaviček e-mailů, databázových žurnálů a~kryptografických razítek.
+
+Jakmile na živém stroji posuneme \texttt{CLOCK\_REALTIME} o~pouhou jednu hodinu zpět ($\Delta t = -3600\text{ s}$) — nebo jej necháme plynule couvat podle rovnice
+\begin{equation*}
+T(\tau) = T_0 - \alpha \cdot (\tau - \tau_0),
+\end{equation*}
+začne se klasický unixový userland drolit na šesti přesně měřitelných místech, která jsme v~dnešním nočním auditu zmapovali nástrojem \texttt{\textasciitilde/bin/timewarp-audit}:
+
+Za prvé, \textbf{kryptografické tunely a~autentizace}: jaderný WireGuard vkládá do každého iniciačního paketu dvanáctibajtové časové razítko \texttt{TAI64N} jako obranu proti replay útokům. Protější uzel (\texttt{boxC}) si pamatuje nejvyšší přijatý čas. Jakmile hodiny na \texttt{t520} couvnou o~hodinu zpět, \texttt{boxC} vyhodnotí každý další handshake jako podvržený paket ze starého světa a~spojení na šedesát minut tiše oněmí.
+
+Za druhé, \textbf{systémové žurnály a~časovače}: démon \texttt{systemd-journald} kontroluje při každém zápisu do \texttt{/var/log/journal/*/system.journal}, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou \texttt{.journal\textasciitilde} a~založí nový soubor. Podobně soubory \texttt{/var/lib/systemd/timers/stamp-*.timer} a~poštovní fronta Postfixu (\texttt{/var/spool/postfix/deferred}), která počítá další pokus o~doručení z~\texttt{mtime} souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí`` razítko.
+
+Za třetí, \textbf{kauzální inverze v~\texttt{make} a~překladačích}: to nejzvláštnější divadlo nastane v~okamžiku, kdy v~experimentálním Alpine Linux sandboxu (\texttt{/tmp/alpine-timewarp}) pomocí naší předsunuté C knihovny \texttt{libtimewarp.so} obrátíme tok času za běhu ($\mathrm{d}T/\mathrm{d}\tau < 0$). V~čase $T_0$ přeložíme program \texttt{main.c} na binárku \texttt{hello}. O~chvíli později — kdy už ale hodiny systému couvly o~tři minuty do minulosti — otevřeme \texttt{main.c}, upravíme v~něm řetězec, uložíme jej a~spustíme \texttt{make}. Výsledek? \texttt{make: 'hello' is up to date.} Protože systém běží pozpátku, nese čerstvě upravený zdrojový kód časovou značku \emph{starší} než dříve zkompilovaná binárka! V~retrográdním vesmíru se každá naše oprava odehrála dříve než překlad, který měla opravit, a~změnu tak nelze přeložit, dokud se neobrátí samotná logika relace \texttt{mtime(target) < mtime(source)}.
+
+\textbf{Palindromatický dech 1/36 dne: 1.00.00 dh36}
+
+Proč by ale měl systém couvat do nekonečné minulosti, když příroda ani astronomie žádnou přímku neznají? V~našem chronometrickém enginu \texttt{src/metricTime/dh36} a~v~projektu \emph{Jihlavská DH} dělíme otočku Země ($360^\circ = 86\,400\text{ SI s}$) podle staroegyptského vzoru na \textbf{36 dekanů}:
+\begin{equation*}
+1{,}00{,}00\text{ dh}_{36} = \frac{1}{36}\text{ dne} = 2\,400\text{ SI s} = 40\text{ občanských minut} = 10^\circ\text{ azimutu.}
+\end{equation*}
+Nejmenším metrickým tepem je pak \textbf{1 DS$_{36} = 0{,}24\text{ s} = 240\text{ ms}$} ($4{,}1667\text{ Hz}$), přičemž při Jihlavské časové dilataci $1/360$ se celý 24hodinový den promítne do čtyř minut ($240\text{ s}$) a~jeden dekan \texttt{1.0 dh36} do přesných $6{,}67\text{ sekundy}$.
+
+Místo lineární unixové epochy, v~níž čas od roku 1970 jen tupě přibývá, jsme v~knihovně \texttt{libtimewarp.c} zavedli \textbf{palindromatickou trojúhelníkovou vlnu} s~krokem \texttt{1.0 dh36}. Jednu třicetšestinu dne systém dýchá dopředu (\texttt{PROGRADE}, $\mathrm{d}T/\mathrm{d}\tau = +1$): procesy se rodí, zapisují stavy a~rozvíjejí výpočet od počátku $T_0$ k~vrcholu dekanu. Přesně na hranici $10^\circ$ planetárního pootočení však hodiny narazí na zrcadlo ($\mathrm{d}T/\mathrm{d}\tau = 0$) a~celou následující třicetšestinu dne se odvíjejí pozpátku (\texttt{RETROGRADE}, $\mathrm{d}T/\mathrm{d}\tau = -1$) zpět do bodu $T_0$.
+
+\textbf{Zvuk na pozadí: Račí kánon a dozvuky, které přicházejí před úderem}
+
+Představme si nyní, že v~takovém palindromatickém Linuxu běží na pozadí zvukový syntezátor (\texttt{palindrom-dsp}). V~běžném počítači má audio engine vlastní slepé počítadlo vzorků \texttt{sample++}, které běží bez ohledu na to, kolik je hodin. V~našem systému je však čtecí i~zapisovací hlava kruhového zvukového pásu ve sdílené paměti (\texttt{/dev/shm/palindrome\_tape.f32}) pevně uzamčena přímo na virtuální hodiny \texttt{clock\_gettime(CLOCK\_REALTIME)} $T(\tau)$ a~na šestatřicetinnou harmonickou řadu ($108\text{ Hz}, 216\text{ Hz}, 324\text{ Hz}, 432\text{ Hz}$).
+
+Když systém kráčí dopředu ($\mathrm{d}T/\mathrm{d}\tau = +1$), zanechá každá systémová událost — kompilace souboru, zápis do databáze, tik metrické sekundy po $240\text{ ms}$ — na pásce v~čase $T_i$ ostrý perkusivní náběh (\emph{attack}) následovaný exponenciálním dozvukem:
+\begin{equation*}
+A(T) = \mathrm{e}^{-(T - T_i)/\tau_{\text{decay}}} \cdot \sin\bigl(2\pi f_i (T - T_i)\bigr), \quad T \ge T_i.
+\end{equation*}
+Jakmile se však na vrcholu dekanu (\texttt{1.00.00 dh36}) čas odrazí od zrcadla a~začne couvat ($\mathrm{d}T/\mathrm{d}\tau = -1$), čtecí hlava se rozjede po pásce zprava doleva a~prohodí levý a~pravý kanál azimutu. Co v~tu chvíli slyšíme ve sluchátkách? Dříve než se couvající hodiny přiblíží k~okamžiku $T_i$, kdy v~minulosti vznikl soubor, začne se z~úplného ticha vynořovat tichý přízračný tón. Exponenciálně sílí ($\mathrm{e}^{+(T - T_i)/\tau_{\text{decay}}}$) jako \textbf{akustická předtucha (pre-echo)} a~přesně v~mikrosekundě, kdy systém docouvá k~časové značce $T_i$, tento narůstající dozvuk imploduje do ostrého úderu a~utichne. Dozvuk zde předchází svou vlastní příčinu — přesně jako v~Bachově \emph{Račím kánonu} (\emph{Canon Cancrizans} z~\emph{Hudební obětiny}, BWV 1079), kde druhý hlas hraje tutéž melodii od posledního taktu k~prvnímu.
+
+\textbf{Všechny procesy reverzibilní: Borgesova Babylonská knihovna}
+
+Aby však systém při návratu do paty palindromu ($T_0$) skutečně nezanechal žádný nepořádek, nestačí otočit jen hodiny a~zvukovou pásku. Musíme obrátit samotnou povahu procesů.
+
+Rolf Landauer už v~roce 1961 ukázal, že výpočet sám o~sobě není termodynamicky nevratný: entropie ($\Delta S = k_{\mathrm{B}} \ln 2$ na bit) vzniká teprve tehdy, když proces \emph{vymaže informaci} a~ztratí stopu, odkud přišel. Charles Bennett a~Edward Fredkin na to navázali konstrukcí reverzibilních Turingových strojů a~logických hradel, v~nichž je každý krok bijekcí $S_{k+1} = \Pi(S_k)$, k~níž existuje jednoznačná inverze $S_k = \Pi^{-1}(S_{k+1})$.
+
+Jak vypadá operační systém, v~němž jsou všechny procesy bijektivní? Přesně jako \textbf{Babylonská knihovna} (\emph{La biblioteca de Babel}, 1941) Jorgeho Luise Borgese. V~Borgesově Knihovně se žádná kniha nikdy nepíše od nuly a~žádná se nepálí: veškeré myslitelné kombinace 25 ortografických znaků na 410 stranách v~nekonečné síti šestibokých galerií už dávno existují.
+
+V~našem démonu \texttt{borges-proc} (\texttt{\textasciitilde/src/timewarp-alpine/borges\_proc.c}) jsme proto procesy zbavili destruktivního přepisování: stav systému v~kroku $k$ je 128bitová souřadnice v~šestiboké galerii (\texttt{Hexagon : Stěna : Police : Svazek : Strana}), transformovaná čtyřkolovou kryptografickou Feistelovou sítí:
+\begin{equation*}
+(L_{r+1}, R_{r+1}) = \bigl(R_r,\; L_r \oplus f(R_r, K_{k,r})\bigr) \quad \Longleftrightarrow \quad (L_r, R_r) = \bigl(R_{r+1} \oplus f(L_{r+1}, K_{k,r}),\; L_{r+1}\bigr).
+\end{equation*}
+V~dopředné polovině dekanu ($\mathrm{d}T/\mathrm{d}\tau = +1$) prochází čtecí hlava šestibokými sály Knihovny vpřed a~v~\texttt{/tmp/lab/borges/} materializuje z~hexadecimálních souřadnic jednotlivé svazky a~stavy:
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent [T0 ORIGIN] step=00 | L=cafebabe19410036 R=0b5e27a70cd03600\par
+\noindent \ \ [PROGRADE   +1] step=01 -> Hex[8474c62f]:W2:S1:V14:P185 | "xpnklytrvccfdqza"\par
+\noindent \ \ [PROGRADE   +1] step=06 -> Hex[6d08f05a]:W1:S5:V21:P225 | "fsvt,p,qdrt.mzxw"\par
+\noindent --- Mirror Point (APEX of 1/36 Day Decan): Reversing Arrow of Time ---\par
+\noindent \ \ [RETROGRADE -1] step=00 <- Hex[cafebabe]:W3:S1:V01:P158 | "awbwhmebzpefykjc"\par
+\noindent [OK] RETURN TO ORIGIN: EXACT BIJECTIVE RESTORATION (dS = 0.0000 bits)\par\vspace{2pt}}
+V~okamžiku obratu na vrcholu třicetšestiny dne se Feistelova bijekce přepne na $\Pi^{-1}$. Procesy začnou kráčet sály Knihovny pozpátku, soubory v~\texttt{/tmp/lab/borges/} se v~přesném rytmu couvajících dozvuků odhmotňují v~opačném pořadí svého vzniku a~na konci dekanu se celý systém ocitne na bit přesně ve výchozím stavu $S_0$ s~nulovou čistou entropií ($\Delta S = 0{,}0000\text{ bitů}$).
+
+Možná právě proto máme občas nad ránem u~stroje pocit, že si na něco nemůžeme vzpomenout: ne proto, že by se nám to vykouřilo z~hlavy, ale proto, že zrovna procházíme sestupnou větví dekanu a~ta věc, kterou se snažíme vybavit, ještě o~pár šestibokých galerií zpátky čeká, až k~ní docouváme. \emph{Jak bych to ještě jen nevzpomněl.}
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Borges, Jorge Luis: \emph{La biblioteca de Babel} (\emph{Babylonská knihovna}), in: \emph{El jardín de senderos que se bifurcan}, Sur, Buenos Aires, 1941.
+\item \textbf{[2]} Landauer, Rolf: \emph{Irreversibility and Heat Generation in the Computing Process}. IBM Journal of Research and Development, roč. 5, č. 3, 1961, s. 183--191.
+\item \textbf{[3]} Bennett, Charles H.: \emph{Logical Reversibility of Computation}. IBM Journal of Research and Development, roč. 17, č. 6, 1973, s. 183--191.
+\item \textbf{[4]} Bach, Johann Sebastian: \emph{Musikalisches Opfer} (BWV 1079), \emph{Canon 1 a 2 Cancrizans} (Račí kánon), Lipsko, 1747.
+\item \textbf{[5]} Linux Kernel Documentation: \emph{Time Namespaces (\texttt{CLONE\_NEWTIME}, \texttt{/proc/PID/timens\_offsets})}, Linux 5.6+ -- 6.18.
+\item \textbf{[6]} Experimentální implementace a~zvukový záznam Observatoře: \texttt{\textasciitilde/src/timewarp-alpine/} (\texttt{libtimewarp.c}, \texttt{borges\_proc.c}, \texttt{palindrom\_dsp.c}, \texttt{palindrome\_borges.wav}) a~\texttt{\textasciitilde/bin/timewarp-audit}, 2026-11-15.
 \end{itemize}
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
