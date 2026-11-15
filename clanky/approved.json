@@ -1,6 +1,6 @@
 {
     "01_prazdne_znaky_a_steganografie_botu": false,
-    "02_studentske_revoluce_statni_media": false,
+    "02_studentske_revoluce_statni_media": true,
     "03_critical_engineering_manifesto_weise7": true,
     "04_zprava_z_eldaru_klokanek_nebezpecna_kniha": false,
     "05_pad_burzy_v_nyc_spekulanti": false,
@@ -8,7 +8,7 @@
     "07_bob_dylan_u_papeze_bologna_1997": true,
     "08_slevovy_kartel_lidl_albert_penny": false,
     "09_kucharka_v_pascalu_heroutova_kamila": true,
-    "10_ceny_benzinu_rocni_graf_predikce_2027": false,
+    "10_ceny_benzinu_rocni_graf_predikce_2027": true,
     "11_bombove_hrozby_ruzyne_a_prazsky_blackout": false,
     "12_sonifikace_po_ranu_probouzeni_site": true,
     "13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014": true,
