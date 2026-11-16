@@ -3,7 +3,7 @@
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
-  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌒 Dorůstající srpek (Waxing Crescent) | Phase: 0.166 | Illumination: 24.8%
+  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌓 První čtvrť (First Quarter) | Phase: 0.245 | Illumination: 48.5%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
@@ -32,68 +32,45 @@ Kof
 REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W47
 ==============================================================================
 
-[I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG
-    Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti
+[II] STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY
+    Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů
 ----------------------------------------------------------------------------
-Zkopírujete z webu jeden řádek kódu, vložíte ho do terminálu a překladač zahlásí chybu na místě, kde nic není. Díváte se na čistý řádek. Překladač se dívá na tři bajty, které vy nevidíte. Oba máte pravdu, jen jeden z vás je člověk.
-
-Po desetiletí platila při práci s textem prostá úmluva: co vidíme na obrazovce nebo na papíře, odpovídá tomu, co leží v paměti stroje. Člověk píše slova, odděluje je mezerou a počítač převádí znaky jeden po druhém na čísla. V době sedmibitového kódu ASCII (1963–1968) nebylo v tabulce mnoho místa pro nejasnosti. Každé číslo od 32 do 126 mělo svůj jasný grafický tvar[1].
-
-Do této rovnováhy se v posledních letech vkrádá zvláštní nešvar. Jde o takzvané neviditelné neboli nulové znaky standardu Unicode. Nenápadně ruší starou zásadu WYSIWYG (What You See Is What You Get). Dnes by se spíš hodilo What You See Is Roughly What You Get.
+Projdete-li se v těchto listopadových dnech podvečerní Prahou — kolem Národní třídy, přes Ovocný trh nebo vzhůru na větrnou pláň Kavčích hor — narazíte na hloučky studentů s kartony od banánů popsanými tlustým černým fixem. Stojí v sychravém podzimním větru, pískají na plastové píšťalky, rozdávají si čaj z termosek a připomínají vládním úředníkům, že veřejnoprávní rozhlas a televize nepatří žádné politické straně. Je to obraz, který se v českých dějinách vrací s téměř železnou pravidelností, a přesto má v listopadu roku 2026 zvláštní, trochu paradoxní příchuť.
 
 
---- NEVIDITELNÝ ZNAK S DOBRÝMI ÚMYSLY ---
-Buďme k tvůrcům norem spravedliví: tyto znaky nevznikly ze zlého úmyslu. Konsorcium Unicode na počátku devadesátých let navrhovalo jednotné kódování pro všechny jazyky světa[2]. Muselo obsáhnout stovky odlišných písem.
+--- KDO DNES STOJÍ PŘED VYSÍLAČI A PROČ ---
+Snaha politického hnutí ANO a jeho parlamentních spojenců změnit způsob financování a dosadit do mediálních rad České televize a Českého rozhlasu povolné správce vyvolala okamžitou odezvu především na vysokých a uměleckých školách[1]. Vedle občanských iniciativ jako Díky, že můžem a Studentské komory Rady vysokých škol se ozvaly akademické senáty a studenti z DAMU, FAMU, UMPRUM, AVU i Filozofické fakulty a Fakulty sociálních věd Univerzity Karlovy. Přidali se dokumentaristé z profesního svazu FITES, Syndikát novinářů a mimopražské univerzity v Brně a Olomouci.
 
-Mnohá z nich, například arabština, perština nebo indické písmo dévanágarí, vyžadují jemné řízení spojování písmen. Dvě sousední písmena se v tisku buď spojí do jednoho grafického slitku (ligatury), nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Pro tento typografický účel přibyla do tabulky celá rodina řídicích znaků s nulovou šířkou:
-- Zero-Width Space (ZWSP, U+200B, v UTF-8 bajty 0xE2 0x80 0x8B): Znak pro povolený mezislovní zlom řádku, který na obrazovce nezabírá vůbec žádné místo.
-- Zero-Width Non-Joiner (ZWNJ, U+200C) a Zero-Width Joiner (ZWJ, U+200D): Neviditelné značky, které přikazují sazečskému stroji rozpojit nebo naopak spojit dva sousední znaky.
-- Word Joiner (U+2060) a Byte Order Mark (BOM, U+FEFF): Značka pořadí bajtů, která se při vložení doprostřed věty chová jako neviditelná nezlomitelná mezera.
-- Bidirectional Overrides (U+202A až U+202E, U+2066 až U+2069): Řídicí znaky pro obousměrnou sazbu, které dokážou uprostřed řádku nepozorovaně otočit směr čtení zleva doprava na směr zprava doleva.
-- Variation Selectors (U+FE00 až U+FE0F, U+E0100 až U+E01EF): Hladina šestnácti a posléze dvou set padesáti šesti neviditelných příznaků, které se lepí za předchozí písmeno.
+Pro každého, kdo zná moderní historii této země, je tento obranný reflex naprosto srozumitelný. V naší kolektivní paměti jsou totiž hluboce zapsány tři klíčové okamžiky, v nichž se boj o svobodu slova odehrával přímo u dveří vysílacích studií:
+- Srpen 1968 a Vinohradská třída: Když v noci na 21. srpna 1968 vjely do Prahy okupační tanky, směřovala první kolona přímo k budově Československého rozhlasu na Vinohradské třídě. Technici tehdy dokázali po telefonních linkách a náhradních vysílačích udržet svobodné vysílání z improvizovaných studií ještě celé dny poté, co byla hlavní budova obsazena[2].
+- Listopad 1989 a garáže na Kavčích horách: O dvacet jedna let později se komunistický režim definitivně zlomil ve chvíli, kdy se stávkující studenti spojili s techniky a redaktory Československé televize. Shromáždění v garážích na Kavčích horách tehdy odmítlo číst schválené svodky ÚV KSČ a pustilo do celostátní sítě necenzurované záběry z Národní třídy a Václavského náměstí.
+- Prosinec 2000 a televizní krize („Spacáková revoluce“): Na přelomu tisíciletí, kdy se politické strany opoziční smlouvy pokusily ovládnout zpravodajství ČT dosazením nového vedení, obsadili redaktoři velín zpravodajství na Kavčích horách a za podpory statisíců lidí na ulicích uhájili nezávislost veřejnoprávní instituce[3].
 
 
---- ŠEPTANDA MEZI STROJI ---
-Záludnost je v tom, že lidské oko tyto znaky nezaznamená, kdežto pro stroj jsou to plnohodnotná čísla jako každé jiné písmeno. Představme si, že znak U+200B znamená binární nulu (0) a znak U+200C binární jedničku (1). K zakódování jednoho bajtu tajné informace pak stačí osm neviditelných značek.
+--- SETRVAČNOST MYŠLENÍ DVACÁTÉHO STOLETÍ ---
+Podíváme-li se však na dnešní střet z odstupu člověka, který sleduje vývoj komunikačních sítí, musíme si položit jednoduchou otázku: proč o tyto budovy a vysílací frekvence dnes politici vůbec tak úporně usilují?
 
-Do obyčejné věty o počasí lze tak mezi slova poschovávat celé věty v binárním kódu. Věta „Zítra bude pod mrakem“ může nést víc informací než celá předpověď. Při přenosu N neviditelných znaků s abecedou o velikosti k nese každý znak \log_2(k) bitů. Při použití šestnácti selektorů variant U+FE00..U+FE0F je k=16, takže každý neviditelný znak nese přesně \log_2(16) = 4 bity skryté informace:
+Odpověď spočívá v hluboké mentální setrvačnosti. Lidé, kteří dnes řídí velké politické strany a průmyslové holdingy, vyrostli v mediálním světě dvacátého století. V jejich představách je televizní obrazovka v sedm hodin večer stále tím jediným ústředním ohništěm (architekturou one-to-many), kolem něhož sedí v křeslech celý národ a poslušně přijímá to, co z obrazovky zazní.
 
+U starší generace jejich jádrového voličstva tento model do značné míry skutečně stále funguje. Na druhou stranu u dvacetiletých studentů, kteří dnes mrznou s transparenty na Kavčích horách, je situace přesně opačná: podle demografických měření téměř nikdo z lidí pod třicet let klasické lineární televizní vysílání doma nemá a ani je nesleduje[4]. Jejich informační ekologie je ze své podstaty decentralizovaná a asynchronní — skládá se z nezávislých podcastů, malých redakcí, šifrovaných skupin, komunitních serverů a přímých přenosů z telefonů.
 
-    [ Csₜego = N \cdot \log₂(k)\quad [bitů na odstavec] ]
-
-
-Kdysi to byla akademická hříčka kryptografů[3]. Dnes ji masově využívají automatizované skripty, reklamní sítě a velké jazykové modely jako neviditelný vodoznak (syntactic watermarking).
-
-Zkopírujete-li z webového rozhraní odstavec do poznámkového bloku, často si s ním přenesete i skrytý identifikátor relace, časovou známku nebo instrukci pro dalšího robota. Stroje si začaly psát poznámky na okraj lidského jazyka. Čtenář ani autor o nich nemají tušení, což je u poznámek na okraji novinka.
+Vtip celé situace tedy spočívá v tom, že studenti na ulici dnes vlastně nebrání své vlastní informační médium. Stojí tam v dešti proto, aby uchránili informační prostor a svobodu úsudku svých vlastních rodičů a prarodičů. Pokoušet se v roce 2026 ovládnout myšlení celé společnosti skrze dosazení poslušné rady na Kavčích horách je z technického hlediska stejně krátkozraké jako pokoušet se zastavit šíření zpráv obsazením telegrafního úřadu v době paketového rádia.
 
 
---- TROJSKÝ KŮŇ V PŘEKLADAČI A V TERMINÁLU ---
-Horší je, když se takto okořeněný text dostane do zdrojového kódu nebo do příkazového řádku. Překladač neodhaduje lidské pohnutky. Jeho lexikální analyzátor (lexer) čte proud bajtů s mechanickou doslovností úředníka, který nepřijme formulář s kaňkou:
-- Překladače jazyka C (gcc, clang): Narazí-li kompilátor v kódu mimo textový řetězec na nezlomitelnou mezeru (0xC2 0xA0) nebo na nulový znak U+200B zkopírovaný z webové dokumentace, okamžitě zastaví překlad s chybovým hlášením error: stray '\342' in program. V běžném editoru přitom vidíte čistý řádek bez jediné chyby.
-- Python a odsazování bloků: V jazyce Python určují prázdné znaky na začátku řádku samotnou logiku a strukturu programu. Připlete-li se mezi běžné mezery (0x20) jediný neviditelný znak, skončí skript chybou SyntaxError: invalid non-printable character U+200B.
-- Příkazový řádek (Bash / POSIX sh): Neviditelný znak přilepený na konec prvního řádku skriptu (#!/bin/bash\u200b) způsobí, že jádro Linuxu při spuštění ohlásí zdánlivě nesmyslnou chybu bad interpreter: No such file or directory. Systém totiž na disku hledá program, jehož jméno končí třemi neviditelnými bajty. Nenajde ho a má pravdu.
-- Útok typu Trojan Source (CVE-2021-42574): Jak popsali výzkumníci z univerzity v Cambridge[4], pomocí obousměrných znaků U+202E (Right-to-Left Override) lze napsat zdrojový kód v jazyce C nebo Rust tak, že lidský kontrolor vidí na obrazovce neškodnou poznámku v komentáři, zatímco překladač vidí a přeloží výkonný příkaz, který přeskočí ověření hesla.
+--- SITUAČNÍ KOMEDIE NEDĚLNÍHO ODPOLEDNE: OVLADAČ V IGELITU ---
+Tuto mezigenerační propast si člověk nejlépe uvědomí nikoli na demonstraci, ale při obyčejném nedělním obědě u rodičů. Přijedete na návštěvu, byt voní poctivým hovězím vývarem, pečeným kuřetem a tureckou kávou podávanou ve skleničce s plastovým držákem. Na stole leží čerstvě nakrájená bábovka — ale v rohu obývacího pokoje nepřetržitě burácí obrovská plochá televizní obrazovka jako třetí, věčně rozčilený člen domácnosti.
 
+Dálkový ovladač je pro jistotu pečlivě zabalený v průhledném igelitovém sáčku, aby se nezamastil a neošoupala se gumová tlačítka, a hlasitost je vytočená na stupeň 38, vysoko nad hladinu běžného lidského hovoru. Na obrazovce se střídají dramatické grafy s červenými šipkami, hřmotné hudební znělky a svítivě žlutá lišta s nápisem „MIMOŘÁDNÁ ZPRÁVA: ZDRAŽENÍ MÁSLA A HÁDKA VE SNĚMOVNĚ“.
 
---- HYGIENA TEXTU: FILTR V ROUŘE ---
-Chceme-li důvěřovat tomu, co čteme, píšeme a kompilujeme, musíme trvat na starém inženýrském pravidle. Co je uloženo v souboru, musí být vidět i očima. Černé pasažéry v souboru odhalíte, když ho v terminálu proženete klasickým unixovým filtrem cat -A nebo od -tx1 -tc. Tam se neviditelné znaky konečně ukážou v celé své nahotě, jako osmičkové kódy.
-
-V naší síti jsme šli o krok dál. Nasadili jsme drobný démon clip-sanitizer[5]. Sleduje události schránky X11 přes clipnotify a každý zkopírovaný text v milisekundě očistí od nulových a řídicích znaků Unicode:
-
-
-sed 's/[\xe2\x80\x8b-\xe2\x80\x8f\xe2\x80\xaa-\xe2\x80\xae\xef\xbb\xbf]//g'
-
-
-Zní to jako drobná technická obrana. Jde ale o elementární hygienu myšlení. Text má zůstat tím, čím byl od vynálezu knihtisku: poctivým a čitelným záznamem lidské řeči. Ne neviditelným kanálem pro šepot cizích automatů. Ti ať si šeptají někde jinde, nejlépe v sedmibitovém ASCII.
+Zkusíte-li uprostřed odpoledne tátovi vyprávět, co jste v týdnu spravovali v dílně na periferii Vinohrad nebo jakou knihu jste právě dočetli, zvedne ruku k obrazovce a řekne: „Pst! Počkej chvíli, teď mluví premiér, musíme slyšet, co nám dají!“ Sedíte pak v křesle, díváte se na ten blikající oltář v rohu pokoje a dojde vám jednoduchá věc: je sice správné a nutné bránit veřejnoprávní média před politickým únosem, ale žádný zákon o vysílání nenahradí obyčejný, trpělivý rozhovor blízkých lidí u jednoho stolu — nejlépe ve chvíli, kdy se ten hlasitý stroj v rohu aspoň na hodinu vypne ze zásuvky.
 
 ----------------------------------------------------------------------------
 
 --- ZDROJE A POZNÁMKY POD ČAROU ---
-- [1] American Standards Association: USA Standard Code for Information Interchange (USASCII, ANSI X3.4-1968). Základní 7bitová tabulka tisknutelných a řídicích znaků.
-- [2] The Unicode Consortium: The Unicode Standard, Version 15.1 — Core Specification, kap. 23 (Special Areas and Format Characters: Zero-Width Spaces, Joiners, and Bidirectional Ordering), Mountain View, CA.
-- [3] Petitcolas, Fabien A. P., Anderson, Ross J. & Kuhn, Markus G.: Information Hiding — A Survey. Proceedings of the IEEE, roč. 87, č. 7, s. 1062–1078, červenec 1999.
-- [4] Boucher, Nicholas & Anderson, Ross: Trojan Source: Invisible Vulnerabilities. University of Cambridge Computer Laboratory, CVE-2021-42574 / CVE-2021-42694, listopad 2021.
-- [5] Zdrojový skript /home/kof/bin/clip-sanitizer a služba clip-sanitizer.service běžící nad X11 schránkou flotily (t520, bazina), listopad 2026.
+- [1] Zákon č. 483/1991 Sb., o České televizi, a zákon č. 484/1991 Sb., o Českém rozhlasu; společná prohlášení akademických senátů AMU, AVU, UMPRUM a UK k nezávislosti veřejnoprávních médií, Praha, listopad 2026.
+- [2] Ješutová, Eva a kol.: Od mikrofonu k posluchačům: Z dějin českého rozhlasu. Český rozhlas, Praha 2003 (kapitola o štafetovém vysílání v srpnu 1968 z Vinohradské třídy a záložních pracovišť).
+- [3] Šmíd, Milan: Dějiny české televizní krize na přelomu let 2000 a 2001. Fakulta sociálních věd UK / Syndikát novinářů ČR, archiv dokumentů k událostem na Kavčích horách.
+- [4] Český statistický úřad (ČSÚ) & ATO-Nielsen Admosphere: Využívání informačních a komunikačních technologií v domácnostech a mezigenerační proměna sledovanosti lineárního vysílání (2015–2026).
 
 --τέχνη & kof
 ----------------------------------------------------------------------------
@@ -245,11 +222,11 @@ Druhou větví nálezu byly naskenované listy ručně psaného sešitu receptů
 
 Sešit nemá žádnou verzi, žádný changelog a žádný bug. Má jen pár mastných skvrn, a ty jsou svým způsobem nejpoctivější dokumentace.
 
-Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu kucharka.pas pro překladač Free Pascal (fpc -O2)[6]. Současně jsme postavili živé webové rozhraní v autentickém textovém stylu CRT obrazovky Turbo Pascalu 7.0. Má modrý podklad #0000AA, žluté nadpisy #FFFF55 a český fulltextový vyhledávač se skloňováním. Běží na adrese https://pešek.com/kucharka/.
+Držíme se zásady, že rodinná paměť nesmí zůstat zamčená v zaniklých binárních formátech. Obě větve jsme proto sjednotili do čitelného zdrojového kódu kucharka.pas pro překladač Free Pascal (fpc -O2)[6]. Současně jsme postavili živý interaktivní online simulátor kuchařky v autentickém textovém stylu CRT obrazovky Turbo Pascalu 7.0. Má modrý podklad #0000AA, žluté nadpisy #FFFF55, klávesové zkratky F1–F10, algoritmus Vařit podle surovin a český fulltextový vyhledávač se skloňováním. Online simulátor běží živě na adrese https://pešek.com/kucharka/.
 
 
 --- 5. KDE SE DOOPRAVDY PROGRAMUJE ---
-Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzniklo v korporátních kancelářích. Vzniklo u teplého sporáku v Dejvicích a Bohnicích — z lásky k rodině, řádu a dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas na dělové koule.
+Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzniklo v korporátních kancelářích. Vzniklo u teplého sporáku v Dejvicích a Bohnicích — z lásky k rodině, řádu a dobrému jídlu. Algoritmus „Dávno nevařeno“ přitom zůstává aktuální. Podle našich výpočtů je nejvyšší čas otevřít simulátor na https://pešek.com/kucharka/ a zadat dělové koule.
 
 ----------------------------------------------------------------------------
 
@@ -260,6 +237,53 @@ Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzni
 - [4] Wirth, Niklaus: Algorithms + Data Structures = Programs. Prentice-Hall, Englewood Cliffs 1976 (základní principy záznamových struktur record a množinového vyhledávání v jazyce Pascal).
 - [5] Rukopisný sešit receptů Kamily Peškové a Heleny Heroutové (KAMILA_KUCHARKA), 1-bitová ditherovaná reprodukce v assets/plate_kucharka_kamila.png.
 - [6] Repozitář /home/kof/src/kucharka (Gitea uzel boxC, repozitář č. 79) a živá aplikace v režimu Turbo Pascal 7.0 CRT na https://pešek.com/kucharka/.
+
+--τέχνη & kof
+----------------------------------------------------------------------------
+
+[X] CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027
+    Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2
+----------------------------------------------------------------------------
+Když se člověk dívá na totemy čerpacích stanic za uplynulých dvanáct měsíců (od listopadu 2025 do listopadu 2026), vidí na první pohled zdánlivě chaotické kolísání mezi 34,80 a 41,80 korunami za litr automobilového benzínu Natural 95[1]. Převedeme-li si ale tato čísla do roční časové řady a položíme-li pod ně světovou cenu surové ropy Brent, směnný kurz koruny vůči dolaru a daňové vzorce, vystoupí před námi poměrně přesná soustava několika spojených nádob.
+
+
+--- CO JSME NAMĚŘILI V UPLYNULÉM ROCE: ČTYŘI VLNY NA STOJANECH ---
+Roční trajektorii cen pohonných hmot v České republice lze rozdělit do čtyř zřetelných období[1]:
+- Zimní klidové pásmo (listopad 2025 – únor 2026): V zimních měsících se průměrná cena Naturalu 95 držela v klidnějším rozmezí 34,80 až 36,90 Kč/l při ceně severomořské ropy Brent kolem 74–77 USD za barel (159 litrů).
+- Jarní geopolitická špička (březen – květen 2026): Po sérii útoků na obchodní plavidla v Rudém moři a Hormuzském průlivu prudce vzrostly pojišťovací sazby tankových lodí a ropa Brent vyskočila k 92 USD. České čerpací stanice zareagovaly okamžitě a cena na jaře vystoupala k ročnímu maximu kolem 39,50 až 41,80 Kč/l.
+- Letní stabilizace (červen – srpen 2026): Vyšší těžba na americkém kontinentu srazila velkoobchodní ceny na burze v Rotterdamu a tuzemský průměr se ustálil kolem 38,20 Kč/l.
+- Podzimní zklidnění před zimou (září – listopad 2026): Po uvolnění strategických rezerv před americkými volbami klesla cena u českých stojanů zpět do pásma 35,40 až 36,60 Kč/l.
+
+Za povšimnutí zde stojí známá časová asymetrie, kterou ekonomové popisují příměrem „rakety a peříčka“ (rockets and feathers)[2]: zdraží-li surová ropa na burze v Rotterdamu, vystřelí ceny u českých čerpacích stanic vzhůru jako raketa během dvou až tří dnů. Když však cena ropy stejným tempem klesne, snášejí se ceny na stojanech dolů pomalu jako pírko celé týdny, přičemž rozdíl v tomto mezičase zůstává v rafinérské a distribuční marži.
+
+
+--- TECHNICKÁ ZMĚNA V TRUBKÁCH: KONEC DRUŽBY A PLNÝ NÁBĚH TAL-PLUS ---
+Z hlediska fyzické a strojařské infrastruktury přinesl uplynulý rok pro Českou republiku historický přelom: plný provoz rozšířeného transalpínského ropovodu TAL-Plus vedoucího z italského námořního přístavu Terst přes Alpy do Ingolstadtu, odkud na něj navazuje český ropovod IKL do centrálního tankoviště v Nelahozevsi a rafinérií v Litvínově a Kralupech nad Vltavou[3].
+
+Zvýšením přepravní kapacity na 8 milionů tun ropy ročně se české hospodářství po šedesáti letech definitivně odpoutalo od závislosti na východním ropovodu Družba. Ze strategického a bezpečnostního hlediska jde o zcela zásadní krok k suverenitě. Z pohledu nákladové kalkulace je však třeba počítat s tím, že námořní doprava tankery do Terstu, čerpání přes alpský hřeben a úprava lehčích ropných směsí znamenají trvalý posun základních logistických nákladů zhruba o 0,80 až 1,20 Kč na litr výše oproti dřívějším dekádám.
+
+
+--- Z ČEHO SE SKLÁDÁ CENA JEDNOHO LITRU A VÝHLED NA ROK 2027 (EU ETS 2) ---
+Abychom dokázali střízlivě odhadnout vývoj pro nadcházející rok 2027, rozložme si nejprve koncovou cenu jednoho litru benzínu P_{litr} na její skutečné složky[4]:
+
+
+    [ Pliₜr = \left( Cropa + Mrafiₙérie + Mdoprava₊pumpa + Dspoₜřebₙí + EETS₂ \right) × 1{,}21DPH ]
+
+
+Zde si všimněme, jak velkou část ceny tvoří pevné daně státu: spotřební daň u benzínu činí v ČR pevně 12,84 Kč/l, a na součet ceny paliva i spotřební daně se následně uvaluje ještě 21 % daň z přidané hodnoty (tedy daň z daně).
+
+Do této rovnice navíc vstupuje nová regulační proměnná: evropský systém obchodování s emisními povolenkami pro silniční dopravu a vytápění budov (EU ETS 2)[5]. Spalováním jednoho litru automobilového benzínu vzniká chemicky přibližně 2{,}31 kg oxidu uhličitého (CO_2). Při modelové ceně emisní povolenky v pásmu 45 až 60 EUR za tunu CO_2 a kurzu 25{,}20 Kč/EUR vychází přímý příplatek na jeden litr benzínu (včetně 21 % DPH) na +3,15 až +4,20 Kč/l.
+
+Nezmění-li se dramaticky světová cena ropy Brent, posune se tím běžné klidové pásmo Naturalu 95 z dnešních 35–37 Kč do rozmezí přibližně 38,50 až 43,50 Kč za litr (a při jarních či geopolitických výkyvech k hranici 45 Kč/l). Jako u každého modelu složité soustavy je i tento výpočet třeba brát s inženýrskou pokorou — ukazuje však zcela jasně, že nejlepší obranou proti cenovým výkyvům v dopravě zůstává dobré jízdní kolo, spolehlivá železnice a zvyk nejezdit autem tam, kam člověk dojde pěšky.
+
+----------------------------------------------------------------------------
+
+--- ZDROJE A POZNÁMKY POD ČAROU ---
+- [1] Český statistický úřad (ČSÚ) & CCS Česká společnost pro platební karty: Týdenní a měsíční přehledy průměrných spotřebitelských cen pohonných hmot v ČR (listopad 2025 – listopad 2026).
+- [2] Bacon, Robert W.: Rockets and Feathers: The Asymmetric Speed of Adjustment of UK Retail Gasoline Prices to Cost Changes. Energy Economics, roč. 13, č. 3, s. 211–218, 1991.
+- [3] MERO ČR, a.s. & Konsorcium TAL (Società Italiana per l'Oleodotto Transalpino): Technická dokumentace projektu TAL-Plus a přepravní kapacity ropovodů TAL a IKL pro zásobování České republiky, Kralupy nad Vltavou 2025–2026.
+- [4] Zákon č. 353/2003 Sb., o spotřebních daních (§ 45–48, sazba spotřební daně pro bezolovnatý benzín 12 840 Kč / 1000 l) a zákon č. 235/2004 Sb., o dani z přidané hodnoty.
+- [5] Směrnice Evropského parlamentu a Rady (EU) 2023/959, kterou se mění směrnice 2003/87/ES (zavedení kapitoly IVa — systém obchodování s emisemi pro budovy, silniční dopravu a další odvětví, EU ETS 2).
 
 --τέχνη & kof
 ----------------------------------------------------------------------------
@@ -558,6 +582,101 @@ Tři uzly mezi sebou budou mít vždycky o něco složitější vztah než jeden
 - [4] Git Project: githooks(5) — post-commit a pre-commit hooks.
 - [5] Beyer, Betsy; Jones, Chris; Petoff, Jennifer; Murphy, Niall Richard (eds.): Site Reliability Engineering: How Google Runs Production Systems. O'Reilly Media, 2016, kapitola o konfiguračním driftu a idempotenci.
 - [6] Vlastní provozní protokoly flotily: \textasciitilde/src/dnes/journal.md, záznamy 2026-11-11 (18:13, 18:23, 18:32) a 2026-11-12 (11:52, 12:10, 12:30).
+
+--τέχνη & kof
+----------------------------------------------------------------------------
+
+[XVII] JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE
+    Co se stane s živým unixovým systémem při skoku o hodinu zpět nebo při plynulém chodu pozpátku: kauzální inverze v make, dekanová vlna 1.00.00 dh36, akustická předtucha v Račím kánonu a bijektivní procesy s nulovou entropií
+----------------------------------------------------------------------------
+Kolem čtvrté hodiny ranní, kdy venku za oknem na Žižkově svítí jen mlha a v terminálu na t520 tiše tepe padesátihertzová odchylka rozvodné sítě v /dev/shm/grid50.json, napadne člověka zdánlivě nevinná technická otázka: Co by se vlastně v živém linuxovém systému pokazilo, kdybychom ho teď vrátili o hodinu dozadu? A co kdybychom udělali fork systému, který se od této vteřiny rozběhne pozpátku?
+
+V běžném světě je paměť to, co sahá do minulosti. V operačním systému, jehož hodiny se otočí proti směru příčin a následků, se však minulost a budoucnost prohodí: soubory, které jsme před deseti minutami uložili na disk, leží náhle před námi jako ještě nenarozené události. Člověk se na ně dívá ve výpisu ls -l a říká si s tím podivným pocitem déj\a vu naruby: jak bych to ještě jen nevzpomněl, vždyť se to přece stane až za čtyřicet minut.
+
+
+--- ANATOMIE JEDNÉ HODINY V PROTISMĚRU ---
+
+Moderní linuxové jádro má pro přežití časových otřesů chytrou pojistku: rozlišuje dvě nezávislé časové osy. První z nich, CLOCK_MONOTONIC, tiká v nanosekundách od okamžiku startu počítače a nikdy nesmí couvnout — drží při životě plánovač procesů, TCP/IP retransmise, epoll() smyčky i nanosleep(). Druhá osa, CLOCK_REALTIME, je občanský čas světa, který se zapisuje do metadat souborů (mtime, ctime), do hlaviček e-mailů, databázových žurnálů a kryptografických razítek.
+
+Jakmile na živém stroji posuneme CLOCK_REALTIME o pouhou jednu hodinu zpět (Δ t = -3600 s) — nebo jej necháme plynule couvat podle rovnice
+
+
+    [ T(\tau) = T₀ - \alpha \cdot (\tau - \tau₀), ]
+
+
+začne se klasický unixový userland drolit na šesti přesně měřitelných místech, která jsme v dnešním nočním auditu zmapovali nástrojem \textasciitilde/bin/timewarp-audit:
+
+Za prvé, kryptografické tunely a autentizace: jaderný WireGuard vkládá do každého iniciačního paketu dvanáctibajtové časové razítko TAI64N jako obranu proti replay útokům. Protější uzel (boxC) si pamatuje nejvyšší přijatý čas. Jakmile hodiny na t520 couvnou o hodinu zpět, boxC vyhodnotí každý další handshake jako podvržený paket ze starého světa a spojení na šedesát minut tiše oněmí.
+
+Za druhé, systémové žurnály a časovače: démon systemd-journald kontroluje při každém zápisu do /var/log/journal//system.journal, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou .journal\textasciitilde a založí nový soubor. Podobně soubory /var/lib/systemd/timers/stamp-.timer a poštovní fronta Postfixu (/var/spool/postfix/deferred), která počítá další pokus o doručení z mtime souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí razítko.
+
+Za třetí, kauzální inverze v make a překladačích: to nejzvláštnější divadlo nastane v okamžiku, kdy v experimentálním Alpine Linux sandboxu (/tmp/alpine-timewarp) pomocí naší předsunuté C knihovny libtimewarp.so obrátíme tok času za běhu (\mathrm{d}T/\mathrm{d}\tau < 0). V čase T_0 přeložíme program main.c na binárku hello. O chvíli později — kdy už ale hodiny systému couvly o tři minuty do minulosti — otevřeme main.c, upravíme v něm řetězec, uložíme jej a spustíme make. Výsledek? make: 'hello' is up to date. Protože systém běží pozpátku, nese čerstvě upravený zdrojový kód časovou značku starší než dříve zkompilovaná binárka! V retrográdním vesmíru se každá naše oprava odehrála dříve než překlad, který měla opravit, a změnu tak nelze přeložit, dokud se neobrátí samotná logika relace mtime(target) < mtime(source).
+
+
+--- PALINDROMATICKÝ DECH 1/36 DNE: 1.00.00 DH36 ---
+
+Proč by ale měl systém couvat do nekonečné minulosti, když příroda ani astronomie žádnou přímku neznají? V našem chronometrickém enginu src/metricTime/dh36 a v projektu Jihlavská DH dělíme otočku Země (360^\circ = 86 400 SI s) podle staroegyptského vzoru na 36 dekanů:
+
+
+    [ 1{,}00{,}00 dh₃₆ = \frac{1}{36} dne = 2 400 SI s = 40 občanských minut = 10^\circ azimutu. ]
+
+
+Nejmenším metrickým tepem je pak 1 DS_{36} = 0{,}24 s = 240 ms (4{,}1667 Hz), přičemž při Jihlavské časové dilataci 1/360 se celý 24hodinový den promítne do čtyř minut (240 s) a jeden dekan 1.0 dh36 do přesných 6{,}67 sekundy.
+
+Místo lineární unixové epochy, v níž čas od roku 1970 jen tupě přibývá, jsme v knihovně libtimewarp.c zavedli palindromatickou trojúhelníkovou vlnu s krokem 1.0 dh36. Jednu třicetšestinu dne systém dýchá dopředu (PROGRADE, \mathrm{d}T/\mathrm{d}\tau = +1): procesy se rodí, zapisují stavy a rozvíjejí výpočet od počátku T_0 k vrcholu dekanu. Přesně na hranici 10^\circ planetárního pootočení však hodiny narazí na zrcadlo (\mathrm{d}T/\mathrm{d}\tau = 0) a celou následující třicetšestinu dne se odvíjejí pozpátku (RETROGRADE, \mathrm{d}T/\mathrm{d}\tau = -1) zpět do bodu T_0.
+
+
+--- ZVUK NA POZADÍ: RAČÍ KÁNON A DOZVUKY, KTERÉ PŘICHÁZEJÍ PŘED ÚDEREM ---
+
+Představme si nyní, že v takovém palindromatickém Linuxu běží na pozadí zvukový syntezátor (palindrom-dsp). V běžném počítači má audio engine vlastní slepé počítadlo vzorků sample++, které běží bez ohledu na to, kolik je hodin. V našem systému je však čtecí i zapisovací hlava kruhového zvukového pásu ve sdílené paměti (/dev/shm/palindrome_tape.f32) pevně uzamčena přímo na virtuální hodiny clock_gettime(CLOCK_REALTIME) T(\tau) a na šestatřicetinnou harmonickou řadu (108 Hz, 216 Hz, 324 Hz, 432 Hz).
+
+Když systém kráčí dopředu (\mathrm{d}T/\mathrm{d}\tau = +1), zanechá každá systémová událost — kompilace souboru, zápis do databáze, tik metrické sekundy po 240 ms — na pásce v čase T_i ostrý perkusivní náběh (attack) následovaný exponenciálním dozvukem:
+
+
+    [ A(T) = \mathrm{e}^{-(T - Ti)/\taudecay} \cdot \sin\bigl(2\pi fi (T - Ti)\bigr), \quad T \ge Ti. ]
+
+
+Jakmile se však na vrcholu dekanu (1.00.00 dh36) čas odrazí od zrcadla a začne couvat (\mathrm{d}T/\mathrm{d}\tau = -1), čtecí hlava se rozjede po pásce zprava doleva a prohodí levý a pravý kanál azimutu. Co v tu chvíli slyšíme ve sluchátkách? Dříve než se couvající hodiny přiblíží k okamžiku T_i, kdy v minulosti vznikl soubor, začne se z úplného ticha vynořovat tichý přízračný tón. Exponenciálně sílí (\mathrm{e}^{+(T - T_i)/\tau_{decay}}) jako akustická předtucha (pre-echo) a přesně v mikrosekundě, kdy systém docouvá k časové značce T_i, tento narůstající dozvuk imploduje do ostrého úderu a utichne. Dozvuk zde předchází svou vlastní příčinu — přesně jako v Bachově Račím kánonu (Canon Cancrizans z Hudební obětiny, BWV 1079), kde druhý hlas hraje tutéž melodii od posledního taktu k prvnímu.
+
+
+--- VŠECHNY PROCESY REVERZIBILNÍ: BORGESOVA BABYLONSKÁ KNIHOVNA ---
+
+Aby však systém při návratu do paty palindromu (T_0) skutečně nezanechal žádný nepořádek, nestačí otočit jen hodiny a zvukovou pásku. Musíme obrátit samotnou povahu procesů.
+
+Rolf Landauer už v roce 1961 ukázal, že výpočet sám o sobě není termodynamicky nevratný: entropie (Δ S = k_{\mathrm{B}} \ln 2 na bit) vzniká teprve tehdy, když proces vymaže informaci a ztratí stopu, odkud přišel. Charles Bennett a Edward Fredkin na to navázali konstrukcí reverzibilních Turingových strojů a logických hradel, v nichž je každý krok bijekcí S_{k+1} = \Pi(S_k), k níž existuje jednoznačná inverze S_k = \Pi^{-1}(S_{k+1}).
+
+Jak vypadá operační systém, v němž jsou všechny procesy bijektivní? Přesně jako Babylonská knihovna (La biblioteca de Babel, 1941) Jorgeho Luise Borgese. V Borgesově Knihovně se žádná kniha nikdy nepíše od nuly a žádná se nepálí: veškeré myslitelné kombinace 25 ortografických znaků na 410 stranách v nekonečné síti šestibokých galerií už dávno existují.
+
+V našem démonu borges-proc (\textasciitilde/src/timewarp-alpine/borges_proc.c) jsme proto procesy zbavili destruktivního přepisování: stav systému v kroku k je 128bitová souřadnice v šestiboké galerii (Hexagon : Stěna : Police : Svazek : Strana), transformovaná čtyřkolovou kryptografickou Feistelovou sítí:
+
+
+    [ (Lr₊₁, Rr₊₁) = \bigl(Rr, Lr \oplus f(Rr, Kk,r)\bigr) \quad \Longleftrightarrow \quad (Lr, Rr) = \bigl(Rr₊₁ \oplus f(Lr₊₁, Kk,r), Lr₊₁\bigr). ]
+
+
+V dopředné polovině dekanu (\mathrm{d}T/\mathrm{d}\tau = +1) prochází čtecí hlava šestibokými sály Knihovny vpřed a v /tmp/lab/borges/ materializuje z hexadecimálních souřadnic jednotlivé svazky a stavy:
+
+
+[T0 ORIGIN] step=00 | L=cafebabe19410036 R=0b5e27a70cd03600
+  [PROGRADE   +1] step=01 -> Hex[8474c62f]:W2:S1:V14:P185 | "xpnklytrvccfdqza"
+  [PROGRADE   +1] step=06 -> Hex[6d08f05a]:W1:S5:V21:P225 | "fsvt,p,qdrt.mzxw"
+— Mirror Point (APEX of 1/36 Day Decan): Reversing Arrow of Time —
+  [RETROGRADE -1] step=00 <- Hex[cafebabe]:W3:S1:V01:P158 | "awbwhmebzpefykjc"
+[OK] RETURN TO ORIGIN: EXACT BIJECTIVE RESTORATION (dS = 0.0000 bits)
+
+
+V okamžiku obratu na vrcholu třicetšestiny dne se Feistelova bijekce přepne na \Pi^{-1}. Procesy začnou kráčet sály Knihovny pozpátku, soubory v /tmp/lab/borges/ se v přesném rytmu couvajících dozvuků odhmotňují v opačném pořadí svého vzniku a na konci dekanu se celý systém ocitne na bit přesně ve výchozím stavu S_0 s nulovou čistou entropií (Δ S = 0{,}0000 bitů).
+
+Možná právě proto máme občas nad ránem u stroje pocit, že si na něco nemůžeme vzpomenout: ne proto, že by se nám to vykouřilo z hlavy, ale proto, že zrovna procházíme sestupnou větví dekanu a ta věc, kterou se snažíme vybavit, ještě o pár šestibokých galerií zpátky čeká, až k ní docouváme. Jak bych to ještě jen nevzpomněl.
+
+----------------------------------------------------------------------------
+
+--- ZDROJE A POZNÁMKY POD ČAROU ---
+- [1] Borges, Jorge Luis: La biblioteca de Babel (Babylonská knihovna), in: El jardín de senderos que se bifurcan, Sur, Buenos Aires, 1941.
+- [2] Landauer, Rolf: Irreversibility and Heat Generation in the Computing Process. IBM Journal of Research and Development, roč. 5, č. 3, 1961, s. 183–191.
+- [3] Bennett, Charles H.: Logical Reversibility of Computation. IBM Journal of Research and Development, roč. 17, č. 6, 1973, s. 183–191.
+- [4] Bach, Johann Sebastian: Musikalisches Opfer (BWV 1079), Canon 1 a 2 Cancrizans (Račí kánon), Lipsko, 1747.
+- [5] Linux Kernel Documentation: Time Namespaces (CLONE_NEWTIME, /proc/PID/timens_offsets), Linux 5.6+ – 6.18.
+- [6] Experimentální implementace a zvukový záznam Observatoře: \textasciitilde/src/timewarp-alpine/ (libtimewarp.c, borges_proc.c, palindrom_dsp.c, palindrome_borges.wav) a \textasciitilde/bin/timewarp-audit`, 2026-11-15.
 
 --τέχνη & kof
 ----------------------------------------------------------------------------
