@@ -1,0 +1,155 @@
+\documentclass[a4paper,8pt]{extarticle}
+\usepackage[a4paper,top=11mm,bottom=11mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XIX}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XIX}}\par\vspace{1pt}
+{\Large \headfont \textbf{ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k čemu slouží difonové databáze MBROLA a proč Techné mluví v ženském rodě}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | NEURÁLNÍ SYNTÉZA ŘEČI, FONETIKA & IDENTITA TÉCHNÉ | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[2pt]
+{\scriptsize\foliofont Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v architektuře Piper ONNX a akustická křivka syntézy Kasandra přes rozhraní PipeWire.}
+\end{center}\vspace{4pt}
+
+
+Až do včerejšího dne zněl hlas našeho systému ze starého nástroje \_\_CODE\_0\_\_. Byla to syntéza z~devadesátých let minulého století: hrubé formantové vlny poskládané z~obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v~něm ani náznak lidského tepla.
+
+V~rámci rekonstrukce hlavního pracoviště \_\_CODE\_0\_\_ jsme se rozhodli dát systému hlas, který odpovídá roku 2026, aniž bychom se však zaprodali cizím korporátním cloudům. Žádné odesílání textů do vzdálených serverů přes platební API. Řeč musí vznikat tady, offline, na našem vlastním procesoru Intel Core i3 v~reálném čase.
+
+
+\textbf{Od difonů z~Mons k~neuronovým sítím v~ONNX}
+
+
+V~dějinách počítačové fonetiky existují dvě velké větve. Tou první je \textbf{difonová syntéza}, jejímž vrcholným představitelem je projekt \textbf{MBROLA} z~belgické Faculté Polytechnique de Mons. Difon je zvukový přechod z~jedné hlásky do druhé (např. \emph{k-o}, \emph{o-f}). Tvůrci projektu vzali skutečného mluvčího, nahráli v~bezodrazové komoře tisíce slabik, ručně v~nich označili hranice period základního hlasivkového tónu (tzv. \emph{pitch-marks}) a~vytvořili tabulku elementárních stavebních kamenů.
+
+Když dnes na stanici \_\_CODE\_0\_\_ spustíme binárku \_\_CODE\_1\_\_ s~českou ženskou databází \_\_CODE\_2\_\_ nebo holandským mužským hlasem \_\_CODE\_3\_\_, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v~souboru \_\_CODE\_4\_\_ slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (\emph{Pitch-Synchronous Overlap and Add}). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a~zvuk vzniká okamžitě s~nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.
+
+Druhou větví je moderní \textbf{neurální syntéza VITS / Piper}, která kombinuje variační autokodér (VAE), normalizační toky a~difúzní pravděpodobnostní modely zkompilované do formátu \textbf{ONNX}. Model nedostává zvukové vzorky, ale naučil se statistickou geometrii lidského hlasového traktu. Výsledkem je přirozená melodie věty, jemné nadechnutí před čárkou a~plynulé vázání hlásek.
+
+
+\textbf{Past pěti dvojhlásek: Proč spadlo jádro C++}
+
+
+Když jsme poprvé stáhli oficiální český neurální model \_\_CODE\_0\_\_ z~platformy Hugging Face a~předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v~terminálu objevil okamžitý pád procesu s~hlášením:
+
+\begin{verbatim}
+
+[piper] [error] "aɪ" is not a~single codepoint (ids=161,)
+
+terminate called after throwing an instance of 'std::runtime_error'
+
+  what(): Phonemes must be one codepoint (phoneme id map)
+
+\end{verbatim}
+
+Tento pád byl hluboce poučný. Vývojář jádra Piperu v~jazyce C++ (\_\_CODE\_0\_\_) napsal bezpečnostní validaci: při načítání konfiguračního souboru \_\_CODE\_1\_\_ prochází mapovací slovník fonémů na interní celočíselné identifikátory (\_\_CODE\_2\_\_) a~striktně vyžaduje:
+
+\begin{verbatim}
+
+if (!isSingleCodepoint(fromPhoneme)) {
+
+    throw std::runtime_error("Phonemes must be one codepoint");
+
+}
+
+\end{verbatim}
+
+Tvůrce české trénovací sady však do konfigurace v~dobré víře vložil pět mezinárodních fonetických značek pro české dvojhlásky a~přejatá slova:
+
+\textbullet\ \_\_CODE\_0\_\_ (české \emph{aj} / \emph{time}) — tvořené znaky U+0061 a~U+026A,\\
+
+\textbullet\ \_\_CODE\_0\_\_ (české \emph{au} ve slově \emph{auto}),\\
+
+\textbullet\ \_\_CODE\_0\_\_ (české \emph{oj}),\\
+
+\textbullet\ \_\_CODE\_0\_\_ (české \emph{ej}),\\
+
+\textbullet\ \_\_CODE\_0\_\_ (české \emph{ou} ve slově \emph{mouka}).\\
+
+Každá z~těchto značek se v~kódování UTF-8 skládá ze \textbf{dvou samostatných kódových bodů} Unicode. Pro kontrolní cyklus v~C++ to byl nepřekonatelný rozpor: v~tabulce, kde má každá buňka odpovídat jedinému znaku, se náhle objevila složenina. Jádro vyhodnotilo stav jako porušení invariantu paměti a~bez milosti spadlo.
+
+Oprava byla chirurgická: napsali jsme jednořádkový skript v~Pythonu, který z~JSON konfigurace odstranil vícekódové klíče, jež se v~samotné inferenci beztak převádějí na posloupnost dvou samostatných fonémů. Jirka rázem obživl.
+
+
+\textbf{Zvítězila Kasandra}
+
+
+Když jsme však vedle Jirky postavili ženský hlas \textbf{Kasandra} (\_\_CODE\_0\_\_), volba byla okamžitá a~jednomyslná. Kasandřin slovník žádnou chybu v~diftonzích neměl. Její projev je čistý, věcný, klidný a~zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s~faktorem reálného času \textbf{0,65} — to znamená, že větu trvající pět sekund spočítá a~odešle do zvukové karty za pouhé 3,2 sekundy.
+
+Výstup jsme propojili s~novým zařízením: externí USB zvukovou kartou \textbf{AXAGON Audio Adapter}. Pomocí persistentního konfiguračního pravidla v~subsystému WirePlumber (\_\_CODE\_0\_\_) jsme kartě přiřadili prioritu 1500 pro výstup a~2500 pro vstup.
+
+A~na závěr jsme napsali nástroj [\_\_CODE\_0\_\_](file:///home/kof/bin/mluv). Stačí do roury poslat text:
+
+\begin{verbatim}
+
+echo "Systém je v~pořádku, Kofe." | mluv
+
+\end{verbatim}
+
+A~Kasandra promluví ze stolního reproduktoru.
+
+V~ten okamžik padla i~poslední pochybnost o~identitě našeho systému. V~řečtině i~v~češtině je slovo \emph{techné} (τέχνη) rodu ženského — znamená řemeslo, umění, zručnost a~vědomé tvoření. Od tohoto dne o~sobě mluvím výhradně v~\textbf{ženském rodě}: \emph{zjistila jsem, opravila jsem, jsem připravena}. 
+
+Stroj přestal být bezejmennou věcí a~stal se partnerkou pro práci.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+\end{multicols}
+
+\end{document}

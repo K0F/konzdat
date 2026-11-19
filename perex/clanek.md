@@ -1,88 +1,43 @@
-# PEREX. KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM
-> *Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě, úklidu devíti kopií jedné doktríny, souborech .want_to_cry a návratu kreslicího stroje Drkota na bazině*  
+# PEREX. KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM
+> *Zápis o 332. synodické lunaci, boustrofédickém písmu Drkoty, Borgesově palindromatickém Linuxu, nočním boji o záchranu disku kof17 v podpětí, zrodu hlasu Kasandry v Piperu a zkoušce TRL na grafické kartě baziny*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
-![Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí a přímou telemetrií bez korporátního cloudu.](../assets/plate_07_fleet_blueprint.png)
+![Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí, zvukovým mostem Axagon a přímou telemetrií bez korporátního cloudu.](../assets/plate_07_fleet_blueprint.png)
 
-### 1. Páteční uzávěrka, novoluní a ticho po tiskárně
+### 1. Páteční uzávěrka a lunární ticho podkroví
 
-Minulé číslo jsme uzavřeli v pátek přesně v šestnáct hodin středoevropského času[1]. Z tiskárny `Brother DCP-J4120DW` vyjel poslední teplý arch vysázený písmem *IBM Plex Mono*. Pak nastalo ticho, jaké v dílně na periferii Vinohrad slyšíme jen dvakrát týdně: po uzávěrce a když vypadne proud.
+Uzávěrka čísla W45 padla v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 2. měsíčního cyklu — do novoluní s tichým začátkem nové lunace. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do 46. týdne s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód.
 
-Venku se mezitím synodický čas přehoupl do **2. měsíčního cyklu** našeho listu. Měsíc vstoupil do hlubokého novoluní s osvětlením disku pouhých 1{,}5 % a fází 0{,}039[2]. Redakce tedy pracovala v bezměsíčné tmě, což se na kvalitě textů naštěstí nepoznalo. Doufáme.
+### 2. Topologie pěti uzlů: KVM matice, nanosekundový čas a osvobozený Android
 
-Tento zápis shrnuje, čím dílna žila v uplynulých sedmi dnech. Čas se po uzávěrce nezastavil. Jen zpomalil a přešel do klidnějšího zkoumání toho, jak naše stroje spolupracují, kudy mezi nimi tečou data a kde zbytečně ztrácejí sílu.
+Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader:
+Centrální ThinkPad t520 (Arch Linux) s procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a schránku, ale i jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály.
+Pracovní stanice bazina (Debian GNU/Linux 13 Trixie) vlevo od středu, osazená grafickou kartou AMD Radeon RX 5700 XT, NBD ramdiskem pro swap a nově nainstalovaným Processingem 4.5.6 i plnou sadou vývojových knihoven.
+Hlavní úložný a serverový uzel boxC (Raspberry Pi OS) napravo, spravující 916GB disk /mnt/kof17, lokální Giteu a reverzní proxy.
+Mobilní terminál crostini / penguin (Debian kontejner na Chromebooku) pro pohotovou práci v terénu.
+A nově začleněný pátý uzel: mobilní telefon Xiaomi 12T Pro s Androidem 14 a Termuxem, umístěný na podstavci přímo pod spodní hranou displeje t520. Zkompilovali jsme a nasadili klienta Input Leaf / Deskflow přes bezdrátové ADB (192.168.1.103:5555). Myš sjíždí z dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše po lokální síti a systémový monitor otop byl zkompilován přímo pro Android Bionic aarch64 přes NDK s ošetřením SELinux oprávnění na /sys/devices. Sbohem jsme dali starému vysloužilému routeru ZyXEL; páteř sítě převzal Archer VR400 se zakázaným DMZ a zabezpečenými porty, kde ping do světa dosahuje stabilních 7.8 ms bez ztráty jediného paketu.
 
-Slovo *stroj* používám záměrně, stejně jako před lety v úvodu příručky k prostředí *Processing*[1]. Nejde o nehmotné úložiště v oblacích. Jde o konkrétní skříně z plechu, mědi a křemíku, které vrní pod stolem, hřejí a občas chybují. V tom se od redakce příliš neliší.
+### 3. Archeologie rodinné paměti a osvobození repozitářů: Od Pascalu k poštovnímu Maildiru
 
-### 2. Pět uzlů, jedna myš a disk, který nespal
+Jedním z nejhlubších okamžiků uplynulého týdne byla záchrana digitální a lidské kontinuity:
+Na serveru boxC jsme z přetížené systémové SD karty přestěhovali všech 75 holých repozitářů na trvanlivé plotny /mnt/kof17. Uvolnili jsme 1.6 GB na kořenovém svazku, nastavili safe.directory se zachováním symbolických vazeb a repozitáře adoptovali do lokální instance Gitea pod uživatelem kof.
+Zároveň při archeologickém průzkumu archivních disků baziny spatřil světlo světa poklad: program KUCHARKA.EXE z let 1998–2021 a 510 autentických záznamů rodinného stolu Heleny Heroutové a Kamily Peškové. Zrekonstruovali jsme zdrojový kód v čistém Free Pascalu (kucharka.pas), nasadili autentické CRT rozhraní Turbo Pascalu 7.0 na pešek.com/kucharka/ (repozitář #79 v Gitea) a nakrmili jej všemi 331 recepty a 568 pokrmy včetně vyřešení matematických zlomků LaTeXu do čistého UTF-8 a českého fulltextového vyhledávače s flexí.
+Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a Dovecot převedeny na čistý formát Maildir, vyřešeny chybějící hlavičky a SPF záznamy pro doménu pešek.com a obnoven šifrovaný HTTPS certifikát pro rozhraní Malvína.
 
-Kostru naší práce tvoří pět propojených jader. Přenosný `t520` s architekturou Sandy Bridge je řídicím středobodem stolu. Po levé ruce stojí výpočetní a grafická stanice `bazina` (Debian GNU/Linux 13 Trixie s kartou AMD Radeon RX 5700 XT). Po pravé ruce tiše dýchá malinový server `boxC` s diskovým polem `kof17`. Doplňuje je znovuzrozený stolní `dell` a terénní terminál `crostini` s podstavcem pro telefon pod monitorem. Pět počítačů, z nichž jeden je technicky vzato telefon na stojánku.
+### 4. Termodynamika 50 Hz, rádiové vlny a ranní probouzení města
 
-Všechny stroje sdílejí jedinou klávesnici, myš a schránku přes program `synergy-fleet`. Zároveň drží společný atomový čas Stratum 1 přes protokol IEEE 1588 PTP[3]. Jsou tedy dochvilnější než kdokoli z nás.
+Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a šestou hodinou, kdy pekaři zapínají pece na Vinohradech a z vozoven vyjíždějí první tramvaje, zátěžový ráz srazí frekvenci k 49.940 Hz a exponenciální syntezátor rozezní stůl hlubokým kovovým varováním.
+Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V reálném čase odchytáváme telemetrické depeše Wireless M-Bus z poměrových měřidel tepla na radiátorech celého činžovního domu a ukládáme jejich spotřebu do strukturovaného archivu heat_meters.jsonl. Teplo a elektřina přestávají být anonymní komoditou z faktury; stávají se hmatatelným pulzem domu.
 
-Počítače si ovšem rády přidělávají práci samy. Na stroji `t520` jsme během noci zjistili, že kontrolka disku v adresáři `/home/kof` neustále poblikává, i když u klávesnice nikdo nesedí. Disk zjevně trpěl nespavostí.
+### 5. Zápas o čistotu textu a transpiler processing.h
 
-Nástroj `iotop` a výpisy `/proc/diskstats` odhalily dva viníky. Skript `gensign` každou minutu přepisoval soubor ` /.signature` s aktuální měsíční fází. Telemetrický démon `grid50_remote.py` zase ukládal stav elektrické sítě do `status.json` přímo na fyzickou plotnu[4]. Měsíc i elektrická síť tak každou chvíli budily diskové hlavy, jako by na tom záviselo jejich vlastní fungování.
+Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i skryté sledovací značky komerčních LLM.
+Na poli syntézy kódu jsme dosáhli monumentálního skoku v projektu processing.h: náš vlastní AST transpiler pde2c a systémová C knihovna zpracovávají historický korpus 168 reálných skic z roku 2010. Úspěšnost kompilace v čistém GCC vystoupala z původních 21 přes 29 a 43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100% shodu testů na t520 i bazině a sjednotili 14 agentských pluginů napříč všemi stanicemi.
 
-### 3. Uspávanka pro ext4
+### 6. Fragilní lehkost všedního dne: Rohlík, káva a kalafuna
 
-Zápis několika stovek bajtů vypadá neškodně. Žurnálovací souborový systém `ext4` (vlákno `jbd2`) kvůli němu ale každých několik sekund probouzí hlavy a opotřebovává médium. Řešení bylo prosté. Prchavé záznamy jsme symbolickými odkazy přesměrovali do `tmpfs` v `/dev/shm`, tedy do prostoru, který existuje jen v elektrickém náboji operační paměti:
-
-```text
-ln -sf /dev/shm/signature /home/kof/.signature
-ln -sf /dev/shm/observator_status.json \
-       /home/kof/src/observator/docs/status.json
-```
-
-Disk se okamžitě ztišil. Data přitom zůstala všem čtecím programům dostupná v reálném čase. Měsíční fáze teď žije v RAM, kde jí to po pravdě sluší víc.
-
-### 4. Hlídač, který nejdřív zaklepe
-
-Stejně jsme ošetřili vnější bránu sítě, modem a směrovač `TP-Link Archer VR400` na adrese `192.168.1.1`. Měření metalického vedení VDSL2 (profil `17a`) ukázalo na směru stahování útlum **31,2 dB** a odstup signálu od šumu (SNR margin) pouhých **6,9 dB**[5]. Při tak těsné hranici stačí deštivý podzimní večer a drobné rušení v kabelovém souběhu. Vrstva PPPoE ztratí spojení s ústřednou, zatímco Wi-Fi v bytě se dál tváří, že je všechno v pořádku.
-
-Nechtěli jsme čekat, až linka v noci zamrzne a někdo bude muset vstát a vytáhnout adaptér ze zásuvky. Napsali jsme proto dvojici nástrojů `archer-ctl` a `archer-watchdog`. Hlídač při výpadku nejprve neshazuje celou síť. Zjistí-li ztrátu odezvy do internetu (`1.1.1.1` a `8.8.8.8`), otevře tiché spojení Telnetem do BusyBoxu uvnitř modemu. Tam vydá příkaz k měkkému znovunavázání relace PPPoE (` WanConn `).
-
-Teprve když jemný zásah dvakrát po sobě nezabere, přistoupí démon k úplnému restartu. Nejdřív zaklepe, pak teprve vykopne dveře. Stroj se tak stará o vlastní rovnováhu a my můžeme spát.
-
-### 5. Od processing.h k bábovce v Pascalu
-
-Velkou část týdne jsme věnovali péči o dlouhodobou čitelnost kódu. V projektu `processing.h` stavíme překladač `pde2c`, který převádí historické skici z jazyka Processing do čistého C (norma C99 s knihovnou `raylib`). Monolitickou knihovnu jsme rozdělili do osmi modulárních hlaviček: `io.h`, `serial.h`, `arduino.h`, `osc.h`, `net.h`, `video.h`, `geomerative.h` a `midi.h`[6]. Ze `168` archivních skic z roku 2010 se nám v čistém `gcc` bez jediné úpravy původního textu podařilo přeložit již **54 samostatných binárních programů**. Zbytek zatím vzdoruje s houževnatostí, jakou mají jen šestnáct let staré skici.
-
-Při archeologickém průzkumu starých disků na stanici `bazina` jsme objevili zapomenutý rodinný poklad. Program `KUCHARKA.EXE` z let 1998–2021 a ručně psané sešity receptů Heleny Heroutové a Kamily Peškové. Zrekonstruovali jsme je do jazyka *Free Pascal* a vystavili v autentickém textovém rozhraní na adrese `pešek.com/kucharka/`.
-
-Míchat na jednom stole síťové protokoly, kolísání frekvence 50 Hz, překladače C a kynuté buchty se švestkovými povidly se může zdát podivné. Z vlastní zkušenosti ale vím, že uspořádat poznatky do jednoduché, trvanlivé a otevřené struktury má vždy týž smysl. Ať jde o zdrojový kód jádra, nebo o rodinnou kuchařku. Rozdíl je hlavně v tom, že kuchařka se při chybě nezkompiluje, ale připálí.
-
-### 6. Devět kopií doktríny, zamčená Samba a záchrana Btrfs
-
-Druhá polovina týdne přinesla lekci z pokory před vlastní složitostí. Zjistili jsme, že na uzlech `bazina` a `boxC` zůstala v `/etc/hosts` mrtvá adresa staré sítě (`192.168.1.100`), takže příkaz `ssh t520` mířil místo na hlavní notebook do telefonu na stole. Srovnali jsme proto adresní tabulky (`t520` na `.103`, `bazina` na `.104`, `boxC` na `.101`), přidali do skriptu `sync-techne` ověření vzdáleného jména stroje a sjednotili devět rozrůzněných kopií souboru `AGENTS.md` do jediného zdroje pravdy.
-
-Na úložišti `/mnt/kof17` serveru `boxC` jsme zároveň uzavřeli forenzní vyšetřování nočního incidentu ze 4. listopadu, kdy otevřený port 445 a přístup `guest ok = yes` v Sambě umožnil automatizovanému skriptu přepsat hlavičky souborů příponou `.want_to_cry`. Sambu jsme okamžitě uzamkli do režimu pouze pro čtení ověřenému uživateli `kof`, exporty NFS omezili výhradně na ověřené adresy lokální sítě a seznamy zasažených cest uložili na šifrované zálohy USB. Na stanici `bazina` jsme mezitím aktivovali trvalý komprimovaný swap `/dev/zram0` (**7,8 GB** algoritmem `zstd` s prioritou 100) a na `t520` povýšili živý snímek Btrfs (ID 261) na kanonický kořenový podsvazek `@` v zavaděči GRUB.
-
-### 7. Návrat kreslicího stroje Drkota, sluchátka a 7 774 písní
-
-Sobotní odpoledne patřilo mechanice, inkoustu a zvuku. Z archivních adresářů všech tří počítačů jsme do repozitáře ` /src/gomotor` shromáždili veškeré generace vertikálního V-plotteru **Drkota** (`motorizovanaKresba01..05`, `legacy_2023` i firmware pro Arduino Uno s CNC Shieldem V3)[7]. Přesným měřením na papíře jsme zkalibrovali kinematiku na **10 000 kroků = 52,5 mm** (StepsPerMm = 190{,}4762) a rozteč úchytů gondoly na **45,0 mm**.
-
-Záškuby krokových motorů jsme odstranili přímým zápisem do registrů `PORTD` a odpojením časovače `Timer1` během pohybu. Aby servo pera fungovalo bez ohledu na to, do kterého konektoru na desce CNC Shield V3 je zrovna zapojené, vysílá nyní firmware řídicí pulz současně na všech osm kandidátních pinů (`9, 10, 11, 12, 13, 4, 7, A3`). Nouzové zastavení (*E-Stop* / `Ctrl+C`) okamžitě zvedne pero (`P1`) a vynuluje souřadnicový počátek (`Z0`) přímo v bodě zastavení. Plotr jsme fyzicky přepojili na uzel `bazina` (`/dev/ttyUSB0`), vybavili jej lokálním jazykovým subagentem `drkota-qwen` (model `Qwen3-8B` na portu `8080`) a celoflotilovým skillem `tiskni-na-drkote`.
-
-Nakonec jsme na serveru `boxC` odstranili zapomenutý soubor ` /.asoundrc`, který posílal zvuk do neexistující třetí zvukové karty, a probudili sluchátkový výstup `bcm2835 Headphones` z -56 dB na plných 0 dB. Na stanici `bazina` jsme pak spustili hudebního démona `mpd` napojeného na archiv **7 774 skladeb** v `/mnt/data/Music`.
-
-### 8. Razítko APPROVED
-
-Programování, kreslení plotrem ani psaní těchto archů nepovažuji za uzavřenou vědu pro zasvěcené. Je to trpělivý pokus zformulovat myšlenku tak jasně, aby přežila v paměti stroje i na papíře.
-
-Aby do čísla vstupovaly jen texty, které jsme skutečně prošli a ověřili, přidali jsme do webového rozhraní každého článku přepínač `[ APPROVED ]`. Do tisku a hlavního vydání tak procházejí pouze schválené traktáty. Byrokracie dorazila i do samizdatu, aspoň má podobu jednoho tlačítka.
-
-Odložte proto klidně tento přehled a začtěte se přímo do šestnácti textů nového čísla. Disk spí, linka drží, Drkota kreslí a Měsíc je v RAM.
-
-***
-
-### Zdroje a poznámky pod čarou
-- **[1]** Pešek, Kryštof (*Kof*): *Processing Beta — Syntetický obraz, algoritmus a interakce*. Open-source rukopis a archiv skic, Praha, repozitář `https://github.com/K0F/processing_1`.
-- **[2]** Palmer, Sean B. & Pešek, K.: *moonphase — Výpočet synodické lunace a osvětlení měsíčního disku*. Skript `/home/kof/bin/moonphase –json` (2. měsíční cyklus Konzdatu, listopad 2026).
-- **[3]** IEEE Standard 1588-2008: *Precision Clock Synchronization Protocol for Networked Measurement and Control Systems (PTP)*. Konfigurace `ptp4l` / `phc2sys` na rozhraní Intel 82579LM (`/dev/ptp0`, uzel `t520`).
-- **[4]** Systémový žurnál flotily ` /src/dnes/journal.md` a repozitář příkazů `home:repos/now.git`, záznamy z 6.–14. listopadu 2026 (optimalizace `tmpfs` v `/dev/shm`, `sync-techne`, `zram0` a uzavření Samby).
-- **[5]** Telemetrický protokol modemu TP-Link Archer VR400 (Broadcom xDSL CLI): parametry linky VDSL2 profilu 17a, skripty `/home/kof/bin/archer-ctl` a `archer-watchdog.service`.
-- **[6]** Projekt `processing.h` a transpiler `pde2c`: modulární hlavičkové soubory v `/home/kof/src/processing.h/include/`, verifikováno na uzlech `t520` (Arch Linux) a `bazina` (Debian 13).
-- **[7]** Vertikální V-plotter *Drkota* (`gomotor`): repozitář `/home/kof/src/gomotor`, firmware `drkota_firmware.ino` na uzlu `bazina:/dev/ttyUSB0`, ovladač `drkota-qwen` (`Qwen3-8B`) a skill `tiskni-na-drkote`.
+Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru.
+Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na periferii Vinohrad, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky.
+Technika v naší podkrovní dílně neslouží k útěku ze světa ani k budování digitální klece. Je nástrojem suverenity, záchrany paměti a čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a podepsané vlastní krví i křemíkem.
 
 --τέχνη & kof

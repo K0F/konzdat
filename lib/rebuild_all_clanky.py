@@ -21,10 +21,10 @@ CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
 ARTICLE_META = {
     "00_sedmidenni_kronika_flotily_a_metabolismus_casu": {
         "num": "PEREX",
-        "title": "KRONIKA ŽIVÉHO ČASU A METABOLISMU FLOTILY: SEDM DNÍ MEZI KŘEMÍKEM A CHLEBEM",
-        "subtitle": "Zápis o páteční uzávěrce, propojování pěti uzlů, záchraně rodinné paměti v Pascalu, 50Hz tepu sítě, úklidu devíti kopií jedné doktríny, souborech .want_to_cry a návratu kreslicího stroje Drkota na bazině",
+        "title": "KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM",
+        "subtitle": "Zápis o 332. synodické lunaci, boustrofédickém písmu Drkoty, Borgesově palindromatickém Linuxu, nočním boji o záchranu disku kof17 v podpětí, zrodu hlasu Kasandry v Piperu a zkoušce TRL na grafické kartě baziny",
         "ill": "assets/plate_07_fleet_blueprint.png",
-        "caption": "Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí a přímou telemetrií bez korporátního cloudu."
+        "caption": "Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí, zvukovým mostem Axagon a přímou telemetrií bez korporátního cloudu."
     },
     "01_prazdne_znaky_a_steganografie_botu": {
         "num": "I",
@@ -144,6 +144,34 @@ ARTICLE_META = {
         "subtitle": "Co se stane s živým unixovým systémem při skoku o hodinu zpět nebo při plynulém chodu pozpátku: kauzální inverze v make, dekanová vlna 1.00.00 dh36, akustická předtucha v Račím kánonu a bijektivní procesy s nulovou entropií",
         "ill": "assets/art17_jak_bych_to_jeste_jen_nevzpomnel.png",
         "caption": "Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a akustická inverze dozvuku (pre-echo) v bodě zrcadla."
+    },
+    "18_cvakani_v_podpeti_a_zachrana_kof17": {
+        "num": "XVIII",
+        "title": "ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU",
+        "subtitle": "O mechanickém strachu plotnového disku, třech desetinách voltu na tenkém USB kabelu, registru throttled=0x50000 v Raspberry Pi a tiché záchraně 916 gigabajtů paměti",
+        "ill": "assets/plate_07_fleet_blueprint.png",
+        "caption": "Obr. 18: Oscilogram napěťového propadu větve 5V při startovním proudu vřetene disku, detekce komparátoru hwmon1 a nouzové zaparkování magnetické hlavy."
+    },
+    "19_hlas_kasandry_a_diftongy_v_piperu": {
+        "num": "XIX",
+        "title": "ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU",
+        "subtitle": "Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k čemu slouží difonové databáze MBROLA a proč Techné mluví v ženském rodě",
+        "ill": "assets/plate_07_fleet_blueprint.png",
+        "caption": "Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v architektuře Piper ONNX a akustická křivka syntézy Kasandra přes rozhraní PipeWire."
+    },
+    "20_pocitacove_uceni_na_bazine_a_prizrak_navi10": {
+        "num": "XX",
+        "title": "POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10",
+        "subtitle": "O tom, jak jsme chtěli na vlastní grafické kartě trénovat jazykové modely, proč oficiální ROCm mlčí na čipu gfx1010, jak funguje SFTTrainer s desetinou paměti a kde končí hranice komerčního křemíku",
+        "ill": "assets/plate_07_fleet_blueprint.png",
+        "caption": "Obr. 20: Výpočetní graf Transformer Reinforcement Learning (TRL), matice nízkoúrovňové adaptace LoRA a architektura výpočetních jednotek AMD Navi 10 vs RDNA 2."
+    },
+    "21_mcp_bezpecnostni_perimetr_pro_huggingface": {
+        "num": "XXI",
+        "title": "MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE",
+        "subtitle": "Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče",
+        "ill": "assets/plate_07_fleet_blueprint.png",
+        "caption": "Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom."
     }
 }
 

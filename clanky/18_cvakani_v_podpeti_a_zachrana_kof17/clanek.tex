@@ -1,0 +1,155 @@
+\documentclass[a4paper,8pt]{extarticle}
+\usepackage[a4paper,top=11mm,bottom=11mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XVIII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XVIII}}\par\vspace{1pt}
+{\Large \headfont \textbf{ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{O mechanickém strachu plotnového disku, třech desetinách voltu na tenkém USB kabelu, registru throttled=0x50000 v Raspberry Pi a tiché záchraně 916 gigabajtů paměti}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | HARDWARE TELEMETRIE, KERNEL & ARCHIVNÍ INTEGRITA | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[2pt]
+{\scriptsize\foliofont Obr. 18: Oscilogram napěťového propadu větve 5V při startovním proudu vřetene disku, detekce komparátoru hwmon1 a nouzové zaparkování magnetické hlavy.}
+\end{center}\vspace{4pt}
+
+
+Existuje zvuk, který v~unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v~hrdle a~absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a~znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
+
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z~rohu stolu, kde na serveru \_\_CODE\_0\_\_ tiše slouží externí pevný disk \_\_CODE\_1\_\_.
+
+
+\textbf{Zákon padajícího napětí na tenkém drátu}
+
+
+První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a~o~to zrádnější. Server \_\_CODE\_0\_\_ (Raspberry Pi s~architekturou ARM) byl v~rámci laboratorního testování autonomního provozu napájen z~bateriové powerbanky. Dokud byl systém v~klidu a~zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
+
+Ve chvíli, kdy byla z~vedlejšího portu odpojena periferie a~došlo k~nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+
+\[
+
+U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).
+
+\]
+
+Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V~okamžiku, kdy řadič vydá povel k~roztočení motoru vřetene (\emph{spin-up}) nebo k~rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s~přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o~více než půl voltu:
+
+\[
+
+\Delta U~= 2{,}0\text{ A} \times 0{,}25\ \Omega = 0{,}50\text{ V}.
+
+\]
+
+Místo bezpečných 5 V~tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
+
+
+\textbf{Registr 0x50000: Jak jádro volá o~pomoc}
+
+
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \_\_CODE\_0\_\_. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a~nastaví bity v~diagnostickém registru:
+
+\begin{verbatim}
+
+[11:32:04] hwmon hwmon1: Undervoltage detected! (0x00050000)
+
+\end{verbatim}
+
+Hodnota \_\_CODE\_0\_\_ má v~bitové masce Broadcomu přesný význam:
+
+\textbullet\ Bit 16 (\_\_CODE\_0\_\_): \emph{Under-voltage has occurred since last boot} (podpětí v~historii).\\
+
+\textbullet\ Bit 18 (\_\_CODE\_0\_\_): \emph{Currently under-voltage} (podpětí právě trvá).\\
+
+Při tomto poklesu se v~mikroprocesoru diskového řadiče aktivuje nouzová ochrana: hlasová cívka (\emph{voice coil motor}) ztratí dostatečný proud k~překonání aerodynamického vztlaku nad rotující plotnou. Aby se safírově vyleštěná hlavička neprořízla do magnetické vrstvy ve výšce několika nanometrů, aktivuje pružina bleskové zaparkování do rampy mimo disk. Jakmile se napětí nepatrně zvedne, řadič se pokusí plotnu znovu roztočit a~hlavy vysunout — a~celý cyklus se opakuje. To je onen pověstný \emph{death-click}, který ve skutečnosti nebyl smrtí mechaniky, ale zoufalým voláním po čistém proudu.
+
+
+\textbf{Tichý ústup a~čistý žurnál}
+
+
+Nejhorší reakcí v~takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém \_\_CODE\_0\_\_ sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu \_\_CODE\_1\_\_, může dojít k~poškození struktur, které žádný automatický \_\_CODE\_2\_\_ nespraví bez ztráty souborů.
+
+Záchranný protokol byl chladnokrevný a~okamžitý:
+
+\textbf{1.}\ Okamžité zastavení všech zápisových služeb (\_\_CODE\_0\_\_).\\
+
+\textbf{2.}\ Vyprázdnění diskových vyrovnávacích pamětí příkazem \_\_CODE\_0\_\_.\\
+
+\textbf{3.}\ Koordinované vypnutí uzlu \_\_CODE\_0\_\_ (\_\_CODE\_1\_\_).\\
+
+Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z~pochybného měniče na laboratorní stabilizovaný zdroj s~tlustými vodiči o~průřezu 1,5 mm² a~uzel znovu nastartován.
+
+Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
+
+\begin{verbatim}
+
+vcgencmd get_throttled -> throttled=0x0
+
+vcgencmd measure_volts core -> volt=0.9260V
+
+dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -> clean
+
+\end{verbatim}
+
+Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a~rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
+
+Poučení pro celou naši flotilu je neúprosné: v~digitálním světě můžeme psát doktríny o~nezávislosti a~reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+\end{multicols}
+
+\end{document}

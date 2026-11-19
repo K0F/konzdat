@@ -1,0 +1,117 @@
+\documentclass[a4paper,8pt]{extarticle}
+\usepackage[a4paper,top=11mm,bottom=11mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{14pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XXI}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXI}}\par\vspace{1pt}
+{\Large \headfont \textbf{MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | MODEL CONTEXT PROTOCOL, SSE SÍTĚ & KRYPTOGRAFICKÝ PERIMETR | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[2pt]
+{\scriptsize\foliofont Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.}
+\end{center}\vspace{4pt}
+
+
+Když se dnes řekne \emph{Model Context Protocol (MCP)}, většina vývojářů si představí těžké balíky v~Node.js, stovky megabajtů závislostí v~adresáři \_\_CODE\_0\_\_ a~složité frameworky, které bez připojení k~internetu ani nenastartují. Na serveru \_\_CODE\_1\_\_ na adrese \_\_CODE\_2\_\_ jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v~čistém standardním Pythonu bez jediné externí knihovny.
+
+Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k~našemu kontextovému stromu, prohledávat naše zdrojové kódy v~\_\_CODE\_0\_\_, číst archiv Samizdatu a~ověřovat stav flotily, aniž by však kdokoliv mohl v~našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
+
+
+\textbf{Anatomie dvoukanálového MCP protokolu}
+
+
+Specifikace MCP definuje dvě základní vrstvy:
+
+\textbf{1.}\ \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \_\_CODE\_0\_\_. Server mu okamžitě pošle hlavičku \_\_CODE\_1\_\_ a~první zprávu s~typem \_\_CODE\_2\_\_, v~níž předá unikátní URL pro odesílání odpovědí s~vygenerovaným identifikátorem relace:\\
+
+   ```text
+
+   event: endpoint
+
+   data: https://xn--peek-h6a.com/mcp/messages?session\_id=b2c095b137144dcc802ce5846e99a537
+
+   ```
+
+\textbf{2.}\ \textbf{Řídicí kanál JSON-RPC 2.0:} Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a~výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost \_\_CODE\_0\_\_.\\
+
+Díky tomu funguje komunikace asynchronně, spolehlivě a~prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.
+
+
+\textbf{Pětivrstvý bezpečnostní perimetr}
+
+
+Největším rizikem při propojování jazykových modelů s~živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (\emph{data exfiltration}) a~přechod adresářového stromu (\emph{path traversal}). Náš server proto implementuje pět nezávislých obranných valů:
+
+\textbf{1.}\ \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v~shellu. Nabízí pouze analytické nástroje \_\_CODE\_0\_\_, \_\_CODE\_1\_\_, \_\_CODE\_2\_\_, \_\_CODE\_3\_\_, \_\_CODE\_4\_\_ a~\_\_CODE\_5\_\_.\\
+
+\textbf{2.}\ \textbf{Kanonické ukotvení kořenů:} Žádný dotaz nesmí opustit trojici povolených adresářů (\_\_CODE\_0\_\_, \_\_CODE\_1\_\_, \_\_CODE\_2\_\_). Jakákoliv cesta je nejprve kanonizována voláním \_\_CODE\_3\_\_, které okamžitě zneškodní triky s~relativními tečkami (\_\_CODE\_4\_\_).\\
+
+\textbf{3.}\ \textbf{Regulární denylist:} I~uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce \_\_CODE\_0\_\_, \_\_CODE\_1\_\_, \_\_CODE\_2\_\_, \_\_CODE\_3\_\_, \_\_CODE\_4\_\_, \_\_CODE\_5\_\_, \_\_CODE\_6\_\_ nebo \_\_CODE\_7\_\_ (obsahující API klíče Syncthingu).\\
+
+\textbf{4.}\ \textbf{Pojistka proti zaplnění paměti:} Maximální velikost čteného souboru je omezena na 128 kilobajtů a~velikost těla POST požadavku na 1 megabajt.\\
+
+\textbf{5.}\ \textbf{Reverzní proxy s~vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s~certifikátem Let's Encrypt a~předává provoz na lokální port 8085 s~vypnutou vyrovnávací pamětí (\_\_CODE\_0\_\_), aby nedocházelo ke zpožďování proudových zpráv.\\
+
+Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a~dostane přesnou, verifikovanou odpověď přímo z~našeho křemíku. A~naše soukromé klíče přitom dál klidně spí za trojitou zdí.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+\end{multicols}
+
+\end{document}
