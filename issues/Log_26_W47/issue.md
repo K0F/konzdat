@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W47 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌓 První čtvrť (First Quarter) | Phas ║
+║  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌔 Dorůstající Měsíc (Waxing Gibbous) ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
