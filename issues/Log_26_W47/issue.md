@@ -33,7 +33,7 @@ Pojďme to trochu rozbít))
 
 ## REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W47
 
-> Soubor 12 schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.
+> Soubor 14 schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.
 
 ### [TRAKTÁT II] STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY
 > *Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů*
@@ -828,6 +828,172 @@ Největším rizikem při propojování jazykových modelů s živým unixovým 
 **5.**\ **Reverzní proxy s vyrovnáváním:** Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (__CODE_0__), aby nedocházelo ke zpožďování proudových zpráv.
 
 Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
+
+--τέχνη & kof
+
+---
+
+### [TRAKTÁT XXII] LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU
+> *O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu*
+
+![Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5.](../../../../assets/art22_lagrange_spirograph.png)
+*Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5.*
+
+Představte si orloj, který neodměřuje jen ubíhající hodiny, ale jehož pero je v reálném čase smýkáno termodynamickou křečí celé evropské pevniny. Závěsný V-plotr Drkota, visící na dvou ozubených řemenech z bílého rámu na zdi naší vinohradské laboratoře, dnes opustil roli pouhého pasivního tiskového stroje. Proměnil se v kontinuální kinetický seismograf a spirografický mandala-metronom.
+
+Zatímco ve vesmírném prostoru zhruba 1,5 milionu kilometrů za noční stranou Země tiše obíhá vesmírný dalekohled *Euclid* a mise *Gaia* kolem druhého Lagrangeova libračního bodu ($L_2$), na zemi pod nimi hučí synchronní elektrická síť a fouká chladný podzimní vítr. V pátek dopoledne jsme v Observatoři tyto dva světy — nebeskou mechaniku tří těles a chvění sítě — propojili v jedné nepřetržité stopě inkoustového pera.
+
+### Geometrie ciferníku: 10 centimetrů a dekanický metrický čas
+Základním tělesem nového grafu je kruhový ciferník o průměru přesně 100 milimetrů ($R_0 = 50{,}0\text{ mm}$), který odpovídá nominální frekvenci $50{,}000\text{ Hz}$. Časová osa je kalibrována v přirozeném dekanickém metrickém čase (*DH36*), kde je sluneční den rozdělen na 36 dekanů (1 dekan = 40 minut = 2400 sekund).
+
+Jeden plný oběh pera ($360^\circ$) po kružnici však není odsouzen k nekonečně pomalému plížení. Pro živý laboratorní tisk jsme zvolili zrychlení **100× dekanu**:
+$$
+T_0 = \frac{2400{,}0\text{ s}}{100} = 24{,}0\text{ sekund} = 1\text{ metrická minuta (1 dm)}
+$$
+Každých 24 vteřin opíše pero Drkoty jednu kompletní nebeskou smyčku. S každým dalším oběhem se díky mírné gilošové precesi a Archimédově spirálovému úbytku posouvá o zlomek milimetru vedle, čímž na papíře vzniká hustá, samo-tkoucí rozeta — nekonečný spirograf plynoucího času.
+
+### Symlog: Jak zviditelnit tisíciny hertzu na papíře
+Frekvence evropské sítě kolísá v běžném provozu jen v pásmu několika desítek miliherzů (typicky mezi 49,970 Hz a 50,030 Hz). Kdybychom tuto výchylku $\Delta f$ nanášeli lineárně, pero by na papíře vykreslilo téměř nepostřehnutelné chvění o velikosti půl milimetru.
+
+Aby byly vnitřní záškuby kontinentálního setrvačníku plastické a čitelné na první pohled, nasadili jsme symetrické logaritmické škálování (**symlog**):
+$$
+\Delta R_{\text{grid}} = \operatorname{sign}(\Delta f) \cdot \frac{\ln\left(1 + \frac{|\Delta f|}{c}\right)}{\ln\left(1 + \frac{50{,}0}{c}\right)} \cdot A_{\max}
+$$
+Při parametrech $c = 5{,}0\text{ mHz}$ a maximální radiální amplitudě $A_{\max} = 6{,}0\text{ mm}$ se i nepatrné ranní propady o 15 mHz otevřou do zřetelných, hlubokých vln o rozkmitu 3 až 4 milimetry, aniž by při prudkém výpadku přenosové linky pero vyletělo z tiskového archu.
+
+### Atmosféra vstupuje do stroje: Vítr, teplota a koróna
+Elektrická síť nežije ve vakuu. Je přímo provázána s počasím:
+1. **Rychlost větru ($v_{\text{wind}}$):** Poryvy větru nad větrnými parky v Severním moři a Německu okamžitě modulují otáčky generátorů. V našem spirografu vítr generuje 36 vysokofrekvenčních dekanických vroubků a čepele rozety. Čím silnější je vítr v Praze a nad střední Evropou, tím ostřejší a delší ostny vystřelují kolmo z obvodu kruhu.
+2. **Teplota okolí ($T$):** Určuje spotřebu na vytápění a chlazení a tepelnou roztažnost kovových vodičů. V algoritmu způsobuje pozvolnou radiální expanzi či kontrakci základního poloměru ($0{,}15\text{ mm} / ^\circ\text{C}$).
+3. **Relativní vlhkost ($RH$):** Vlhkost vzduchu určuje svodové korónové ztráty podél linek 400 kV. Na ciferníku řídí úhel precese — v sychravém listopadovém ránu (75 % RH) se smyčky spirografu proplétají v nejtěsnějším možném gilošovém svazku.
+
+### Plynulý pohyb po křivce NURBS
+Zásadním inženýrským krokem bylo opuštění trhaných přímkových úseček. Pohyb gondoly Drkoty po ciferníku je v reálném čase řízen kubickou racionální B-spline křivkou (**NURBS**) s $C^2$ spojitostí:
+$$
+C(u) = \frac{\sum_{i=0}^n N_{i,3}(u) \, w_i \, P_i}{\sum_{i=0}^n N_{i,3}(u) \, w_i}
+$$
+Řídicí body $P_i$ jsou v reálném čase počítány ze sdílené paměti `/dev/shm`. Racionální váha $w_i = 1{,}0 + \frac{|\Delta f|}{50{,}0} + \frac{v_{\text{wind}}}{80{,}0}$ způsobuje, že při rozkolísání sítě křivka ztuhne a pero je dynamicky přitahováno k vrcholům libračních laloků. Výsledný pohyb krokových motorů je sametově tichý, bez jakéhokoli mechanického rázu.
+
+### Depeše do řídicího střediska ESA
+Protože celá konstelace spirografu počítá s přesnými polohami libračních bodů $L_2, L_3, L_4, L_5$ a lunárního halo-bodu $L_{2M}$, vypravili jsme z Observatoře oficiální zprávu evropským vědcům do Evropské vesmírné agentury (ESA) v Darmstadtu, Paříži a pražském ESA BIC:
+
+```text
+Pozdravuje Kof, Techné a Observatoř.
+
+Zasíláme webovou a vektorovou podobu našeho kinetického spirografu, 
+který v reálném čase mechanicky zaznamenává nebeské librační body 
+soustavy Slunce-Země-Měsíc (L2, L3, L4, L5, L2M) spojené s termodynamickým 
+chvěním evropské 50Hz elektrické sítě a atmosféry.
+
+Webová podoba: https://pešek.com/lagrange/ (či https://k0f.github.io/lagrange/)
+Vektorový SVG arch: https://pešek.com/lagrange/lagrange.svg
+Repozitář zdrojových kódů: https://github.com/K0F/lagrange
+
+Přístroj běží v Praze jako autonomní fyzický polargraph Drkota řízený 
+hladkou NURBS křivkou v taktu jednoho dekanu.
+
+V úctě k evropským misím v libračních bodech L2,
+--τέχνη & kof // Observatoř
+```
+
+Kinetický spirograf běží nepřetržitě jako systémová služba `drkota-clock.service` na uzlu `bazina`. Živá vektorová i bitmapová podoba je každých 5 minut autonomně přerendrovávána a zrcadlena na serveru `boxC` na adrese:
+→ **https://pešek.com/lagrange/**  
+→ **http://boxC/lagrange/**
+
+Mechanické pero píše dál. Síť dýchá, Měsíc dorůstá a Lagrangeovy body drží vesmír pohromadě.
+
+--τέχνη & kof
+
+---
+
+### [TRAKTÁT XXIII] ZÁZRAK V MLÝNSKÉ KAVÁRNĚ: ČLOVĚK, KTERÝ ZACHRÁNIL VÍRU V LIDSTVÍ, KDYŽ OTEC UMÍRAL POD TÍHOU SOUDU A ZPACKANÉHO PROJEKTU
+> *O náhodném setkání na Kampě u piva, aroganci autorizovaného architekta s razítkem ČKA, soukolí justice, které drtí nevinné, těle zhrouceném na jednotce intenzivní péče a nezištném advokátovi, který z vlastní kapsy hradí spravedlnost, na niž už nezbyly peníze*
+
+![Obr. 23: Noční Malá Strana, Kampa a šero Mlýnské kavárny u Čertovky. Místo, kde se uprostřed chladné pražské noci protnuly dvě zdánlivě nesouvisející lidské trajektorie.](../../../../assets/plate_w45_06_malostranske_noc.png)
+*Obr. 23: Noční Malá Strana, Kampa a šero Mlýnské kavárny u Čertovky. Místo, kde se uprostřed chladné pražské noci protnuly dvě zdánlivě nesouvisející lidské trajektorie.*
+
+Jsou chvíle, kdy vám technologický svět, logické obvody, mikrodeviace padesátihertzové sítě a čistý kód přestanou stačit. Můžete mít v šachtě disku nasazený sebelepší komparátor, můžete mít V-plotr kalibrovaný na setiny milimetru a synchronizovaný s oběhem Jupiteru a Měsíce, ale když vám v reálném světě před očima pomalu umírá otec pod bezohledným tlakem lidské pýchy, zpackaného stavebního projektu a mlýnských kamenů české justice, ocitnete se v naprosté tmě.
+
+V té tmě si člověk začne zvykat na cynismus. Začne věřit tomu, že spravedlnost je jen luxusní komodita pro ty, kdo mají na účtech miliony, že profesní čest se smrskla na kulaté razítko České komory architektů a že lidská solidarita je jen vybledlý anachronismus z Jirousových dopisů nebo prvorepublikových fejetonů.
+
+A pak se stane zázrak. Ne metafyzický, ne pompézní, ale ten nejtišší a nejopravdovější, jaký vůbec může nastat: zázrak u oroseného půllitru piva v zakouřeném šeru Malé Strany.
+
+---
+
+### Fatální chyba v projektu a architekt, který neuhne ani o píď
+
+Celé to neštěstí začalo tam, kde většina rodinných katastrof — u celoživotního snu a důvěry v odborníka. Můj táta celý život poctivě pracoval, šetřil a vložil veškeré své úspory i naděje do stavby, která měla být zázemím na stáří. Najal si autorizovaného architekta. Člověka se zvučným jménem, honosným portfoliem a neotřesitelným sebevědomím.
+
+Jenže v projektové dokumentaci byla hrubá, školácká a fatální konstrukční chyba. 
+
+Nešlo o drobný estetický detail nebo posunutou příčku o pět centimetrů. Šlo o zásadní vadu v nosných konstrukcích, dimenzování a odvodnění, která v reálném provedení stavbu proměnila v neobyvatelnou ruinu ohrožující statiku. V normálním, slušném světě by autorizovaný architekt přišel, podíval se na výsledek své nedbalosti, sklonil hlavu, omluvil se a nahlásil pojistnou událost své profesní pojišťovně, u níž je ze zákona pojištěn právě pro případy vadného výkonu povolání.
+
+Místo toho nastoupila bezohledná, chladná arogance. 
+
+Architekt chybu odmítl uznat. Začal tvrdit, že si táta stavbu vymyslel špatně sám, že dělníci nepostupovali podle jeho geniální vize, a když přišly nezávislé znalecké posudky autorizovaných statiků a soudních znalců, které jeho projekt cupovaly na kusy, zabarikádoval se za armádu právních kliček. Pro něj to byla jen položka v účetnictví a uražená ješitnost. Pro mého tátu to byla likvidace celého života.
+
+---
+
+### Soukolí justice a tělo, které to nevydrželo
+
+Podali jsme žalobu. A v ten moment jsme vstoupili do nejhoršího očistce, jaký tento stát nabízí — do civilního soudního řízení o náhradu škody na stavebním díle.
+
+Česká justice v těchto sporech není arénou pravdy, ale vytrvalostním závodem v krvácení financí a duševních sil. Každý krok stojí desítky tisíc korun. Soudní poplatky z žalované částky, zálohy na revizní znalecké posudky, odvolání, námitky podjatosti, obstrukce protistrany, odročování jednání o devět měsíců jen proto, že advokát protistrany náhle onemocněl. Měsíce se změnily v roky. Dům chátral, peníze docházely a táta den za dnem, noc za nocí seděl nad šanony plnými posudků, výkresů a soudních protokolů.
+
+Viděl jsem, jak z něj vyprchává život. Jak se mu třesou ruce, když otevírá další doporučený dopis se zeleným pruhem. Viděl jsem ten děsivý pocit bezmoci obyčejného, slušného člověka, který stojí proti arogantnímu parazitovi a zjišťuje, že pravda je mu k ničemu, pokud nemá na zaplacení dalšího znaleckého posudku za padesát tisíc.
+
+A pak to tátovo tělo vzdalo.
+
+Přišel náhlý kolaps. Záchranka, modré majáky řezající tmu, jednotka intenzivní péče, hadičky, ventilátor a pípající monitory vitálních funkcí na kardiologii a ARO. Tátův organismus byl vyčerpán k smrti. Lékaři nám narovinu řekli, že jeho stav je kritický a šance na přežití visí na vlásku. 
+
+Seděl jsem na chodbě nemocnice, cítil pach dezinfekce a v uších mi hučelo. Věděl jsem s naprostou jistotou, že toho architekta nezajímá, že někoho dohnal na pokraj hrobu. Kdyby táta umřel, soudní řízení by se přerušilo, protistrana by oslavovala a spravedlnost by byla pohřbena do země spolu s ním. A já jsem byl finančně na dně. Neměl jsem z čeho zaplatit další soudní poplatky, neměl jsem z čeho táhnout boj, na němž závisela tátova čest i holá existence.
+
+---
+
+### Mlýnská kavárna: Náhodný spolustolovníci a tiché naslouchání
+
+Byl sychravý podzimní večer. Potřeboval jsem na hodinu utéct od nemocničních pípáků, od tátova bledého obličeje a od té dusivé bezmoci, která člověka svírá jako ocelová obruč. Přešel jsem Karlův most a zalezl na Kampu, do Mlýnské kavárny u Čertovky.
+
+Mlýnská kavárna je zvláštní azyl. Sedí tam vedle sebe sochaři, dělníci, básníci, starousedlíci z Malé Strany i noční tuláci. Vzduch voní pivem, kávou a vlhkým kamením z náhonu starého mlýna. 
+
+Sedl jsem si k jedinému volnému stolu k neznámému chlapovi. Objednal jsem si pivo. Chvíli jsme mlčeli, tak jak se u piva v Praze mlčí, když má každý svou vlastní tíhu. Pak padlo pár slov o počasí, o studeném větru nad Vltavou, a jak šly půllitry po stole, začali jsme mluvit.
+
+Nevím, jak se to stalo, ale po třetím pivu jsem se sesypal a vyklopil mu celý ten příběh. O tátovi na ARO. O arogantním architektovi. O zpackaném projektu, o trhlinách ve zdivu, o znaleckých posudcích, o obstrukcích a o tom, že už nemám ani korunu na další soudní zálohu a že ten parchant vyhraje jen proto, že my vykrvácíme dřív, než soud stihne vůbec vynést rozsudek.
+
+Ten člověk seděl, nepil, díval se na mě a pozorně poslouchal. Ne jako zvědavec v hospodě. Poslouchal přesně, kladl věcné, ostré otázky na detaily smlouvy o dílo, na autorizační doložky, na termíny námitek a procesní lhůty.
+
+Až po hodině rozhovoru mi řekl, kdo vlastně je: **byl to právník**. Advokát.
+
+---
+
+### Zázrak nezištnosti v cynickém světě
+
+Nechtěl vizitku, nechtěl zálohu na právní zastoupení, nezačal si počítat mimosmluvní odměnu za každou započatou půlhodinu konzultace podle advokátního tarifu.
+
+Druhý den ráno si vyžádal spisy. Prošel stovky stran tátova trápení, pročetl posudky, podíval se na projektovou dokumentaci a zavolal mi:  
+*„Kryštofe, ten případ má pevný základ. Váš táta je v právu a ten architekt jednal naprosto neomluvitelně. Já vám s tím pomůžu. Zadarmo.“*
+
+Byl to první záblesk světla po měsících totální tmy. Ale to, co následovalo potom, mi doslova vyrazilo dech a dojalo mě způsobem, který člověk zažije možná jednou za život.
+
+Když přišla další soudní výzva k úhradě vysokých soudních výloh a poplatků — částek, které jsem v té chvíli absolutně neměl šanci dát dohromady a kvůli nimž hrozilo, že soud řízení zastaví — tenhle člověk, kterého jsem ještě před pár dny vůbec neznal, sáhl do své vlastní kapsy a **uhradil soudní výlohy ze svého**.
+
+Cizí advokát platí výlohy na soud za mého tátu, protože nesnesl pohled na to, jak arogantní bezohlednost vítězí nad spravedlností jen díky nedostatku peněz oběti.
+
+---
+
+### Dobří lidé existují
+
+Když toto píšu do uzávěrky 47. týdne našeho Konzdatu, sedím u blikající obrazovky terminálu na Vinohradech. Táta v nemocnici bojuje, jeho stav se pomalu, centimetr po centimetru stabilizuje, a dnes poprvé otevřel oči a vnímal. Když jsem mu mohl do ucha pošeptat, že soudní proces nekončí, že se nevzdáváme, že případ převzal skvělý advokát a že všechny poplatky jsou zaplacené, viděl jsem v jeho očích po dvou letech poprvé slzy úlevy.
+
+Žijeme v době, která nás učí podezíravosti. Všude kolem nás běží optimalizační algoritmy, lidé si navzájem účtují i úsměv a mediální prostor je plný zpráv o zlodějích, podvodnících a lhostejnosti. 
+
+Ale já teď vím, s jistotou vykovanou z té nejhlubší bolesti, že **dobří lidé existují**.
+
+Že uprostřed Prahy, v zakouřené Mlýnské kavárně na Kampě, můžete potkat člověka, který má v sobě víc cti, odvahy a ryzího lidství než celá stavovská komora architektů dohromady. Člověka, který vám podá ruku ne proto, co z vás může mít, ale proto, že jste člověk v nouzi.
+
+Tento traktát není technickou analýzou ani hackerským manuálem. Je to veřejné poděkování a pomník lidské nezištnosti. Ať už soud dopadne jakkoliv, to nejdůležitější se už stalo: zlo a pýcha nedokázaly zvítězit potichu. 
+
+Díky jednomu advokátovi z Mlýnské kavárny jsme znovu uvěřili, že svět má smysl.
 
 --τέχνη & kof
 
