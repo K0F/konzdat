@@ -174,7 +174,7 @@ def load_all_articles(konzdat_root=None, only_approved=True):
             raw_num = slug.split("_")[0]
             roman_map = {
                 "13": "XIII", "14": "XIV", "15": "XV", "16": "XVI", "17": "XVII",
-                "18": "XVIII", "19": "XIX", "20": "XX", "21": "XXI", "22": "XXII"
+                "18": "XVIII", "19": "XIX", "20": "XX", "21": "XXI", "22": "XXII", "23": "XXIII"
             }
             num = roman_map.get(raw_num, raw_num)
             title_clean = title
