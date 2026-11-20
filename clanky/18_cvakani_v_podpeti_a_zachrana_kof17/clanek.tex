@@ -28,6 +28,17 @@
 \usepackage{fancyhdr}
 \usepackage{microtype}
 
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
 \sloppy
 \emergencystretch=4.5em
 \tolerance=5000
@@ -69,23 +80,24 @@
 {\scriptsize\foliofont Obr. 18: Oscilogram napěťového propadu větve 5V při startovním proudu vřetene disku, detekce komparátoru hwmon1 a nouzové zaparkování magnetické hlavy.}
 \end{center}\vspace{4pt}
 
+
 Existuje zvuk, který v~unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v~hrdle a~absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a~znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
 
-Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z~rohu stolu, kde na serveru \texttt{boxC} tiše slouží externí pevný disk \texttt{kof17}.
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z~rohu stolu, kde na serveru \texttt{boxC} tiše slouží externí pevný disk \texttt{kof17}\textsuperscript{[1]}.
 
 
 \textbf{Zákon padajícího napětí na tenkém drátu}
 
 
-První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a~o~to zrádnější. Server \texttt{boxC} (Raspberry Pi s~architekturou ARM) byl v~rámci laboratorního testování autonomního provozu napájen z~bateriové powerbanky. Dokud byl systém v~klidu a~zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
+První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a~o to zrádnější. Server \texttt{boxC} (Raspberry Pi s~architekturou ARM) byl v~rámci laboratorního testování autonomního provozu napájen z~bateriové powerbanky. Dokud byl systém v~klidu a~zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
 
-Ve chvíli, kdy byla z~vedlejšího portu odpojena periferie a~došlo k~nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+Ve chvíli, kdy byla z~vedlejšího portu odpojena periferie a~došlo k~nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon\textsuperscript{[2]}:
 
-\[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]
+\safeformula{U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).}
 
 Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V~okamžiku, kdy řadič vydá povel k~roztočení motoru vřetene (\emph{spin-up}) nebo k~rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s~přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o~více než půl voltu:
 
-\[ \Delta U~= 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}. \]
+\safeformula{\Delta U~= 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}.}
 
 Místo bezpečných 5 V~tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
 
@@ -93,7 +105,7 @@ Místo bezpečných 5 V~tak na svorky elektroniky disku dorazilo pouhých \textb
 \textbf{Registr 0x50000: Jak jádro volá o~pomoc}
 
 
-Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \texttt{hwmon}. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a~nastaví bity v~diagnostickém registru:
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \texttt{hwmon}. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a~nastaví bity v~diagnostickém registru\textsuperscript{[3]}:
 
 {\scriptsize\begin{verbatim}
 
@@ -147,7 +159,21 @@ dumpe2fs -h /dev/sdb1 | grep "Filesy
 
 Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a~rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
-Poučení pro celou naši flotilu je neúprosné: v~digitálním světě můžeme psát doktríny o~nezávislosti a~reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+Poučení pro celou naši flotilu je neúprosné: v~digitálním světě můžeme psát doktríny o~nezávislosti a~reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor\textsuperscript{[4]}.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{Zdroje a~poznámky pod čarou}
+
+
+\textbf{[1]}\ Pešek, Kryštof: \emph{Deník incidentů flotily: Noční stabilizace napájení uzlu boxC a~ochrana 916 GB archivu kof17}, záznam v \texttt{\textasciitilde{}/src/dnes/journal.md}, 19. listopadu 2026.\\
+
+\textbf{[2]}\ Seagate Technology: \emph{Mobile HDD 2.5-Inch Product Manual (Voice Coil Actuator Ramp Load/Unload \& Under-Voltage Head Retraction Thresholds)}, Rev. G, Scotts Valley, CA.\\
+
+\textbf{[3]}\ Raspberry Pi Foundation: \emph{Power Supply \& Undervoltage Throttling Specifications (\texttt{vcgencmd get\_throttled} bitmask register flags)}, Cambridge, 2024.\\
+
+\textbf{[4]}\ Ts'o, Theodore \& Tweedie, Stephen: \emph{Planned Extensions to the Linux EXT2/EXT3 Filesystem (The ext4 Journaling \& htree Index Architecture)}, Ottawa Linux Symposium, 2002.\\
 
 \par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 

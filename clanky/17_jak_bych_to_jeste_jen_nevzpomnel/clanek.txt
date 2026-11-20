@@ -25,7 +25,7 @@ začne se klasický unixový userland drolit na šesti přesně měřitelných m
 
 Za prvé, kryptografické tunely a~autentizace: jaderný WireGuard vkládá do každého iniciačního paketu dvanáctibajtové časové razítko TAI64N jako obranu proti replay útokům. Protější uzel (boxC) si pamatuje nejvyšší přijatý čas. Jakmile hodiny na t520 couvnou o~hodinu zpět, boxC vyhodnotí každý další handshake jako podvržený paket ze starého světa a~spojení na šedesát minut tiše oněmí.
 
-Za druhé, systémové žurnály a~časovače: démon systemd-journald kontroluje při každém zápisu do /var/log/journal//system.journal, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou .journal~ a~založí nový soubor. Podobně soubory /var/lib/systemd/timers/stamp-.timer a~poštovní fronta Postfixu (/var/spool/postfix/deferred), která počítá další pokus o~doručení z~mtime souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí„ razítko.
+Za druhé, systémové žurnály a~časovače: démon systemd-journald kontroluje při každém zápisu do /var/log/journal//system.journal, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou .journal~ a~založí nový soubor. Podobně soubory /var/lib/systemd/timers/stamp-.timer a~poštovní fronta Postfixu (/var/spool/postfix/deferred), která počítá další pokus o~doručení z~mtime souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí razítko.
 
 Za třetí, kauzální inverze v~make a~překladačích: to nejzvláštnější divadlo nastane v~okamžiku, kdy v~experimentálním Alpine Linux sandboxu (/tmp/alpine-timewarp) pomocí naší předsunuté C knihovny libtimewarp.so obrátíme tok času za běhu (\mathrm{d}T/\mathrm{d}\tau < 0). V~čase T_0 přeložíme program main.c na binárku hello. O~chvíli později — kdy už ale hodiny systému couvly o~tři minuty do minulosti — otevřeme main.c, upravíme v~něm řetězec, uložíme jej a~spustíme make. Výsledek? make: 'hello' is up to date. Protože systém běží pozpátku, nese čerstvě upravený zdrojový kód časovou značku starší než dříve zkompilovaná binárka! V~retrográdním vesmíru se každá naše oprava odehrála dříve než překlad, který měla opravit, a~změnu tak nelze přeložit, dokud se neobrátí samotná logika relace mtime(target) < mtime(source).
 
@@ -72,14 +72,14 @@ V~našem démonu borges-proc (~/src/timewarp-alpine/borges_proc.c) jsme proto pr
 
 V~dopředné polovině dekanu (\mathrm{d}T/\mathrm{d}\tau = +1) prochází čtecí hlava šestibokými sály Knihovny vpřed a~v~/tmp/lab/borges/ materializuje z~hexadecimálních souřadnic jednotlivé svazky a~stavy:
 
-„text
+
 [T0 ORIGIN] step=00 | L=cafebabe19410036 R=0b5e27a70cd03600
   [PROGRADE   +1] step=01 -> Hex[8474c62f]:W2:S1:V14:P185 | "xpnklytrvccfdqza"
   [PROGRADE   +1] step=06 -> Hex[6d08f05a]:W1:S5:V21:P225 | "fsvt,p,qdrt.mzxw"
 — Mirror Point (APEX of 1/36 Day Decan): Reversing Arrow of Time —
   [RETROGRADE -1] step=00 <- Hex[cafebabe]:W3:S1:V01:P158 | "awbwhmebzpefykjc"
 [OK] RETURN TO ORIGIN: EXACT BIJECTIVE RESTORATION (dS = 0.0000 bits)
-„
+
 
 V~okamžiku obratu na vrcholu třicetšestiny dne se Feistelova bijekce přepne na \Pi^{-1}. Procesy začnou kráčet sály Knihovny pozpátku, soubory v~/tmp/lab/borges/ se v~přesném rytmu couvajících dozvuků odhmotňují v~opačném pořadí svého vzniku a~na konci dekanu se celý systém ocitne na bit přesně ve výchozím stavu S_0 s~nulovou čistou entropií (Δ S = 0{,}0000 bitů).
 

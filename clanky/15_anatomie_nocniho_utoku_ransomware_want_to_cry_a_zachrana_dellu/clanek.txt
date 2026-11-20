@@ -14,11 +14,11 @@ Příčina celé události byla prostá a~zapisujeme ji sem bez příkras jako i
 
 Veřejný adresní prostor internetu přitom nemá jedinou vteřinu klidu; nepřetržitě jej křižují automatické skenery a~botnetoví červi. Netrvalo dlouho a~jeden z~nich v~noci narazil na otevřený port 445/TCP (Microsoft-DS), na němž v~jádře systému Windows naslouchal ovladač srv.sys se zapnutým zastaralým protokolem sdílení souborů SMBv1[1]. Pomocí známého přetečení vyrovnávací paměti v~obsluze transakčních rámců SMB_COM_TRANSACTION2 (zranitelnost MS17-010 / EternalBlue, CVE-2017-0144)[1] pronikl do stroje bez jediné interakce uživatele šifrovací červ z~rodiny WannaCry / Want To Cry:
 
-„text
+
 [INTERNETOVÝ SKENER] ──(SYN 445/TCP)──> [SMĚROVAČ: Aktivní DMZ]
                                                  │
      [Šifrovací vlákno: Prvních 4096 B] <── [srv.sys: SMBv1 MS17-010]
-„
+
 
 Ráno nás na monitoru přivítalo červené okno s~odpočtem času, výzvou k~zaplacení výkupného v~bitcoinech a~tisíce souborů na systémovém disku získaly příponu zašifrovaných dat.
 
@@ -46,10 +46,10 @@ Jakmile jsme tento mechanismus prokoukli, změnila se zdánlivá katastrofa v~tr
 - Přežití externích archivů: Ukázalo se, že velká část historických rodinných archivů, skic z~let 2006–2017 a~instalačních sad na externích discích přežila útok buď zcela nedotčená, nebo s~neporušeným datovým tělem.
 - Chirurgická náhrada 4KB hlaviček a photorec: U~souborů se známou pevnou strukturou (např. nekomprimované zvukové záznamy WAV/PCM se vzorkovací frekvencí 44{,}1 kHz nebo sekvenční snímky) stačilo pomocí unixového nástroje dd odříznout zničených prvních 4 096 bajtů a~dosadit na jejich místo čistou standardní hlavičku:
 
-„text
+
 dd if=zdrava_hlavicka.bin of=obnoveny.wav bs=4096 count=1
 dd if=zasazeny_soubor.wncry of=obnoveny.wav bs=4096 skip=1 seek=1
-„
+
 
 Soubory s~vnitřními bloky jsme pak vyzdvihli přímo ze surových sektorů disku pomocí svobodného forenzního nástroje PhotoRec / TestDisk[4].
 

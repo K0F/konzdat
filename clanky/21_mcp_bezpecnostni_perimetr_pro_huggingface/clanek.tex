@@ -28,6 +28,17 @@
 \usepackage{fancyhdr}
 \usepackage{microtype}
 
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
 \sloppy
 \emergencystretch=4.5em
 \tolerance=5000
@@ -69,9 +80,10 @@
 {\scriptsize\foliofont Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.}
 \end{center}\vspace{4pt}
 
-Když se dnes řekne \emph{Model Context Protocol (MCP)}, většina vývojářů si představí těžké balíky v~Node.js, stovky megabajtů závislostí v~adresáři \texttt{node\_modules} a~složité frameworky, které bez připojení k~internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https://pešek.com/mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v~čistém standardním Pythonu bez jediné externí knihovny.
 
-Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k~našemu kontextovému stromu, prohledávat naše zdrojové kódy v~\texttt{\textasciitilde{}/src}, číst archiv Samizdatu a~ověřovat stav flotily, aniž by však kdokoliv mohl v~našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
+Když se dnes řekne \emph{Model Context Protocol (MCP)}\textsuperscript{[1]}, většina vývojářů si představí těžké balíky v~Node.js, stovky megabajtů závislostí v~adresáři \texttt{node\_modules} a~složité frameworky, které bez připojení k~internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https://pešek.com/mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v~čistém standardním Pythonu bez jediné externí knihovny.
+
+Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k~našemu kontextovému stromu, prohledávat naše zdrojové kódy v \texttt{\textasciitilde{}/src}, číst archiv Samizdatu a~ověřovat stav flotily, aniž by však kdokoliv mohl v~našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
 
 
 \textbf{Anatomie dvoukanálového MCP protokolu}
@@ -79,7 +91,7 @@ Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Fa
 
 Specifikace MCP definuje dvě základní vrstvy:
 
-\textbullet\ \textbf{1.} \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \texttt{/mcp/sse}. Server mu okamžitě pošle hlavičku \texttt{text/event-stream} a~první zprávu s~typem \texttt{endpoint}, v~níž předá unikátní URL pro odesílání odpovědí s~vygenerovaným identifikátorem relace:\textbackslash{}\\
+\textbullet\ \textbf{1.} \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \texttt{/mcp/sse}\textsuperscript{[2]}. Server mu okamžitě pošle hlavičku \texttt{text/event-stream} a~první zprávu s~typem \texttt{endpoint}, v~níž předá unikátní URL pro odesílání odpovědí s~vygenerovaným identifikátorem relace:\textbackslash{}\\
 
 {\scriptsize\begin{verbatim}
 
@@ -101,9 +113,9 @@ Díky tomu funguje komunikace asynchronně, spolehlivě a~prochází běžnými 
 \textbf{Pětivrstvý bezpečnostní perimetr}
 
 
-Největším rizikem při propojování jazykových modelů s~živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (\emph{data exfiltration}) a~přechod adresářového stromu (\emph{path traversal}). Náš server proto implementuje pět nezávislých obranných valů:
+Největším rizikem při propojování jazykových modelů s~živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (\emph{data exfiltration}) a~přechod adresářového stromu (\emph{path traversal}). Náš server proto implementuje pět nezávislých obranných valů\textsuperscript{[3]}:
 
-\textbullet\ \textbf{1.} \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v~shellu. Nabízí pouze analytické nástroje \texttt{read\_source\_file}, \texttt{list\_source\_files}, \texttt{search\_source\_files}, \texttt{get\_journal\_tail}, \texttt{get\_fleet\_status} a~\texttt{get\_editorial\_manifesto}.\textbackslash{}\\
+\textbullet\ \textbf{1.} \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v~shellu. Nabízí pouze analytické nástroje \texttt{read\_source\_file}, \texttt{list\_source\_files}, \texttt{search\_source\_files}, \texttt{get\_journal\_tail}, \texttt{get\_fleet\_status} a \texttt{get\_editorial\_manifesto}.\textbackslash{}\\
 
 \textbullet\ \textbf{2.} \textbf{Kanonické ukotvení kořenů:} Žádný dotaz nesmí opustit trojici povolených adresářů (\texttt{/home/kof/src}, \texttt{/home/kof/.agents}, \texttt{/var/www/html/konzdat}). Jakákoliv cesta je nejprve kanonizována voláním \texttt{os.path.realpath}, které okamžitě zneškodní triky s~relativními tečkami (\texttt{../..}).\textbackslash{}\\
 
@@ -111,11 +123,21 @@ Největším rizikem při propojování jazykových modelů s~živým unixovým 
 
 \textbullet\ \textbf{4.} \textbf{Pojistka proti zaplnění paměti:} Maximální velikost čteného souboru je omezena na 128 kilobajtů a~velikost těla POST požadavku na 1 megabajt.\textbackslash{}\\
 
-\textbullet\ \textbf{5.} \textbf{Reverzní proxy s~vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s~certifikátem Let's Encrypt a~předává provoz na lokální port 8085 s~vypnutou vyrovnávací pamětí (\texttt{proxy\_buffering off}), aby nedocházelo ke zpožďování proudových zpráv.\textbackslash{}\\
+\textbullet\ \textbf{5.} \textbf{Reverzní proxy s~vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s~certifikátem Let's~Encrypt a~předává provoz na lokální port 8085 s~vypnutou vyrovnávací pamětí (\texttt{proxy\_buffering off}), aby nedocházelo ke zpožďování proudových zpráv.\textbackslash{}\\
 
 Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a~dostane přesnou, verifikovanou odpověď přímo z~našeho křemíku. A~naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 
-–τέхνη \& kof
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{Zdroje a~poznámky pod čarou}
+
+
+\textbf{[1]}\ Anthropic: \emph{Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation}, modelcontextprotocol.io, 2024–2026.\\
+
+\textbf{[2]}\ World Wide Web Consortium (W3C): \emph{Server-Sent Events (W3C Recommendation)} \& \emph{IETF RFC 9110: HTTP Semantics}, 2022.\\
+
+\textbf{[3]}\ Pešek, Kryštof \& Techné: \emph{Techné Safety MCP Server: Izolace souborového kontextu a~denylist pro Hugging Face Chat na portu 8085 (https://pešek.com/mcp)}, archiv Observatoře, listopad 2026.\\
 
 \par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 

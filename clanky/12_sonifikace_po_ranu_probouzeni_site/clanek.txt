@@ -34,7 +34,7 @@ Program s~vysokou přesností měří časové intervaly mezi průchody napětí
 --- JAK ZESÍLIT TISÍCINU HERTZU ---
 Samotných 50 Hz slyší lidské ucho jen jako hluboké, jednotvárné bručení transformátoru. Změnu o~několik tisícin hertzu v~něm pouhým sluchem nepoznáte. Proto tuto nepatrnou odchylku Δ f v~programu mnohonásobně zesílíme. Pak na ni navážeme parametry syntézy v~prostředí SuperCollider[5]:
 
-„text
+
 // SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz
 SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25|
     var df = freq_grid - 50.0;
@@ -46,7 +46,7 @@ SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25|
     var sig = LPF.ar(carrier + (sub  0.6), 400.0 + (mod_idx  180.0));
     Out.ar(0, sig  amp);
 }).add;
-„
+
 
 Odchylka tedy řídí tři věci najednou: rychlost záznějů, jas modulace a~hrubost spodního vrčení. Čím víc síť trpí, tím víc to slyšíte.
 

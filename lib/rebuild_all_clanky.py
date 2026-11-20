@@ -10,12 +10,17 @@ Cleanly rebuilds all 16 standalone articles (00_perex + 01..15) in /home/kof/src
 """
 
 import os
+import sys
 import re
 import glob
 import subprocess
 import html as html_mod
 
 KONZDAT_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+if KONZDAT_ROOT not in sys.path:
+    sys.path.insert(0, KONZDAT_ROOT)
+
+from lib.math_renderer import format_math_html, format_math_tex, SAFEFORMULA_LATEX_DEF
 CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
 
 ARTICLE_META = {
@@ -170,8 +175,15 @@ ARTICLE_META = {
         "num": "XXI",
         "title": "MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE",
         "subtitle": "Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče",
-        "ill": "assets/plate_07_fleet_blueprint.png",
+        "ill": "assets/art16_triple_node_config_drift.png",
         "caption": "Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom."
+    },
+    "22_lagrange_spirograph_a_depece_esa": {
+        "num": "XXII",
+        "title": "LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU",
+        "subtitle": "O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu",
+        "ill": "assets/art22_lagrange_spirograph.png",
+        "caption": "Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5."
     }
 }
 
@@ -279,9 +291,12 @@ def latex_body_to_markdown(tex_body):
         return inner
     s = re.sub(r"\$([^$]+)\$", inline_math_repl, s)
 
-    # Unescape LaTeX characters and spacing
+    # In LaTeX, '~' is a tie (non-breaking space). Literal tildes are '\textasciitilde'.
+    # Protect '\textasciitilde' first, convert LaTeX tie '~' to standard space, then restore literal tilde.
+    s = re.sub(r"\\textasciitilde(?:\{\})?", "@@LITERAL_TILDE@@", s)
+    s = s.replace("~", " ")
+    s = s.replace("@@LITERAL_TILDE@@", "~")
     s = re.sub(r"\\textbackslash(?:\{\})?", "\\\\", s)
-    s = re.sub(r"\\textasciitilde(?:\{\})?", "~", s)
     s = re.sub(r"\\textasciicircum(?:\{\})?", "^", s)
     s = re.sub(r"\\textbullet\s*\\?", "- ", s)
     s = re.sub(r"\\&", "&", s)
@@ -515,27 +530,29 @@ def markdown_to_html(md_text):
             i += 1
             continue
 
-        if stripped == "$$":
-            flush_para()
-            flush_lists()
-            flush_quote()
-            eq_lines = []
-            i += 1
-            while i < len(lines) and lines[i].strip() != "$$":
-                eq_lines.append(lines[i].strip())
-                i += 1
-            math_html = latex_math_to_html(" ".join(eq_lines))
-            html_out.append(f'<div class="math-block" style="text-align:center; font-family:\'Linux Libertine O\', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">{math_html}</div>')
-            i += 1
-            continue
-
-        if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
+        # Display math: single-line $$ ... $$ or \[ ... \]
+        if ((stripped.startswith("$$") and stripped.endswith("$$")) or (stripped.startswith(r"\[") and stripped.endswith(r"\]"))) and len(stripped) > 4:
             flush_para()
             flush_lists()
             flush_quote()
             eq_txt = stripped[2:-2].strip()
-            math_html = latex_math_to_html(eq_txt)
-            html_out.append(f'<div class="math-block" style="text-align:center; font-family:\'Linux Libertine O\', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">{math_html}</div>')
+            html_out.append(format_math_html(eq_txt, rel_root="../../"))
+            i += 1
+            continue
+
+        # Display math: multi-line $$ or \[
+        if stripped in ["$$", r"\["]:
+            flush_para()
+            flush_lists()
+            flush_quote()
+            end_tag = "$$" if stripped == "$$" else r"\]"
+            eq_lines = []
+            i += 1
+            while i < len(lines) and lines[i].strip() != end_tag:
+                eq_lines.append(lines[i].strip())
+                i += 1
+            eq_txt = " ".join(eq_lines)
+            html_out.append(format_math_html(eq_txt, rel_root="../../"))
             i += 1
             continue
 
@@ -628,6 +645,8 @@ def markdown_to_txt(md_text):
     s = re.sub(r"\*([^*]+)\*", r"\1", s)
     s = re.sub(r"`([^`]+)`", r"\1", s)
     s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", s)
+    s = s.replace("~~", " ~")
+    s = re.sub(r"\b([KkSsVvZzOoUuAaIi])~(?=[a-zA-Z0-9_./])", r"\1 ", s)
     return s.strip()
 
 
@@ -953,21 +972,33 @@ def process_all_articles():
         m_mc = re.search(r"\\begin\{multicols\}\{[23]\}(.*?)\\end\{multicols\}", tex_full, re.DOTALL)
         tex_inner = m_mc.group(1).strip() if m_mc else ""
 
-        # Convert LaTeX inner body to clean Markdown
-        md_body = latex_body_to_markdown(tex_inner)
-        if not md_body.endswith("--τέχνη & kof"):
-            md_body = md_body.rstrip() + "\n\n--τέχνη & kof"
+        slug_num = int(slug[:2]) if slug[:2].isdigit() else 0
+        if slug_num >= 18 and os.path.exists(os.path.join(art_dir, "clanek.md")):
+            with open(os.path.join(art_dir, "clanek.md"), "r", encoding="utf-8") as f:
+                md_full = f.read()
+            lines_md = md_full.splitlines()
+            body_start = 0
+            for idx_l, ln in enumerate(lines_md):
+                if ln.startswith("!["):
+                    body_start = idx_l + 1
+                    break
+            md_body = "\n".join(lines_md[body_start:]).strip()
+        else:
+            # Convert LaTeX inner body to clean Markdown
+            md_body = latex_body_to_markdown(tex_inner)
+            if not md_body.endswith("--τέχνη & kof"):
+                md_body = md_body.rstrip() + "\n\n--τέχνη & kof"
 
-        # Write clean clanek.md
-        md_full = (
-            f"# {meta['num']}. {meta['title']}\n"
-            f"> *{meta['subtitle']}*  \n"
-            f"> **The Observatoř Konzdat** | Redakční traktát | Listopad 2026\n\n"
-            f"![{meta['caption']}](../../{meta['ill']})\n\n"
-            f"{md_body}\n"
-        )
-        with open(os.path.join(art_dir, "clanek.md"), "w", encoding="utf-8") as f:
-            f.write(md_full)
+            # Write clean clanek.md
+            md_full = (
+                f"# {meta['num']}. {meta['title']}\n"
+                f"> *{meta['subtitle']}*  \n"
+                f"> **The Observatoř Konzdat** | Redakční traktát | Listopad 2026\n\n"
+                f"![{meta['caption']}](../../{meta['ill']})\n\n"
+                f"{md_body}\n"
+            )
+            with open(os.path.join(art_dir, "clanek.md"), "w", encoding="utf-8") as f:
+                f.write(md_full)
 
         # Convert clean Markdown to HTML
         body_html = markdown_to_html(md_body)

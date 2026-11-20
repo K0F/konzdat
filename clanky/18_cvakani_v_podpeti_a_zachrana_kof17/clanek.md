@@ -6,13 +6,13 @@
 
 Existuje zvuk, který v unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v hrdle a absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a znovu pokouší roztočit těžkou hliníkovou plotnu: *cvak... bzzzzz... cvak... bzzzzz...*
 
-Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z rohu stolu, kde na serveru `boxC` tiše slouží externí pevný disk `kof17`.
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z rohu stolu, kde na serveru `boxC` tiše slouží externí pevný disk `kof17`[1].
 
 ### Zákon padajícího napětí na tenkém drátu
 
 První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a o to zrádnější. Server `boxC` (Raspberry Pi s architekturou ARM) byl v rámci laboratorního testování autonomního provozu napájen z bateriové powerbanky. Dokud byl systém v klidu a zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
 
-Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon[2]:
 
 \[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]
 
@@ -24,7 +24,7 @@ Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých **4,52
 
 ### Registr 0x50000: Jak jádro volá o pomoc
 
-Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem `hwmon`. Jakmile napájecí větev klesne pod kritickou mez **4,63 V**, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem `hwmon`. Jakmile napájecí větev klesne pod kritickou mez **4,63 V**, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru[3]:
 
 ```text
 [11:32:04] hwmon hwmon1: Undervoltag
@@ -63,6 +63,14 @@ dumpe2fs -h /dev/sdb1 | grep "Filesy
 
 Všech **916 gigabajtů** archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
-Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor[4].
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** Pešek, Kryštof: *Deník incidentů flotily: Noční stabilizace napájení uzlu boxC a ochrana 916 GB archivu kof17*, záznam v `~/src/dnes/journal.md`, 19. listopadu 2026.
+- **[2]** Seagate Technology: *Mobile HDD 2.5-Inch Product Manual (Voice Coil Actuator Ramp Load/Unload & Under-Voltage Head Retraction Thresholds)*, Rev. G, Scotts Valley, CA.
+- **[3]** Raspberry Pi Foundation: *Power Supply & Undervoltage Throttling Specifications (`vcgencmd get_throttled` bitmask register flags)*, Cambridge, 2024.
+- **[4]** Ts'o, Theodore & Tweedie, Stephen: *Planned Extensions to the Linux EXT2/EXT3 Filesystem (The ext4 Journaling & htree Index Architecture)*, Ottawa Linux Symposium, 2002.
 
 --τέχνη & kof

@@ -48,6 +48,7 @@ String nextWord(String current) {
   ArrayList<String> opts = chain.get(current);
   if (opts == null || opts.size() == 0) return "občané";
   return opts.get(int(random(opts.size())));
+}
 ```
 
 Všimněte si nouzového východu: když stroj neví kudy kam, řekne „občané“. Tuto strategii nevynalezl on.

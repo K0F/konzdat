@@ -6,29 +6,70 @@ Follows the exact typography and brutalist style of The Observatoř Konzdat.
 """
 
 import os
+import sys
 import re
 import subprocess
 import shutil
+import html as html_mod
 
 KONZDAT_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+if KONZDAT_ROOT not in sys.path:
+    sys.path.insert(0, KONZDAT_ROOT)
+
+from lib.math_renderer import format_math_html, format_math_tex, SAFEFORMULA_LATEX_DEF
 CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
 
+def safe_czech_ties(text, mode="html"):
+    # Protect tildes in paths (~/src, ~/.ssh, ~user)
+    text = re.sub(r"~(?=[a-zA-Z0-9_./])", "@@TILDE_CHAR@@", text)
+    
+    # Protect HTML tags
+    tags = []
+    def save_tag(m):
+        tags.append(m.group(0))
+        return f"@@HTML_TAG_{len(tags)-1}@@"
+    text = re.sub(r"<[^>]+>", save_tag, text)
+    
+    # Protect code spans `...`
+    codes = []
+    def save_code(m):
+        codes.append(m.group(0))
+        return f"@@CODE_SPAN_{len(codes)-1}@@"
+    text = re.sub(r"`[^`]+`", save_code, text)
+
+    tie = "&nbsp;" if mode == "html" else "~"
+    
+    # Czech single-letter prepositions/conjunctions: KkSsVvZzOoUuAaIi
+    if mode == "html":
+        pattern = r"(^|[\s(\[„\"\x27\u201e\u201c])([KkSsVvZzOoUuAaIi])[\t \n]+"
+        text = re.sub(pattern, r"\1\2" + tie, text)
+    else:
+        pattern = r"(^|[\s(\[„\"\x27\u201e\u201c])([KkSsVvZzOoUuAaIi])[\t \n]+(?!~|\\)"
+        text = re.sub(pattern, r"\1\2~", text)
+        
+    for idx, c in enumerate(codes):
+        text = text.replace(f"@@CODE_SPAN_{idx}@@", c)
+        
+    for idx, t in enumerate(tags):
+        text = text.replace(f"@@HTML_TAG_{idx}@@", t)
+        
+    text = text.replace("@@TILDE_CHAR@@", "~")
+    
+    if mode == "html":
+        text = text.replace("&nbsp;&nbsp;", "&nbsp;")
+        text = text.replace("~&nbsp;", "&nbsp;")
+        text = text.replace("&nbsp;~", "&nbsp;")
+        text = text.replace("~~", "~")
+    else:
+        text = text.replace("~~", "~")
+        
+    return text
+
 def run_vlna_tex(text):
-    try:
-        cmd = ["vlna", "-s", "-f", "-l", "-m", "-n", "-v", "KkSsVvZzOoUuAaIi"]
-        res = subprocess.run(cmd, input=text.encode("utf-8"), stdout=subprocess.PIPE, check=True)
-        return res.stdout.decode("utf-8")
-    except Exception:
-        return text
+    return safe_czech_ties(text, "tex")
 
 def run_vlna_html(text):
-    try:
-        cmd = ["vlna", "-s", "-f", "-w", "-v", "KkSsVvZzOoUuAaIi"]
-        res = subprocess.run(cmd, input=text.encode("utf-8"), stdout=subprocess.PIPE, check=True)
-        out = res.stdout.decode("utf-8")
-        return out.replace("~", "&nbsp;")
-    except Exception:
-        return text
+    return safe_czech_ties(text, "html")
 
 ARTICLES = [
     {
@@ -66,6 +107,15 @@ ARTICLES = [
         "rubric": "MODEL CONTEXT PROTOCOL, SSE SÍTĚ & KRYPTOGRAFICKÝ PERIMETR",
         "ill": "assets/art16_triple_node_config_drift.png",
         "caption": "Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom."
+    },
+    {
+        "slug": "22_lagrange_spirograph_a_depece_esa",
+        "num": "XXII",
+        "title": "LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU",
+        "subtitle": "O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu",
+        "rubric": "ASTRONOMICKÁ MECHANIKA, POLARGRAPH, NURBS & 50HZ TELEMETRIE",
+        "ill": "assets/art22_lagrange_spirograph.png",
+        "caption": "Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5."
     }
 ]
 
@@ -112,11 +162,12 @@ def markdown_to_latex_body(md_content):
 
         # Single-line display math
         if line.strip().startswith(r"\[") and line.strip().endswith(r"\]"):
-            body_lines.append(line.strip())
+            eq = line.strip()[2:-2].strip()
+            body_lines.append(format_math_tex(eq))
             continue
         if line.strip().startswith("$$") and line.strip().endswith("$$") and len(line.strip()) > 4:
             eq = line.strip()[2:-2].strip()
-            body_lines.append(f"\\[ {eq} \\]")
+            body_lines.append(format_math_tex(eq))
             continue
 
         # Math block handling
@@ -128,12 +179,16 @@ def markdown_to_latex_body(md_content):
         if in_math and line.strip() in ["$$", r"\]"]:
             in_math = False
             eq_clean = " ".join([m.strip() for m in math_block if m.strip()])
-            body_lines.append(f"\\[ {eq_clean} \\]")
+            body_lines.append(format_math_tex(eq_clean))
             math_block = []
             continue
 
         if in_math:
             math_block.append(line)
+            continue
+
+        if line.strip() in ["***", "---", "* * *"]:
+            body_lines.append(r"\vspace{4pt}\hrule height 0.4pt\vspace{4pt}")
             continue
 
         # Section headings
@@ -182,7 +237,17 @@ def markdown_to_latex_body(md_content):
             txt = re.sub(r"\*\*([^*]+)\*\*", r"\\textbf{\1}", txt)
             # Italic
             txt = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", txt)
+            # Footnote markers [1], [2] in running text
+            txt = re.sub(r"\[(\d{1,2})\](?!\()", r"\\textsuperscript{[\1]}", txt)
             return txt
+
+        # Citations / footnotes under ### Zdroje a poznámky pod čarou
+        m_cite = re.match(r"^[-*•]\s+\*\*\[(\d+)\]\*\*\s+(.*)$", line.strip())
+        if m_cite:
+            c_num = m_cite.group(1)
+            c_item = format_inline_tex(m_cite.group(2).strip())
+            body_lines.append(f"\\textbf{{[{c_num}]}}\\ {c_item}\\\\")
+            continue
 
         # Lists
         if line.startswith("- ") or line.startswith("* "):
@@ -212,6 +277,7 @@ def markdown_to_latex_body(md_content):
 
 def generate_latex(art, md_content):
     body = markdown_to_latex_body(md_content)
+    safe_def = SAFEFORMULA_LATEX_DEF
     ill_rel = f"../../{art['ill']}"
     cap_escaped = art['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
     rubric_escaped = art['rubric'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
@@ -247,6 +313,8 @@ def generate_latex(art, md_content):
 \\definecolor{{devitinab}}{{gray}}{{0.93}}
 \\usepackage{{fancyhdr}}
 \\usepackage{{microtype}}
+
+{safe_def}
 
 \\sloppy
 \\emergencystretch=4.5em
@@ -305,6 +373,8 @@ def markdown_to_html(art, md_content):
     skip = True
     in_code = False
     code_block = []
+    in_math = False
+    math_block = []
 
     for line in lines:
         if skip:
@@ -327,6 +397,33 @@ def markdown_to_html(art, md_content):
             code_block.append(line.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
             continue
 
+        # Single-line display math
+        if ((line.strip().startswith("$$") and line.strip().endswith("$$")) or (line.strip().startswith(r"\[") and line.strip().endswith(r"\]"))) and len(line.strip()) > 4:
+            eq = line.strip()[2:-2].strip()
+            body_html.append(format_math_html(eq, rel_root="../../"))
+            continue
+
+        # Multi-line math block handling
+        if line.strip() in ["$$", r"\["]:
+            in_math = True
+            math_block = []
+            continue
+
+        if in_math and line.strip() in ["$$", r"\]"]:
+            in_math = False
+            eq_clean = " ".join([m.strip() for m in math_block if m.strip()])
+            body_html.append(format_math_html(eq_clean, rel_root="../../"))
+            math_block = []
+            continue
+
+        if in_math:
+            math_block.append(line)
+            continue
+
+        if line.strip() in ["***", "---", "* * *"]:
+            body_html.append('<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">')
+            continue
+
         if line.startswith("### "):
             body_html.append(f'<h3>{run_vlna_html(line[4:].strip())}</h3>')
             continue
@@ -334,11 +431,15 @@ def markdown_to_html(art, md_content):
             body_html.append(f'<h2>{run_vlna_html(line[3:].strip())}</h2>')
             continue
 
-        if line.strip() == "$$":
-            continue
-        if line.startswith("$$") and line.endswith("$$") and len(line) > 4:
-            eq = line[2:-2].strip()
-            body_html.append(f'<div class="math-block"><code>{eq}</code></div>')
+        # Citations / footnotes under ### Zdroje a poznámky pod čarou
+        m_cite = re.match(r"^[-*•]\s+\*\*\[(\d+)\]\*\*\s+(.*)$", line.strip())
+        if m_cite:
+            c_num = m_cite.group(1)
+            c_text = m_cite.group(2).strip()
+            c_text = re.sub(r"`([^`]+)`", r'<code>\1</code>', c_text)
+            c_text = re.sub(r"\*\*([^*]+)\*\*", r'<b>\1</b>', c_text)
+            c_text = re.sub(r"\*([^*]+)\*", r'<i>\1</i>', c_text)
+            body_html.append(f'<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[{c_num}]</strong> {run_vlna_html(c_text)}</div>')
             continue
 
         if line.startswith("- ") or line.startswith("* "):
@@ -346,6 +447,7 @@ def markdown_to_html(art, md_content):
             item = re.sub(r"`([^`]+)`", r'<code>\1</code>', item)
             item = re.sub(r"\*\*([^*]+)\*\*", r'<b>\1</b>', item)
             item = re.sub(r"\*([^*]+)\*", r'<i>\1</i>', item)
+            item = re.sub(r"\[(\d{1,2})\](?!\()", r'<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[\1]</sup>', item)
             body_html.append(f'<li>{run_vlna_html(item)}</li>')
             continue
 
@@ -356,6 +458,7 @@ def markdown_to_html(art, md_content):
             item = re.sub(r"`([^`]+)`", r'<code>\1</code>', item)
             item = re.sub(r"\*\*([^*]+)\*\*", r'<b>\1</b>', item)
             item = re.sub(r"\*([^*]+)\*", r'<i>\1</i>', item)
+            item = re.sub(r"\[(\d{1,2})\](?!\()", r'<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[\1]</sup>', item)
             body_html.append(f'<div class="num-item"><b>{num}.</b> {run_vlna_html(item)}</div>')
             continue
 
@@ -366,6 +469,7 @@ def markdown_to_html(art, md_content):
         l = re.sub(r"`([^`]+)`", r'<code>\1</code>', l)
         l = re.sub(r"\*\*([^*]+)\*\*", r'<b>\1</b>', l)
         l = re.sub(r"\*([^*]+)\*", r'<i>\1</i>', l)
+        l = re.sub(r"\[(\d{1,2})\](?!\()", r'<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[\1]</sup>', l)
         if "--τέχνη & kof" in l:
             body_html.append(f'<p class="sig"><b>--τέχνη &amp; kof</b></p>')
         else:
@@ -483,11 +587,20 @@ def markdown_to_html(art, md_content):
         .math-block {{
             background: #fdfdfd;
             border: 0.8pt dashed #777;
-            padding: 4px 8px;
-            margin: 6px 0;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
+            padding: 6px 10px;
+            margin: 8px 0;
             text-align: center;
+            overflow-x: auto;
+        }}
+        .math-block img {{
+            max-width: 100%;
+            height: auto;
+            vertical-align: middle;
+        }}
+        .cite-item {{
+            margin-bottom: 4px;
+            font-size: 8pt;
+            line-height: 1.3;
         }}
         .ill-box {{
             text-align: center;

@@ -16,12 +16,12 @@ Rozkliknete-li si na takové liště drobný odkaz „Naši partneři“ (Vendor
 
 Ve chvíli, kdy stisknete zelené tlačítko, sestaví JavaScriptová knihovna (Consent Management Platform, CMP) ve vašem prohlížeči binární bitové pole zakódované do znaků Base64, nazývané TC String (Transparency and Consent String)[1]:
 
-„text
+
 CPz8wAAPz8wAAEsACBENApCsAP_AAH_AAAqIDgF5gC7gG2g...
 ├── Bit 0..35:   Časová známka (Timestamp) a ID formuláře CMP
 ├── Bit 36..179: 24 účelů zpracování (sledování polohy, profilování...)
 └── Bit 180..N:  Bitový vektor 1..890 schválených dodavatelů (Vendors)
-„
+
 
 Tento krátký textový řetězec se okamžitě uloží do vašeho prohlížeče a~v~následujících 50 až 120 milisekundách — ještě dříve, než se na obrazovce vůbec vykreslí první odstavec článku — se rozletí do globální sítě okamžitých reklamních dražeb (Real-Time Bidding, RTB)[2].
 

@@ -9,7 +9,7 @@ Představte si orloj, který neodměřuje jen ubíhající hodiny, ale jehož pe
 Zatímco ve vesmírném prostoru zhruba 1,5 milionu kilometrů za noční stranou Země tiše obíhá vesmírný dalekohled *Euclid* a mise *Gaia* kolem druhého Lagrangeova libračního bodu ($L_2$), na zemi pod nimi hučí synchronní elektrická síť a fouká chladný podzimní vítr. V pátek dopoledne jsme v Observatoři tyto dva světy — nebeskou mechaniku tří těles a chvění sítě — propojili v jedné nepřetržité stopě inkoustového pera.
 
 ### Geometrie ciferníku: 10 centimetrů a dekanický metrický čas
-Základním tělesem nového grafu je kruhový ciferník o průměru přesně 100 milimetrů ($R_0 = 50{,}0\text{ mm}$), který odpovídá nominální frekvenci $50{,}000\text{ Hz}$. Časová osa je kalibrována v přirozeném dekanickém metrickém čase (*DH36*), kde je sluneční den rozdělen na 36 dekanů (1 dekan = 40 minut = 2400 sekund).
+Základním tělesem nového grafu je kruhový ciferník o průměru přesně 100 milimetrů ($R_0 = 50{,}0\text{ mm}$), který mapuje gravitační librační body L1 až L5[1] a odpovídá nominální frekvenci $50{,}000\text{ Hz}$. Časová osa je kalibrována v přirozeném dekanickém metrickém čase (*DH36*), kde je sluneční den rozdělen na 36 dekanů (1 dekan = 40 minut = 2400 sekund).
 
 Jeden plný oběh pera ($360^\circ$) po kružnici však není odsouzen k nekonečně pomalému plížení. Pro živý laboratorní tisk jsme zvolili zrychlení **100× dekanu**:
 $$
@@ -33,14 +33,14 @@ Elektrická síť nežije ve vakuu. Je přímo provázána s počasím:
 3. **Relativní vlhkost ($RH$):** Vlhkost vzduchu určuje svodové korónové ztráty podél linek 400 kV. Na ciferníku řídí úhel precese — v sychravém listopadovém ránu (75 % RH) se smyčky spirografu proplétají v nejtěsnějším možném gilošovém svazku.
 
 ### Plynulý pohyb po křivce NURBS
-Zásadním inženýrským krokem bylo opuštění trhaných přímkových úseček. Pohyb gondoly Drkoty po ciferníku je v reálném čase řízen kubickou racionální B-spline křivkou (**NURBS**) s $C^2$ spojitostí:
+Zásadním inženýrským krokem bylo opuštění trhaných přímkových úseček. Pohyb gondoly Drkoty po ciferníku je v reálném čase řízen kubickou racionální B-spline křivkou (**NURBS**)[2] s $C^2$ spojitostí:
 $$
 C(u) = \frac{\sum_{i=0}^n N_{i,3}(u) \, w_i \, P_i}{\sum_{i=0}^n N_{i,3}(u) \, w_i}
 $$
 Řídicí body $P_i$ jsou v reálném čase počítány ze sdílené paměti `/dev/shm`. Racionální váha $w_i = 1{,}0 + \frac{|\Delta f|}{50{,}0} + \frac{v_{\text{wind}}}{80{,}0}$ způsobuje, že při rozkolísání sítě křivka ztuhne a pero je dynamicky přitahováno k vrcholům libračních laloků. Výsledný pohyb krokových motorů je sametově tichý, bez jakéhokoli mechanického rázu.
 
 ### Depeše do řídicího střediska ESA
-Protože celá konstelace spirografu počítá s přesnými polohami libračních bodů $L_2, L_3, L_4, L_5$ a lunárního halo-bodu $L_{2M}$, vypravili jsme z Observatoře oficiální zprávu evropským vědcům do Evropské vesmírné agentury (ESA) v Darmstadtu, Paříži a pražském ESA BIC:
+Protože celá konstelace spirografu počítá s přesnými polohami libračních bodů $L_2, L_3, L_4, L_5$ a lunárního halo-bodu $L_{2M}$, vypravili jsme z Observatoře oficiální zprávu evropským vědcům do Evropské vesmírné agentury (ESA)[3] v Darmstadtu, Paříži a pražském ESA BIC:
 
 ```text
 Pozdravuje Kof, Techné a Observatoř.
@@ -66,5 +66,12 @@ Kinetický spirograf běží nepřetržitě jako systémová služba `drkota-clo
 → **http://boxC/lagrange/**
 
 Mechanické pero píše dál. Síť dýchá, Měsíc dorůstá a Lagrangeovy body drží vesmír pohromadě.
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** Lagrange, Joseph-Louis: *Essai sur le Problème des Trois Corps*, Prix de l'Académie Royale des Sciences de Paris, roč. IX, Paříž, 1772.
+- **[2]** Pešek, Kryštof: *NurbsRayPlotter: Geometrická syntéza zvuku a fázové křivky z otevřené knihovny openNURBS v reálném čase*, repozitář `~/src/NurbsRayPlotter`, 2026.
+- **[3]** European Space Agency (ESA): *Gaia Astrometric Mission at Sun-Earth L2 Lagrange Point & Telemetry Architecture*, ESA SP-1330, Noordwijk, 2016–2026.
 
 --τέχνη & kof

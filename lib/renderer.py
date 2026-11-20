@@ -15,6 +15,7 @@ import json
 import subprocess
 import re
 from lib.rebuild_all_clanky import markdown_to_html, markdown_to_txt, inline_md_to_html
+from lib.math_renderer import SAFEFORMULA_LATEX_DEF
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 
@@ -1933,6 +1934,7 @@ def render_latex(issue, output_path):
     tex.append(r"\definecolor{devitinab}{gray}{0.889}")
     tex.append(r"\usepackage{fancyhdr}")
     tex.append(r"\usepackage{titlesec}")
+    tex.append(SAFEFORMULA_LATEX_DEF)
     tex.append(r"\sloppy")
     tex.append(r"\emergencystretch=4.5em")
     tex.append(r"\tolerance=5000")

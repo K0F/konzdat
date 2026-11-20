@@ -4,7 +4,7 @@
 
 ![Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.](../../assets/plate_07_fleet_blueprint.png)
 
-Když se dnes řekne *Model Context Protocol (MCP)*, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři `node_modules` a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru `boxC` na adrese `https://pešek.com/mcp` jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
+Když se dnes řekne *Model Context Protocol (MCP)*[1], většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři `node_modules` a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru `boxC` na adrese `https://pešek.com/mcp` jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
 
 Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v `~/src`, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
 
@@ -12,7 +12,7 @@ Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Fa
 
 Specifikace MCP definuje dvě základní vrstvy:
 
--  **1.** **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu `/mcp/sse`. Server mu okamžitě pošle hlavičku `text/event-stream` a první zprávu s typem `endpoint`, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\
+-  **1.** **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu `/mcp/sse`[2]. Server mu okamžitě pošle hlavičku `text/event-stream` a první zprávu s typem `endpoint`, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\
 ```text
    event: endpoint
 
@@ -26,7 +26,7 @@ Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými 
 
 ### Pětivrstvý bezpečnostní perimetr
 
-Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (*data exfiltration*) a přechod adresářového stromu (*path traversal*). Náš server proto implementuje pět nezávislých obranných valů:
+Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (*data exfiltration*) a přechod adresářového stromu (*path traversal*). Náš server proto implementuje pět nezávislých obranných valů[3]:
 
 -  **1.** **Striktní read-only režim:** Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje `read_source_file`, `list_source_files`, `search_source_files`, `get_journal_tail`, `get_fleet_status` a `get_editorial_manifesto`.\
 -  **2.** **Kanonické ukotvení kořenů:** Žádný dotaz nesmí opustit trojici povolených adresářů (`/home/kof/src`, `/home/kof/.agents`, `/var/www/html/konzdat`). Jakákoliv cesta je nejprve kanonizována voláním `os.path.realpath`, které okamžitě zneškodní triky s relativními tečkami (`../..`).\
@@ -35,6 +35,11 @@ Největším rizikem při propojování jazykových modelů s živým unixovým 
 -  **5.** **Reverzní proxy s vyrovnáváním:** Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (`proxy_buffering off`), aby nedocházelo ke zpožďování proudových zpráv.\
 Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 
-–τέхνη & kof
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** Anthropic: *Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation*, modelcontextprotocol.io, 2024–2026.
+- **[2]** World Wide Web Consortium (W3C): *Server-Sent Events (W3C Recommendation)* & *IETF RFC 9110: HTTP Semantics*, 2022.
+- **[3]** Pešek, Kryštof & Techné: *Techné Safety MCP Server: Izolace souborového kontextu a denylist pro Hugging Face Chat na portu 8085 (https://pešek.com/mcp)*, archiv Observatoře, listopad 2026.
 
 --τέχνη & kof

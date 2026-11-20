@@ -254,7 +254,10 @@
 <p>Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a~denně provozovaný softwarový systém, který se v~naší rodině předával po generace. Spojoval inženýrskou přesnost se starostí o~teplo domova a~společný stůl. Jinde se dědí příbory. U~nás se dědil zdrojový kód.</p>
 <h4>1. Nález v&nbsp;Dejvicích a&nbsp;Bohnicích: Software-salon ALTÁN (Turbo Pascal)</h4>
 <p>Nejstarší vrstva leží uvnitř zdrojové jednotky jazyka Turbo Pascal, v~souborech <code>POMUCKY.BAK</code> a~<code>POMUCKY.PAS</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Tam jsme našli původní autorský otisk zakladatelky:</p>
-<p>„<code>text const rec : array[1..3] of string = ('S&nbsp;PRIPOMINKAMI SE OBRACEJTE:', '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova', '  Software-salon ALTAN, Vaclavkova 2, Praha 6'); „</code></p>
+<pre><code>const rec : array[1..3] of string =
+  (&#x27;S PRIPOMINKAMI SE OBRACEJTE:&#x27;,
+   &#x27;  Ing. B. Mikulecky, CSc., Ing. H. Heroutova&#x27;,
+   &#x27;  Software-salon ALTAN, Vaclavkova 2, Praha 6&#x27;);</code></pre>
 <p>Konstanta s~adresou pro připomínky. Dnes by to byl ticketovací systém se třemi úrovněmi eskalace. Tehdy stačila ulice a~číslo popisné.</p>
 <p>Ing.~Helena Heroutová patřila k~průkopnické generaci českých softwarových inženýrek. V~osmdesátých a~devadesátých letech navrhovaly strukturované procedurální knihovny, textová rozhraní a~databázové pomůcky. Psaly je pro překladač Borland Turbo Pascal pod systémem MS-DOS v~pražských Dejvicích, ve Václavkově ulici č.~2 nedaleko Hradčanské. Salon se jmenoval ALTÁN. Lepší jméno pro dílnu, kde se ladí kód, si lze těžko představit.</p>
 <p>Na přelomu tisíciletí přešel koncept rodinné databáze z~textového režimu DOSu do 32bitového prostředí Borland Delphi~4. Vznikl spustitelný program <code>KUCHARKA.EXE</code> o~velikosti <code>457 216</code> bajtů, přeložený z~jednotek <code>Kucharka.dpr</code> a~<code>Unit1.pas</code>. Vyzdvihli jsme ho neporušený z~adresáře <code>/mnt/seagate/MIREK DATA/Kucharka 2/</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Čtvrt století na disku a~ani jeden vadný bajt. Některé knedlíky tolik nevydrží.</p>

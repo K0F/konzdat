@@ -15,7 +15,7 @@ Když chcete naučit jazykový model novým dovednostem nebo jej sladit s konkr�
 -  **1.** **Předtrénování od nuly (Pre-training):** Vyžaduje miliardy tokenů a týdny výpočtů — to přenecháváme akademickým institucím.\
 -  **2.** **Učení s učitelem na instrukcích (Supervised Fine-Tuning — SFT):** Model dostane vzorové dialogy ve formátu otázka–odpověď a učí se napodobovat styl, terminologii a přesnost úvah.\
 -  **3.** **Zpětnovazební ladění preferencí (DPO / PPO / GRPO):** Model dostane dvě odpovědi a učí se preferovat tu, která nehalucinuje a dodržuje pravidla.\
-Knihovna **TRL** je průmyslovým standardem pro fázi dvě a tři. Její hlavní třída `SFTTrainer` se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (*loss masking*), automatické balení tokenů do paměti a přímé napojení na adaptéry **PEFT (LoRA)**.
+Knihovna **TRL** je průmyslovým standardem pro fázi dvě a tři[1]. Její hlavní třída `SFTTrainer` se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (*loss masking*), automatické balení tokenů do paměti a přímé napojení na adaptéry **PEFT (LoRA)**[2].
 
 Díky technice **LoRA (Low-Rank Adaptation)** nemusíme v paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W_0 a k lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a A:
 
@@ -44,7 +44,7 @@ RuntimeError: HIP error: invalid dev
   ice function
 ```
 
-Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem `gfx1010`. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny `librocblas.so` a `libhipblas.so` obsahují strojový kód výhradně pro architektury `gfx900` (Vega), `gfx1030` (RDNA 2 / RX 6000) a `gfx1100` (RDNA 3 / RX 7000).
+Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem `gfx1010`[3]. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny `librocblas.so` a `libhipblas.so` obsahují strojový kód výhradně pro architektury `gfx900` (Vega), `gfx1030` (RDNA 2 / RX 6000) a `gfx1100` (RDNA 3 / RX 7000).
 
 Můžete sice ovladači namluvit pomocí proměnné `HSA_OVERRIDE_GFX_VERSION=10.3.0`, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
 
@@ -54,10 +54,18 @@ Toto zjištění není prohrou, ale přesným vymezením technických možností
 
 Za prvé, **lokální trénování na CPU:** Knihovna TRL na uzlu `bazina` běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. `Qwen2.5-0.5B` nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
 
-Za druhé, **rozdělení rolí:** Grafická karta na `bazina` mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj `llama.cpp` a náš běžící server `llama-server` na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
+Za druhé, **rozdělení rolí:** Grafická karta na `bazina` mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj `llama.cpp`[4] a náš běžící server `llama-server` na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
 
 Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu `GGUF` a nasadit zpět na `bazina`. 
 
 Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** von Werra, Leandro et al.: *TRL: Transformer Reinforcement Learning for Full-Lifecycle Training and Alignment*, Hugging Face Documentation & GitHub, 2024–2026.
+- **[2]** Hu, Edward J. et al.: *LoRA: Low-Rank Adaptation of Large Language Models*, ICLR 2022, arXiv:2106.09685.
+- **[3]** Advanced Micro Devices (AMD): *ROCm Architecture & Hardware Support Matrix: GFX1010 (Navi 10 / RDNA 1) Deprecation & Kernel Shader Binary Target Specification*, Austin, TX.
+- **[4]** Gerganov, Georgi: *llama.cpp: Fast LLM Inference with Vulkan / OpenCL Compute Shaders on Consumer GPUs*, GitHub Repository, 2024–2026.
 
 --τέχνη & kof

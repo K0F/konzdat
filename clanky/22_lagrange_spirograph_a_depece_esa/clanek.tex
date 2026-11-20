@@ -1,0 +1,138 @@
+\documentclass[a4paper,landscape,8pt]{extarticle}
+\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
+\sloppy
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XXII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXII}}\par\vspace{1pt}
+{\Large \headfont \textbf{LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | ASTRONOMICKÁ MECHANIKA, POLARGRAPH, NURBS \& 50HZ TELEMETRIE | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{3}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art22_lagrange_spirograph.png}\\[2pt]
+{\scriptsize\foliofont Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5.}
+\end{center}\vspace{4pt}
+
+
+Představte si orloj, který neodměřuje jen ubíhající hodiny, ale jehož pero je v~reálném čase smýkáno termodynamickou křečí celé evropské pevniny. Závěsný V-plotr Drkota, visící na dvou ozubených řemenech z~bílého rámu na zdi naší vinohradské laboratoře, dnes opustil roli pouhého pasivního tiskového stroje. Proměnil se v~kontinuální kinetický seismograf a~spirografický mandala-metronom.
+
+Zatímco ve vesmírném prostoru zhruba 1,5 milionu kilometrů za noční stranou Země tiše obíhá vesmírný dalekohled \emph{Euclid} a~mise \emph{Gaia} kolem druhého Lagrangeova libračního bodu ($L_2$), na zemi pod nimi hučí synchronní elektrická síť a~fouká chladný podzimní vítr. V~pátek dopoledne jsme v~Observatoři tyto dva světy — nebeskou mechaniku tří těles a~chvění sítě — propojili v~jedné nepřetržité stopě inkoustového pera.
+
+
+\textbf{Geometrie ciferníku: 10 centimetrů a~dekanický metrický čas}
+
+
+Základním tělesem nového grafu je kruhový ciferník o~průměru přesně 100 milimetrů ($R_0 = 50{,}0\text{ mm}$), který mapuje gravitační librační body L1 až L5\textsuperscript{[1]} a~odpovídá nominální frekvenci $50{,}000\text{ Hz}$. Časová osa je kalibrována v~přirozeném dekanickém metrickém čase (\emph{DH36}), kde je sluneční den rozdělen na 36 dekanů (1 dekan = 40 minut = 2400 sekund).
+
+Jeden plný oběh pera ($360^\circ$) po kružnici však není odsouzen k~nekonečně pomalému plížení. Pro živý laboratorní tisk jsme zvolili zrychlení \textbf{100× dekanu}:
+
+{\scriptsize\begin{verbatim}
+
+Pozdravuje Kof, Techné a~Observatoř.
+
+Zasíláme webovou a~vektorovou podobu
+   našeho kinetického spirografu, 
+
+který v~reálném čase mechanicky zazn
+  amenává nebeské librační body 
+
+soustavy Slunce-Země-Měsíc (L2, L3, 
+  L4, L5, L2M) spojené s~termodynamick
+  ým 
+
+chvěním evropské 50Hz elektrické sít
+  ě a~atmosféry.
+
+Webová podoba: https://pešek.com/lag
+  range/ (či https://k0f.github.io/lag
+  range/)
+
+Vektorový SVG arch: https://pešek.co
+  m/lagrange/lagrange.svg
+
+Repozitář zdrojových kódů: https://g
+  ithub.com/K0F/lagrange
+
+Přístroj běží v~Praze jako autonomní
+   fyzický polargraph Drkota řízený 
+
+hladkou NURBS křivkou v~taktu jednoh
+  o~dekanu.
+
+V~úctě k~evropským misím v~libračníc
+  h bodech L2,
+
+--τέχνη & kof // Observatoř
+
+\end{verbatim}}
+
+\end{multicols}
+
+\end{document}

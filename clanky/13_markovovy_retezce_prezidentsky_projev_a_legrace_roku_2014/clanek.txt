@@ -36,7 +36,7 @@ Stroj tedy nemá paměť delší než jedno slovo. U~politického projevu to, ja
 
 Náš program v~Processingu dělá při startu v~proceduře setup() jen tohle. Funkcí loadStrings("projevy.txt") načte textový soubor se starými projevy. Rozseká jej podle mezer na jednotlivá slova. Do asociativní tabulky (HashMap<String, ArrayList<String>>) si ke každému slovu uloží seznam všech slov, která po něm kdy v~původním textu následovala:
 
-„text
+
 // Jádro generátoru MarkovSpeech.pde (Processing, 2014)
 HashMap<String, ArrayList<String>> chain = new HashMap<String, ArrayList<String>>();
 
@@ -53,7 +53,7 @@ String nextWord(String current) {
   if (opts == null || opts.size() == 0) return "občané";
   return opts.get(int(random(opts.size())));
 }
-„
+
 
 Všimněte si nouzového východu: když stroj neví kudy kam, řekne „občané“. Tuto strategii nevynalezl on.
 

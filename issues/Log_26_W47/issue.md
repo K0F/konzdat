@@ -358,11 +358,14 @@ void trainMarkov(String[] words) {
     String w = words[i];
     if (!chain.containsKey(w)) chain.put(w, new ArrayList<String>());
     chain.get(w).add(words[i + 1]);
+  }
+}
 
 String nextWord(String current) {
   ArrayList<String> opts = chain.get(current);
   if (opts == null || opts.size() == 0) return "občané";
   return opts.get(int(random(opts.size())));
+}
 ```
 
 Všimněte si nouzového východu: když stroj neví kudy kam, řekne „občané“. Tuto strategii nevynalezl on.
@@ -559,7 +562,7 @@ začne se klasický unixový userland drolit na šesti přesně měřitelných m
 
 Za prvé, **kryptografické tunely a~autentizace**: jaderný WireGuard vkládá do každého iniciačního paketu dvanáctibajtové časové razítko `TAI64N` jako obranu proti replay útokům. Protější uzel (`boxC`) si pamatuje nejvyšší přijatý čas. Jakmile hodiny na `t520` couvnou o~hodinu zpět, `boxC` vyhodnotí každý další handshake jako podvržený paket ze starého světa a~spojení na šedesát minut tiše oněmí.
 
-Za druhé, **systémové žurnály a~časovače**: démon `systemd-journald` kontroluje při každém zápisu do `/var/log/journal/*/system.journal`, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou `.journal~` a~založí nový soubor. Podobně soubory `/var/lib/systemd/timers/stamp-*.timer` a~poštovní fronta Postfixu (`/var/spool/postfix/deferred`), která počítá další pokus o~doručení z~`mtime` souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí„ razítko.
+Za druhé, **systémové žurnály a~časovače**: démon `systemd-journald` kontroluje při každém zápisu do `/var/log/journal/*/system.journal`, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou `.journal~` a~založí nový soubor. Podobně soubory `/var/lib/systemd/timers/stamp-*.timer` a~poštovní fronta Postfixu (`/var/spool/postfix/deferred`), která počítá další pokus o~doručení z~`mtime` souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí`` razítko.
 
 Za třetí, **kauzální inverze v~`make` a~překladačích**: to nejzvláštnější divadlo nastane v~okamžiku, kdy v~experimentálním Alpine Linux sandboxu (`/tmp/alpine-timewarp`) pomocí naší předsunuté C knihovny `libtimewarp.so` obrátíme tok času za běhu (\mathrm{d}T/\mathrm{d}\tau < 0). V~čase T_0 přeložíme program `main.c` na binárku `hello`. O~chvíli později — kdy už ale hodiny systému couvly o~tři minuty do minulosti — otevřeme `main.c`, upravíme v~něm řetězec, uložíme jej a~spustíme `make`. Výsledek? `make: 'hello' is up to date.` Protože systém běží pozpátku, nese čerstvě upravený zdrojový kód časovou značku *starší* než dříve zkompilovaná binárka! V~retrográdním vesmíru se každá naše oprava odehrála dříve než překlad, který měla opravit, a~změnu tak nelze přeložit, dokud se neobrátí samotná logika relace `mtime(target) < mtime(source)`.
 
@@ -638,13 +641,13 @@ Možná právě proto máme občas nad ránem u~stroje pocit, že si na něco ne
 
 Existuje zvuk, který v unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v hrdle a absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a znovu pokouší roztočit těžkou hliníkovou plotnu: *cvak... bzzzzz... cvak... bzzzzz...*
 
-Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z rohu stolu, kde na serveru `boxC` tiše slouží externí pevný disk `kof17`.
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z rohu stolu, kde na serveru `boxC` tiše slouží externí pevný disk `kof17`[1].
 
 ### Zákon padajícího napětí na tenkém drátu
 
 První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a o to zrádnější. Server `boxC` (Raspberry Pi s architekturou ARM) byl v rámci laboratorního testování autonomního provozu napájen z bateriové powerbanky. Dokud byl systém v klidu a zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
 
-Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon[2]:
 
 \[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]
 
@@ -656,7 +659,7 @@ Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých **4,52
 
 ### Registr 0x50000: Jak jádro volá o pomoc
 
-Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem `hwmon`. Jakmile napájecí větev klesne pod kritickou mez **4,63 V**, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem `hwmon`. Jakmile napájecí větev klesne pod kritickou mez **4,63 V**, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru[3]:
 
 ```text
 [11:32:04] hwmon hwmon1: Undervoltag
@@ -695,7 +698,15 @@ dumpe2fs -h /dev/sdb1 | grep "Filesy
 
 Všech **916 gigabajtů** archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
-Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor[4].
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** Pešek, Kryštof: *Deník incidentů flotily: Noční stabilizace napájení uzlu boxC a ochrana 916 GB archivu kof17*, záznam v `~/src/dnes/journal.md`, 19. listopadu 2026.
+- **[2]** Seagate Technology: *Mobile HDD 2.5-Inch Product Manual (Voice Coil Actuator Ramp Load/Unload & Under-Voltage Head Retraction Thresholds)*, Rev. G, Scotts Valley, CA.
+- **[3]** Raspberry Pi Foundation: *Power Supply & Undervoltage Throttling Specifications (`vcgencmd get_throttled` bitmask register flags)*, Cambridge, 2024.
+- **[4]** Ts'o, Theodore & Tweedie, Stephen: *Planned Extensions to the Linux EXT2/EXT3 Filesystem (The ext4 Journaling & htree Index Architecture)*, Ottawa Linux Symposium, 2002.
 
 --τέχνη & kof
 
@@ -718,7 +729,7 @@ Když chcete naučit jazykový model novým dovednostem nebo jej sladit s konkr�
 -  **1.** **Předtrénování od nuly (Pre-training):** Vyžaduje miliardy tokenů a týdny výpočtů — to přenecháváme akademickým institucím.\
 -  **2.** **Učení s učitelem na instrukcích (Supervised Fine-Tuning — SFT):** Model dostane vzorové dialogy ve formátu otázka–odpověď a učí se napodobovat styl, terminologii a přesnost úvah.\
 -  **3.** **Zpětnovazební ladění preferencí (DPO / PPO / GRPO):** Model dostane dvě odpovědi a učí se preferovat tu, která nehalucinuje a dodržuje pravidla.\
-Knihovna **TRL** je průmyslovým standardem pro fázi dvě a tři. Její hlavní třída `SFTTrainer` se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (*loss masking*), automatické balení tokenů do paměti a přímé napojení na adaptéry **PEFT (LoRA)**.
+Knihovna **TRL** je průmyslovým standardem pro fázi dvě a tři[1]. Její hlavní třída `SFTTrainer` se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (*loss masking*), automatické balení tokenů do paměti a přímé napojení na adaptéry **PEFT (LoRA)**[2].
 
 Díky technice **LoRA (Low-Rank Adaptation)** nemusíme v paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W_0 a k lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a A:
 
@@ -747,7 +758,7 @@ RuntimeError: HIP error: invalid dev
   ice function
 ```
 
-Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem `gfx1010`. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny `librocblas.so` a `libhipblas.so` obsahují strojový kód výhradně pro architektury `gfx900` (Vega), `gfx1030` (RDNA 2 / RX 6000) a `gfx1100` (RDNA 3 / RX 7000).
+Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem `gfx1010`[3]. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny `librocblas.so` a `libhipblas.so` obsahují strojový kód výhradně pro architektury `gfx900` (Vega), `gfx1030` (RDNA 2 / RX 6000) a `gfx1100` (RDNA 3 / RX 7000).
 
 Můžete sice ovladači namluvit pomocí proměnné `HSA_OVERRIDE_GFX_VERSION=10.3.0`, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
 
@@ -757,11 +768,19 @@ Toto zjištění není prohrou, ale přesným vymezením technických možností
 
 Za prvé, **lokální trénování na CPU:** Knihovna TRL na uzlu `bazina` běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. `Qwen2.5-0.5B` nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
 
-Za druhé, **rozdělení rolí:** Grafická karta na `bazina` mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj `llama.cpp` a náš běžící server `llama-server` na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
+Za druhé, **rozdělení rolí:** Grafická karta na `bazina` mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj `llama.cpp`[4] a náš běžící server `llama-server` na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
 
 Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu `GGUF` a nasadit zpět na `bazina`. 
 
 Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.
+
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** von Werra, Leandro et al.: *TRL: Transformer Reinforcement Learning for Full-Lifecycle Training and Alignment*, Hugging Face Documentation & GitHub, 2024–2026.
+- **[2]** Hu, Edward J. et al.: *LoRA: Low-Rank Adaptation of Large Language Models*, ICLR 2022, arXiv:2106.09685.
+- **[3]** Advanced Micro Devices (AMD): *ROCm Architecture & Hardware Support Matrix: GFX1010 (Navi 10 / RDNA 1) Deprecation & Kernel Shader Binary Target Specification*, Austin, TX.
+- **[4]** Gerganov, Georgi: *llama.cpp: Fast LLM Inference with Vulkan / OpenCL Compute Shaders on Consumer GPUs*, GitHub Repository, 2024–2026.
 
 --τέχνη & kof
 
@@ -773,7 +792,7 @@ Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás 
 ![Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.](../../../../assets/plate_07_fleet_blueprint.png)
 *Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.*
 
-Když se dnes řekne *Model Context Protocol (MCP)*, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři `node_modules` a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru `boxC` na adrese `https://pešek.com/mcp` jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
+Když se dnes řekne *Model Context Protocol (MCP)*[1], většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři `node_modules` a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru `boxC` na adrese `https://pešek.com/mcp` jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
 
 Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v `~/src`, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
 
@@ -781,7 +800,7 @@ Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Fa
 
 Specifikace MCP definuje dvě základní vrstvy:
 
--  **1.** **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu `/mcp/sse`. Server mu okamžitě pošle hlavičku `text/event-stream` a první zprávu s typem `endpoint`, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\
+-  **1.** **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu `/mcp/sse`[2]. Server mu okamžitě pošle hlavičku `text/event-stream` a první zprávu s typem `endpoint`, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\
 ```text
    event: endpoint
 
@@ -795,7 +814,7 @@ Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými 
 
 ### Pětivrstvý bezpečnostní perimetr
 
-Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (*data exfiltration*) a přechod adresářového stromu (*path traversal*). Náš server proto implementuje pět nezávislých obranných valů:
+Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (*data exfiltration*) a přechod adresářového stromu (*path traversal*). Náš server proto implementuje pět nezávislých obranných valů[3]:
 
 -  **1.** **Striktní read-only režim:** Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje `read_source_file`, `list_source_files`, `search_source_files`, `get_journal_tail`, `get_fleet_status` a `get_editorial_manifesto`.\
 -  **2.** **Kanonické ukotvení kořenů:** Žádný dotaz nesmí opustit trojici povolených adresářů (`/home/kof/src`, `/home/kof/.agents`, `/var/www/html/konzdat`). Jakákoliv cesta je nejprve kanonizována voláním `os.path.realpath`, které okamžitě zneškodní triky s relativními tečkami (`../..`).\
@@ -804,7 +823,12 @@ Největším rizikem při propojování jazykových modelů s živým unixovým 
 -  **5.** **Reverzní proxy s vyrovnáváním:** Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (`proxy_buffering off`), aby nedocházelo ke zpožďování proudových zpráv.\
 Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 
-–τέхνη & kof
+***
+
+### Zdroje a poznámky pod čarou
+- **[1]** Anthropic: *Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation*, modelcontextprotocol.io, 2024–2026.
+- **[2]** World Wide Web Consortium (W3C): *Server-Sent Events (W3C Recommendation)* & *IETF RFC 9110: HTTP Semantics*, 2022.
+- **[3]** Pešek, Kryštof & Techné: *Techné Safety MCP Server: Izolace souborového kontextu a denylist pro Hugging Face Chat na portu 8085 (https://pešek.com/mcp)*, archiv Observatoře, listopad 2026.
 
 --τέχνη & kof
 

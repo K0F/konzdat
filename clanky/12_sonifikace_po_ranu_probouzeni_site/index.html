@@ -255,7 +255,7 @@
 <h4>Fyzika kmitočtu 50 Hz: Evropa jako jeden velký setrvačník</h4>
 <p>Abychom rozuměli tomu, co po ránu ve sluchátkách posloucháme, musíme si připomenout jednu věc z~elektrotechniky. Napětí v~zásuvce nekmitá na frekvenci 50{,}000 Hz proto, že by ji někde řídil krystalový oscilátor jako v~hodinkách. Žádný centrální metronom v~Bruselu není.</p>
 <p>Kmitočet v~evropské propojené soustavě ENTSO-E (od Portugalska až po Polsko a~Turecko) je přímým mechanickým odrazem otáček synchronních generátorů. Točí se v~parních, jaderných a~vodních elektrárnách, které jsou zrovna k~síti připojeny. Všechny dohromady tvoří jediný obří setrvačník rozložený přes půl kontinentu. Platí pro něj pohybová rovnice rotujících hmot (<em>swing equation</em>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>:</p>
-<div class="math-block" style="text-align:center; font-family:'Linux Libertine O', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">\frac{df(<i>t</i>)}{dt} = \frac{<i>f</i><sub>0</sub>}{2 <i>H</i> <i>S</i><sub>@@UPRIGHT:celk@@</sub>} ≤ft( <i>P</i><sub>@@UPRIGHT:výroba@@</sub>(<i>t</i>) - <i>P</i><sub>@@UPRIGHT:spotřeba@@</sub>(<i>t</i>) \right)</div>
+<div class="math-block" style="text-align:center; background:#dadada; padding:8px 12px; margin:10px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><img src="../../assets/math/math_5bfa84064fb0.png" alt="\frac{df(t)}{dt} = \frac{f_0}{2 H S_{\text{celk}}} \left( P_{\text{výroba}}(t) - P_{\text{spotřeba}}(t) \right)" class="math-img" style="max-width:100%; height:auto; display:inline-block; vertical-align:middle;" /><div class="math-tex" style="display:none;">\frac{df(t)}{dt} = \frac{f_0}{2 H S_{\text{celk}}} \left( P_{\text{výroba}}(t) - P_{\text{spotřeba}}(t) \right)</div></div>
 <p>kde f_0 = 50 Hz je jmenovitý kmitočet, H je celková konstanta mechanické setrvačnosti turbín a~S_{celk} je celkový instalovaný výkon soustavy.</p>
 <p>Lidsky řečeno: když domácnosti a~továrny chtějí víc, než elektrárny právě dodávají (P_{spotřeba} &gt; P_{výroba}), chybějící energie se vezme z~kinetické energie rotujících ocelových válců turbín. Všechny generátory v~Evropě nepatrně zpomalí. Kmitočet v~zásuvce klesne třeba na 49{,}965 Hz. Je-li proudu naopak přebytek, turbíny se o~zlomek otáčky rozběhnou a~frekvence stoupne nad 50{,}000 Hz. Síť tedy nemá žádnou skrytou rezervu v~šuplíku. Půjčuje si přímo ze své vlastní hybnosti.</p>
 <h4>Cívka u&nbsp;zdi a&nbsp;sdílená paměť místo budíku</h4>
@@ -263,7 +263,17 @@
 <p>Program s~vysokou přesností měří časové intervaly mezi průchody napětí nulou (<em>zero-crossing detection</em>). Naměřenou odchylku Δ f(t) = f(t) - 50 Hz zapisuje přes bezuzávěrový (<em>lock-free</em>) kruhový buffer přímo do sdílené paměti <code>/dev/shm</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>. Data tak nikdy nesáhnou na disk. Ten si může dál spát, i~když my už nespíme.</p>
 <h4>Jak zesílit tisícinu hertzu</h4>
 <p>Samotných 50 Hz slyší lidské ucho jen jako hluboké, jednotvárné bručení transformátoru. Změnu o~několik tisícin hertzu v~něm pouhým sluchem nepoznáte. Proto tuto nepatrnou odchylku Δ f v~programu mnohonásobně zesílíme. Pak na ni navážeme parametry syntézy v~prostředí <em>SuperCollider</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>:</p>
-<p>„<code>text // SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25| var df = freq_grid - 50.0; var beat_freq = df.abs <em> 120.0; // Zesílení záznějů 120x var mod_idx = (df </em> 100.0).squared.clip(0.0, 18.0); var carrier = SinOsc.ar(100.0 + [0, beat_freq], SinOsc.ar(50.0) <em> mod_idx); var sub = (SinOsc.ar(50.0 + (df </em> 40.0)) <em> (1.0 + (df.neg.max(0) </em> 30.0))).tanh; var sig = LPF.ar(carrier + (sub <em> 0.6), 400.0 + (mod_idx </em> 180.0)); Out.ar(0, sig * amp); }).add; „</code></p>
+<pre><code>// SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz
+SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25|
+    var df = freq_grid - 50.0;
+    var beat_freq = df.abs * 120.0; // Zesílení záznějů 120x
+    var mod_idx = (df * 100.0).squared.clip(0.0, 18.0);
+    var carrier = SinOsc.ar(100.0 + [0, beat_freq],
+                            SinOsc.ar(50.0) * mod_idx);
+    var sub = (SinOsc.ar(50.0 + (df * 40.0)) * (1.0 + (df.neg.max(0) * 30.0))).tanh;
+    var sig = LPF.ar(carrier + (sub * 0.6), 400.0 + (mod_idx * 180.0));
+    Out.ar(0, sig * amp);
+}).add;</code></pre>
 <p>Odchylka tedy řídí tři věci najednou: rychlost záznějů, jas modulace a~hrubost spodního vrčení. Čím víc síť trpí, tím víc to slyšíte.</p>
 <h4>Dvě dějství: od spánku k~první tramvaji</h4>
 <p>Posloucháte-li tento živý zvukový obraz před svítáním se šálkem horké kávy v~ruce, zažijete dvě odlišná dějství:</p>
