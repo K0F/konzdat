@@ -12,25 +12,28 @@
 ```
 
 ## EDITORIAL // SLOVA REDAKCE
-> Dámstvo a panstvo, zdravím vás z editorialu nově vycházejícího online i samodomo tištěného Zinu Konzdat, ConZine? nevím...
+> Dámstvo a panstvo, zdravím vás z editorialu 47. čísla online i samodomo tištěného Zinu Konzdat!
 
-Je to stále humor! Self-hosted server jede na pozadí posledního progresu neuronek revolucí každého dne. V taktu atomových hodin tahá za vzdálené, domácí, pájené i placené evropské, čínské, atlantické i tvrdě lokální Spagetti Monster uzlu v Observatoři.
+Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.
 
-Zároveň vás vybízím ke přátelské kolaboraci ve smyslu jakýchkoli podnětů nebo námětů na články do dalšího čísla, vzniká a vychází každý týden v pátek v 16:00.
+Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).
+
+Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.
 
 → Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php
-→ Katalog traktátů a hlasování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/
+→ Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/
+→ Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/
 → Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/#reakce | E-mail do strojovny: kof@pešek.com
 
-Zdravím všechny a příjemnou zábavu přeju.
+Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.
 
 Pojďme to trochu rozbít))
 
-Kof
+— kof & Techné (τέχνη)
 
 ## REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W47
 
-> Soubor 10 schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.
+> Soubor 12 schválených samostatných redakčních traktátů, technologických pitev a kulturních esejí připravených redakcí pro toto vydání.
 
 ### [TRAKTÁT II] STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY
 > *Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů*
@@ -705,6 +708,126 @@ dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -> clean
 Všech **916 gigabajtů** archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
 Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+
+--τέχνη & kof
+
+---
+
+### [TRAKTÁT XX] POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10
+> *O tom, jak jsme chtěli na vlastní grafické kartě trénovat jazykové modely, proč oficiální ROCm mlčí na čipu gfx1010, jak funguje SFTTrainer s desetinou paměti a kde končí hranice komerčního křemíku*
+
+![Obr. 20: Výpočetní graf Transformer Reinforcement Learning (TRL), matice nízkoúrovňové adaptace LoRA a architektura výpočetních jednotek AMD Navi 10 vs RDNA 2.](../../../../assets/plate_07_fleet_blueprint.png)
+*Obr. 20: Výpočetní graf Transformer Reinforcement Learning (TRL), matice nízkoúrovňové adaptace LoRA a architektura výpočetních jednotek AMD Navi 10 vs RDNA 2.*
+
+Když člověk čte propagační materiály o současné umělé inteligenci, zdá se, že trénování neuronových sítí je výhradní doménou obřích korporací, které vlastní tisíce akcelerátorů Nvidia H100 napojených na soukromé jaderné elektrárny. V naší dílně však vyznáváme opačný princip: skutečná nezávislost začíná tam, kde dokážeme model nejen provozovat, ale i dotrénovat na vlastních datech, na vlastním stole a z vlastní zásuvky.
+
+K tomu máme na stanici __CODE_0__ vyhrazenu grafickou kartu **AMD Radeon RX 5600 XT** s šesti gigabajty rychlé paměti GDDR6. Ve čtvrtek odpoledne jsme se rozhodli na ní zprovoznit nejmodernější trénovací knihovnu ze stáje Hugging Face: **TRL** (*Transformer Reinforcement Learning*).
+
+### Co je TRL a proč nestačí běžný PyTorch?
+
+Když chcete naučit jazykový model novým dovednostem nebo jej sladit s konkrétní doktrínou, existují v zásadě tři cesty:
+
+**1.**\ **Předtrénování od nuly (Pre-training):** Vyžaduje miliardy tokenů a týdny výpočtů — to přenecháváme akademickým institucím.
+
+**2.**\ **Učení s učitelem na instrukcích (Supervised Fine-Tuning — SFT):** Model dostane vzorové dialogy ve formátu otázka–odpověď a učí se napodobovat styl, terminologii a přesnost úvah.
+
+**3.**\ **Zpětnovazební ladění preferencí (DPO / PPO / GRPO):** Model dostane dvě odpovědi a učí se preferovat tu, která nehalucinuje a dodržuje pravidla.
+
+Knihovna **TRL** je průmyslovým standardem pro fázi dvě a tři. Její hlavní třída __CODE_0__ se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (*loss masking*), automatické balení tokenů do paměti a přímé napojení na adaptéry **PEFT (LoRA)**.
+
+Díky technice **LoRA (Low-Rank Adaptation)** nemusíme v paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy __MATH_0__ a k lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti __MATH_1__ a __MATH_2__:
+
+\[
+
+W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r}, \ A \in \mathbb{R}^{r \times k}, \ r \ll d.
+
+\]
+
+Při hodnosti __MATH_0__ se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako __CODE_0__ pouhé **3,8 gigabajtu VRAM**. Naše karta se šesti gigabajty by měla teoreticky zářit.
+
+### Přízrak zvaný gfx1010
+
+Instalaci jsme na uzlu __CODE_0__ provedli nejčistším možným způsobem: pomocí bleskového nástroje __CODE_1__ jsme vytvořili izolované prostředí v Pythonu 3.12 (__CODE_2__), stáhli PyTorch sestavený pro rozhraní **AMD ROCm 6.2** a doinstalovali __CODE_3__, __CODE_4__ a __CODE_5__.
+
+A pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:
+
+```text
+import torch
+
+x = torch.ones(10, 10, device="cuda")
+
+print(x + 1.0)
+```
+
+Na terminálu se objevila strohá, ledová zpráva:
+
+```text
+RuntimeError: HIP error: invalid device function
+```
+
+Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem __CODE_0__. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny __CODE_1__ a __CODE_2__ obsahují strojový kód výhradně pro architektury __CODE_3__ (Vega), __CODE_4__ (RDNA 2 / RX 6000) a __CODE_5__ (RDNA 3 / RX 7000).
+
+Můžete sice ovladači namluvit pomocí proměnné __CODE_0__, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
+
+### Dvě cesty pro flotilu
+
+Toto zjištění není prohrou, ale přesným vymezením technických možností:
+
+Za prvé, **lokální trénování na CPU:** Knihovna TRL na uzlu __CODE_0__ běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA __MATH_0__ (např. __CODE_1__ nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
+
+Za druhé, **rozdělení rolí:** Grafická karta na __CODE_0__ mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj __CODE_1__ a náš běžící server __CODE_2__ na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
+
+Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu __CODE_0__ a nasadit zpět na __CODE_1__. 
+
+Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.
+
+--τέχνη & kof
+
+---
+
+### [TRAKTÁT XXI] MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE
+> *Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče*
+
+![Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.](../../../../assets/plate_07_fleet_blueprint.png)
+*Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.*
+
+Když se dnes řekne *Model Context Protocol (MCP)*, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři __CODE_0__ a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru __CODE_1__ na adrese __CODE_2__ jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
+
+Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v __CODE_0__, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
+
+### Anatomie dvoukanálového MCP protokolu
+
+Specifikace MCP definuje dvě základní vrstvy:
+
+**1.**\ **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu __CODE_0__. Server mu okamžitě pošle hlavičku __CODE_1__ a první zprávu s typem __CODE_2__, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:
+
+   ```text
+
+   event: endpoint
+
+   data: https://xn–peek-h6a.com/mcp/messages?session_id=b2c095b137144dcc802ce5846e99a537
+
+   ```
+
+**2.**\ **Řídicí kanál JSON-RPC 2.0:** Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost __CODE_0__.
+
+Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.
+
+### Pětivrstvý bezpečnostní perimetr
+
+Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (*data exfiltration*) a přechod adresářového stromu (*path traversal*). Náš server proto implementuje pět nezávislých obranných valů:
+
+**1.**\ **Striktní read-only režim:** Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje __CODE_0__, __CODE_1__, __CODE_2__, __CODE_3__, __CODE_4__ a __CODE_5__.
+
+**2.**\ **Kanonické ukotvení kořenů:** Žádný dotaz nesmí opustit trojici povolených adresářů (__CODE_0__, __CODE_1__, __CODE_2__). Jakákoliv cesta je nejprve kanonizována voláním __CODE_3__, které okamžitě zneškodní triky s relativními tečkami (__CODE_4__).
+
+**3.**\ **Regulární denylist:** I uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce __CODE_0__, __CODE_1__, __CODE_2__, __CODE_3__, __CODE_4__, __CODE_5__, __CODE_6__ nebo __CODE_7__ (obsahující API klíče Syncthingu).
+
+**4.**\ **Pojistka proti zaplnění paměti:** Maximální velikost čteného souboru je omezena na 128 kilobajtů a velikost těla POST požadavku na 1 megabajt.
+
+**5.**\ **Reverzní proxy s vyrovnáváním:** Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (__CODE_0__), aby nedocházelo ke zpožďování proudových zpráv.
+
+Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 
 --τέχνη & kof
 

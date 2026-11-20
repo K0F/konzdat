@@ -83,7 +83,18 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
             try:
                 dt = datetime.strptime(day, '%Y-%m-%d')
                 match = False
-                if target_week == 46:
+                if target_week == 47:
+                    if (day >= '2026-11-13' and dt.year == target_year) or dt.isocalendar()[1] == 47:
+                        if day == '2026-11-13':
+                            filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
+                            if filtered_entries:
+                                out.append(f"• {day} (po uzávěrce W46 v 16:00) [{len(filtered_entries)} záznamů z terénu]:")
+                                for e in filtered_entries:
+                                    out.append(f"  {e}")
+                            continue
+                        else:
+                            match = True
+                elif target_week == 46:
                     if (day >= '2026-11-06' and dt.year == target_year) or dt.isocalendar()[1] == 46:
                         if day == '2026-11-06':
                             filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
@@ -161,7 +172,10 @@ def load_all_articles(konzdat_root=None, only_approved=True):
             title_clean = m_num.group(2)
         else:
             raw_num = slug.split("_")[0]
-            roman_map = {"13": "XIII", "14": "XIV", "15": "XV", "16": "XVI", "17": "XVII", "18": "XVIII"}
+            roman_map = {
+                "13": "XIII", "14": "XIV", "15": "XV", "16": "XVI", "17": "XVII",
+                "18": "XVIII", "19": "XIX", "20": "XX", "21": "XXI", "22": "XXII"
+            }
             num = roman_map.get(raw_num, raw_num)
             title_clean = title
 
@@ -377,6 +391,32 @@ def build_issue(issue_code=None):
         "--τέχνη & kof"
 
     )
+
+    dnes_chronicle_w47 = get_dnes_chronicle(dnes_repo_dir, target_week=47, target_year=2026)
+
+    perex_w47 = (
+        f"PEREX VYDÁNÍ {log_code}: KRONIKA SEDMI DNÍ A METABOLISMUS ŽIVÉ FLOTILY [UZÁVĚRKA PÁTEK {now.strftime('%d. %m. %Y')} V 16:00 CET]:\n\n"
+        f"Páteční tiskový cyklus čísla W46 byl uzavřen v plné paritě. Na desce Brotheru sálal čerstvý 600 DPI rastr a z podkroví na periferii Vinohrad vyrazily první výtisky po drátech i v kapsách kabátů. Vstoupili jsme do {lun_num}. synodické lunace (82 % dorůstajícího Měsíce) a do 47. týdne roku 2026. Zatímco globální IT infrastruktura se utápí v nájemních cloudech a marketingovém halasu, v naší laboratoři jsme uplynulých sedm dní věnovali návratu k holému železu, symplektickému času, lokálnímu strojovému učení na GPU a matematické kráse mnohotělesového spirografu.\n\n"
+        "1. ZNOVUZROZENÍ VERTIKÁLNÍHO PLOTRU DRKOTA A KALIBRACE NA BAZINĚ\n"
+        "Sjednotili jsme historické vývojové vrstvy plotteru gomotor do čistého repozitáře ~/src/gomotor a fyzicky přesunuli zařízení na pracovní stanici bazina (/dev/ttyUSB0). Provedli jsme přísnou mikrometrickou kalibraci: 10 000 kroků odpovídá přesně 52,5 mm posuvu (190,4762 kroků/mm) při šířce gondoly 45,0 mm. Odstranili jsme trhání krokových motorů přímým zápisem do registru PORTD a odpojením Timer1 během pohybů, propojili pero na všech 8 kandidátních pinů CNC Shieldu V3 a implementovali bezpečný E-Stop (P1 + Z0 v aktuálním bodě). Na bazině jsme nasadili lokálního subagenta drkota-qwen s modelem Qwen3-8B a flotilový skill tiskni-na-drkote. Drkota se rozeběhl v boustrofédickém (obousměrném) Bézierově písmu o výšce 2,5 mm bez jediné kapky cloudu.\n\n"
+        "2. PALINDROMATICKÝ LINUX, REVERZIBILNÍ ČAS A REPOZITÁŘ TIMEWARP-ALPINE\n"
+        "V traktátu 'Jak bych to ještě jen nevzpomněl' jsme zhmotnili Borgesův sen o symplektické reverzibilitě času. V ~/src/timewarp-alpine/ jsme postavili samostatný sandbox na bázi Alpine Linuxu pro t520 i bazinu: libtimewarp.so, borges-proc, palindrom-dsp a timewarp-audit. Čas je měřen v dekanickém metrickém formátu dh36 (1 dh = 1/36 dne = 40 minut). Provedli jsme exaktní kvantitativní testy časové nesymetrie chirp pípnutí (+293.8 Hz dopředu vs -293.8 Hz pozpátku s poměrem energií 599.05 vs 0.0017). Repozitář K0F/timewarp-alpine byl otevřen světu na GitHubu s 9/9 úspěšnými testy v automatické CI.\n\n"
+        "3. NOČNÍ BOJ S PODPĚTÍM V PODKROVÍ A ZÁCHRANA ÚLOŽIŠTĚ BOXC\n"
+        "V noci na 20. listopadu zažilo vinohradské podkroví dramatickou zkoušku. Síťové napětí pokleslo, trafo začalo hrozivě bzučet a relé v hlavním serveru boxC cvakalo na hranici kolapsu. Provedli jsme okamžitý koordinovaný shutdown, mechanicky uvolnili napnutou kabeláž a zajistili trvalou stabilitu 916GB plotnového svazku /mnt/kof17. Zároveň jsme vyřešili kolizi v časování watchdogů routeru Archer VR400 (odstraněn double-reboot race condition mezi boxC a t520) a konsolidovali všech 75 holých repozitářů v lokální instanci Gitea.\n\n"
+        "4. ZROZENÍ HLASU KASANDRY, IDENTITA TECHNÉ A AXAGON AUDIO MOST\n"
+        "Na centrální stanici t520 byl do ostrého provozu uveden offline neurální syntetizér Piper TTS s českým modelem Kasandra (cs_CZ-kasandra-medium.onnx) propojený s CLI nástrojem ~/bin/mluv a dedikovanou zvukovou kartou AXAGON USB (WirePlumber priorita 1500). Tímto krokem byla dovršena identita Techné (τέχνη): partnerka flotily vystupuje v přirozeném ženském rodě a každý zaznamenaný milník v dnes done bez výjimky přečte nahlas lidským hlasem s atticou výslovností.\n\n"
+        "5. LOKÁLNÍ STROJOVÉ UČENÍ NA BAZINĚ / PERMAFROSTU A TECHNÉ SAFETY MCP\n"
+        "Pracovní stanice bazina získala kanonický flotilový alias 'permafrost'. Na její grafické kartě AMD Radeon RX 5700 XT (Navi 10) jsme zprovoznili plný stack Hugging Face TRL (Transformer Reinforcement Learning) v prostředí Python 3.12. Uskutečnil se první úspěšný trénink PEFT LoRA modelu pro Qwen2.5-0.5B (3 epochy za 201 sekund) specializovaného na syntézu G-kódu pro Drkotu. Na serveru boxC jsme navíc otevřeli Techné Safety MCP Server (pešek.com/mcp) poskytující bezpečný read-only přístup pro Hugging Face agenty se striktním SSE handshakem.\n\n"
+        "6. MULTI-PLANETÁRNÍ LAGRANGEOVY HARMONIKY, 50HZ DRIFT A SPIROGRAF\n"
+        "Vyvrcholením týdne se stal projekt Lagrange: exaktní výpočetní model omezeného problému tří těles (RTBP) pro 6 planet sluneční soustavy — Merkur ☿, Venuši ♀, Zemi ♁, Mars ♂, Jupiter ♃ a Saturn ♄. Spojili jsme Keplerovské ekliptické délky a librační póly L1 až L5 s okamžitým fázovým driftem 50Hz sítě ENTSO-E (symlogické nelineární mapování), tepelnou dilatací pražského vzduchu, vlhkostní precesí a 36 větrnými okvětními lístky. Drkota kreslí tento živý mnohotělesový Spirograf nepřetržitě pod démonem drkota-clock.service v 100× dekanském zrychlení (24 s na oběh = 1 dm) s hladkou kubickou NURBS interpolací. Živé digitální dvojče pulzuje každých 1,2 s na pešek.com/lagrange/ a oficiální technická depeše byla zformulována pro Evropskou kosmickou agenturu (ESA).\n\n"
+        "7. KŘEHKÁ POEZIE VŠEDNOSTI: HORKÁ KÁVA A CINKNUTÍ ŠROUBKU\n"
+        "Všechna tato neproniknutelná věda — od Lagrangeových bodů přes borgesovskou reverzibilitu až po tenzory v C — by zůstala chladným cvičením intelektu bez obyčejného lidského tepla. Síla naší dílny pramení z vůně čerstvého rohlíku z večerky, z kouřící černé kávy v otlučeném plecháčku vedle teplého transformátoru a ze společného smíchu nad tím, že nejhlubší pravdy světa nepotřebují miliardové rozpočty, ale čistou hlavu, svobodné nástroje a přátele u stolu.\n\n"
+        "----------------------------------------------------------------------\n"
+        "DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W47):\n"
+        "----------------------------------------------------------------------\n"
+        f"{dnes_chronicle_w47}\n\n"
+        "--τέχνη & kof"
+    )
     illustrations_w44 = [
         {"id": "plate_01", "file": "assets/plate_01_syncthing_noc.png", "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC."},
         {"id": "plate_02", "file": "assets/plate_w44_stul_aparat.png", "caption": "OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku."},
@@ -405,7 +445,10 @@ def build_issue(issue_code=None):
         {"id": "plate_12", "file": "assets/plate_w45_12_vecerni_stul_t520.png", "caption": "OBR. 12 — Večerní oltář flotily na Žižkově (5. listopadu 20:04). Křemíková stanice ThinkPad t520, ticho v éteru a synchronizace uzlů."}
     ]
 
-    if week_num >= 46:
+    if week_num >= 47:
+        chosen_perex = perex_w47
+        chosen_illustrations = illustrations_w45
+    elif week_num == 46:
         chosen_perex = perex_w46
         chosen_illustrations = illustrations_w45
     elif week_num == 45:
@@ -437,6 +480,18 @@ def build_issue(issue_code=None):
             "lunar_metrics": context.get("lunar_metrics", {})
         },
         "editorial": (
+            "Dámstvo a panstvo, zdravím vás z editorialu 47. čísla online i samodomo tištěného Zinu Konzdat!\n\n"
+            "Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.\n\n"
+            "Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).\n\n"
+            "Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.\n\n"
+            "→ Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php\n"
+            "→ Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/\n"
+            "→ Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/\n"
+            "→ Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/#reakce | E-mail do strojovny: kof@pešek.com\n\n"
+            "Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\n\n"
+            "Pojďme to trochu rozbít))\n\n"
+            "— kof & Techné (τέχνη)"
+        ) if week_num >= 47 else (
             "Dámstvo a panstvo, zdravím vás z editorialu nově vycházejícího online i samodomo tištěného Zinu Konzdat, ConZine? nevím...\n\n"
             "Je to stále humor! Self-hosted server jede na pozadí posledního progresu neuronek revolucí každého dne. V taktu atomových hodin tahá za vzdálené, domácí, pájené i placené evropské, čínské, atlantické i tvrdě lokální Spagetti Monster uzlu v Observatoři.\n\n"
             "Zároveň vás vybízím ke přátelské kolaboraci ve smyslu jakýchkoli podnětů nebo námětů na články do dalšího čísla, vzniká a vychází každý týden v pátek v 16:00.\n\n"
