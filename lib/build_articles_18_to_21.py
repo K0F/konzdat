@@ -86,12 +86,20 @@ def markdown_to_latex_body(md_content):
             continue
 
         # Code block handling
-        if line.startswith("```"):
+        if line.strip().startswith("```"):
             if in_code:
                 in_code = False
-                body_lines.append("\\begin{verbatim}")
-                body_lines.extend(code_block)
-                body_lines.append("\\end{verbatim}")
+                wrapped_code = []
+                for cl in code_block:
+                    if len(cl) > 38:
+                        # break long lines so verbatim never overflows column boundary
+                        chunks = [cl[i:i+36] for i in range(0, len(cl), 36)]
+                        wrapped_code.append("\n  ".join(chunks))
+                    else:
+                        wrapped_code.append(cl)
+                body_lines.append(r"{\scriptsize\begin{verbatim}")
+                body_lines.extend(wrapped_code)
+                body_lines.append(r"\end{verbatim}}")
                 code_block = []
             else:
                 in_code = True
@@ -102,16 +110,26 @@ def markdown_to_latex_body(md_content):
             code_block.append(line)
             continue
 
+        # Single-line display math
+        if line.strip().startswith(r"\[") and line.strip().endswith(r"\]"):
+            body_lines.append(line.strip())
+            continue
+        if line.strip().startswith("$$") and line.strip().endswith("$$") and len(line.strip()) > 4:
+            eq = line.strip()[2:-2].strip()
+            body_lines.append(f"\\[ {eq} \\]")
+            continue
+
         # Math block handling
-        if line.strip() == "$$":
-            if in_math:
-                in_math = False
-                eq_clean = " ".join([m.strip() for m in math_block if m.strip()])
-                body_lines.append(f"\\[ {eq_clean} \\]")
-                math_block = []
-            else:
-                in_math = True
-                math_block = []
+        if line.strip() in ["$$", r"\["]:
+            in_math = True
+            math_block = []
+            continue
+
+        if in_math and line.strip() in ["$$", r"\]"]:
+            in_math = False
+            eq_clean = " ".join([m.strip() for m in math_block if m.strip()])
+            body_lines.append(f"\\[ {eq_clean} \\]")
+            math_block = []
             continue
 
         if in_math:
@@ -150,10 +168,11 @@ def markdown_to_latex_body(md_content):
             txt = txt.replace("#", r"\#")
             txt = txt.replace("_", r"\_")
 
-            # Restore code with escaping
+            # Restore code with escaping and breakability
             for idx, c in enumerate(codes):
                 c_esc = c.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("_", r"\_").replace("~", r"\textasciitilde{}")
-                txt = txt.replace(f"XXCODE{idx}XX", f"\\texttt{{{c_esc}}}")
+                c_break = re.sub(r'([_/\-.:=?])', r'\1\\allowbreak{}', c_esc)
+                txt = txt.replace(f"XXCODE{idx}XX", f"\\texttt{{{c_break}}}")
 
             # Restore math
             for idx, m_text in enumerate(maths):
@@ -220,6 +239,7 @@ def generate_latex(art, md_content):
 
 \\usepackage{{amsmath}}
 \\usepackage{{amssymb}}
+\\usepackage{{xurl}}
 \\usepackage{{multicol}}
 \\usepackage{{graphicx}}
 \\usepackage{{xcolor}}
@@ -229,9 +249,10 @@ def generate_latex(art, md_content):
 \\usepackage{{microtype}}
 
 \\sloppy
-\\emergencystretch=3.5em
-\\tolerance=3000
-\\hbadness=3000
+\\emergencystretch=4.5em
+\\tolerance=5000
+\\hbadness=5000
+\\hfuzz=2pt
 \\setlength{{\\columnsep}}{{16pt}}
 \\setlength{{\\columnseprule}}{{0.8pt}}
 \\setlength{{\\parindent}}{{0pt}}
@@ -291,7 +312,7 @@ def markdown_to_html(art, md_content):
                 skip = False
             continue
 
-        if line.startswith("```"):
+        if line.strip().startswith("```"):
             if in_code:
                 in_code = False
                 c_text = "\n".join(code_block)
@@ -362,15 +383,21 @@ def markdown_to_html(art, md_content):
             size: landscape;
             margin: 8mm;
         }}
+        * {{
+            box-sizing: border-box;
+        }}
         body {{
             background: #ededed;
             color: #333333;
             font-family: "Linux Libertine O", "Times New Roman", serif;
             font-size: 9.5pt;
             line-height: 1.35;
-            max-width: 1380px;
+            max-width: 1420px;
             margin: 0 auto;
             padding: 18px 24px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
         }}
         .top-nav {{
             font-family: "IBM Plex Mono", monospace;
@@ -440,13 +467,18 @@ def markdown_to_html(art, md_content):
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
             margin: 6px 0;
-            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
         }}
         code {{
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
             background: #e2e2e2;
             padding: 1px 3px;
+            word-break: break-word;
         }}
         .math-block {{
             background: #fdfdfd;
@@ -536,7 +568,7 @@ def markdown_to_txt(art, md_content):
             if line.startswith("!["):
                 skip = False
             continue
-        if line.startswith("```") or line.strip() == "$$":
+        if line.strip().startswith("```") or line.strip() == "$$":
             continue
         txt_lines.append(line)
 

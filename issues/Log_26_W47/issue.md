@@ -649,19 +649,11 @@ První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo
 
 Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
 
-\[
-
-U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).
-
-\]
+\[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]
 
 Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V okamžiku, kdy řadič vydá povel k roztočení motoru vřetene (*spin-up*) nebo k rychlému přesunu vystavovacího mechanismu hlavic (*seek*), vyletí však špičkový proud na **1,8 až 2,2 A**. Na tenkých měděných vodičích běžného USB kabelu s přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o více než půl voltu:
 
-\[
-
-\Delta U = 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}.
-
-\]
+\[ \Delta U = 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}. \]
 
 Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých **4,52 V**.
 
@@ -669,9 +661,11 @@ Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých **4,52
 
 Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem `hwmon`. Jakmile napájecí větev klesne pod kritickou mez **4,63 V**, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
 
-„`text
-[11:32:04] hwmon hwmon1: Undervoltage detected! (0x00050000)
+{„`text
+[11:32:04] hwmon hwmon1: Undervoltag
+  e detected! (0x00050000)
 „`
+}
 
 Hodnota `0x50000` má v bitové masce Broadcomu přesný význam:
 
@@ -685,20 +679,24 @@ Nejhorší reakcí v takové chvíli je nechat systém běžet dál nebo jej zb�
 
 Záchranný protokol byl chladnokrevný a okamžitý:
 
--  **1.** Okamžité zastavení všech zápisových služeb (`syncthing`, `samba`, `nfs-kernel-server`).\
+-  **1.** Okamžité zastavení všech zápisových služeb (`syncthing`, `samba`, `nfs-\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}server`).\
 -  **2.** Vyprázdnění diskových vyrovnávacích pamětí příkazem `sync`.\
--  **3.** Koordinované vypnutí uzlu `boxC` (`shutdown -h now`).\
+-  **3.** Koordinované vypnutí uzlu `boxC` (`shutdown -\allowbreak{}\allowbreak{}\allowbreak{}h now`).\
 Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z pochybného měniče na laboratorní stabilizovaný zdroj s tlustými vodiči o průřezu 1,5 mm² a uzel znovu nastartován.
 
 Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
 
-„`text
-vcgencmd get_throttled -> throttled=0x0
+{„`text
+vcgencmd get_throttled -> throttled=
+  0x0
 
-vcgencmd measure_volts core -> volt=0.9260V
+vcgencmd measure_volts core -> volt=
+  0.9260V
 
-dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -> clean
+dumpe2fs -h /dev/sdb1 | grep "Filesy
+  stem state" -> clean
 „`
+}
 
 Všech **916 gigabajtů** archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
@@ -729,43 +727,44 @@ Knihovna **TRL** je průmyslovým standardem pro fázi dvě a tři. Její hlavn�
 
 Díky technice **LoRA (Low-Rank Adaptation)** nemusíme v paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W_0 a k lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a A:
 
-$$
-W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A \in \mathbb{R}^{r \times k},  r \ll d.
-$$
+\[ W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A \in \mathbb{R}^{r \times k},  r \ll d. \]
 
-Při hodnosti r = 8 se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako `Qwen2.5-1.5B` pouhé **3,8 gigabajtu VRAM**. Naše karta se šesti gigabajty by měla teoreticky zářit.
+Při hodnosti r = 8 se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako `Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}1.\allowbreak{}\allowbreak{}\allowbreak{}5B` pouhé **3,8 gigabajtu VRAM**. Naše karta se šesti gigabajty by měla teoreticky zářit.
 
 ### Přízrak zvaný gfx1010
 
-Instalaci jsme na uzlu `bazina` provedli nejčistším možným způsobem: pomocí bleskového nástroje `uv` jsme vytvořili izolované prostředí v Pythonu 3.12 (`.venv`), stáhli PyTorch sestavený pro rozhraní **AMD ROCm 6.2** a doinstalovali `trl`, `peft` a `bitsandbytes`.
+Instalaci jsme na uzlu `bazina` provedli nejčistším možným způsobem: pomocí bleskového nástroje `uv` jsme vytvořili izolované prostředí v Pythonu 3.12 (`.\allowbreak{}\allowbreak{}\allowbreak{}venv`), stáhli PyTorch sestavený pro rozhraní **AMD ROCm 6.2** a doinstalovali `trl`, `peft` a `bitsandbytes`.
 
 A pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:
 
-„`text
+{„`text
 import torch
 
 x = torch.ones(10, 10, device="cuda")
 
 print(x + 1.0)
 „`
+}
 
 Na terminálu se objevila strohá, ledová zpráva:
 
-„`text
-RuntimeError: HIP error: invalid device function
+{„`text
+RuntimeError: HIP error: invalid dev
+  ice function
 „`
+}
 
-Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem `gfx1010`. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny `librocblas.so` a `libhipblas.so` obsahují strojový kód výhradně pro architektury `gfx900` (Vega), `gfx1030` (RDNA 2 / RX 6000) a `gfx1100` (RDNA 3 / RX 7000).
+Co se stalo? Karta **AMD Radeon RX 5600 XT** je postavena na čipu **Navi 10** s architekturou **RDNA 1**, kterou nízkoúrovňový překladač LLVM označuje kódem `gfx1010`. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny `librocblas.\allowbreak{}\allowbreak{}\allowbreak{}so` a `libhipblas.\allowbreak{}\allowbreak{}\allowbreak{}so` obsahují strojový kód výhradně pro architektury `gfx900` (Vega), `gfx1030` (RDNA 2 / RX 6000) a `gfx1100` (RDNA 3 / RX 7000).
 
-Můžete sice ovladači namluvit pomocí proměnné `HSA_OVERRIDE_GFX_VERSION=10.3.0`, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
+Můžete sice ovladači namluvit pomocí proměnné `HSA_\allowbreak{}\allowbreak{}\allowbreak{}OVERRIDE_\allowbreak{}\allowbreak{}\allowbreak{}GFX_\allowbreak{}\allowbreak{}\allowbreak{}VERSION=\allowbreak{}\allowbreak{}\allowbreak{}10.\allowbreak{}\allowbreak{}\allowbreak{}3.\allowbreak{}\allowbreak{}\allowbreak{}0`, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
 
 ### Dvě cesty pro flotilu
 
 Toto zjištění není prohrou, ale přesným vymezením technických možností:
 
-Za prvé, **lokální trénování na CPU:** Knihovna TRL na uzlu `bazina` běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. `Qwen2.5-0.5B` nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
+Za prvé, **lokální trénování na CPU:** Knihovna TRL na uzlu `bazina` běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. `Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}0.\allowbreak{}\allowbreak{}\allowbreak{}5B` nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
 
-Za druhé, **rozdělení rolí:** Grafická karta na `bazina` mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj `llama.cpp` a náš běžící server `llama-server` na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
+Za druhé, **rozdělení rolí:** Grafická karta na `bazina` mezitím exceluje v jiné disciplíně — v **inferenci přes Vulkan**. Nástroj `llama.\allowbreak{}\allowbreak{}\allowbreak{}cpp` a náš běžící server `llama-\allowbreak{}\allowbreak{}\allowbreak{}server` na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
 
 Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu `GGUF` a nasadit zpět na `bazina`. 
 
@@ -781,22 +780,23 @@ Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás 
 ![Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.](../../../../assets/plate_07_fleet_blueprint.png)
 *Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.*
 
-Když se dnes řekne *Model Context Protocol (MCP)*, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři `node_modules` a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru `boxC` na adrese `https://pešek.com/mcp` jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
+Když se dnes řekne *Model Context Protocol (MCP)*, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři `node_\allowbreak{}\allowbreak{}\allowbreak{}modules` a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru `boxC` na adrese `https:\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}pešek.\allowbreak{}\allowbreak{}\allowbreak{}com/\allowbreak{}\allowbreak{}\allowbreak{}mcp` jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
 
-Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v `~/src`, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
+Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v `~/\allowbreak{}\allowbreak{}\allowbreak{}src`, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
 
 ### Anatomie dvoukanálového MCP protokolu
 
 Specifikace MCP definuje dvě základní vrstvy:
 
--  **1.** **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu `/mcp/sse`. Server mu okamžitě pošle hlavičku `text/event-stream` a první zprávu s typem `endpoint`, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\
-   „`text
-
+-  **1.** **Událostní kanál Server-Sent Events (SSE):** Klient otevře dlouhožijící HTTP GET spojení na adresu `/\allowbreak{}\allowbreak{}\allowbreak{}mcp/\allowbreak{}\allowbreak{}\allowbreak{}sse`. Server mu okamžitě pošle hlavičku `text/\allowbreak{}\allowbreak{}\allowbreak{}event-\allowbreak{}\allowbreak{}\allowbreak{}stream` a první zprávu s typem `endpoint`, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\
+{„`text
    event: endpoint
 
-   data: https://xn–peek-h6a.com/mcp/messages?session_id=b2c095b137144dcc802ce5846e99a537
-
-   „`
+   data: https://xn–peek-h6a.com/mcp
+  /messages?session_id=b2c095b137144dc
+  c802ce5846e99a537
+„`
+}
 
 -  **2.** **Řídicí kanál JSON-RPC 2.0:** Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost `message`.\
 Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.
@@ -805,11 +805,11 @@ Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými 
 
 Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (*data exfiltration*) a přechod adresářového stromu (*path traversal*). Náš server proto implementuje pět nezávislých obranných valů:
 
--  **1.** **Striktní read-only režim:** Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje `read_source_file`, `list_source_files`, `search_source_files`, `get_journal_tail`, `get_fleet_status` a `get_editorial_manifesto`.\
--  **2.** **Kanonické ukotvení kořenů:** Žádný dotaz nesmí opustit trojici povolených adresářů (`/home/kof/src`, `/home/kof/.agents`, `/var/www/html/konzdat`). Jakákoliv cesta je nejprve kanonizována voláním `os.path.realpath`, které okamžitě zneškodní triky s relativními tečkami (`../..`).\
--  **3.** **Regulární denylist:** I uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce `.git`, `.ssh`, `.env`, `id_rsa`, `id_ed25519`, `token`, `secret` nebo `config.xml` (obsahující API klíče Syncthingu).\
+-  **1.** **Striktní read-only režim:** Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje `read_\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}file`, `list_\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}files`, `search_\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}files`, `get_\allowbreak{}\allowbreak{}\allowbreak{}journal_\allowbreak{}\allowbreak{}\allowbreak{}tail`, `get_\allowbreak{}\allowbreak{}\allowbreak{}fleet_\allowbreak{}\allowbreak{}\allowbreak{}status` a `get_\allowbreak{}\allowbreak{}\allowbreak{}editorial_\allowbreak{}\allowbreak{}\allowbreak{}manifesto`.\
+-  **2.** **Kanonické ukotvení kořenů:** Žádný dotaz nesmí opustit trojici povolených adresářů (`/\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}src`, `/\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}agents`, `/\allowbreak{}\allowbreak{}\allowbreak{}var/\allowbreak{}\allowbreak{}\allowbreak{}www/\allowbreak{}\allowbreak{}\allowbreak{}html/\allowbreak{}\allowbreak{}\allowbreak{}konzdat`). Jakákoliv cesta je nejprve kanonizována voláním `os.\allowbreak{}\allowbreak{}\allowbreak{}path.\allowbreak{}\allowbreak{}\allowbreak{}realpath`, které okamžitě zneškodní triky s relativními tečkami (`.\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}`).\
+-  **3.** **Regulární denylist:** I uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce `.\allowbreak{}\allowbreak{}\allowbreak{}git`, `.\allowbreak{}\allowbreak{}\allowbreak{}ssh`, `.\allowbreak{}\allowbreak{}\allowbreak{}env`, `id_\allowbreak{}\allowbreak{}\allowbreak{}rsa`, `id_\allowbreak{}\allowbreak{}\allowbreak{}ed25519`, `token`, `secret` nebo `config.\allowbreak{}\allowbreak{}\allowbreak{}xml` (obsahující API klíče Syncthingu).\
 -  **4.** **Pojistka proti zaplnění paměti:** Maximální velikost čteného souboru je omezena na 128 kilobajtů a velikost těla POST požadavku na 1 megabajt.\
--  **5.** **Reverzní proxy s vyrovnáváním:** Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (`proxy_buffering off`), aby nedocházelo ke zpožďování proudových zpráv.\
+-  **5.** **Reverzní proxy s vyrovnáváním:** Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (`proxy_\allowbreak{}\allowbreak{}\allowbreak{}buffering off`), aby nedocházelo ke zpožďování proudových zpráv.\
 Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 
 –τέхνη & kof

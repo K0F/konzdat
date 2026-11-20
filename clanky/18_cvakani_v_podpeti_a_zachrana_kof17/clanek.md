@@ -14,19 +14,11 @@ První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo
 
 Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
 
-\[
-
-U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).
-
-\]
+\[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]
 
 Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V okamžiku, kdy řadič vydá povel k roztočení motoru vřetene (*spin-up*) nebo k rychlému přesunu vystavovacího mechanismu hlavic (*seek*), vyletí však špičkový proud na **1,8 až 2,2 A**. Na tenkých měděných vodičích běžného USB kabelu s přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o více než půl voltu:
 
-\[
-
-\Delta U = 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}.
-
-\]
+\[ \Delta U = 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}. \]
 
 Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých **4,52 V**.
 
@@ -34,9 +26,11 @@ Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých **4,52
 
 Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem `hwmon`. Jakmile napájecí větev klesne pod kritickou mez **4,63 V**, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
 
-„`text
-[11:32:04] hwmon hwmon1: Undervoltage detected! (0x00050000)
+{„`text
+[11:32:04] hwmon hwmon1: Undervoltag
+  e detected! (0x00050000)
 „`
+}
 
 Hodnota `0x50000` má v bitové masce Broadcomu přesný význam:
 
@@ -50,20 +44,24 @@ Nejhorší reakcí v takové chvíli je nechat systém běžet dál nebo jej zb�
 
 Záchranný protokol byl chladnokrevný a okamžitý:
 
--  **1.** Okamžité zastavení všech zápisových služeb (`syncthing`, `samba`, `nfs-kernel-server`).\
+-  **1.** Okamžité zastavení všech zápisových služeb (`syncthing`, `samba`, `nfs-\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}server`).\
 -  **2.** Vyprázdnění diskových vyrovnávacích pamětí příkazem `sync`.\
--  **3.** Koordinované vypnutí uzlu `boxC` (`shutdown -h now`).\
+-  **3.** Koordinované vypnutí uzlu `boxC` (`shutdown -\allowbreak{}\allowbreak{}\allowbreak{}h now`).\
 Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z pochybného měniče na laboratorní stabilizovaný zdroj s tlustými vodiči o průřezu 1,5 mm² a uzel znovu nastartován.
 
 Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
 
-„`text
-vcgencmd get_throttled -> throttled=0x0
+{„`text
+vcgencmd get_throttled -> throttled=
+  0x0
 
-vcgencmd measure_volts core -> volt=0.9260V
+vcgencmd measure_volts core -> volt=
+  0.9260V
 
-dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -> clean
+dumpe2fs -h /dev/sdb1 | grep "Filesy
+  stem state" -> clean
 „`
+}
 
 Všech **916 gigabajtů** archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 

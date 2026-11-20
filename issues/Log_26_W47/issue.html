@@ -206,42 +206,60 @@
         gap: 6px;
         color: #555555;
     }
+    * {
+        box-sizing: border-box;
+    }
     .columns {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
+        align-items: start;
     }
     .col {
-        flex: 1;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
     }
     .col + .col {
-        border-left: 2px solid #444444;
+        border-left: 1.5px solid #444444;
         padding-left: 20px;
     }
-    .art-two-col {
-        column-count: 2;
-        column-gap: 28px;
-        column-rule: 1.5px solid #444444;
+    .art-two-col, .art-three-col {
+        column-count: 3;
+        column-gap: 22px;
+        column-rule: 1.2px solid #444444;
         text-align: justify;
         hyphens: auto;
         -webkit-hyphens: auto;
-        font-size: 8.4pt;
-        line-height: 1.44;
+        font-size: 8.2pt;
+        line-height: 1.40;
         color: #222222;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
     }
-    @media (max-width: 760px) {
-        .art-two-col {
-            column-count: 1;
-            column-rule: none;
+    @media (max-width: 900px) {
+        .art-two-col, .art-three-col {
+            column-count: 2;
         }
         .columns {
-            flex-direction: column;
+            grid-template-columns: 1fr;
         }
         .col + .col {
             border-left: none;
             padding-left: 0;
         }
     }
-    .art-two-col h4 {
+    @media (max-width: 600px) {
+        .art-two-col, .art-three-col {
+            column-count: 1;
+            column-rule: none;
+        }
+    }
+    .art-two-col h4, .art-three-col h4 {
         font-family: 'IBM Plex Mono', monospace;
         font-size: 8.8pt;
         text-transform: uppercase;
@@ -252,17 +270,17 @@
         break-after: avoid;
         text-align: left;
     }
-    .art-two-col p {
+    .art-two-col p, .art-three-col p {
         margin: 0 0 7px 0;
     }
-    .art-two-col ul, .art-two-col ol {
+    .art-two-col ul, .art-two-col ol, .art-three-col ul, .art-three-col ol {
         margin: 4px 0 8px 18px;
         padding: 0;
     }
-    .art-two-col li {
+    .art-two-col li, .art-three-col li {
         margin-bottom: 3px;
     }
-    .art-two-col pre {
+    .art-two-col pre, .art-three-col pre {
         background: #d4d4d4;
         border: 1px solid #555555;
         padding: 6px 8px;
@@ -270,17 +288,23 @@
         font-size: 7.2pt;
         line-height: 1.25;
         white-space: pre-wrap;
-        overflow-x: auto;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
         break-inside: avoid;
         text-align: left;
     }
-    .art-two-col code {
+    .art-two-col code, .art-three-col code {
         font-family: 'IBM Plex Mono', monospace;
         background: #d8d8d8;
         padding: 0 3px;
         font-size: 8pt;
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
-    .art-two-col pre code {
+    .art-two-col pre code, .art-three-col pre code {
         background: none;
         padding: 0;
         font-size: inherit;
@@ -300,6 +324,11 @@
         background: #e3e3e3;
         box-shadow: 3px 3px 0px #555555;
         position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .box-invert {
         background: #555555;
@@ -309,6 +338,11 @@
         margin-bottom: 14px;
         box-shadow: 3px 3px 0px #777777;
         position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .box-invert h2, .box-invert h3, .box-invert p {
         color: #e3e3e3;
@@ -469,7 +503,7 @@
 <span>VOL: KONZDAT Log_26_W47 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
 <span>CYKLUS: 7-DAY ENCLOSED CYCLE [NOV 14 - NOV 20, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 332. SYNODICKÁ LUNACE | 🌔 Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.375 | Illumination: 85.3%</span>
+<span>LUNA: 332. SYNODICKÁ LUNACE | 🌔 Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.376 | Illumination: 85.6%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -1036,17 +1070,13 @@ Pojďme to trochu rozbít))
 <h4>Zákon padajícího napětí na tenkém drátu</h4>
 <p>První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a&nbsp;o&nbsp;to zrádnější. Server <code>boxC</code> (Raspberry Pi s&nbsp;architekturou ARM) byl v&nbsp;rámci laboratorního testování autonomního provozu napájen z&nbsp;bateriové powerbanky. Dokud byl systém v&nbsp;klidu a&nbsp;zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.</p>
 <p>Ve chvíli, kdy byla z&nbsp;vedlejšího portu odpojena periferie a&nbsp;došlo k&nbsp;nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:</p>
-<p>\[</p>
-<p>U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).</p>
-<p>\]</p>
+<p>\[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]</p>
 <p>Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V&nbsp;okamžiku, kdy řadič vydá povel k&nbsp;roztočení motoru vřetene (<em>spin-up</em>) nebo k&nbsp;rychlému přesunu vystavovacího mechanismu hlavic (<em>seek</em>), vyletí však špičkový proud na <strong>1,8 až 2,2 A</strong>. Na tenkých měděných vodičích běžného USB kabelu s&nbsp;přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o&nbsp;více než půl voltu:</p>
-<p>\[</p>
-<p>\Delta U&nbsp;= 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}.</p>
-<p>\]</p>
+<p>\[ \Delta U&nbsp;= 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}. \]</p>
 <p>Místo bezpečných 5 V&nbsp;tak na svorky elektroniky disku dorazilo pouhých <strong>4,52 V</strong>.</p>
 <h4>Registr 0x50000: Jak jádro volá o&nbsp;pomoc</h4>
 <p>Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem <code>hwmon</code>. Jakmile napájecí větev klesne pod kritickou mez <strong>4,63 V</strong>, firmware okamžitě zapíše výstrahu do žurnálu jádra a&nbsp;nastaví bity v&nbsp;diagnostickém registru:</p>
-<p>„<code>text [11:32:04] hwmon hwmon1: Undervoltage detected! (0x00050000) „</code></p>
+<p>{„<code>text [11:32:04] hwmon hwmon1: Undervoltag e detected! (0x00050000) „</code> }</p>
 <p>Hodnota <code>0x50000</code> má v&nbsp;bitové masce Broadcomu přesný význam:</p>
 <ul>
 <li>Bit 16 (<code>0x10000</code>): <em>Under-voltage has occurred since last boot</em> (podpětí v&nbsp;historii).</li>
@@ -1057,15 +1087,15 @@ Pojďme to trochu rozbít))
 <p>Nejhorší reakcí v&nbsp;takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém <code>ext4</code> sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu <code>htree</code>, může dojít k&nbsp;poškození struktur, které žádný automatický <code>fsck</code> nespraví bez ztráty souborů.</p>
 <p>Záchranný protokol byl chladnokrevný a&nbsp;okamžitý:</p>
 <ul>
-<li><strong>1.</strong> Okamžité zastavení všech zápisových služeb (<code>syncthing</code>, <code>samba</code>, <code>nfs-kernel-server</code>).</li>
+<li><strong>1.</strong> Okamžité zastavení všech zápisových služeb (<code>syncthing</code>, <code>samba</code>, <code>nfs-\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}server</code>).</li>
 <li><strong>2.</strong> Vyprázdnění diskových vyrovnávacích pamětí příkazem <code>sync</code>.</li>
-<li><strong>3.</strong> Koordinované vypnutí uzlu <code>boxC</code> (<code>shutdown -h now</code>).</li>
+<li><strong>3.</strong> Koordinované vypnutí uzlu <code>boxC</code> (<code>shutdown -\allowbreak{}\allowbreak{}\allowbreak{}h now</code>).</li>
 </ul>
 <p>Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z&nbsp;pochybného měniče na laboratorní stabilizovaný zdroj s&nbsp;tlustými vodiči o&nbsp;průřezu 1,5 mm² a&nbsp;uzel znovu nastartován.</p>
 <p>Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:</p>
-<p>„`text vcgencmd get_throttled -&gt; throttled=0x0</p>
-<p>vcgencmd measure_volts core -&gt; volt=0.9260V</p>
-<p>dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -&gt; clean „`</p>
+<p>{„`text vcgencmd get_throttled -&gt; throttled= 0x0</p>
+<p>vcgencmd measure_volts core -&gt; volt= 0.9260V</p>
+<p>dumpe2fs -h /dev/sdb1 | grep "Filesy stem state" -&gt; clean „` }</p>
 <p>Všech <strong>916 gigabajtů</strong> archivních dat, fotografií, nahrávek a&nbsp;rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela.</p>
 <p>Poučení pro celou naši flotilu je neúprosné: v&nbsp;digitálním světě můžeme psát doktríny o&nbsp;nezávislosti a&nbsp;reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
@@ -1090,22 +1120,22 @@ Pojďme to trochu rozbít))
 </ul>
 <p>Knihovna <strong>TRL</strong> je průmyslovým standardem pro fázi dvě a&nbsp;tři. Její hlavní třída <code>SFTTrainer</code> se stará o&nbsp;celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (<em>loss masking</em>), automatické balení tokenů do paměti a&nbsp;přímé napojení na adaptéry <strong>PEFT (LoRA)</strong>.</p>
 <p>Díky technice <strong>LoRA (Low-Rank Adaptation)</strong> nemusíme v&nbsp;paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W_0 a&nbsp;k&nbsp;lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a&nbsp;A:</p>
-<div class="math-block" style="text-align:center; font-family:'Linux Libertine O', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><i>W</i> = <i>W</i><sub>0</sub> + Δ <i>W</i> = <i>W</i><sub>0</sub> + \frac{\alpha}{<i>r</i>} · (<i>B</i> · <i>A</i>), \quad <i>B</i> \in \mathbb{<i>R</i>}<sup><i>d</i>  ×  <i>r</i></sup>,  <i>A</i> \in \mathbb{<i>R</i>}<sup><i>r</i>  ×  <i>k</i></sup>,  <i>r</i> \ll <i>d</i>.</div>
-<p>Při hodnosti r = 8 se počet trénovaných parametrů smrskne z&nbsp;1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako <code>Qwen2.5-1.5B</code> pouhé <strong>3,8 gigabajtu VRAM</strong>. Naše karta se šesti gigabajty by měla teoreticky zářit.</p>
+<p>\[ W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A&nbsp;\in \mathbb{R}^{r \times k},  r \ll d. \]</p>
+<p>Při hodnosti r = 8 se počet trénovaných parametrů smrskne z&nbsp;1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako <code>Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}1.\allowbreak{}\allowbreak{}\allowbreak{}5B</code> pouhé <strong>3,8 gigabajtu VRAM</strong>. Naše karta se šesti gigabajty by měla teoreticky zářit.</p>
 <h4>Přízrak zvaný gfx1010</h4>
-<p>Instalaci jsme na uzlu <code>bazina</code> provedli nejčistším možným způsobem: pomocí bleskového nástroje <code>uv</code> jsme vytvořili izolované prostředí v&nbsp;Pythonu 3.12 (<code>.venv</code>), stáhli PyTorch sestavený pro rozhraní <strong>AMD ROCm 6.2</strong> a&nbsp;doinstalovali <code>trl</code>, <code>peft</code> a&nbsp;<code>bitsandbytes</code>.</p>
+<p>Instalaci jsme na uzlu <code>bazina</code> provedli nejčistším možným způsobem: pomocí bleskového nástroje <code>uv</code> jsme vytvořili izolované prostředí v&nbsp;Pythonu 3.12 (<code>.\allowbreak{}\allowbreak{}\allowbreak{}venv</code>), stáhli PyTorch sestavený pro rozhraní <strong>AMD ROCm 6.2</strong> a&nbsp;doinstalovali <code>trl</code>, <code>peft</code> a&nbsp;<code>bitsandbytes</code>.</p>
 <p>A&nbsp;pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:</p>
-<p>„`text import torch</p>
+<p>{„`text import torch</p>
 <p>x = torch.ones(10, 10, device="cuda")</p>
-<p>print(x + 1.0) „`</p>
+<p>print(x + 1.0) „` }</p>
 <p>Na terminálu se objevila strohá, ledová zpráva:</p>
-<p>„<code>text RuntimeError: HIP error: invalid device function „</code></p>
-<p>Co se stalo? Karta <strong>AMD Radeon RX 5600 XT</strong> je postavena na čipu <strong>Navi 10</strong> s&nbsp;architekturou <strong>RDNA 1</strong>, kterou nízkoúrovňový překladač LLVM označuje kódem <code>gfx1010</code>. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v&nbsp;tichosti zařízla: předkompilované knihovny <code>librocblas.so</code> a&nbsp;<code>libhipblas.so</code> obsahují strojový kód výhradně pro architektury <code>gfx900</code> (Vega), <code>gfx1030</code> (RDNA 2 / RX 6000) a&nbsp;<code>gfx1100</code> (RDNA 3 / RX 7000).</p>
-<p>Můžete sice ovladači namluvit pomocí proměnné <code>HSA_OVERRIDE_GFX_VERSION=10.3.0</code>, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s&nbsp;instrukcemi, které Navi 10 fyzicky nemá v&nbsp;křemíku, řadič instrukci nerozpozná a&nbsp;vyhodí chybu neplatné funkce.</p>
+<p>{„<code>text RuntimeError: HIP error: invalid dev ice function „</code> }</p>
+<p>Co se stalo? Karta <strong>AMD Radeon RX 5600 XT</strong> je postavena na čipu <strong>Navi 10</strong> s&nbsp;architekturou <strong>RDNA 1</strong>, kterou nízkoúrovňový překladač LLVM označuje kódem <code>gfx1010</code>. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v&nbsp;tichosti zařízla: předkompilované knihovny <code>librocblas.\allowbreak{}\allowbreak{}\allowbreak{}so</code> a&nbsp;<code>libhipblas.\allowbreak{}\allowbreak{}\allowbreak{}so</code> obsahují strojový kód výhradně pro architektury <code>gfx900</code> (Vega), <code>gfx1030</code> (RDNA 2 / RX 6000) a&nbsp;<code>gfx1100</code> (RDNA 3 / RX 7000).</p>
+<p>Můžete sice ovladači namluvit pomocí proměnné <code>HSA_\allowbreak{}\allowbreak{}\allowbreak{}OVERRIDE_\allowbreak{}\allowbreak{}\allowbreak{}GFX_\allowbreak{}\allowbreak{}\allowbreak{}VERSION=\allowbreak{}\allowbreak{}\allowbreak{}10.\allowbreak{}\allowbreak{}\allowbreak{}3.\allowbreak{}\allowbreak{}\allowbreak{}0</code>, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s&nbsp;instrukcemi, které Navi 10 fyzicky nemá v&nbsp;křemíku, řadič instrukci nerozpozná a&nbsp;vyhodí chybu neplatné funkce.</p>
 <h4>Dvě cesty pro flotilu</h4>
 <p>Toto zjištění není prohrou, ale přesným vymezením technických možností:</p>
-<p>Za prvé, <strong>lokální trénování na CPU:</strong> Knihovna TRL na uzlu <code>bazina</code> běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s&nbsp;rankem LoRA r = 8 (např. <code>Qwen2.5-0.5B</code> nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a&nbsp;paměť RAM nás s&nbsp;16 GB nijak neomezuje.</p>
-<p>Za druhé, <strong>rozdělení rolí:</strong> Grafická karta na <code>bazina</code> mezitím exceluje v&nbsp;jiné disciplíně — v&nbsp;<strong>inferenci přes Vulkan</strong>. Nástroj <code>llama.cpp</code> a&nbsp;náš běžící server <code>llama-server</code> na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a&nbsp;OpenCL, které na Navi 10 fungují bez zaváhání a&nbsp;s&nbsp;plným využitím všech 6 GB VRAM.</p>
+<p>Za prvé, <strong>lokální trénování na CPU:</strong> Knihovna TRL na uzlu <code>bazina</code> běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s&nbsp;rankem LoRA r = 8 (např. <code>Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}0.\allowbreak{}\allowbreak{}\allowbreak{}5B</code> nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a&nbsp;paměť RAM nás s&nbsp;16 GB nijak neomezuje.</p>
+<p>Za druhé, <strong>rozdělení rolí:</strong> Grafická karta na <code>bazina</code> mezitím exceluje v&nbsp;jiné disciplíně — v&nbsp;<strong>inferenci přes Vulkan</strong>. Nástroj <code>llama.\allowbreak{}\allowbreak{}\allowbreak{}cpp</code> a&nbsp;náš běžící server <code>llama-\allowbreak{}\allowbreak{}\allowbreak{}server</code> na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a&nbsp;OpenCL, které na Navi 10 fungují bez zaváhání a&nbsp;s&nbsp;plným využitím všech 6 GB VRAM.</p>
 <p>Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v&nbsp;dočasném bezplatném cloudovém prostředí s&nbsp;kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu <code>GGUF</code> a&nbsp;nasadit zpět na <code>bazina</code>.</p>
 <p>Křemík má své vrtochy a&nbsp;korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
@@ -1119,17 +1149,15 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Jak postavit bezpečnostní bránu Model Context Protocol v&nbsp;čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a&nbsp;zdrojové texty, ale nepustí ani bajt soukromého klíče</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/plate_07_fleet_blueprint.png' alt='MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a&nbsp;izolovaný kontextový strom.</figcaption></figure>
-<p>Když se dnes řekne <em>Model Context Protocol (MCP)</em>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/mcp</code></a> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
-<p>Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k&nbsp;našemu kontextovému stromu, prohledávat naše zdrojové kódy v&nbsp;<code>~/src</code>, číst archiv Samizdatu a&nbsp;ověřovat stav flotily, aniž by však kdokoliv mohl v&nbsp;našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.</p>
+<p>Když se dnes řekne <em>Model Context Protocol (MCP)</em>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_\allowbreak{}\allowbreak{}\allowbreak{}modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <code>https:\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}pešek.\allowbreak{}\allowbreak{}\allowbreak{}com/\allowbreak{}\allowbreak{}\allowbreak{}mcp</code> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
+<p>Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k&nbsp;našemu kontextovému stromu, prohledávat naše zdrojové kódy v&nbsp;<code>~/\allowbreak{}\allowbreak{}\allowbreak{}src</code>, číst archiv Samizdatu a&nbsp;ověřovat stav flotily, aniž by však kdokoliv mohl v&nbsp;našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.</p>
 <h4>Anatomie dvoukanálového MCP protokolu</h4>
 <p>Specifikace MCP definuje dvě základní vrstvy:</p>
 <ul>
-<li><strong>1.</strong> <strong>Událostní kanál Server-Sent Events (SSE):</strong> Klient otevře dlouhožijící HTTP GET spojení na adresu <code>/mcp/sse</code>. Server mu okamžitě pošle hlavičku <code>text/event-stream</code> a&nbsp;první zprávu s&nbsp;typem <code>endpoint</code>, v&nbsp;níž předá unikátní URL pro odesílání odpovědí s&nbsp;vygenerovaným identifikátorem relace:</li>
+<li><strong>1.</strong> <strong>Událostní kanál Server-Sent Events (SSE):</strong> Klient otevře dlouhožijící HTTP GET spojení na adresu <code>/\allowbreak{}\allowbreak{}\allowbreak{}mcp/\allowbreak{}\allowbreak{}\allowbreak{}sse</code>. Server mu okamžitě pošle hlavičku <code>text/\allowbreak{}\allowbreak{}\allowbreak{}event-\allowbreak{}\allowbreak{}\allowbreak{}stream</code> a&nbsp;první zprávu s&nbsp;typem <code>endpoint</code>, v&nbsp;níž předá unikátní URL pro odesílání odpovědí s&nbsp;vygenerovaným identifikátorem relace:</li>
 </ul>
-<p>„`text</p>
-<p>event: endpoint</p>
-<p>data: <a&nbsp;href="https://xn–peek-h6a.com/mcp/messages?session_id=b2c095b137144dcc802ce5846e99a537" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://xn–peek-h6a.com/mcp/messages?session_id=b2c095b137144dcc802ce5846e99a537</a></p>
-<p>„`</p>
+<p>{„`text event: endpoint</p>
+<p>data: <a&nbsp;href="https://xn–peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://xn–peek-h6a.com/mcp</a> /messages?session_id=b2c095b137144dc c802ce5846e99a537 „` }</p>
 <ul>
 <li><strong>2.</strong> <strong>Řídicí kanál JSON-RPC 2.0:</strong> Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a&nbsp;výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost <code>message</code>.</li>
 </ul>
@@ -1137,11 +1165,11 @@ Pojďme to trochu rozbít))
 <h4>Pětivrstvý bezpečnostní perimetr</h4>
 <p>Největším rizikem při propojování jazykových modelů s&nbsp;živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (<em>data exfiltration</em>) a&nbsp;přechod adresářového stromu (<em>path traversal</em>). Náš server proto implementuje pět nezávislých obranných valů:</p>
 <ul>
-<li><strong>1.</strong> <strong>Striktní read-only režim:</strong> Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v&nbsp;shellu. Nabízí pouze analytické nástroje <code>read_source_file</code>, <code>list_source_files</code>, <code>search_source_files</code>, <code>get_journal_tail</code>, <code>get_fleet_status</code> a&nbsp;<code>get_editorial_manifesto</code>.</li>
-<li><strong>2.</strong> <strong>Kanonické ukotvení kořenů:</strong> Žádný dotaz nesmí opustit trojici povolených adresářů (<code>/home/kof/src</code>, <code>/home/kof/.agents</code>, <code>/var/www/html/konzdat</code>). Jakákoliv cesta je nejprve kanonizována voláním <code>os.path.realpath</code>, které okamžitě zneškodní triky s&nbsp;relativními tečkami (<code>../..</code>).</li>
-<li><strong>3.</strong> <strong>Regulární denylist:</strong> I&nbsp;uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce <code>.git</code>, <code>.ssh</code>, <code>.env</code>, <code>id_rsa</code>, <code>id_ed25519</code>, <code>token</code>, <code>secret</code> nebo <code>config.xml</code> (obsahující API klíče Syncthingu).</li>
+<li><strong>1.</strong> <strong>Striktní read-only režim:</strong> Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v&nbsp;shellu. Nabízí pouze analytické nástroje <code>read_\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}file</code>, <code>list_\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}files</code>, <code>search_\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}files</code>, <code>get_\allowbreak{}\allowbreak{}\allowbreak{}journal_\allowbreak{}\allowbreak{}\allowbreak{}tail</code>, <code>get_\allowbreak{}\allowbreak{}\allowbreak{}fleet_\allowbreak{}\allowbreak{}\allowbreak{}status</code> a&nbsp;<code>get_\allowbreak{}\allowbreak{}\allowbreak{}editorial_\allowbreak{}\allowbreak{}\allowbreak{}manifesto</code>.</li>
+<li><strong>2.</strong> <strong>Kanonické ukotvení kořenů:</strong> Žádný dotaz nesmí opustit trojici povolených adresářů (<code>/\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}src</code>, <code>/\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}agents</code>, <code>/\allowbreak{}\allowbreak{}\allowbreak{}var/\allowbreak{}\allowbreak{}\allowbreak{}www/\allowbreak{}\allowbreak{}\allowbreak{}html/\allowbreak{}\allowbreak{}\allowbreak{}konzdat</code>). Jakákoliv cesta je nejprve kanonizována voláním <code>os.\allowbreak{}\allowbreak{}\allowbreak{}path.\allowbreak{}\allowbreak{}\allowbreak{}realpath</code>, které okamžitě zneškodní triky s&nbsp;relativními tečkami (<code>.\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}</code>).</li>
+<li><strong>3.</strong> <strong>Regulární denylist:</strong> I&nbsp;uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce <code>.\allowbreak{}\allowbreak{}\allowbreak{}git</code>, <code>.\allowbreak{}\allowbreak{}\allowbreak{}ssh</code>, <code>.\allowbreak{}\allowbreak{}\allowbreak{}env</code>, <code>id_\allowbreak{}\allowbreak{}\allowbreak{}rsa</code>, <code>id_\allowbreak{}\allowbreak{}\allowbreak{}ed25519</code>, <code>token</code>, <code>secret</code> nebo <code>config.\allowbreak{}\allowbreak{}\allowbreak{}xml</code> (obsahující API klíče Syncthingu).</li>
 <li><strong>4.</strong> <strong>Pojistka proti zaplnění paměti:</strong> Maximální velikost čteného souboru je omezena na 128 kilobajtů a&nbsp;velikost těla POST požadavku na 1 megabajt.</li>
-<li><strong>5.</strong> <strong>Reverzní proxy s&nbsp;vyrovnáváním:</strong> Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s&nbsp;certifikátem Let's&nbsp;Encrypt a&nbsp;předává provoz na lokální port 8085 s&nbsp;vypnutou vyrovnávací pamětí (<code>proxy_buffering off</code>), aby nedocházelo ke zpožďování proudových zpráv.</li>
+<li><strong>5.</strong> <strong>Reverzní proxy s&nbsp;vyrovnáváním:</strong> Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s&nbsp;certifikátem Let's&nbsp;Encrypt a&nbsp;předává provoz na lokální port 8085 s&nbsp;vypnutou vyrovnávací pamětí (<code>proxy_\allowbreak{}\allowbreak{}\allowbreak{}buffering off</code>), aby nedocházelo ke zpožďování proudových zpráv.</li>
 </ul>
 <p>Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a&nbsp;dostane přesnou, verifikovanou odpověď přímo z&nbsp;našeho křemíku. A&nbsp;naše soukromé klíče přitom dál klidně spí za trojitou zdí.</p>
 <p>–τέхνη &amp; kof</p>

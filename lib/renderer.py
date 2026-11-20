@@ -631,42 +631,60 @@ def render_html(issue, output_path):
         gap: 6px;
         color: #555555;
     }
+    * {
+        box-sizing: border-box;
+    }
     .columns {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
+        align-items: start;
     }
     .col {
-        flex: 1;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
     }
     .col + .col {
-        border-left: 2px solid #444444;
+        border-left: 1.5px solid #444444;
         padding-left: 20px;
     }
-    .art-two-col {
-        column-count: 2;
-        column-gap: 28px;
-        column-rule: 1.5px solid #444444;
+    .art-two-col, .art-three-col {
+        column-count: 3;
+        column-gap: 22px;
+        column-rule: 1.2px solid #444444;
         text-align: justify;
         hyphens: auto;
         -webkit-hyphens: auto;
-        font-size: 8.4pt;
-        line-height: 1.44;
+        font-size: 8.2pt;
+        line-height: 1.40;
         color: #222222;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
     }
-    @media (max-width: 760px) {
-        .art-two-col {
-            column-count: 1;
-            column-rule: none;
+    @media (max-width: 900px) {
+        .art-two-col, .art-three-col {
+            column-count: 2;
         }
         .columns {
-            flex-direction: column;
+            grid-template-columns: 1fr;
         }
         .col + .col {
             border-left: none;
             padding-left: 0;
         }
     }
-    .art-two-col h4 {
+    @media (max-width: 600px) {
+        .art-two-col, .art-three-col {
+            column-count: 1;
+            column-rule: none;
+        }
+    }
+    .art-two-col h4, .art-three-col h4 {
         font-family: 'IBM Plex Mono', monospace;
         font-size: 8.8pt;
         text-transform: uppercase;
@@ -677,17 +695,17 @@ def render_html(issue, output_path):
         break-after: avoid;
         text-align: left;
     }
-    .art-two-col p {
+    .art-two-col p, .art-three-col p {
         margin: 0 0 7px 0;
     }
-    .art-two-col ul, .art-two-col ol {
+    .art-two-col ul, .art-two-col ol, .art-three-col ul, .art-three-col ol {
         margin: 4px 0 8px 18px;
         padding: 0;
     }
-    .art-two-col li {
+    .art-two-col li, .art-three-col li {
         margin-bottom: 3px;
     }
-    .art-two-col pre {
+    .art-two-col pre, .art-three-col pre {
         background: #d4d4d4;
         border: 1px solid #555555;
         padding: 6px 8px;
@@ -695,17 +713,23 @@ def render_html(issue, output_path):
         font-size: 7.2pt;
         line-height: 1.25;
         white-space: pre-wrap;
-        overflow-x: auto;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
         break-inside: avoid;
         text-align: left;
     }
-    .art-two-col code {
+    .art-two-col code, .art-three-col code {
         font-family: 'IBM Plex Mono', monospace;
         background: #d8d8d8;
         padding: 0 3px;
         font-size: 8pt;
+        word-break: break-word;
+        overflow-wrap: anywhere;
     }
-    .art-two-col pre code {
+    .art-two-col pre code, .art-three-col pre code {
         background: none;
         padding: 0;
         font-size: inherit;
@@ -725,6 +749,11 @@ def render_html(issue, output_path):
         background: #e3e3e3;
         box-shadow: 3px 3px 0px #555555;
         position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .box-invert {
         background: #555555;
@@ -734,6 +763,11 @@ def render_html(issue, output_path):
         margin-bottom: 14px;
         box-shadow: 3px 3px 0px #777777;
         position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .box-invert h2, .box-invert h3, .box-invert p {
         color: #e3e3e3;
@@ -1894,14 +1928,16 @@ def render_latex(issue, output_path):
     tex.append(r"\usepackage{multicol}")
     tex.append(r"\usepackage{graphicx}")
     tex.append(r"\usepackage{xcolor}")
+    tex.append(r"\usepackage{xurl}")
     tex.append(r"\definecolor{tretinas}{gray}{0.333}")
     tex.append(r"\definecolor{devitinab}{gray}{0.889}")
     tex.append(r"\usepackage{fancyhdr}")
     tex.append(r"\usepackage{titlesec}")
     tex.append(r"\sloppy")
-    tex.append(r"\emergencystretch=2.5em")
-    tex.append(r"\tolerance=2500")
-    tex.append(r"\hbadness=2500")
+    tex.append(r"\emergencystretch=4.5em")
+    tex.append(r"\tolerance=5000")
+    tex.append(r"\hbadness=5000")
+    tex.append(r"\hfuzz=2pt")
     tex.append(r"\setlength{\columnsep}{16pt}")
     tex.append(r"\setlength{\columnseprule}{0.8pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
@@ -1966,8 +2002,9 @@ def render_latex(issue, output_path):
                 if os.path.isabs(ill_rel):
                     ill_rel = os.path.relpath(ill_rel, REPO_ROOT)
                 ill_rel = re.sub(r"^(\.\./)+", "", ill_rel)
+                clean_img = ill_rel.replace('\\', '/').strip()
                 tex.append(r"\begin{center}")
-                tex.append(r"\includegraphics[width=0.94\linewidth]{../../" + latex_escape(ill_rel).replace(r'\_', '_') + r"}\\[1pt]")
+                tex.append(r"\includegraphics[width=0.94\linewidth]{../../" + clean_img + r"}\\[1pt]")
                 tex.append(r"{\tiny\textit{" + latex_escape(art.get('ill_caption', '')) + r"}}")
                 tex.append(r"\end{center}\vspace{3pt}")
             

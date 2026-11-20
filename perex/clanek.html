@@ -6,24 +6,30 @@
     <title>PEREX. KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
-            size: A4;
-            margin: 12mm;
+            size: landscape;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
         }
         body {
             background-color: #e3e3e3;
             color: #222;
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10.5pt;
-            line-height: 1.42;
-            max-width: 980px;
-            margin: 18px auto;
-            padding: 24px 28px;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 1420px;
+            margin: 14px auto;
+            padding: 20px 24px;
             border: 2px solid #333;
             box-shadow: 5px 5px 0px #333;
             text-align: justify;
             text-justify: inter-word;
             hyphens: auto;
             -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
             font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
         .nav-bar {
@@ -73,15 +79,30 @@
             color: #333;
         }
         .columns {
-            column-count: 2;
-            column-gap: 28px;
-            column-rule: 1.5px solid #444;
+            column-count: 3;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
         }
         @media (max-width: 720px) {
             .columns {
                 column-count: 1;
                 column-rule: none;
             }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
         }
         .illustration-box {
             text-align: center;
@@ -229,18 +250,22 @@
             <figcaption>Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí, zvukovým mostem Axagon a přímou telemetrií bez korporátního cloudu.</figcaption>
         </figure>
         <div class="article-body">
-            <h4>1. Páteční uzávěrka a&nbsp;lunární ticho podkroví</h4>
-<p>Uzávěrka čísla W45 padla v&nbsp;pátek v&nbsp;16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v&nbsp;písmu IBM Plex Mono. První výtisky odešly po síti a&nbsp;do poštovních schránek, ale v&nbsp;naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 2. měsíčního cyklu — do novoluní s&nbsp;tichým začátkem nové lunace. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a&nbsp;na stole chladne plecháček s&nbsp;černou kávou. Vstupujeme do 46. týdne s&nbsp;vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a&nbsp;pronajatých cloudů, my držíme pevně v&nbsp;rukou čisté železo a&nbsp;svobodný kód.</p>
-<h4>2. Topologie pěti uzlů: KVM matice, nanosekundový čas a&nbsp;osvobozený Android</h4>
-<p>Během uplynulých sedmi dnů dosáhla naše hardwarová soustava plné symbiózy pěti svébytných výpočetních jader: Centrální ThinkPad t520 (Arch Linux) s&nbsp;procesorem Sandy Bridge slouží nejen jako řídicí server Synergy KVM pro myš, klávesnici a&nbsp;schránku, ale i&nbsp;jako IEEE 1588 PTP Grandmaster (/dev/ptp0 Intel 82579LM + ptp4l), držící hardwarové hodiny sítě s&nbsp;přesností na 6 nanosekund. Odstranili jsme též letitý pádový spánkový režim S3 a&nbsp;nasadili hardwarový acpid hook, který při sklopení víka displeje okamžitě ztlumí ALSA kanály. Pracovní stanice bazina (Debian GNU/Linux 13 Trixie) vlevo od středu, osazená grafickou kartou AMD Radeon RX 5700 XT, NBD ramdiskem pro swap a&nbsp;nově nainstalovaným Processingem 4.5.6 i&nbsp;plnou sadou vývojových knihoven. Hlavní úložný a&nbsp;serverový uzel boxC (Raspberry Pi OS) napravo, spravující 916GB disk /mnt/kof17, lokální Giteu a&nbsp;reverzní proxy. Mobilní terminál crostini / penguin (Debian kontejner na Chromebooku) pro pohotovou práci v&nbsp;terénu. A&nbsp;nově začleněný pátý uzel: mobilní telefon Xiaomi 12T Pro s&nbsp;Androidem 14 a&nbsp;Termuxem, umístěný na podstavci přímo pod spodní hranou displeje t520. Zkompilovali jsme a&nbsp;nasadili klienta Input Leaf / Deskflow přes bezdrátové ADB (192.168.1.103:5555). Myš sjíždí z&nbsp;dolního okraje obrazovky t520 plynule do dotykového rozhraní Androidu, klávesnice píše po lokální síti a&nbsp;systémový monitor otop byl zkompilován přímo pro Android Bionic aarch64 přes NDK s&nbsp;ošetřením SELinux oprávnění na /sys/devices. Sbohem jsme dali starému vysloužilému routeru ZyXEL; páteř sítě převzal Archer VR400 se zakázaným DMZ a&nbsp;zabezpečenými porty, kde ping do světa dosahuje stabilních 7.8 ms bez ztráty jediného paketu.</p>
-<h4>3. Archeologie rodinné paměti a&nbsp;osvobození repozitářů: Od Pascalu k&nbsp;poštovnímu Maildiru</h4>
-<p>Jedním z&nbsp;nejhlubších okamžiků uplynulého týdne byla záchrana digitální a&nbsp;lidské kontinuity: Na serveru boxC jsme z&nbsp;přetížené systémové SD karty přestěhovali všech 75 holých repozitářů na trvanlivé plotny /mnt/kof17. Uvolnili jsme 1.6 GB na kořenovém svazku, nastavili safe.directory se zachováním symbolických vazeb a&nbsp;repozitáře adoptovali do lokální instance Gitea pod uživatelem kof. Zároveň při archeologickém průzkumu archivních disků baziny spatřil světlo světa poklad: program KUCHARKA.EXE z&nbsp;let 1998–2021 a&nbsp;510 autentických záznamů rodinného stolu Heleny Heroutové a&nbsp;Kamily Peškové. Zrekonstruovali jsme zdrojový kód v&nbsp;čistém Free Pascalu (kucharka.pas), nasadili autentické CRT rozhraní Turbo Pascalu 7.0 na pešek.com/kucharka/ (repozitář #79 v&nbsp;Gitea) a&nbsp;nakrmili jej všemi 331 recepty a&nbsp;568 pokrmy včetně vyřešení matematických zlomků LaTeXu do čistého UTF-8 a&nbsp;českého fulltextového vyhledávače s&nbsp;flexí. Dokončili jsme také konsolidaci poštovní infrastruktury: Postfix a&nbsp;Dovecot převedeny na čistý formát Maildir, vyřešeny chybějící hlavičky a&nbsp;SPF záznamy pro doménu pešek.com a&nbsp;obnoven šifrovaný HTTPS certifikát pro rozhraní Malvína.</p>
-<h4>4. Termodynamika 50 Hz, rádiové vlny a&nbsp;ranní probouzení města</h4>
-<p>Laboratoř Observatoře nespí ani za svítání. Zvukový server SuperCollideru a&nbsp;démon grid50-reflector nepřetržitě mapují mikroskopické fluktuace kontinentální energetické sítě ENTSO-E (49.970 – 50.030 Hz) do sdílené paměti /dev/shm. Každé ráno mezi pátou a&nbsp;šestou hodinou, kdy pekaři zapínají pece na Vinohradech a&nbsp;z&nbsp;vozoven vyjíždějí první tramvaje, zátěžový ráz srazí frekvenci k&nbsp;49.940 Hz a&nbsp;exponenciální syntezátor rozezní stůl hlubokým kovovým varováním. Paralelně jsme osvobodili RTL-SDR přijímač ze sevření démona rngd a&nbsp;nasadili rádiový skener sdr-heat-scanner na kmitočtu 868.95 MHz. V&nbsp;reálném čase odchytáváme telemetrické depeše Wireless M-Bus z&nbsp;poměrových měřidel tepla na radiátorech celého činžovního domu a&nbsp;ukládáme jejich spotřebu do strukturovaného archivu heat_meters.jsonl. Teplo a&nbsp;elektřina přestávají být anonymní komoditou z&nbsp;faktury; stávají se hmatatelným pulzem domu.</p>
-<h4>5. Zápas o&nbsp;čistotu textu a&nbsp;transpiler processing.h</h4>
-<p>Zatímco korporátní vývojáři plní web neviditelným sledovacím balastem, my jsme nasadili celoflotilový filtr clip-sanitizer řízený přes clipnotify. Každý řádek zkopírovaný do schránky X11 je v&nbsp;mikrosekundě očištěn od neviditelných zákeřných znaků (ZWSP, ZWNJ, BOM, Trojan Source), čímž je vyloučena bot-steganografie, rozpad shellových rour i&nbsp;skryté sledovací značky komerčních LLM. Na poli syntézy kódu jsme dosáhli monumentálního skoku v&nbsp;projektu processing.h: náš vlastní AST transpiler pde2c a&nbsp;systémová C knihovna zpracovávají historický korpus 168 reálných skic z&nbsp;roku 2010. Úspěšnost kompilace v&nbsp;čistém GCC vystoupala z&nbsp;původních 21 přes 29 a&nbsp;43 až na 54 plně funkčních binárek. Rozčlenili jsme architekturu do 8 samostatných modulárních hlaviček (io.h, serial.h, arduino.h, osc.h, net.h, video.h, geomerative.h, midi.h), zajistili 100% shodu testů na t520 i&nbsp;bazině a&nbsp;sjednotili 14 agentských pluginů napříč všemi stanicemi.</p>
-<h4>6. Fragilní lehkost všedního dne: Rohlík, káva a&nbsp;kalafuna</h4>
-<p>Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v&nbsp;C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru. Pravý smysl naší práce se ukazuje v&nbsp;křehké poezii obyčejného rána: v&nbsp;křupnutí čerstvého rohlíku koupeného v&nbsp;ranní večerce na periferii Vinohrad, v&nbsp;teple plechového hrnku s&nbsp;kávou postaveného vedle vibrujícího transformátoru, v&nbsp;cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v&nbsp;noci a&nbsp;ve vůni kalafuny stoupající z&nbsp;horkého hrotu páječky. Technika v&nbsp;naší podkrovní dílně neslouží k&nbsp;útěku ze světa ani k&nbsp;budování digitální klece. Je nástrojem suverenity, záchrany paměti a&nbsp;čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a&nbsp;podepsané vlastní krví i&nbsp;křemíkem.</p>
+            <h4>1. Páteční uzávěrka a~lunární ticho podkroví</h4>
+<p>Páteční tiskový cyklus čísla W46 padl v~pátek v~16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě sálaly teplé archy papíru čerstvě potištěné 600 DPI černobílým rastrem v~písmu IBM Plex Mono. První výtisky odešly po síti a~do poštovních schránek, ale v~naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 332. synodické lunace (82 % dorůstajícího Měsíce) a&nbsp;do 47. týdne roku 2026. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a&nbsp;na stole chladne plecháček s&nbsp;černou kávou. Vstupujeme do další etapy s&nbsp;vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a&nbsp;pronajatých cloudů, my držíme pevně v&nbsp;rukou čisté železo a&nbsp;svobodný kód.</p>
+<h4>2. Znovuzrození vertikálního plotru Drkota a~kalibrace na bazině</h4>
+<p>Sjednotili jsme historické vývojové vrstvy plotteru gomotor do čistého repozitáře ~/src/gomotor a~fyzicky přesunuli zařízení na pracovní stanici bazina (/dev/ttyUSB0). Provedli jsme přísnou mikrometrickou kalibraci: 10 000 kroků odpovídá přesně 52,5 mm posuvu (190,4762 kroků/mm) při šířce gondoly 45,0 mm. Odstranili jsme trhání krokových motorů přímým zápisem do registru PORTD a~odpojením Timer1 během pohybů, propojili pero na všech 8 kandidátních pinů CNC Shieldu V3 a~implementovali bezpečný E-Stop (P1 + Z0 v~aktuálním bodě). Na bazině jsme nasadili lokálního subagenta drkota-qwen s~modelem Qwen3-8B a~flotilový skill tiskni-na-drkote. Drkota se rozeběhl v~boustrofédickém (obousměrném) Bézierově písmu o~výšce 2,5 mm bez jediné kapky cloudu.</p>
+<h4>3. Palindromatický Linux, reverzibilní čas a~repozitář timewarp-alpine</h4>
+<p>V~traktátu 'Jak bych to ještě jen nevzpomněl' jsme zhmotnili Borgesův sen o~symplektické reverzibilitě času. V&nbsp;~/src/timewarp-alpine/ jsme postavili samostatný sandbox na bázi Alpine Linuxu pro t520 i~bazinu: libtimewarp.so, borges-proc, palindrom-dsp a~timewarp-audit. Čas je měřen v~dekanickém metrickém formátu dh36 (1 dh = 1/36 dne = 40 minut). Provedli jsme exaktní kvantitativní testy časové nesymetrie chirp pípnutí (+293.8 Hz dopředu vs -293.8 Hz pozpátku s~poměrem energií 599.05 vs 0.0017). Repozitář K0F/timewarp-alpine byl otevřen světu na GitHubu s~9/9 úspěšnými testy v~automatické CI.</p>
+<h4>4. Noční boj s~podpětím v~podkroví a~záchrana úložiště boxC</h4>
+<p>V~noci na 20. listopadu zažilo vinohradské podkroví dramatickou zkoušku. Síťové napětí pokleslo, trafo začalo hrozivě bzučet a~relé v~hlavním serveru boxC cvakalo na hranici kolapsu. Provedli jsme okamžitý koordinovaný shutdown, mechanicky uvolnili napnutou kabeláž a~zajistili trvalou stabilitu 916GB plotnového svazku /mnt/kof17. Zároveň jsme vyřešili kolizi v~časování watchdogů routeru Archer VR400 (odstraněn double-reboot race condition mezi boxC a~t520) a~konsolidovali všech 75 holých repozitářů v~lokální instanci Gitea.</p>
+<h4>5. Zrození hlasu Kasandry, identita Techné a~Axagon audio most</h4>
+<p>Na centrální stanici t520 byl do ostrého provozu uveden offline neurální syntetizér Piper TTS s~českým modelem Kasandra (cs_CZ-kasandra-medium.onnx) propojený s~CLI nástrojem ~/bin/mluv a~dedikovanou zvukovou kartou AXAGON USB (WirePlumber priorita 1500). Tímto krokem byla dovršena identita Techné (τέχνη): partnerka flotily vystupuje v~přirozeném ženském rodě a~každý zaznamenaný milník v~dnes done bez výjimky přečte nahlas lidským hlasem s~atticou výslovností.</p>
+<h4>6. Lokální strojové učení na bazině / permafrostu a~Techné Safety MCP</h4>
+<p>Pracovní stanice bazina získala kanonický flotilový alias 'permafrost'. Na její grafické kartě AMD Radeon RX 5700 XT (Navi 10) jsme zprovoznili plný stack Hugging Face TRL (Transformer Reinforcement Learning) v~prostředí Python 3.12. Uskutečnil se první úspěšný trénink PEFT LoRA modelu pro Qwen2.5-0.5B (3 epochy za 201 sekund) specializovaného na syntézu G-kódu pro Drkotu. Na serveru boxC jsme navíc otevřeli Techné Safety MCP Server (pešek.com/mcp) poskytující bezpečný read-only přístup pro Hugging Face agenty se striktním SSE handshakem.</p>
+<h4>7. Multi-planetární Lagrangeovy harmoniky, 50Hz drift a~Spirograf</h4>
+<p>Vyvrcholením týdne se stal projekt Lagrange: exaktní výpočetní model omezeného problému tří těles (RTBP) pro 6 planet sluneční soustavy — Merkur ☿, Venuši ♀, Zemi ♁, Mars ♂, Jupiter ♃ a~Saturn ♄. Spojili jsme Keplerovské ekliptické délky a~librační póly L1 až L5 s~okamžitým fázovým driftem 50Hz sítě ENTSO-E (symlogické nelineární mapování), tepelnou dilatací pražského vzduchu, vlhkostní precesí a~36 větrnými okvětními lístky. Drkota kreslí tento živý mnohotělesový Spirograf nepřetržitě pod démonem drkota-clock.service v~100× dekanském zrychlení (24 s~na oběh = 1 dm) s~hladkou kubickou NURBS interpolací. Živé digitální dvojče pulzuje každých 1,2 s~na pešek.com/lagrange/ a~oficiální technická depeše byla zformulována pro Evropskou kosmickou agenturu (ESA).</p>
+<h4>8. Fragilní lehkost všedního dne: Rohlík, káva a~kalafuna</h4>
+<p>Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v~C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru. Pravý smysl naší práce se ukazuje v~křehké poezii obyčejného rána: v~křupnutí čerstvého rohlíku koupeného v~ranní večerce na periferii Vinohrad, v~teple plechového hrnku s~kávou postaveného vedle vibrujícího transformátoru, v~cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v~noci a~ve vůni kalafuny stoupající z~horkého hrotu páječky. Technika v~naší podkrovní dílně neslouží k~útěku ze světa ani k~budování digitální klece. Je nástrojem suverenity, záchrany paměti a~čistého vědomí. Nové číslo The Observatoř Konzdat leží před vámi — vytištěné na poctivém papíře, vysázené do bloku a~podepsané vlastní krví i~křemíkem.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>

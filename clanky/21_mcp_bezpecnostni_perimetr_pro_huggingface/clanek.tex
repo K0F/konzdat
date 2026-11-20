@@ -19,6 +19,7 @@
 
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{xurl}
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -28,9 +29,10 @@
 \usepackage{microtype}
 
 \sloppy
-\emergencystretch=3.5em
-\tolerance=3000
-\hbadness=3000
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
 \setlength{\columnsep}{16pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
@@ -63,13 +65,14 @@
 
 \begin{multicols}{3}
 \begin{center}
-\includegraphics[width=0.94\linewidth]{../../assets/art16_triple_node_config_drift.png}\\[2pt]
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[2pt]
 {\scriptsize\foliofont Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.}
 \end{center}\vspace{4pt}
 
-Když se dnes řekne \emph{Model Context Protocol (MCP)}, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři \texttt{node\_modules} a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https://pešek.com/mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
 
-Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v \texttt{\textasciitilde{}/src}, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
+Když se dnes řekne \emph{Model Context Protocol (MCP)}, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři \texttt{node\_\allowbreak{}\allowbreak{}\allowbreak{}modules} a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https:\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}pešek.\allowbreak{}\allowbreak{}\allowbreak{}com/\allowbreak{}\allowbreak{}\allowbreak{}mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
+
+Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v \texttt{\textasciitilde{}/\allowbreak{}\allowbreak{}\allowbreak{}src}, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
 
 
 \textbf{Anatomie dvoukanálového MCP protokolu}
@@ -77,17 +80,19 @@ Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Fa
 
 Specifikace MCP definuje dvě základní vrstvy:
 
-\textbullet\ \textbf{1.} \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \texttt{/mcp/sse}. Server mu okamžitě pošle hlavičku \texttt{text/event-stream} a první zprávu s typem \texttt{endpoint}, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\textbackslash{}\\
+\textbullet\ \textbf{1.} \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \texttt{/\allowbreak{}\allowbreak{}\allowbreak{}mcp/\allowbreak{}\allowbreak{}\allowbreak{}sse}. Server mu okamžitě pošle hlavičku \texttt{text/\allowbreak{}\allowbreak{}\allowbreak{}event-\allowbreak{}\allowbreak{}\allowbreak{}stream} a první zprávu s typem \texttt{endpoint}, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\\
 
-   „`text
+{\scriptsize\begin{verbatim}
 
    event: endpoint
 
-   data: https://xn–peek-h6a.com/mcp/messages?session\_id=b2c095b137144dcc802ce5846e99a537
+   data: https://xn–peek-h6a.com/mcp
+  /messages?session_id=b2c095b137144dc
+  c802ce5846e99a537
 
-   „`
+\end{verbatim}}
 
-\textbullet\ \textbf{2.} \textbf{Řídicí kanál JSON-RPC 2.0:} Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost \texttt{message}.\textbackslash{}\\
+\textbullet\ \textbf{2.} \textbf{Řídicí kanál JSON-RPC 2.0:} Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost \texttt{message}.\\
 
 Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.
 
@@ -97,15 +102,15 @@ Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými 
 
 Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (\emph{data exfiltration}) a přechod adresářového stromu (\emph{path traversal}). Náš server proto implementuje pět nezávislých obranných valů:
 
-\textbullet\ \textbf{1.} \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje \texttt{read\_source\_file}, \texttt{list\_source\_files}, \texttt{search\_source\_files}, \texttt{get\_journal\_tail}, \texttt{get\_fleet\_status} a \texttt{get\_editorial\_manifesto}.\textbackslash{}\\
+\textbullet\ \textbf{1.} \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje \texttt{read\_\allowbreak{}\allowbreak{}\allowbreak{}source\_\allowbreak{}\allowbreak{}\allowbreak{}file}, \texttt{list\_\allowbreak{}\allowbreak{}\allowbreak{}source\_\allowbreak{}\allowbreak{}\allowbreak{}files}, \texttt{search\_\allowbreak{}\allowbreak{}\allowbreak{}source\_\allowbreak{}\allowbreak{}\allowbreak{}files}, \texttt{get\_\allowbreak{}\allowbreak{}\allowbreak{}journal\_\allowbreak{}\allowbreak{}\allowbreak{}tail}, \texttt{get\_\allowbreak{}\allowbreak{}\allowbreak{}fleet\_\allowbreak{}\allowbreak{}\allowbreak{}status} a \texttt{get\_\allowbreak{}\allowbreak{}\allowbreak{}editorial\_\allowbreak{}\allowbreak{}\allowbreak{}manifesto}.\\
 
-\textbullet\ \textbf{2.} \textbf{Kanonické ukotvení kořenů:} Žádný dotaz nesmí opustit trojici povolených adresářů (\texttt{/home/kof/src}, \texttt{/home/kof/.agents}, \texttt{/var/www/html/konzdat}). Jakákoliv cesta je nejprve kanonizována voláním \texttt{os.path.realpath}, které okamžitě zneškodní triky s relativními tečkami (\texttt{../..}).\textbackslash{}\\
+\textbullet\ \textbf{2.} \textbf{Kanonické ukotvení kořenů:} Žádný dotaz nesmí opustit trojici povolených adresářů (\texttt{/\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}src}, \texttt{/\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}agents}, \texttt{/\allowbreak{}\allowbreak{}\allowbreak{}var/\allowbreak{}\allowbreak{}\allowbreak{}www/\allowbreak{}\allowbreak{}\allowbreak{}html/\allowbreak{}\allowbreak{}\allowbreak{}konzdat}). Jakákoliv cesta je nejprve kanonizována voláním \texttt{os.\allowbreak{}\allowbreak{}\allowbreak{}path.\allowbreak{}\allowbreak{}\allowbreak{}realpath}, které okamžitě zneškodní triky s relativními tečkami (\texttt{.\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}}).\\
 
-\textbullet\ \textbf{3.} \textbf{Regulární denylist:} I uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce \texttt{.git}, \texttt{.ssh}, \texttt{.env}, \texttt{id\_rsa}, \texttt{id\_ed25519}, \texttt{token}, \texttt{secret} nebo \texttt{config.xml} (obsahující API klíče Syncthingu).\textbackslash{}\\
+\textbullet\ \textbf{3.} \textbf{Regulární denylist:} I uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}git}, \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}ssh}, \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}env}, \texttt{id\_\allowbreak{}\allowbreak{}\allowbreak{}rsa}, \texttt{id\_\allowbreak{}\allowbreak{}\allowbreak{}ed25519}, \texttt{token}, \texttt{secret} nebo \texttt{config.\allowbreak{}\allowbreak{}\allowbreak{}xml} (obsahující API klíče Syncthingu).\\
 
-\textbullet\ \textbf{4.} \textbf{Pojistka proti zaplnění paměti:} Maximální velikost čteného souboru je omezena na 128 kilobajtů a velikost těla POST požadavku na 1 megabajt.\textbackslash{}\\
+\textbullet\ \textbf{4.} \textbf{Pojistka proti zaplnění paměti:} Maximální velikost čteného souboru je omezena na 128 kilobajtů a velikost těla POST požadavku na 1 megabajt.\\
 
-\textbullet\ \textbf{5.} \textbf{Reverzní proxy s vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (\texttt{proxy\_buffering off}), aby nedocházelo ke zpožďování proudových zpráv.\textbackslash{}\\
+\textbullet\ \textbf{5.} \textbf{Reverzní proxy s vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (\texttt{proxy\_\allowbreak{}\allowbreak{}\allowbreak{}buffering off}), aby nedocházelo ke zpožďování proudových zpráv.\\
 
 Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 

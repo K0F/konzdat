@@ -19,6 +19,7 @@
 
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{xurl}
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{xcolor}
@@ -28,9 +29,10 @@
 \usepackage{microtype}
 
 \sloppy
-\emergencystretch=3.5em
-\tolerance=3000
-\hbadness=3000
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
 \setlength{\columnsep}{16pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
@@ -63,11 +65,12 @@
 
 \begin{multicols}{3}
 \begin{center}
-\includegraphics[width=0.94\linewidth]{../../assets/plate_w45_12_vecerni_stul_t520.png}\\[2pt]
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[2pt]
 {\scriptsize\foliofont Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v architektuře Piper ONNX a akustická křivka syntézy Kasandra přes rozhraní PipeWire.}
 \end{center}\vspace{4pt}
 
-Až do včerejšího dne zněl hlas našeho systému ze starého nástroje \texttt{espeak-ng}. Byla to syntéza z devadesátých let minulého století: hrubé formantové vlny poskládané z obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v něm ani náznak lidského tepla.
+
+Až do včerejšího dne zněl hlas našeho systému ze starého nástroje \texttt{espeak-\allowbreak{}\allowbreak{}\allowbreak{}ng}. Byla to syntéza z devadesátých let minulého století: hrubé formantové vlny poskládané z obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v něm ani náznak lidského tepla.
 
 V rámci rekonstrukce hlavního pracoviště \texttt{t520} jsme se rozhodli dát systému hlas, který odpovídá roku 2026, aniž bychom se však zaprodali cizím korporátním cloudům. Žádné odesílání textů do vzdálených serverů přes platební API. Řeč musí vznikat tady, offline, na našem vlastním procesoru Intel Core i3 v reálném čase.
 
@@ -77,7 +80,7 @@ V rámci rekonstrukce hlavního pracoviště \texttt{t520} jsme se rozhodli dát
 
 V dějinách počítačové fonetiky existují dvě velké větve. Tou první je \textbf{difonová syntéza}, jejímž vrcholným představitelem je projekt \textbf{MBROLA} z belgické Faculté Polytechnique de Mons. Difon je zvukový přechod z jedné hlásky do druhé (např. \emph{k-o}, \emph{o-f}). Tvůrci projektu vzali skutečného mluvčího, nahráli v bezodrazové komoře tisíce slabik, ručně v nich označili hranice period základního hlasivkového tónu (tzv. \emph{pitch-marks}) a vytvořili tabulku elementárních stavebních kamenů.
 
-Když dnes na stanici \texttt{t520} spustíme binárku \texttt{mbrola} s českou ženskou databází \texttt{cz2} nebo holandským mužským hlasem \texttt{nl2}, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v souboru \texttt{.pho} slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (\emph{Pitch-Synchronous Overlap and Add}). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a zvuk vzniká okamžitě s nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.
+Když dnes na stanici \texttt{t520} spustíme binárku \texttt{mbrola} s českou ženskou databází \texttt{cz2} nebo holandským mužským hlasem \texttt{nl2}, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v souboru \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}pho} slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (\emph{Pitch-Synchronous Overlap and Add}). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a zvuk vzniká okamžitě s nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.
 
 Druhou větví je moderní \textbf{neurální syntéza VITS / Piper}, která kombinuje variační autokodér (VAE), normalizační toky a difúzní pravděpodobnostní modely zkompilované do formátu \textbf{ONNX}. Model nedostává zvukové vzorky, ale naučil se statistickou geometrii lidského hlasového traktu. Výsledkem je přirozená melodie věty, jemné nadechnutí před čárkou a plynulé vázání hlásek.
 
@@ -85,41 +88,45 @@ Druhou větví je moderní \textbf{neurální syntéza VITS / Piper}, která kom
 \textbf{Past pěti dvojhlásek: Proč spadlo jádro C++}
 
 
-Když jsme poprvé stáhli oficiální český neurální model \texttt{cs\_CZ-jirka-medium} z platformy Hugging Face a předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v terminálu objevil okamžitý pád procesu s hlášením:
+Když jsme poprvé stáhli oficiální český neurální model \texttt{cs\_\allowbreak{}\allowbreak{}\allowbreak{}CZ-\allowbreak{}\allowbreak{}\allowbreak{}jirka-\allowbreak{}\allowbreak{}\allowbreak{}medium} z platformy Hugging Face a předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v terminálu objevil okamžitý pád procesu s hlášením:
 
-„`text
+{\scriptsize\begin{verbatim}
 
-[piper] [error] "aɪ" is not a single codepoint (ids=161,)
+[piper] [error] "aɪ" is not a single
+   codepoint (ids=161,)
 
-terminate called after throwing an instance of 'std::runtime\_error'
+terminate called after throwing an i
+  nstance of 'std::runtime_error'
 
-  what(): Phonemes must be one codepoint (phoneme id map)
+  what(): Phonemes must be one codep
+  oint (phoneme id map)
 
-„`
+\end{verbatim}}
 
-Tento pád byl hluboce poučný. Vývojář jádra Piperu v jazyce C++ (\texttt{piper.cpp}) napsal bezpečnostní validaci: při načítání konfiguračního souboru \texttt{config.json} prochází mapovací slovník fonémů na interní celočíselné identifikátory (\texttt{phoneme\_id\_map}) a striktně vyžaduje:
+Tento pád byl hluboce poučný. Vývojář jádra Piperu v jazyce C++ (\texttt{piper.\allowbreak{}\allowbreak{}\allowbreak{}cpp}) napsal bezpečnostní validaci: při načítání konfiguračního souboru \texttt{config.\allowbreak{}\allowbreak{}\allowbreak{}json} prochází mapovací slovník fonémů na interní celočíselné identifikátory (\texttt{phoneme\_\allowbreak{}\allowbreak{}\allowbreak{}id\_\allowbreak{}\allowbreak{}\allowbreak{}map}) a striktně vyžaduje:
 
-„`text
+{\scriptsize\begin{verbatim}
 
 if (!isSingleCodepoint(fromPhoneme)) {
 
-    throw std::runtime\_error("Phonemes must be one codepoint");
+    throw std::runtime_error("Phonem
+  es must be one codepoint");
 
 }
 
-„`
+\end{verbatim}}
 
 Tvůrce české trénovací sady však do konfigurace v dobré víře vložil pět mezinárodních fonetických značek pro české dvojhlásky a přejatá slova:
 
-\textbullet\ \texttt{aɪ} (české \emph{aj} / \emph{time}) — tvořené znaky U+0061 a U+026A,\textbackslash{}\\
+\textbullet\ \texttt{aɪ} (české \emph{aj} / \emph{time}) — tvořené znaky U+0061 a U+026A,\\
 
-\textbullet\ \texttt{aʊ} (české \emph{au} ve slově \emph{auto}),\textbackslash{}\\
+\textbullet\ \texttt{aʊ} (české \emph{au} ve slově \emph{auto}),\\
 
-\textbullet\ \texttt{ɔɪ} (české \emph{oj}),\textbackslash{}\\
+\textbullet\ \texttt{ɔɪ} (české \emph{oj}),\\
 
-\textbullet\ \texttt{ɛɪ} (české \emph{ej}),\textbackslash{}\\
+\textbullet\ \texttt{ɛɪ} (české \emph{ej}),\\
 
-\textbullet\ \texttt{oʊ} (české \emph{ou} ve slově \emph{mouka}).\textbackslash{}\\
+\textbullet\ \texttt{oʊ} (české \emph{ou} ve slově \emph{mouka}).\\
 
 Každá z těchto značek se v kódování UTF-8 skládá ze \textbf{dvou samostatných kódových bodů} Unicode. Pro kontrolní cyklus v C++ to byl nepřekonatelný rozpor: v tabulce, kde má každá buňka odpovídat jedinému znaku, se náhle objevila složenina. Jádro vyhodnotilo stav jako porušení invariantu paměti a bez milosti spadlo.
 
@@ -129,17 +136,18 @@ Oprava byla chirurgická: napsali jsme jednořádkový skript v Pythonu, který 
 \textbf{Zvítězila Kasandra}
 
 
-Když jsme však vedle Jirky postavili ženský hlas \textbf{Kasandra} (\texttt{cs\_CZ-kasandra-medium}), volba byla okamžitá a jednomyslná. Kasandřin slovník žádnou chybu v diftonzích neměl. Její projev je čistý, věcný, klidný a zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s faktorem reálného času \textbf{0,65} — to znamená, že větu trvající pět sekund spočítá a odešle do zvukové karty za pouhé 3,2 sekundy.
+Když jsme však vedle Jirky postavili ženský hlas \textbf{Kasandra} (\texttt{cs\_\allowbreak{}\allowbreak{}\allowbreak{}CZ-\allowbreak{}\allowbreak{}\allowbreak{}kasandra-\allowbreak{}\allowbreak{}\allowbreak{}medium}), volba byla okamžitá a jednomyslná. Kasandřin slovník žádnou chybu v diftonzích neměl. Její projev je čistý, věcný, klidný a zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s faktorem reálného času \textbf{0,65} — to znamená, že větu trvající pět sekund spočítá a odešle do zvukové karty za pouhé 3,2 sekundy.
 
-Výstup jsme propojili s novým zařízením: externí USB zvukovou kartou \textbf{AXAGON Audio Adapter}. Pomocí persistentního konfiguračního pravidla v subsystému WirePlumber (\texttt{50-axagon-audio.conf}) jsme kartě přiřadili prioritu 1500 pro výstup a 2500 pro vstup.
+Výstup jsme propojili s novým zařízením: externí USB zvukovou kartou \textbf{AXAGON Audio Adapter}. Pomocí persistentního konfiguračního pravidla v subsystému WirePlumber (\texttt{50-\allowbreak{}\allowbreak{}\allowbreak{}axagon-\allowbreak{}\allowbreak{}\allowbreak{}audio.\allowbreak{}\allowbreak{}\allowbreak{}conf}) jsme kartě přiřadili prioritu 1500 pro výstup a 2500 pro vstup.
 
 A na závěr jsme napsali nástroj [\texttt{mluv}](file:///home/kof/bin/mluv). Stačí do roury poslat text:
 
-„`text
+{\scriptsize\begin{verbatim}
 
-echo "Systém je v pořádku, Kofe." | mluv
+echo "Systém je v pořádku, Kofe." | 
+  mluv
 
-„`
+\end{verbatim}}
 
 A Kasandra promluví ze stolního reproduktoru.
 

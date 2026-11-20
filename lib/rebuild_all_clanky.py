@@ -642,13 +642,16 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             size: landscape;
             margin: 8mm;
         }}
+        * {{
+            box-sizing: border-box;
+        }}
         body {{
             background-color: #e3e3e3;
             color: #222;
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
             font-size: 10pt;
             line-height: 1.40;
-            max-width: 1400px;
+            max-width: 1420px;
             margin: 14px auto;
             padding: 20px 24px;
             border: 2px solid #333;
@@ -657,6 +660,9 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             text-justify: inter-word;
             hyphens: auto;
             -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
             font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }}
         .nav-bar {{
@@ -721,8 +727,15 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
                 column-rule: none;
             }}
         }}
-                column-rule: none;
-            }}
+        pre {{
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }}
+        code {{
+            word-break: break-word;
         }}
         .illustration-box {{
             text-align: center;
