@@ -69,6 +69,24 @@ def get_dispatches_log_path(pdf_path):
     issue_dir = os.path.dirname(os.path.abspath(pdf_path))
     return os.path.join(issue_dir, "subscriber_dispatches.json")
 
+def generate_200dpi_pdf(src_pdf):
+    out_pdf = src_pdf.replace(".pdf", "_200dpi.pdf")
+    if os.path.exists(out_pdf) and os.path.getmtime(out_pdf) >= os.path.getmtime(src_pdf):
+        return out_pdf
+    cmd = [
+        "gs", "-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4", "-dPDFSETTINGS=/ebook",
+        "-dColorImageResolution=200", "-dGrayImageResolution=200", "-dMonoImageResolution=200",
+        "-dNOPAUSE", "-dQUIET", "-dBATCH",
+        f"-sOutputFile={out_pdf}", src_pdf
+    ]
+    try:
+        res = subprocess.run(cmd, capture_output=True)
+        if res.returncode == 0 and os.path.exists(out_pdf):
+            return out_pdf
+    except Exception as e:
+        sys.stderr.write(f"[-] Warning: Ghostscript 200 DPI downsample failed: {e}\n")
+    return src_pdf
+
 def load_dispatches_log(log_path):
     if os.path.exists(log_path):
         try:
@@ -161,10 +179,14 @@ def main():
         sys.exit(1)
 
     print(f"\n[*] Zahajuji distribuci přes {msmtp_bin}...")
+    target_pdf = generate_200dpi_pdf(pdf_path)
+    sub_size_mb = os.path.getsize(target_pdf) / (1024.0 * 1024.0)
+    print(f"[✓] Připravena 200 DPI verze pro e-mail: {os.path.basename(target_pdf)} ({sub_size_mb:.2f} MB)")
+
     success_count = 0
     fail_count = 0
 
-    with open(pdf_path, "rb") as f:
+    with open(target_pdf, "rb") as f:
         pdf_bytes = f.read()
 
     for em in pending_recipients:
