@@ -263,9 +263,22 @@
 <p>Stroj tedy nemá paměť delší než jedno slovo. U~politického projevu to, jak uvidíme, kupodivu nevadí.</p>
 <h4>III. HASHMAPA JAKO TISKOVÝ MLUVČÍ</h4>
 <p>Náš program v~<em>Processingu</em> dělá při startu v~proceduře <code>setup()</code> jen tohle. Funkcí <code>loadStrings("projevy.txt")</code> načte textový soubor se starými projevy. Rozseká jej podle mezer na jednotlivá slova. Do asociativní tabulky (<code>HashMap&lt;String, ArrayList&lt;String&gt;&gt;</code>) si ke každému slovu uloží seznam všech slov, která po něm kdy v~původním textu následovala:</p>
-<p>„`text // Jádro generátoru MarkovSpeech.pde (Processing, 2014) HashMap&lt;String, ArrayList&lt;String&gt;&gt; chain = new HashMap&lt;String, ArrayList&lt;String&gt;&gt;();</p>
-<p>void trainMarkov(String[] words) { for (int i&nbsp;= 0; i&nbsp;&lt; words.length - 1; i++) { String w = words[i]; if (!chain.containsKey(w)) chain.put(w, new ArrayList&lt;String&gt;()); chain.get(w).add(words[i&nbsp;+ 1]); } }</p>
-<p>String nextWord(String current) { ArrayList&lt;String&gt; opts = chain.get(current); if (opts == null || opts.size() == 0) return "občané"; return opts.get(int(random(opts.size()))); } „`</p>
+<pre style="background:#dadada; border-left:3px solid #222; padding:8px 12px; font-family:'IBM Plex Mono', monospace; font-size:8pt; line-height:1.35; overflow-x:auto;"><code>// Jádro generátoru MarkovSpeech.pde (Processing, 2014)
+HashMap&lt;String, ArrayList&lt;String&gt;&gt; chain = new HashMap&lt;String, ArrayList&lt;String&gt;&gt;();
+
+void trainMarkov(String[] words) {
+  for (int i = 0; i &lt; words.length - 1; i++) {
+    String w = words[i];
+    if (!chain.containsKey(w)) chain.put(w, new ArrayList&lt;String&gt;());
+    chain.get(w).add(words[i + 1]);
+  }
+}
+
+String nextWord(String current) {
+  ArrayList&lt;String&gt; opts = chain.get(current);
+  if (opts == null || opts.size() == 0) return "občané";
+  return opts.get(int(random(opts.size())));
+}</code></pre>
 <p>Všimněte si nouzového východu: když stroj neví kudy kam, řekne „občané“. Tuto strategii nevynalezl on.</p>
 <p>Dejme tomu, že po slově <code>historické</code> následovalo v~projevech sedmkrát slovo <code>křižovatce</code> a~třikrát <code>zkoušce</code>. Seznam pak má deset položek. Funkce <code>random()</code> hodí pomyslnou kostkou a~vytáhne z~klobouku další slovo. Jak jsem psal už v~úvodu knihy <em>Processing Beta</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>: <em>stroj neví, co počítá, ale dokáže spočítat i~to, co sami nevíte.</em></p>
 <h4>IV. ČEMU JSME SE SMÁLI V&nbsp;ROCE 2014</h4>

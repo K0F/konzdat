@@ -168,11 +168,11 @@ def markdown_to_latex_body(md_content):
             txt = txt.replace("#", r"\#")
             txt = txt.replace("_", r"\_")
 
-            # Restore code with escaping and breakability
+            # Restore code with clean escaping (NO allowbreak)
             for idx, c in enumerate(codes):
-                c_esc = c.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("_", r"\_").replace("~", r"\textasciitilde{}")
-                c_break = re.sub(r'([_/\-.:=?])', r'\1\\allowbreak{}', c_esc)
-                txt = txt.replace(f"XXCODE{idx}XX", f"\\texttt{{{c_break}}}")
+                c_clean = re.sub(r'\\+allowbreak(?:\{\})?', '', c)
+                c_esc = c_clean.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("_", r"\_").replace("~", r"\textasciitilde{}")
+                txt = txt.replace(f"XXCODE{idx}XX", f"\\texttt{{{c_esc}}}")
 
             # Restore math
             for idx, m_text in enumerate(maths):
@@ -586,6 +586,18 @@ def build_all():
 
         with open(md_path, "r", encoding="utf-8") as f:
             md_content = f.read()
+
+        # Sanitize any stray allowbreak or corrupted code fences
+        clean_md = re.sub(r"\\+allowbreak(?:\{\})?", "", md_content)
+        clean_md = re.sub(r"\{\s*„`(\w*)", r"```\1", clean_md)
+        clean_md = re.sub(r"„`(\w*)", r"```\1", clean_md)
+        clean_md = re.sub(r"„`\s*\}", r"```", clean_md)
+        clean_md = re.sub(r"„`", r"```", clean_md)
+        if clean_md != md_content:
+            md_content = clean_md
+            with open(md_path, "w", encoding="utf-8") as f:
+                f.write(md_content)
+            print(f"[OK] Cleaned allowbreak/fences from {md_path}")
 
         # 1. Write clanek.tex
         tex_path = os.path.join(art_dir, "clanek.tex")

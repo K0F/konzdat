@@ -45,9 +45,9 @@ Chceme-li důvěřovat tomu, co čteme, píšeme a~kompilujeme, musíme trvat na
 
 V~naší síti jsme šli o~krok dál. Nasadili jsme drobný démon `clip-sanitizer`[5]. Sleduje události schránky X11 přes `clipnotify` a~každý zkopírovaný text v~milisekundě očistí od nulových a~řídicích znaků Unicode:
 
-„`text
+```text
 sed 's/[\xe2\x80\x8b-\xe2\x80\x8f\xe2\x80\xaa-\xe2\x80\xae\xef\xbb\xbf]//g'
-„`
+```
 
 Zní to jako drobná technická obrana. Jde ale o~elementární hygienu myšlení. Text má zůstat tím, čím byl od vynálezu knihtisku: poctivým a~čitelným záznamem lidské řeči. Ne neviditelným kanálem pro šepot cizích automatů. Ti ať si šeptají někde jinde, nejlépe v~sedmibitovém ASCII.
 

@@ -298,7 +298,7 @@ def latex_body_to_markdown(tex_body):
     s = s.replace("--", "–")
     s = s.replace(",,", "„")
     s = s.replace("''", "“")
-    s = s.replace("``", "„")
+    # DO NOT replace `` with „ - this corrupts markdown code blocks! (Rule 12)
 
     # Remove remaining layout commands
     s = re.sub(r"\\par\b", "\n\n", s)

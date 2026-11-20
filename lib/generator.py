@@ -139,6 +139,12 @@ def load_all_articles(konzdat_root=None, only_approved=True):
             continue
         with open(md_file, "r", encoding="utf-8") as f:
             md_content = f.read()
+        # Clean any leaked allowbreak or corrupted code fences
+        md_content = re.sub(r"\\+allowbreak(?:\{\})?", "", md_content)
+        md_content = re.sub(r"\{\s*„`(\w*)", r"```\1", md_content)
+        md_content = re.sub(r"„`(\w*)", r"```\1", md_content)
+        md_content = re.sub(r"„`\s*\}", r"```", md_content)
+        md_content = re.sub(r"„`", r"```", md_content)
         lines = md_content.splitlines()
         title = ""
         subtitle = ""
@@ -197,6 +203,8 @@ def load_all_articles(konzdat_root=None, only_approved=True):
                 text_latex = re.sub(r"\\par\\vspace\{[^}]*\}\\hfill\{\\footnotesize\\textbf\{.*?\}\}", "", text_latex)
                 text_latex = re.sub(r"\\hfill\{\\footnotesize\\textbf\{.*?\}\}", "", text_latex)
                 text_latex = re.sub(r"(--kof|--τέχνη & kof|--kof & τέχνη)\s*$", "", text_latex.strip()).strip()
+                # Clean any leaked allowbreak from tex body
+                text_latex = re.sub(r"\\+allowbreak(?:\{\})?", "", text_latex)
 
         body = "\n".join(body_lines).strip()
         if not body.endswith("--τέχνη & kof"):

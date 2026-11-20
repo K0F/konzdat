@@ -66,14 +66,14 @@ $$
 
 V~dopředné polovině dekanu (\mathrm{d}T/\mathrm{d}\tau = +1) prochází čtecí hlava šestibokými sály Knihovny vpřed a~v~`/tmp/lab/borges/` materializuje z~hexadecimálních souřadnic jednotlivé svazky a~stavy:
 
-„`text
+```text
 [T0 ORIGIN] step=00 | L=cafebabe19410036 R=0b5e27a70cd03600
   [PROGRADE   +1] step=01 -> Hex[8474c62f]:W2:S1:V14:P185 | "xpnklytrvccfdqza"
   [PROGRADE   +1] step=06 -> Hex[6d08f05a]:W1:S5:V21:P225 | "fsvt,p,qdrt.mzxw"
 — Mirror Point (APEX of 1/36 Day Decan): Reversing Arrow of Time —
   [RETROGRADE -1] step=00 <- Hex[cafebabe]:W3:S1:V01:P158 | "awbwhmebzpefykjc"
 [OK] RETURN TO ORIGIN: EXACT BIJECTIVE RESTORATION (dS = 0.0000 bits)
-„`
+```
 
 V~okamžiku obratu na vrcholu třicetšestiny dne se Feistelova bijekce přepne na \Pi^{-1}. Procesy začnou kráčet sály Knihovny pozpátku, soubory v~`/tmp/lab/borges/` se v~přesném rytmu couvajících dozvuků odhmotňují v~opačném pořadí svého vzniku a~na konci dekanu se celý systém ocitne na bit přesně ve výchozím stavu S_0 s~nulovou čistou entropií (Δ S = 0{,}0000 bitů).
 

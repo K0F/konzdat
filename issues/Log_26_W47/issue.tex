@@ -47,7 +47,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W47}}\par\vspace{3pt}
 {\small\foliofont \textbf{KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 14 - NOV 20, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.379 | Illumination: 86.1\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 14 - NOV 20, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.379 | Illumination: 86.2\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -660,89 +660,79 @@ Možná právě proto máme občas nad ránem u~stroje pocit, že si na něco ne
 \includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[1pt]
 {\tiny\textit{Obr. 18: Oscilogram napěťového propadu větve 5V při startovním proudu vřetene disku, detekce komparátoru hwmon1 a nouzové zaparkování magnetické hlavy.}}
 \end{center}\vspace{3pt}
-Existuje zvuk, který v unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v hrdle a absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
+Existuje zvuk, který v~unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v~hrdle a~absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a~znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
 
-Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z rohu stolu, kde na serveru \texttt{boxC} tiše slouží externí pevný disk \texttt{kof17}.
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z~rohu stolu, kde na serveru \texttt{boxC} tiše slouží externí pevný disk \texttt{kof17}.
 
 
 \textbf{Zákon padajícího napětí na tenkém drátu}
 
 
-První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a o to zrádnější. Server \texttt{boxC} (Raspberry Pi s architekturou ARM) byl v rámci laboratorního testování autonomního provozu napájen z bateriové powerbanky. Dokud byl systém v klidu a zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
+První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a~o~to zrádnější. Server \texttt{boxC} (Raspberry Pi s~architekturou ARM) byl v~rámci laboratorního testování autonomního provozu napájen z~bateriové powerbanky. Dokud byl systém v~klidu a~zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
 
-Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+Ve chvíli, kdy byla z~vedlejšího portu odpojena periferie a~došlo k~nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
 
 \[ U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}). \]
 
-Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V okamžiku, kdy řadič vydá povel k roztočení motoru vřetene (\emph{spin-up}) nebo k rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o více než půl voltu:
+Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V~okamžiku, kdy řadič vydá povel k~roztočení motoru vřetene (\emph{spin-up}) nebo k~rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s~přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o~více než půl voltu:
 
-\[ \Delta U = 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}. \]
+\[ \Delta U~= 2{,}0\text{ A} \times 0{,}25 \Omega = 0{,}50\text{ V}. \]
 
-Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
-
-
-\textbf{Registr 0x50000: Jak jádro volá o pomoc}
+Místo bezpečných 5 V~tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
 
 
-Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \texttt{hwmon}. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
-
-{„`text
-
-[11:32:04] hwmon hwmon1: Undervoltag
-
-  e detected! (0x00050000)
-
-„`
-
-}
-
-Hodnota \texttt{0x50000} má v bitové masce Broadcomu přesný význam:
-
-\textbullet\ Bit 16 (\texttt{0x10000}): \emph{Under-voltage has occurred since last boot} (podpětí v historii).\\
-
-\textbullet\ Bit 18 (\texttt{0x40000}): \emph{Currently under-voltage} (podpětí právě trvá).\\
-
-Při tomto poklesu se v mikroprocesoru diskového řadiče aktivuje nouzová ochrana: hlasová cívka (\emph{voice coil motor}) ztratí dostatečný proud k překonání aerodynamického vztlaku nad rotující plotnou. Aby se safírově vyleštěná hlavička neprořízla do magnetické vrstvy ve výšce několika nanometrů, aktivuje pružina bleskové zaparkování do rampy mimo disk. Jakmile se napětí nepatrně zvedne, řadič se pokusí plotnu znovu roztočit a hlavy vysunout — a celý cyklus se opakuje. To je onen pověstný \emph{death-click}, který ve skutečnosti nebyl smrtí mechaniky, ale zoufalým voláním po čistém proudu.
+\textbf{Registr 0x50000: Jak jádro volá o~pomoc}
 
 
-\textbf{Tichý ústup a čistý žurnál}
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \texttt{hwmon}. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a~nastaví bity v~diagnostickém registru:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent [11:32:04] hwmon hwmon1: Undervoltag\par
+\noindent \par
+\noindent \ \ e detected! (0x00050000)\par\vspace{2pt}}}
+
+Hodnota \texttt{0x50000} má v~bitové masce Broadcomu přesný význam:
+
+\textbullet\ Bit 16 (\texttt{0x10000}): \emph{Under-voltage has occurred since last boot} (podpětí v~historii).\textbackslash{}\\
+
+\textbullet\ Bit 18 (\texttt{0x40000}): \emph{Currently under-voltage} (podpětí právě trvá).\textbackslash{}\\
+
+Při tomto poklesu se v~mikroprocesoru diskového řadiče aktivuje nouzová ochrana: hlasová cívka (\emph{voice coil motor}) ztratí dostatečný proud k~překonání aerodynamického vztlaku nad rotující plotnou. Aby se safírově vyleštěná hlavička neprořízla do magnetické vrstvy ve výšce několika nanometrů, aktivuje pružina bleskové zaparkování do rampy mimo disk. Jakmile se napětí nepatrně zvedne, řadič se pokusí plotnu znovu roztočit a~hlavy vysunout — a~celý cyklus se opakuje. To je onen pověstný \emph{death-click}, který ve skutečnosti nebyl smrtí mechaniky, ale zoufalým voláním po čistém proudu.
 
 
-Nejhorší reakcí v takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém \texttt{ext4} sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu \texttt{htree}, může dojít k poškození struktur, které žádný automatický \texttt{fsck} nespraví bez ztráty souborů.
+\textbf{Tichý ústup a~čistý žurnál}
 
-Záchranný protokol byl chladnokrevný a okamžitý:
 
-\textbullet\ \textbf{1.} Okamžité zastavení všech zápisových služeb (\texttt{syncthing}, \texttt{samba}, \texttt{nfs-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server}).\\
+Nejhorší reakcí v~takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém \texttt{ext4} sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu \texttt{htree}, může dojít k~poškození struktur, které žádný automatický \texttt{fsck} nespraví bez ztráty souborů.
 
-\textbullet\ \textbf{2.} Vyprázdnění diskových vyrovnávacích pamětí příkazem \texttt{sync}.\\
+Záchranný protokol byl chladnokrevný a~okamžitý:
 
-\textbullet\ \textbf{3.} Koordinované vypnutí uzlu \texttt{boxC} (\texttt{shutdown -\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}h now}).\\
+\textbullet\ \textbf{1.} Okamžité zastavení všech zápisových služeb (\texttt{syncthing}, \texttt{samba}, \texttt{nfs-kernel-server}).\textbackslash{}\\
 
-Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z pochybného měniče na laboratorní stabilizovaný zdroj s tlustými vodiči o průřezu 1,5 mm² a uzel znovu nastartován.
+\textbullet\ \textbf{2.} Vyprázdnění diskových vyrovnávacích pamětí příkazem \texttt{sync}.\textbackslash{}\\
+
+\textbullet\ \textbf{3.} Koordinované vypnutí uzlu \texttt{boxC} (\texttt{shutdown -h now}).\textbackslash{}\\
+
+Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z~pochybného měniče na laboratorní stabilizovaný zdroj s~tlustými vodiči o~průřezu 1,5 mm² a~uzel znovu nastartován.
 
 Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
 
-{„`text
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent vcgencmd get\_throttled -> throttled=\par
+\noindent \par
+\noindent \ \ 0x0\par
+\noindent \par
+\noindent vcgencmd measure\_volts core -> volt=\par
+\noindent \par
+\noindent \ \ 0.9260V\par
+\noindent \par
+\noindent dumpe2fs -h /dev/sdb1 | grep "Filesy\par
+\noindent \par
+\noindent \ \ stem state" -> clean\par\vspace{2pt}}}
 
-vcgencmd get\_throttled -> throttled=
+Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a~rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
-  0x0
-
-vcgencmd measure\_volts core -> volt=
-
-  0.9260V
-
-dumpe2fs -h /dev/sdb1 | grep "Filesy
-
-  stem state" -> clean
-
-„`
-
-}
-
-Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
-
-Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+Poučení pro celou naši flotilu je neúprosné: v~digitálním světě můžeme psát doktríny o~nezávislosti a~reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -753,65 +743,55 @@ Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžem
 \includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[1pt]
 {\tiny\textit{Obr. 20: Výpočetní graf Transformer Reinforcement Learning (TRL), matice nízkoúrovňové adaptace LoRA a architektura výpočetních jednotek AMD Navi 10 vs RDNA 2.}}
 \end{center}\vspace{3pt}
-Když člověk čte propagační materiály o současné umělé inteligenci, zdá se, že trénování neuronových sítí je výhradní doménou obřích korporací, které vlastní tisíce akcelerátorů Nvidia H100 napojených na soukromé jaderné elektrárny. V naší dílně však vyznáváme opačný princip: skutečná nezávislost začíná tam, kde dokážeme model nejen provozovat, ale i dotrénovat na vlastních datech, na vlastním stole a z vlastní zásuvky.
+Když člověk čte propagační materiály o~současné umělé inteligenci, zdá se, že trénování neuronových sítí je výhradní doménou obřích korporací, které vlastní tisíce akcelerátorů Nvidia H100 napojených na soukromé jaderné elektrárny. V~naší dílně však vyznáváme opačný princip: skutečná nezávislost začíná tam, kde dokážeme model nejen provozovat, ale i~dotrénovat na vlastních datech, na vlastním stole a~z~vlastní zásuvky.
 
-K tomu máme na stanici \texttt{bazina} vyhrazenu grafickou kartu \textbf{AMD Radeon RX 5600 XT} s šesti gigabajty rychlé paměti GDDR6. Ve čtvrtek odpoledne jsme se rozhodli na ní zprovoznit nejmodernější trénovací knihovnu ze stáje Hugging Face: \textbf{TRL} (\emph{Transformer Reinforcement Learning}).
-
-
-\textbf{Co je TRL a proč nestačí běžný PyTorch?}
+K~tomu máme na stanici \texttt{bazina} vyhrazenu grafickou kartu \textbf{AMD Radeon RX 5600 XT} s~šesti gigabajty rychlé paměti GDDR6. Ve čtvrtek odpoledne jsme se rozhodli na ní zprovoznit nejmodernější trénovací knihovnu ze stáje Hugging Face: \textbf{TRL} (\emph{Transformer Reinforcement Learning}).
 
 
-Když chcete naučit jazykový model novým dovednostem nebo jej sladit s konkrétní doktrínou, existují v zásadě tři cesty:
+\textbf{Co je TRL a~proč nestačí běžný PyTorch?}
 
-\textbullet\ \textbf{1.} \textbf{Předtrénování od nuly (Pre-training):} Vyžaduje miliardy tokenů a týdny výpočtů — to přenecháváme akademickým institucím.\\
 
-\textbullet\ \textbf{2.} \textbf{Učení s učitelem na instrukcích (Supervised Fine-Tuning — SFT):} Model dostane vzorové dialogy ve formátu otázka–odpověď a učí se napodobovat styl, terminologii a přesnost úvah.\\
+Když chcete naučit jazykový model novým dovednostem nebo jej sladit s~konkrétní doktrínou, existují v~zásadě tři cesty:
 
-\textbullet\ \textbf{3.} \textbf{Zpětnovazební ladění preferencí (DPO / PPO / GRPO):} Model dostane dvě odpovědi a učí se preferovat tu, která nehalucinuje a dodržuje pravidla.\\
+\textbullet\ \textbf{1.} \textbf{Předtrénování od nuly (Pre-training):} Vyžaduje miliardy tokenů a~týdny výpočtů — to přenecháváme akademickým institucím.\textbackslash{}\\
 
-Knihovna \textbf{TRL} je průmyslovým standardem pro fázi dvě a tři. Její hlavní třída \texttt{SFTTrainer} se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (\emph{loss masking}), automatické balení tokenů do paměti a přímé napojení na adaptéry \textbf{PEFT (LoRA)}.
+\textbullet\ \textbf{2.} \textbf{Učení s~učitelem na instrukcích (Supervised Fine-Tuning — SFT):} Model dostane vzorové dialogy ve formátu otázka–odpověď a~učí se napodobovat styl, terminologii a~přesnost úvah.\textbackslash{}\\
 
-Díky technice \textbf{LoRA (Low-Rank Adaptation)} nemusíme v paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W\_0 a k lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a A:
+\textbullet\ \textbf{3.} \textbf{Zpětnovazební ladění preferencí (DPO / PPO / GRPO):} Model dostane dvě odpovědi a~učí se preferovat tu, která nehalucinuje a~dodržuje pravidla.\textbackslash{}\\
 
-\[ W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A \in \mathbb{R}^{r \times k},  r \ll d. \]
+Knihovna \textbf{TRL} je průmyslovým standardem pro fázi dvě a~tři. Její hlavní třída \texttt{SFTTrainer} se stará o~celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (\emph{loss masking}), automatické balení tokenů do paměti a~přímé napojení na adaptéry \textbf{PEFT (LoRA)}.
 
-Při hodnosti r = 8 se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako \texttt{Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}1.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5B} pouhé \textbf{3,8 gigabajtu VRAM}. Naše karta se šesti gigabajty by měla teoreticky zářit.
+Díky technice \textbf{LoRA (Low-Rank Adaptation)} nemusíme v~paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W\_0 a~k~lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a~A:
+
+\[ W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A~\in \mathbb{R}^{r \times k},  r \ll d. \]
+
+Při hodnosti r = 8 se počet trénovaných parametrů smrskne z~1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako \texttt{Qwen2.5-1.5B} pouhé \textbf{3,8 gigabajtu VRAM}. Naše karta se šesti gigabajty by měla teoreticky zářit.
 
 
 \textbf{Přízrak zvaný gfx1010}
 
 
-Instalaci jsme na uzlu \texttt{bazina} provedli nejčistším možným způsobem: pomocí bleskového nástroje \texttt{uv} jsme vytvořili izolované prostředí v Pythonu 3.12 (\texttt{.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}venv}), stáhli PyTorch sestavený pro rozhraní \textbf{AMD ROCm 6.2} a doinstalovali \texttt{trl}, \texttt{peft} a \texttt{bitsandbytes}.
+Instalaci jsme na uzlu \texttt{bazina} provedli nejčistším možným způsobem: pomocí bleskového nástroje \texttt{uv} jsme vytvořili izolované prostředí v~Pythonu 3.12 (\texttt{.venv}), stáhli PyTorch sestavený pro rozhraní \textbf{AMD ROCm 6.2} a~doinstalovali \texttt{trl}, \texttt{peft} a~\texttt{bitsandbytes}.
 
-A pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:
+A~pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:
 
-{„`text
-
-import torch
-
-x = torch.ones(10, 10, device="cuda")
-
-print(x + 1.0)
-
-„`
-
-}
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent import torch\par
+\noindent \par
+\noindent x = torch.ones(10, 10, device="cuda")\par
+\noindent \par
+\noindent print(x + 1.0)\par\vspace{2pt}}}
 
 Na terminálu se objevila strohá, ledová zpráva:
 
-{„`text
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent RuntimeError: HIP error: invalid dev\par
+\noindent \par
+\noindent \ \ ice function\par\vspace{2pt}}}
 
-RuntimeError: HIP error: invalid dev
+Co se stalo? Karta \textbf{AMD Radeon RX 5600 XT} je postavena na čipu \textbf{Navi 10} s~architekturou \textbf{RDNA 1}, kterou nízkoúrovňový překladač LLVM označuje kódem \texttt{gfx1010}. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v~tichosti zařízla: předkompilované knihovny \texttt{librocblas.so} a~\texttt{libhipblas.so} obsahují strojový kód výhradně pro architektury \texttt{gfx900} (Vega), \texttt{gfx1030} (RDNA 2 / RX 6000) a~\texttt{gfx1100} (RDNA 3 / RX 7000).
 
-  ice function
-
-„`
-
-}
-
-Co se stalo? Karta \textbf{AMD Radeon RX 5600 XT} je postavena na čipu \textbf{Navi 10} s architekturou \textbf{RDNA 1}, kterou nízkoúrovňový překladač LLVM označuje kódem \texttt{gfx1010}. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny \texttt{librocblas.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}so} a \texttt{libhipblas.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}so} obsahují strojový kód výhradně pro architektury \texttt{gfx900} (Vega), \texttt{gfx1030} (RDNA 2 / RX 6000) a \texttt{gfx1100} (RDNA 3 / RX 7000).
-
-Můžete sice ovladači namluvit pomocí proměnné \texttt{HSA\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}OVERRIDE\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}GFX\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}VERSION=\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}10.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}3.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}0}, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
+Můžete sice ovladači namluvit pomocí proměnné \texttt{HSA\_OVERRIDE\_GFX\_VERSION=10.3.0}, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s~instrukcemi, které Navi 10 fyzicky nemá v~křemíku, řadič instrukci nerozpozná a~vyhodí chybu neplatné funkce.
 
 
 \textbf{Dvě cesty pro flotilu}
@@ -819,13 +799,13 @@ Můžete sice ovladači namluvit pomocí proměnné \texttt{HSA\_\allowbreak{}\a
 
 Toto zjištění není prohrou, ale přesným vymezením technických možností:
 
-Za prvé, \textbf{lokální trénování na CPU:} Knihovna TRL na uzlu \texttt{bazina} běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. \texttt{Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}0.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5B} nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
+Za prvé, \textbf{lokální trénování na CPU:} Knihovna TRL na uzlu \texttt{bazina} běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s~rankem LoRA r = 8 (např. \texttt{Qwen2.5-0.5B} nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a~paměť RAM nás s~16 GB nijak neomezuje.
 
-Za druhé, \textbf{rozdělení rolí:} Grafická karta na \texttt{bazina} mezitím exceluje v jiné disciplíně — v \textbf{inferenci přes Vulkan}. Nástroj \texttt{llama.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}cpp} a náš běžící server \texttt{llama-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server} na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
+Za druhé, \textbf{rozdělení rolí:} Grafická karta na \texttt{bazina} mezitím exceluje v~jiné disciplíně — v~\textbf{inferenci přes Vulkan}. Nástroj \texttt{llama.cpp} a~náš běžící server \texttt{llama-server} na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a~OpenCL, které na Navi 10 fungují bez zaváhání a~s~plným využitím všech 6 GB VRAM.
 
-Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu \texttt{GGUF} a nasadit zpět na \texttt{bazina}. 
+Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v~dočasném bezplatném cloudovém prostředí s~kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu \texttt{GGUF} a~nasadit zpět na \texttt{bazina}. 
 
-Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.
+Křemík má své vrtochy a~korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
@@ -836,9 +816,9 @@ Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás 
 \includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[1pt]
 {\tiny\textit{Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.}}
 \end{center}\vspace{3pt}
-Když se dnes řekne \emph{Model Context Protocol (MCP)}, většina vývojářů si představí těžké balíky v Node.js, stovky megabajtů závislostí v adresáři \texttt{node\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}modules} a složité frameworky, které bez připojení k internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https:\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}pešek.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}com/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v čistém standardním Pythonu bez jediné externí knihovny.
+Když se dnes řekne \emph{Model Context Protocol (MCP)}, většina vývojářů si představí těžké balíky v~Node.js, stovky megabajtů závislostí v~adresáři \texttt{node\_modules} a~složité frameworky, které bez připojení k~internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https://pešek.com/mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v~čistém standardním Pythonu bez jediné externí knihovny.
 
-Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k našemu kontextovému stromu, prohledávat naše zdrojové kódy v \texttt{\textasciitilde{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}src}, číst archiv Samizdatu a ověřovat stav flotily, aniž by však kdokoliv mohl v našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
+Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k~našemu kontextovému stromu, prohledávat naše zdrojové kódy v~\texttt{\textasciitilde{}/src}, číst archiv Samizdatu a~ověřovat stav flotily, aniž by však kdokoliv mohl v~našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
 
 
 \textbf{Anatomie dvoukanálového MCP protokolu}
@@ -846,43 +826,38 @@ Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Fa
 
 Specifikace MCP definuje dvě základní vrstvy:
 
-\textbullet\ \textbf{1.} \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \texttt{/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}mcp/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}sse}. Server mu okamžitě pošle hlavičku \texttt{text/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}event-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}stream} a první zprávu s typem \texttt{endpoint}, v níž předá unikátní URL pro odesílání odpovědí s vygenerovaným identifikátorem relace:\\
+\textbullet\ \textbf{1.} \textbf{Událostní kanál Server-Sent Events (SSE):} Klient otevře dlouhožijící HTTP GET spojení na adresu \texttt{/mcp/sse}. Server mu okamžitě pošle hlavičku \texttt{text/event-stream} a~první zprávu s~typem \texttt{endpoint}, v~níž předá unikátní URL pro odesílání odpovědí s~vygenerovaným identifikátorem relace:\textbackslash{}\\
 
-{„`text
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent \ \ \ event: endpoint\par
+\noindent \par
+\noindent \ \ \ data: https://xn–peek-h6a.com/mcp\par
+\noindent \par
+\noindent \ \ /messages?session\_id=b2c095b137144dc\par
+\noindent \par
+\noindent \ \ c802ce5846e99a537\par\vspace{2pt}}}
 
-   event: endpoint
+\textbullet\ \textbf{2.} \textbf{Řídicí kanál JSON-RPC 2.0:} Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a~výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost \texttt{message}.\textbackslash{}\\
 
-   data: https://xn–peek-h6a.com/mcp
-
-  /messages?session\_id=b2c095b137144dc
-
-  c802ce5846e99a537
-
-„`
-
-}
-
-\textbullet\ \textbf{2.} \textbf{Řídicí kanál JSON-RPC 2.0:} Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost \texttt{message}.\\
-
-Díky tomu funguje komunikace asynchronně, spolehlivě a prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.
+Díky tomu funguje komunikace asynchronně, spolehlivě a~prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.
 
 
 \textbf{Pětivrstvý bezpečnostní perimetr}
 
 
-Největším rizikem při propojování jazykových modelů s živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (\emph{data exfiltration}) a přechod adresářového stromu (\emph{path traversal}). Náš server proto implementuje pět nezávislých obranných valů:
+Největším rizikem při propojování jazykových modelů s~živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (\emph{data exfiltration}) a~přechod adresářového stromu (\emph{path traversal}). Náš server proto implementuje pět nezávislých obranných valů:
 
-\textbullet\ \textbf{1.} \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v shellu. Nabízí pouze analytické nástroje \texttt{read\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}source\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}file}, \texttt{list\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}source\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}files}, \texttt{search\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}source\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}files}, \texttt{get\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}journal\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}tail}, \texttt{get\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}fleet\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}status} a \texttt{get\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}editorial\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}manifesto}.\\
+\textbullet\ \textbf{1.} \textbf{Striktní read-only režim:} Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v~shellu. Nabízí pouze analytické nástroje \texttt{read\_source\_file}, \texttt{list\_source\_files}, \texttt{search\_source\_files}, \texttt{get\_journal\_tail}, \texttt{get\_fleet\_status} a~\texttt{get\_editorial\_manifesto}.\textbackslash{}\\
 
-\textbullet\ \textbf{2.} \textbf{Kanonické ukotvení kořenů:} Žádný dotaz nesmí opustit trojici povolených adresářů (\texttt{/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}src}, \texttt{/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}agents}, \texttt{/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}var/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}www/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}html/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}konzdat}). Jakákoliv cesta je nejprve kanonizována voláním \texttt{os.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}path.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}realpath}, které okamžitě zneškodní triky s relativními tečkami (\texttt{.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}}).\\
+\textbullet\ \textbf{2.} \textbf{Kanonické ukotvení kořenů:} Žádný dotaz nesmí opustit trojici povolených adresářů (\texttt{/home/kof/src}, \texttt{/home/kof/.agents}, \texttt{/var/www/html/konzdat}). Jakákoliv cesta je nejprve kanonizována voláním \texttt{os.path.realpath}, které okamžitě zneškodní triky s~relativními tečkami (\texttt{../..}).\textbackslash{}\\
 
-\textbullet\ \textbf{3.} \textbf{Regulární denylist:} I uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}git}, \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}ssh}, \texttt{.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}env}, \texttt{id\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}rsa}, \texttt{id\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}ed25519}, \texttt{token}, \texttt{secret} nebo \texttt{config.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}xml} (obsahující API klíče Syncthingu).\\
+\textbullet\ \textbf{3.} \textbf{Regulární denylist:} I~uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce \texttt{.git}, \texttt{.ssh}, \texttt{.env}, \texttt{id\_rsa}, \texttt{id\_ed25519}, \texttt{token}, \texttt{secret} nebo \texttt{config.xml} (obsahující API klíče Syncthingu).\textbackslash{}\\
 
-\textbullet\ \textbf{4.} \textbf{Pojistka proti zaplnění paměti:} Maximální velikost čteného souboru je omezena na 128 kilobajtů a velikost těla POST požadavku na 1 megabajt.\\
+\textbullet\ \textbf{4.} \textbf{Pojistka proti zaplnění paměti:} Maximální velikost čteného souboru je omezena na 128 kilobajtů a~velikost těla POST požadavku na 1 megabajt.\textbackslash{}\\
 
-\textbullet\ \textbf{5.} \textbf{Reverzní proxy s vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s certifikátem Let's Encrypt a předává provoz na lokální port 8085 s vypnutou vyrovnávací pamětí (\texttt{proxy\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}buffering off}), aby nedocházelo ke zpožďování proudových zpráv.\\
+\textbullet\ \textbf{5.} \textbf{Reverzní proxy s~vyrovnáváním:} Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s~certifikátem Let's Encrypt a~předává provoz na lokální port 8085 s~vypnutou vyrovnávací pamětí (\texttt{proxy\_buffering off}), aby nedocházelo ke zpožďování proudových zpráv.\textbackslash{}\\
 
-Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a dostane přesnou, verifikovanou odpověď přímo z našeho křemíku. A naše soukromé klíče přitom dál klidně spí za trojitou zdí.
+Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a~dostane přesnou, verifikovanou odpověď přímo z~našeho křemíku. A~naše soukromé klíče přitom dál klidně spí za trojitou zdí.
 
 –τέхνη \& kof
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par

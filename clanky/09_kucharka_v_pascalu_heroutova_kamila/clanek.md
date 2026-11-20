@@ -11,12 +11,12 @@ Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a~denně provozov
 ### 1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN (Turbo Pascal)
 Nejstarší vrstva leží uvnitř zdrojové jednotky jazyka Turbo Pascal, v~souborech `POMUCKY.BAK` a~`POMUCKY.PAS`[2]. Tam jsme našli původní autorský otisk zakladatelky:
 
-„`text
+```text
 const rec : array[1..3] of string =
   ('S PRIPOMINKAMI SE OBRACEJTE:',
    '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
    '  Software-salon ALTAN, Vaclavkova 2, Praha 6');
-„`
+```
 
 Konstanta s~adresou pro připomínky. Dnes by to byl ticketovací systém se třemi úrovněmi eskalace. Tehdy stačila ulice a~číslo popisné.
 

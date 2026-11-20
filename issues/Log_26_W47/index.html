@@ -503,7 +503,7 @@
 <span>VOL: KONZDAT Log_26_W47 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
 <span>CYKLUS: 7-DAY ENCLOSED CYCLE [NOV 14 - NOV 20, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 332. SYNODICKÁ LUNACE | 🌔 Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.379 | Illumination: 86.1%</span>
+<span>LUNA: 332. SYNODICKÁ LUNACE | 🌔 Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.379 | Illumination: 86.2%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -742,7 +742,10 @@ Pojďme to trochu rozbít))
 <p>Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a~denně provozovaný softwarový systém, který se v~naší rodině předával po generace. Spojoval inženýrskou přesnost se starostí o~teplo domova a~společný stůl. Jinde se dědí příbory. U~nás se dědil zdrojový kód.</p>
 <h4>1. Nález v&nbsp;Dejvicích a&nbsp;Bohnicích: Software-salon ALTÁN (Turbo Pascal)</h4>
 <p>Nejstarší vrstva leží uvnitř zdrojové jednotky jazyka Turbo Pascal, v~souborech <code>POMUCKY.BAK</code> a~<code>POMUCKY.PAS</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Tam jsme našli původní autorský otisk zakladatelky:</p>
-<p>„<code>text const rec : array[1..3] of string = ('S&nbsp;PRIPOMINKAMI SE OBRACEJTE:', '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova', '  Software-salon ALTAN, Vaclavkova 2, Praha 6'); „</code></p>
+<pre><code>const rec : array[1..3] of string =
+  (&#x27;S PRIPOMINKAMI SE OBRACEJTE:&#x27;,
+   &#x27;  Ing. B. Mikulecky, CSc., Ing. H. Heroutova&#x27;,
+   &#x27;  Software-salon ALTAN, Vaclavkova 2, Praha 6&#x27;);</code></pre>
 <p>Konstanta s~adresou pro připomínky. Dnes by to byl ticketovací systém se třemi úrovněmi eskalace. Tehdy stačila ulice a~číslo popisné.</p>
 <p>Ing.~Helena Heroutová patřila k~průkopnické generaci českých softwarových inženýrek. V~osmdesátých a~devadesátých letech navrhovaly strukturované procedurální knihovny, textová rozhraní a~databázové pomůcky. Psaly je pro překladač Borland Turbo Pascal pod systémem MS-DOS v~pražských Dejvicích, ve Václavkově ulici č.~2 nedaleko Hradčanské. Salon se jmenoval ALTÁN. Lepší jméno pro dílnu, kde se ladí kód, si lze těžko představit.</p>
 <p>Na přelomu tisíciletí přešel koncept rodinné databáze z~textového režimu DOSu do 32bitového prostředí Borland Delphi~4. Vznikl spustitelný program <code>KUCHARKA.EXE</code> o~velikosti <code>457 216</code> bajtů, přeložený z~jednotek <code>Kucharka.dpr</code> a~<code>Unit1.pas</code>. Vyzdvihli jsme ho neporušený z~adresáře <code>/mnt/seagate/MIREK DATA/Kucharka 2/</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Čtvrt století na disku a~ani jeden vadný bajt. Některé knedlíky tolik nevydrží.</p>
@@ -844,7 +847,17 @@ Pojďme to trochu rozbít))
 <p>Program s~vysokou přesností měří časové intervaly mezi průchody napětí nulou (<em>zero-crossing detection</em>). Naměřenou odchylku Δ f(t) = f(t) - 50 Hz zapisuje přes bezuzávěrový (<em>lock-free</em>) kruhový buffer přímo do sdílené paměti <code>/dev/shm</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>. Data tak nikdy nesáhnou na disk. Ten si může dál spát, i~když my už nespíme.</p>
 <h4>Jak zesílit tisícinu hertzu</h4>
 <p>Samotných 50 Hz slyší lidské ucho jen jako hluboké, jednotvárné bručení transformátoru. Změnu o~několik tisícin hertzu v~něm pouhým sluchem nepoznáte. Proto tuto nepatrnou odchylku Δ f v~programu mnohonásobně zesílíme. Pak na ni navážeme parametry syntézy v~prostředí <em>SuperCollider</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>:</p>
-<p>„<code>text // SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25| var df = freq_grid - 50.0; var beat_freq = df.abs <em> 120.0; // Zesílení záznějů 120x var mod_idx = (df </em> 100.0).squared.clip(0.0, 18.0); var carrier = SinOsc.ar(100.0 + [0, beat_freq], SinOsc.ar(50.0) <em> mod_idx); var sub = (SinOsc.ar(50.0 + (df </em> 40.0)) <em> (1.0 + (df.neg.max(0) </em> 30.0))).tanh; var sig = LPF.ar(carrier + (sub <em> 0.6), 400.0 + (mod_idx </em> 180.0)); Out.ar(0, sig * amp); }).add; „</code></p>
+<pre><code>// SuperCollider: Nelineární ranní sonifikace odchylky 50 Hz
+SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25|
+    var df = freq_grid - 50.0;
+    var beat_freq = df.abs * 120.0; // Zesílení záznějů 120x
+    var mod_idx = (df * 100.0).squared.clip(0.0, 18.0);
+    var carrier = SinOsc.ar(100.0 + [0, beat_freq],
+                            SinOsc.ar(50.0) * mod_idx);
+    var sub = (SinOsc.ar(50.0 + (df * 40.0)) * (1.0 + (df.neg.max(0) * 30.0))).tanh;
+    var sig = LPF.ar(carrier + (sub * 0.6), 400.0 + (mod_idx * 180.0));
+    Out.ar(0, sig * amp);
+}).add;</code></pre>
 <p>Odchylka tedy řídí tři věci najednou: rychlost záznějů, jas modulace a~hrubost spodního vrčení. Čím víc síť trpí, tím víc to slyšíte.</p>
 <h4>Dvě dějství: od spánku k~první tramvaji</h4>
 <p>Posloucháte-li tento živý zvukový obraz před svítáním se šálkem horké kávy v~ruce, zažijete dvě odlišná dějství:</p>
@@ -888,9 +901,19 @@ Pojďme to trochu rozbít))
 <p>Stroj tedy nemá paměť delší než jedno slovo. U~politického projevu to, jak uvidíme, kupodivu nevadí.</p>
 <h4>III. HASHMAPA JAKO TISKOVÝ MLUVČÍ</h4>
 <p>Náš program v~<em>Processingu</em> dělá při startu v~proceduře <code>setup()</code> jen tohle. Funkcí <code>loadStrings("projevy.txt")</code> načte textový soubor se starými projevy. Rozseká jej podle mezer na jednotlivá slova. Do asociativní tabulky (<code>HashMap&lt;String, ArrayList&lt;String&gt;&gt;</code>) si ke každému slovu uloží seznam všech slov, která po něm kdy v~původním textu následovala:</p>
-<p>„`text // Jádro generátoru MarkovSpeech.pde (Processing, 2014) HashMap&lt;String, ArrayList&lt;String&gt;&gt; chain = new HashMap&lt;String, ArrayList&lt;String&gt;&gt;();</p>
-<p>void trainMarkov(String[] words) { for (int i&nbsp;= 0; i&nbsp;&lt; words.length - 1; i++) { String w = words[i]; if (!chain.containsKey(w)) chain.put(w, new ArrayList&lt;String&gt;()); chain.get(w).add(words[i&nbsp;+ 1]); } }</p>
-<p>String nextWord(String current) { ArrayList&lt;String&gt; opts = chain.get(current); if (opts == null || opts.size() == 0) return "občané"; return opts.get(int(random(opts.size()))); } „`</p>
+<pre><code>// Jádro generátoru MarkovSpeech.pde (Processing, 2014)
+HashMap&lt;String, ArrayList&lt;String&gt;&gt; chain = new HashMap&lt;String, ArrayList&lt;String&gt;&gt;();
+
+void trainMarkov(String[] words) {
+  for (int i = 0; i &lt; words.length - 1; i++) {
+    String w = words[i];
+    if (!chain.containsKey(w)) chain.put(w, new ArrayList&lt;String&gt;());
+    chain.get(w).add(words[i + 1]);
+
+String nextWord(String current) {
+  ArrayList&lt;String&gt; opts = chain.get(current);
+  if (opts == null || opts.size() == 0) return &quot;občané&quot;;
+  return opts.get(int(random(opts.size())));</code></pre>
 <p>Všimněte si nouzového východu: když stroj neví kudy kam, řekne „občané“. Tuto strategii nevynalezl on.</p>
 <p>Dejme tomu, že po slově <code>historické</code> následovalo v~projevech sedmkrát slovo <code>křižovatce</code> a~třikrát <code>zkoušce</code>. Seznam pak má deset položek. Funkce <code>random()</code> hodí pomyslnou kostkou a~vytáhne z~klobouku další slovo. Jak jsem psal už v~úvodu knihy <em>Processing Beta</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>: <em>stroj neví, co počítá, ale dokáže spočítat i~to, co sami nevíte.</em></p>
 <h4>IV. ČEMU JSME SE SMÁLI V&nbsp;ROCE 2014</h4>
@@ -929,7 +952,10 @@ Pojďme to trochu rozbít))
 <h4>Anatomie jednoho kliknutí: Standard IAB TCF a&nbsp;řetězec TC String</h4>
 <p>Rozkliknete-li si na takové liště drobný odkaz „Naši partneři“ (<em>Vendors</em>), nenajdete tam redakci daných novin, ale abecední seznam čítající obvykle <strong>148 až 890 různých reklamních, analytických a~datových korporací</strong> rozesetých od Delaware a~Londýna až po Singapur<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Celý tento mechanismus běží na průmyslovém standardu nazvaném <strong>TCF (Transparency and Consent Framework, verze~2.2)</strong>, který vyvinulo bruselské sdružení digitálního reklamního průmyslu <em>IAB Europe</em>.</p>
 <p>Ve chvíli, kdy stisknete zelené tlačítko, sestaví JavaScriptová knihovna (<em>Consent Management Platform, CMP</em>) ve vašem prohlížeči binární bitové pole zakódované do znaků Base64, nazývané <strong>TC String</strong> (<em>Transparency and Consent String</em>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>:</p>
-<p>„<code>text CPz8wAAPz8wAAEsACBENApCsAP_AAH_AAAqIDgF5gC7gG2g... ├── Bit 0..35:   Časová známka (Timestamp) a&nbsp;ID formuláře CMP ├── Bit 36..179: 24 účelů zpracování (sledování polohy, profilování...) └── Bit 180..N:  Bitový vektor 1..890 schválených dodavatelů (Vendors) „</code></p>
+<pre><code>CPz8wAAPz8wAAEsACBENApCsAP_AAH_AAAqIDgF5gC7gG2g...
+├── Bit 0..35:   Časová známka (Timestamp) a ID formuláře CMP
+├── Bit 36..179: 24 účelů zpracování (sledování polohy, profilování...)
+└── Bit 180..N:  Bitový vektor 1..890 schválených dodavatelů (Vendors)</code></pre>
 <p>Tento krátký textový řetězec se okamžitě uloží do vašeho prohlížeče a~v~následujících <strong>50 až 120 milisekundách</strong> — ještě dříve, než se na obrazovce vůbec vykreslí první odstavec článku — se rozletí do globální sítě okamžitých reklamních dražeb (<em>Real-Time Bidding, RTB</em>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>.</p>
 <p>V~této bleskové aukci se stovkám přihlášených zprostředkovatelů (<em>data brokers</em>) předá nejen váš čerstvě „podepsaný“ řetězec souhlasu, ale spolu s~ním i~vaše IP adresa, rozlišení obrazovky, stav baterie, seznam nainstalovaných písem (<em>browser fingerprinting</em>) a~přesná adresa článku, který se právě chystáte číst. Jediným pohybem ukazováčku jste tak de facto uzavřeli stovky souběžných smluv o~zpracování osobních údajů se subjekty, jejichž jména jste v~životě neslyšeli.</p>
 <h4>Právní fikce a&nbsp;přelomový rozsudek Soudního dvora EU (C-604/22)</h4>
@@ -1041,7 +1067,12 @@ Pojďme to trochu rozbít))
 <p>V~našem démonu <code>borges-proc</code> (<code>~/src/timewarp-alpine/borges_proc.c</code>) jsme proto procesy zbavili destruktivního přepisování: stav systému v~kroku k&nbsp;je 128bitová souřadnice v~šestiboké galerii (<code>Hexagon : Stěna : Police : Svazek : Strana</code>), transformovaná čtyřkolovou kryptografickou Feistelovou sítí:</p>
 <div class="math-block" style="text-align:center; font-family:'Linux Libertine O', Georgia, serif; font-size:10.5pt; line-height:1.45; background:#dadada; padding:7px 12px; margin:8px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;">(<i>L</i><sub><i>r</i>+1</sub>, <i>R</i><sub><i>r</i>+1</sub>) = \bigl(<i>R</i><sub><i>r</i></sub>,  <i>L</i><sub><i>r</i></sub> \oplus <i>f</i>(<i>R</i><sub><i>r</i></sub>, <i>K</i><sub><i>k</i>,<i>r</i></sub>)\bigr) \quad \Longleftrightarrow \quad (<i>L</i><sub><i>r</i></sub>, <i>R</i><sub><i>r</i></sub>) = \bigl(<i>R</i><sub><i>r</i>+1</sub> \oplus <i>f</i>(<i>L</i><sub><i>r</i>+1</sub>, <i>K</i><sub><i>k</i>,<i>r</i></sub>),  <i>L</i><sub><i>r</i>+1</sub>\bigr).</div>
 <p>V~dopředné polovině dekanu (\mathrm{d}T/\mathrm{d}\tau = +1) prochází čtecí hlava šestibokými sály Knihovny vpřed a~v~<code>/tmp/lab/borges/</code> materializuje z~hexadecimálních souřadnic jednotlivé svazky a~stavy:</p>
-<p>„<code>text [T0 ORIGIN] step=00 | L=cafebabe19410036 R=0b5e27a70cd03600 [PROGRADE   +1] step=01 -&gt; Hex[8474c62f]:W2:S1:V14:P185 | "xpnklytrvccfdqza" [PROGRADE   +1] step=06 -&gt; Hex[6d08f05a]:W1:S5:V21:P225 | "fsvt,p,qdrt.mzxw" — Mirror Point (APEX of 1/36 Day Decan): Reversing Arrow of Time — [RETROGRADE -1] step=00 &lt;- Hex[cafebabe]:W3:S1:V01:P158 | "awbwhmebzpefykjc" [OK] RETURN TO ORIGIN: EXACT BIJECTIVE RESTORATION (dS = 0.0000 bits) „</code></p>
+<pre><code>[T0 ORIGIN] step=00 | L=cafebabe19410036 R=0b5e27a70cd03600
+  [PROGRADE   +1] step=01 -&gt; Hex[8474c62f]:W2:S1:V14:P185 | &quot;xpnklytrvccfdqza&quot;
+  [PROGRADE   +1] step=06 -&gt; Hex[6d08f05a]:W1:S5:V21:P225 | &quot;fsvt,p,qdrt.mzxw&quot;
+— Mirror Point (APEX of 1/36 Day Decan): Reversing Arrow of Time —
+  [RETROGRADE -1] step=00 &lt;- Hex[cafebabe]:W3:S1:V01:P158 | &quot;awbwhmebzpefykjc&quot;
+[OK] RETURN TO ORIGIN: EXACT BIJECTIVE RESTORATION (dS = 0.0000 bits)</code></pre>
 <p>V~okamžiku obratu na vrcholu třicetšestiny dne se Feistelova bijekce přepne na \Pi^{-1}. Procesy začnou kráčet sály Knihovny pozpátku, soubory v~<code>/tmp/lab/borges/</code> se v~přesném rytmu couvajících dozvuků odhmotňují v~opačném pořadí svého vzniku a~na konci dekanu se celý systém ocitne na bit přesně ve výchozím stavu S_0 s~nulovou čistou entropií (Δ S&nbsp;= 0{,}0000 bitů).</p>
 <p>Možná právě proto máme občas nad ránem u~stroje pocit, že si na něco nemůžeme vzpomenout: ne proto, že by se nám to vykouřilo z~hlavy, ale proto, že zrovna procházíme sestupnou větví dekanu a~ta věc, kterou se snažíme vybavit, ještě o~pár šestibokých galerií zpátky čeká, až k~ní docouváme. <em>Jak bych to ještě jen nevzpomněl.</em></p>
 <hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
@@ -1076,11 +1107,8 @@ Pojďme to trochu rozbít))
 <p>Místo bezpečných 5 V&nbsp;tak na svorky elektroniky disku dorazilo pouhých <strong>4,52 V</strong>.</p>
 <h4>Registr 0x50000: Jak jádro volá o&nbsp;pomoc</h4>
 <p>Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem <code>hwmon</code>. Jakmile napájecí větev klesne pod kritickou mez <strong>4,63 V</strong>, firmware okamžitě zapíše výstrahu do žurnálu jádra a&nbsp;nastaví bity v&nbsp;diagnostickém registru:</p>
-<p>{„`text</p>
-<p>[11:32:04] hwmon hwmon1: Undervoltag</p>
-<p>e detected! (0x00050000)</p>
-<p>„`</p>
-<p>}</p>
+<pre><code>[11:32:04] hwmon hwmon1: Undervoltag
+  e detected! (0x00050000)</code></pre>
 <p>Hodnota <code>0x50000</code> má v&nbsp;bitové masce Broadcomu přesný význam:</p>
 <ul>
 <li>Bit 16 (<code>0x10000</code>): <em>Under-voltage has occurred since last boot</em> (podpětí v&nbsp;historii).</li>
@@ -1091,21 +1119,20 @@ Pojďme to trochu rozbít))
 <p>Nejhorší reakcí v&nbsp;takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém <code>ext4</code> sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu <code>htree</code>, může dojít k&nbsp;poškození struktur, které žádný automatický <code>fsck</code> nespraví bez ztráty souborů.</p>
 <p>Záchranný protokol byl chladnokrevný a&nbsp;okamžitý:</p>
 <ul>
-<li><strong>1.</strong> Okamžité zastavení všech zápisových služeb (<code>syncthing</code>, <code>samba</code>, <code>nfs-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server</code>).</li>
+<li><strong>1.</strong> Okamžité zastavení všech zápisových služeb (<code>syncthing</code>, <code>samba</code>, <code>nfs-kernel-server</code>).</li>
 <li><strong>2.</strong> Vyprázdnění diskových vyrovnávacích pamětí příkazem <code>sync</code>.</li>
-<li><strong>3.</strong> Koordinované vypnutí uzlu <code>boxC</code> (<code>shutdown -\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}h now</code>).</li>
+<li><strong>3.</strong> Koordinované vypnutí uzlu <code>boxC</code> (<code>shutdown -h now</code>).</li>
 </ul>
 <p>Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z&nbsp;pochybného měniče na laboratorní stabilizovaný zdroj s&nbsp;tlustými vodiči o&nbsp;průřezu 1,5 mm² a&nbsp;uzel znovu nastartován.</p>
 <p>Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:</p>
-<p>{„`text</p>
-<p>vcgencmd get_throttled -&gt; throttled=</p>
-<p>0x0</p>
-<p>vcgencmd measure_volts core -&gt; volt=</p>
-<p>0.9260V</p>
-<p>dumpe2fs -h /dev/sdb1 | grep "Filesy</p>
-<p>stem state" -&gt; clean</p>
-<p>„`</p>
-<p>}</p>
+<pre><code>vcgencmd get_throttled -&gt; throttled=
+  0x0
+
+vcgencmd measure_volts core -&gt; volt=
+  0.9260V
+
+dumpe2fs -h /dev/sdb1 | grep &quot;Filesy
+  stem state&quot; -&gt; clean</code></pre>
 <p>Všech <strong>916 gigabajtů</strong> archivních dat, fotografií, nahrávek a&nbsp;rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela.</p>
 <p>Poučení pro celou naši flotilu je neúprosné: v&nbsp;digitálním světě můžeme psát doktríny o&nbsp;nezávislosti a&nbsp;reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
@@ -1131,28 +1158,24 @@ Pojďme to trochu rozbít))
 <p>Knihovna <strong>TRL</strong> je průmyslovým standardem pro fázi dvě a&nbsp;tři. Její hlavní třída <code>SFTTrainer</code> se stará o&nbsp;celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (<em>loss masking</em>), automatické balení tokenů do paměti a&nbsp;přímé napojení na adaptéry <strong>PEFT (LoRA)</strong>.</p>
 <p>Díky technice <strong>LoRA (Low-Rank Adaptation)</strong> nemusíme v&nbsp;paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W_0 a&nbsp;k&nbsp;lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a&nbsp;A:</p>
 <p>\[ W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A&nbsp;\in \mathbb{R}^{r \times k},  r \ll d. \]</p>
-<p>Při hodnosti r = 8 se počet trénovaných parametrů smrskne z&nbsp;1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako <code>Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}1.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5B</code> pouhé <strong>3,8 gigabajtu VRAM</strong>. Naše karta se šesti gigabajty by měla teoreticky zářit.</p>
+<p>Při hodnosti r = 8 se počet trénovaných parametrů smrskne z&nbsp;1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako <code>Qwen2.5-1.5B</code> pouhé <strong>3,8 gigabajtu VRAM</strong>. Naše karta se šesti gigabajty by měla teoreticky zářit.</p>
 <h4>Přízrak zvaný gfx1010</h4>
-<p>Instalaci jsme na uzlu <code>bazina</code> provedli nejčistším možným způsobem: pomocí bleskového nástroje <code>uv</code> jsme vytvořili izolované prostředí v&nbsp;Pythonu 3.12 (<code>.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}venv</code>), stáhli PyTorch sestavený pro rozhraní <strong>AMD ROCm 6.2</strong> a&nbsp;doinstalovali <code>trl</code>, <code>peft</code> a&nbsp;<code>bitsandbytes</code>.</p>
+<p>Instalaci jsme na uzlu <code>bazina</code> provedli nejčistším možným způsobem: pomocí bleskového nástroje <code>uv</code> jsme vytvořili izolované prostředí v&nbsp;Pythonu 3.12 (<code>.venv</code>), stáhli PyTorch sestavený pro rozhraní <strong>AMD ROCm 6.2</strong> a&nbsp;doinstalovali <code>trl</code>, <code>peft</code> a&nbsp;<code>bitsandbytes</code>.</p>
 <p>A&nbsp;pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:</p>
-<p>{„`text</p>
-<p>import torch</p>
-<p>x = torch.ones(10, 10, device="cuda")</p>
-<p>print(x + 1.0)</p>
-<p>„`</p>
-<p>}</p>
+<pre><code>import torch
+
+x = torch.ones(10, 10, device=&quot;cuda&quot;)
+
+print(x + 1.0)</code></pre>
 <p>Na terminálu se objevila strohá, ledová zpráva:</p>
-<p>{„`text</p>
-<p>RuntimeError: HIP error: invalid dev</p>
-<p>ice function</p>
-<p>„`</p>
-<p>}</p>
-<p>Co se stalo? Karta <strong>AMD Radeon RX 5600 XT</strong> je postavena na čipu <strong>Navi 10</strong> s&nbsp;architekturou <strong>RDNA 1</strong>, kterou nízkoúrovňový překladač LLVM označuje kódem <code>gfx1010</code>. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v&nbsp;tichosti zařízla: předkompilované knihovny <code>librocblas.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}so</code> a&nbsp;<code>libhipblas.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}so</code> obsahují strojový kód výhradně pro architektury <code>gfx900</code> (Vega), <code>gfx1030</code> (RDNA 2 / RX 6000) a&nbsp;<code>gfx1100</code> (RDNA 3 / RX 7000).</p>
-<p>Můžete sice ovladači namluvit pomocí proměnné <code>HSA_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}OVERRIDE_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}GFX_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}VERSION=\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}10.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}3.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}0</code>, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s&nbsp;instrukcemi, které Navi 10 fyzicky nemá v&nbsp;křemíku, řadič instrukci nerozpozná a&nbsp;vyhodí chybu neplatné funkce.</p>
+<pre><code>RuntimeError: HIP error: invalid dev
+  ice function</code></pre>
+<p>Co se stalo? Karta <strong>AMD Radeon RX 5600 XT</strong> je postavena na čipu <strong>Navi 10</strong> s&nbsp;architekturou <strong>RDNA 1</strong>, kterou nízkoúrovňový překladač LLVM označuje kódem <code>gfx1010</code>. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v&nbsp;tichosti zařízla: předkompilované knihovny <code>librocblas.so</code> a&nbsp;<code>libhipblas.so</code> obsahují strojový kód výhradně pro architektury <code>gfx900</code> (Vega), <code>gfx1030</code> (RDNA 2 / RX 6000) a&nbsp;<code>gfx1100</code> (RDNA 3 / RX 7000).</p>
+<p>Můžete sice ovladači namluvit pomocí proměnné <code>HSA_OVERRIDE_GFX_VERSION=10.3.0</code>, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s&nbsp;instrukcemi, které Navi 10 fyzicky nemá v&nbsp;křemíku, řadič instrukci nerozpozná a&nbsp;vyhodí chybu neplatné funkce.</p>
 <h4>Dvě cesty pro flotilu</h4>
 <p>Toto zjištění není prohrou, ale přesným vymezením technických možností:</p>
-<p>Za prvé, <strong>lokální trénování na CPU:</strong> Knihovna TRL na uzlu <code>bazina</code> běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s&nbsp;rankem LoRA r = 8 (např. <code>Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}0.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5B</code> nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a&nbsp;paměť RAM nás s&nbsp;16 GB nijak neomezuje.</p>
-<p>Za druhé, <strong>rozdělení rolí:</strong> Grafická karta na <code>bazina</code> mezitím exceluje v&nbsp;jiné disciplíně — v&nbsp;<strong>inferenci přes Vulkan</strong>. Nástroj <code>llama.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}cpp</code> a&nbsp;náš běžící server <code>llama-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server</code> na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a&nbsp;OpenCL, které na Navi 10 fungují bez zaváhání a&nbsp;s&nbsp;plným využitím všech 6 GB VRAM.</p>
+<p>Za prvé, <strong>lokální trénování na CPU:</strong> Knihovna TRL na uzlu <code>bazina</code> běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s&nbsp;rankem LoRA r = 8 (např. <code>Qwen2.5-0.5B</code> nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a&nbsp;paměť RAM nás s&nbsp;16 GB nijak neomezuje.</p>
+<p>Za druhé, <strong>rozdělení rolí:</strong> Grafická karta na <code>bazina</code> mezitím exceluje v&nbsp;jiné disciplíně — v&nbsp;<strong>inferenci přes Vulkan</strong>. Nástroj <code>llama.cpp</code> a&nbsp;náš běžící server <code>llama-server</code> na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a&nbsp;OpenCL, které na Navi 10 fungují bez zaváhání a&nbsp;s&nbsp;plným využitím všech 6 GB VRAM.</p>
 <p>Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v&nbsp;dočasném bezplatném cloudovém prostředí s&nbsp;kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu <code>GGUF</code> a&nbsp;nasadit zpět na <code>bazina</code>.</p>
 <p>Křemík má své vrtochy a&nbsp;korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
@@ -1166,20 +1189,18 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Jak postavit bezpečnostní bránu Model Context Protocol v&nbsp;čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a&nbsp;zdrojové texty, ale nepustí ani bajt soukromého klíče</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/plate_07_fleet_blueprint.png' alt='MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a&nbsp;izolovaný kontextový strom.</figcaption></figure>
-<p>Když se dnes řekne <em>Model Context Protocol (MCP)</em>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <code>https:\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}pešek.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}com/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}mcp</code> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
-<p>Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k&nbsp;našemu kontextovému stromu, prohledávat naše zdrojové kódy v&nbsp;<code>~/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}src</code>, číst archiv Samizdatu a&nbsp;ověřovat stav flotily, aniž by však kdokoliv mohl v&nbsp;našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.</p>
+<p>Když se dnes řekne <em>Model Context Protocol (MCP)</em>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/mcp</code></a> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
+<p>Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k&nbsp;našemu kontextovému stromu, prohledávat naše zdrojové kódy v&nbsp;<code>~/src</code>, číst archiv Samizdatu a&nbsp;ověřovat stav flotily, aniž by však kdokoliv mohl v&nbsp;našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.</p>
 <h4>Anatomie dvoukanálového MCP protokolu</h4>
 <p>Specifikace MCP definuje dvě základní vrstvy:</p>
 <ul>
-<li><strong>1.</strong> <strong>Událostní kanál Server-Sent Events (SSE):</strong> Klient otevře dlouhožijící HTTP GET spojení na adresu <code>/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}mcp/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}sse</code>. Server mu okamžitě pošle hlavičku <code>text/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}event-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}stream</code> a&nbsp;první zprávu s&nbsp;typem <code>endpoint</code>, v&nbsp;níž předá unikátní URL pro odesílání odpovědí s&nbsp;vygenerovaným identifikátorem relace:</li>
+<li><strong>1.</strong> <strong>Událostní kanál Server-Sent Events (SSE):</strong> Klient otevře dlouhožijící HTTP GET spojení na adresu <code>/mcp/sse</code>. Server mu okamžitě pošle hlavičku <code>text/event-stream</code> a&nbsp;první zprávu s&nbsp;typem <code>endpoint</code>, v&nbsp;níž předá unikátní URL pro odesílání odpovědí s&nbsp;vygenerovaným identifikátorem relace:</li>
 </ul>
-<p>{„`text</p>
-<p>event: endpoint</p>
-<p>data: <a&nbsp;href="https://xn–peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://xn–peek-h6a.com/mcp</a></p>
-<p>/messages?session_id=b2c095b137144dc</p>
-<p>c802ce5846e99a537</p>
-<p>„`</p>
-<p>}</p>
+<pre><code>   event: endpoint
+
+   data: https://xn–peek-h6a.com/mcp
+  /messages?session_id=b2c095b137144dc
+  c802ce5846e99a537</code></pre>
 <ul>
 <li><strong>2.</strong> <strong>Řídicí kanál JSON-RPC 2.0:</strong> Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a&nbsp;výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost <code>message</code>.</li>
 </ul>
@@ -1187,11 +1208,11 @@ Pojďme to trochu rozbít))
 <h4>Pětivrstvý bezpečnostní perimetr</h4>
 <p>Největším rizikem při propojování jazykových modelů s&nbsp;živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (<em>data exfiltration</em>) a&nbsp;přechod adresářového stromu (<em>path traversal</em>). Náš server proto implementuje pět nezávislých obranných valů:</p>
 <ul>
-<li><strong>1.</strong> <strong>Striktní read-only režim:</strong> Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v&nbsp;shellu. Nabízí pouze analytické nástroje <code>read_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}file</code>, <code>list_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}files</code>, <code>search_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}source_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}files</code>, <code>get_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}journal_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}tail</code>, <code>get_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}fleet_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}status</code> a&nbsp;<code>get_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}editorial_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}manifesto</code>.</li>
-<li><strong>2.</strong> <strong>Kanonické ukotvení kořenů:</strong> Žádný dotaz nesmí opustit trojici povolených adresářů (<code>/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}src</code>, <code>/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}home/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kof/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}agents</code>, <code>/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}var/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}www/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}html/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}konzdat</code>). Jakákoliv cesta je nejprve kanonizována voláním <code>os.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}path.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}realpath</code>, které okamžitě zneškodní triky s&nbsp;relativními tečkami (<code>.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}/\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}</code>).</li>
-<li><strong>3.</strong> <strong>Regulární denylist:</strong> I&nbsp;uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce <code>.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}git</code>, <code>.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}ssh</code>, <code>.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}env</code>, <code>id_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}rsa</code>, <code>id_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}ed25519</code>, <code>token</code>, <code>secret</code> nebo <code>config.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}xml</code> (obsahující API klíče Syncthingu).</li>
+<li><strong>1.</strong> <strong>Striktní read-only režim:</strong> Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v&nbsp;shellu. Nabízí pouze analytické nástroje <code>read_source_file</code>, <code>list_source_files</code>, <code>search_source_files</code>, <code>get_journal_tail</code>, <code>get_fleet_status</code> a&nbsp;<code>get_editorial_manifesto</code>.</li>
+<li><strong>2.</strong> <strong>Kanonické ukotvení kořenů:</strong> Žádný dotaz nesmí opustit trojici povolených adresářů (<code>/home/kof/src</code>, <code>/home/kof/.agents</code>, <code>/var/www/html/konzdat</code>). Jakákoliv cesta je nejprve kanonizována voláním <code>os.path.realpath</code>, které okamžitě zneškodní triky s&nbsp;relativními tečkami (<code>../..</code>).</li>
+<li><strong>3.</strong> <strong>Regulární denylist:</strong> I&nbsp;uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce <code>.git</code>, <code>.ssh</code>, <code>.env</code>, <code>id_rsa</code>, <code>id_ed25519</code>, <code>token</code>, <code>secret</code> nebo <code>config.xml</code> (obsahující API klíče Syncthingu).</li>
 <li><strong>4.</strong> <strong>Pojistka proti zaplnění paměti:</strong> Maximální velikost čteného souboru je omezena na 128 kilobajtů a&nbsp;velikost těla POST požadavku na 1 megabajt.</li>
-<li><strong>5.</strong> <strong>Reverzní proxy s&nbsp;vyrovnáváním:</strong> Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s&nbsp;certifikátem Let's&nbsp;Encrypt a&nbsp;předává provoz na lokální port 8085 s&nbsp;vypnutou vyrovnávací pamětí (<code>proxy_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}buffering off</code>), aby nedocházelo ke zpožďování proudových zpráv.</li>
+<li><strong>5.</strong> <strong>Reverzní proxy s&nbsp;vyrovnáváním:</strong> Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s&nbsp;certifikátem Let's&nbsp;Encrypt a&nbsp;předává provoz na lokální port 8085 s&nbsp;vypnutou vyrovnávací pamětí (<code>proxy_buffering off</code>), aby nedocházelo ke zpožďování proudových zpráv.</li>
 </ul>
 <p>Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a&nbsp;dostane přesnou, verifikovanou odpověď přímo z&nbsp;našeho křemíku. A&nbsp;naše soukromé klíče přitom dál klidně spí za trojitou zdí.</p>
 <p>–τέхνη &amp; kof</p>
