@@ -45,7 +45,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W47}}\par\vspace{3pt}
 {\small\foliofont \textbf{KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 14 - NOV 20, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.348 | Illumination: 78.9\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 14 - NOV 20, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.356 | Illumination: 80.8\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -56,7 +56,7 @@
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W47}
 }}\par\vspace{3pt}
-{\scriptsize\textit{Soubor 9 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+{\scriptsize\textit{Soubor 10 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
 \par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
 \noindent\textbf{\normalsize\headfont [II] STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY}\par\vspace{2pt}
 {\scriptsize\foliofont \textit{Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů}}\par\vspace{2pt}
@@ -648,6 +648,89 @@ Možná právě proto máme občas nad ránem u~stroje pocit, že si na něco ne
 \item \textbf{[5]} Linux Kernel Documentation: \emph{Time Namespaces (\texttt{CLONE\_NEWTIME}, \texttt{/proc/PID/timens\_offsets})}, Linux 5.6+ -- 6.18.
 \item \textbf{[6]} Experimentální implementace a~zvukový záznam Observatoře: \texttt{\textasciitilde/src/timewarp-alpine/} (\texttt{libtimewarp.c}, \texttt{borges\_proc.c}, \texttt{palindrom\_dsp.c}, \texttt{palindrome\_borges.wav}) a~\texttt{\textasciitilde/bin/timewarp-audit}, 2026-11-15.
 \end{itemize}
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XVIII] ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{O mechanickém strachu plotnového disku, třech desetinách voltu na tenkém USB kabelu, registru throttled=0x50000 v Raspberry Pi a tiché záchraně 916 gigabajtů paměti}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[1pt]
+{\tiny\textit{Obr. 18: Oscilogram napěťového propadu větve 5V při startovním proudu vřetene disku, detekce komparátoru hwmon1 a nouzové zaparkování magnetické hlavy.}}
+\end{center}\vspace{3pt}
+Existuje zvuk, který v~unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v~hrdle a~absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a~znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
+
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z~rohu stolu, kde na serveru \_\_CODE\_0\_\_ tiše slouží externí pevný disk \_\_CODE\_1\_\_.
+
+
+\textbf{Zákon padajícího napětí na tenkém drátu}
+
+
+První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a~o~to zrádnější. Server \_\_CODE\_0\_\_ (Raspberry Pi s~architekturou ARM) byl v~rámci laboratorního testování autonomního provozu napájen z~bateriové powerbanky. Dokud byl systém v~klidu a~zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
+
+Ve chvíli, kdy byla z~vedlejšího portu odpojena periferie a~došlo k~nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+
+\[
+
+U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).
+
+\]
+
+Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V~okamžiku, kdy řadič vydá povel k~roztočení motoru vřetene (\emph{spin-up}) nebo k~rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s~přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o~více než půl voltu:
+
+\[
+
+\Delta U~= 2{,}0\text{ A} \times 0{,}25\ \Omega = 0{,}50\text{ V}.
+
+\]
+
+Místo bezpečných 5 V~tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
+
+
+\textbf{Registr 0x50000: Jak jádro volá o~pomoc}
+
+
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \_\_CODE\_0\_\_. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a~nastaví bity v~diagnostickém registru:
+
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent [11:32:04] hwmon hwmon1: Undervoltage detected! (0x00050000)\par\vspace{2pt}}
+
+Hodnota \_\_CODE\_0\_\_ má v~bitové masce Broadcomu přesný význam:
+
+\textbullet\ Bit 16 (\_\_CODE\_0\_\_): \emph{Under-voltage has occurred since last boot} (podpětí v~historii).\\
+
+\textbullet\ Bit 18 (\_\_CODE\_0\_\_): \emph{Currently under-voltage} (podpětí právě trvá).\\
+
+Při tomto poklesu se v~mikroprocesoru diskového řadiče aktivuje nouzová ochrana: hlasová cívka (\emph{voice coil motor}) ztratí dostatečný proud k~překonání aerodynamického vztlaku nad rotující plotnou. Aby se safírově vyleštěná hlavička neprořízla do magnetické vrstvy ve výšce několika nanometrů, aktivuje pružina bleskové zaparkování do rampy mimo disk. Jakmile se napětí nepatrně zvedne, řadič se pokusí plotnu znovu roztočit a~hlavy vysunout — a~celý cyklus se opakuje. To je onen pověstný \emph{death-click}, který ve skutečnosti nebyl smrtí mechaniky, ale zoufalým voláním po čistém proudu.
+
+
+\textbf{Tichý ústup a~čistý žurnál}
+
+
+Nejhorší reakcí v~takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém \_\_CODE\_0\_\_ sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu \_\_CODE\_1\_\_, může dojít k~poškození struktur, které žádný automatický \_\_CODE\_2\_\_ nespraví bez ztráty souborů.
+
+Záchranný protokol byl chladnokrevný a~okamžitý:
+
+\textbf{1.}\ Okamžité zastavení všech zápisových služeb (\_\_CODE\_0\_\_).\\
+
+\textbf{2.}\ Vyprázdnění diskových vyrovnávacích pamětí příkazem \_\_CODE\_0\_\_.\\
+
+\textbf{3.}\ Koordinované vypnutí uzlu \_\_CODE\_0\_\_ (\_\_CODE\_1\_\_).\\
+
+Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z~pochybného měniče na laboratorní stabilizovaný zdroj s~tlustými vodiči o~průřezu 1,5 mm² a~uzel znovu nastartován.
+
+Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
+
+{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent vcgencmd get\_throttled -> throttled=0x0\par
+\noindent \par
+\noindent vcgencmd measure\_volts core -> volt=0.9260V\par
+\noindent \par
+\noindent dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -> clean\par\vspace{2pt}}
+
+Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a~rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
+
+Poučení pro celou naši flotilu je neúprosné: v~digitálním světě můžeme psát doktríny o~nezávislosti a~reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
 \par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
 \vspace{4pt}
 \par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}
