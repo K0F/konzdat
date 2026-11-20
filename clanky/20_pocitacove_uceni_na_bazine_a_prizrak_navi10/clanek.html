@@ -2,326 +2,190 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XX. POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10 — THE OBSERVATOŘ KONZDAT</title>
+    <title>THE OBSERVATOŘ KONZDAT // XX. POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10</title>
     <style>
         @page {
-            size: A4;
-            margin: 12mm;
+            size: landscape;
+            margin: 8mm;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
-            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10.5pt;
-            line-height: 1.42;
-            max-width: 980px;
-            margin: 18px auto;
-            padding: 24px 28px;
-            border: 2px solid #333;
-            box-shadow: 5px 5px 0px #333;
-            text-align: justify;
-            text-justify: inter-word;
-            hyphens: auto;
-            -webkit-hyphens: auto;
-            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+            background: #ededed;
+            color: #333333;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 18px 24px;
         }
-        .nav-bar {
+        .top-nav {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            background: #d6d6d6;
-            border: 1px solid #444;
-            padding: 5px 10px;
-            margin-bottom: 14px;
+            font-size: 8pt;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
-        .nav-bar a {
-            color: #111;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .nav-bar a:hover {
-            text-decoration: underline;
-        }
-        header.masthead {
+        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
+        header {
             text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
-            font-family: "IBM Plex Mono", monospace;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13pt;
+            margin: 4px 0 2px 0;
+            letter-spacing: -0.3px;
         }
         .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 4px auto;
+            max-width: 1100px;
         }
-        .columns {
-            column-count: 2;
-            column-gap: 28px;
-            column-rule: 1.5px solid #444;
+        .meta-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            border-top: 1px solid #666;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .content-cols {
+            column-count: 3;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
+            text-align: justify;
+        }
+        @media (max-width: 1050px) {
+            .content-cols {
+                column-count: 2;
+            }
         }
         @media (max-width: 720px) {
-            .columns {
+            .content-cols {
                 column-count: 1;
                 column-rule: none;
             }
         }
-        .illustration-box {
-            text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
-        }
-        .illustration-box img {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
-        }
-        .illustration-box figcaption {
-            font-size: 8pt;
-            font-family: "IBM Plex Mono", monospace;
-            color: #333;
-            line-height: 1.3;
-            text-align: left;
-        }
-        h4 {
+        p { margin: 0 0 6px 0; text-indent: 0; }
+        h2, h3 {
             font-family: "IBM Plex Mono", monospace;
             font-size: 9.5pt;
-            text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
-            margin: 12px 0 6px 0;
+            margin: 10px 0 4px 0;
+            border-bottom: 0.5px solid #999;
             break-after: avoid;
-            text-align: left;
-        }
-        p {
-            margin: 0 0 8px 0;
-        }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
-        }
-        li {
-            margin-bottom: 4px;
         }
         pre {
-            background: #d4d4d4;
-            padding: 8px;
+            background: #f7f7f7;
+            border: 0.8pt solid #333;
+            padding: 4px 6px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
+            margin: 6px 0;
             overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
         }
         code {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
+            font-size: 8pt;
+            background: #e2e2e2;
+            padding: 1px 3px;
         }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
-        }
-        footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
+        .math-block {
+            background: #fdfdfd;
+            border: 0.8pt dashed #777;
+            padding: 4px 8px;
+            margin: 6px 0;
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            text-align: center;
         }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
+        .ill-box {
+            text-align: center;
+            margin-bottom: 10px;
+            break-inside: avoid;
         }
-        .approve-btn {
+        .ill-box img {
+            width: 100%;
+            border: 0.8pt solid #333;
+        }
+        .caption {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
+            font-size: 7.5pt;
+            margin-top: 3px;
         }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
-            margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+        .sig {
+            text-align: right;
+            margin-top: 10px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+        }
+        footer {
+            border-top: 1.5px solid #333;
+            margin-top: 16px;
+            padding-top: 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn" data-slug="20_pocitacove_uceni_na_bazine_a_prizrak_navi10" onclick="toggleApproval('20_pocitacove_uceni_na_bazine_a_prizrak_navi10')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XX</p>
-        <h1>POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10</h1>
-        <p class="subtitle">O tom, jak jsme chtěli na vlastní grafické kartě trénovat jazykové modely, proč oficiální ROCm mlčí na čipu gfx1010, jak funguje SFTTrainer s desetinou paměti a kde končí hranice komerčního křemíku</p>
-    </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/plate_07_fleet_blueprint.png" alt="POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10">
-            <figcaption>Obr. 20: Výpočetní graf Transformer Reinforcement Learning (TRL), matice nízkoúrovňové adaptace LoRA a architektura výpočetních jednotek AMD Navi 10 vs RDNA 2.</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>Když člověk čte propagační materiály o&nbsp;současné umělé inteligenci, zdá se, že trénování neuronových sítí je výhradní doménou obřích korporací, které vlastní tisíce akcelerátorů Nvidia H100 napojených na soukromé jaderné elektrárny. V&nbsp;naší dílně však vyznáváme opačný princip: skutečná nezávislost začíná tam, kde dokážeme model nejen provozovat, ale i&nbsp;dotrénovat na vlastních datech, na vlastním stole a&nbsp;z&nbsp;vlastní zásuvky.</p>
-<p>K&nbsp;tomu máme na stanici __CODE_0__ vyhrazenu grafickou kartu <strong>AMD Radeon RX 5600 XT</strong> s&nbsp;šesti gigabajty rychlé paměti GDDR6. Ve čtvrtek odpoledne jsme se rozhodli na ní zprovoznit nejmodernější trénovací knihovnu ze stáje Hugging Face: <strong>TRL</strong> (<em>Transformer Reinforcement Learning</em>).</p>
-<h4>Co je TRL a&nbsp;proč nestačí běžný PyTorch?</h4>
-<p>Když chcete naučit jazykový model novým dovednostem nebo jej sladit s&nbsp;konkrétní doktrínou, existují v&nbsp;zásadě tři cesty:</p>
-<p><strong>1.</strong>\ <strong>Předtrénování od nuly (Pre-training):</strong> Vyžaduje miliardy tokenů a&nbsp;týdny výpočtů — to přenecháváme akademickým institucím.</p>
-<p><strong>2.</strong>\ <strong>Učení s&nbsp;učitelem na instrukcích (Supervised Fine-Tuning — SFT):</strong> Model dostane vzorové dialogy ve formátu otázka–odpověď a&nbsp;učí se napodobovat styl, terminologii a&nbsp;přesnost úvah.</p>
-<p><strong>3.</strong>\ <strong>Zpětnovazební ladění preferencí (DPO / PPO / GRPO):</strong> Model dostane dvě odpovědi a&nbsp;učí se preferovat tu, která nehalucinuje a&nbsp;dodržuje pravidla.</p>
-<p>Knihovna <strong>TRL</strong> je průmyslovým standardem pro fázi dvě a&nbsp;tři. Její hlavní třída __CODE_0__ se stará o&nbsp;celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (<em>loss masking</em>), automatické balení tokenů do paměti a&nbsp;přímé napojení na adaptéry <strong>PEFT (LoRA)</strong>.</p>
-<p>Díky technice <strong>LoRA (Low-Rank Adaptation)</strong> nemusíme v&nbsp;paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy __MATH_0__ a&nbsp;k&nbsp;lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti __MATH_1__ a&nbsp;__MATH_2__:</p>
-<p>\[</p>
-<p>W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r}, \ A&nbsp;\in \mathbb{R}^{r \times k}, \ r \ll d.</p>
-<p>\]</p>
-<p>Při hodnosti __MATH_0__ se počet trénovaných parametrů smrskne z&nbsp;1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako __CODE_0__ pouhé <strong>3,8 gigabajtu VRAM</strong>. Naše karta se šesti gigabajty by měla teoreticky zářit.</p>
-<h4>Přízrak zvaný gfx1010</h4>
-<p>Instalaci jsme na uzlu __CODE_0__ provedli nejčistším možným způsobem: pomocí bleskového nástroje __CODE_1__ jsme vytvořili izolované prostředí v&nbsp;Pythonu 3.12 (__CODE_2__), stáhli PyTorch sestavený pro rozhraní <strong>AMD ROCm 6.2</strong> a&nbsp;doinstalovali __CODE_3__, __CODE_4__ a&nbsp;__CODE_5__.</p>
-<p>A&nbsp;pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:</p>
-<pre><code>import torch
-
-x = torch.ones(10, 10, device=&quot;cuda&quot;)
-
-print(x + 1.0)</code></pre>
-<p>Na terminálu se objevila strohá, ledová zpráva:</p>
-<pre><code>RuntimeError: HIP error: invalid device function</code></pre>
-<p>Co se stalo? Karta <strong>AMD Radeon RX 5600 XT</strong> je postavena na čipu <strong>Navi 10</strong> s&nbsp;architekturou <strong>RDNA 1</strong>, kterou nízkoúrovňový překladač LLVM označuje kódem __CODE_0__. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v&nbsp;tichosti zařízla: předkompilované knihovny __CODE_1__ a&nbsp;__CODE_2__ obsahují strojový kód výhradně pro architektury __CODE_3__ (Vega), __CODE_4__ (RDNA 2 / RX 6000) a&nbsp;__CODE_5__ (RDNA 3 / RX 7000).</p>
-<p>Můžete sice ovladači namluvit pomocí proměnné __CODE_0__, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s&nbsp;instrukcemi, které Navi 10 fyzicky nemá v&nbsp;křemíku, řadič instrukci nerozpozná a&nbsp;vyhodí chybu neplatné funkce.</p>
-<h4>Dvě cesty pro flotilu</h4>
-<p>Toto zjištění není prohrou, ale přesným vymezením technických možností:</p>
-<p>Za prvé, <strong>lokální trénování na CPU:</strong> Knihovna TRL na uzlu __CODE_0__ běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s&nbsp;rankem LoRA __MATH_0__ (např. __CODE_1__ nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a&nbsp;paměť RAM nás s&nbsp;16 GB nijak neomezuje.</p>
-<p>Za druhé, <strong>rozdělení rolí:</strong> Grafická karta na __CODE_0__ mezitím exceluje v&nbsp;jiné disciplíně — v&nbsp;<strong>inferenci přes Vulkan</strong>. Nástroj __CODE_1__ a&nbsp;náš běžící server __CODE_2__ na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a&nbsp;OpenCL, které na Navi 10 fungují bez zaváhání a&nbsp;s&nbsp;plným využitím všech 6 GB VRAM.</p>
-<p>Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v&nbsp;dočasném bezplatném cloudovém prostředí s&nbsp;kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu __CODE_0__ a&nbsp;nasadit zpět na __CODE_1__.</p>
-<p>Křemík má své vrtochy a&nbsp;korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.</p>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
-        <button type="button" class="approve-btn" data-slug="20_pocitacove_uceni_na_bazine_a_prizrak_navi10" onclick="toggleApproval('20_pocitacove_uceni_na_bazine_a_prizrak_navi10')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+    <div class="top-nav">
+        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
+        <span>ČLÁNEK XX // VYDÁNÍ W47</span>
+        <a href="/konzdat/clanky/20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
     </div>
+    <header>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XX</div>
+        <h1>POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10</h1>
+        <div class="subtitle">O tom, jak jsme chtěli na vlastní grafické kartě trénovat jazykové modely, proč oficiální ROCm mlčí na čipu gfx1010, jak funguje SFTTrainer s desetinou paměti a kde končí hranice komerčního křemíku</div>
+        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | STROJOVÉ UČENÍ, HUGGING FACE, ROCM & GRAFICKÁ ARCHITEKTURA | AUTOR: KOF &amp; TÉCHNÉ</div>
+    </header>
+
+    <div class="content-cols">
+        <div class="ill-box">
+            <img src="../../assets/plate_02_sensor_chassis.png" alt="Ilustrace">
+            <div class="caption">Obr. 20: Výpočetní graf Transformer Reinforcement Learning (TRL), matice nízkoúrovňové adaptace LoRA a architektura výpočetních jednotek AMD Navi 10 vs RDNA 2.</div>
+        </div>
+        <p>Když člověk čte propagační materiály o současné umělé inteligenci, zdá se, že trénování neuronových sítí je výhradní doménou obřích korporací, které vlastní tisíce akcelerátorů Nvidia H100 napojených na soukromé jaderné elektrárny. V naší dílně však vyznáváme opačný princip: skutečná nezávislost začíná tam, kde dokážeme model nejen provozovat, ale i dotrénovat na vlastních datech, na vlastním stole a z vlastní zásuvky.</p>
+<p>K tomu máme na stanici <code>bazina</code> vyhrazenu grafickou kartu <b>AMD Radeon RX 5600 XT</b> s šesti gigabajty rychlé paměti GDDR6. Ve čtvrtek odpoledne jsme se rozhodli na ní zprovoznit nejmodernější trénovací knihovnu ze stáje Hugging Face: <b>TRL</b> (<i>Transformer Reinforcement Learning</i>).</p>
+<h3>Co je TRL a proč nestačí běžný PyTorch?</h3>
+<p>Když chcete naučit jazykový model novým dovednostem nebo jej sladit s konkrétní doktrínou, existují v zásadě tři cesty:</p>
+<li><b>1.</b> <b>Předtrénování od nuly (Pre-training):</b> Vyžaduje miliardy tokenů a týdny výpočtů — to přenecháváme akademickým institucím.\</li>
+<li><b>2.</b> <b>Učení s učitelem na instrukcích (Supervised Fine-Tuning — SFT):</b> Model dostane vzorové dialogy ve formátu otázka–odpověď a učí se napodobovat styl, terminologii a přesnost úvah.\</li>
+<li><b>3.</b> <b>Zpětnovazební ladění preferencí (DPO / PPO / GRPO):</b> Model dostane dvě odpovědi a učí se preferovat tu, která nehalucinuje a dodržuje pravidla.\</li>
+<p>Knihovna <b>TRL</b> je průmyslovým standardem pro fázi dvě a tři. Její hlavní třída <code>SFTTrainer</code> se stará o celou tu špinavou práci, kterou dříve musel člověk psát ručně: dynamické doplňování do délky kontextu, maskování systémových promptů při výpočtu ztrátové funkce (<i>loss masking</i>), automatické balení tokenů do paměti a přímé napojení na adaptéry <b>PEFT (LoRA)</b>.</p>
+<p>Díky technice <b>LoRA (Low-Rank Adaptation)</b> nemusíme v paměti GPU počítat gradienty pro všech 1,5 miliardy parametrů modelu. Zmrazíme původní váhy W_0 a k lineárním projekcím přidáme dvojici miniaturních matic nízké hodnosti B a A:</p>
+<p>W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A \in \mathbb{R}^{r \times k},  r \ll d.</p>
+<p>Při hodnosti r = 8 se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako <code>Qwen2.5-1.5B</code> pouhé <b>3,8 gigabajtu VRAM</b>. Naše karta se šesti gigabajty by měla teoreticky zářit.</p>
+<h3>Přízrak zvaný gfx1010</h3>
+<p>Instalaci jsme na uzlu <code>bazina</code> provedli nejčistším možným způsobem: pomocí bleskového nástroje <code>uv</code> jsme vytvořili izolované prostředí v Pythonu 3.12 (<code>.venv</code>), stáhli PyTorch sestavený pro rozhraní <b>AMD ROCm 6.2</b> a doinstalovali <code>trl</code>, <code>peft</code> a <code>bitsandbytes</code>.</p>
+<p>A pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:</p>
+<p>„`text</p>
+<p>import torch</p>
+<p>x = torch.ones(10, 10, device="cuda")</p>
+<p>print(x + 1.0)</p>
+<p>„`</p>
+<p>Na terminálu se objevila strohá, ledová zpráva:</p>
+<p>„`text</p>
+<p>RuntimeError: HIP error: invalid device function</p>
+<p>„`</p>
+<p>Co se stalo? Karta <b>AMD Radeon RX 5600 XT</b> je postavena na čipu <b>Navi 10</b> s architekturou <b>RDNA 1</b>, kterou nízkoúrovňový překladač LLVM označuje kódem <code>gfx1010</code>. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny <code>librocblas.so</code> a <code>libhipblas.so</code> obsahují strojový kód výhradně pro architektury <code>gfx900</code> (Vega), <code>gfx1030</code> (RDNA 2 / RX 6000) a <code>gfx1100</code> (RDNA 3 / RX 7000).</p>
+<p>Můžete sice ovladači namluvit pomocí proměnné <code>HSA_OVERRIDE_GFX_VERSION=10.3.0</code>, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.</p>
+<h3>Dvě cesty pro flotilu</h3>
+<p>Toto zjištění není prohrou, ale přesným vymezením technických možností:</p>
+<p>Za prvé, <b>lokální trénování na CPU:</b> Knihovna TRL na uzlu <code>bazina</code> běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. <code>Qwen2.5-0.5B</code> nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.</p>
+<p>Za druhé, <b>rozdělení rolí:</b> Grafická karta na <code>bazina</code> mezitím exceluje v jiné disciplíně — v <b>inferenci přes Vulkan</b>. Nástroj <code>llama.cpp</code> a náš běžící server <code>llama-server</code> na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.</p>
+<p>Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu <code>GGUF</code> a nasadit zpět na <code>bazina</code>. </p>
+<p>Křemík má své vrtochy a korporace rády odepisují starší čipy, aby vás donutily koupit novou kartu. My ale své stroje nevyhazujeme. Jen se učíme znát jejich přesné hranice.</p>
+<p class="sig"><b>--τέχνη &amp; kof</b></p>
+    </div>
+
     <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
-    <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="20_pocitacove_uceni_na_bazine_a_prizrak_navi10"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
-    }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=20_pocitacove_uceni_na_bazine_a_prizrak_navi10')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
 </body>
 </html>

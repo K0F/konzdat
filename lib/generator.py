@@ -183,7 +183,7 @@ def load_all_articles(konzdat_root=None, only_approved=True):
         if os.path.exists(tex_file):
             with open(tex_file, "r", encoding="utf-8") as f:
                 c = f.read()
-            m_tex = re.search(r"\\begin\{multicols\}\{2\}(.*?)\\end\{multicols\}", c, re.DOTALL)
+            m_tex = re.search(r"\\begin\{multicols\}\{[23]\}(.*?)\\end\{multicols\}", c, re.DOTALL)
             if m_tex:
                 text_latex = m_tex.group(1).strip()
                 text_latex = re.sub(

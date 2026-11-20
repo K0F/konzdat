@@ -195,6 +195,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $output = shell_exec($cmd);
         $msg = '🔨 Rebuild čísla ' . htmlspecialchars($active_issue) . ' dokončen:<br><pre style="background:#222;color:#0f0;padding:8px;font-size:11px;">' . htmlspecialchars($output) . '</pre>';
     }
+
+    // 6. DISTRIBUCE PDF PŘEDPLATITELŮM (MANUALLY APPROVED BY KOF)
+    elseif ($action === 'dispatch_subscribers') {
+        $confirm = !empty($_POST['confirm_dispatch']);
+        if (!$confirm) {
+            $msg = '⚠️ Distribuce nebyla potvrzena. Pro odeslání PDF předplatitelům zaškrtněte potvrzovací pole (Ruční schválení Kofem).';
+        } else {
+            $dispatch_script = __DIR__ . '/lib/dispatch_subscribers.py';
+            $cmd = 'python3 ' . escapeshellarg($dispatch_script) . ' --issue ' . escapeshellarg($active_issue) . ' --approve 2>&1';
+            $output = shell_exec($cmd);
+            $msg = '📬 Distribuce PDF předplatitelům dokončena:<br><pre style="background:#111;color:#38bdf8;padding:10px;font-size:11px;border:1px solid #444;">' . htmlspecialchars($output) . '</pre>';
+        }
+    }
 }
 
 // Načtení všech draftů z inboxu
@@ -505,9 +518,63 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
         <?php endif; ?>
     </div>
 
-    <!-- 3. ŽIVÝ NÁHLED A RUČNÍ PROČIŠTĚNÍ -->
+    <!-- 3. PŘEDPLATITELÉ & DISTRIBUCE PDF (SUBSCRIBERS) -->
+    <?php
+    $sub_file = __DIR__ . '/subscribers.json';
+    $subs = file_exists($sub_file) ? json_decode(file_get_contents($sub_file), true) : [];
+    $active_subs = is_array($subs) ? array_filter($subs, function($s){ return !empty($s['active']); }) : [];
+    
+    // Check PDF status
+    $pdf_candidates = [
+        $dir . '/' . $active_issue . '/issue.pdf',
+        $dir . '/issues/' . $active_issue . '/issue.pdf',
+        $dir . '/latest.pdf',
+        $dir . '/issue.pdf'
+    ];
+    $found_pdf = null;
+    foreach ($pdf_candidates as $c) {
+        if (file_exists($c)) { $found_pdf = $c; break; }
+    }
+    $pdf_info = $found_pdf ? ('Velikost: ' . round(filesize($found_pdf)/(1024*1024), 2) . ' MB | Upraveno: ' . date('Y-m-d H:i:s', filemtime($found_pdf))) : 'Nenalezeno (nejprve proveďte sestavení / rebuild)';
+    ?>
+    <div class="card" style="border-left: 6px solid #831843;">
+        <h2>📬 3. PŘEDPLATITELÉ &amp; DISTRIBUCE PDF // SUBSCRIBERS (<?= count($active_subs) ?> AKTIVNÍCH)</h2>
+        <p style="margin: 4px 0 10px 0; font-size:12px; color:#555;">
+            Čtenáři přihlášení k odběru tiskového vydání Samizdatu v PDF (600 DPI monochrome XeLaTeX). Podle redakční doktríny je odeslání podmíněno <strong>výslovným ručním schválením Kofem</strong>.
+        </p>
+
+        <div style="background:#dedede; border:1px solid #555; padding:8px; margin-bottom:10px; font-size:11px;">
+            <strong>Tiskový arch PDF (<?= htmlspecialchars($active_issue) ?>):</strong> <?= $found_pdf ? ('<code>' . htmlspecialchars(basename(dirname($found_pdf)) . '/' . basename($found_pdf)) . '</code> (' . $pdf_info . ')') : '<span style="color:#b91c1c; font-weight:bold;">PDF zatím neexistuje</span>' ?>
+            <br>
+            <strong>Aktivní předplatitelé (<?= count($active_subs) ?>):</strong>
+            <?php if (empty($active_subs)): ?>
+                <em>Zatím žádní přihlášení odběratelé.</em>
+            <?php else: ?>
+                <ul style="margin:4px 0 0 16px; padding:0;">
+                <?php foreach ($active_subs as $as): ?>
+                    <li><code><?= htmlspecialchars($as['email'] ?? '') ?></code> <span style="font-size:10px; color:#666;">(přihlášeno: <?= htmlspecialchars($as['subscribed_at'] ?? '') ?>)</span></li>
+                <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+        </div>
+
+        <form method="POST" style="margin-top:8px;">
+            <input type="hidden" name="action" value="dispatch_subscribers">
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:bold; cursor:pointer; margin-bottom:8px;">
+                <input type="checkbox" name="confirm_dispatch" value="1" required>
+                <span>Potvrzuji ruční schválení Kofem pro odeslání PDF vydání <?= htmlspecialchars($active_issue) ?> všem předplatitelům</span>
+            </label>
+            <div>
+                <button type="submit" class="btn btn-primary" style="background:#831843; border-color:#831843; color:#fff;" <?= (!$found_pdf || empty($active_subs)) ? 'disabled' : '' ?>>
+                    🚀 SCHVÁLIT A ODESLAT PDF PŘEDPLATITELŮM (<?= count($active_subs) ?>)
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- 4. ŽIVÝ NÁHLED A RUČNÍ PROČIŠTĚNÍ -->
     <div class="card">
-        <h2>👁 3. ŽIVÝ NÁHLED A RUČNÍ MAZÁNÍ (INLINE EDITOR)</h2>
+        <h2>👁 4. ŽIVÝ NÁHLED A RUČNÍ MAZÁNÍ (INLINE EDITOR)</h2>
         <p style="margin: 4px 0 8px 0; font-size:11px; color:#555;">
             V náhledu níže stiskněte <strong>Alt+E</strong> (nebo tlačítko <em>✏️ REŽIM ÚPRAV</em> v dolní liště), klikejte myší na libovolný text a mažte. Tlačítkem <em>[💾 ULOŽIT NA SERVER]</em> (Ctrl+S) změny propíšete na disk.
         </p>

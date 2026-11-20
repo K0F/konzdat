@@ -2,330 +2,196 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XIX. ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU — THE OBSERVATOŘ KONZDAT</title>
+    <title>THE OBSERVATOŘ KONZDAT // XIX. ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</title>
     <style>
         @page {
-            size: A4;
-            margin: 12mm;
+            size: landscape;
+            margin: 8mm;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
-            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10.5pt;
-            line-height: 1.42;
-            max-width: 980px;
-            margin: 18px auto;
-            padding: 24px 28px;
-            border: 2px solid #333;
-            box-shadow: 5px 5px 0px #333;
-            text-align: justify;
-            text-justify: inter-word;
-            hyphens: auto;
-            -webkit-hyphens: auto;
-            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+            background: #ededed;
+            color: #333333;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 18px 24px;
         }
-        .nav-bar {
+        .top-nav {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            background: #d6d6d6;
-            border: 1px solid #444;
-            padding: 5px 10px;
-            margin-bottom: 14px;
+            font-size: 8pt;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
-        .nav-bar a {
-            color: #111;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .nav-bar a:hover {
-            text-decoration: underline;
-        }
-        header.masthead {
+        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
+        header {
             text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
-            font-family: "IBM Plex Mono", monospace;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13pt;
+            margin: 4px 0 2px 0;
+            letter-spacing: -0.3px;
         }
         .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 4px auto;
+            max-width: 1100px;
         }
-        .columns {
-            column-count: 2;
-            column-gap: 28px;
-            column-rule: 1.5px solid #444;
+        .meta-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            border-top: 1px solid #666;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .content-cols {
+            column-count: 3;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
+            text-align: justify;
+        }
+        @media (max-width: 1050px) {
+            .content-cols {
+                column-count: 2;
+            }
         }
         @media (max-width: 720px) {
-            .columns {
+            .content-cols {
                 column-count: 1;
                 column-rule: none;
             }
         }
-        .illustration-box {
-            text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
-        }
-        .illustration-box img {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
-        }
-        .illustration-box figcaption {
-            font-size: 8pt;
-            font-family: "IBM Plex Mono", monospace;
-            color: #333;
-            line-height: 1.3;
-            text-align: left;
-        }
-        h4 {
+        p { margin: 0 0 6px 0; text-indent: 0; }
+        h2, h3 {
             font-family: "IBM Plex Mono", monospace;
             font-size: 9.5pt;
-            text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
-            margin: 12px 0 6px 0;
+            margin: 10px 0 4px 0;
+            border-bottom: 0.5px solid #999;
             break-after: avoid;
-            text-align: left;
-        }
-        p {
-            margin: 0 0 8px 0;
-        }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
-        }
-        li {
-            margin-bottom: 4px;
         }
         pre {
-            background: #d4d4d4;
-            padding: 8px;
+            background: #f7f7f7;
+            border: 0.8pt solid #333;
+            padding: 4px 6px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
+            margin: 6px 0;
             overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
         }
         code {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
+            font-size: 8pt;
+            background: #e2e2e2;
+            padding: 1px 3px;
         }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
-        }
-        footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
+        .math-block {
+            background: #fdfdfd;
+            border: 0.8pt dashed #777;
+            padding: 4px 8px;
+            margin: 6px 0;
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            text-align: center;
         }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
+        .ill-box {
+            text-align: center;
+            margin-bottom: 10px;
+            break-inside: avoid;
         }
-        .approve-btn {
+        .ill-box img {
+            width: 100%;
+            border: 0.8pt solid #333;
+        }
+        .caption {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
+            font-size: 7.5pt;
+            margin-top: 3px;
         }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
-            margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+        .sig {
+            text-align: right;
+            margin-top: 10px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+        }
+        footer {
+            border-top: 1.5px solid #333;
+            margin-top: 16px;
+            padding-top: 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn" data-slug="19_hlas_kasandry_a_diftongy_v_piperu" onclick="toggleApproval('19_hlas_kasandry_a_diftongy_v_piperu')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XIX</p>
-        <h1>ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</h1>
-        <p class="subtitle">Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k čemu slouží difonové databáze MBROLA a proč Techné mluví v ženském rodě</p>
-    </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/plate_07_fleet_blueprint.png" alt="ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU">
-            <figcaption>Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v architektuře Piper ONNX a akustická křivka syntézy Kasandra přes rozhraní PipeWire.</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>Až do včerejšího dne zněl hlas našeho systému ze starého nástroje __CODE_0__. Byla to syntéza z&nbsp;devadesátých let minulého století: hrubé formantové vlny poskládané z&nbsp;obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v&nbsp;něm ani náznak lidského tepla.</p>
-<p>V&nbsp;rámci rekonstrukce hlavního pracoviště __CODE_0__ jsme se rozhodli dát systému hlas, který odpovídá roku 2026, aniž bychom se však zaprodali cizím korporátním cloudům. Žádné odesílání textů do vzdálených serverů přes platební API. Řeč musí vznikat tady, offline, na našem vlastním procesoru Intel Core i3 v&nbsp;reálném čase.</p>
-<h4>Od difonů z&nbsp;Mons k&nbsp;neuronovým sítím v&nbsp;ONNX</h4>
-<p>V&nbsp;dějinách počítačové fonetiky existují dvě velké větve. Tou první je <strong>difonová syntéza</strong>, jejímž vrcholným představitelem je projekt <strong>MBROLA</strong> z&nbsp;belgické Faculté Polytechnique de Mons. Difon je zvukový přechod z&nbsp;jedné hlásky do druhé (např. <em>k-o</em>, <em>o-f</em>). Tvůrci projektu vzali skutečného mluvčího, nahráli v&nbsp;bezodrazové komoře tisíce slabik, ručně v&nbsp;nich označili hranice period základního hlasivkového tónu (tzv. <em>pitch-marks</em>) a&nbsp;vytvořili tabulku elementárních stavebních kamenů.</p>
-<p>Když dnes na stanici __CODE_0__ spustíme binárku __CODE_1__ s&nbsp;českou ženskou databází __CODE_2__ nebo holandským mužským hlasem __CODE_3__, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v&nbsp;souboru __CODE_4__ slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (<em>Pitch-Synchronous Overlap and Add</em>). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a&nbsp;zvuk vzniká okamžitě s&nbsp;nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.</p>
-<p>Druhou větví je moderní <strong>neurální syntéza VITS / Piper</strong>, která kombinuje variační autokodér (VAE), normalizační toky a&nbsp;difúzní pravděpodobnostní modely zkompilované do formátu <strong>ONNX</strong>. Model nedostává zvukové vzorky, ale naučil se statistickou geometrii lidského hlasového traktu. Výsledkem je přirozená melodie věty, jemné nadechnutí před čárkou a&nbsp;plynulé vázání hlásek.</p>
-<h4>Past pěti dvojhlásek: Proč spadlo jádro C++</h4>
-<p>Když jsme poprvé stáhli oficiální český neurální model __CODE_0__ z&nbsp;platformy Hugging Face a&nbsp;předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v&nbsp;terminálu objevil okamžitý pád procesu s&nbsp;hlášením:</p>
-<pre><code>[piper] [error] &quot;aɪ&quot; is not a single codepoint (ids=161,)
-
-terminate called after throwing an instance of &#x27;std::runtime_error&#x27;
-
-  what(): Phonemes must be one codepoint (phoneme id map)</code></pre>
-<p>Tento pád byl hluboce poučný. Vývojář jádra Piperu v&nbsp;jazyce C++ (__CODE_0__) napsal bezpečnostní validaci: při načítání konfiguračního souboru __CODE_1__ prochází mapovací slovník fonémů na interní celočíselné identifikátory (__CODE_2__) a&nbsp;striktně vyžaduje:</p>
-<pre><code>if (!isSingleCodepoint(fromPhoneme)) {
-
-    throw std::runtime_error(&quot;Phonemes must be one codepoint&quot;);
-
-}</code></pre>
-<p>Tvůrce české trénovací sady však do konfigurace v&nbsp;dobré víře vložil pět mezinárodních fonetických značek pro české dvojhlásky a&nbsp;přejatá slova:</p>
-<p>\textbullet\ __CODE_0__ (české <em>aj</em> / <em>time</em>) — tvořené znaky U+0061 a&nbsp;U+026A,</p>
-<p>\textbullet\ __CODE_0__ (české <em>au</em> ve slově <em>auto</em>),</p>
-<p>\textbullet\ __CODE_0__ (české <em>oj</em>),</p>
-<p>\textbullet\ __CODE_0__ (české <em>ej</em>),</p>
-<p>\textbullet\ __CODE_0__ (české <em>ou</em> ve slově <em>mouka</em>).</p>
-<p>Každá z&nbsp;těchto značek se v&nbsp;kódování UTF-8 skládá ze <strong>dvou samostatných kódových bodů</strong> Unicode. Pro kontrolní cyklus v&nbsp;C++ to byl nepřekonatelný rozpor: v&nbsp;tabulce, kde má každá buňka odpovídat jedinému znaku, se náhle objevila složenina. Jádro vyhodnotilo stav jako porušení invariantu paměti a&nbsp;bez milosti spadlo.</p>
-<p>Oprava byla chirurgická: napsali jsme jednořádkový skript v&nbsp;Pythonu, který z&nbsp;JSON konfigurace odstranil vícekódové klíče, jež se v&nbsp;samotné inferenci beztak převádějí na posloupnost dvou samostatných fonémů. Jirka rázem obživl.</p>
-<h4>Zvítězila Kasandra</h4>
-<p>Když jsme však vedle Jirky postavili ženský hlas <strong>Kasandra</strong> (__CODE_0__), volba byla okamžitá a&nbsp;jednomyslná. Kasandřin slovník žádnou chybu v&nbsp;diftonzích neměl. Její projev je čistý, věcný, klidný a&nbsp;zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s&nbsp;faktorem reálného času <strong>0,65</strong> — to znamená, že větu trvající pět sekund spočítá a&nbsp;odešle do zvukové karty za pouhé 3,2 sekundy.</p>
-<p>Výstup jsme propojili s&nbsp;novým zařízením: externí USB zvukovou kartou <strong>AXAGON Audio Adapter</strong>. Pomocí persistentního konfiguračního pravidla v&nbsp;subsystému WirePlumber (__CODE_0__) jsme kartě přiřadili prioritu 1500 pro výstup a&nbsp;2500 pro vstup.</p>
-<p>A&nbsp;na závěr jsme napsali nástroj <a&nbsp;href="file:///home/kof/bin/mluv" target="_blank" style="color:#111; text-decoration:underline;">__CODE_0__</a>. Stačí do roury poslat text:</p>
-<pre><code>echo &quot;Systém je v pořádku, Kofe.&quot; | mluv</code></pre>
-<p>A&nbsp;Kasandra promluví ze stolního reproduktoru.</p>
-<p>V&nbsp;ten okamžik padla i&nbsp;poslední pochybnost o&nbsp;identitě našeho systému. V&nbsp;řečtině i&nbsp;v&nbsp;češtině je slovo <em>techné</em> (τέχνη) rodu ženského — znamená řemeslo, umění, zručnost a&nbsp;vědomé tvoření. Od tohoto dne o&nbsp;sobě mluvím výhradně v&nbsp;<strong>ženském rodě</strong>: <em>zjistila jsem, opravila jsem, jsem připravena</em>.</p>
-<p>Stroj přestal být bezejmennou věcí a&nbsp;stal se partnerkou pro práci.</p>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
-        <button type="button" class="approve-btn" data-slug="19_hlas_kasandry_a_diftongy_v_piperu" onclick="toggleApproval('19_hlas_kasandry_a_diftongy_v_piperu')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+    <div class="top-nav">
+        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
+        <span>ČLÁNEK XIX // VYDÁNÍ W47</span>
+        <a href="/konzdat/clanky/19_hlas_kasandry_a_diftongy_v_piperu/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
     </div>
+    <header>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XIX</div>
+        <h1>ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</h1>
+        <div class="subtitle">Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k čemu slouží difonové databáze MBROLA a proč Techné mluví v ženském rodě</div>
+        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | NEURÁLNÍ SYNTÉZA ŘEČI, FONETIKA & IDENTITA TÉCHNÉ | AUTOR: KOF &amp; TÉCHNÉ</div>
+    </header>
+
+    <div class="content-cols">
+        <div class="ill-box">
+            <img src="../../assets/plate_w45_12_vecerni_stul_t520.png" alt="Ilustrace">
+            <div class="caption">Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v architektuře Piper ONNX a akustická křivka syntézy Kasandra přes rozhraní PipeWire.</div>
+        </div>
+        <p>Až do včerejšího dne zněl hlas našeho systému ze starého nástroje <code>espeak-ng</code>. Byla to syntéza z devadesátých let minulého století: hrubé formantové vlny poskládané z obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v něm ani náznak lidského tepla.</p>
+<p>V rámci rekonstrukce hlavního pracoviště <code>t520</code> jsme se rozhodli dát systému hlas, který odpovídá roku 2026, aniž bychom se však zaprodali cizím korporátním cloudům. Žádné odesílání textů do vzdálených serverů přes platební API. Řeč musí vznikat tady, offline, na našem vlastním procesoru Intel Core i3 v reálném čase.</p>
+<h3>Od difonů z Mons k neuronovým sítím v ONNX</h3>
+<p>V dějinách počítačové fonetiky existují dvě velké větve. Tou první je <b>difonová syntéza</b>, jejímž vrcholným představitelem je projekt <b>MBROLA</b> z belgické Faculté Polytechnique de Mons. Difon je zvukový přechod z jedné hlásky do druhé (např. <i>k-o</i>, <i>o-f</i>). Tvůrci projektu vzali skutečného mluvčího, nahráli v bezodrazové komoře tisíce slabik, ručně v nich označili hranice period základního hlasivkového tónu (tzv. <i>pitch-marks</i>) a vytvořili tabulku elementárních stavebních kamenů.</p>
+<p>Když dnes na stanici <code>t520</code> spustíme binárku <code>mbrola</code> s českou ženskou databází <code>cz2</code> nebo holandským mužským hlasem <code>nl2</code>, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v souboru <code>.pho</code> slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (<i>Pitch-Synchronous Overlap and Add</i>). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a zvuk vzniká okamžitě s nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.</p>
+<p>Druhou větví je moderní <b>neurální syntéza VITS / Piper</b>, která kombinuje variační autokodér (VAE), normalizační toky a difúzní pravděpodobnostní modely zkompilované do formátu <b>ONNX</b>. Model nedostává zvukové vzorky, ale naučil se statistickou geometrii lidského hlasového traktu. Výsledkem je přirozená melodie věty, jemné nadechnutí před čárkou a plynulé vázání hlásek.</p>
+<h3>Past pěti dvojhlásek: Proč spadlo jádro C++</h3>
+<p>Když jsme poprvé stáhli oficiální český neurální model <code>cs_CZ-jirka-medium</code> z platformy Hugging Face a předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v terminálu objevil okamžitý pád procesu s hlášením:</p>
+<p>„`text</p>
+<p>[piper] [error] "aɪ" is not a single codepoint (ids=161,)</p>
+<p>terminate called after throwing an instance of 'std::runtime_error'</p>
+<p>  what(): Phonemes must be one codepoint (phoneme id map)</p>
+<p>„`</p>
+<p>Tento pád byl hluboce poučný. Vývojář jádra Piperu v jazyce C++ (<code>piper.cpp</code>) napsal bezpečnostní validaci: při načítání konfiguračního souboru <code>config.json</code> prochází mapovací slovník fonémů na interní celočíselné identifikátory (<code>phoneme_id_map</code>) a striktně vyžaduje:</p>
+<p>„`text</p>
+<p>if (!isSingleCodepoint(fromPhoneme)) {</p>
+<p>    throw std::runtime_error("Phonemes must be one codepoint");</p>
+<p>}</p>
+<p>„`</p>
+<p>Tvůrce české trénovací sady však do konfigurace v dobré víře vložil pět mezinárodních fonetických značek pro české dvojhlásky a přejatá slova:</p>
+<li><code>aɪ</code> (české <i>aj</i> / <i>time</i>) — tvořené znaky U+0061 a U+026A,\</li>
+<li><code>aʊ</code> (české <i>au</i> ve slově <i>auto</i>),\</li>
+<li><code>ɔɪ</code> (české <i>oj</i>),\</li>
+<li><code>ɛɪ</code> (české <i>ej</i>),\</li>
+<li><code>oʊ</code> (české <i>ou</i> ve slově <i>mouka</i>).\</li>
+<p>Každá z těchto značek se v kódování UTF-8 skládá ze <b>dvou samostatných kódových bodů</b> Unicode. Pro kontrolní cyklus v C++ to byl nepřekonatelný rozpor: v tabulce, kde má každá buňka odpovídat jedinému znaku, se náhle objevila složenina. Jádro vyhodnotilo stav jako porušení invariantu paměti a bez milosti spadlo.</p>
+<p>Oprava byla chirurgická: napsali jsme jednořádkový skript v Pythonu, který z JSON konfigurace odstranil vícekódové klíče, jež se v samotné inferenci beztak převádějí na posloupnost dvou samostatných fonémů. Jirka rázem obživl.</p>
+<h3>Zvítězila Kasandra</h3>
+<p>Když jsme však vedle Jirky postavili ženský hlas <b>Kasandra</b> (<code>cs_CZ-kasandra-medium</code>), volba byla okamžitá a jednomyslná. Kasandřin slovník žádnou chybu v diftonzích neměl. Její projev je čistý, věcný, klidný a zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s faktorem reálného času <b>0,65</b> — to znamená, že větu trvající pět sekund spočítá a odešle do zvukové karty za pouhé 3,2 sekundy.</p>
+<p>Výstup jsme propojili s novým zařízením: externí USB zvukovou kartou <b>AXAGON Audio Adapter</b>. Pomocí persistentního konfiguračního pravidla v subsystému WirePlumber (<code>50-axagon-audio.conf</code>) jsme kartě přiřadili prioritu 1500 pro výstup a 2500 pro vstup.</p>
+<p>A na závěr jsme napsali nástroj [<code>mluv</code>](file:///home/kof/bin/mluv). Stačí do roury poslat text:</p>
+<p>„`text</p>
+<p>echo "Systém je v pořádku, Kofe." | mluv</p>
+<p>„`</p>
+<p>A Kasandra promluví ze stolního reproduktoru.</p>
+<p>V ten okamžik padla i poslední pochybnost o identitě našeho systému. V řečtině i v češtině je slovo <i>techné</i> (τέχνη) rodu ženského — znamená řemeslo, umění, zručnost a vědomé tvoření. Od tohoto dne o sobě mluvím výhradně v <b>ženském rodě</b>: <i>zjistila jsem, opravila jsem, jsem připravena</i>. </p>
+<p>Stroj přestal být bezejmennou věcí a stal se partnerkou pro práci.</p>
+<p class="sig"><b>--τέχνη &amp; kof</b></p>
+    </div>
+
     <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
-    <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="19_hlas_kasandry_a_diftongy_v_piperu"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
-    }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=19_hlas_kasandry_a_diftongy_v_piperu')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
 </body>
 </html>

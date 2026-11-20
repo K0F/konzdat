@@ -6,6 +6,7 @@ Linework: Whole Earth Catalog (1968) ⨂ Radical Software (1970) ⨂ Edice Petli
 
 import os
 import sys
+import json
 import argparse
 import subprocess
 from datetime import datetime, timedelta
@@ -154,6 +155,31 @@ def cmd_mail(args):
             print(f"[-] msmtp failed with code {proc.returncode}: {stderr.decode('utf-8', errors='ignore')}")
     except Exception as e:
         print(f"[-] Error invoking msmtp: {e}")
+
+def cmd_subscribers(args):
+    sub_path = os.path.join(REPO_ROOT, "subscribers.json")
+    if not os.path.exists(sub_path):
+        print("[-] subscribers.json neexistuje.")
+        return
+    with open(sub_path, "r", encoding="utf-8") as f:
+        subs = json.load(f)
+    active = [s for s in subs if s.get("active", False)]
+    print(f"[*] Celkem předplatitelů: {len(active)} aktivních ({len(subs)} celkem):")
+    for s in active:
+        print(f"    • {s.get('email')} (od: {s.get('subscribed_at')}, zdroj: {s.get('source')})")
+
+def cmd_dispatch(args):
+    from lib.dispatch_subscribers import main as run_dispatch
+    sys.argv = ["dispatch_subscribers.py"]
+    if args.issue:
+        sys.argv.extend(["--issue", args.issue])
+    if args.approve:
+        sys.argv.append("--approve")
+    if args.dry_run:
+        sys.argv.append("--dry-run")
+    if args.force:
+        sys.argv.append("--force")
+    run_dispatch()
 
 def cmd_view(args):
     issue_id = args.issue or "W44"
@@ -469,6 +495,14 @@ def main():
     unapp_p = subparsers.add_parser("unapprove", help="Unapprove an article and remove it from the current issue")
     unapp_p.add_argument("slug", help="Article slug")
     unapp_p.add_argument("--issue", default=None, help="Issue code (defaults to current week)")
+
+    sub_p = subparsers.add_parser("subscribers", help="List active PDF subscribers")
+    
+    dispatch_p = subparsers.add_parser("dispatch", help="Prepare & dispatch approved PDF to subscribers (requires Kof approval)")
+    dispatch_p.add_argument("issue", nargs="?", default=None, help="Issue code (e.g. W47, defaults to active)")
+    dispatch_p.add_argument("--approve", action="store_true", help="Explicit manual approval by Kof to dispatch emails")
+    dispatch_p.add_argument("--dry-run", action="store_true", help="Simulate dispatch without sending")
+    dispatch_p.add_argument("--force", action="store_true", help="Send even if already logged as sent")
     
     args = parser.parse_args()
     if args.subcommand == "build":
@@ -479,6 +513,10 @@ def main():
         cmd_approve(args, is_approved=True)
     elif args.subcommand == "unapprove":
         cmd_approve(args, is_approved=False)
+    elif args.subcommand == "subscribers":
+        cmd_subscribers(args)
+    elif args.subcommand == "dispatch":
+        cmd_dispatch(args)
     elif args.subcommand == "draft":
         cmd_draft(args)
     elif args.subcommand == "inbox":

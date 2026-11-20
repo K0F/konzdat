@@ -23,10 +23,7 @@ def load_reakce(issue=None):
         p = os.path.join(REPO_ROOT, "reakce.json")
         if os.path.exists(p):
             with open(p, "r", encoding="utf-8") as f:
-                items = json.load(f)
-            if issue and issue.get("week_number", 0) >= 46:
-                items = [r for r in items if r.get("cas", "") >= "2026-11-06 16:00"]
-            return items
+                return json.load(f)
     except Exception:
         pass
     return []
@@ -572,6 +569,8 @@ def render_html(issue, output_path):
         color: #555555;
     }
     .page-border {
+        max-width: 1420px;
+        margin: 0 auto;
         border: 3px solid #555555;
         padding: 18px;
         position: relative;
@@ -872,9 +871,13 @@ def render_html(issue, output_path):
         background: #ffeb3b;
         color: #000;
     }
+    @page {
+        size: landscape;
+        margin: 8mm;
+    }
     @media print {
         body { background: #e3e3e3; color: #555555; padding: 0; }
-        .page-border { box-shadow: none; border-width: 1.5px; }
+        .page-border { max-width: 100%; box-shadow: none; border-width: 1.5px; }
         #editor-bar, .delete-block-btn { display: none !important; }
     }
     """
@@ -1140,6 +1143,11 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
             html.append(f"<p style='font-size:8pt; white-space: pre-line; margin-top:4px;'>{rs['lunar_commentary']}</p>")
         html.append("</div>")
 
+    html.append("</div>") # End column 1
+
+    # Middle Column (Column 2)
+    html.append("<div class='col'>")
+
     # In Memoriam
     im = issue.get('in_memoriam_departures', {})
     if im:
@@ -1151,7 +1159,7 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
             html.append(f"<p style='font-size:7.5pt; line-height:1.25;'>{dep['eulogy']}</p>")
         html.append("</div>")
 
-    # XVIII. Very Early and Late Submissions (placed in Left Column for balanced 2-col layout)
+    # XVIII. Very Early and Late Submissions
     els = issue.get('very_early_and_late_submissions', {})
     if els:
         html.append("<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>")
@@ -1166,11 +1174,6 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
             html.append(f"<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>{entry['text']}</div>")
             html.append("</div>")
         html.append("</div>")
-
-    html.append("</div>") # End left column
-
-    # Right Column
-    html.append("<div class='col'>")
 
     # VIII. AI Hacking
     if issue.get('ai_hacking_and_revolution'):
@@ -1217,6 +1220,11 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
             html.append(f"<h3>[{d.get('tag', '')}] {d['venue']}</h3>")
             html.append(f"<p style='font-size:8pt; white-space: pre-line;'>{d['text']}</p>")
         html.append("</div>")
+
+    html.append("</div>") # End column 2
+
+    # Right Column (Column 3)
+    html.append("<div class='col'>")
 
     # Esoteric Orloj
     eo = issue.get('esoteric_orloj', {})
@@ -1868,8 +1876,8 @@ def render_latex(issue, output_path):
     stamp borders, raw typesetting.
     """
     tex = []
-    tex.append(r"\documentclass[a4paper,9pt]{article}")
-    tex.append(r"\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}")
+    tex.append(r"\documentclass[a4paper,landscape,8pt]{article}")
+    tex.append(r"\usepackage[a4paper,landscape,top=10mm,bottom=11mm,left=10mm,right=10mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
     tex.append(r"\usepackage{amsmath,amssymb}")
     tex.append(r"\usepackage{microtype}")
@@ -1894,10 +1902,10 @@ def render_latex(issue, output_path):
     tex.append(r"\emergencystretch=2.5em")
     tex.append(r"\tolerance=2500")
     tex.append(r"\hbadness=2500")
-    tex.append(r"\setlength{\columnsep}{18pt}")
+    tex.append(r"\setlength{\columnsep}{16pt}")
     tex.append(r"\setlength{\columnseprule}{0.8pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
-    tex.append(r"\setlength{\parskip}{3.5pt}")
+    tex.append(r"\setlength{\parskip}{2.5pt}")
     tex.append(r"\setlength{\fboxrule}{1.0pt}")
     tex.append(r"\setlength{\fboxsep}{4.0pt}")
     tex.append(r"\pagestyle{fancy}")
@@ -1930,8 +1938,8 @@ def render_latex(issue, output_path):
     tex.append(r"{\itshape\small " + latex_escape(issue.get('editorial', '')).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}}}")
     tex.append(r"\vspace{6pt}")
 
-    # Two columns start for entire broadsheet body
-    tex.append(r"\begin{multicols}{2}")
+    # Three columns start for entire broadsheet body
+    tex.append(r"\begin{multicols}{3}")
 
     # PEREX
     if issue.get('perex'):

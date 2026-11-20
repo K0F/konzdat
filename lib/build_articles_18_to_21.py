@@ -10,7 +10,7 @@ import re
 import subprocess
 import shutil
 
-KONZDAT_ROOT = "/home/kof/src/konzdat"
+KONZDAT_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
 
 def run_vlna_tex(text):
@@ -106,9 +106,8 @@ def markdown_to_latex_body(md_content):
         if line.strip() == "$$":
             if in_math:
                 in_math = False
-                body_lines.append("\\[")
-                body_lines.extend(math_block)
-                body_lines.append("\\]")
+                eq_clean = " ".join([m.strip() for m in math_block if m.strip()])
+                body_lines.append(f"\\[ {eq_clean} \\]")
                 math_block = []
             else:
                 in_math = True
@@ -134,14 +133,14 @@ def markdown_to_latex_body(md_content):
             maths = []
             def save_math(m):
                 maths.append(m.group(0))
-                return f"__MATH_{len(maths)-1}__"
+                return f"XXMATH{len(maths)-1}XX"
             txt = re.sub(r"\$[^$]+\$", save_math, txt)
 
             # Protect inline code
             codes = []
             def save_code(m):
                 codes.append(m.group(1))
-                return f"__CODE_{len(codes)-1}__"
+                return f"XXCODE{len(codes)-1}XX"
             txt = re.sub(r"`([^`]+)`", save_code, txt)
 
             # Special TeX chars escaping (outside math/code)
@@ -154,11 +153,11 @@ def markdown_to_latex_body(md_content):
             # Restore code with escaping
             for idx, c in enumerate(codes):
                 c_esc = c.replace("&", r"\&").replace("%", r"\%").replace("#", r"\#").replace("_", r"\_").replace("~", r"\textasciitilde{}")
-                txt = txt.replace(f"__CODE_{idx}__", f"\\texttt{{{c_esc}}}")
+                txt = txt.replace(f"XXCODE{idx}XX", f"\\texttt{{{c_esc}}}")
 
             # Restore math
             for idx, m_text in enumerate(maths):
-                txt = txt.replace(f"__MATH_{idx}__", m_text)
+                txt = txt.replace(f"XXMATH{idx}XX", m_text)
 
             # Bold
             txt = re.sub(r"\*\*([^*]+)\*\*", r"\\textbf{\1}", txt)
@@ -196,9 +195,12 @@ def generate_latex(art, md_content):
     body = markdown_to_latex_body(md_content)
     ill_rel = f"../../{art['ill']}"
     cap_escaped = art['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
+    rubric_escaped = art['rubric'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
+    title_escaped = art['title'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
+    subtitle_escaped = art['subtitle'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
 
-    tex = f"""\\documentclass[a4paper,8pt]{{extarticle}}
-\\usepackage[a4paper,top=11mm,bottom=11mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{{geometry}}
+    tex = f"""\\documentclass[a4paper,landscape,8pt]{{extarticle}}
+\\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{{geometry}}
 \\usepackage{{fontspec}}
 \\defaultfontfeatures{{Kerning=On,Ligatures=TeX}}
 
@@ -230,7 +232,7 @@ def generate_latex(art, md_content):
 \\emergencystretch=3.5em
 \\tolerance=3000
 \\hbadness=3000
-\\setlength{{\\columnsep}}{{14pt}}
+\\setlength{{\\columnsep}}{{16pt}}
 \\setlength{{\\columnseprule}}{{0.8pt}}
 \\setlength{{\\parindent}}{{0pt}}
 \\setlength{{\\parskip}}{{2.5pt}}
@@ -251,16 +253,16 @@ def generate_latex(art, md_content):
 \\begin{{center}}
 {{\\color{{tretinas}}\\hrule height 1.5pt}}\\vspace{{3pt}}\\par
 {{\\normalsize \\headfont \\textbf{{THE OBSERVATOŘ KONZDAT // ČLÁNEK {art['num']}}}}}\\par\\vspace{{1pt}}
-{{\\Large \\headfont \\textbf{{{art['title']}}}}}\\par\\vspace{{2pt}}
-{{\\scriptsize\\foliofont \\textbf{{{art['subtitle']}}}}}\\par\\vspace{{2pt}}
+{{\\Large \\headfont \\textbf{{{title_escaped}}}}}\\par\\vspace{{2pt}}
+{{\\scriptsize\\foliofont \\textbf{{{subtitle_escaped}}}}}\\par\\vspace{{2pt}}
 {{\\color{{tretinas}}\\hrule height 0.8pt}}\\vspace{{2pt}}\\par
-{{\\scriptsize\\foliofont \\textbf{{DATUM: 19. LISTOPADU 2026 | {art['rubric']} | AUTOR: KOF \\& TÉCHNÉ}}}}\\par\\vspace{{2pt}}
+{{\\scriptsize\\foliofont \\textbf{{DATUM: 19. LISTOPADU 2026 | {rubric_escaped} | AUTOR: KOF \\& TÉCHNÉ}}}}\\par\\vspace{{2pt}}
 {{\\color{{tretinas}}\\hrule height 1.5pt}}
 \\end{{center}}
 
 \\vspace{{2pt}}
 
-\\begin{{multicols}}{{2}}
+\\begin{{multicols}}{{3}}
 \\begin{{center}}
 \\includegraphics[width=0.94\\linewidth]{{{ill_rel}}}\\\\[2pt]
 {{\\scriptsize\\foliofont {cap_escaped}}}
@@ -356,13 +358,18 @@ def markdown_to_html(art, md_content):
     <meta charset="utf-8">
     <title>THE OBSERVATOŘ KONZDAT // {art['num']}. {art['title']}</title>
     <style>
+        @page {{
+            size: landscape;
+            margin: 8mm;
+        }}
         body {{
             background: #ededed;
             color: #333333;
             font-family: "Linux Libertine O", "Times New Roman", serif;
             font-size: 9.5pt;
             line-height: 1.35;
-            margin: 0;
+            max-width: 1380px;
+            margin: 0 auto;
             padding: 18px 24px;
         }}
         .top-nav {{
@@ -392,7 +399,7 @@ def markdown_to_html(art, md_content):
             font-size: 8pt;
             font-weight: bold;
             margin: 4px auto;
-            max-width: 850px;
+            max-width: 1100px;
         }}
         .meta-line {{
             font-family: "IBM Plex Mono", monospace;
@@ -402,10 +409,21 @@ def markdown_to_html(art, md_content):
             margin-top: 6px;
         }}
         .content-cols {{
-            column-count: 2;
-            column-gap: 20px;
+            column-count: 3;
+            column-gap: 22px;
             column-rule: 0.8pt solid #333;
             text-align: justify;
+        }}
+        @media (max-width: 1050px) {{
+            .content-cols {{
+                column-count: 2;
+            }}
+        }}
+        @media (max-width: 720px) {{
+            .content-cols {{
+                column-count: 1;
+                column-rule: none;
+            }}
         }}
         p {{ margin: 0 0 6px 0; text-indent: 0; }}
         h2, h3 {{
@@ -562,19 +580,22 @@ def build_all():
         print(f"[OK] Wrote {txt_path}")
 
         # 4. Compile XeLaTeX -> PDF
-        cmd = ["xelatex", "-interaction=nonstopmode", "clanek.tex"]
-        res = subprocess.run(cmd, cwd=art_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        pdf_path = os.path.join(art_dir, "clanek.pdf")
-        if os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 1000:
-            print(f"[OK] Compiled PDF: {pdf_path} ({os.path.getsize(pdf_path)} bytes)")
+        if shutil.which("xelatex"):
+            cmd = ["xelatex", "-interaction=nonstopmode", "clanek.tex"]
+            res = subprocess.run(cmd, cwd=art_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            pdf_path = os.path.join(art_dir, "clanek.pdf")
+            if os.path.exists(pdf_path) and os.path.getsize(pdf_path) > 1000:
+                print(f"[OK] Compiled PDF: {pdf_path} ({os.path.getsize(pdf_path)} bytes)")
+            else:
+                print(f"[ERR] XeLaTeX failed for {art['slug']}: rc={res.returncode}")
+                # print snippet of log
+                log_path = os.path.join(art_dir, "clanek.log")
+                if os.path.exists(log_path):
+                    with open(log_path, "r", errors="ignore") as lf:
+                        lines = lf.readlines()[-25:]
+                        print("".join(lines))
         else:
-            print(f"[ERR] XeLaTeX failed for {art['slug']}: rc={res.returncode}")
-            # print snippet of log
-            log_path = os.path.join(art_dir, "clanek.log")
-            if os.path.exists(log_path):
-                with open(log_path, "r", errors="ignore") as lf:
-                    lines = lf.readlines()[-25:]
-                    print("".join(lines))
+            print(f"[INFO] xelatex not found locally on this node, skipping local PDF compilation for {art['slug']}")
 
 if __name__ == "__main__":
     build_all()

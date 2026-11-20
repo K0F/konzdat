@@ -1,5 +1,5 @@
-\documentclass[a4paper,8pt]{extarticle}
-\usepackage[a4paper,top=11mm,bottom=11mm,left=11mm,right=11mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}
+\documentclass[a4paper,landscape,8pt]{extarticle}
+\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{geometry}
 \usepackage{fontspec}
 \defaultfontfeatures{Kerning=On,Ligatures=TeX}
 
@@ -31,7 +31,7 @@
 \emergencystretch=3.5em
 \tolerance=3000
 \hbadness=3000
-\setlength{\columnsep}{14pt}
+\setlength{\columnsep}{16pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2.5pt}
@@ -55,98 +55,97 @@
 {\Large \headfont \textbf{ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU}}\par\vspace{2pt}
 {\scriptsize\foliofont \textbf{O mechanickém strachu plotnového disku, třech desetinách voltu na tenkém USB kabelu, registru throttled=0x50000 v Raspberry Pi a tiché záchraně 916 gigabajtů paměti}}\par\vspace{2pt}
 {\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
-{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | HARDWARE TELEMETRIE, KERNEL & ARCHIVNÍ INTEGRITA | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | HARDWARE TELEMETRIE, KERNEL \& ARCHIVNÍ INTEGRITA | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
 {\color{tretinas}\hrule height 1.5pt}
 \end{center}
 
 \vspace{2pt}
 
-\begin{multicols}{2}
+\begin{multicols}{3}
 \begin{center}
 \includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[2pt]
 {\scriptsize\foliofont Obr. 18: Oscilogram napěťového propadu větve 5V při startovním proudu vřetene disku, detekce komparátoru hwmon1 a nouzové zaparkování magnetické hlavy.}
 \end{center}\vspace{4pt}
 
+Existuje zvuk, který v unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v hrdle a absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
 
-Existuje zvuk, který v~unixovém administrátorovi vyvolává okamžitou fyziologickou reakci — náhlé sevření v~hrdle a~absolutní ztišení dechu. Není to hukot ventilátoru vytočeného na maximum ani pípnutí BIOSu. Je to tlumené, rytmické mechanické cvaknutí následované tichým zavytím motoru, který se znovu a~znovu pokouší roztočit těžkou hliníkovou plotnu: \emph{cvak... bzzzzz... cvak... bzzzzz...}
-
-Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z~rohu stolu, kde na serveru \_\_CODE\_0\_\_ tiše slouží externí pevný disk \_\_CODE\_1\_\_.
+Ve čtvrtek 19. listopadu dopoledne se tento zvuk ozval z rohu stolu, kde na serveru \texttt{boxC} tiše slouží externí pevný disk \texttt{kof17}.
 
 
 \textbf{Zákon padajícího napětí na tenkém drátu}
 
 
-První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a~o~to zrádnější. Server \_\_CODE\_0\_\_ (Raspberry Pi s~architekturou ARM) byl v~rámci laboratorního testování autonomního provozu napájen z~bateriové powerbanky. Dokud byl systém v~klidu a~zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
+První instinkt každého člověka je podezírat mechanickou smrt ložiska nebo degradaci magnetického povrchu. Skutečnost však byla mnohem všednější a o to zrádnější. Server \texttt{boxC} (Raspberry Pi s architekturou ARM) byl v rámci laboratorního testování autonomního provozu napájen z bateriové powerbanky. Dokud byl systém v klidu a zátěž rovnoměrná, držel měnič napětí zdánlivě spořádaných 5,02 V.
 
-Ve chvíli, kdy byla z~vedlejšího portu odpojena periferie a~došlo k~nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
+Ve chvíli, kdy byla z vedlejšího portu odpojena periferie a došlo k nepatrnému mechanickému pnutí na USB konektoru, se však projevil neúprosný Ohmův zákon:
 
-\[
+\textbackslash{}[
 
-U_{\text{disk}} = U_{\text{zdroj}} - I_{\text{load}} \cdot (R_{\text{kabel}} + R_{\text{přechod}}).
+U\_{\textbackslash{}text{disk}} = U\_{\textbackslash{}text{zdroj}} - I\_{\textbackslash{}text{load}} \textbackslash{}cdot (R\_{\textbackslash{}text{kabel}} + R\_{\textbackslash{}text{přechod}}).
 
-\]
+\textbackslash{}]
 
-Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V~okamžiku, kdy řadič vydá povel k~roztočení motoru vřetene (\emph{spin-up}) nebo k~rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s~přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o~více než půl voltu:
+Běžný 2,5" plotnový disk spotřebovává při čtení kolem 500 až 700 mA. V okamžiku, kdy řadič vydá povel k roztočení motoru vřetene (\emph{spin-up}) nebo k rychlému přesunu vystavovacího mechanismu hlavic (\emph{seek}), vyletí však špičkový proud na \textbf{1,8 až 2,2 A}. Na tenkých měděných vodičích běžného USB kabelu s přechodovým odporem konektoru pouhých 0,25 Ω to znamená okamžitý propad napětí o více než půl voltu:
 
-\[
+\textbackslash{}[
 
-\Delta U~= 2{,}0\text{ A} \times 0{,}25\ \Omega = 0{,}50\text{ V}.
+\textbackslash{}Delta U = 2{,}0\textbackslash{}text{ A} \textbackslash{}times 0{,}25 \textbackslash{}Omega = 0{,}50\textbackslash{}text{ V}.
 
-\]
+\textbackslash{}]
 
-Místo bezpečných 5 V~tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
-
-
-\textbf{Registr 0x50000: Jak jádro volá o~pomoc}
+Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých \textbf{4,52 V}.
 
 
-Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \_\_CODE\_0\_\_. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a~nastaví bity v~diagnostickém registru:
+\textbf{Registr 0x50000: Jak jádro volá o pomoc}
 
-\begin{verbatim}
+
+Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \texttt{hwmon}. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
+
+„`text
 
 [11:32:04] hwmon hwmon1: Undervoltage detected! (0x00050000)
 
-\end{verbatim}
+„`
 
-Hodnota \_\_CODE\_0\_\_ má v~bitové masce Broadcomu přesný význam:
+Hodnota \texttt{0x50000} má v bitové masce Broadcomu přesný význam:
 
-\textbullet\ Bit 16 (\_\_CODE\_0\_\_): \emph{Under-voltage has occurred since last boot} (podpětí v~historii).\\
+\textbullet\ Bit 16 (\texttt{0x10000}): \emph{Under-voltage has occurred since last boot} (podpětí v historii).\textbackslash{}\\
 
-\textbullet\ Bit 18 (\_\_CODE\_0\_\_): \emph{Currently under-voltage} (podpětí právě trvá).\\
+\textbullet\ Bit 18 (\texttt{0x40000}): \emph{Currently under-voltage} (podpětí právě trvá).\textbackslash{}\\
 
-Při tomto poklesu se v~mikroprocesoru diskového řadiče aktivuje nouzová ochrana: hlasová cívka (\emph{voice coil motor}) ztratí dostatečný proud k~překonání aerodynamického vztlaku nad rotující plotnou. Aby se safírově vyleštěná hlavička neprořízla do magnetické vrstvy ve výšce několika nanometrů, aktivuje pružina bleskové zaparkování do rampy mimo disk. Jakmile se napětí nepatrně zvedne, řadič se pokusí plotnu znovu roztočit a~hlavy vysunout — a~celý cyklus se opakuje. To je onen pověstný \emph{death-click}, který ve skutečnosti nebyl smrtí mechaniky, ale zoufalým voláním po čistém proudu.
-
-
-\textbf{Tichý ústup a~čistý žurnál}
+Při tomto poklesu se v mikroprocesoru diskového řadiče aktivuje nouzová ochrana: hlasová cívka (\emph{voice coil motor}) ztratí dostatečný proud k překonání aerodynamického vztlaku nad rotující plotnou. Aby se safírově vyleštěná hlavička neprořízla do magnetické vrstvy ve výšce několika nanometrů, aktivuje pružina bleskové zaparkování do rampy mimo disk. Jakmile se napětí nepatrně zvedne, řadič se pokusí plotnu znovu roztočit a hlavy vysunout — a celý cyklus se opakuje. To je onen pověstný \emph{death-click}, který ve skutečnosti nebyl smrtí mechaniky, ale zoufalým voláním po čistém proudu.
 
 
-Nejhorší reakcí v~takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém \_\_CODE\_0\_\_ sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu \_\_CODE\_1\_\_, může dojít k~poškození struktur, které žádný automatický \_\_CODE\_2\_\_ nespraví bez ztráty souborů.
+\textbf{Tichý ústup a čistý žurnál}
 
-Záchranný protokol byl chladnokrevný a~okamžitý:
 
-\textbf{1.}\ Okamžité zastavení všech zápisových služeb (\_\_CODE\_0\_\_).\\
+Nejhorší reakcí v takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém \texttt{ext4} sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu \texttt{htree}, může dojít k poškození struktur, které žádný automatický \texttt{fsck} nespraví bez ztráty souborů.
 
-\textbf{2.}\ Vyprázdnění diskových vyrovnávacích pamětí příkazem \_\_CODE\_0\_\_.\\
+Záchranný protokol byl chladnokrevný a okamžitý:
 
-\textbf{3.}\ Koordinované vypnutí uzlu \_\_CODE\_0\_\_ (\_\_CODE\_1\_\_).\\
+\textbullet\ \textbf{1.} Okamžité zastavení všech zápisových služeb (\texttt{syncthing}, \texttt{samba}, \texttt{nfs-kernel-server}).\textbackslash{}\\
 
-Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z~pochybného měniče na laboratorní stabilizovaný zdroj s~tlustými vodiči o~průřezu 1,5 mm² a~uzel znovu nastartován.
+\textbullet\ \textbf{2.} Vyprázdnění diskových vyrovnávacích pamětí příkazem \texttt{sync}.\textbackslash{}\\
+
+\textbullet\ \textbf{3.} Koordinované vypnutí uzlu \texttt{boxC} (\texttt{shutdown -h now}).\textbackslash{}\\
+
+Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z pochybného měniče na laboratorní stabilizovaný zdroj s tlustými vodiči o průřezu 1,5 mm² a uzel znovu nastartován.
 
 Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
 
-\begin{verbatim}
+„`text
 
-vcgencmd get_throttled -> throttled=0x0
+vcgencmd get\_throttled -> throttled=0x0
 
-vcgencmd measure_volts core -> volt=0.9260V
+vcgencmd measure\_volts core -> volt=0.9260V
 
 dumpe2fs -h /dev/sdb1 | grep "Filesystem state" -> clean
 
-\end{verbatim}
+„`
 
-Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a~rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
+Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 
-Poučení pro celou naši flotilu je neúprosné: v~digitálním světě můžeme psát doktríny o~nezávislosti a~reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
+Poučení pro celou naši flotilu je neúprosné: v digitálním světě můžeme psát doktríny o nezávislosti a reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.
 
 \par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
 

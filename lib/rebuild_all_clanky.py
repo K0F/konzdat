@@ -15,7 +15,7 @@ import glob
 import subprocess
 import html as html_mod
 
-KONZDAT_ROOT = "/home/kof/src/konzdat"
+KONZDAT_ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 CLANKY_ROOT = os.path.join(KONZDAT_ROOT, "clanky")
 
 ARTICLE_META = {
@@ -280,22 +280,25 @@ def latex_body_to_markdown(tex_body):
     s = re.sub(r"\$([^$]+)\$", inline_math_repl, s)
 
     # Unescape LaTeX characters and spacing
-    s = s.replace(r"\textbackslash{}", "\\")
-    s = s.replace(r"\textasciitilde{}", "~")
-    s = s.replace(r"\textasciicircum{}", "^")
-    s = s.replace(r"\&", "&")
-    s = s.replace(r"\%", "%")
-    s = s.replace(r"\$", "$")
-    s = s.replace(r"\#", "#")
-    s = s.replace(r"\_", "_")
-    s = s.replace(r"\{", "{")
-    s = s.replace(r"\}", "}")
-    s = s.replace(r"\,", " ")
-    s = s.replace("~", " ")
+    s = re.sub(r"\\textbackslash(?:\{\})?", "\\\\", s)
+    s = re.sub(r"\\textasciitilde(?:\{\})?", "~", s)
+    s = re.sub(r"\\textasciicircum(?:\{\})?", "^", s)
+    s = re.sub(r"\\textbullet\s*\\?", "- ", s)
+    s = re.sub(r"\\&", "&", s)
+    s = re.sub(r"\\%", "%", s)
+    s = re.sub(r"\\\$", "$", s)
+    s = re.sub(r"\\#", "#", s)
+    s = re.sub(r"\\_", "_", s)
+    s = re.sub(r"\\\{", "{", s)
+    s = re.sub(r"\\\}", "}", s)
+    s = re.sub(r"\\,", " ", s)
+    s = re.sub(r"\\ ", " ", s)
+    s = re.sub(r"\\\s*$", "", s, flags=re.MULTILINE)
     s = s.replace("---", "—")
     s = s.replace("--", "–")
     s = s.replace(",,", "„")
     s = s.replace("''", "“")
+    s = s.replace("``", "„")
 
     # Remove remaining layout commands
     s = re.sub(r"\\par\b", "\n\n", s)
@@ -407,6 +410,16 @@ def latex_math_to_plain(expr):
 def inline_md_to_html(text):
     """Converts inline Markdown (**bold**, *italic*, `code`, links) and strips any stray LaTeX."""
     t = text.replace("&nbsp;", " ")
+    # Clean lingering LaTeX commands before escaping
+    t = re.sub(r"\\textasciitilde(?:\{\})?", "~", t)
+    t = re.sub(r"\\textbullet\s*\\?", "• ", t)
+    t = re.sub(r"\\textbf\{([^}]+)\}", r"**\1**", t)
+    t = re.sub(r"\\emph\{([^}]+)\}", r"*\1*", t)
+    t = re.sub(r"\\textit\{([^}]+)\}", r"*\1*", t)
+    t = re.sub(r"\\texttt\{([^}]+)\}", r"`\1`", t)
+    t = re.sub(r"\\textbackslash(?:\{\})?", "\\\\", t)
+    t = re.sub(r"\\\s+", " ", t)
+    t = re.sub(r"\\$", "", t)
     t = html_mod.escape(t, quote=False)
 
     # Code spans `...` (if it's a URL, wrap in clickable <a>)
@@ -626,18 +639,18 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
     <title>{num}. {title} — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {{
-            size: A4;
-            margin: 12mm;
+            size: landscape;
+            margin: 8mm;
         }}
         body {{
             background-color: #e3e3e3;
             color: #222;
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10.5pt;
-            line-height: 1.42;
-            max-width: 980px;
-            margin: 18px auto;
-            padding: 24px 28px;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 1400px;
+            margin: 14px auto;
+            padding: 20px 24px;
             border: 2px solid #333;
             box-shadow: 5px 5px 0px #333;
             text-align: justify;
@@ -693,13 +706,21 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             color: #333;
         }}
         .columns {{
-            column-count: 2;
-            column-gap: 28px;
-            column-rule: 1.5px solid #444;
+            column-count: 3;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }}
+        @media (max-width: 1050px) {{
+            .columns {{
+                column-count: 2;
+            }}
         }}
         @media (max-width: 720px) {{
             .columns {{
                 column-count: 1;
+                column-rule: none;
+            }}
+        }}
                 column-rule: none;
             }}
         }}
@@ -883,14 +904,17 @@ def process_all_articles():
         with open(tex_path, "r", encoding="utf-8") as f:
             tex_full = f.read()
 
-        # Update \setlength{\columnseprule} in clanek.tex to 0.8pt for crisp vertical dividing line
+        # Update geometry and column layout to landscape and 3 columns
+        tex_full = re.sub(r"\\usepackage\[[^\]]*geometry\]\{geometry\}|\\usepackage\{geometry\}", r"\\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{geometry}", tex_full)
+        tex_full = re.sub(r"\\documentclass\[[^\]]*\]\{(extarticle|article)\}", r"\\documentclass[a4paper,landscape,8pt]{\1}", tex_full)
+        tex_full = re.sub(r"\\setlength\{\\columnsep\}\{[^}]*\}", r"\\setlength{\\columnsep}{16pt}", tex_full)
         tex_full = re.sub(r"\\setlength\{\\columnseprule\}\{[^}]*\}", r"\\setlength{\\columnseprule}{0.8pt}", tex_full)
 
-        # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
+        # Ensure illustration block inside \begin{multicols}{3} uses ../../assets/... and updated caption
         ill_rel = f"../../{meta['ill']}"
         cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
         ill_latex_block = (
-            "\\begin{multicols}{2}\n"
+            "\\begin{multicols}{3}\n"
             "\\begin{center}\n"
             f"\\includegraphics[width=0.94\\linewidth]{{{ill_rel}}}\\\\[2pt]\n"
             f"{{\\scriptsize\\foliofont {cap_escaped}}}\n"
@@ -900,20 +924,20 @@ def process_all_articles():
         # Replace existing multicols opening + optional center image block
         if "\\includegraphics" in tex_full:
             tex_full = re.sub(
-                r"\\begin\{multicols\}\{2\}\s*\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\\end\{center\}\s*(?:\\vspace\{[^}]*\})?",
+                r"\\begin\{multicols\}\{[23]\}\s*\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\\end\{center\}\s*(?:\\vspace\{[^}]*\})?",
                 lambda _: ill_latex_block,
                 tex_full,
                 count=1,
                 flags=re.DOTALL
             )
         else:
-            tex_full = tex_full.replace("\\begin{multicols}{2}", ill_latex_block, 1)
+            tex_full = re.sub(r"\\begin\{multicols\}\{[23]\}", ill_latex_block, tex_full, count=1)
 
         with open(tex_path, "w", encoding="utf-8") as f:
             f.write(tex_full)
 
         # Extract inner body inside multicols
-        m_mc = re.search(r"\\begin\{multicols\}\{2\}(.*?)\\end\{multicols\}", tex_full, re.DOTALL)
+        m_mc = re.search(r"\\begin\{multicols\}\{[23]\}(.*?)\\end\{multicols\}", tex_full, re.DOTALL)
         tex_inner = m_mc.group(1).strip() if m_mc else ""
 
         # Convert LaTeX inner body to clean Markdown
@@ -1031,9 +1055,11 @@ fetch('/konzdat/approve.php?slug={slug}')
         with open(os.path.join(art_dir, "clanek.txt"), "w", encoding="utf-8") as f:
             f.write(txt_full)
 
-        # Compile clanek.pdf via xelatex
-        cmd = ["xelatex", "-interaction=nonstopmode", f"-output-directory={art_dir}", tex_path]
-        subprocess.run(cmd, cwd=art_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        # Compile clanek.pdf via xelatex (if available)
+        import shutil
+        if shutil.which("xelatex"):
+            cmd = ["xelatex", "-interaction=nonstopmode", f"-output-directory={art_dir}", tex_path]
+            subprocess.run(cmd, cwd=art_dir, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
         # If this is 00_perex, also populate /home/kof/src/konzdat/perex/ for dedicated /konzdat/perex/ URL
         if slug.startswith("00_"):

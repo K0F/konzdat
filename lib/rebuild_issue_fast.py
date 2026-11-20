@@ -13,14 +13,16 @@ if REPO_ROOT not in sys.path:
 os.environ["KONZDAT_NO_PULL_APPROVED"] = "1"
 
 from lib.generator import build_issue, parse_log_identity
-from lib.renderer import render_markdown, render_html, render_ascii
+from lib.renderer import render_markdown, render_html, render_ascii, render_latex
+from datetime import datetime
 
 def main():
-    issue_input = sys.argv[1] if len(sys.argv) > 1 else "W46"
+    now_week = f"W{datetime.now().isocalendar()[1]}"
+    issue_input = sys.argv[1] if len(sys.argv) > 1 else now_week
     log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
     issue = build_issue(log_code)
 
-    # Support both workstation layout (issues/Log_26_W46) and boxC web root layout (Log_26_W46)
+    # Support both workstation layout (issues/Log_26_W47) and boxC web root layout (Log_26_W47)
     targets = []
     web_dir = os.path.join(REPO_ROOT, log_code)
     issues_sub = os.path.join(REPO_ROOT, "issues", log_code)
@@ -35,10 +37,12 @@ def main():
         html_path = os.path.join(tdir, "issue.html")
         idx_path = os.path.join(tdir, "index.html")
         txt_path = os.path.join(tdir, "issue.txt")
+        tex_path = os.path.join(tdir, "issue.tex")
         render_markdown(issue, md_path)
         render_html(issue, html_path)
         shutil.copyfile(html_path, idx_path)
         render_ascii(issue, txt_path)
+        render_latex(issue, tex_path)
 
 if __name__ == "__main__":
     main()
