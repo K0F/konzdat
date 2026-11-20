@@ -261,7 +261,11 @@
 <p>Místo bezpečných 5 V&nbsp;tak na svorky elektroniky disku dorazilo pouhých <strong>4,52 V</strong>.</p>
 <h4>Registr 0x50000: Jak jádro volá o&nbsp;pomoc</h4>
 <p>Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem <code>hwmon</code>. Jakmile napájecí větev klesne pod kritickou mez <strong>4,63 V</strong>, firmware okamžitě zapíše výstrahu do žurnálu jádra a&nbsp;nastaví bity v&nbsp;diagnostickém registru:</p>
-<p>{„<code>text [11:32:04] hwmon hwmon1: Undervoltag e detected! (0x00050000) „</code> }</p>
+<p>{„`text</p>
+<p>[11:32:04] hwmon hwmon1: Undervoltag</p>
+<p>e detected! (0x00050000)</p>
+<p>„`</p>
+<p>}</p>
 <p>Hodnota <code>0x50000</code> má v&nbsp;bitové masce Broadcomu přesný význam:</p>
 <ul>
 <li>Bit 16 (<code>0x10000</code>): <em>Under-voltage has occurred since last boot</em> (podpětí v&nbsp;historii).</li>
@@ -272,15 +276,21 @@
 <p>Nejhorší reakcí v&nbsp;takové chvíli je nechat systém běžet dál nebo jej zběsile trápit čtením dalších sektorů. Žurnálovací souborový systém <code>ext4</code> sice chrání metadata proti nekonzistenci, ale pokud řadič vypadne uprostřed zápisu metadatového bloku stromu <code>htree</code>, může dojít k&nbsp;poškození struktur, které žádný automatický <code>fsck</code> nespraví bez ztráty souborů.</p>
 <p>Záchranný protokol byl chladnokrevný a&nbsp;okamžitý:</p>
 <ul>
-<li><strong>1.</strong> Okamžité zastavení všech zápisových služeb (<code>syncthing</code>, <code>samba</code>, <code>nfs-\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}server</code>).</li>
+<li><strong>1.</strong> Okamžité zastavení všech zápisových služeb (<code>syncthing</code>, <code>samba</code>, <code>nfs-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server</code>).</li>
 <li><strong>2.</strong> Vyprázdnění diskových vyrovnávacích pamětí příkazem <code>sync</code>.</li>
-<li><strong>3.</strong> Koordinované vypnutí uzlu <code>boxC</code> (<code>shutdown -\allowbreak{}\allowbreak{}\allowbreak{}h now</code>).</li>
+<li><strong>3.</strong> Koordinované vypnutí uzlu <code>boxC</code> (<code>shutdown -\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}h now</code>).</li>
 </ul>
 <p>Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z&nbsp;pochybného měniče na laboratorní stabilizovaný zdroj s&nbsp;tlustými vodiči o&nbsp;průřezu 1,5 mm² a&nbsp;uzel znovu nastartován.</p>
 <p>Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:</p>
-<p>{„`text vcgencmd get_throttled -&gt; throttled= 0x0</p>
-<p>vcgencmd measure_volts core -&gt; volt= 0.9260V</p>
-<p>dumpe2fs -h /dev/sdb1 | grep "Filesy stem state" -&gt; clean „` }</p>
+<p>{„`text</p>
+<p>vcgencmd get_throttled -&gt; throttled=</p>
+<p>0x0</p>
+<p>vcgencmd measure_volts core -&gt; volt=</p>
+<p>0.9260V</p>
+<p>dumpe2fs -h /dev/sdb1 | grep "Filesy</p>
+<p>stem state" -&gt; clean</p>
+<p>„`</p>
+<p>}</p>
 <p>Všech <strong>916 gigabajtů</strong> archivních dat, fotografií, nahrávek a&nbsp;rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela.</p>
 <p>Poučení pro celou naši flotilu je neúprosné: v&nbsp;digitálním světě můžeme psát doktríny o&nbsp;nezávislosti a&nbsp;reverzibilitě procesů, ale na samém dně všeho rozhoduje to, zda měděný drát udrží svých pět voltů, když se roztočí motor.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>

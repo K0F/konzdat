@@ -96,12 +96,15 @@ Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých \textb
 
 Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem \texttt{hwmon}. Jakmile napájecí větev klesne pod kritickou mez \textbf{4,63 V}, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
 
-{\scriptsize\begin{verbatim}
+{„`text
 
 [11:32:04] hwmon hwmon1: Undervoltag
+
   e detected! (0x00050000)
 
-\end{verbatim}}
+„`
+
+}
 
 Hodnota \texttt{0x50000} má v bitové masce Broadcomu přesný význam:
 
@@ -119,28 +122,33 @@ Nejhorší reakcí v takové chvíli je nechat systém běžet dál nebo jej zb�
 
 Záchranný protokol byl chladnokrevný a okamžitý:
 
-\textbullet\ \textbf{1.} Okamžité zastavení všech zápisových služeb (\texttt{syncthing}, \texttt{samba}, \texttt{nfs-\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}server}).\\
+\textbullet\ \textbf{1.} Okamžité zastavení všech zápisových služeb (\texttt{syncthing}, \texttt{samba}, \texttt{nfs-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server}).\\
 
 \textbullet\ \textbf{2.} Vyprázdnění diskových vyrovnávacích pamětí příkazem \texttt{sync}.\\
 
-\textbullet\ \textbf{3.} Koordinované vypnutí uzlu \texttt{boxC} (\texttt{shutdown -\allowbreak{}\allowbreak{}\allowbreak{}h now}).\\
+\textbullet\ \textbf{3.} Koordinované vypnutí uzlu \texttt{boxC} (\texttt{shutdown -\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}h now}).\\
 
 Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z pochybného měniče na laboratorní stabilizovaný zdroj s tlustými vodiči o průřezu 1,5 mm² a uzel znovu nastartován.
 
 Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
 
-{\scriptsize\begin{verbatim}
+{„`text
 
-vcgencmd get_throttled -> throttled=
+vcgencmd get\_throttled -> throttled=
+
   0x0
 
-vcgencmd measure_volts core -> volt=
+vcgencmd measure\_volts core -> volt=
+
   0.9260V
 
 dumpe2fs -h /dev/sdb1 | grep "Filesy
+
   stem state" -> clean
 
-\end{verbatim}}
+„`
+
+}
 
 Všech \textbf{916 gigabajtů} archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 
 

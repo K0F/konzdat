@@ -31,9 +31,13 @@ Místo bezpečných 5 V tak na svorky elektroniky disku dorazilo pouhých 4,52 V
 Jádro Linuxu na platformě Raspberry Pi má pro tyto stavy vestavěný hardwarový komparátor na čipu PMIC, propojený se subsystémem hwmon. Jakmile napájecí větev klesne pod kritickou mez 4,63 V, firmware okamžitě zapíše výstrahu do žurnálu jádra a nastaví bity v diagnostickém registru:
 
 {„text
+
 [11:32:04] hwmon hwmon1: Undervoltag
+
   e detected! (0x00050000)
+
 „
+
 }
 
 Hodnota 0x50000 má v bitové masce Broadcomu přesný význam:
@@ -49,23 +53,29 @@ Nejhorší reakcí v takové chvíli je nechat systém běžet dál nebo jej zb�
 
 Záchranný protokol byl chladnokrevný a okamžitý:
 
--  1. Okamžité zastavení všech zápisových služeb (syncthing, samba, nfs-\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}server).\
+-  1. Okamžité zastavení všech zápisových služeb (syncthing, samba, nfs-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}kernel-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server).\
 -  2. Vyprázdnění diskových vyrovnávacích pamětí příkazem sync.\
--  3. Koordinované vypnutí uzlu boxC (shutdown -\allowbreak{}\allowbreak{}\allowbreak{}h now).\
+-  3. Koordinované vypnutí uzlu boxC (shutdown -\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}h now).\
 Teprve po úplném zhasnutí LED diod byl disk odpojen, napájení převedeno z pochybného měniče na laboratorní stabilizovaný zdroj s tlustými vodiči o průřezu 1,5 mm² a uzel znovu nastartován.
 
 Výsledek diagnostiky po probuzení byl nejkrásnější zprávou týdne:
 
 {„text
+
 vcgencmd get_throttled -> throttled=
+
   0x0
 
 vcgencmd measure_volts core -> volt=
+
   0.9260V
 
 dumpe2fs -h /dev/sdb1 | grep "Filesy
+
   stem state" -> clean
+
 „
+
 }
 
 Všech 916 gigabajtů archivních dat, fotografií, nahrávek a rodinných letopisů zůstalo netknuto. Žádný sektor nebyl přepsán chybným bitem, žádná hlavička se neodřela. 

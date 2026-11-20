@@ -92,17 +92,17 @@ Díky technice \textbf{LoRA (Low-Rank Adaptation)} nemusíme v paměti GPU poč�
 
 \[ W = W_0 + \Delta W = W_0 + \frac{\alpha}{r} \cdot (B \cdot A), \quad B \in \mathbb{R}^{d \times r},  A \in \mathbb{R}^{r \times k},  r \ll d. \]
 
-Při hodnosti r = 8 se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako \texttt{Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}1.\allowbreak{}\allowbreak{}\allowbreak{}5B} pouhé \textbf{3,8 gigabajtu VRAM}. Naše karta se šesti gigabajty by měla teoreticky zářit.
+Při hodnosti r = 8 se počet trénovaných parametrů smrskne z 1 500 000 000 na pouhých 12 milionů. Místo 24 GB grafické paměti stačí pro model jako \texttt{Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}1.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5B} pouhé \textbf{3,8 gigabajtu VRAM}. Naše karta se šesti gigabajty by měla teoreticky zářit.
 
 
 \textbf{Přízrak zvaný gfx1010}
 
 
-Instalaci jsme na uzlu \texttt{bazina} provedli nejčistším možným způsobem: pomocí bleskového nástroje \texttt{uv} jsme vytvořili izolované prostředí v Pythonu 3.12 (\texttt{.\allowbreak{}\allowbreak{}\allowbreak{}venv}), stáhli PyTorch sestavený pro rozhraní \textbf{AMD ROCm 6.2} a doinstalovali \texttt{trl}, \texttt{peft} a \texttt{bitsandbytes}.
+Instalaci jsme na uzlu \texttt{bazina} provedli nejčistším možným způsobem: pomocí bleskového nástroje \texttt{uv} jsme vytvořili izolované prostředí v Pythonu 3.12 (\texttt{.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}venv}), stáhli PyTorch sestavený pro rozhraní \textbf{AMD ROCm 6.2} a doinstalovali \texttt{trl}, \texttt{peft} a \texttt{bitsandbytes}.
 
 A pak přišel okamžik pravdy. Spustili jsme testovací alokaci na GPU:
 
-{\scriptsize\begin{verbatim}
+{„`text
 
 import torch
 
@@ -110,20 +110,25 @@ x = torch.ones(10, 10, device="cuda")
 
 print(x + 1.0)
 
-\end{verbatim}}
+„`
+
+}
 
 Na terminálu se objevila strohá, ledová zpráva:
 
-{\scriptsize\begin{verbatim}
+{„`text
 
 RuntimeError: HIP error: invalid dev
+
   ice function
 
-\end{verbatim}}
+„`
 
-Co se stalo? Karta \textbf{AMD Radeon RX 5600 XT} je postavena na čipu \textbf{Navi 10} s architekturou \textbf{RDNA 1}, kterou nízkoúrovňový překladač LLVM označuje kódem \texttt{gfx1010}. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny \texttt{librocblas.\allowbreak{}\allowbreak{}\allowbreak{}so} a \texttt{libhipblas.\allowbreak{}\allowbreak{}\allowbreak{}so} obsahují strojový kód výhradně pro architektury \texttt{gfx900} (Vega), \texttt{gfx1030} (RDNA 2 / RX 6000) a \texttt{gfx1100} (RDNA 3 / RX 7000).
+}
 
-Můžete sice ovladači namluvit pomocí proměnné \texttt{HSA\_\allowbreak{}\allowbreak{}\allowbreak{}OVERRIDE\_\allowbreak{}\allowbreak{}\allowbreak{}GFX\_\allowbreak{}\allowbreak{}\allowbreak{}VERSION=\allowbreak{}\allowbreak{}\allowbreak{}10.\allowbreak{}\allowbreak{}\allowbreak{}3.\allowbreak{}\allowbreak{}\allowbreak{}0}, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
+Co se stalo? Karta \textbf{AMD Radeon RX 5600 XT} je postavena na čipu \textbf{Navi 10} s architekturou \textbf{RDNA 1}, kterou nízkoúrovňový překladač LLVM označuje kódem \texttt{gfx1010}. Společnost AMD však ve své oficiální binární distribuci ROCm podporu pro RDNA 1 v tichosti zařízla: předkompilované knihovny \texttt{librocblas.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}so} a \texttt{libhipblas.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}so} obsahují strojový kód výhradně pro architektury \texttt{gfx900} (Vega), \texttt{gfx1030} (RDNA 2 / RX 6000) a \texttt{gfx1100} (RDNA 3 / RX 7000).
+
+Můžete sice ovladači namluvit pomocí proměnné \texttt{HSA\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}OVERRIDE\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}GFX\_\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}VERSION=\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}10.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}3.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}0}, aby kartu přijal jako novější RDNA 2. Jakmile však PyTorch odešle do grafického jádra první shader zkompilovaný s instrukcemi, které Navi 10 fyzicky nemá v křemíku, řadič instrukci nerozpozná a vyhodí chybu neplatné funkce.
 
 
 \textbf{Dvě cesty pro flotilu}
@@ -131,9 +136,9 @@ Můžete sice ovladači namluvit pomocí proměnné \texttt{HSA\_\allowbreak{}\a
 
 Toto zjištění není prohrou, ale přesným vymezením technických možností:
 
-Za prvé, \textbf{lokální trénování na CPU:} Knihovna TRL na uzlu \texttt{bazina} běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. \texttt{Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}0.\allowbreak{}\allowbreak{}\allowbreak{}5B} nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
+Za prvé, \textbf{lokální trénování na CPU:} Knihovna TRL na uzlu \texttt{bazina} běží naprosto bezchybně na vícejádrovém procesoru Intel. Pro menší modely s rankem LoRA r = 8 (např. \texttt{Qwen2.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}0.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}5B} nebo specializované klasifikátory) je rychlost CPU překvapivě snesitelná a paměť RAM nás s 16 GB nijak neomezuje.
 
-Za druhé, \textbf{rozdělení rolí:} Grafická karta na \texttt{bazina} mezitím exceluje v jiné disciplíně — v \textbf{inferenci přes Vulkan}. Nástroj \texttt{llama.\allowbreak{}\allowbreak{}\allowbreak{}cpp} a náš běžící server \texttt{llama-\allowbreak{}\allowbreak{}\allowbreak{}server} na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
+Za druhé, \textbf{rozdělení rolí:} Grafická karta na \texttt{bazina} mezitím exceluje v jiné disciplíně — v \textbf{inferenci přes Vulkan}. Nástroj \texttt{llama.\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}cpp} a náš běžící server \texttt{llama-\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}\allowbreak{}server} na portu 8080 totiž nespoléhají na proprietární binárky ROCm, ale překládají výpočetní jádra přímo přes standardizované shadery Vulkan a OpenCL, které na Navi 10 fungují bez zaváhání a s plným využitím všech 6 GB VRAM.
 
 Vlastní síť tak můžeme natrénovat pomocí TRL buď na CPU, nebo v dočasném bezplatném cloudovém prostředí s kartou Nvidia T4, vyexportovat hotový LoRA adaptér, převést jej skriptem do úsporného formátu \texttt{GGUF} a nasadit zpět na \texttt{bazina}. 
 
