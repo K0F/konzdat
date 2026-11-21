@@ -1407,7 +1407,16 @@ function toggleArticleApproval(slug, btn, reloadIssue) {
         html.append(f"<h2>XIX. {rc.get('title', 'KONTAKT NA REDAKCI')}</h2>")
         html.append(f"<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>{rc.get('motto', '')}</div>")
         for ch in rc.get('channels', []):
-            html.append(f"<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[{ch['medium']}]</strong><br><code>{ch['coordinate']}</code><br><em>{ch['protocol']}</em></div>")
+            coord = ch['coordinate']
+            if '@' in coord:
+                coord_href = coord.replace('pešek.com', 'xn--peek-h6a.com')
+                coord_html = f"<a href='mailto:{coord_href}' style='color:#000; font-weight:bold; text-decoration:underline;'><code>{coord}</code></a>"
+            elif coord.startswith('http'):
+                coord_href = coord.replace('pešek.com', 'xn--peek-h6a.com')
+                coord_html = f"<a href='{coord_href}' target='_blank' style='color:#000; font-weight:bold; text-decoration:underline;'><code>{coord}</code></a>"
+            else:
+                coord_html = f"<code>{coord}</code>"
+            html.append(f"<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[{ch['medium']}]</strong><br>{coord_html}<br><em>{ch['protocol']}</em></div>")
         html.append(f"<div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #555555; padding-top:4px; margin-top:4px;'>{rc.get('submission_rules', '')}</div>")
         html.append("</div>")
 

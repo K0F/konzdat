@@ -1528,7 +1528,7 @@ def build_issue(issue_code=None):
                 },
                 {
                     "medium": "ELEKTRONICKÁ POŠTA",
-                    "coordinate": "krystof.pesek@gmail.com",
+                    "coordinate": "kof@pešek.com",
                     "protocol": "Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky."
                 }
             ],

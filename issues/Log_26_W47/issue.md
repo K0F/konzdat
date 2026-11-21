@@ -834,6 +834,23 @@ Výsledkem je most mezi světy. Externí agent na druhé straně planety se mů�
 
 ---
 
+## XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY // DEPEŠE NA HRANĚ UZÁVĚRKY
+**Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chodce těsně před páteční 16:00**
+
+> *HLAVU VZHŮRU, NIKÝM SE NESOUDIT, MILOVAT SAMOTNÝ ŽIVOT A JÍT DÁL.*
+
+*UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.*
+
+### [17:36 CET // DEPEŠE ZE SCHRÁNKY] O dobrém poměru reality a snění.
+*Odesilatel / Místo: Lili s Kofem*
+
+Všeho moc škodí a proto, když tě něco frustruje, dej si toho malý přídavek a když to už nesneseš objevíš svoji hranici za kterou už nepůjdeš.
+
+### [17:36 CET // DEPEŠE ZE SCHRÁNKY] None
+*Odesilatel / Místo: Spagetti Monster // AE*
+
+MWN.: 9999.
+
 ## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV
 *Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*
 
@@ -860,7 +877,7 @@ Výsledkem je most mezi světy. Externí agent na druhé straně planety se mů�
 - **Protokol:** Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.
 
 ### ELEKTRONICKÁ POŠTA
-- **Souřadnice:** `krystof.pesek@gmail.com`
+- **Souřadnice:** `kof@pešek.com`
 - **Protokol:** Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.
 
 *Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.*
