@@ -876,7 +876,7 @@ MWN.: 9999.
 - **Souřadnice:** `Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce`
 - **Protokol:** Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.
 
-### ELEKTRONICKÁ POŠTA
+### E-MAIL
 - **Souřadnice:** `kof@pešek.com`
 - **Protokol:** Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.
 

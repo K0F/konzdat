@@ -1527,7 +1527,7 @@ def build_issue(issue_code=None):
                     "protocol": "Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme."
                 },
                 {
-                    "medium": "ELEKTRONICKÁ POŠTA",
+                    "medium": "E-MAIL",
                     "coordinate": "kof@pešek.com",
                     "protocol": "Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky."
                 }
