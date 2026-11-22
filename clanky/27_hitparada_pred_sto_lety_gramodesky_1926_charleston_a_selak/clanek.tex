@@ -1,0 +1,232 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
+\sloppy
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XXVII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXVII}}\par\vspace{1pt}
+{\Large \headfont \textbf{HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | AKUSTICKÁ ARCHEOLOGIE, 78 RPM ŠELAK, GRAMOFONOVÝ PRŮMYSL 1926 \& KULTURNÍ DĚJINY | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../../assets/art27_hitparada_gramodesky_1926.png}\\[3pt]
+{\scriptsize\foliofont Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric.}
+\end{center}\vspace{4pt}
+
+
+Prasknutí křehkého černého kotouče na dubových parketách poslechové kabiny číslo čtyři v~obchodě Gramophone Company na londýnské Oxford Street přehlušilo ostré zasyčení unikající páry z~projíždějícího autobusu.
+
+„Tři šilinky a~šest pencí v~prachu, mladý pane,“ prohodil prodavač za pultem z~leštěného mahagonu, aniž by hnul brvou, a~smetáčkem z~jezevčích štětin rutinně smetl střepy ze směsi indického šelaku a~velšské břidlice do plechového kbelíku pod pultem.
+
+Za zamlženou výlohou sychravý listopadový déšť roku 1926 bičuje plátěné střechy drožek i~kabrioletů Morris Cowley. Uvnitř salonu se však tísní desítky lidí v~promočených vlněných kabátech, ze kterých stoupá pára, a~vzduch voní vlhkým suknem, kolínskou vodou a~jemným štiplavým prachem čerstvě vybalených desek. Všichni chtějí slyšet totéž: novinku lisovanou novým americkým patentem Western Electric. Nahrávku, která se už nepořizuje řevem do plechového trychtýře, ale neviditelným zázrakem s~tlustým kabelem – elektrickým kondenzátorovým mikrofonem.
+
+Právě teď, v~listopadu 1926, zažívá Evropa největší akustický převrat svých dějin. Hudba přestala být vázána na fyzickou přítomnost orchestru v~sále a~stala se spotřebním zbožím, které si může každý odnést domů v~papírové obálce za cenu několika bochníků chleba.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{I. Konec řevu do plechové trouby: Jak Western Electric osvobodil basy}
+
+
+Ještě před dvanácti měsíci vypadalo gramofonové studio jako středověká mučírna zkřížená s~alchymistickou dílnou. Při mechanickém nahrávání museli muzikanti namačkat své nástroje kolem obřího zinkového trychtýře. Akustický tlak vzduchu musel přímo rozkmitat slídovou membránu, na kterou byla připevněna safírová rycí jehla krájející teplý včelí vosk.
+
+Houslisté museli hrát na speciální \emph{Strohovy housle} – bizarní nástroje bez dřevěného těla, kde kobylka přenášela chvění do hliníkové membrány s~připájeným plechovým zvonem mířícím přímo do roury. Basa a~velký buben byly v~nahrávacím studiu přísně zakázány; hluboké frekvence pod 200 Hz rozkmitaly rycí jehlu tak divoce, že prořízla stěnu mezi sousedními drážkami a~deska byla neprodejná. Tuba nahrazovala kontrabas a~muzikanti se museli po každém taktu přeskupovat: sólista skákal k~trychtýři, dechaři uskakovali dozadu, a~pokud zpěvák neřval z~plných plic jako lodní kapitán v~bouři, gramofon jeho hlas vůbec nezaznamenal.
+
+Všechno se změnilo letos na jaře, kdy britská \emph{His Master’s Voice (Gramophone Co.)} a \emph{Columbia Graphophone Company} zakoupily licenční práva na nahrávací aparaturu od Bellových laboratoří a~firmy Western Electric\textsuperscript{[1]}.
+
+Místo plechového kornoutu visí nyní uprostřed studia nenápadný váleček s~platinovanou membránou a~dvojicí triodových elektronek. Signál z~mikrofonu putuje kabelem do elektronkového zesilovače a~odtud do elektromagnetické rycí hlavy. Výsledek způsobil v~gramofonových obchodech šok:
+
+\textbf{1.}\ \textbf{Frekvenční rozsah se rozšířil z~původních 250–2 500 Hz na 50–5 000 Hz.} Poprvé v~historii lidstva je z~gramofonové plotny slyšet hluboký tlukot velkého bubnu, přirozené tělo kontrabasu a~kovový třpyt činelů.\\
+
+\textbf{2.}\ *\emph{Objevil se fenomén intimního zpěvu (}crooning\emph{):}* Zpěvák už nemusí řvát. Může stát deset centimetrů od mikrofonu a~polohlasem šeptat do ucha posluchače. Zrodila se moderní intimita populární hudby.\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{II. Top 8 evropské hitparády: Co se v~listopadu 1926 točí na plotnách}
+
+
+Prošli jsme prodejní výkazy gramofonových salonů v~Londýně (Oxford Street), Paříži (Boulevard des Italiens), Berlíně (Kurfürstendamm) a~v Praze (prodejna Gramophone Co. v~pasáži U~Nováků a~sklad na Poříčí). Zde je osm nejprodávanějších šelakových desek, které tento týden beznadějně mizí z~polic:
+
+\#\#\#\# 1. Jack Hylton and His Orchestra – \emph{Valencia (A~Song of Spain)}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice (HMV B-5085, matrice Bb 8352)\\
+
+\textbullet\ \textbf{Žánr:} Paso-doble foxtrot | \textbf{Skladatel:} José Padilla\\
+
+\textbullet\ \textbf{Status:} Nekorunovaný král evropských tančíren. Španělská melodie, kterou Jack Hylton upravil s~dravou británskou rytmikou a~plnými žesti. V~Londýně se prodalo přes 200 000 výlisků během čtyř měsíců. Melodii si pískají kameloti na Picadilly, hraje se v~kabaretech na Montmartru a~v pražské kavárně Lloyd na Národní třídě ji orchestr musí opakovat třikrát za večer.\\
+
+\#\#\#\# 2. Whispering Jack Smith – \emph{Bye Bye Blackbird}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice (HMV B-5110)\\
+
+\textbullet\ \textbf{Žánr:} Tichý foxtrot | \textbf{Skladatelé:} Ray Henderson / Mort Dixon\\
+
+\textbullet\ \textbf{Status:} Symbol nové elektrické éry. Jack Smith přišel za první světové války o~část hlasivek po zásahu plynem a~nemůže hlasitě zpívat. Před rokem by byl pro gramofonový průmysl nepoužitelný. S~novým kondenzátorovým mikrofonem se jeho tlumený, lehce chraplavý šepot stal senzací. Dámy omdlévají a~konzervativní tisk píše o~„zženštilém šeptání, které rozvrací britský charakter“.\\
+
+\#\#\#\# 3. Fred Astaire \& Adele Astaire (klavír: George Gershwin) – \emph{Fascinating Rhythm}
+
+\textbullet\ \textbf{Vydavatel:} English Columbia (Columbia 3970, nahráno v~Londýně)\\
+
+\textbullet\ \textbf{Žánr:} Broadwayský synkopický step\\
+
+\textbullet\ \textbf{Status:} Absolutní sběratelský klenot. Fred a~Adele Astairovi válcují londýnské divadlo Shaftesbury v~revui \emph{Stop Flirting}. V~červnu vstoupili do studií Columbia v~Petty France v~Londýně a~u klavíru neseděl nikdo menší než sedmadvacetiletý George Gershwin. Na nahrávce je kromě klavíru zřetelně slyšet i~perkusivní klepání Fredových podrážek o~dřevěnou podlahu studia – detail, který před elektrickým záznamem nebylo možné zachytit.\\
+
+\#\#\#\# 4. The Savoy Orpheans – \emph{The Black Bottom}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice (HMV B-5140)\\
+
+\textbullet\ \textbf{Žánr:} Excentrický tanec | \textbf{Skladatel:} Ray Henderson\\
+
+\textbullet\ \textbf{Status:} Horká novinka z~broadwayské revue George White’s Scandals, která právě dorazila parníkem do Southamptonu a~vyhlašuje válku dosud kralujícímu Charlestonu. Rychlejší tempo, synkopické poskoky a~tleskání o~stehna. V~londýnském hotelu Savoy tančí páry mezi stoly tak divoce, že personál musel odklidit křišťálové servisy.\\
+
+\#\#\#\# 5. Mistinguett \& Maurice Chevalier – \emph{Ça c'est Paris!}
+
+\textbullet\ \textbf{Vydavatel:} Odéon / Pathé (matrice Ki 1042)\\
+
+\textbullet\ \textbf{Žánr:} Pařížský revuální šanson | \textbf{Skladatel:} José Padilla\\
+
+\textbullet\ \textbf{Status:} Hvězda Moulin Rouge Mistinguett s~péřovým boa o~rozpětí tří metrů zpívá hymnu pařížského nočního života. Rytmus, v~němž se mísí flašinet z~Montmartru s~dravým americkým dixielandem. V~pařížských prodejnách se deska prodává přímo z~přepravních beden.\\
+
+\#\#\#\# 6. Paul Godwin Tanz-Orchester – \emph{Was machst du mit dem Knie, lieber Hans?}
+
+\textbullet\ \textbf{Vydavatel:} Polydor / Deutsche Grammophon (kat. č. 19482)\\
+
+\textbullet\ \textbf{Žánr:} Berlínský kabaretní foxtrot\\
+
+\textbullet\ \textbf{Status:} Divoká dekadence Výmarské republiky. Berlín tančí na sopce hyperinflační kocoviny. Kousavý humor, dravé saxofony a~text na hranici dobové cenzury. Deska se z~Německa valí přes pohraničí do Karlových Varů i~do Prahy.\\
+
+\#\#\#\# 7. Karel Hašler – \emph{Po starých zámeckých schodech}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice / The Gramophone Co. (česká řada AM 412)\\
+
+\textbullet\ \textbf{Žánr:} Pražský lidový popěvek | \textbf{Skladatel:} Karel Hašler\\
+
+\textbullet\ \textbf{Status:} Domácí triumf. Karel Hašler přišel do provizorního studia Gramophone Co. na pražském Poříčí a~za doprovodu salonního tria nahrál píseň, která se okamžitě stala symbolem Prahy. Zatímco mládež v~kavárně Lloyd šílí po Charlestonu, české rodiny kupují desku s~pejskem Nipperem pro domácí gramofony v~pokojích s~kachlovými kamny.\\
+
+\#\#\#\# 8. The Savoy Havana Band – \emph{Always}
+
+\textbullet\ \textbf{Vydavatel:} Columbia (Columbia 3925)\\
+
+\textbullet\ \textbf{Žánr:} Pomalý valčík | \textbf{Skladatel:} Irving Berlin\\
+
+\textbullet\ \textbf{Status:} Romantická balada, kterou Irving Berlin napsal jako svatební dar pro svou nevěstu Ellin Mackay. Melodický lék na hektické tempo moderní doby. Pomalý valčík s~hedvábnými smyčci hraje v~každé britské čajovně a~prodává se jako vánoční dárek pro zamilované.\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{III. Hmotná podstata šelaku: Indický hmyz, velšský kámen a~stroboskop 50 Hz}
+
+
+Zatímco posluchač v~salonu vnímá pouze chytlavou melodii, technické pozadí desky je triumfem raného koloniálního materiálového inženýrství:
+
+\textbullet\ \textbf{Z čeho je deska vyrobena?} Žádný plast! Základem je \textbf{šelak} – přírodní pryskyřice získávaná z~výměšků červce lakového (\emph{Kerria lacca}), který cizopasí na stromech v~indickém Ásámu a~Thajsku. Surový šelak se mele a~mísí s~jemnou \textbf{břidličnou moučkou} (těženou v~lomech severního Walesu), bavlněným prachem a~sazemi pro sytě černou barvu.\\
+
+\textbullet\ \textbf{Lisovací proces:} Směs se zahřeje na parním stole na 120 °C, vznikne měkká placka zvaná „sušenka“ (\emph{biscuit}), položí se mezi dvě niklové matrice a~hydraulický lis pod tlakem \textbf{100 tun} vylisuje za 45 sekund hotovou desku.\\
+
+\textbullet\ \textbf{Rychlost otáčení:} Žádných kulatých 78 otáček! V~Británii a~Evropě, kde se začíná šířit synchronní střídavá elektrická síť o~frekvenci \textbf{50 Hz}, jsou gramofonové motory kalibrovány stroboskopickým kotoučem se 77 zuby. Při osvětlení běžnou žárovkou napájenou 50Hz proudem se zuby opticky zastaví při přesné rychlosti \textbf{77,92 otáčky za minutu}\textsuperscript{[2]}.\\
+
+\textbullet\ \textbf{Smrtící ocelová jehla:} Gramofonová přenoska váží přes \textbf{100 gramů} (pro srovnání: moderní vinylová vložka váží 1,5 gramu). Masivní ocelová jehla o~poloměru hrotu 76 mikrometrů rve šelakovou rýhu ohromným tlakem. Po \textbf{třech přehráních} je hrot jehly obroušen do ostrého dláta a~začne nemilosrdně ničit zvukový záznam. Každý gramofonista proto musí mít na skříňce krabičku nových jehel: \emph{„Loud Tone“} pro tanec, \emph{„Soft Tone“} pro večerní poslech.\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{IV. Morální a~lékařská panika: „Syncopic Dementia“ v~denním tisku}
+
+
+Žádná technologická a~hudební revoluce se neobejde bez odporu mravokárců. Konzervativní deníky v~Londýně, Paříži i~v Praze plní v~listopadu 1926 zděšené komentáře:
+
+\textbullet\ Britský lékařský týdeník \emph{The Lancet} otiskl varování ortopedů: prudké vnitřní vytáčení kolen a~trhavé poskoky při tanci Charleston a~Black Bottom způsobují nevratné poškození menisků, které lékaři nazývají \textbf{„Charleston Knee“}.\\
+
+\textbullet\ Kazatel v~londýnské katedrále svatého Pavla označil gramofon za \emph{„pekelný troubící stroj, který vyhnal z~rodin společný zpěv žalmů a~nahradil jej hříšným afrokubánským rykem“}.\\
+
+\textbullet\ V~Mnichově vydalo policejní ředitelství nařízení pokutující každého, kdo po desáté hodině večerní nechá otevřené okno do ulice, pokud v~místnosti hraje gramofon.\\
+
+\textbullet\ Pražské \emph{Národní listy} si povzdechly: \emph{„Kde jsou časy našich polek a~sousedských! Dnešní mládež v~paláci Lucerna kroutí boky, jako by spolkla elektrický drát, a~za každou novou desku z~ciziny ochotně utratí pětadvacet korun, za něž by rodina měla oběd na celý týden.“}\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{V. Epilog: Praskot v~rýze a~šálek horké cikorky}
+
+
+Za oknem padá tma a~pražské lampy na Václavském náměstí se rozsvěcejí žlutým plynovým světlem. V~pokoji voní pečené kaštany, cikorková káva a~horké železo kamínek. 
+
+Zatáhnete za pozlacenou kličku gramofonu. Pružinový motor uvnitř dřevěné skříně se napne, mechanický regulátor otáček tiše zašumí. Položíte těžké raménko s~novou ocelovou jehlou do vnější náběhové drážky. Z~hlubin černé šelakové plotny se ozve dobře známý, konejšivý praskot – rytmické \emph{ššš-chrr-ššš-chrr} v~tempu sedmdesáti osmi otáček.
+
+A~pak se z~plechové trouby vyvalí plný, čistý zvuk trumpety Jacka Hyltona. \emph{Valencia!}
+
+Sto let před internetem, digitálními streamy a~algoritmy Silicon Valley dokázal tento křehký kousek indické pryskyřice a~velšského kamene spojit miliony lidí napříč rozbitým evropským kontinentem v~jediné společné radosti z~tance. Bez obrazovek, bez předplatného, jen silou natažené pružiny a~lidského důvtipu.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+\end{multicols}
+
+\end{document}

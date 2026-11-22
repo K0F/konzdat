@@ -212,6 +212,13 @@ ARTICLE_META = {
         "subtitle": "Přelomové svědectví z amerického Senátu: Co se stane, když se senátor z Vermontu podívá do očí šéfům Big Techu stavícím umělého Boha za sedm bilionů dolarů, proč 3 nejbohatší lidé v USA vlastní víc než 165 milionů spoluobčanů a jak se z občanského odporu stal formulář s automatickou odpovědí generovanou tou samou neurální sítí",
         "ill": "assets/art26_sanders_agi_oligarchy.png",
         "caption": "Obr. 26: Tripartitní mocenský diagram AGI: Senátní pult Bernieho Sanderse (návrh 32hodinového týdne S.3832) vs. Křemíkový monolit Silicon Valley ($10T Capex a bunkry miliardářů) vs. Rozevírající se nůžky bohatství a bezradný formulář Form 404 »Kontaktuj svého senátora«."
+    },
+    "27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak": {
+        "num": "XXVII",
+        "title": "HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU",
+        "subtitle": "Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů",
+        "ill": "assets/art27_hitparada_gramodesky_1926.png",
+        "caption": "Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric."
     }
 }
 

@@ -2,96 +2,99 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>THE OBSERVATOŘ KONZDAT // XXIV. VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXIV. VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
-            size: landscape;
+            size: portrait;
             margin: 8mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background: #ededed;
-            color: #333333;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
             max-width: 980px;
-            margin: 0 auto;
-            padding: 18px 24px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .top-nav {
+        .nav-bar {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 4px;
-            margin-bottom: 12px;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
-        header {
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
             text-align: center;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 13pt;
-            margin: 4px 0 2px 0;
-            letter-spacing: -0.3px;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            font-weight: bold;
-            margin: 4px auto;
-            max-width: 1100px;
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
         }
-        .meta-line {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            border-top: 1px solid #666;
-            padding-top: 4px;
-            margin-top: 6px;
-        }
-        .content-cols {
+        .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 0.8pt solid #333;
-            text-align: justify;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
         }
         @media (max-width: 1050px) {
-            .content-cols {
+            .columns {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .content-cols {
+            .columns {
                 column-count: 1;
                 column-rule: none;
             }
         }
-        p { margin: 0 0 6px 0; text-indent: 0; }
-        h2, h3 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            margin: 10px 0 4px 0;
-            border-bottom: 0.5px solid #999;
-            break-after: avoid;
-        }
         pre {
-            background: #f7f7f7;
-            border: 0.8pt solid #333;
-            padding: 4px 6px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -99,115 +102,192 @@
             overflow-x: hidden;
         }
         code {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            background: #e2e2e2;
-            padding: 1px 3px;
             word-break: break-word;
         }
-        .math-block {
-            background: #fdfdfd;
-            border: 0.8pt dashed #777;
-            padding: 6px 10px;
-            margin: 8px 0;
+        .illustration-box {
             text-align: center;
-            overflow-x: auto;
-        }
-        .math-block img {
-            max-width: 100%;
-            height: auto;
-            vertical-align: middle;
-        }
-        .cite-item {
-            margin-bottom: 4px;
-            font-size: 8pt;
-            line-height: 1.3;
-        }
-        .ill-box {
-            text-align: center;
-            margin-bottom: 10px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
-        .ill-box img {
-            width: 100%;
-            border: 0.8pt solid #333;
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
         }
-        .caption {
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            margin-top: 3px;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
         }
-        .sig {
-            text-align: right;
-            margin-top: 10px;
+        code {
             font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            border-top: 1.5px solid #333;
-            margin-top: 16px;
-            padding-top: 6px;
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            text-align: center;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
         }
     </style>
 </head>
 <body>
-    <div class="top-nav">
-        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
-        <span>ČLÁNEK XXIV // VYDÁNÍ W47</span>
-        <a href="/konzdat/clanky/24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
-    </div>
-    <header>
-        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXIV</div>
-        <h1>VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</h1>
-        <div class="subtitle">Kritický rozbor politické moci bankovního kapitálu, 260 miliard eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou</div>
-        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | EVROPSKÁ MOZAIKA, SÍLA BANK, HISTORICKÁ PAMĚŤ & KOFŮV PŘEDADVENTNÍ KÁNON | AUTOR: KOF &amp; TÉCHNÉ</div>
-    </header>
-
-    <div class="content-cols">
-        <div class="ill-box">
-            <img src="../../assets/art24_global_mosaic_matrix.png" alt="Ilustrace">
-            <div class="caption">Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro).</div>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
-        <p>Předadventní neděle v&nbsp;pražské kuchyni začíná tichým kovovým cvaknutím digitální váhy. Na misce leží uzený hovězí jazyk a&nbsp;vedle něj na dřevěném prkénku navršená oloupaná žlutá cibule. Poměr masa ku cibuli na váhu jedna ku jedné. Žádné kompromisy, žádné šizení základního tělesa. Jazyk se nejprve krátce spaří ve vroucí vodě, aby z&nbsp;něj šla čistě a&nbsp;bez odporu stáhnout hrubá bílá svrchní kůže. Pod ní se obnaží hutné, tmavě růžové vláknité maso. Žádné sádlo – sádlo škrtnout; cibule a&nbsp;maso se začnou potit a&nbsp;pouštět vlastní šťávu přímo na dně těžkého litinového hrnce.</p>
-<p>Zatímco se v&nbsp;litině rozbíhá několikahodinový alchymistický proces – pomalé tažení po dobu rovnající se zhruba 1/36 toho, co toto maso putovalo kolem půli světa v&nbsp;lodním mrazáku z&nbsp;Argentiny až do mrazicího boxu nejmenovaného Lidlu na Vinohradské třídě –, za okny leží na střechách těžká listopadová mlha. A&nbsp;v téže chvíli se napříč celým evropským kontinentem – od bruselských finančních depozitářů přes polské pohraničí až po sibiřské hřbitovy – odehrávají pohyby tak kolosální, že se lidský rozum zdráhá uvěřit, jak těsně jsou svázány s&nbsp;našimi všedními životy.</p>
-<h3>I. Síla bank versus bezzubá politická moc</h3>
-<p>Když se řekne moc ve státě, učebnice občanské výchovy hovoří o&nbsp;parlamentu, vládě a&nbsp;ústavním soudu. Skutečná, materiální architektura moci však v&nbsp;České republice leží jinde: v&nbsp;bilančních knihách čtyř největších bankovních domů (Česká spořitelna/Erste, ČSOB/KBC, Komerční banka/Société Générale a&nbsp;UniCredit). </p>
-<p>Tento bankovní oligopol představuje suveréna, který formální politickou reprezentaci drží v&nbsp;permanentním šachu. Zahraniční matky v&nbsp;Rakousku, Belgii a&nbsp;Francii vykazují na svých domácích přesycených trzích běžnou návratnost vlastního kapitálu (ROE) mezi 5 až 8 procenty. V&nbsp;české kotlině však jejich dcery stabilně dosahují rekordního zhodnocení mezi 16 až 22 procenty<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[1]</sup>. Čistý úrokový spread – rozdíl mezi tím, jak mizerně banky úročí běžné a&nbsp;spořicí vklady občanů, a&nbsp;tím, za kolik samy bezrizikově ukládají likviditu u&nbsp;ČNB či půjčují na předražených hypotékách – je v&nbsp;Česku dlouhodobě jedním z&nbsp;nejvyšších v&nbsp;celé Evropské unii.</p>
-<p>Když se český stát v&nbsp;době energetické krize a&nbsp;rekordních schodků pokusil zavést daň z&nbsp;neočekávaných zisků (<i>windfall tax</i>), bankovní sektor předvedl lekci z&nbsp;reálpolitiky. Finanční domy jednoduše přelily účetní zisky do vnitroskupinových nákladů, nákupů státních dluhopisů a&nbsp;optimalizačních operací. Výnos daně od bank skončil fiaskem a&nbsp;přinesl pouhý zlomek původně plánovaných desítek miliard. Politická moc kapitulovala. Nemohla jinak: státní pokladna je na bankách existenčně závislá, neboť jsou to právě tyto zahraniční banky, které skrze nákup vládních dluhopisů financují chronický deficit českého státního rozpočtu přesahující 250 miliard korun ročně. Banky nevládnou z&nbsp;tribuny, vládnou z&nbsp;pozice věřitele.</p>
-<h3>II. Dvě stě šedesát miliard v&nbsp;Bruselu a&nbsp;ruské petrodolary</h3>
-<p>Zatímco z&nbsp;české montovny odtéká kapitál na západ, v&nbsp;samém srdci Bruselu leží hora peněz, která definuje současné geopolitické dilema. V&nbsp;mezinárodním zúčtovacím centru <b>Euroclear</b> v&nbsp;Belgii je zmrazeno přibližně 190 miliard eur ze zhruba 260 až 300 miliard eur suverénních rezerv Ruské centrální banky, zablokovaných po invazi v&nbsp;únoru 2022<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[2]</sup>. Jde o&nbsp;koncentrovanou podobu petrodolarů – peněz, které Evropa po celá desetiletí posílala do Moskvy za ropu a&nbsp;zemní plyn, a&nbsp;které ruský režim ukládal do západních cenných papírů.</p>
-<p>Na půdě Evropského parlamentu dnes probíhá urputná právní a&nbsp;etická bitva. Jedna strana požaduje plné vyvlastnění a&nbsp;konfiskaci této jistiny ve prospěch fondu na obnovu zdevastované Ukrajiny na základě mezinárodního principu, že agresor musí nahradit způsobené škody. Druhá strana – v&nbsp;čele s&nbsp;Evropskou centrální bankou (ECB) a&nbsp;předními evropskými právníky – bije na poplach. Přímá konfiskace suverénních devizových rezerv cizího státu by totiž prolomila staletý princip suverénní imunity centrálních bank. Pokud by Evropa tyto peníze zkonfiskovala pouhým politickým rozhodnutím, státy Globálního Jihu (Čína, Indie, Saúdská Arábie, Brazílie) by mohly v&nbsp;panice začít stahovat své rezervy z&nbsp;eura, což by mohlo podkopat mezinárodní status evropské měny. Kompromisem se tak stalo zdanění mimořádných úrokových výnosů (<i>windfall profits</i>), které ročně generují 3 až 5 miliard eur.</p>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn" data-slug="24_velka_mozaika_prelomu_kapital_pamet_a_gulas" onclick="toggleApproval('24_velka_mozaika_prelomu_kapital_pamet_a_gulas')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXIV</p>
+        <h1>VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</h1>
+        <p class="subtitle">Kritický rozbor politické moci bankovního kapitálu, 260 miliard eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art24_global_mosaic_matrix.png" alt="VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA">
+            <figcaption>Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro).</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Předadventní neděle v&nbsp;pražské kuchyni začíná tichým kovovým cvaknutím digitální váhy. Na misce leží uzený hovězí jazyk a&nbsp;vedle něj na dřevěném prkénku navršená oloupaná žlutá cibule. Poměr masa ku cibuli na váhu jedna ku jedné. Žádné kompromisy, žádné šizení základního tělesa. Jazyk se nejprve krátce spaří ve vroucí vodě, aby z&nbsp;něj šla čistě a&nbsp;bez odporu stáhnout hrubá bílá svrchní kůže. Pod ní se obnaží hutné, tmavě růžové vláknité maso. Žádné sádlo – sádlo škrtnout; cibule a&nbsp;maso se začnou potit a&nbsp;pouštět vlastní šťávu přímo na dně těžkého litinového hrnce.</p>
+<p>Zatímco se v&nbsp;litině rozbíhá několikahodinový alchymistický proces – pomalé tažení po dobu rovnající se zhruba 1/36 toho, co toto maso putovalo kolem půli světa v&nbsp;lodním mrazáku z&nbsp;Argentiny až do mrazicího boxu nejmenovaného Lidlu na Vinohradské třídě –, za okny leží na střechách těžká listopadová mlha. A&nbsp;v&nbsp;téže chvíli se napříč celým evropským kontinentem – od bruselských finančních depozitářů přes polské pohraničí až po sibiřské hřbitovy – odehrávají pohyby tak kolosální, že se lidský rozum zdráhá uvěřit, jak těsně jsou svázány s&nbsp;našimi všedními životy.</p>
+<h4>I. Síla bank versus bezzubá politická moc</h4>
+<p>Když se řekne moc ve státě, učebnice občanské výchovy hovoří o&nbsp;parlamentu, vládě a&nbsp;ústavním soudu. Skutečná, materiální architektura moci však v&nbsp;České republice leží jinde: v&nbsp;bilančních knihách čtyř největších bankovních domů (Česká spořitelna/Erste, ČSOB/KBC, Komerční banka/Société Générale a&nbsp;UniCredit).</p>
+<p>Tento bankovní oligopol představuje suveréna, který formální politickou reprezentaci drží v&nbsp;permanentním šachu. Zahraniční matky v&nbsp;Rakousku, Belgii a&nbsp;Francii vykazují na svých domácích přesycených trzích běžnou návratnost vlastního kapitálu (ROE) mezi 5 až 8 procenty. V&nbsp;české kotlině však jejich dcery stabilně dosahují rekordního zhodnocení mezi 16 až 22 procenty<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Čistý úrokový spread – rozdíl mezi tím, jak mizerně banky úročí běžné a&nbsp;spořicí vklady občanů, a&nbsp;tím, za kolik samy bezrizikově ukládají likviditu u&nbsp;ČNB či půjčují na předražených hypotékách – je v&nbsp;Česku dlouhodobě jedním z&nbsp;nejvyšších v&nbsp;celé Evropské unii.</p>
+<p>Když se český stát v&nbsp;době energetické krize a&nbsp;rekordních schodků pokusil zavést daň z&nbsp;neočekávaných zisků (<em>windfall tax</em>), bankovní sektor předvedl lekci z&nbsp;reálpolitiky. Finanční domy jednoduše přelily účetní zisky do vnitroskupinových nákladů, nákupů státních dluhopisů a&nbsp;optimalizačních operací. Výnos daně od bank skončil fiaskem a&nbsp;přinesl pouhý zlomek původně plánovaných desítek miliard. Politická moc kapitulovala. Nemohla jinak: státní pokladna je na bankách existenčně závislá, neboť jsou to právě tyto zahraniční banky, které skrze nákup vládních dluhopisů financují chronický deficit českého státního rozpočtu přesahující 250 miliard korun ročně. Banky nevládnou z&nbsp;tribuny, vládnou z&nbsp;pozice věřitele.</p>
+<h4>II. Dvě stě šedesát miliard v&nbsp;Bruselu a&nbsp;ruské petrodolary</h4>
+<p>Zatímco z&nbsp;české montovny odtéká kapitál na západ, v&nbsp;samém srdci Bruselu leží hora peněz, která definuje současné geopolitické dilema. V&nbsp;mezinárodním zúčtovacím centru <strong>Euroclear</strong> v&nbsp;Belgii je zmrazeno přibližně 190 miliard eur ze zhruba 260 až 300 miliard eur suverénních rezerv Ruské centrální banky, zablokovaných po invazi v&nbsp;únoru 2022<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Jde o&nbsp;koncentrovanou podobu petrodolarů – peněz, které Evropa po celá desetiletí posílala do Moskvy za ropu a&nbsp;zemní plyn, a&nbsp;které ruský režim ukládal do západních cenných papírů.</p>
+<p>Na půdě Evropského parlamentu dnes probíhá urputná právní a&nbsp;etická bitva. Jedna strana požaduje plné vyvlastnění a&nbsp;konfiskaci této jistiny ve prospěch fondu na obnovu zdevastované Ukrajiny na základě mezinárodního principu, že agresor musí nahradit způsobené škody. Druhá strana – v&nbsp;čele s&nbsp;Evropskou centrální bankou (ECB) a&nbsp;předními evropskými právníky – bije na poplach. Přímá konfiskace suverénních devizových rezerv cizího státu by totiž prolomila staletý princip suverénní imunity centrálních bank. Pokud by Evropa tyto peníze zkonfiskovala pouhým politickým rozhodnutím, státy Globálního Jihu (Čína, Indie, Saúdská Arábie, Brazílie) by mohly v&nbsp;panice začít stahovat své rezervy z&nbsp;eura, což by mohlo podkopat mezinárodní status evropské měny. Kompromisem se tak stalo zdanění mimořádných úrokových výnosů (<em>windfall profits</em>), které ročně generují 3 až 5 miliard eur.</p>
 <p>Moskva mezitím v&nbsp;zákulisí usiluje o&nbsp;rychlé diplomatické příměří na současné linii dotyku. Klíčovým, byť často zamlčovaným motivem těchto snah je právě záchrana zmrazených petrodolarů: dosáhnout ukončení konfliktu bez formálního přiznání právní odpovědnosti, aby se Rusko vyhnulo povinnosti platit válečné reparace a&nbsp;dosáhlo postupného odblokování těchto stamiliardových rezerv v&nbsp;Euroclearu.</p>
-<h3>III. Válečná realita a&nbsp;narušené nebe nad Evropou</h3>
-<p>Tyto abstraktní miliardy v&nbsp;bruselských počítačích jsou však vykoupeny krví v&nbsp;zákopech východní Evropy. Podle ověřených zpráv Úřadu vysokého komisaře OSN pro lidská práva (OHCHR) přesáhl počet potvrzených civilních obětí na Ukrajině 11 000 zabitých a&nbsp;desítky tisíc zraněných<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[3]</sup>. Skutečná čísla jsou nepochybně vyšší. Ztráty na frontě dosahují rozměrů, jaké Evropa neviděla od roku 1945. Britské vojenské zpravodajství (UK Defence Intelligence / MoD) odhaduje celkové ruské ztráty (zabití a&nbsp;těžce ranění) na více než 600 000 až 700 000 mužů<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[4]</sup>. Nezávislý projekt novinářů Mediazony a&nbsp;BBC Russian, který ověřuje ztráty výhradně na základě veřejných nekrologů, hřbitovních záznamů a&nbsp;dědických spisů, k&nbsp;listopadu 2026 jmenovitě potvrdil smrt více než 80 000 konkrétních ruských vojáků. Ohromné ztráty na životech a&nbsp;zničené technice nese i&nbsp;bránící se ukrajinská armáda.</p>
+<h4>III. Válečná realita a&nbsp;narušené nebe nad Evropou</h4>
+<p>Tyto abstraktní miliardy v&nbsp;bruselských počítačích jsou však vykoupeny krví v&nbsp;zákopech východní Evropy. Podle ověřených zpráv Úřadu vysokého komisaře OSN pro lidská práva (OHCHR) přesáhl počet potvrzených civilních obětí na Ukrajině 11 000 zabitých a&nbsp;desítky tisíc zraněných<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>. Skutečná čísla jsou nepochybně vyšší. Ztráty na frontě dosahují rozměrů, jaké Evropa neviděla od roku 1945. Britské vojenské zpravodajství (UK Defence Intelligence / MoD) odhaduje celkové ruské ztráty (zabití a&nbsp;těžce ranění) na více než 600 000 až 700 000 mužů<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>. Nezávislý projekt novinářů Mediazony a&nbsp;BBC Russian, který ověřuje ztráty výhradně na základě veřejných nekrologů, hřbitovních záznamů a&nbsp;dědických spisů, k&nbsp;listopadu 2026 jmenovitě potvrdil smrt více než 80 000 konkrétních ruských vojáků. Ohromné ztráty na životech a&nbsp;zničené technice nese i&nbsp;bránící se ukrajinská armáda.</p>
 <p>Tato válka se přitom dávno neodehrává v&nbsp;izolaci. Vzdušný prostor států na východním křídle NATO je vystaven permanentnímu testování. Polské operační velení (DORSZ) opakovaně zaznamenalo narušení vzdušného prostoru ruskými střelami s&nbsp;plochou dráhou letu Ch-101 a&nbsp;bezpilotními letouny – od tragického dopadu v&nbsp;Przewodówě po incident v&nbsp;Oserdówě, kdy střela křižovala polské území téměř čtyřicet sekund. Pobaltské státy (Litva, Lotyšsko, Estonsko) čelí neustálým provokacím: ruské stíhací letouny létají nad Baltským mořem bez zapnutých odpovídačů a&nbsp;letových plánů, což vyvolává desítky ostrých startů stíhaček mise NATO Baltic Air Policing. V&nbsp;Lotyšsku u&nbsp;města Rēzekne dopadl ruský dron naložený trhavinou. Britské královské letectvo (RAF) mezitím vysílá své strategické průzkumné letouny RC-135W Rivet Joint do mezinárodního prostoru nad Černým mořem s&nbsp;doprovodem stíhaček Typhoon, aby monitorovaly pohyb nepřátelských radarů.</p>
-<p>Tato militarizace kontinentu probíhá na pozadí vzdálenějších otřesů: dohoda EU s&nbsp;jihoamerickým blokem <b>Mercosur</b> odhaluje hluboký rozpor mezi německým automobilovým exportem a&nbsp;středoevropským zemědělstvím. Zatímco průmyslový sever touží vyvážet do Latinské Ameriky stroje a&nbsp;chemii výměnou za levné jihoamerické hovězí a&nbsp;sóju, na moři mezi kontinenty běží tichý chladírenský řetězec. Maso z&nbsp;pamp putuje týdny v&nbsp;temnotě lodního mrazáku přes oceán, kolem slábnoucího atlantického Golfského proudu (<b>AMOC</b>), aby skončilo v&nbsp;regálech středoevropských diskontů. Tyto globální kulisy jen podtrhují zranitelnost a&nbsp;absurditu kontinentu, který vyváží vlastní průmysl a&nbsp;dováží potraviny z&nbsp;druhého konce planety.</p>
-<h3>IV. Česká montovna a&nbsp;demografický náraz</h3>
-<p>Vraťme se však domů, kde se tato geopolitická realita potkává s&nbsp;každodenní ekonomikou. Česká republika je učebnicovým příkladem vnitřní kolonie. Hrubý domácí produkt (HDP) vykazuje zdánlivou sílu, ale hrubý národní důchod (HND) odhaluje pravdu: z&nbsp;české ekonomiky odtéká každoročně přes 350 až 420 miliard korun na dividendách a&nbsp;vnitroskupinových převodních cenách do zahraničí<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[5]</sup>. Kumulativně od roku 2004 tak z&nbsp;kotliny odteklo přes 4 200 miliard korun.</p>
+<p>Tato militarizace kontinentu probíhá na pozadí vzdálenějších otřesů: dohoda EU s&nbsp;jihoamerickým blokem <strong>Mercosur</strong> odhaluje hluboký rozpor mezi německým automobilovým exportem a&nbsp;středoevropským zemědělstvím. Zatímco průmyslový sever touží vyvážet do Latinské Ameriky stroje a&nbsp;chemii výměnou za levné jihoamerické hovězí a&nbsp;sóju, na moři mezi kontinenty běží tichý chladírenský řetězec. Maso z&nbsp;pamp putuje týdny v&nbsp;temnotě lodního mrazáku přes oceán, kolem slábnoucího atlantického Golfského proudu (<strong>AMOC</strong>), aby skončilo v&nbsp;regálech středoevropských diskontů. Tyto globální kulisy jen podtrhují zranitelnost a&nbsp;absurditu kontinentu, který vyváží vlastní průmysl a&nbsp;dováží potraviny z&nbsp;druhého konce planety.</p>
+<h4>IV. Česká montovna a&nbsp;demografický náraz</h4>
+<p>Vraťme se však domů, kde se tato geopolitická realita potkává s&nbsp;každodenní ekonomikou. Česká republika je učebnicovým příkladem vnitřní kolonie. Hrubý domácí produkt (HDP) vykazuje zdánlivou sílu, ale hrubý národní důchod (HND) odhaluje pravdu: z&nbsp;české ekonomiky odtéká každoročně přes 350 až 420 miliard korun na dividendách a&nbsp;vnitroskupinových převodních cenách do zahraničí<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>. Kumulativně od roku 2004 tak z&nbsp;kotliny odteklo přes 4 200 miliard korun.</p>
 <p>Maloobchodní kartel supermarketů (Schwarz Gruppe – Lidl a&nbsp;Kaufland, Ahold Delhaize – Albert, REWE – Billa a&nbsp;Penny) drží ceny potravin na úrovni vyšší než v&nbsp;sousedním Německu, zatímco výkupní ceny od českých zemědělců tlačí na existenční hranici a&nbsp;zisky účetně stlačuje licenčními poplatky za centrální software. V&nbsp;automobilovém průmyslu vygenerovala mladoboleslavská Škoda Auto pro koncern Volkswagen desítky miliard čistého zisku, zatímco musela odvádět miliardy na vývoj zpožděného a&nbsp;chybového koncernového softwaru CARIAD a&nbsp;marže lokálních českých dodavatelů lisovaných dílů a&nbsp;kabelových svazků jsou drceny otevřenými kalkulacemi.</p>
-<p>Tento model byl udržitelný, dokud v&nbsp;továrnách pracovala početně nejsilnější generace v&nbsp;dějinách státu – tzv. „Husákovy děti“ narozené v&nbsp;70. letech. Jenže demografická křivka je neúprosná. Mezi lety 2026 a&nbsp;2038 tato generace odchází do starobního důchodu. Český trh práce ztratí přes 650 000 ekonomicky aktivních lidí, zatímco počet seniorů překročí 2,7 milionu. </p>
-<p>Vzniká matematická past: český daňový systém získává 85 % veškerých příjmů ze zdanění práce a&nbsp;spotřeby (mzdy, sociální a&nbsp;zdravotní pojištění, DPH). Zisky z&nbsp;kapitálu a&nbsp;automatizace odtékají do zahraničí nezdaněné. Když se fond práce propadne o&nbsp;stovky tisíc lidí, státní rozpočet nebude mít z&nbsp;čeho sanovat důchody ani veřejné zdravotnictví. </p>
+<p>Tento model byl udržitelný, dokud v&nbsp;továrnách pracovala početně nejsilnější generace v&nbsp;dějinách státu – tzv. „Husákovy děti“ narozené v&nbsp;70. letech. Jenže demografická křivka je neúprosná. Mezi lety 2026 a&nbsp;2038 tato generace odchází do starobního důchodu. Český trh práce ztratí přes 650 000 ekonomicky aktivních lidí, zatímco počet seniorů překročí 2,7 milionu.</p>
+<p>Vzniká matematická past: český daňový systém získává 85 % veškerých příjmů ze zdanění práce a&nbsp;spotřeby (mzdy, sociální a&nbsp;zdravotní pojištění, DPH). Zisky z&nbsp;kapitálu a&nbsp;automatizace odtékají do zahraničí nezdaněné. Když se fond práce propadne o&nbsp;stovky tisíc lidí, státní rozpočet nebude mít z&nbsp;čeho sanovat důchody ani veřejné zdravotnictví.</p>
 <pre><code>EKONOMICKÝ MODEL ČESKÉ MONTOVNY:
 ----------------------------------
 Zdanění práce a odvody : 85% příjmů
 Odliv dividend ročně   : 350-420 mld.
 Strukturální schodek   : 250+ mld. Kč
 Demografický úbytek    : -650 000 lidí</code></pre>
-<h3>V. České reálie a&nbsp;Paměť národa: Uranový Jáchymov</h3>
-<p>Abychom pochopili, proč je česká společnost v&nbsp;této situaci tak bezbranná, musíme nahlédnout do naší vlastní historické paměti. V&nbsp;archivech <b>Paměti národa</b> (Post Bellum) a&nbsp;Ústavu pro studium totalitních režimů (ÚSTR) leží tisíce nahraných svědectví politických vězňů z&nbsp;padesátých let<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[6]</sup>.</p>
+<h4>V. České reálie a&nbsp;Paměť národa: Uranový Jáchymov</h4>
+<p>Abychom pochopili, proč je česká společnost v&nbsp;této situaci tak bezbranná, musíme nahlédnout do naší vlastní historické paměti. V&nbsp;archivech <strong>Paměti národa</strong> (Post Bellum) a&nbsp;Ústavu pro studium totalitních režimů (ÚSTR) leží tisíce nahraných svědectví politických vězňů z&nbsp;padesátých let<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[6]</sup>.</p>
 <p>Právě na českém území vybudoval komunistický režim soustavu táborů nucené práce na těžbu uranu pro sovětský jaderný program. Tábory jako Rovnost, Svornost, Bratrství, Nikolaj či pověstná „Věž smrti“ ve Vykmanově u&nbsp;Ostrova nad Ohří nebyly jen věznicemi. Byly to mlecí kameny na likvidaci demokratických elit národa – vojáků ze západní fronty, skautů, kněží, sedláků a&nbsp;nepohodlných intelektuálů. Vězňové těžili radioaktivní rudu holýma rukama bez ochranných pomůcek a&nbsp;Československo posílalo vagony strategické suroviny do SSSR výměnou za politické vazalství.</p>
 <p>Když se v&nbsp;prosinci 1989 hroutil normalizační režim, funkcionáři Státní bezpečnosti (StB) vyvezli do lesů a&nbsp;papíren stovky pytlů kádrových svazků a&nbsp;operativních spisů. Systematická skartace měla zajistit, aby se společnost nikdy nedozvěděla plný rozsah kolaborace a&nbsp;jména těch, kteří lámali lidské životy. Paměť národa tak musela být v&nbsp;90. letech pracně rekonstruována z&nbsp;ústních svědectví těch, kteří přežili.</p>
-<h3>VI. Doktrína trezorů na Východě a&nbsp;likvidace Memorialu</h3>
-<p>Zatímco my jsme se snažili paměť zachránit, na Východě proběhl opačný proces. V&nbsp;90. letech za vlády Borise Jelcina došlo k&nbsp;historickému nadechnutí. Archivy KGB a&nbsp;ÚV KSSS se na krátký čas pootevřely badatelům. Vzniklo hnutí <b>Memorial</b>, založené jaderným fyzikem a&nbsp;disidentem Andrejem Sacharovem, historikem Arsenijem Roginským a&nbsp;Sergejem Kovaljovem. </p>
+<h4>VI. Doktrína trezorů na Východě a&nbsp;likvidace Memorialu</h4>
+<p>Zatímco my jsme se snažili paměť zachránit, na Východě proběhl opačný proces. V&nbsp;90. letech za vlády Borise Jelcina došlo k&nbsp;historickému nadechnutí. Archivy KGB a&nbsp;ÚV KSSS se na krátký čas pootevřely badatelům. Vzniklo hnutí <strong>Memorial</strong>, založené jaderným fyzikem a&nbsp;disidentem Andrejem Sacharovem, historikem Arsenijem Roginským a&nbsp;Sergejem Kovaljovem.</p>
 <p>Byla to nejsvětější práce nového Ruska: badatelé Memorialu po celá desetiletí jezdili do tajgy, odkrývali masové hroby po popravách z&nbsp;doby Velkého teroru (jako byl Sandarmoch v&nbsp;Karélii) a&nbsp;vytvořili jmennou databázi více než tří milionů konkrétních obětí stalinských Gulagů. Chtěli dokázat, že ruský občan není bezejmenný prach dějin, ale lidská bytost se jménem a&nbsp;tváří.</p>
-<p>Jenže po nástupu struktur KGB k&nbsp;moci pod Vladimirem Putinem nastoupila nová doktrína: <b>doktrína zamčených trezorů</b>. Archivy byly znovu neprodyšně uzavřeny. Historici, kteří zkoumali masové hroby, byli kriminalizováni – symbolem se stal proces s&nbsp;badatelem Jurijem Dmitrijevem, který byl na základě vykonstruovaných obvinění odsouzen na patnáct let vězení. </p>
-<p>V&nbsp;ruské státní propagandě a&nbsp;nových jednotných školních učebnicích Vladimira Medinského začala plíživá, ale důsledná rehabilitace <b>Josifa Vissarionoviče Džugašviliho (Stalina)</b>. Stalin už není masovým vrahem milionů vlastních občanů; je líčen jako „efektivní manažer“, který vybudoval impérium a&nbsp;atomovou bombu. Teror je v&nbsp;učebnicích zredukován na „nevyhnutelnou daň za industrializaci“. </p>
+<p>Jenže po nástupu struktur KGB k&nbsp;moci pod Vladimirem Putinem nastoupila nová doktrína: <strong>doktrína zamčených trezorů</strong>. Archivy byly znovu neprodyšně uzavřeny. Historici, kteří zkoumali masové hroby, byli kriminalizováni – symbolem se stal proces s&nbsp;badatelem Jurijem Dmitrijevem, který byl na základě vykonstruovaných obvinění odsouzen na patnáct let vězení.</p>
+<p>V&nbsp;ruské státní propagandě a&nbsp;nových jednotných školních učebnicích Vladimira Medinského začala plíživá, ale důsledná rehabilitace <strong>Josifa Vissarionoviče Džugašviliho (Stalina)</strong>. Stalin už není masovým vrahem milionů vlastních občanů; je líčen jako „efektivní manažer“, který vybudoval impérium a&nbsp;atomovou bombu. Teror je v&nbsp;učebnicích zredukován na „nevyhnutelnou daň za industrializaci“.</p>
 <p>Vyvrcholení přišlo v&nbsp;prosinci 2021: Nejvyšší soud Ruské federace mezinárodní sdružení Memorial úředně zlikvidoval a&nbsp;zakázal. V&nbsp;říjnu 2022, v&nbsp;den, kdy Memorial v&nbsp;Oslu obdržel Nobelovu cenu za mír, zabavily ruské úřady jeho moskevské ústředí. Stát, který se rozhodl rehabilitovat Džugašviliho a&nbsp;vymazat paměť lágrů, musel nevyhnutelně dospět k&nbsp;nové imperiální válce.</p>
-<h3>VII. Micro versus Macro a&nbsp;teorie rovnosti hlasů</h3>
+<h4>VII. Micro versus Macro a&nbsp;teorie rovnosti hlasů</h4>
 <p>V&nbsp;této křižovatce dějin se otevírá zásadní filozofická otázka: Jaký je vztah mezi mikrosvětem obyčejného člověka a&nbsp;makrosvětem geopolitických kolosů?</p>
-<p>Moderní demokracie stojí na posvátném axiomu <b>rovnosti hlasů</b>: jeden občan, jeden hlas. Teoreticky má hlas soustružníka z&nbsp;Kolína nebo zdravotní sestry z&nbsp;Bulovky stejnou váhu jako hlas generálního ředitele nadnárodní banky nebo zbrojařského magnáta. Jenže praxe odhaluje skrytý, hluboce zakořeněný <b>elitářský paternalismus</b>. Technokratické elity, nadnárodní korporace a&nbsp;finanční instituce operují na úrovni, která je demokratickému rozhodování zcela nepřístupná. Politici se mění, vlády padají, ale mechanismus odlivu dividend, bankovní spready a&nbsp;převodní ceny zůstávají netknuté. Volič má právo rozhodnout o&nbsp;tom, kdo usedne ve sněmovně, ale nemá žádný vliv na to, že banka vyvede desítky miliard nezdaněného zisku do Vídně, zatímco jemu zdraží vedení účtu.</p>
+<p>Moderní demokracie stojí na posvátném axiomu <strong>rovnosti hlasů</strong>: jeden občan, jeden hlas. Teoreticky má hlas soustružníka z&nbsp;Kolína nebo zdravotní sestry z&nbsp;Bulovky stejnou váhu jako hlas generálního ředitele nadnárodní banky nebo zbrojařského magnáta. Jenže praxe odhaluje skrytý, hluboce zakořeněný <strong>elitářský paternalismus</strong>. Technokratické elity, nadnárodní korporace a&nbsp;finanční instituce operují na úrovni, která je demokratickému rozhodování zcela nepřístupná. Politici se mění, vlády padají, ale mechanismus odlivu dividend, bankovní spready a&nbsp;převodní ceny zůstávají netknuté. Volič má právo rozhodnout o&nbsp;tom, kdo usedne ve sněmovně, ale nemá žádný vliv na to, že banka vyvede desítky miliard nezdaněného zisku do Vídně, zatímco jemu zdraží vedení účtu.</p>
 <p>A&nbsp;přesto: velké tektonické posuny dějin nejsou ničím jiným než součtem milionů mikroskopických lidských rozhodnutí. Když člověk rezignuje na vlastní paměť, když přestane rozlišovat mezi lží a&nbsp;faktem, když vymění občanskou bdělost za levný konzum a&nbsp;lhostejnost, uvolňuje cestu Džugašviliho pohrobkům i&nbsp;bezohledným finančním oligarchiím. Makrosvět drtí mikrosvět jen tehdy, když mikrosvět dobrovolně vyklidí pole.</p>
 <pre><code>DIALEKTIKA ROVNOSTI A MOCI:
 ----------------------------------
@@ -215,15 +295,15 @@ Demografický úbytek    : -650 000 lidí</code></pre>
 Reálná praxe   : Bankovní oligopol
 Dějinný rozměr : Otevírání vs. trezor
 Osobní rovina  : Bdělost vs. lhostejnost</code></pre>
-<h3>VIII. Dokončení guláše a&nbsp;předadventní katarze</h3>
+<h4>VIII. Dokončení guláše a&nbsp;předadventní katarze</h4>
 <p>V&nbsp;hrnci na plotně mezitím dohořívá pátá hodina – přesně jedna šestatřicetina doby, kterou maso strávilo v&nbsp;lodním mrazáku na vlnách Atlantiku cestou z&nbsp;argentinské pampy do mrazicího boxu vinohradského Lidlu.</p>
-<p>Kilogram cibule se beze zbytku rozpadl a&nbsp;ve vlastní šťávě – bez jediné kapky sádla – vytvořil temně zlatavou, karamelizovanou základní emulzi. Plátky uzeného hovězího jazyka jsou po pěti hodinách mírného tažení neuvěřitelně křehké – maso se rozplývá pod lehkým dotykem vařečky. Do hrnce přichází rozetřený česnek, poctivá lžička pálivé i&nbsp;sladké paprikové pasty a&nbsp;trochu masoxového vývaru pro plnost chuti. </p>
+<p>Kilogram cibule se beze zbytku rozpadl a&nbsp;ve vlastní šťávě – bez jediné kapky sádla – vytvořil temně zlatavou, karamelizovanou základní emulzi. Plátky uzeného hovězího jazyka jsou po pěti hodinách mírného tažení neuvěřitelně křehké – maso se rozplývá pod lehkým dotykem vařečky. Do hrnce přichází rozetřený česnek, poctivá lžička pálivé i&nbsp;sladké paprikové pasty a&nbsp;trochu masoxového vývaru pro plnost chuti.</p>
 <p>Nyní přichází finální akord: do vroucího základu vlijeme kelímek sladké smetany, v&nbsp;níž jsme pečlivě rozmíchali dvě lžíce hladké mouky. Šťáva se okamžitě prosvětlí, zhoustne do sametové, lesklé konzistence a&nbsp;po dalších deseti minutách mírného prováření získá plnou, harmonickou chuť. Na úplný závěr přijdou dlaně: mezi nimi rozemneme hrst sušené majoránky. V&nbsp;horké páře se uvolní její omamná silice a&nbsp;litinový hrnec můžeme odstavit.</p>
-<p>Na stole leží těžký keramický talíř. Vůně guláše z&nbsp;uzeného jazyka přemáhá studený chlad listopadového odpoledne. Je to jídlo prosté, poctivé a&nbsp;trpělivé. Připomíná, že navzdory bankovním kartelům, bruselským petrodolarům, válečným střelám a&nbsp;pokusům o&nbsp;vymazání dějin zůstává základní lidská důstojnost ukotvena v&nbsp;poctivém řemesle, rodinném stole a&nbsp;nezlomné historické paměti. </p>
-<p>Začíná předadventní ztišení. Paměť národa nelze zamknout do trezoru, dokud lidé vědí, odkud přišli a&nbsp;z čeho žijí.</p>
-<h3>IX. Samizdatová křížovka: Forenzní synkréze Unixu, kulinářství, dějin umění, undergroundu a&nbsp;TV Mystery</h3>
+<p>Na stole leží těžký keramický talíř. Vůně guláše z&nbsp;uzeného jazyka přemáhá studený chlad listopadového odpoledne. Je to jídlo prosté, poctivé a&nbsp;trpělivé. Připomíná, že navzdory bankovním kartelům, bruselským petrodolarům, válečným střelám a&nbsp;pokusům o&nbsp;vymazání dějin zůstává základní lidská důstojnost ukotvena v&nbsp;poctivém řemesle, rodinném stole a&nbsp;nezlomné historické paměti.</p>
+<p>Začíná předadventní ztišení. Paměť národa nelze zamknout do trezoru, dokud lidé vědí, odkud přišli a&nbsp;z&nbsp;čeho žijí.</p>
+<h4>IX. Samizdatová křížovka: Forenzní synkréze Unixu, kulinářství, dějin umění, undergroundu a&nbsp;TV Mystery</h4>
 <p>Aby byl čtenář po pouti mezi bankovními trezory, uranovým prachem Jáchymova a&nbsp;pěti hodinami bublání cibule s&nbsp;láskou a&nbsp;něhou uzemněn, připravila redakce odpočinkovou křížovku. Vodorovné nápovědy propojují nekompromisní fakta systémového jádra, černý humor, undergroundovou estetiku, radikální konceptuální umění i&nbsp;noční program kanálu TV Mystery.</p>
-<p>Zvýrazněná pole v&nbsp;hranatých závorkách tvoří <b>velkou kulinářsko-unixovou tajenku</b>:</p>
+<p>Zvýrazněná pole v&nbsp;hranatých závorkách tvoří <strong>velkou kulinářsko-unixovou tajenku</strong>:</p>
 <pre><code> 1. [ P ] O S I X               Základní norma OS: kde i tvoje babička je jen file descriptor
  2.   [ O ] R I O N             Souhvězdí, odkud podle TV Mystery přiletěli stavitelé pyramid s laserem
  3.   [ Š ] V A N K M A J E R   Surrealista: obživlé flákoty syrového masa a jazyky v pásmu Jídlo
@@ -255,28 +335,88 @@ Osobní rovina  : Bdělost vs. lhostejnost</code></pre>
 29.   [ D ] A D A               Curyšský Cabaret Voltaire 1916: Tristan Tzara, náhoda a rozstříhané noviny
 30.   [ L ] U N A C E           Synodický měsíční cyklus 29,53 dne, podle nějž se pečetí samizdat
 31.   [ A ] R G E N T I N A     Pampa, odkud chlaďák vezl maso půl roku kolem světa do vinohradského Lidlu</code></pre>
-<p><b>TAJENKA KŘÍŽOVKY:</b>  </p>
-<p><code>[ P O&nbsp;Š L I&nbsp;J A&nbsp;Z Y K&nbsp;D O&nbsp;R O&nbsp;U R Y   A&nbsp;T Á H N I&nbsp;B E Z&nbsp;S Á D L A&nbsp;]</code></p>
-<p>#### Doplňkový noční program TV Mystery (Pocta pozdnímu undergroundu):</p>
-<li><b>22:00</b> <i>Vetřelci dávnověku: Byli stavitelé Karlštejna napojeni na POSIX shm?</i> (Hypotéza badatelů, že Karel IV. synchronizoval svatovítské relikviáře přes lock-free ring buffery).</li>
-<li><b>23:15</b> <i>Proutkaři v&nbsp;jáchymovských lágrech: Uranové záření 50. let a&nbsp;telepatický odposlech.</i> (Mimosmyslové hledání bohatých žil pro sovětskou atomovku bez Geigerova počítače).</li>
-<li><b>00:30</b> <i>Ztracený pergamen z&nbsp;Chinonu: Proč Jacques de Molay v&nbsp;templářském guláši zakázal vepřové sádlo?</i> (Forenzní rozbor stravy templářských rytířů z&nbsp;roku 1307 a&nbsp;kánon cibule 1:1).</li>
-<li><b>01:45</b> <i>Paranormální teletext: Duch Ivana Martina Jirouse na frekvenci 144.800 MHz.</i> (Měření spektrálního rušení televizního vysílače Cukrák v&nbsp;pásmu radioamatérů).</li>
-<li><b>02:50</b> <i>Zpomalení proudu AMOC a&nbsp;tajemství mrazírenské lodi z&nbsp;Buenos Aires.</i> (Záhada bludného kontejneru plujícího 36 týdnů bez posádky přímo do mrazicího boxu na Vinohradské).</li>
-<li><b>04:00</b> <i>Monotónní zkušební kmitočet 1000 Hz a&nbsp;zrnění obrazovky.</i> (Finální uzemnění a&nbsp;tiché pohlazení před ranním probuzením kontinentální elektrické sítě na 50,014 Hz).</li>
-<p class="sig"><b>--τέχνη &amp; kof</b></p>
-<h3>Zdroje a&nbsp;poznámky pod čarou</h3>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[1]</strong> <i>Česká národní banka (ČNB): Zpráva o&nbsp;finanční stabilitě 2024–2026.</i> Ukazatele ziskovosti bankovního sektoru, srovnání ROE tuzemských dcer a&nbsp;mateřských zahraničních skupin, úrokové marže a&nbsp;výnosy z&nbsp;repo operací.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[2]</strong> <i>Euroclear Bank SA/NV: Financial Statements & Operational Reports on Frozen Russian Assets (2023–2026).</i> Přehled držených aktiv Ruské centrální banky v&nbsp;belgickém depozitáři, zdanění neočekávaných zisků (windfall tax) a&nbsp;právní analýzy Evropského parlamentu k&nbsp;suverénní imunitě.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[3]</strong> <i>Úřad vysokého komisaře OSN pro lidská práva (OHCHR): Civilian Casualties in Ukraine.</i> Pravidelné monitorovací zprávy mise OSN pro lidská práva o&nbsp;počtu civilních obětí válečného konfliktu.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[4]</strong> <i>UK Ministry of Defence (MoD) / Defence Intelligence:</i> Denní situační zprávy o&nbsp;vývoji ruské agrese proti Ukrajině, odhady celkových ztrát a&nbsp;analýzy narušení vzdušného prostoru. Nezávislá jmenná databáze padlých: <i>Mediazona & BBC News Russian (záznamy nekrologů a&nbsp;dědických spisů)</i>.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[5]</strong> <i>Český statistický úřad & ČNB: Platební bilance ČR (časové řady 2004–2025) a&nbsp;Projekce obyvatelstva ČR do roku 2070.</i> Bilance primárních důchodů, odliv dividend, stárnutí generace 70. let a&nbsp;strukturální deficit důchodového účtu.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[6]</strong> <i>Paměť národa (Post Bellum) & Ústav pro studium totalitních režimů (ÚSTR):</i> Archiv orální historie, sbírka <i>Uranové tábory na Jáchymovsku a&nbsp;Slavkovsku</i>, dokumentace procesů 50. let a&nbsp;skartace materiálů StB v&nbsp;prosinci 1989.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[7]</strong> <i>Mezinárodní Memorial (Nobelova cena za mír 2022):</i> Databáze politického teroru a&nbsp;represí v&nbsp;SSSR (1917–1991), fondy archivního bádání a&nbsp;dokumentace soudního rozpuštění sdružení Nejvyšším soudem RF v&nbsp;prosinci 2021.</div>
+<p><strong>TAJENKA KŘÍŽOVKY:</strong> <code>[ P O&nbsp;Š L I&nbsp;J A&nbsp;Z&nbsp;Y K&nbsp;D O&nbsp;R O&nbsp;U&nbsp;R Y   A&nbsp;T Á H N I&nbsp;B E Z&nbsp;S&nbsp;Á D L A&nbsp;]</code></p>
+<h4>Doplňkový noční program TV Mystery (Pocta pozdnímu undergroundu):</h4>
+<ul>
+<li><strong>22:00</strong> <em>Vetřelci dávnověku: Byli stavitelé Karlštejna napojeni na POSIX shm?</em> (Hypotéza badatelů, že Karel IV. synchronizoval svatovítské relikviáře přes lock-free ring buffery).</li>
+<li><strong>23:15</strong> <em>Proutkaři v&nbsp;jáchymovských lágrech: Uranové záření 50. let a&nbsp;telepatický odposlech.</em> (Mimosmyslové hledání bohatých žil pro sovětskou atomovku bez Geigerova počítače).</li>
+<li><strong>00:30</strong> <em>Ztracený pergamen z&nbsp;Chinonu: Proč Jacques de Molay v&nbsp;templářském guláši zakázal vepřové sádlo?</em> (Forenzní rozbor stravy templářských rytířů z&nbsp;roku 1307 a&nbsp;kánon cibule 1:1).</li>
+<li><strong>01:45</strong> <em>Paranormální teletext: Duch Ivana Martina Jirouse na frekvenci 144.800 MHz.</em> (Měření spektrálního rušení televizního vysílače Cukrák v&nbsp;pásmu radioamatérů).</li>
+<li><strong>02:50</strong> <em>Zpomalení proudu AMOC a&nbsp;tajemství mrazírenské lodi z&nbsp;Buenos Aires.</em> (Záhada bludného kontejneru plujícího 36 týdnů bez posádky přímo do mrazicího boxu na Vinohradské).</li>
+<li><strong>04:00</strong> <em>Monotónní zkušební kmitočet 1000 Hz a&nbsp;zrnění obrazovky.</em> (Finální uzemnění a&nbsp;tiché pohlazení před ranním probuzením kontinentální elektrické sítě na 50,014 Hz).</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> <em>Česká národní banka (ČNB): Zpráva o&nbsp;finanční stabilitě 2024–2026.</em> Ukazatele ziskovosti bankovního sektoru, srovnání ROE tuzemských dcer a&nbsp;mateřských zahraničních skupin, úrokové marže a&nbsp;výnosy z&nbsp;repo operací.</li>
+<li><strong>[2]</strong> <em>Euroclear Bank SA/NV: Financial Statements &amp; Operational Reports on Frozen Russian Assets (2023–2026).</em> Přehled držených aktiv Ruské centrální banky v&nbsp;belgickém depozitáři, zdanění neočekávaných zisků (windfall tax) a&nbsp;právní analýzy Evropského parlamentu k&nbsp;suverénní imunitě.</li>
+<li><strong>[3]</strong> <em>Úřad vysokého komisaře OSN pro lidská práva (OHCHR): Civilian Casualties in Ukraine.</em> Pravidelné monitorovací zprávy mise OSN pro lidská práva o&nbsp;počtu civilních obětí válečného konfliktu.</li>
+<li><strong>[4]</strong> <em>UK Ministry of Defence (MoD) / Defence Intelligence:</em> Denní situační zprávy o&nbsp;vývoji ruské agrese proti Ukrajině, odhady celkových ztrát a&nbsp;analýzy narušení vzdušného prostoru. Nezávislá jmenná databáze padlých: <em>Mediazona &amp; BBC News Russian (záznamy nekrologů a&nbsp;dědických spisů)</em>.</li>
+<li><strong>[5]</strong> <em>Český statistický úřad &amp; ČNB: Platební bilance ČR (časové řady 2004–2025) a&nbsp;Projekce obyvatelstva ČR do roku 2070.</em> Bilance primárních důchodů, odliv dividend, stárnutí generace 70. let a&nbsp;strukturální deficit důchodového účtu.</li>
+<li><strong>[6]</strong> <em>Paměť národa (Post Bellum) &amp; Ústav pro studium totalitních režimů (ÚSTR):</em> Archiv orální historie, sbírka <em>Uranové tábory na Jáchymovsku a&nbsp;Slavkovsku</em>, dokumentace procesů 50. let a&nbsp;skartace materiálů StB v&nbsp;prosinci 1989.</li>
+<li><strong>[7]</strong> <em>Mezinárodní Memorial (Nobelova cena za mír 2022):</em> Databáze politického teroru a&nbsp;represí v&nbsp;SSSR (1917–1991), fondy archivního bádání a&nbsp;dokumentace soudního rozpuštění sdružení Nejvyšším soudem RF v&nbsp;prosinci 2021.</li>
+</ul>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
+        <button type="button" class="approve-btn" data-slug="24_velka_mozaika_prelomu_kapital_pamet_a_gulas" onclick="toggleApproval('24_velka_mozaika_prelomu_kapital_pamet_a_gulas')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
     </div>
-
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="24_velka_mozaika_prelomu_kapital_pamet_a_gulas"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=24_velka_mozaika_prelomu_kapital_pamet_a_gulas')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
 </body>
 </html>
