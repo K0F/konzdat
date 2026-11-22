@@ -1,0 +1,233 @@
+\documentclass[a4paper,landscape,8pt]{extarticle}
+\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
+\sloppy
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XXIV}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXIV}}\par\vspace{1pt}
+{\Large \headfont \textbf{VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Forenzní studie o politické moci bankovního kapitálu, 260 miliardách eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 19. LISTOPADU 2026 | EVROPSKÁ MOZAIKA, SÍLA BANK, HISTORICKÁ PAMĚŤ \& KOFŮV PŘEDADVENTNÍ KÁNON | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{3}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art24_global_mosaic_matrix.png}\\[2pt]
+{\scriptsize\foliofont Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro).}
+\end{center}\vspace{4pt}
+
+
+Předadventní neděle v~pražské kuchyni začíná tichým kovovým cvaknutím digitální váhy. Na misce leží přesně jeden kilogram uzeného hovězího jazyka a~vedle něj na dřevěném prkénku navršený přesně jeden kilogram oloupané žluté cibule. Poměr jedna ku jedné na váhu. Žádné kompromisy, žádné šizení základního tělesa. Jazyk se nejprve krátce spaří ve vroucí vodě, aby z~něj šla čistě a~bez odporu stáhnout hrubá bílá svrchní kůže. Pod ní se obnaží hutné, tmavě růžové vláknité maso. Na dno těžkého litinového hrnce přijde lžíce poctivého vepřového sádla a~kilogram nasekané cibule začne pomalu a~trpělivě tmavnout.
+
+Zatímco se v~hrnci rozbíhá pětihodinový alchymistický proces, za okny leží na střechách Vinohrad těžká listopadová mlha. A~v téže chvíli se napříč celým evropským kontinentem – od bruselských finančních depozitářů přes polské pohraničí až po sibiřské hřbitovy – odehrávají pohyby tak kolosální, že se lidský rozum zdráhá uvěřit, jak těsně jsou svázány s~našimi všedními životy.
+
+
+\textbf{I. Síla bank versus bezzubá politická moc}
+
+
+Když se řekne moc ve státě, učebnice občanské výchovy hovoří o~parlamentu, vládě a~ústavním soudu. Skutečná, materiální architektura moci však v~České republice leží jinde: v~bilančních knihách čtyř největších bankovních domů (Česká spořitelna/Erste, ČSOB/KBC, Komerční banka/Société Générale a~UniCredit). 
+
+Tento bankovní oligopol představuje suveréna, který formální politickou reprezentaci drží v~permanentním šachu. Zahraniční matky v~Rakousku, Belgii a~Francii vykazují na svých domácích přesycených trzích běžnou návratnost vlastního kapitálu (ROE) mezi 5 až 8 procenty. V~české kotlině však jejich dcery stabilně dosahují rekordního zhodnocení mezi 16 až 22 procenty\textsuperscript{[1]}. Čistý úrokový spread – rozdíl mezi tím, jak mizerně banky úročí běžné a~spořicí vklady občanů, a~tím, za kolik samy bezrizikově ukládají likviditu u~ČNB či půjčují na předražených hypotékách – je v~Česku dlouhodobě jedním z~nejvyšších v~celé Evropské unii.
+
+Když se český stát v~době energetické krize a~rekordních schodků pokusil zavést daň z~neočekávaných zisků (\emph{windfall tax}), bankovní sektor předvedl lekci z~reálpolitiky. Finanční domy jednoduše přelily účetní zisky do vnitroskupinových nákladů, nákupů státních dluhopisů a~optimalizačních operací. Výnos daně od bank skončil fiaskem a~přinesl pouhý zlomek původně plánovaných desítek miliard. Politická moc kapitulovala. Nemohla jinak: státní pokladna je na bankách existenčně závislá, neboť jsou to právě tyto zahraniční banky, které skrze nákup vládních dluhopisů financují chronický deficit českého státního rozpočtu přesahující 250 miliard korun ročně. Banky nevládnou z~tribuny, vládnou z~pozice věřitele.
+
+
+\textbf{II. Dvě stě šedesát miliard v~Bruselu a~ruské petrodolary}
+
+
+Zatímco z~české montovny odtéká kapitál na západ, v~samém srdci Bruselu leží hora peněz, která definuje současné geopolitické dilema. V~mezinárodním zúčtovacím centru \textbf{Euroclear} v~Belgii je zmrazeno přibližně 190 miliard eur ze zhruba 260 až 300 miliard eur suverénních rezerv Ruské centrální banky, zablokovaných po invazi v~únoru 2022\textsuperscript{[2]}. Jde o~koncentrovanou podobu petrodolarů – peněz, které Evropa po celá desetiletí posílala do Moskvy za ropu a~zemní plyn, a~které ruský režim ukládal do západních cenných papírů.
+
+Na půdě Evropského parlamentu dnes probíhá urputná právní a~etická bitva. Jedna strana požaduje plné vyvlastnění a~konfiskaci této jistiny ve prospěch fondu na obnovu zdevastované Ukrajiny na základě mezinárodního principu, že agresor musí nahradit způsobené škody. Druhá strana – v~čele s~Evropskou centrální bankou (ECB) a~předními evropskými právníky – bije na poplach. Přímá konfiskace suverénních devizových rezerv cizího státu by totiž prolomila staletý princip suverénní imunity centrálních bank. Pokud by Evropa tyto peníze zkonfiskovala pouhým politickým rozhodnutím, státy Globálního Jihu (Čína, Indie, Saúdská Arábie, Brazílie) by mohly v~panice začít stahovat své rezervy z~eura, což by mohlo podkopat mezinárodní status evropské měny. Kompromisem se tak stalo zdanění mimořádných úrokových výnosů (\emph{windfall profits}), které ročně generují 3 až 5 miliard eur.
+
+Moskva mezitím v~zákulisí usiluje o~rychlé diplomatické příměří na současné linii dotyku. Klíčovým, byť často zamlčovaným motivem těchto snah je právě záchrana zmrazených petrodolarů: dosáhnout ukončení konfliktu bez formálního přiznání právní odpovědnosti, aby se Rusko vyhnulo povinnosti platit válečné reparace a~dosáhlo postupného odblokování těchto stamiliardových rezerv v~Euroclearu.
+
+
+\textbf{III. Válečná realita a~narušené nebe nad Evropou}
+
+
+Tyto abstraktní miliardy v~bruselských počítačích jsou však vykoupeny krví v~zákopech východní Evropy. Podle ověřených zpráv Úřadu vysokého komisaře OSN pro lidská práva (OHCHR) přesáhl počet potvrzených civilních obětí na Ukrajině 11 000 zabitých a~desítky tisíc zraněných\textsuperscript{[3]}. Skutečná čísla jsou nepochybně vyšší. Ztráty na frontě dosahují rozměrů, jaké Evropa neviděla od roku 1945. Britské vojenské zpravodajství (UK Defence Intelligence / MoD) odhaduje celkové ruské ztráty (zabití a~těžce ranění) na více než 600 000 až 700 000 mužů\textsuperscript{[4]}. Nezávislý projekt novinářů Mediazony a~BBC Russian, který ověřuje ztráty výhradně na základě veřejných nekrologů, hřbitovních záznamů a~dědických spisů, k~listopadu 2026 jmenovitě potvrdil smrt více než 80 000 konkrétních ruských vojáků. Ohromné ztráty na životech a~zničené technice nese i~bránící se ukrajinská armáda.
+
+Tato válka se přitom dávno neodehrává v~izolaci. Vzdušný prostor států na východním křídle NATO je vystaven permanentnímu testování. Polské operační velení (DORSZ) opakovaně zaznamenalo narušení vzdušného prostoru ruskými střelami s~plochou dráhou letu Ch-101 a~bezpilotními letouny – od tragického dopadu v~Przewodówě po incident v~Oserdówě, kdy střela křižovala polské území téměř čtyřicet sekund. Pobaltské státy (Litva, Lotyšsko, Estonsko) čelí neustálým provokacím: ruské stíhací letouny létají nad Baltským mořem bez zapnutých odpovídačů a~letových plánů, což vyvolává desítky ostrých startů stíhaček mise NATO Baltic Air Policing. V~Lotyšsku u~města Rēzekne dopadl ruský dron naložený trhavinou. Britské královské letectvo (RAF) mezitím vysílá své strategické průzkumné letouny RC-135W Rivet Joint do mezinárodního prostoru nad Černým mořem s~doprovodem stíhaček Typhoon, aby monitorovaly pohyb nepřátelských radarů.
+
+Tato militarizace kontinentu probíhá na pozadí vzdálenějších otřesů: dohoda EU s~jihoamerickým blokem \textbf{Mercosur} odhaluje hluboký rozpor mezi zájmy německého průmyslu a~středoevropskými zemědělci, vědci varují před zpomalováním atlantické cirkulace \textbf{AMOC} a~americká demokracie prochází nejhlubší polarizací od občanské války. Tyto globální kulisy však jen podtrhují zranitelnost střední Evropy.
+
+
+\textbf{IV. Česká montovna a~demografický náraz}
+
+
+Vraťme se však domů, kde se tato geopolitická realita potkává s~každodenní ekonomikou. Česká republika je učebnicovým příkladem vnitřní kolonie. Hrubý domácí produkt (HDP) vykazuje zdánlivou sílu, ale hrubý národní důchod (HND) odhaluje pravdu: z~české ekonomiky odtéká každoročně přes 350 až 420 miliard korun na dividendách a~vnitroskupinových převodních cenách do zahraničí\textsuperscript{[5]}. Kumulativně od roku 2004 tak z~kotliny odteklo přes 4 200 miliard korun.
+
+Maloobchodní kartel supermarketů (Schwarz Gruppe – Lidl a~Kaufland, Ahold Delhaize – Albert, REWE – Billa a~Penny) drží ceny potravin na úrovni vyšší než v~sousedním Německu, zatímco výkupní ceny od českých zemědělců tlačí na existenční hranici a~zisky účetně stlačuje licenčními poplatky za centrální software. V~automobilovém průmyslu vygenerovala mladoboleslavská Škoda Auto pro koncern Volkswagen desítky miliard čistého zisku, zatímco musela odvádět miliardy na vývoj zpožděného a~chybového koncernového softwaru CARIAD a~marže lokálních českých dodavatelů lisovaných dílů a~kabelových svazků jsou drceny otevřenými kalkulacemi.
+
+Tento model byl udržitelný, dokud v~továrnách pracovala početně nejsilnější generace v~dějinách státu – tzv. „Husákovy děti“ narozené v~70. letech. Jenže demografická křivka je neúprosná. Mezi lety 2026 a~2038 tato generace odchází do starobního důchodu. Český trh práce ztratí přes 650 000 ekonomicky aktivních lidí, zatímco počet seniorů překročí 2,7 milionu. 
+
+Vzniká matematická past: český daňový systém získává 85 \% veškerých příjmů ze zdanění práce a~spotřeby (mzdy, sociální a~zdravotní pojištění, DPH). Zisky z~kapitálu a~automatizace odtékají do zahraničí nezdaněné. Když se fond práce propadne o~stovky tisíc lidí, státní rozpočet nebude mít z~čeho sanovat důchody ani veřejné zdravotnictví. 
+
+{\scriptsize\begin{verbatim}
+
+EKONOMICKÝ MODEL ČESKÉ MONTOVNY:
+
+----------------------------------
+
+Zdanění práce a~odvody : 85% příjmů
+
+Odliv dividend ročně   : 350-420 mld.
+
+Strukturální schodek   : 250+ mld. Kč
+
+Demografický úbytek    : -650 000 lidí
+
+\end{verbatim}}
+
+
+\textbf{V. České reálie a~Paměť národa: Uranový Jáchymov}
+
+
+Abychom pochopili, proč je česká společnost v~této situaci tak bezbranná, musíme nahlédnout do naší vlastní historické paměti. V~archivech \textbf{Paměti národa} (Post Bellum) a~Ústavu pro studium totalitních režimů (ÚSTR) leží tisíce nahraných svědectví politických vězňů z~padesátých let\textsuperscript{[6]}.
+
+Právě na českém území vybudoval komunistický režim soustavu táborů nucené práce na těžbu uranu pro sovětský jaderný program. Tábory jako Rovnost, Svornost, Bratrství, Nikolaj či pověstná „Věž smrti“ ve Vykmanově u~Ostrova nad Ohří nebyly jen věznicemi. Byly to mlecí kameny na likvidaci demokratických elit národa – vojáků ze západní fronty, skautů, kněží, sedláků a~nepohodlných intelektuálů. Vězňové těžili radioaktivní rudu holýma rukama bez ochranných pomůcek a~Československo posílalo vagony strategické suroviny do SSSR výměnou za politické vazalství.
+
+Když se v~prosinci 1989 hroutil normalizační režim, funkcionáři Státní bezpečnosti (StB) vyvezli do lesů a~papíren stovky pytlů kádrových svazků a~operativních spisů. Systematická skartace měla zajistit, aby se společnost nikdy nedozvěděla plný rozsah kolaborace a~jména těch, kteří lámali lidské životy. Paměť národa tak musela být v~90. letech pracně rekonstruována z~ústních svědectví těch, kteří přežili.
+
+
+\textbf{VI. Doktrína trezorů na Východě a~likvidace Memorialu}
+
+
+Zatímco my jsme se snažili paměť zachránit, na Východě proběhl opačný proces. V~90. letech za vlády Borise Jelcina došlo k~historickému nadechnutí. Archivy KGB a~ÚV KSSS se na krátký čas pootevřely badatelům. Vzniklo hnutí \textbf{Memorial}, založené jaderným fyzikem a~disidentem Andrejem Sacharovem, historikem Arsenijem Roginským a~Sergejem Kovaljovem. 
+
+Byla to nejsvětější práce nového Ruska: badatelé Memorialu po celá desetiletí jezdili do tajgy, odkrývali masové hroby po popravách z~doby Velkého teroru (jako byl Sandarmoch v~Karélii) a~vytvořili jmennou databázi více než tří milionů konkrétních obětí stalinských Gulagů. Chtěli dokázat, že ruský občan není bezejmenný prach dějin, ale lidská bytost se jménem a~tváří.
+
+Jenže po nástupu struktur KGB k~moci pod Vladimirem Putinem nastoupila nová doktrína: \textbf{doktrína zamčených trezorů}. Archivy byly znovu neprodyšně uzavřeny. Historici, kteří zkoumali masové hroby, byli kriminalizováni – symbolem se stal proces s~badatelem Jurijem Dmitrijevem, který byl na základě vykonstruovaných obvinění odsouzen na patnáct let vězení. 
+
+V~ruské státní propagandě a~nových jednotných školních učebnicích Vladimira Medinského začala plíživá, ale důsledná rehabilitace \textbf{Josifa Vissarionoviče Džugašviliho (Stalina)}. Stalin už není masovým vrahem milionů vlastních občanů; je líčen jako „efektivní manažer“, který vybudoval impérium a~atomovou bombu. Teror je v~učebnicích zredukován na „nevyhnutelnou daň za industrializaci“. 
+
+Vyvrcholení přišlo v~prosinci 2021: Nejvyšší soud Ruské federace mezinárodní sdružení Memorial úředně zlikvidoval a~zakázal. V~říjnu 2022, v~den, kdy Memorial v~Oslu obdržel Nobelovu cenu za mír, zabavily ruské úřady jeho moskevské ústředí. Stát, který se rozhodl rehabilitovat Džugašviliho a~vymazat paměť lágrů, musel nevyhnutelně dospět k~nové imperiální válce.
+
+
+\textbf{VII. Micro versus Macro a~teorie rovnosti hlasů}
+
+
+V~této křižovatce dějin se otevírá zásadní filozofická otázka: Jaký je vztah mezi mikrosvětem obyčejného člověka a~makrosvětem geopolitických kolosů?
+
+Moderní demokracie stojí na posvátném axiomu \textbf{rovnosti hlasů}: jeden občan, jeden hlas. Teoreticky má hlas soustružníka z~Kolína nebo zdravotní sestry z~Bulovky stejnou váhu jako hlas generálního ředitele nadnárodní banky nebo zbrojařského magnáta. Jenže praxe odhaluje skrytý, hluboce zakořeněný \textbf{elitářský paternalismus}. Technokratické elity, nadnárodní korporace a~finanční instituce operují na úrovni, která je demokratickému rozhodování zcela nepřístupná. Politici se mění, vlády padají, ale mechanismus odlivu dividend, bankovní spready a~převodní ceny zůstávají netknuté. Volič má právo rozhodnout o~tom, kdo usedne ve sněmovně, ale nemá žádný vliv na to, že banka vyvede desítky miliard nezdaněného zisku do Vídně, zatímco jemu zdraží vedení účtu.
+
+A~přesto: velké tektonické posuny dějin nejsou ničím jiným než součtem milionů mikroskopických lidských rozhodnutí. Když člověk rezignuje na vlastní paměť, když přestane rozlišovat mezi lží a~faktem, když vymění občanskou bdělost za levný konzum a~lhostejnost, uvolňuje cestu Džugašviliho pohrobkům i~bezohledným finančním oligarchiím. Makrosvět drtí mikrosvět jen tehdy, když mikrosvět dobrovolně vyklidí pole.
+
+{\scriptsize\begin{verbatim}
+
+DIALEKTIKA ROVNOSTI A~MOCI:
+
+----------------------------------
+
+Ústavní teorie : 1 občan = 1 hlas
+
+Reálná praxe   : Bankovní oligopol
+
+Dějinný rozměr : Otevírání vs. trezor
+
+Osobní rovina  : Bdělost vs. lhostej
+  nost
+
+\end{verbatim}}
+
+
+\textbf{VIII. Dokončení guláše a~předadventní katarze}
+
+
+V~hrnci na plotně mezitím dohořívá pátá hodina. 
+
+Kilogram cibule se beze zbytku rozpadl a~vytvořil temně zlatavou, karamelizovanou základní emulzi. Plátky uzeného hovězího jazyka jsou po pěti hodinách mírného tažení neuvěřitelně křehké – maso se rozplývá pod lehkým dotykem vařečky. Do hrnce přichází rozetřený česnek, poctivá lžička pálivé i~sladké paprikové pasty a~trochu masoxového vývaru pro plnost chuti. 
+
+Nyní přichází finální akord: do vroucího základu vlijeme kelímek sladké smetany, v~níž jsme pečlivě rozmíchali dvě lžíce hladké mouky. Šťáva se okamžitě prosvětlí, zhoustne do sametové, lesklé konzistence a~po dalších deseti minutách mírného prováření získá plnou, harmonickou chuť. Na úplný závěr přijdou dlaně: mezi nimi rozemneme hrst sušené majoránky. V~horké páře se uvolní její omamná silice a~litinový hrnec můžeme odstavit.
+
+Na stole leží těžký keramický talíř. Vůně guláše z~uzeného jazyka přemáhá studený chlad listopadového odpoledne. Je to jídlo prosté, poctivé a~trpělivé. Připomíná, že navzdory bankovním kartelům, bruselským petrodolarům, válečným střelám a~pokusům o~vymazání dějin zůstává základní lidská důstojnost ukotvena v~poctivém řemesle, rodinném stole a~nezlomné historické paměti. 
+
+Začíná předadventní ztišení. Paměť národa nelze zamknout do trezoru, dokud lidé vědí, odkud přišli a~z čeho žijí.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+
+\textbf{Zdroje a~poznámky pod čarou}
+
+
+\textbf{[1]}\ \emph{Česká národní banka (ČNB): Zpráva o~finanční stabilitě 2024–2026.} Ukazatele ziskovosti bankovního sektoru, srovnání ROE tuzemských dcer a~mateřských zahraničních skupin, úrokové marže a~výnosy z~repo operací.\\
+
+\textbf{[2]}\ \emph{Euroclear Bank SA/NV: Financial Statements \& Operational Reports on Frozen Russian Assets (2023–2026).} Přehled držených aktiv Ruské centrální banky v~belgickém depozitáři, zdanění neočekávaných zisků (windfall tax) a~právní analýzy Evropského parlamentu k~suverénní imunitě.\\
+
+\textbf{[3]}\ \emph{Úřad vysokého komisaře OSN pro lidská práva (OHCHR): Civilian Casualties in Ukraine.} Pravidelné monitorovací zprávy mise OSN pro lidská práva o~počtu civilních obětí válečného konfliktu.\\
+
+\textbf{[4]}\ \emph{UK Ministry of Defence (MoD) / Defence Intelligence:} Denní situační zprávy o~vývoji ruské agrese proti Ukrajině, odhady celkových ztrát a~analýzy narušení vzdušného prostoru. Nezávislá jmenná databáze padlých: \emph{Mediazona \& BBC News Russian (záznamy nekrologů a~dědických spisů)}.\\
+
+\textbf{[5]}\ \emph{Český statistický úřad \& ČNB: Platební bilance ČR (časové řady 2004–2025) a~Projekce obyvatelstva ČR do roku 2070.} Bilance primárních důchodů, odliv dividend, stárnutí generace 70. let a~strukturální deficit důchodového účtu.\\
+
+\textbf{[6]}\ \emph{Paměť národa (Post Bellum) \& Ústav pro studium totalitních režimů (ÚSTR):} Archiv orální historie, sbírka \emph{Uranové tábory na Jáchymovsku a~Slavkovsku}, dokumentace procesů 50. let a~skartace materiálů StB v~prosinci 1989.\\
+
+\textbf{[7]}\ \emph{Mezinárodní Memorial (Nobelova cena za mír 2022):} Databáze politického teroru a~represí v~SSSR (1917–1991), fondy archivního bádání a~dokumentace soudního rozpuštění sdružení Nejvyšším soudem RF v~prosinci 2021.\\
+
+\end{multicols}
+
+\end{document}

@@ -15,6 +15,8 @@ High technology is sterile without the sensory poetry of being human:
 - The steaming warmth of black coffee rising from an enamel mug beside a vibrating transformer.
 - The sound of a tiny M2.5 screw pinging between wooden floorboards at 3:15 AM.
 - The laughter of railwaymen and philosophers sharing a beer at Nádražka Dejvice.
+- Kof's five-hour slow-simmered smoked tongue goulash with onions in a strict 1:1 weight ratio, finished with cream, garlic, and paprika paste.
+- The dialectic of Micro vs. Macro: How monumental historical tides press upon the everyday citizen, and the tension between democratic equality of votes and oligarchic elitism.
 - The low autumn sunlight cutting through the morning fog of Prague over the Žižkov television tower.
 
 ### 3. Radical Software & The Lunar Synodic Tide

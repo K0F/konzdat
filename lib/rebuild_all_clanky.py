@@ -191,6 +191,13 @@ ARTICLE_META = {
         "subtitle": "O tom, co se stane, když revizní lékaři VZP a státní inspekce začnou porovnávat elektronické dekurzy s docházkovými pípačkami RFID na pavilonu 7, proč mladé sekundářky slouží 32 hodin v kuse a jak se virtuální body ze sazebníku mění v legální šikanu",
         "ill": "assets/art23_bulovka_inspekce.png",
         "caption": "Obr. 23: Srovnávací forenzní matice revizní zprávy VZP a Státního zdravotního dozoru: časové razítko příchodového terminálu RFID vs. signace dekurzů s kódy 00901, 00999 a 25211 na lůžkovém oddělení FN Bulovka."
+    },
+    "24_velka_mozaika_prelomu_kapital_pamet_a_gulas": {
+        "num": "XXIV",
+        "title": "VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA",
+        "subtitle": "Forenzní studie o politické moci bankovního kapitálu, 260 miliardách eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou",
+        "ill": "assets/art24_global_mosaic_matrix.png",
+        "caption": "Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro)."
     }
 }
 
