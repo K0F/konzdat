@@ -92,15 +92,68 @@ Osobní rovina  : Bdělost vs. lhostejnost
 
 
 --- VIII. DOKONČENÍ GULÁŠE A PŘEDADVENTNÍ KATARZE ---
-V hrnci na plotně mezitím dohořívá pátá hodina. 
+V hrnci na plotně mezitím dohořívá pátá hodina – přesně jedna šestatřicetina doby, kterou maso strávilo v lodním mrazáku na vlnách Atlantiku cestou z argentinské pampy do mrazicího boxu vinohradského Lidlu.
 
-Kilogram cibule se beze zbytku rozpadl a vytvořil temně zlatavou, karamelizovanou základní emulzi. Plátky uzeného hovězího jazyka jsou po pěti hodinách mírného tažení neuvěřitelně křehké – maso se rozplývá pod lehkým dotykem vařečky. Do hrnce přichází rozetřený česnek, poctivá lžička pálivé i sladké paprikové pasty a trochu masoxového vývaru pro plnost chuti. 
+Kilogram cibule se beze zbytku rozpadl a ve vlastní šťávě – bez jediné kapky sádla – vytvořil temně zlatavou, karamelizovanou základní emulzi. Plátky uzeného hovězího jazyka jsou po pěti hodinách mírného tažení neuvěřitelně křehké – maso se rozplývá pod lehkým dotykem vařečky. Do hrnce přichází rozetřený česnek, poctivá lžička pálivé i sladké paprikové pasty a trochu masoxového vývaru pro plnost chuti. 
 
 Nyní přichází finální akord: do vroucího základu vlijeme kelímek sladké smetany, v níž jsme pečlivě rozmíchali dvě lžíce hladké mouky. Šťáva se okamžitě prosvětlí, zhoustne do sametové, lesklé konzistence a po dalších deseti minutách mírného prováření získá plnou, harmonickou chuť. Na úplný závěr přijdou dlaně: mezi nimi rozemneme hrst sušené majoránky. V horké páře se uvolní její omamná silice a litinový hrnec můžeme odstavit.
 
 Na stole leží těžký keramický talíř. Vůně guláše z uzeného jazyka přemáhá studený chlad listopadového odpoledne. Je to jídlo prosté, poctivé a trpělivé. Připomíná, že navzdory bankovním kartelům, bruselským petrodolarům, válečným střelám a pokusům o vymazání dějin zůstává základní lidská důstojnost ukotvena v poctivém řemesle, rodinném stole a nezlomné historické paměti. 
 
 Začíná předadventní ztišení. Paměť národa nelze zamknout do trezoru, dokud lidé vědí, odkud přišli a z čeho žijí.
+
+
+--- IX. SAMIZDATOVÁ KŘÍŽOVKA: FORENZNÍ SYNKRÉZE UNIXU, KULINÁŘSTVÍ, DĚJIN UMĚNÍ, UNDERGROUNDU A TV MYSTERY ---
+
+Aby byl čtenář po pouti mezi bankovními trezory, uranovým prachem Jáchymova a pěti hodinami bublání cibule s láskou a něhou uzemněn, připravila redakce odpočinkovou křížovku. Vodorovné nápovědy propojují nekompromisní fakta systémového jádra, černý humor, undergroundovou estetiku, radikální konceptuální umění i noční program kanálu TV Mystery.
+
+Zvýrazněná pole v hranatých závorkách tvoří velkou kulinářsko-unixovou tajenku:
+
+
+ 1. [ P ] O S I X               Základní norma OS: kde i tvoje babička je jen file descriptor
+ 2.   [ O ] R I O N             Souhvězdí, odkud podle TV Mystery přiletěli stavitelé pyramid s laserem
+ 3.   [ Š ] V A N K M A J E R   Surrealista: obživlé flákoty syrového masa a jazyky v pásmu Jídlo
+ 4.   [ L ] I D L               Vinohradský mrazák: konečná stanice argentinského hovězího v akci
+ 5.   [ I ] N O D E             Indexový uzel na ext4 nesoucí metadata o tvém pětihodinovém tažení
+ 6.   [ J ] I R O U S           Ivan Martin řečený Magor: Zpráva o 3. hudebním obrození a valdické verše
+ 7.   [ A ] K T U A L           Undergroundová smečka Milana Knížáka z roku 1967: Děti bolševismu
+ 8.   [ Z ] Á H A D A           Dramaturgický pilíř TV Mystery vysílaný ve 23:45 hned po proutkařích
+ 9.   [ Y ] E L L O W           Barva ponorky Beatles i barva kurkumy, která do guláše nesmí páchnout
+10.   [ K ] E R N E L           Monolitické jádro přidělující paměť stejně přísně jako poměr cibule 1:1
+11.   [ D ] U C H A M P         Marcel: instalatérský pisoár Fontána, podpis R. Mutt 1917 a readymade
+12.   [ O ] S V Ě T I M A N Y   Hrad bez sněhu a tajné shromaždiště hledačů hrobu svatého Metoděje
+13.   [ R ] O O T               UID 0: všemocný vládce procesů, daňových sazeb i plotny
+14.   [ O ] S N                 Mise OHCHR neúnavně sčítající civilní oběti pod dělostřeleckou palbou
+15.   [ U ] Z E N Ý             Přívlastek jazyka, který musíš před vložením do hrnce stáhnout z kůže
+16.   [ R ] I V E T             Kódové jméno RC-135W Rivet Joint hlídajícího nebe nad Pobaltím
+17.   [ Y ] E T I               Himalájský tvor nalezený v 01:20 v archivu TV Mystery na základně UFO
+18.   [ A ] T L A N T I K       Oceán, kde kolabuje oběh AMOC a kudy plul jazyk 36 týdnů v kontejneru
+19.   [ T ] A I L               Příkaz -f: sleduješ průběžný výpis systémových logů i bublání guláše
+20.   [ Á ] R I E               Zpěvní forma v opeře i zvuk syčení páry unikající zpod těžké litinové poklice
+21.   [ H ] U S Á K             Jeho „děti“ ze 70. let právě odcházejí do penze a bourají rozpočet
+22.   [ N ] U L L               /dev/null: černá díra na chybové hlášky i vládní sliby o windfall tax
+23.   [ I ] N K V I Z I C E     Noční pořad TV Mystery: templářské pergameny, Gisors a mučicí lavice
+24.   [ B ] O N D Y             Egon: Invalidní sourozenci, podzemní filozofie a totalitní realismus
+25.   [ E ] U R O C L E A R     Belgický trezor v Bruselu strážící 260 miliard eur ruských deviz
+26.   [ Z ] W S P               Zero-Width Space U+200B: neviditelná mezera pro boty i skryté bankovní marže
+27.   [ S ] M E T A N A         Kelímek sladké 33% smetany s moukou zahušťující pětihodinový svár
+28.   [ Á ] R Ó N               Biblický velekněz, jehož hůl kvetla mimozemskou nanotechnologií
+29.   [ D ] A D A               Curyšský Cabaret Voltaire 1916: Tristan Tzara, náhoda a rozstříhané noviny
+30.   [ L ] U N A C E           Synodický měsíční cyklus 29,53 dne, podle nějž se pečetí samizdat
+31.   [ A ] R G E N T I N A     Pampa, odkud chlaďák vezl maso půl roku kolem světa do vinohradského Lidlu
+
+
+TAJENKA KŘÍŽOVKY:  
+[ P O Š L I   J A Z Y K   D O   R O U R Y   A   T Á H N I   B E Z   S Á D L A ]
+
+
+--- DOPLŇKOVÝ NOČNÍ PROGRAM TV MYSTERY (POCTA POZDNÍMU UNDERGROUNDU): ---
+- 22:00 Vetřelci dávnověku: Byli stavitelé Karlštejna napojeni na POSIX shm? (Hypotéza badatelů, že Karel IV. synchronizoval svatovítské relikviáře přes lock-free ring buffery).
+- 23:15 Proutkaři v jáchymovských lágrech: Uranové záření 50. let a telepatický odposlech. (Mimosmyslové hledání bohatých žil pro sovětskou atomovku bez Geigerova počítače).
+- 00:30 Ztracený pergamen z Chinonu: Proč Jacques de Molay v templářském guláši zakázal vepřové sádlo? (Forenzní rozbor stravy templářských rytířů z roku 1307 a kánon cibule 1:1).
+- 01:45 Paranormální teletext: Duch Ivana Martina Jirouse na frekvenci 144.800 MHz. (Měření spektrálního rušení televizního vysílače Cukrák v pásmu radioamatérů).
+- 02:50 Zpomalení proudu AMOC a tajemství mrazírenské lodi z Buenos Aires. (Záhada bludného kontejneru plujícího 36 týdnů bez posádky přímo do mrazicího boxu na Vinohradské).
+- 04:00 Monotónní zkušební kmitočet 1000 Hz a zrnění obrazovky. (Finální uzemnění a tiché pohlazení před ranním probuzením kontinentální elektrické sítě na 50,014 Hz).
 
 --τέχνη & kof
 

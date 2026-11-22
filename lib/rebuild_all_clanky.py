@@ -950,19 +950,19 @@ def process_all_articles():
         with open(tex_path, "r", encoding="utf-8") as f:
             tex_full = f.read()
 
-        # Update geometry and column layout to landscape and 3 columns
-        tex_full = re.sub(r"\\usepackage\[[^\]]*geometry\]\{geometry\}|\\usepackage\{geometry\}", r"\\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{geometry}", tex_full)
-        tex_full = re.sub(r"\\documentclass\[[^\]]*\]\{(extarticle|article)\}", r"\\documentclass[a4paper,landscape,8pt]{\1}", tex_full)
-        tex_full = re.sub(r"\\setlength\{\\columnsep\}\{[^}]*\}", r"\\setlength{\\columnsep}{16pt}", tex_full)
+        # Update geometry and column layout to portrait and 2 columns
+        tex_full = re.sub(r"\\usepackage\[[^\]]*geometry\]\{geometry\}|\\usepackage\{geometry\}", r"\\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}", tex_full)
+        tex_full = re.sub(r"\\documentclass\[[^\]]*\]\{(extarticle|article)\}", r"\\documentclass[a4paper,9pt]{\1}", tex_full)
+        tex_full = re.sub(r"\\setlength\{\\columnsep\}\{[^}]*\}", r"\\setlength{\\columnsep}{18pt}", tex_full)
         tex_full = re.sub(r"\\setlength\{\\columnseprule\}\{[^}]*\}", r"\\setlength{\\columnseprule}{0.8pt}", tex_full)
 
-        # Ensure illustration block inside \begin{multicols}{3} uses ../../assets/... and updated caption
+        # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
         ill_rel = f"../../{meta['ill']}"
         cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
         ill_latex_block = (
-            "\\begin{multicols}{3}\n"
+            "\\begin{multicols}{2}\n"
             "\\begin{center}\n"
-            f"\\includegraphics[width=0.94\\linewidth]{{{ill_rel}}}\\\\[2pt]\n"
+            f"\\includegraphics[width=0.96\\linewidth]{{{ill_rel}}}\\\\[3pt]\n"
             f"{{\\scriptsize\\foliofont {cap_escaped}}}\n"
             "\\end{center}\\vspace{4pt}\n"
         )
@@ -978,6 +978,8 @@ def process_all_articles():
             )
         else:
             tex_full = re.sub(r"\\begin\{multicols\}\{[23]\}", ill_latex_block, tex_full, count=1)
+
+        tex_full = tex_full.replace(r"\begin{multicols}{3}", r"\begin{multicols}{2}")
 
         with open(tex_path, "w", encoding="utf-8") as f:
             f.write(tex_full)

@@ -637,7 +637,7 @@ def render_html(issue, output_path):
     }
     .columns {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
         align-items: start;
     }
@@ -654,13 +654,13 @@ def render_html(issue, output_path):
         padding-left: 20px;
     }
     .art-two-col, .art-three-col {
-        column-count: 3;
+        column-count: 2;
         column-gap: 22px;
         column-rule: 1.2px solid #444444;
         text-align: justify;
         hyphens: auto;
         -webkit-hyphens: auto;
-        font-size: 8.2pt;
+        font-size: 8.8pt;
         line-height: 1.40;
         color: #222222;
         overflow-wrap: break-word;
@@ -1920,8 +1920,8 @@ def render_latex(issue, output_path):
     stamp borders, raw typesetting.
     """
     tex = []
-    tex.append(r"\documentclass[a4paper,landscape,8pt]{article}")
-    tex.append(r"\usepackage[a4paper,landscape,top=10mm,bottom=11mm,left=10mm,right=10mm,headheight=11pt,headsep=3mm,footskip=6mm]{geometry}")
+    tex.append(r"\documentclass[a4paper,9pt]{article}")
+    tex.append(r"\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}")
     tex.append(r"\usepackage{fontspec}")
     tex.append(r"\usepackage{amsmath,amssymb}")
     tex.append(r"\usepackage{microtype}")
@@ -1945,11 +1945,11 @@ def render_latex(issue, output_path):
     tex.append(r"\usepackage{titlesec}")
     tex.append(SAFEFORMULA_LATEX_DEF)
     tex.append(r"\sloppy")
-    tex.append(r"\emergencystretch=4.5em")
+    tex.append(r"\emergencystretch=3.5em")
     tex.append(r"\tolerance=5000")
     tex.append(r"\hbadness=5000")
     tex.append(r"\hfuzz=2pt")
-    tex.append(r"\setlength{\columnsep}{16pt}")
+    tex.append(r"\setlength{\columnsep}{18pt}")
     tex.append(r"\setlength{\columnseprule}{0.8pt}")
     tex.append(r"\setlength{\parindent}{0pt}")
     tex.append(r"\setlength{\parskip}{2.5pt}")
@@ -1985,8 +1985,8 @@ def render_latex(issue, output_path):
     tex.append(r"{\itshape\small " + latex_escape(issue.get('editorial', '')).replace('\n\n', r'\par\vspace{2pt} ').replace('\n', ' ') + r"}}}")
     tex.append(r"\vspace{6pt}")
 
-    # Three columns start for entire broadsheet body
-    tex.append(r"\begin{multicols}{3}")
+    # Two columns start for entire broadsheet body
+    tex.append(r"\begin{multicols}{2}")
 
     # PEREX
     if issue.get('perex'):

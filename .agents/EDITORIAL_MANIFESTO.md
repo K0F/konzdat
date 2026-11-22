@@ -36,3 +36,11 @@ We chronicle the authentic cultural underground of Prague and beyond:
 - Každý redakční článek, esej, fejeton a zpráva z terénu musí být bez výjimky zakončena autorským podpisem:
   `--τέχνη & kof`
 
+### 6. Tone & Grounding Canon (Fakta, Černý humor, Absurdno & Uzemňující láska)
+Všechny články Konzdatu musí bezpodmínečně stát na pevném kvartetu:
+1. **Tvrdá faktická a forenzní data:** Přesná čísla (ČNB, Euroclear, OSN OHCHR, UK MoD, fyzikální mHz sítě, poměr surovin 1:1, zákony, reálné statistiky a archivní prameny).
+2. **Černý humor:** Suchý, kousavý nadhled nad absurditou aparátů, institucí i lidské konečnosti.
+3. **Nadsázka a absurdno:** Odvážné hyperboly, dadaistické asociace, programy TV Mystery, mimozemšťané na Karlštejně a byrokratická panoptika.
+4. **Hluboká, uzemňující láska ke čtenáři:** Žádný cynismus ani akademický chlad; text musí čtenáře po všech otřesech s něhou obejmout, uzemnit u teplého stolu, vrátit mu dech a nabídnout pokojné ztišení u poctivého jídla, rodinné paměti a lidské sounáležitosti.
+
+

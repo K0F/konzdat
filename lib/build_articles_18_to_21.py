@@ -559,7 +559,7 @@ def markdown_to_html(art, md_content):
             margin-top: 6px;
         }}
         .content-cols {{
-            column-count: 3;
+            column-count: 2;
             column-gap: 22px;
             column-rule: 0.8pt solid #333;
             text-align: justify;
