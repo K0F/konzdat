@@ -128,6 +128,7 @@ ARTICLES = [
     },
     {
         "slug": "24_velka_mozaika_prelomu_kapital_pamet_a_gulas",
+        "orientation": "portrait",
         "num": "XXIV",
         "title": "VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA",
         "subtitle": "Forenzní studie o politické moci bankovního kapitálu, 260 miliardách eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou",
@@ -302,8 +303,8 @@ def generate_latex(art, md_content):
     title_escaped = art['title'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
     subtitle_escaped = art['subtitle'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
 
-    tex = f"""\\documentclass[a4paper,landscape,8pt]{{extarticle}}
-\\usepackage[a4paper,landscape,top=10mm,bottom=10mm,left=10mm,right=10mm,headheight=10pt,headsep=3mm,footskip=5mm]{{geometry}}
+    tex = f"""\\documentclass[a4paper,9pt]{{article}}
+\\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{{geometry}}
 \\usepackage{{fontspec}}
 \\defaultfontfeatures{{Kerning=On,Ligatures=TeX}}
 
@@ -369,7 +370,7 @@ def generate_latex(art, md_content):
 
 \\vspace{{2pt}}
 
-\\begin{{multicols}}{{3}}
+\\begin{{multicols}}{{2}}
 \\begin{{center}}
 \\includegraphics[width=0.94\\linewidth]{{{ill_rel}}}\\\\[2pt]
 {{\\scriptsize\\foliofont {cap_escaped}}}
@@ -514,7 +515,7 @@ def markdown_to_html(art, md_content):
             font-family: "Linux Libertine O", "Times New Roman", serif;
             font-size: 9.5pt;
             line-height: 1.35;
-            max-width: 1420px;
+            max-width: {'980px' if art.get('orientation') == 'portrait' else '1420px'};
             margin: 0 auto;
             padding: 18px 24px;
             overflow-wrap: break-word;

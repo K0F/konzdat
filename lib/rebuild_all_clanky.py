@@ -672,7 +672,7 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
     <title>{num}. {title} — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {{
-            size: landscape;
+            size: portrait;
             margin: 8mm;
         }}
         * {{
@@ -684,7 +684,7 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
             font-size: 10pt;
             line-height: 1.40;
-            max-width: 1420px;
+            max-width: 980px;
             margin: 14px auto;
             padding: 20px 24px;
             border: 2px solid #333;
@@ -745,7 +745,7 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             color: #333;
         }}
         .columns {{
-            column-count: 3;
+            column-count: 2;
             column-gap: 24px;
             column-rule: 1.2px solid #444;
         }}
