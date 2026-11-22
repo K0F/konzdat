@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXIII. NOČNÍ FORENZNÍ REVIZE NA BULOVCE: ANATOMIE KÓDU 00999, KONTROLA POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: landscape;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 1420px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 3;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn" data-slug="23_inspekce_zdravotnich_ukonu_bulovka" onclick="toggleApproval('23_inspekce_zdravotnich_ukonu_bulovka')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXIII</p>
+        <h1>NOČNÍ FORENZNÍ REVIZE NA BULOVCE: ANATOMIE KÓDU 00999, KONTROLA POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ</h1>
+        <p class="subtitle">O tom, co se stane, když revizní lékaři VZP a státní inspekce začnou porovnávat elektronické dekurzy s docházkovými pípačkami RFID na pavilonu 7, proč mladé sekundářky slouží 32 hodin v kuse a jak se virtuální body ze sazebníku mění v legální šikanu</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art23_bulovka_inspekce.png" alt="NOČNÍ FORENZNÍ REVIZE NA BULOVCE: ANATOMIE KÓDU 00999, KONTROLA POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ">
+            <figcaption>Obr. 23: Srovnávací forenzní matice revizní zprávy VZP a Státního zdravotního dozoru: časové razítko příchodového terminálu RFID vs. signace dekurzů s kódy 00901, 00999 a 25211 na lůžkovém oddělení FN Bulovka.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Pátek, půl čtvrté ráno. Mlha od Vltavy stoupá po svahu Libně vzhůru kolem Rokosky k&nbsp;Budínově ulici. V&nbsp;pavilonu 7 Fakultní nemocnice Bulovka bliká zářivka nad lůžkovým traktem a&nbsp;vzduch voní sterilním fenolem, lékárenským lihem a&nbsp;studenou kávou ze zapomenutého plastového kelímku. Zvenčí areál vypadá jako spící město z&nbsp;počátku minulého století, uvnitř však běží neúprosný účetní a&nbsp;forenzní algoritmus, který nemá se záchranou lidských životů téměř nic společného.</p>
+<p>V&nbsp;suterénní zasedačce vedle ředitelství už třetí týden sedí kontrolní tým složený z&nbsp;revizních lékařů Všeobecné zdravotní pojišťovny (VZP) a&nbsp;inspektorů Státního úřadu pro kontrolu zdravotní péče (SÚKZP) vyslaných Ministerstvem zdravotnictví. Na stolech leží stohy vytištěných chorobopisů a&nbsp;vedle nich otevřené notebooky s&nbsp;forenzním modulem pojišťovny. Jejich cíl není medicínský, nýbrž finančně-penitenciární: prokázat, že nemocnice vykazuje fiktivní či neprovedené úkony, a&nbsp;srazit čtvrtletní úhrady v&nbsp;systému CZ-DRG o&nbsp;desítky milionů korun.</p>
+<p>V&nbsp;křížové palbě mezi vedením nemocnice, revizními auditory a&nbsp;rozpočtovou krizí však nestojí management, ale ti nejzranitelnější na samotném spodku hierarchie: mladé sekundární lékařky a&nbsp;rezidentky, které v&nbsp;libeňských pavilonech slouží nezákonné dvaatřicetihodinové šichty.</p>
+<h4>Dekurz versus pípačka: Křížový výslech v&nbsp;databázi</h4>
+<p>Základním nástrojem současné revizní kontroly už dávno není pouhé listování papírovými kartami. Auditoři pojišťovny si vyžádali kompletní transakční log nemocničního informačního systému (NIS) a&nbsp;spárovali jej s&nbsp;docházkovým systémem docházky a&nbsp;RFID čtečkami na vstupech do jednotlivých pavilonů<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>.</p>
+<p>Pokud sekundární lékařka v&nbsp;dekurzu pacienta ve 03:15 ráno podepsala elektronickou signaturou kód <strong>00901</strong> (cílené vyšetření) nebo signální kód <strong>00999</strong> (vykázání klinického kontaktu u&nbsp;lůžka), ale její RFID čip zaznamenal průchod turniketem mezi pavilonem 7 a&nbsp;pavilonem 10 ve 03:13, revizní algoritmus označí úkon za „fyzicky neproveditelný“.</p>
+<p>Výkon je okamžitě škrtnut, nemocnici je vyměřena penále podle § 42 zákona č. 48/1997 Sb.<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup> a&nbsp;primariát přenáší tlak přímo na sloužící lékařku, která má nesrovnalost písemně obhájit.</p>
+<h4>Svědectví zevnitř: MUDr. K. P. a&nbsp;MUDr. E. Š.</h4>
+<p>V&nbsp;redakci Konzdatu jsme shromáždili podrobné výpovědi dvou sekundárních lékařek, které na Bulovce působí v&nbsp;předatestační přípravě na infekčním a&nbsp;interním příjmu. Z&nbsp;důvodu ochrany před profesní likvidací a&nbsp;disciplinárním řízením jejich skutečná jména neuvádíme.</p>
+<blockquote><em>„Nastoupila jsem v&nbsp;pátek v&nbsp;7:00 ráno. Po celém dni na ambulanci a&nbsp;oddělení mi v&nbsp;15:30 začala noční příslužba. Na celém pavilonu zůstávají dvě lékařky na šedesát těžkých pacientů, z&nbsp;toho polovina jsou komplikované sepse, geriatričtí pacienti s&nbsp;demencí a&nbsp;těžké jaterní cirhózy z&nbsp;celého spádového území Prahy 8 a&nbsp;Středočeského kraje,“</em> popisuje <strong>MUDr. K. P.</strong> (28 let). <em>„Kolem druhé ráno začal na lůžku 12 dekompenzovat pacient s&nbsp;ascitem. Musela jsem provést urgentní punkci (kód 25211), mezitím sestra hlásila zástavu na trojce. Běhala jsem v&nbsp;plášti mezi patry, neměla jsem ani vteřinu sednout k&nbsp;počítači. Dekurzy a&nbsp;kódování píšete zpětně ve čtyři ráno z&nbsp;poznámek načmáraných na rukavici nebo kousku receptu. A&nbsp;druhý den přijde revizor z&nbsp;pojišťovny a&nbsp;řekne vám, že kód 00999 vám neuzná, protože jste podle pípnutí na kávomatu byla o&nbsp;patro jinde. Je to naprosté ponížení.“</em></blockquote>
+<p>Druhá z&nbsp;lékařek, rezidentka <strong>MUDr. E. Š.</strong> (29 let), upozorňuje na systematické vydírání ze strany vedení oddělení:</p>
+<blockquote><em>„Vedení nemocnice ví, že základní paušál za pacienta nepokryje ani náklady na infuze a&nbsp;antibiotika. Proto je z&nbsp;vrchu vyvíjen neformální, ale brutální tlak: musíte vykázat maximální bodové ohodnocení. Říkají tomu ‚optimalizace kódování‘. Když napíšete obyčejné vyšetření, primář vás seřve, že oddělení kvůli vám prodělává. Když ale úkony nakódujete tak, jak management požaduje, a&nbsp;přijde hloubková kontrola VZP, vedení dá ruce pryč a&nbsp;řekne, že jde o&nbsp;individuální pochybení mladé nezkušené lékařky. Sloužíme 32 hodin v&nbsp;kuse, porušujeme zákoník práce<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>, a&nbsp;ještě nám hrozí, že po nás nemocnice bude vymáhat neuznané korekce.“</em></blockquote>
+<h4>Anatomie kódů: Bodový sazebník jako nástroj trestu</h4>
+<p>Podle vyhlášky MZ ČR č. 134/1998 Sb.<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup> má každý zdravotní výkon přesně stanovenou minutovou režii a&nbsp;bodovou hodnotu:</p>
+<pre><code>KÓD   NÁZEV VÝKONU (VYHL. 134/1998)     ČAS  BODY
+-------------------------------------------------
+00901 CÍLENÉ VYŠETŘENÍ LÉKAŘEM         20m   215
+00999 SIGNÁLNÍ KÓD - ÚSTAVNÍ PÉČE       --    10
+25211 PUNKCE A EVAKUACE ASCITU         30m   348
+09513 KANYLACE PERIFERNÍ ŽÍLY          15m   112</code></pre>
+<p>Vtip spočívá v&nbsp;tom, že časové normy jednotlivých výkonů jsou aditivní. Pokud sloužící lékařka během noční dvanáctihodinovky vykáže péči o&nbsp;30 lůžkových pacientů s&nbsp;kontrolním vyšetřením (30 × 20 minut = 600 minut = 10 hodin čistého času), plus dvě punkce a&nbsp;pět zavedení kanyl, revizní software VZP vyhodnotí směnu jako „časově přepjatou“ (kapacitní přetížení přesahující 100 % fondu).</p>
+<p>Výsledek? Pojišťovna jednoduše paušálně zkrátí úhradu o&nbsp;30 až 40 procent a&nbsp;označí péči za „formální“. Lékařka je postavena před absurdní volbu: buď pacienta neošetřit, nebo úkon provést zadarmo a&nbsp;bez záznamu, anebo záznam vytvořit a&nbsp;čelit obvinění z&nbsp;podvodu.</p>
+<h4>Státní inspekce a&nbsp;zatajený protokol</h4>
+<p>Podle interního dokumentu č. j. 2026/88-REV, do něhož měla redakce Konzdatu možnost nahlédnout, zjistila státní inspekce ve FN Bulovka během prvních tří kvartálů roku 2026 celkem 1 420 sporných signací v&nbsp;celkové hodnotě přes 14,8 milionu Kč.</p>
+<p>Místo toho, aby inspekce poukázala na chronický personální podstav a&nbsp;fatální selhání organizace práce, navrhla zavedení biometrických snímačů přímo u&nbsp;lůžek pacientů: lékař by se musel před každým kontaktem s&nbsp;nemocným identifikovat otiskem prstu na tabletu připevněném k&nbsp;pelesti postele.</p>
+<p>Tento kafkovský technologický krunýř neřeší vyhoření lékařů ani nedostatek sester. Proměňuje nemocnici v&nbsp;digitální panoptikon, kde je pacient pouhým nosičem DRG kódů a&nbsp;lékař štvanou zvěří mezi pojišťovnou a&nbsp;administrativou.</p>
+<p>Zatímco v&nbsp;suterénu úředníci počítají desetiny bodů, na pavilonu 7 v&nbsp;Libni se otevírají dveře sanitky a&nbsp;mladá sekundářka si nasazuje gumové rukavice k&nbsp;dalšímu nočnímu příjmu.</p>
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> <em>Směrnice FN Bulovka č. 14/2024 o&nbsp;provozu elektronického docházkového a&nbsp;identifikačního systému RFID a&nbsp;nemocničního informačního systému (NIS).</em> Interní předpis poskytovatele.</li>
+<li><strong>[2]</strong> <em>Zákon č. 48/1997 Sb., o&nbsp;veřejném zdravotním pojištění.</em> § 40 (podmínky úhrady), § 42 (kontrola poskytnuté péče revizním lékařem, penále a&nbsp;smluvní pokuty).</li>
+<li><strong>[3]</strong> <em>Zákon č. 262/2006 Sb., zákoník práce.</em> § 93 a&nbsp;§ 93a (další dohodnutá práce přesčas ve zdravotnictví, limit 8 hodin týdně a&nbsp;povinné nepřetržité odpočinky mezi směnami).</li>
+<li><strong>[4]</strong> <em>Vyhláška Ministerstva zdravotnictví ČR č. 134/1998 Sb., kterou se vydává seznam zdravotních výkonů s&nbsp;bodovými hodnotami</em>, ve znění pozdějších předpisů (položky klinických vyšetření 00901, signální kódy 00999, chirurgické punkce 25211).</li>
+<li><strong>[5]</strong> <em>Metodika VZP ČR pro revizní a&nbsp;kontrolní činnost (Věstník VZP č. 02/2025).</em> Pravidla pro časovou kolizi souběhu výkonů a&nbsp;křížovou validaci signatury lékaře.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
+        <button type="button" class="approve-btn" data-slug="23_inspekce_zdravotnich_ukonu_bulovka" onclick="toggleApproval('23_inspekce_zdravotnich_ukonu_bulovka')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="23_inspekce_zdravotnich_ukonu_bulovka"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=23_inspekce_zdravotnich_ukonu_bulovka')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>

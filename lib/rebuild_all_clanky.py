@@ -184,6 +184,13 @@ ARTICLE_META = {
         "subtitle": "O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu",
         "ill": "assets/art22_lagrange_spirograph.png",
         "caption": "Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5."
+    },
+    "23_inspekce_zdravotnich_ukonu_bulovka": {
+        "num": "XXIII",
+        "title": "NOČNÍ FORENZNÍ REVIZE NA BULOVCE: ANATOMIE KÓDU 00999, KONTROLA POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ",
+        "subtitle": "O tom, co se stane, když revizní lékaři VZP a státní inspekce začnou porovnávat elektronické dekurzy s docházkovými pípačkami RFID na pavilonu 7, proč mladé sekundářky slouží 32 hodin v kuse a jak se virtuální body ze sazebníku mění v legální šikanu",
+        "ill": "assets/art23_bulovka_inspekce.png",
+        "caption": "Obr. 23: Srovnávací forenzní matice revizní zprávy VZP a Státního zdravotního dozoru: časové razítko příchodového terminálu RFID vs. signace dekurzů s kódy 00901, 00999 a 25211 na lůžkovém oddělení FN Bulovka."
     }
 }
 
