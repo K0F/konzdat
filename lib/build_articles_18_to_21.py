@@ -145,6 +145,16 @@ ARTICLES = [
         "rubric": "GLOBÁLNÍ SVODKA TISKU, BASTLÍŘSKÉ PODZEMÍ, STŘEDOZEM & ALŽÍRSKÝ COMBAT",
         "ill": "assets/art25_global_press_triptych.png",
         "caption": "Obr. 25: Globální triptych rozhraní: Hypersonická balistická trajektorie Orešniku vs. Obvodová deska Apolla v KiCadu vs. Sousedské hospodaření a klid v Kraji (49,998 Hz)."
+    },
+    {
+        "slug": "26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley",
+        "orientation": "portrait",
+        "num": "XXVI",
+        "title": "APOKALYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«",
+        "subtitle": "Forenzní rozbor toho, co se stane, když se senátor z Vermontu podívá do očí šéfům Big Techu stavícím umělého Boha za sedm bilionů dolarů, proč 3 nejbohatší lidé v USA vlastní víc než 165 milionů spoluobčanů a jak se z občanského odporu stal formulář s automatickou odpovědí generovanou tou samou neurální sítí",
+        "rubric": "AMERICKÁ OLIGARCHIE, AGI THEODICEA, BERNIE SANDERS & TECHNOFEUDALISMUS",
+        "ill": "assets/art26_sanders_agi_oligarchy.png",
+        "caption": "Obr. 26: Tripartitní mocenský diagram AGI: Senátní pult Bernieho Sanderse (návrh 32hodinového týdne S.3832) vs. Křemíkový monolit Silicon Valley ($10T Capex a bunkry miliardářů) vs. Rozevírající se nůžky bohatství a bezradný formulář Form 404 »Kontaktuj svého senátora«."
     }
 ]
 
@@ -308,10 +318,10 @@ def generate_latex(art, md_content):
     body = markdown_to_latex_body(md_content)
     safe_def = SAFEFORMULA_LATEX_DEF
     ill_rel = f"../../{art['ill']}"
-    cap_escaped = art['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
-    rubric_escaped = art['rubric'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
-    title_escaped = art['title'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
-    subtitle_escaped = art['subtitle'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
+    cap_escaped = art['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
+    rubric_escaped = art['rubric'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
+    title_escaped = art['title'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
+    subtitle_escaped = art['subtitle'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
 
     tex = f"""\\documentclass[a4paper,9pt]{{article}}
 \\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{{geometry}}

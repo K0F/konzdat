@@ -205,6 +205,13 @@ ARTICLE_META = {
         "subtitle": "Forenzní triptych týdne od mezinárodních zatykačů v Haagu, kinetických hlavic v Dněpru a tajných archivů po 22 let svobodného FreeCADu, zloděje za novojičínským komínem a Gandalfovu útěchu v Kraji",
         "ill": "assets/art25_global_press_triptych.png",
         "caption": "Obr. 25: Globální triptych rozhraní: Hypersonická balistická trajektorie Orešniku vs. Obvodová deska Apolla v KiCadu vs. Sousedské hospodaření a klid v Kraji (49,998 Hz)."
+    },
+    "26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley": {
+        "num": "XXVI",
+        "title": "APOKALYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«",
+        "subtitle": "Forenzní rozbor toho, co se stane, když se senátor z Vermontu podívá do očí šéfům Big Techu stavícím umělého Boha za sedm bilionů dolarů, proč 3 nejbohatší lidé v USA vlastní víc než 165 milionů spoluobčanů a jak se z občanského odporu stal formulář s automatickou odpovědí generovanou tou samou neurální sítí",
+        "ill": "assets/art26_sanders_agi_oligarchy.png",
+        "caption": "Obr. 26: Tripartitní mocenský diagram AGI: Senátní pult Bernieho Sanderse (návrh 32hodinového týdne S.3832) vs. Křemíkový monolit Silicon Valley ($10T Capex a bunkry miliardářů) vs. Rozevírající se nůžky bohatství a bezradný formulář Form 404 »Kontaktuj svého senátora«."
     }
 }
 
@@ -965,7 +972,7 @@ def process_all_articles():
 
         # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
         ill_rel = f"../../{meta['ill']}"
-        cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#')
+        cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
         ill_latex_block = (
             "\\begin{multicols}{2}\n"
             "\\begin{center}\n"
