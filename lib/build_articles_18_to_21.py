@@ -135,6 +135,16 @@ ARTICLES = [
         "rubric": "EVROPSKÁ MOZAIKA, SÍLA BANK, HISTORICKÁ PAMĚŤ & KOFŮV PŘEDADVENTNÍ KÁNON",
         "ill": "assets/art24_global_mosaic_matrix.png",
         "caption": "Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro)."
+    },
+    {
+        "slug": "25_svodka_tisku_oresnik_kicad_a_maslove_inferno",
+        "orientation": "portrait",
+        "num": "XXV",
+        "title": "GLOBÁLNÍ SVODKA PŘELOMU: HYPERSONICKÝ OREŠNIK, KICAD APOLLO, MÁSLOVÉ INFERNO A CAMUSŮV COMBAT",
+        "subtitle": "Forenzní triptych týdne od mezinárodních zatykačů v Haagu, kinetických hlavic v Dněpru a tajných archivů po 22 let svobodného FreeCADu, zloděje za novojičínským komínem a Gandalfovu útěchu v Kraji",
+        "rubric": "GLOBÁLNÍ SVODKA TISKU, BASTLÍŘSKÉ PODZEMÍ, STŘEDOZEM & ALŽÍRSKÝ COMBAT",
+        "ill": "assets/art25_global_press_triptych.png",
+        "caption": "Obr. 25: Globální triptych rozhraní: Hypersonická balistická trajektorie Orešniku vs. Obvodová deska Apolla v KiCadu vs. Sousedské hospodaření a klid v Kraji (49,998 Hz)."
     }
 ]
 
