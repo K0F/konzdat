@@ -4,6 +4,10 @@
 
 ![Obr. 5: Kaskádový pád indexů S&P 500 a NASDAQ na Wall Street oproti stabilnímu 50,000 Hz tepu fyzické sítě a pekařské pece.](../../assets/art05_nyse_crash_chart.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Sledujeme-li v těchto listopadových dnech přímé přenosy a grafy z newyorské burzy cenných papírů (NYSE) a technologického trhu NASDAQ, vidíme obraz, který finanční komentátoři s oblibou popisují téměř apokalyptickými slovy. Po zprávách o volebním obratu ve Spojených státech, politické prohře Donalda Trumpa a náhlé nejistotě kolem budoucích celních, daňových a emisních sazeb zamířily křivky hlavních akciových indexů střemhlav dolů[1]. Během několika málo obchodních hodin se z burzovních tabulek vypařily stovky miliard dolarů účetní hodnoty.
 
 ### Pravidlo „Spekulanti budou spekulovat“ a kladná zpětná vazba

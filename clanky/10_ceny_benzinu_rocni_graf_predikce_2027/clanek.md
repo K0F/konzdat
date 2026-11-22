@@ -4,6 +4,10 @@
 
 ![Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027.](../../assets/art10_benzin_2026_2027_graf.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Když se člověk dívá na totemy čerpacích stanic za uplynulých dvanáct měsíců (od listopadu 2025 do listopadu 2026), vidí na první pohled zdánlivě chaotické kolísání mezi 34,80 a 41,80 korunami za litr automobilového benzínu Natural 95[1]. Převedeme-li si ale tato čísla do roční časové řady a položíme-li pod ně světovou cenu surové ropy Brent, směnný kurz koruny vůči dolaru a daňové vzorce, vystoupí před námi poměrně přesná soustava několika spojených nádob.
 
 ### Co jsme naměřili v uplynulém roce: Čtyři vlny na stojanech

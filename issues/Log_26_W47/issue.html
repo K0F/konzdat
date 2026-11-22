@@ -211,7 +211,7 @@
     }
     .columns {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
         align-items: start;
     }
@@ -228,13 +228,13 @@
         padding-left: 20px;
     }
     .art-two-col, .art-three-col {
-        column-count: 3;
+        column-count: 2;
         column-gap: 22px;
         column-rule: 1.2px solid #444444;
         text-align: justify;
         hyphens: auto;
         -webkit-hyphens: auto;
-        font-size: 8.2pt;
+        font-size: 8.8pt;
         line-height: 1.40;
         color: #222222;
         overflow-wrap: break-word;
@@ -501,9 +501,9 @@
 <div class='subtitle'>KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
 <div class='masthead-bar'>
 <span>VOL: KONZDAT Log_26_W47 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
-<span>CYKLUS: 7-DAY ENCLOSED CYCLE [NOV 15 - NOV 21, 2026]</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [NOV 16 - NOV 22, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 332. SYNODICKÁ LUNACE | 🌔 Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.408 | Illumination: 91.8%</span>
+<span>LUNA: 332. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.448 | Illumination: 97.4%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -551,10 +551,10 @@ Pojďme to trochu rozbít))
 <div style='font-size:8pt; margin-bottom:10px; font-style:italic;'>Do současného čísla a výtisku vstupují výhradně články, které prošly redakčním schválením (tlačítko <b>[ APPROVED ]</b> u článku). Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>
 <div style='background:#dcdcdc; border:1px solid #444; padding:8px 10px; margin-bottom:14px; font-family:monospace; font-size:8pt;'>
 <div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>
-<span><b>STAV SCHVÁLENÍ DO ČÍSLA:</b> <span id='approved-counter' style='background:#004d40; color:#fff; padding:1px 6px; font-weight:bold;'>12 / 22 APPROVED</span></span>
+<span><b>STAV SCHVÁLENÍ DO ČÍSLA:</b> <span id='approved-counter' style='background:#004d40; color:#fff; padding:1px 6px; font-weight:bold;'>13 / 28 APPROVED</span></span>
 <a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a>
 </div>
-<details style='margin-top:6px;'><summary style='cursor:pointer; font-weight:bold; color:#222;'>[ + Přehled a schvalování článků pro toto číslo (12/22 schváleno) ]</summary>
+<details style='margin-top:6px;'><summary style='cursor:pointer; font-weight:bold; color:#222;'>[ + Přehled a schvalování článků pro toto číslo (13/28 schváleno) ]</summary>
 <div style='margin-top:8px; display:flex; flex-direction:column; gap:5px;'>
 <div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
 <div><b>[I]</b> <a href='/konzdat/clanky/01_prazdne_znaky_a_steganografie_botu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</a></div>
@@ -644,6 +644,30 @@ Pojďme to trochu rozbít))
 <div><b>[XXII]</b> <a href='/konzdat/clanky/22_lagrange_spirograph_a_depece_esa/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU</a></div>
 <button type='button' class='konzdat-approve-btn' data-slug='22_lagrange_spirograph_a_depece_esa' data-approved='0' onclick='toggleArticleApproval("22_lagrange_spirograph_a_depece_esa", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
 </div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIII]</b> <a href='/konzdat/clanky/23_bankovni_oligopol_stat_bez_penez_a_menova_ustava/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BANKOVNÍ OLIGOPOL, STÁT BEZ PENĚZ A MĚNOVÁ ÚSTAVA: KDO SKUTEČNĚ VLÁDNE REPUBLICE?</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='23_bankovni_oligopol_stat_bez_penez_a_menova_ustava' data-approved='1' onclick='toggleArticleApproval("23_bankovni_oligopol_stat_bez_penez_a_menova_ustava", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIII]</b> <a href='/konzdat/clanky/23_inspekce_zdravotnich_ukonu_bulovka/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>NOČNÍ PŘEPADOVÁ KONTROLA NA BULOVCE: ANATOMIE KÓDU 00999, AUDIT POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='23_inspekce_zdravotnich_ukonu_bulovka' data-approved='0' onclick='toggleArticleApproval("23_inspekce_zdravotnich_ukonu_bulovka", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIV]</b> <a href='/konzdat/clanky/24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='24_velka_mozaika_prelomu_kapital_pamet_a_gulas' data-approved='0' onclick='toggleArticleApproval("24_velka_mozaika_prelomu_kapital_pamet_a_gulas", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXV]</b> <a href='/konzdat/clanky/25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>GLOBÁLNÍ TISKOVÝ TRIPTYCH: HYPERSONICKÝ OREŠNIK, 22 LET FREECADU, ZATYKAČ V HAAGU, VIKTORIÁNSKÁ MLHA A BOJ O MÁSLO ZA STOVKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='25_svodka_tisku_oresnik_kicad_a_maslove_inferno' data-approved='0' onclick='toggleArticleApproval("25_svodka_tisku_oresnik_kicad_a_maslove_inferno", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVI]</b> <a href='/konzdat/clanky/26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>APOLYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley' data-approved='0' onclick='toggleArticleApproval("26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVII]</b> <a href='/konzdat/clanky/27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak' data-approved='0' onclick='toggleArticleApproval("27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
 </div></details>
 </div>
 <article data-slug='02_studentske_revoluce_statni_media' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
@@ -654,6 +678,9 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Kavčí hory a&nbsp;Národní třída v&nbsp;listopadu 2026, paměť let 1968 a&nbsp;1989, setrvačnost aparátu ANO a&nbsp;televizní rituál u&nbsp;rodičů</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art02_vysilace_timeline.png' alt='STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026).</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Projdete-li se v&nbsp;těchto listopadových dnech podvečerní Prahou — kolem Národní třídy, přes Ovocný trh nebo vzhůru na větrnou pláň Kavčích hor — narazíte na hloučky studentů s&nbsp;kartony od banánů popsanými tlustým černým fixem. Stojí v&nbsp;sychravém podzimním větru, pískají na plastové píšťalky, rozdávají si čaj z&nbsp;termosek a&nbsp;připomínají vládním úředníkům, že veřejnoprávní rozhlas a&nbsp;televize nepatří žádné politické straně. Je to obraz, který se v&nbsp;českých dějinách vrací s&nbsp;téměř železnou pravidelností, a&nbsp;přesto má v&nbsp;listopadu roku 2026 zvláštní, trochu paradoxní příchuť.</p>
 <h4>Kdo dnes stojí před vysílači a&nbsp;proč</h4>
 <p>Snaha politického hnutí ANO a&nbsp;jeho parlamentních spojenců změnit způsob financování a&nbsp;dosadit do mediálních rad České televize a&nbsp;Českého rozhlasu povolné správce vyvolala okamžitou odezvu především na vysokých a&nbsp;uměleckých školách<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Vedle občanských iniciativ jako <em>Díky, že můžem</em> a&nbsp;Studentské komory Rady vysokých škol se ozvaly akademické senáty a&nbsp;studenti z&nbsp;DAMU, FAMU, UMPRUM, AVU i&nbsp;Filozofické fakulty a&nbsp;Fakulty sociálních věd Univerzity Karlovy. Přidali se dokumentaristé z&nbsp;profesního svazu FITES, Syndikát novinářů a&nbsp;mimopražské univerzity v&nbsp;Brně a&nbsp;Olomouci.</p>
@@ -691,6 +718,9 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Kompletní autorizovaný překlad manifestu, mise Weise7 v&nbsp;Neuköllnu, policejní hrozby BKA pro PRISM a&nbsp;nejnovější intervence (2021–2026)</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/ce_logo_mono.png' alt='MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Aniž bychom si to v&nbsp;každodenním provozu plně uvědomovali, naše současná kultura, jazyk i&nbsp;způsob, jakým přemýšlíme o&nbsp;světě, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Většinu programů, sítí a&nbsp;zařízení jsme si zvykli přijímat pouze pasivně jako uzavřené černé skříňky (<em>black boxes</em>), jejichž povrch je vyleštěný do přívětivého uživatelského rozhraní. Přijmeme-li však roli pouhého poslušného spotřebitele, přijímáme s&nbsp;ní nevědomky i&nbsp;zájmy, předsudky a&nbsp;omezení toho, kdo daný přístroj zkonstruoval.</p>
 <p>Právě z&nbsp;této úvahy vzešla v&nbsp;říjnu roku 2011 v&nbsp;berlínské čtvrti Neukölln práce trojice inženýrů, umělců a&nbsp;hackerů — Juliana Olivera, Gordana Savičiće a&nbsp;Danji Vasilieva — nazvaná <em>The Critical Engineering Manifesto</em> (Manifest kritického inženýrství)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Protože tento programový text tvoří už patnáct let jeden ze základních pilířů naší práce v&nbsp;Observatoři a&nbsp;v&nbsp;repozitáři <code>~/src</code>, uvádíme zde jeho úplný český překlad všech jedenácti bodů (číslovaných po programátorském způsobu od nuly):</p>
 <ul>
@@ -738,6 +768,9 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/plate_kucharka_kamila.png' alt='KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 9: 1-bitový ditherovaný sken z&nbsp;autentického ručně psaného sešitu receptů Kamily Peškové a&nbsp;Heleny Heroutové.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Kuře, nudle, ananas. Tak zní záznam z&nbsp;neděle 6. září 1998 a&nbsp;v&nbsp;závorce za ním stojí velkými písmeny „KRYŠTOF“. Našli jsme ho tento týden při hloubkové archeologii archivních disků stanice <code>bazina</code>. Kopali jsme ve svazku <code>/mnt/seagate/MIREK DATA/</code> a&nbsp;v&nbsp;zálohách starých DOSovských kódů v&nbsp;<code>/mnt/data/archive/kof/dos/p/V/</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Čekali jsme staré ovladače a&nbsp;poškozené archivy. Místo toho jsme vykopali rodinnou kuchařku.</p>
 <p>Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a&nbsp;denně provozovaný softwarový systém, který se v&nbsp;naší rodině předával po generace. Spojoval inženýrskou přesnost se starostí o&nbsp;teplo domova a&nbsp;společný stůl. Jinde se dědí příbory. U&nbsp;nás se dědil zdrojový kód.</p>
 <h4>1. Nález v&nbsp;Dejvicích a&nbsp;Bohnicích: Software-salon ALTÁN (Turbo Pascal)</h4>
@@ -795,6 +828,9 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Korelace cen Naturalu 95 s&nbsp;ropou Brent, ropovodem TAL-Plus a&nbsp;modelem zavedení emisních povolenek ETS 2</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art10_benzin_2026_2027_graf.png' alt='CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a&nbsp;predikce pásma ETS 2 pro rok 2027.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Když se člověk dívá na totemy čerpacích stanic za uplynulých dvanáct měsíců (od listopadu 2025 do listopadu 2026), vidí na první pohled zdánlivě chaotické kolísání mezi 34,80 a&nbsp;41,80 korunami za litr automobilového benzínu Natural 95<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Převedeme-li si ale tato čísla do roční časové řady a&nbsp;položíme-li pod ně světovou cenu surové ropy Brent, směnný kurz koruny vůči dolaru a&nbsp;daňové vzorce, vystoupí před námi poměrně přesná soustava několika spojených nádob.</p>
 <h4>Co jsme naměřili v&nbsp;uplynulém roce: Čtyři vlny na stojanech</h4>
 <p>Roční trajektorii cen pohonných hmot v&nbsp;České republice lze rozdělit do čtyř zřetelných období<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>:</p>
@@ -834,6 +870,9 @@ Pojďme to trochu rozbít))
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a&nbsp;šestou hodinou a&nbsp;nelineární syntéza v&nbsp;SuperCollideru jako ranní rituál</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art12_grid50_rano_waveform.png' alt='SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k&nbsp;49,940 Hz) a&nbsp;nelineární FM/heterodynní odezva v&nbsp;SuperCollideru.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Je pět hodin ráno, káva ještě nevychladla a&nbsp;ze sluchátek se ozývá něco, co zní jako dech spícího obra. Tím obrem je kontinentální elektrická síť. Prostředí jako <em>Processing</em> nebo <em>SuperCollider</em> umějí vytvářet „živé“ programy — programy běžící v&nbsp;reálném čase, které přímo komunikují se svým okolím<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. My jim dáváme poslouchat zeď.</p>
 <p>V&nbsp;knize o&nbsp;<em>Processingu</em> jsem používal výraz <em>syntetický obraz</em>. Myslel jsem tím obraz, který není statickou kresbou, ale rodí se v&nbsp;čase ze soustavy logických pravidel a&nbsp;vstupních dat. V&nbsp;naší dílně na periferii Vinohrad dnes pracujeme se <em>syntetickým zvukem</em>. Ten v&nbsp;reálném čase převádí do slyšitelné podoby jemné chvění kontinentální sítě. Je to rozhlas, jehož jediným moderátorem je fyzika.</p>
 <h4>Fyzika kmitočtu 50 Hz: Evropa jako jeden velký setrvačník</h4>
@@ -888,6 +927,9 @@ SynthDef(\grid50_morning, { |freq_grid = 50.000, amp = 0.25|
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>O&nbsp;naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a&nbsp;jak se z&nbsp;dadaistického gagu stalo stomiliardové korporátní náboženství</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art13_markov_chain_matrix.png' alt='ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v&nbsp;Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <h4>I. NÁLEZ V&nbsp;ARCHIVU: PREZIDENT NA MEZERNÍK</h4>
 <p>Ve starších adresářích našeho <em>sketchbooku</em> z&nbsp;let 2014 až 2016 leží mezi pokusy v&nbsp;prostředí <em>Processing</em> drobný, sotva padesátiřádkový program. Jmenuje se <code>MarkovSpeech.pde</code> a&nbsp;patří do rodiny skic <code>markovChainGenerator.pde</code> a&nbsp;<code>markovsTTS.pde</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Po spuštění ukáže malé černé okno o&nbsp;rozměru 640 × 480 bodů, žluté neproporcionální písmo a&nbsp;krátký nadpis v&nbsp;záhlaví:</p>
 <p><code>ONE-BUTTON PRESIDENTIAL SPEECH [STATISTICAL AUTOMATON]</code></p>
@@ -950,6 +992,9 @@ String nextWord(String current) {
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a&nbsp;technicky možné, co na to evropská ochrana spotřebitele a&nbsp;jaká válka o&nbsp;data se právě chystá</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art14_tcf_consent_fanout.png' alt='900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v&nbsp;síti RTB.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Otevřete-li si dnes na telefonu nebo v&nbsp;počítačovém prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek rozměrná tabulka s&nbsp;otázkou na soukromí. Dole svítí velké, přátelsky zelené tlačítko <em>„Souhlasím a&nbsp;přijímám vše“</em>, zatímco možnost takový souhlas odmítnout bývá schovaná v&nbsp;nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.</p>
 <p>Většina čtenářů nad tím v&nbsp;ranním spěchu mávne rukou a&nbsp;na zelené tlačítko klikne, aby už měla klid a&nbsp;mohla si přečíst pět vět o&nbsp;počasí nebo o&nbsp;dopravě. Zkusme se ale podívat s&nbsp;lupou v&nbsp;ruce na to, co se v&nbsp;tom zlomku sekundy pod povrchem webové stránky technicky a&nbsp;právně odehraje.</p>
 <h4>Anatomie jednoho kliknutí: Standard IAB TCF a&nbsp;řetězec TC String</h4>
@@ -991,6 +1036,9 @@ String nextWord(String current) {
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v&nbsp;/etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do mrtvé sítě Zyxelů a&nbsp;hodiny, které přepíšou rozpracovanou práci</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art16_triple_node_config_drift.png' alt='SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a&nbsp;tři místa, kde se konfigurace rozchází.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Existuje zvláštní druh poruchy, který nezpůsobí žádný vir, žádný výpadek proudu ani žádná chyba v&nbsp;jádru systému. Způsobí ho něco mnohem tiššího: skutečnost, že si tři počítače v&nbsp;průběhu jednoho týdne řekly o&nbsp;světě tři mírně odlišné věci. Každý z&nbsp;nich měl pravdu podle svého vlastního souboru. Dohromady vytvořily zmatek, který vypadal jako záhada.</p>
 <p>Tento text není o&nbsp;jednom konkrétním incidentu. Je o&nbsp;architektuře, kterou jsme si v&nbsp;naší dílně postavili sami, protože jsme chtěli mít všechno pod kontrolou a&nbsp;na žádném cizím cloudu. Ukazuje se však, že svoboda mít vlastní servery s&nbsp;sebou nese i&nbsp;povinnost mít vlastní kázeň. A&nbsp;kázeň se nepozná podle toho, jak hezky vypadá konfigurační soubor, ale podle toho, jak se zachová ve chvíli, kdy se tři kopie téhož textu rozejdou o&nbsp;tři týdny.</p>
 <h4>Tři uzly a&nbsp;šest adres</h4>
@@ -1043,6 +1091,9 @@ String nextWord(String current) {
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Co se stane s&nbsp;živým unixovým systémem při skoku o&nbsp;hodinu zpět nebo při plynulém chodu pozpátku: kauzální inverze v&nbsp;make, dekanová vlna 1.00.00 dh36, akustická předtucha v&nbsp;Račím kánonu a&nbsp;bijektivní procesy s&nbsp;nulovou entropií</div>
 <div class='art-two-col'>
 <figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art17_jak_bych_to_jeste_jen_nevzpomnel.png' alt='JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a&nbsp;akustická inverze dozvuku (pre-echo) v&nbsp;bodě zrcadla.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>=======</p>
+<blockquote>f7d41fa (sazba: automatická večerní sazba článků a&nbsp;čísla [2026-11-21 23:55:02])</blockquote>
 <p>Kolem čtvrté hodiny ranní, kdy venku za oknem na Žižkově svítí jen mlha a&nbsp;v&nbsp;terminálu na <code>t520</code> tiše tepe padesátihertzová odchylka rozvodné sítě v&nbsp;<code>/dev/shm/grid50.json</code>, napadne člověka zdánlivě nevinná technická otázka: <em>Co by se vlastně v&nbsp;živém linuxovém systému pokazilo, kdybychom ho teď vrátili o&nbsp;hodinu dozadu? A&nbsp;co kdybychom udělali fork systému, který se od této vteřiny rozběhne pozpátku?</em></p>
 <p>V&nbsp;běžném světě je paměť to, co sahá do minulosti. V&nbsp;operačním systému, jehož hodiny se otočí proti směru příčin a&nbsp;následků, se však minulost a&nbsp;budoucnost prohodí: soubory, které jsme před deseti minutami uložili na disk, leží náhle před námi jako ještě nenarozené události. Člověk se na ně dívá ve výpisu <code>ls -l</code> a&nbsp;říká si s&nbsp;tím podivným pocitem déj\`a&nbsp;vu naruby: <em>jak bych to ještě jen nevzpomněl, vždyť se to přece stane až za čtyřicet minut.</em></p>
 <h4>Anatomie jedné hodiny v&nbsp;protisměru</h4>
@@ -1240,6 +1291,137 @@ print(x + 1.0)</code></pre>
 <li><strong>[1]</strong> Anthropic: <em>Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation</em>, modelcontextprotocol.io, 2024–2026.</li>
 <li><strong>[2]</strong> World Wide Web Consortium (W3C): <em>Server-Sent Events (W3C Recommendation)</em> &amp; <em>IETF RFC 9110: HTTP Semantics</em>, 2022.</li>
 <li><strong>[3]</strong> Pešek, Kryštof &amp; Techné: <em>Techné Safety MCP Server: Izolace souborového kontextu a&nbsp;denylist pro Hugging Face Chat na portu 8085 (<a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/mcp</a>)</em>, archiv Observatoře, listopad 2026.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+</div>
+</article>
+<article data-slug='23_bankovni_oligopol_stat_bez_penez_a_menova_ustava' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
+<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XXIII</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>BANKOVNÍ OLIGOPOL, STÁT BEZ PENĚZ A MĚNOVÁ ÚSTAVA: KDO SKUTEČNĚ VLÁDNE REPUBLICE?</h3></div>
+<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'><button type='button' class='konzdat-approve-btn' data-slug='23_bankovni_oligopol_stat_bez_penez_a_menova_ustava' data-approved='1' onclick='toggleArticleApproval("23_bankovni_oligopol_stat_bez_penez_a_menova_ustava", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 7px; cursor:pointer; border:1px solid #002b24; background:#004d40; color:#fff;'>✓ APPROVED</button> · <a href='/konzdat/clanky/23_bankovni_oligopol_stat_bez_penez_a_menova_ustava/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/23_bankovni_oligopol_stat_bez_penez_a_menova_ustava/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
+</div>
+<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Aneb jak jsme uvěřili pohádce o&nbsp;volené moci, proč komerční banky inkasují stamiliardy z&nbsp;ničeho, co skrývají trezory centrálních bank, jak ústavní soudy narazily na strop finančního diktátu a&nbsp;co se stane, když vyměníme korunu za euro</div>
+<div class='art-two-col'>
+<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art23_banking_oligopoly_money_creation.png' alt='BANKOVNÍ OLIGOPOL, STÁT BEZ PENĚZ A MĚNOVÁ ÚSTAVA: KDO SKUTEČNĚ VLÁDNE REPUBLICE?' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Fig. 1: Asymetrie měnové moci – volený parlament bez peněz versus soukromý bankovní oligopol ovládající emisi úvěrových peněz.</figcaption></figure>
+<p><em>Fig. 1: Asymetrie měnové moci – volený parlament bez peněz versus soukromý bankovní oligopol ovládající emisi úvěrových peněz.</em></p>
+<p>Kolik peněz má v&nbsp;tuto chvíli Česká republika ve své státní pokladně a&nbsp;kolik jich vzniklo pouhým stiskem klávesy Enter v&nbsp;ústředí zahraniční banky na Národní třídě?</p>
+<p>Ráno v&nbsp;tramvaji na Seifertově ulici vytáhnete z&nbsp;kapsy telefon, přiložíte ho k&nbsp;terminálu a&nbsp;pípnete si jízdenku. Na displeji se na vteřinu protočí kolečko, bankovní aplikace vám oznámí odečtení třiceti korun a&nbsp;vy máte pocit, že v&nbsp;ruce držíte suverénní zákonné platidlo svého státu. V&nbsp;kapse vás hřeje papírová bankovka s&nbsp;portrétem Františka Palackého, kterou v&nbsp;neděli v&nbsp;poledne zaplatíte hovězí vývar v&nbsp;hostinci, a&nbsp;ve večerních zprávách sledujete poslance v&nbsp;oblecích, jak se u&nbsp;pultíku ve Sněmovně do krve hádají o&nbsp;každou půlmiliardu na platy učitelů, stavbu obchvatů nebo sociální dávky.</p>
+<p>Celá tato scéna je však ve své podstatě dokonalým divadlem pro voliče. Politici ve skutečnosti dřímají pouhou <strong>domnělou moc</strong>. Žijeme totiž ve státě, který podle oficiální rétoriky nemá peníze téměř na nic a&nbsp;musí si na svůj vlastní provoz neustále půjčovat, zatímco hrstka zahraničních bankovních dcer na jeho území vykazuje každé čtvrtletí desítky miliard korun čistého, ničím neohroženého zisku.</p>
+<p>Podívejme se s&nbsp;lupou v&nbsp;ruce na to, jak tato asymetrie funguje ve skutečnosti (viz Fig. 1).</p>
+<h4>1. Prvotní hřích moderního státu: Kdo doopravdy tvoří peníze?</h4>
+<p>Největší mýtus, který se vyučuje na základních školách a&nbsp;který politici rádi udržují při životě, tvrdí, že peníze tvoří stát a&nbsp;centrální banka, a&nbsp;komerční banky jsou pouze „zprostředkovatelé“, kteří vezmou vklady babiček a&nbsp;půjčí je mladé rodině na byt.</p>
+<p>Je to čistá lež. Jak v&nbsp;roce 2014 ve své přelomové studii otevřeně přiznala samotná britská centrální banka <em>Bank of England</em> (1), v&nbsp;moderním finančním systému <strong>90 až 95 % veškerých peněz v&nbsp;oběhu netvoří stát, ale soukromé komerční banky z&nbsp;čistého vzduchu prostřednictvím úvěru</strong> (tzv. <em>endogenní tvorba peněz</em>).</p>
+<pre><code>[ PARLAMENT / VLÁDA ]                     [ KOMERČNÍ BANKOVNÍ OLIGOPOL ]
+  │                                         │
+  ├─ Zákonný zákaz přímého financování     ├─ Monopol na tvorbu 90%+ peněz úvěrem
+  ├─ Prázdná státní pokladna                ├─ Rozvahy dosahující násobků HDP
+  └─ Odkázán na milost věřitelů            └─ Výběr úroků a odliv dividend
+           │                                         ▲
+           ▼                                         │
+    [ STÁTNÍ DLUHOPISY ] ────────────────────────────┘
+      (Stát platí bankám za to, že mu půjčují jím garantované peníze)</code></pre>
+<p>Když banka poskytne hypotéku na pět milionů korun, nepřevede na účet prodávajícího peníze jiného střadatele. Banka jednoduše v&nbsp;účetním softwaru vytvoří nový zápis: na straně pasiv vytvoří nový vklad (nové peníze v&nbsp;ekonomice) a&nbsp;na straně aktiv novou pohledávku vůči dlužníkovi.</p>
+<p>A&nbsp;tady přichází klíčový systémový zlom: <strong>zatímco stát se pod tlakem neoliberálních doktrín dobrovolně vzdal práva vytvářet peníze bez dluhu, ponechal toto výsostné právo soukromému bankovnímu oligopolu</strong>. Stát je pak nucen vydávat dluhopisy a&nbsp;platit těmto bankám úroky z&nbsp;peněz, jejichž stabilitu sám svou daňovou silou a&nbsp;policií garantuje.</p>
+<h4>2. Centrální banky a&nbsp;jejich tajemství: Čtvrtá moc bez volební odpovědnosti</h4>
+<p>Centrální banky jsou dnes prezentovány jako apolitické chrámy odbornosti. Realita je však mnohem prozaičtější: jde o&nbsp;instituce, které byly v&nbsp;devadesátých letech minulého století ústavně vypreparovány z&nbsp;dosahu demokratické politiky.</p>
+<p>Většina moderních ústav (včetně té české v&nbsp;čl. 98 či Smlouvy o&nbsp;fungování EU v&nbsp;čl. 123) obsahuje <strong>striktní zákaz měnového financování vlád</strong> (2). To znamená:</p>
+<ol>
+<li>Centrální banka nesmí koupit vládní dluhopis přímo od státu, aby vláda mohla postavit železnici nebo nemocnici.</li>
+<li>Vláda musí jít na „volný trh“ a&nbsp;prodat dluhopis soukromým bankám a&nbsp;mezinárodním fondům.</li>
+<li>Centrální banka ale obratem v&nbsp;rámci tzv. operací na volném trhu nebo kvantitativního uvolňování (QE) tyto dluhopisy od soukromých bank ve velkém odkupuje!</li>
+</ol>
+<p>Soukromé banky tak fungují jako státem chráněný a&nbsp;privatizovaný mýtný terminál. Z&nbsp;inkasa úroků z&nbsp;veřejného dluhu si berou bezrizikovou marži, zatímco veškerá ztráta při kolapsu padá na bedra státu v&nbsp;podobě záchranných balíků (<em>bailouts</em>). Centrální banka se stala arbitrem, který rozhoduje, která vláda smí vládnout a&nbsp;jaká hospodářská politika je ještě „přijatelná pro finanční stabilitu“.</p>
+<h4>3. Mezinárodní fronta: Kde ústavní soudy narazily na dluhopisový diktát</h4>
+<p>Tento střet mezi demokratickou vůlí a&nbsp;bankovním oligopolem není teoretický. V&nbsp;uplynulých patnácti letech přerostl v&nbsp;sérii brutálních ústavních a&nbsp;politických bitev po celém světě:</p>
+<h4>A. Velká Británie: Když trh s&nbsp;dluhopisy položí premiérku za 44 dní</h4>
+<p>Ve Velké Británii ovládá trh oligopol <em>Big Four</em> (Barclays, HSBC, Lloyds, NatWest). V&nbsp;září 2022 oznámila premiérka Liz Trussová fiskální rozpočet s&nbsp;daňovými škrty. Reakce bankovních tvůrců trhu a&nbsp;penzijních fondů byla okamžitá: začaly masivně vyprodávat britské státní dluhopisy (<em>gilts</em>) (3). Úroky vyletěly do astronomických výšin, libra se propadla a&nbsp;<em>Bank of England</em> musela hasit hrozící bankrot penzijního systému intervencí za 65 miliard liber. Politický výsledek? Trh uplatnil přímé veto vůči zvolené vládě a&nbsp;premiérka po 44 dnech potupně rezignovala.</p>
+<h4>B. Německo: Spolkový ústavní soud proti všemohoucí ECB</h4>
+<p>V&nbsp;květnu 2020 vynesl německý Spolkový ústavní soud v&nbsp;Karlsruhe (<em>Bundesverfassungsgericht</em> – BVerfG) přelomový rozsudek ve věci <strong>PSPP / Weiss</strong> (4). Soud bezprecedentně konstatoval, že nákupy státních dluhopisů prováděné ECB v&nbsp;bilionech eur jsou částečně <em>ultra vires</em> (vybočující ze svěřených pravomocí). Soudci otevřeně varovali, že nekontrolované operace centrální banky ničí úspory občanů, sanují neodpovědné banky a&nbsp;zbavují německý parlament (<em>Bundestag</em>) jeho základní ústavní výsady: rozpočtové autonomie (<em>Budgetautonomie</em>).</p>
+<h4>C. Portugalsko: Hráz ústavního soudu proti diktátu Trojky</h4>
+<p>Během krize eurozóny v&nbsp;letech 2011–2014 si mezinárodní věřitelé (Trojka: ECB, MMF, EK) vynutili memorandum, které pod záminkou záchrany bankovního sektoru nařídilo drastické snížení mezd státních zaměstnanců a&nbsp;důchodů. Portugalský ústavní soud (<em>Tribunal Constitucional</em>) (5) však v&nbsp;sérii historických nálezů (č. 353/2012 a&nbsp;187/2013) tyto škrty smetl ze stolu. Konstatoval, že ani finanční krize neopravňuje vládu k&nbsp;porušování ústavního principu rovnosti břemen a&nbsp;ochrany lidské důstojnosti. Byla to vzácná chvíle, kdy se národní ústava postavila do cesty diktátu finančních věřitelů.</p>
+<h4>D. USA: Megabanky a&nbsp;stát jako rukojmí</h4>
+<p>Americký systém je ztělesněním doktríny <em>Too Big to Fail</em>. Když v&nbsp;březnu 2023 zkrachovala Silicon Valley Bank, Federální rezervní systém (Fed) okamžitě spustil nouzový program <em>Bank Term Funding Program (BTFP)</em> (6). Zatímco běžný dlužník přijde při nesplácení o&nbsp;střechu nad hlavou, krachujícím bankám umožnil Fed půjčit si peníze proti jejich znehodnoceným dluhopisům v&nbsp;plné nominální hodnotě. Zisky z&nbsp;rizikových spekulací zůstaly na Wall Streetu, garance ztrát převzala veřejnost.</p>
+<h4>E. Slovensko: Zahraniční kartel a&nbsp;válka o&nbsp;bankovní odvod</h4>
+<p>Na Slovensku kontrolují čtyři zahraniční bankovní domy (Slovenská sporiteľňa / Erste, VÚB / Intesa, Tatra banka / Raiffeisen a&nbsp;ČSOB / KBC) přes 80 % trhu. Když v&nbsp;letech 2023 a&nbsp;2024 vykázaly tyto banky rekordní čisté zisky přesahující 1,2 miliardy eur na úkor domácností drcených inflací a&nbsp;vysokými úroky z&nbsp;hypoték, zavedla vláda mimořádný bankovní odvod (7). Bankovní asociace okamžitě reagovala hrozbami zastavení úvěrování a&nbsp;žalobami u&nbsp;Evropské komise. Vznikl tak otevřený střet o&nbsp;to, zda má stát právo zdanit mimořádné zisky vzniklé z&nbsp;pouhého monopolního postavení na trhu.</p>
+<h4>4. Česká specifika: Superregulátor ČNB a&nbsp;zlatý důl zahraničních matek</h4>
+<p>Podívejme se nyní na domácí scénu. Česká republika se pyšní vlastní korunou, ale její finanční realita je ještě více asymetrická než u&nbsp;našich sousedů.</p>
+<h4>Ústavní anomálie ČNB: Sedm vyvolených z&nbsp;Hradu</h4>
+<p>Česká národní banka má své postavení vymezeno v&nbsp;<strong>článku 98 Ústavy ČR</strong> (8). Má však dvě zásadní specifika:</p>
+<ol>
+<li><strong>Absolutní personální moc prezidenta:</strong> Všech sedm členů bankovní rady včetně guvernéra jmenuje přímo prezident republiky. Nepotřebuje k&nbsp;tomu souhlas Senátu, Sněmovny ani podpis premiéra. Měnová politika a&nbsp;osud úspor deseti milionů lidí tak může být na šest let zcela vychýlen podle osobních sympatií či ekonomického světonázoru jediného člověka na Hradě.</li>
+<li><strong>Integrovaný superregulátor:</strong> Od roku 2006 ČNB ovládá veškerý finanční dohled v&nbsp;zemi — od bank přes pojišťovny až po nebankovní úvěry. Jde o&nbsp;mocenskou koncentraci, která nemá v&nbsp;západní Evropě obdoby (tam je dohled nad trhem většinou oddělen od centrální banky).</li>
+</ol>
+<h4>Ztráta ČNB versus rekordní zisky bank</h4>
+<p>V&nbsp;letech 2013–2017 prováděla ČNB tzv. měnové intervence (umělé oslabování koruny k&nbsp;hranici 27 CZK/EUR) (9). Výsledkem bylo, že ČNB nakoupila obrovské množství eur a&nbsp;její <strong>devizové rezervy nabobtnaly na neuvěřitelných 130–140 % HDP</strong>.</p>
+<p>Když pak v&nbsp;letech 2021–2023 udeřila inflace a&nbsp;ČNB zvedla repo sazbu na 7 %, stala se z&nbsp;těchto rezerv finanční past:</p>
+<ul>
+<li>Komerční banky v&nbsp;ČR měly stovky miliard volných peněz od vkladatelů, které za 7 % ukládaly u&nbsp;ČNB v&nbsp;tzv. dvoutýdenních repo operacích.</li>
+<li><strong>ČNB těmto soukromým bankám denně vyplácela stovky milionů korun z&nbsp;veřejných peněz na úrocích.</strong></li>
+<li>Výsledek? ČNB vygenerovala historickou kumulovanou účetní ztrátu přesahující <strong>400 miliard korun</strong> (kterou vede jako záporný kapitál), zatímco komerční banky v&nbsp;ČR vykazovaly historicky nejvyšší čisté zisky v&nbsp;dějinách republiky!</li>
+</ul>
+<h4>5. Kdo doopravdy vlastní banky v&nbsp;České republice?</h4>
+<p>Často se v&nbsp;médiích mluví o&nbsp;„českých bankách“. Podívejme se na skutečnou mapu vlastnictví:</p>
+<p>| Tuzemská banka | Okamžitá mateřská společnost | Sídlo matky | Skutečný konečný vlastník | | :--- | :--- | :--- | :--- | | <strong>Česká spořitelna</strong> | Erste Group Bank AG | Vídeň, Rakousko | Nadace <em>ERSTE Stiftung</em> (~11 %), zbytek burzovní fondy (BlackRock, Vanguard). | | <strong>ČSOB</strong> | KBC Bank NV / KBC Group | Brusel, Belgie | KBC Group NV (akcie na Euronext Brussels; syndikát belgických akcionářů KBC Ancora, Cera). | | <strong>Komerční banka</strong> | Société Générale SA | Paříž, Francie | Francouzská megabanka Société Générale (60,35 %; zbytek volně na pražské burze). | | <strong>UniCredit Bank</strong> | UniCredit S.p.A. | Milán, Itálie | Italská mezinárodní bankovní skupina (akcie v&nbsp;Miláně; fondy BlackRock, Allianz, Norges Bank). | | <strong>Raiffeisenbank</strong> | Raiffeisen Bank International (RBI) | Vídeň, Rakousko | Rakouské regionální družstevní banky <em>Raiffeisen-Landesbanken</em>. | | <strong>MONETA Money Bank</strong> | Burza cenných papírů Praha | Praha, ČR | Bez zahraniční matky. Největší podíl drží <strong>PPF Group</strong> (~30 %), zbytek rozptýlené fondy. | | <strong>Air Bank</strong> | PPF Financial Holdings / PPF Group | Praha / Amsterdam | Skupina <strong>PPF</strong> rodiny Renáty Kellnerové (Amalar Holding). | | <strong>Fio banka</strong> | Fio holding, a.s. | Praha, ČR | Dva čeští zakladatelé: <strong>Petr Marsa (50 %)</strong> a&nbsp;<strong>Romuald Kopún (50 %)</strong>. |</p>
+<p>Více než čtyři pětiny českého finančního srdce jsou stoprocentními dcerami velkých západoevropských konglomerátů. Pro tyto zahraniční matky je Česko dlouhodobě <strong>nejvýnosnější divizí v&nbsp;celém portfoliu</strong>.</p>
+<p>Zatímco na svých domácích trzích v&nbsp;Německu, Francii nebo Rakousku dosahují banky běžně návratnosti vlastního kapitálu (RoE) kolem 7 až 9 %, <strong>v&nbsp;České republice z&nbsp;nich bankovní oligopol stabilně ždímá návratnost 15 až 20 %</strong> (10). Každý rok tak z&nbsp;České republiky odtéká na dividendách do Vídně, Bruselu a&nbsp;Paříže <strong>50 až 80 miliard korun</strong>.</p>
+<h4>6. Přehled ziskovosti za rok 2026: Rekordní žně pokračují</h4>
+<p>Podívejme se na čerstvá, ověřená data za rok <strong>2026</strong>. I&nbsp;přes postupné snižování sazeb ČNB si bankovní domy udržují obrovské úrokové marže, jak zachycuje graf na Fig. 2:</p>
+<p>!<a&nbsp;href="../../assets/art23_bankovni_zisky_2026.png" target="_blank" style="color:#111; text-decoration:underline;">Fig. 2: Čistý zisk velké šestky bank v&nbsp;ČR za 1.–3. čtvrtletí 2026 (v&nbsp;miliardách Kč). Sazba v&nbsp;IBM Plex Mono.</a> <em>Fig. 2: Čistý zisk velké šestky bank v&nbsp;ČR za 1.–3. čtvrtletí 2026 (v&nbsp;miliardách Kč). Sazba v&nbsp;IBM Plex Mono.</em></p>
+<h4>Čisté zisky velké šestky za 1.–3. čtvrtletí 2026 (Q1–Q3)</h4>
+<p>Podle oficiálních výsledků zveřejněných v&nbsp;listopadu 2026 vydělala šestice největších bank v&nbsp;ČR za prvních devět měsíců roku 2026 neuvěřitelných <strong>74,4 miliardy Kč</strong>, což je o&nbsp;8 % více než ve stejném období roku 2025 (10):</p>
+<ul>
+<li><strong>Česká spořitelna (Erste):</strong> 21,4 mld. Kč</li>
+<li><strong>ČSOB (KBC):</strong> 16,1 mld. Kč</li>
+<li><strong>Komerční banka (SocGen):</strong> 13,3 mld. Kč</li>
+<li><strong>UniCredit Bank (ČR + SR):</strong> 10,3 mld. Kč</li>
+<li><strong>Raiffeisenbank (RBI):</strong> 8,1 mld. Kč</li>
+<li><strong>Moneta Money Bank:</strong> 5,2 mld. Kč</li>
+</ul>
+<p>Dle souhrnné statistiky ČNB dosáhl čistý zisk celého bankovního sektoru za samotné <strong>1. pololetí 2026 celých 71,06 miliardy Kč</strong> (11). Celoroční čistý zisk bank v&nbsp;ČR za rok 2026 tak s&nbsp;jistotou překročí hranici <strong>110 miliard korun</strong>.</p>
+<p>Kde se tyto peníze berou? Z&nbsp;prostého faktu, že běžné účty občanů jsou úročeny 0,01 %, zatímco na hypotékách a&nbsp;firemních úvěrech banky inkasují 5 až 8 % a&nbsp;na státních dluhopisech spolehlivý bezpracný zisk.</p>
+<h4>7. Přijetí eura: Východisko z&nbsp;pasti, nebo nová pouta?</h4>
+<p>V&nbsp;tomto světle musíme nahlížet i&nbsp;na nekonečnou debatu o&nbsp;přijetí společné evropské měny. Nejde o&nbsp;spor o&nbsp;obrázky na bankovkách, ale o&nbsp;spor o&nbsp;to, komu budou patřit páky na řízení ekonomiky:</p>
+<pre><code>┌───────────────────────────────────┬───────────────────────────────────┐
+│     ARGUMENTY PRO PŘIJETÍ EURA    │    ARGUMENTY PROTI PŘIJETÍ EURA   │
+├───────────────────────────────────┼───────────────────────────────────┤
+│ [+] Konec kurzového zajištění pro  │ [-] Ztráta samostatné měnové      │
+│     exportéry (80 % vývozu do EU) │     politiky šité na míru ČR      │
+│ [+] Odstranění zisků bank ze      │ [-] Ztráta kurzu koruny jako      │
+│     směnných poplatků a spreadů   │     přirozeného tlumiče šoků      │
+│ [+] Konec diskriminace domácností │ [-] Povinné ručení v záchranném   │
+│     (firmy už stejně jedou v EUR) │     fondu ESM za dluhy jihu       │
+│ [+] Hlas v Radě guvernérů ECB     │ [-] Jedna úroková sazba pro       │
+│     (konec pasivního přebírání)   │     diametrálně odlišné ekonomiky │
+└───────────────────────────────────┴───────────────────────────────────┘</code></pre>
+<h4>Proč euro dává smysl (Pohled reálné ekonomiky):</h4>
+<ol>
+<li><strong>Omezení bankovních poplatků:</strong> Přijetím eura by bankovní oligopol okamžitě ztratil desítky miliard korun ročně, které z&nbsp;českých firem a&nbsp;občanů stahuje na konverzních poplatcích a&nbsp;kurzových spreadech.</li>
+<li><strong>Konec měnové schizofrenie:</strong> Český průmysl je již dnes spontánně euroizován. Velké podniky platí i&nbsp;účtují v&nbsp;eurech a&nbsp;berou si levnější eurové úvěry. Koruna zůstala měnou pro běžné lidi, kteří nesou břemeno vyšších úroků.</li>
+<li><strong>Místo u&nbsp;rozhodovacího stolu:</strong> Česká ekonomika je pupeční šňůrou svázána s&nbsp;Německem. O&nbsp;našem osudu se stejně rozhoduje ve Frankfurtu v&nbsp;ECB — bez eura jsme ale pouhým vazalem bez hlasovacího práva.</li>
+</ol>
+<h4>Proč je euro rizikem (Pohled suverenity a&nbsp;asymetrie):</h4>
+<ol>
+<li><strong>Ztráta vlastních sazeb:</strong> Kdybychom měli v&nbsp;roce 2021 euro, nemohla by ČNB zvýšit sazby na 7 % a&nbsp;tlumit inflaci dříve než zbytek Evropy. Byli bychom uvězněni v&nbsp;nulových sazbách ECB, které vyhovovaly zadlužené Itálii.</li>
+<li>*<em>Ztráta tlumiče nárazů (</em>shock absorber<em>):</em>* Oslabení koruny při krizi automaticky zlevní český export a&nbsp;zachrání pracovní místa bez nutnosti plošně snižovat nominální mzdy. V&nbsp;eurozóně je jediným nástrojem bolestivá „vnitřní devalvace“ (osekání mezd, důchodů a&nbsp;sociálních výdajů, jak poznalo Portugalsko a&nbsp;Řecko).</li>
+<li><strong>Ručení v&nbsp;ESM:</strong> Vstupem do eurozóny bychom museli vložit desítky miliard korun do kapitálu Evropského mechanismu stability (ESM) a&nbsp;podepsat stomiliardové záruky za dluhy států, jejichž rozpočtovou disciplínu nemáme šanci ovlivnit.</li>
+</ol>
+<h4>Závěr: Osvobození od iluzí</h4>
+<p>Skutečná moc ve státě nesídlí ve Sněmovní ulici na Malé Straně, ale v&nbsp;datových centrech a&nbsp;rozvahách bankovních ústředí. Dokud si společnost neuvědomí, že <strong>tvorba peněz je veřejný statek a&nbsp;suverénní výsada politického společenství</strong>, a&nbsp;nikoli přirozené právo soukromého kartelu na generování bezrizikového zisku, budeme jen přihlížet dalším rozpočtovým škrtům ve školství a&nbsp;zdravotnictví.</p>
+<p>Demokracie nemůže dlouhodobě přežít v&nbsp;uspořádání, kde má volený stát trvale prázdné kapsy, zatímco privátní oligopol drží klíče od samotné existence měny.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>(1)</strong> McLeay, M., Radia, A., Thomas, R.: <em>Money creation in the modern economy</em>, Bank of England Quarterly Bulletin, Q1 2014, s. 14–27.</li>
+<li><strong>(2)</strong> Smlouva o&nbsp;fungování Evropské unie (SFEU), konsolidované znění, článek 123 (zákaz poskytování úvěrů a&nbsp;nákupu dluhopisů vlád centrálními bankami na primárním trhu).</li>
+<li><strong>(3)</strong> House of Commons Treasury Committee: <em>The mini-budget and its aftermath</em>, First Report of Session 2022–23, HC 828, Londýn 2022.</li>
+<li><strong>(4)</strong> Urteil des Zweiten Senats des Bundesverfassungsgerichts vom 5. Mai 2020 — <strong>2 BvR 859/15</strong> (PSPP-Programm der EZB), ECLI:DE:BVerfG:2020:rs20200505.2bvr085915.</li>
+<li><strong>(5)</strong> Tribunal Constitucional de Portugal: <em>Acórdão n.º 353/2012</em>, Diário da República, 1.ª série, n.º 132, 10 de julho de 2012 (zrušení krácení 13. a&nbsp;14. platů a&nbsp;penzí pro porušení principu rovnosti).</li>
+<li><strong>(6)</strong> Federal Reserve System: <em>Bank Term Funding Program (BTFP) Term Sheet and Policy Execution Details</em>, Board of Governors of the Federal Reserve System, Washington, D.C., březen 2023.</li>
+<li><strong>(7)</strong> Národná banka Slovenska (NBS): <em>Správa o&nbsp;finančnej stabilite k&nbsp;novembru 2024 / Vývoj ziskovosti bankového sektora v&nbsp;SR</em>, Bratislava 2024–2026.</li>
+<li><strong>(8)</strong> Ústava České republiky (ústavní zákon č. 1/1993 Sb.), Hlava šestá: Česká národní banka, čl. 98.</li>
+<li><strong>(9)</strong> Česká národní banka: <em>Měnověpolitická zpráva — Závěrečné vyhodnocení kurzového závazku ČNB 2013–2017</em>, Praha 2018.</li>
+<li><strong>(10)</strong> Hospodářské výsledky bankovní šestky v&nbsp;ČR za 1.–3. čtvrtletí 2026 (Česká spořitelna, ČSOB, KB, UniCredit, Raiffeisenbank, Moneta), tiskové zprávy a&nbsp;agenturní data ČTK / Hospodářské noviny, listopad 2026.</li>
+<li><strong>(11)</strong> Česká národní banka: <em>Vývoj finančního sektoru v&nbsp;1. pololetí 2026 (Ziskovost a&nbsp;kapitálová přiměřenost bank)</em>, Praha, září 2026.</li>
 </ul>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>

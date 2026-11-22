@@ -4,6 +4,10 @@
 
 ![Obr. 15: Anatomie útoku EternalBlue (port 445/SMBv1), částečné šifrování 4096B hlavičky a forenzní záchrana dat přes Debian 13 Live.](../../assets/art15_wanttocry_dmz_forensics.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Při práci se stroji platí stará zkušenost, že nejcennější poznatky člověk obvykle nezíská tehdy, když všechno na stole hladce vrní, ale ve chvíli, kdy se něco vážně pokazí. Přesně takovou nečekanou noční zkoušku nám připravil čtvrtý uzel naší sítě — starší stolní počítač **Dell OptiPlex 790** (procesor Intel Core i5-2400, 4 GB paměti DDR3), na němž dosud z historických důvodů běžel 32bitový systém Windows 7 Professional s připojenými externími disky.
 
 ### 1. Otevřená vrátka v DMZ a zapomenutý port 445/TCP (SMBv1)

@@ -4,6 +4,10 @@
 
 ![Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.](../../assets/art12_grid50_rano_waveform.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Je pět hodin ráno, káva ještě nevychladla a ze sluchátek se ozývá něco, co zní jako dech spícího obra. Tím obrem je kontinentální elektrická síť. Prostředí jako *Processing* nebo *SuperCollider* umějí vytvářet „živé“ programy — programy běžící v reálném čase, které přímo komunikují se svým okolím[1]. My jim dáváme poslouchat zeď.
 
 V knize o *Processingu* jsem používal výraz *syntetický obraz*. Myslel jsem tím obraz, který není statickou kresbou, ale rodí se v čase ze soustavy logických pravidel a vstupních dat. V naší dílně na periferii Vinohrad dnes pracujeme se *syntetickým zvukem*. Ten v reálném čase převádí do slyšitelné podoby jemné chvění kontinentální sítě. Je to rozhlas, jehož jediným moderátorem je fyzika.

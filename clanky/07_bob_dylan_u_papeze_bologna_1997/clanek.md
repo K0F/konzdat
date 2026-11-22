@@ -4,6 +4,10 @@
 
 ![Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).](../../assets/art07_bologna_1997.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Ve středu 4. listopadu 2026 se v římském Apoštolském paláci odehrálo krátké, neokázalé setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář a básník Bob Dylan si uprostřed italské části svého koncertního turné *Rough and Rowdy Ways* odskočil do Vatikánu, aby se v knihovně paláce soukromě setkal se současným papežem **Lvem XIV.** (vlastním jménem Robert Francis Prevost, který byl zvolen 8. května 2025 po odchodu papeže Františka jako vůbec první americký papež v dějinách církve)[1].
 
 ### Černá kapuce tuláka a bílá klerika: Dva muži ze Středozápadu
