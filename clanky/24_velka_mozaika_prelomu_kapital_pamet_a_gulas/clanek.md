@@ -1,5 +1,5 @@
 # XXIV. VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA
-> *Forenzní studie o politické moci bankovního kapitálu, 260 miliardách eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou*  
+> *Kritický rozbor politické moci bankovního kapitálu, 260 miliard eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou*  
 > **The Observatoř Konzdat** | Evropská mozaika & Geopolitika | Listopad 2026 (Log_26_W47)
 
 ![Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro).](../../assets/art24_global_mosaic_matrix.png)

@@ -187,29 +187,29 @@ ARTICLE_META = {
     },
     "23_inspekce_zdravotnich_ukonu_bulovka": {
         "num": "XXIII",
-        "title": "NOČNÍ FORENZNÍ REVIZE NA BULOVCE: ANATOMIE KÓDU 00999, KONTROLA POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ",
+        "title": "NOČNÍ PŘEPADOVÁ KONTROLA NA BULOVCE: ANATOMIE KÓDU 00999, AUDIT POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ",
         "subtitle": "O tom, co se stane, když revizní lékaři VZP a státní inspekce začnou porovnávat elektronické dekurzy s docházkovými pípačkami RFID na pavilonu 7, proč mladé sekundářky slouží 32 hodin v kuse a jak se virtuální body ze sazebníku mění v legální šikanu",
         "ill": "assets/art23_bulovka_inspekce.png",
-        "caption": "Obr. 23: Srovnávací forenzní matice revizní zprávy VZP a Státního zdravotního dozoru: časové razítko příchodového terminálu RFID vs. signace dekurzů s kódy 00901, 00999 a 25211 na lůžkovém oddělení FN Bulovka."
+        "caption": "Obr. 23: Srovnávací bilanční matice revizní zprávy VZP a Státního zdravotního dozoru: časové razítko příchodového terminálu RFID vs. signace dekurzů s kódy 00901, 00999 a 25211 na lůžkovém oddělení FN Bulovka."
     },
     "24_velka_mozaika_prelomu_kapital_pamet_a_gulas": {
         "num": "XXIV",
         "title": "VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA",
-        "subtitle": "Forenzní studie o politické moci bankovního kapitálu, 260 miliardách eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou",
+        "subtitle": "Kritický rozbor politické moci bankovního kapitálu, 260 miliard eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou",
         "ill": "assets/art24_global_mosaic_matrix.png",
         "caption": "Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro)."
     },
     "25_svodka_tisku_oresnik_kicad_a_maslove_inferno": {
         "num": "XXV",
-        "title": "GLOBÁLNÍ SVODKA PŘELOMU: HYPERSONICKÝ OREŠNIK, KICAD APOLLO, MASLOVÉ INFERNO A CAMUSŮV COMBAT",
-        "subtitle": "Forenzní triptych týdne od mezinárodních zatykačů v Haagu, kinetických hlavic v Dněpru a tajných archivů po 22 let svobodného FreeCADu, zloděje za novojičínským komínem a Gandalfovu útěchu v Kraji",
+        "title": "GLOBÁLNÍ SVODKA PŘELOMU: HYPERSONICKÝ OREŠNIK, KICAD APOLLO, MÁSLOVÉ INFERNO A CAMUSŮV COMBAT",
+        "subtitle": "Panoramatický telegraf světových událostí: Od mezinárodních zatykačů v Haagu, kinetických hlavic v Dněpru a tajných archivů po 22 let svobodného FreeCADu, zloděje za novojičínským komínem a Gandalfovu útěchu v Kraji",
         "ill": "assets/art25_global_press_triptych.png",
         "caption": "Obr. 25: Globální triptych rozhraní: Hypersonická balistická trajektorie Orešniku vs. Obvodová deska Apolla v KiCadu vs. Sousedské hospodaření a klid v Kraji (49,998 Hz)."
     },
     "26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley": {
         "num": "XXVI",
         "title": "APOKALYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«",
-        "subtitle": "Forenzní rozbor toho, co se stane, když se senátor z Vermontu podívá do očí šéfům Big Techu stavícím umělého Boha za sedm bilionů dolarů, proč 3 nejbohatší lidé v USA vlastní víc než 165 milionů spoluobčanů a jak se z občanského odporu stal formulář s automatickou odpovědí generovanou tou samou neurální sítí",
+        "subtitle": "Přelomové svědectví z amerického Senátu: Co se stane, když se senátor z Vermontu podívá do očí šéfům Big Techu stavícím umělého Boha za sedm bilionů dolarů, proč 3 nejbohatší lidé v USA vlastní víc než 165 milionů spoluobčanů a jak se z občanského odporu stal formulář s automatickou odpovědí generovanou tou samou neurální sítí",
         "ill": "assets/art26_sanders_agi_oligarchy.png",
         "caption": "Obr. 26: Tripartitní mocenský diagram AGI: Senátní pult Bernieho Sanderse (návrh 32hodinového týdne S.3832) vs. Křemíkový monolit Silicon Valley ($10T Capex a bunkry miliardářů) vs. Rozevírající se nůžky bohatství a bezradný formulář Form 404 »Kontaktuj svého senátora«."
     }

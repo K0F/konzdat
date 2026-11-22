@@ -9,7 +9,7 @@
 
 ### I. Bernie Sanders v americkém Senátu: Otázka za sedm bilionů dolarů
 
-Když třiaosmdesátiletý nezávislý senátor za stát Vermont Bernie Sanders předstoupí před mikrofony v mramorové aule Senátu Spojených států, jeho rozcuchané bílé vlasy a gestikulující pravice působí v éře naleštěných PR avatarů jako relikt z jiného geologického věku. Jenže v momentě, kdy otevře desky a začne číst čísla, ustává veškerý posměch neoliberálních komentátorů.
+Před mikrofony v mramorové aule amerického Senátu stojí třiaosmdesátiletý senátor za stát Vermont. Rozcuchané bílé vlasy, gestikulující pravice, žádný naleštěný PR avatar ze sociálních sítí. V momentě, kdy Bernie Sanders otevře desky a začne číst čísla z výkazu amerického Úřadu pro statistiku práce, v sále ustává veškerý posměch neoliberálních komentátorů.
 
 Sanders položil otázku, kterou se celá technologická elita ze Sand Hill Road snaží ze všech sil zamluvit: **Kdo z toho všeho bude profitovat?**
 

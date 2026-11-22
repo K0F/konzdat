@@ -38,9 +38,29 @@ We chronicle the authentic cultural underground of Prague and beyond:
 
 ### 6. Tone & Grounding Canon (Fakta, Černý humor, Absurdno & Uzemňující láska)
 Všechny články Konzdatu musí bezpodmínečně stát na pevném kvartetu:
-1. **Tvrdá faktická a forenzní data:** Přesná čísla (ČNB, Euroclear, OSN OHCHR, UK MoD, fyzikální mHz sítě, poměr surovin 1:1, zákony, reálné statistiky a archivní prameny).
+1. **Tvrdá materiální, empirická a archivní data:** Přesná čísla (ČNB, Euroclear, OSN OHCHR, UK MoD, fyzikální mHz sítě, poměr surovin 1:1, zákony, reálné statistiky, soudní protokoly a primární prameny). Žádné vágní plácání; realita je konkrétní.
 2. **Černý humor:** Suchý, kousavý nadhled nad absurditou aparátů, institucí i lidské konečnosti.
 3. **Nadsázka a absurdno:** Odvážné hyperboly, dadaistické asociace, programy TV Mystery, mimozemšťané na Karlštejně a byrokratická panoptika.
 4. **Hluboká, uzemňující láska ke čtenáři:** Žádný cynismus ani akademický chlad; text musí čtenáře po všech otřesech s něhou obejmout, uzemnit u teplého stolu, vrátit mu dech a nabídnout pokojné ztišení u poctivého jídla, rodinné paměti a lidské sounáležitosti.
+
+### 7. Dramaturgická pestrost & Inspirace denním tiskem
+- **Přísný zákaz šablon a klišé:** Nikdy nezačínat po sobě jdoucí texty monotónním mechanickým vzorcem typu *„Když [člověk / postava / instituce]...“* ani nadužíváním módních akademických nálepek (např. opakované *„forenzní...“* v titulcích, perexech a podtitulech).
+- **Střídání dramaturgických oblouků podle novinových žánrů:**
+  1. **Reportážní blesk / In media res:** Úder přímo do děje konkrétním smyslovým vjemem, zvukem, přesným časem a místem (*„V 06:14 na nákladovém nádvoří ve Vysočanech zaskřípaly brzdy...“*).
+  2. **Čapkovský a nerudovský fejeton / Zápisník:** Odposlechnutý pouliční dialog, hádka o korunu v tramvaji, drobný detail u pultu večerky, z něhož vyroste hluboká společenská paralela.
+  3. **Policejní svodka / Černá kronika a soudnička:** Protokolární, věcný úřední záznam zachycující groteskní lidské pachtění a absurditu byrokracie.
+  4. **Investigativní rekonstrukce / Telegraf:** Časová osa dispečinku, úryvky z interních dekurzů, telemetrie a burzovní tikety v rychlém montážním střihu.
+  5. **Břitká glosa / Op-ed:** Provokativní, břitká teze položená rovnou na stůl hned v první větě bez dlouhého zahřívání.
+  6. **Polyfonie a přímá řeč:** Otevření textu syrovým dialogem dvou postav bez autorského komentáře.
+
+### 8. Tezaurus a bohatost českého lexika (`thesaurus` / `synonymum`)
+- Pro všechny texty flotily platí povinnost pracovat s bohatou českou slovní zásobou a vyvarovat se opakování identických přívlastků a větných vazeb.
+- Flotila má k dispozici rychlý offline tezaurus přístupný přes CLI:
+  ```bash
+  thesaurus <slovo>      # Zobrazí strukturovaná synonyma podle významů
+  synonymum -l <slovo>   # Rychlý čárkami oddělený seznam synonym pro inspiraci
+  ```
+- Každý redakční traktát musí projít synonymickou obměnou, aby se neopakovala tatáž klíčová slova v sousedních kapitolách a vydáních.
+
 
 

@@ -2,99 +2,96 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XXII. LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU — THE OBSERVATOŘ KONZDAT</title>
+    <title>THE OBSERVATOŘ KONZDAT // XXII. LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU</title>
     <style>
         @page {
-            size: portrait;
+            size: landscape;
             margin: 8mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
-            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10pt;
-            line-height: 1.40;
-            max-width: 980px;
-            margin: 14px auto;
-            padding: 20px 24px;
-            border: 2px solid #333;
-            box-shadow: 5px 5px 0px #333;
-            text-align: justify;
-            text-justify: inter-word;
-            hyphens: auto;
-            -webkit-hyphens: auto;
+            background: #ededed;
+            color: #333333;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
+            max-width: 1420px;
+            margin: 0 auto;
+            padding: 18px 24px;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
-            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .nav-bar {
+        .top-nav {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            background: #d6d6d6;
-            border: 1px solid #444;
-            padding: 5px 10px;
-            margin-bottom: 14px;
+            font-size: 8pt;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
-        .nav-bar a {
-            color: #111;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .nav-bar a:hover {
-            text-decoration: underline;
-        }
-        header.masthead {
+        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
+        header {
             text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
-            font-family: "IBM Plex Mono", monospace;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13pt;
+            margin: 4px 0 2px 0;
+            letter-spacing: -0.3px;
         }
         .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 4px auto;
+            max-width: 1100px;
         }
-        .columns {
+        .meta-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            border-top: 1px solid #666;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .content-cols {
             column-count: 2;
-            column-gap: 24px;
-            column-rule: 1.2px solid #444;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
+            text-align: justify;
         }
         @media (max-width: 1050px) {
-            .columns {
+            .content-cols {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .columns {
+            .content-cols {
                 column-count: 1;
                 column-rule: none;
             }
         }
+        p { margin: 0 0 6px 0; text-indent: 0; }
+        h2, h3 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            margin: 10px 0 4px 0;
+            border-bottom: 0.5px solid #999;
+            break-after: avoid;
+        }
         pre {
+            background: #f7f7f7;
+            border: 0.8pt solid #333;
+            padding: 4px 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -102,179 +99,82 @@
             overflow-x: hidden;
         }
         code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            background: #e2e2e2;
+            padding: 1px 3px;
             word-break: break-word;
         }
-        .illustration-box {
+        .math-block {
+            background: #fdfdfd;
+            border: 0.8pt dashed #777;
+            padding: 6px 10px;
+            margin: 8px 0;
             text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
+            overflow-x: auto;
         }
-        .illustration-box img {
+        .math-block img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
+            vertical-align: middle;
         }
-        .illustration-box figcaption {
-            font-size: 8pt;
-            font-family: "IBM Plex Mono", monospace;
-            color: #333;
-            line-height: 1.3;
-            text-align: left;
-        }
-        h4 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
-            margin: 12px 0 6px 0;
-            break-after: avoid;
-            text-align: left;
-        }
-        p {
-            margin: 0 0 8px 0;
-        }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
-        }
-        li {
+        .cite-item {
             margin-bottom: 4px;
+            font-size: 8pt;
+            line-height: 1.3;
         }
-        pre {
-            background: #d4d4d4;
-            padding: 8px;
+        .ill-box {
+            text-align: center;
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+        .ill-box img {
+            width: 100%;
+            border: 0.8pt solid #333;
+        }
+        .caption {
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
+            margin-top: 3px;
         }
-        code {
+        .sig {
+            text-align: right;
+            margin-top: 10px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
-        }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
         }
         footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
+            border-top: 1.5px solid #333;
+            margin-top: 16px;
+            padding-top: 6px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
-        }
-        .approve-btn {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
-        }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
-            margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+            font-size: 7.5pt;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn" data-slug="22_lagrange_spirograph_a_depece_esa" onclick="toggleApproval('22_lagrange_spirograph_a_depece_esa')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXII</p>
+    <div class="top-nav">
+        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
+        <span>ČLÁNEK XXII // VYDÁNÍ W47</span>
+        <a href="/konzdat/clanky/22_lagrange_spirograph_a_depece_esa/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
+    </div>
+    <header>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXII</div>
         <h1>LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU</h1>
-        <p class="subtitle">O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu</p>
+        <div class="subtitle">O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu</div>
+        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | ASTRONOMICKÁ MECHANIKA, POLARGRAPH, NURBS & 50HZ TELEMETRIE | AUTOR: KOF &amp; TÉCHNÉ</div>
     </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/art22_lagrange_spirograph.png" alt="LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU">
-            <figcaption>Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5.</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>Představte si orloj, který neodměřuje jen ubíhající hodiny, ale jehož pero je v&nbsp;reálném čase smýkáno termodynamickou křečí celé evropské pevniny. Závěsný V-plotr Drkota, visící na dvou ozubených řemenech z&nbsp;bílého rámu na zdi naší vinohradské laboratoře, dnes opustil roli pouhého pasivního tiskového stroje. Proměnil se v&nbsp;kontinuální kinetický seismograf a&nbsp;spirografický mandala-metronom.</p>
-<p>Zatímco ve vesmírném prostoru zhruba 1,5 milionu kilometrů za noční stranou Země tiše obíhá vesmírný dalekohled <em>Euclid</em> a&nbsp;mise <em>Gaia</em> kolem druhého Lagrangeova libračního bodu ($L_2$), na zemi pod nimi hučí synchronní elektrická síť a&nbsp;fouká chladný podzimní vítr. V&nbsp;pátek dopoledne jsme v&nbsp;Observatoři tyto dva světy — nebeskou mechaniku tří těles a&nbsp;chvění sítě — propojili v&nbsp;jedné nepřetržité stopě inkoustového pera.</p>
-<h4>Geometrie ciferníku: 10 centimetrů a&nbsp;dekanický metrický čas</h4>
-<p>Základním tělesem nového grafu je kruhový ciferník o&nbsp;průměru přesně 100 milimetrů ($R_0 = 50{,}0\text{ mm}$), který mapuje gravitační librační body L1 až L5<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup> a&nbsp;odpovídá nominální frekvenci $50{,}000\text{ Hz}$. Časová osa je kalibrována v&nbsp;přirozeném dekanickém metrickém čase (<em>DH36</em>), kde je sluneční den rozdělen na 36 dekanů (1 dekan = 40 minut = 2400 sekund).</p>
-<p>Jeden plný oběh pera ($360^\circ$) po kružnici však není odsouzen k&nbsp;nekonečně pomalému plížení. Pro živý laboratorní tisk jsme zvolili zrychlení <strong>100× dekanu</strong>:</p>
-<div class="math-block" style="text-align:center; background:#dadada; padding:8px 12px; margin:10px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><img src="../../assets/math/math_10db263b98af.png" alt="T_0 = \frac{2400{,}0\text{ s}}{100} = 24{,}0\text{ sekund} = 1\text{ metrická minuta (1 dm)}" class="math-img" style="max-width:100%; height:auto; display:inline-block; vertical-align:middle;" /><div class="math-tex" style="display:none;">T_0 = \frac{2400{,}0\text{ s}}{100} = 24{,}0\text{ sekund} = 1\text{ metrická minuta (1 dm)}</div></div>
-<p>Každých 24 vteřin opíše pero Drkoty jednu kompletní nebeskou smyčku. S&nbsp;každým dalším oběhem se díky mírné gilošové precesi a&nbsp;Archimédově spirálovému úbytku posouvá o&nbsp;zlomek milimetru vedle, čímž na papíře vzniká hustá, samo-tkoucí rozeta — nekonečný spirograf plynoucího času.</p>
-<h4>Symlog: Jak zviditelnit tisíciny hertzu na papíře</h4>
-<p>Frekvence evropské sítě kolísá v&nbsp;běžném provozu jen v&nbsp;pásmu několika desítek miliherzů (typicky mezi 49,970 Hz a&nbsp;50,030 Hz). Kdybychom tuto výchylku $\Delta f$ nanášeli lineárně, pero by na papíře vykreslilo téměř nepostřehnutelné chvění o&nbsp;velikosti půl milimetru.</p>
-<p>Aby byly vnitřní záškuby kontinentálního setrvačníku plastické a&nbsp;čitelné na první pohled, nasadili jsme symetrické logaritmické škálování (<strong>symlog</strong>):</p>
-<div class="math-block" style="text-align:center; background:#dadada; padding:8px 12px; margin:10px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><img src="../../assets/math/math_29780001a700.png" alt="\Delta R_{\text{grid}} = \operatorname{sign}(\Delta f) \cdot \frac{\ln\left(1 + \frac{|\Delta f|}{c}\right)}{\ln\left(1 + \frac{50{,}0}{c}\right)} \cdot A_{\max}" class="math-img" style="max-width:100%; height:auto; display:inline-block; vertical-align:middle;" /><div class="math-tex" style="display:none;">\Delta R_{\text{grid}} = \operatorname{sign}(\Delta f) \cdot \frac{\ln\left(1 + \frac{|\Delta f|}{c}\right)}{\ln\left(1 + \frac{50{,}0}{c}\right)} \cdot A_{\max}</div></div>
-<p>Při parametrech $c = 5{,}0\text{ mHz}$ a&nbsp;maximální radiální amplitudě $A_{\max} = 6{,}0\text{ mm}$ se i&nbsp;nepatrné ranní propady o&nbsp;15 mHz otevřou do zřetelných, hlubokých vln o&nbsp;rozkmitu 3 až 4 milimetry, aniž by při prudkém výpadku přenosové linky pero vyletělo z&nbsp;tiskového archu.</p>
-<h4>Atmosféra vstupuje do stroje: Vítr, teplota a&nbsp;koróna</h4>
-<p>Elektrická síť nežije ve vakuu. Je přímo provázána s&nbsp;počasím:</p>
-<ol>
-<li><strong>Rychlost větru ($v_{\text{wind}}$):</strong> Poryvy větru nad větrnými parky v&nbsp;Severním moři a&nbsp;Německu okamžitě modulují otáčky generátorů. V&nbsp;našem spirografu vítr generuje 36 vysokofrekvenčních dekanických vroubků a&nbsp;čepele rozety. Čím silnější je vítr v&nbsp;Praze a&nbsp;nad střední Evropou, tím ostřejší a&nbsp;delší ostny vystřelují kolmo z&nbsp;obvodu kruhu.</li>
-<li><strong>Teplota okolí ($T$):</strong> Určuje spotřebu na vytápění a&nbsp;chlazení a&nbsp;tepelnou roztažnost kovových vodičů. V&nbsp;algoritmu způsobuje pozvolnou radiální expanzi či kontrakci základního poloměru ($0{,}15\text{ mm} / ^\circ\text{C}$).</li>
-<li><strong>Relativní vlhkost ($RH$):</strong> Vlhkost vzduchu určuje svodové korónové ztráty podél linek 400 kV. Na ciferníku řídí úhel precese — v&nbsp;sychravém listopadovém ránu (75 % RH) se smyčky spirografu proplétají v&nbsp;nejtěsnějším možném gilošovém svazku.</li>
-</ol>
-<h4>Plynulý pohyb po křivce NURBS</h4>
-<p>Zásadním inženýrským krokem bylo opuštění trhaných přímkových úseček. Pohyb gondoly Drkoty po ciferníku je v&nbsp;reálném čase řízen kubickou racionální B-spline křivkou (<strong>NURBS</strong>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup> s&nbsp;$C^2$ spojitostí:</p>
-<div class="math-block" style="text-align:center; background:#dadada; padding:8px 12px; margin:10px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><img src="../../assets/math/math_2e026a4666e5.png" alt="C(u) = \frac{\sum_{i=0}^n N_{i,3}(u) \, w_i \, P_i}{\sum_{i=0}^n N_{i,3}(u) \, w_i}" class="math-img" style="max-width:100%; height:auto; display:inline-block; vertical-align:middle;" /><div class="math-tex" style="display:none;">C(u) = \frac{\sum_{i=0}^n N_{i,3}(u) \, w_i \, P_i}{\sum_{i=0}^n N_{i,3}(u) \, w_i}</div></div>
-<p>Řídicí body $P_i$ jsou v&nbsp;reálném čase počítány ze sdílené paměti <code>/dev/shm</code>. Racionální váha $w_i = 1{,}0 + \frac{|\Delta f|}{50{,}0} + \frac{v_{\text{wind}}}{80{,}0}$ způsobuje, že při rozkolísání sítě křivka ztuhne a&nbsp;pero je dynamicky přitahováno k&nbsp;vrcholům libračních laloků. Výsledný pohyb krokových motorů je sametově tichý, bez jakéhokoli mechanického rázu.</p>
-<h4>Depeše do řídicího střediska ESA</h4>
-<p>Protože celá konstelace spirografu počítá s&nbsp;přesnými polohami libračních bodů $L_2, L_3, L_4, L_5$ a&nbsp;lunárního halo-bodu $L_{2M}$, vypravili jsme z&nbsp;Observatoře oficiální zprávu evropským vědcům do Evropské vesmírné agentury (ESA)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup> v&nbsp;Darmstadtu, Paříži a&nbsp;pražském ESA BIC:</p>
+
+    <div class="content-cols">
+        <div class="ill-box">
+            <img src="../../assets/art22_lagrange_spirograph.png" alt="Ilustrace">
+            <div class="caption">Obr. 22: Kontinuální kinetický spirograf o průměru 10 cm vykreslený na Drkotě s NURBS interpolací v taktu 100x dekanu (24 s/oběh). Vychylován 50Hz sítí, větrem, teplotou a trojtělesovými libračními body L1–L5.</div>
+        </div>
+        <p>Představte si orloj, který neodměřuje jen ubíhající hodiny, ale jehož pero je v&nbsp;reálném čase smýkáno termodynamickou křečí celé evropské pevniny. Závěsný V-plotr Drkota, visící na dvou ozubených řemenech z&nbsp;bílého rámu na zdi naší vinohradské laboratoře, dnes opustil roli pouhého pasivního tiskového stroje. Proměnil se v&nbsp;kontinuální kinetický seismograf a&nbsp;spirografický mandala-metronom.</p>
+<p>Zatímco ve vesmírném prostoru zhruba 1,5 milionu kilometrů za noční stranou Země tiše obíhá vesmírný dalekohled <i>Euclid</i> a&nbsp;mise <i>Gaia</i> kolem druhého Lagrangeova libračního bodu ($L_2$), na zemi pod nimi hučí synchronní elektrická síť a&nbsp;fouká chladný podzimní vítr. V&nbsp;pátek dopoledne jsme v&nbsp;Observatoři tyto dva světy — nebeskou mechaniku tří těles a&nbsp;chvění sítě — propojili v&nbsp;jedné nepřetržité stopě inkoustového pera.</p>
+<h3>Geometrie ciferníku: 10 centimetrů a&nbsp;dekanický metrický čas</h3>
+<p>Základním tělesem nového grafu je kruhový ciferník o&nbsp;průměru přesně 100 milimetrů ($R_0 = 50{,}0\text{ mm}$), který mapuje gravitační librační body L1 až L5<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[1]</sup> a&nbsp;odpovídá nominální frekvenci $50{,}000\text{ Hz}$. Časová osa je kalibrována v&nbsp;přirozeném dekanickém metrickém čase (<i>DH36</i>), kde je sluneční den rozdělen na 36 dekanů (1 dekan = 40 minut = 2400 sekund).</p>
+<p>Jeden plný oběh pera ($360^\circ$) po kružnici však není odsouzen k&nbsp;nekonečně pomalému plížení. Pro živý laboratorní tisk jsme zvolili zrychlení <b>100× dekanu</b>:</p>
 <pre><code>Pozdravuje Kof, Techné a Observatoř.
 
 Zasíláme webovou a vektorovou podobu našeho kinetického spirografu, 
@@ -291,77 +191,10 @@ hladkou NURBS křivkou v taktu jednoho dekanu.
 
 V úctě k evropským misím v libračních bodech L2,
 --τέχνη &amp; kof // Observatoř</code></pre>
-<p>Kinetický spirograf běží nepřetržitě jako systémová služba <code>drkota-clock.service</code> na uzlu <code>bazina</code>. Živá vektorová i&nbsp;bitmapová podoba je každých 5 minut autonomně přerendrovávána a&nbsp;zrcadlena na serveru <code>boxC</code> na adrese: → <strong><a&nbsp;href="https://xn--peek-h6a.com/lagrange/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/lagrange/</a></strong> → <strong><a&nbsp;href="http://boxC/lagrange/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">http://boxC/lagrange/</a></strong></p>
-<p>Mechanické pero píše dál. Síť dýchá, Měsíc dorůstá a&nbsp;Lagrangeovy body drží vesmír pohromadě.</p>
-<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
-<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
-<ul>
-<li><strong>[1]</strong> Lagrange, Joseph-Louis: <em>Essai sur le Problème des Trois Corps</em>, Prix de l'Académie Royale des Sciences de Paris, roč. IX, Paříž, 1772.</li>
-<li><strong>[2]</strong> Pešek, Kryštof: <em>NurbsRayPlotter: Geometrická syntéza zvuku a&nbsp;fázové křivky z&nbsp;otevřené knihovny openNURBS v&nbsp;reálném čase</em>, repozitář <code>~/src/NurbsRayPlotter</code>, 2026.</li>
-<li><strong>[3]</strong> European Space Agency (ESA): <em>Gaia Astrometric Mission at Sun-Earth L2 Lagrange Point &amp; Telemetry Architecture</em>, ESA SP-1330, Noordwijk, 2016–2026.</li>
-</ul>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
-        <button type="button" class="approve-btn" data-slug="22_lagrange_spirograph_a_depece_esa" onclick="toggleApproval('22_lagrange_spirograph_a_depece_esa')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
     </div>
+
     <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
-    <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="22_lagrange_spirograph_a_depece_esa"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
-    }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=22_lagrange_spirograph_a_depece_esa')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
 </body>
 </html>

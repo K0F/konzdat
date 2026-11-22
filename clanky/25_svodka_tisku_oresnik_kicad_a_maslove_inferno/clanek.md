@@ -1,5 +1,5 @@
 # XXV. GLOBÁLNÍ TISKOVÝ TRIPTYCH: HYPERSONICKÝ OREŠNIK, 22 LET FREECADU, ZATYKAČ V HAAGU, VIKTORIÁNSKÁ MLHA A BOJ O MÁSLO ZA STOVKU
-> *Forenzní svodka světového tisku a kánon přelomu: Od zatykačů Mezinárodního trestního soudu přes kinetickou fyziku šesti meteorů v Dnipru, lunární KiCad z Apolla a rozpad COP29 až po Dickensovu mlhu u Nejvyššího kancléřského soudu, britský žal nad Linekerem a moravský trezor nacpaný v ponožce*  
+> *Panoramatický telegraf světových událostí a kánon přelomu: Od zatykačů Mezinárodního trestního soudu přes kinetickou fyziku šesti meteorů v Dnipru, lunární KiCad z Apolla a rozpad COP29 až po Dickensovu mlhu u Nejvyššího kancléřského soudu, britský žal nad Linekerem a moravský trezor nacpaný v ponožce*  
 > **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
 
 ![Obr. 25: Globální tiskový triptych – Geopolitika Al Jazeery (Orešnik, ICC), Křemíková partyzánština Hackaday (FreeCAD 1.0, Apollo KiCad, Pico W) a panoptikum Guardianu s Bleskem (máslo 99,90 Kč, ponožka se zlatem a 49,998 Hz).](../../assets/art25_global_press_triptych.png)
@@ -9,9 +9,9 @@
 *„Mlha všude. Mlha na řece, kde se valí mezi zelenými ostrůvky a lučinami; mlha po proudu dolů, kde se špinavě válí mezi lesem stožárů a nábřežními nečistotami velkého (a špinavého) města. Mlha v očích i krku starých penzistů z Greenwichského špitálu, chraptících u krbů svých světnic; mlha v hlavičce dýmky zarmouceného kapitána ve světlíku jeho kajuty; mlha krutě štípající do prstů malého poslíčka, který se brodí kalužemi.“*  
 — **Charles Dickens, Ponurý dům (Bleak House, 1853)**
 
-Když Charles Dickens v listopadu roku 1852 otevíral svůj *Bleak House*, nepsal pouze o londýnském smogu a nekonečném, generace požírajícím soudním sporu *Jarndyce versus Jarndyce*. Psal o setrvačnosti lidských aparátů. O institucích, které byly založeny proto, aby zjednávaly pořádek a spravedlnost, ale časem zbytněly do té míry, že se staly samoúčelným mlýnem na lidské životy, majetky a rozum.
+V listopadu roku 1852 Charles Dickens otevřel svůj *Bleak House*. Nepsal tehdy pouze o londýnském smogu a nekonečném, generace požírajícím soudním sporu *Jarndyce versus Jarndyce*. Zachytil děsivou setrvačnost lidských aparátů: institucí, které vznikly proto, aby zjednávaly pořádek a spravedlnost, ale časem zbytněly do samoúčelného mlýna na lidské životy, majetky a rozum.
 
-Když se dnes podíváme na svodku světového tisku za posledních sedm dní, zjistíme, že dickensovská mlha se nerozptýlila – pouze se digitalizovala, zrychlila na Mach 10 a dostala rozlišení 4K.
+Při pohledu na zpravodajské archivy světových redakcí za posledních sedm dní zjišťujeme, že dickensovská mlha se nerozptýlila – pouze se digitalizovala, zrychlila na Mach 10 a dostala rozlišení 4K.
 
 Svět posledního týdne nevysílá na jedné frekvenci. Rozpadl se do tří nesmiřitelných rovin, které se navzájem ignorují, ačkoliv obývají tutéž planetu:
 1. **Geopolitická Al Jazeera:** Svět rozpadlého mezinárodního práva, kde se zatykače haagského tribunálu potkávají s hypersonickými balistickými oříšky padajícími z kosmu a ropnými summity o klimatu.
