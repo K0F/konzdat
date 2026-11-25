@@ -2,99 +2,96 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XXVII. HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU — THE OBSERVATOŘ KONZDAT</title>
+    <title>THE OBSERVATOŘ KONZDAT // XXVII. HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU</title>
     <style>
         @page {
-            size: portrait;
+            size: landscape;
             margin: 8mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
-            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10pt;
-            line-height: 1.40;
+            background: #ededed;
+            color: #333333;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
             max-width: 980px;
-            margin: 14px auto;
-            padding: 20px 24px;
-            border: 2px solid #333;
-            box-shadow: 5px 5px 0px #333;
-            text-align: justify;
-            text-justify: inter-word;
-            hyphens: auto;
-            -webkit-hyphens: auto;
+            margin: 0 auto;
+            padding: 18px 24px;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
-            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .nav-bar {
+        .top-nav {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            background: #d6d6d6;
-            border: 1px solid #444;
-            padding: 5px 10px;
-            margin-bottom: 14px;
+            font-size: 8pt;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
-        .nav-bar a {
-            color: #111;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .nav-bar a:hover {
-            text-decoration: underline;
-        }
-        header.masthead {
+        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
+        header {
             text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
-            font-family: "IBM Plex Mono", monospace;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13pt;
+            margin: 4px 0 2px 0;
+            letter-spacing: -0.3px;
         }
         .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 4px auto;
+            max-width: 1100px;
         }
-        .columns {
+        .meta-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            border-top: 1px solid #666;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .content-cols {
             column-count: 2;
-            column-gap: 24px;
-            column-rule: 1.2px solid #444;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
+            text-align: justify;
         }
         @media (max-width: 1050px) {
-            .columns {
+            .content-cols {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .columns {
+            .content-cols {
                 column-count: 1;
                 column-rule: none;
             }
         }
+        p { margin: 0 0 6px 0; text-indent: 0; }
+        h2, h3 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            margin: 10px 0 4px 0;
+            border-bottom: 0.5px solid #999;
+            break-after: avoid;
+        }
         pre {
+            background: #f7f7f7;
+            border: 0.8pt solid #333;
+            padding: 4px 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -102,300 +99,149 @@
             overflow-x: hidden;
         }
         code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            background: #e2e2e2;
+            padding: 1px 3px;
             word-break: break-word;
         }
-        .illustration-box {
+        .math-block {
+            background: #fdfdfd;
+            border: 0.8pt dashed #777;
+            padding: 6px 10px;
+            margin: 8px 0;
             text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
+            overflow-x: auto;
         }
-        .illustration-box img {
+        .math-block img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
+            vertical-align: middle;
         }
-        .illustration-box figcaption {
-            font-size: 8pt;
-            font-family: "IBM Plex Mono", monospace;
-            color: #333;
-            line-height: 1.3;
-            text-align: left;
-        }
-        h4 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
-            margin: 12px 0 6px 0;
-            break-after: avoid;
-            text-align: left;
-        }
-        p {
-            margin: 0 0 8px 0;
-        }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
-        }
-        li {
+        .cite-item {
             margin-bottom: 4px;
+            font-size: 8pt;
+            line-height: 1.3;
         }
-        pre {
-            background: #d4d4d4;
-            padding: 8px;
+        .ill-box {
+            text-align: center;
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+        .ill-box img {
+            width: 100%;
+            border: 0.8pt solid #333;
+        }
+        .caption {
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
+            margin-top: 3px;
         }
-        code {
+        .sig {
+            text-align: right;
+            margin-top: 10px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
-        }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
         }
         footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
+            border-top: 1.5px solid #333;
+            margin-top: 16px;
+            padding-top: 6px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
-        }
-        .approve-btn {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
-        }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
-            margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+            font-size: 7.5pt;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn" data-slug="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak" onclick="toggleApproval('27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXVII</p>
+    <div class="top-nav">
+        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
+        <span>ČLÁNEK XXVII // VYDÁNÍ W47</span>
+        <a href="/konzdat/clanky/27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
+    </div>
+    <header>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXVII</div>
         <h1>HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU</h1>
-        <p class="subtitle">Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů</p>
+        <div class="subtitle">Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů</div>
+        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | AKUSTICKÁ ARCHEOLOGIE, 78 RPM ŠELAK, GRAMOFONOVÝ PRŮMYSL 1926 & KULTURNÍ DĚJINY | AUTOR: KOF &amp; TÉCHNÉ</div>
     </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/art27_hitparada_gramodesky_1926.png" alt="HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU">
-            <figcaption>Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric.</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>Prasknutí křehkého černého kotouče na dubových parketách poslechové kabiny číslo čtyři v&nbsp;obchodě Gramophone Company na londýnské Oxford Street přehlušilo ostré zasyčení unikající páry z&nbsp;projíždějícího autobusu.</p>
+
+    <div class="content-cols">
+        <div class="ill-box">
+            <img src="../../assets/art27_hitparada_gramodesky_1926.png" alt="Ilustrace">
+            <div class="caption">Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric.</div>
+        </div>
+        <p>Prasknutí křehkého černého kotouče na dubových parketách poslechové kabiny číslo čtyři v&nbsp;obchodě Gramophone Company na londýnské Oxford Street přehlušilo ostré zasyčení unikající páry z&nbsp;projíždějícího autobusu.</p>
 <p>„Tři šilinky a&nbsp;šest pencí v&nbsp;prachu, mladý pane,“ prohodil prodavač za pultem z&nbsp;leštěného mahagonu, aniž by hnul brvou, a&nbsp;smetáčkem z&nbsp;jezevčích štětin rutinně smetl střepy ze směsi indického šelaku a&nbsp;velšské břidlice do plechového kbelíku pod pultem.</p>
 <p>Za zamlženou výlohou sychravý listopadový déšť roku 1926 bičuje plátěné střechy drožek i&nbsp;kabrioletů Morris Cowley. Uvnitř salonu se však tísní desítky lidí v&nbsp;promočených vlněných kabátech, ze kterých stoupá pára, a&nbsp;vzduch voní vlhkým suknem, kolínskou vodou a&nbsp;jemným štiplavým prachem čerstvě vybalených desek. Všichni chtějí slyšet totéž: novinku lisovanou novým americkým patentem Western Electric. Nahrávku, která se už nepořizuje řevem do plechového trychtýře, ale neviditelným zázrakem s&nbsp;tlustým kabelem – elektrickým kondenzátorovým mikrofonem.</p>
 <p>Právě teď, v&nbsp;listopadu 1926, zažívá Evropa největší akustický převrat svých dějin. Hudba přestala být vázána na fyzickou přítomnost orchestru v&nbsp;sále a&nbsp;stala se spotřebním zbožím, které si může každý odnést domů v&nbsp;papírové obálce za cenu několika bochníků chleba.</p>
-<h4>I. Konec řevu do plechové trouby: Jak Western Electric osvobodil basy</h4>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>I. Konec řevu do plechové trouby: Jak Western Electric osvobodil basy</h3>
 <p>Ještě před dvanácti měsíci vypadalo gramofonové studio jako středověká mučírna zkřížená s&nbsp;alchymistickou dílnou. Při mechanickém nahrávání museli muzikanti namačkat své nástroje kolem obřího zinkového trychtýře. Akustický tlak vzduchu musel přímo rozkmitat slídovou membránu, na kterou byla připevněna safírová rycí jehla krájející teplý včelí vosk.</p>
-<p>Houslisté museli hrát na speciální <em>Strohovy housle</em> – bizarní nástroje bez dřevěného těla, kde kobylka přenášela chvění do hliníkové membrány s&nbsp;připájeným plechovým zvonem mířícím přímo do roury. Basa a&nbsp;velký buben byly v&nbsp;nahrávacím studiu přísně zakázány; hluboké frekvence pod 200 Hz rozkmitaly rycí jehlu tak divoce, že prořízla stěnu mezi sousedními drážkami a&nbsp;deska byla neprodejná. Tuba nahrazovala kontrabas a&nbsp;muzikanti se museli po každém taktu přeskupovat: sólista skákal k&nbsp;trychtýři, dechaři uskakovali dozadu, a&nbsp;pokud zpěvák neřval z&nbsp;plných plic jako lodní kapitán v&nbsp;bouři, gramofon jeho hlas vůbec nezaznamenal.</p>
-<p>Všechno se změnilo letos na jaře, kdy britská <em>His Master’s&nbsp;Voice (Gramophone Co.)</em> a&nbsp;<em>Columbia Graphophone Company</em> zakoupily licenční práva na nahrávací aparaturu od Bellových laboratoří a&nbsp;firmy Western Electric<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>.</p>
+<p>Houslisté museli hrát na speciální <i>Strohovy housle</i> – bizarní nástroje bez dřevěného těla, kde kobylka přenášela chvění do hliníkové membrány s&nbsp;připájeným plechovým zvonem mířícím přímo do roury. Basa a&nbsp;velký buben byly v&nbsp;nahrávacím studiu přísně zakázány; hluboké frekvence pod 200 Hz rozkmitaly rycí jehlu tak divoce, že prořízla stěnu mezi sousedními drážkami a&nbsp;deska byla neprodejná. Tuba nahrazovala kontrabas a&nbsp;muzikanti se museli po každém taktu přeskupovat: sólista skákal k&nbsp;trychtýři, dechaři uskakovali dozadu, a&nbsp;pokud zpěvák neřval z&nbsp;plných plic jako lodní kapitán v&nbsp;bouři, gramofon jeho hlas vůbec nezaznamenal.</p>
+<p>Všechno se změnilo letos na jaře, kdy britská <i>His Master’s Voice (Gramophone Co.)</i> a&nbsp;<i>Columbia Graphophone Company</i> zakoupily licenční práva na nahrávací aparaturu od Bellových laboratoří a&nbsp;firmy Western Electric<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[1]</sup>.</p>
 <p>Místo plechového kornoutu visí nyní uprostřed studia nenápadný váleček s&nbsp;platinovanou membránou a&nbsp;dvojicí triodových elektronek. Signál z&nbsp;mikrofonu putuje kabelem do elektronkového zesilovače a&nbsp;odtud do elektromagnetické rycí hlavy. Výsledek způsobil v&nbsp;gramofonových obchodech šok:</p>
-<ol>
-<li><strong>Frekvenční rozsah se rozšířil z&nbsp;původních 250–2 500 Hz na 50–5 000 Hz.</strong> Poprvé v&nbsp;historii lidstva je z&nbsp;gramofonové plotny slyšet hluboký tlukot velkého bubnu, přirozené tělo kontrabasu a&nbsp;kovový třpyt činelů.</li>
-<li>*<em>Objevil se fenomén intimního zpěvu (</em>crooning<em>):</em>* Zpěvák už nemusí řvát. Může stát deset centimetrů od mikrofonu a&nbsp;polohlasem šeptat do ucha posluchače. Zrodila se moderní intimita populární hudby.</li>
-</ol>
-<h4>II. Top 8 evropské hitparády: Co se v&nbsp;listopadu 1926 točí na plotnách</h4>
-<p>Prošli jsme prodejní výkazy gramofonových salonů v&nbsp;Londýně (Oxford Street), Paříži (Boulevard des Italiens), Berlíně (Kurfürstendamm) a&nbsp;v&nbsp;Praze (prodejna Gramophone Co. v&nbsp;pasáži U&nbsp;Nováků a&nbsp;sklad na Poříčí). Zde je osm nejprodávanějších šelakových desek, které tento týden beznadějně mizí z&nbsp;polic:</p>
-<h4>1. Jack Hylton and His Orchestra – <em>Valencia (A&nbsp;Song of Spain)</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> His Master’s&nbsp;Voice (HMV B-5085, matrice Bb 8352)</li>
-<li><strong>Žánr:</strong> Paso-doble foxtrot | <strong>Skladatel:</strong> José Padilla</li>
-<li><strong>Status:</strong> Nekorunovaný král evropských tančíren. Španělská melodie, kterou Jack Hylton upravil s&nbsp;dravou británskou rytmikou a&nbsp;plnými žesti. V&nbsp;Londýně se prodalo přes 200 000 výlisků během čtyř měsíců. Melodii si pískají kameloti na Picadilly, hraje se v&nbsp;kabaretech na Montmartru a&nbsp;v&nbsp;pražské kavárně Lloyd na Národní třídě ji orchestr musí opakovat třikrát za večer.</li>
-</ul>
-<h4>2. Whispering Jack Smith – <em>Bye Bye Blackbird</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> His Master’s&nbsp;Voice (HMV B-5110)</li>
-<li><strong>Žánr:</strong> Tichý foxtrot | <strong>Skladatelé:</strong> Ray Henderson / Mort Dixon</li>
-<li><strong>Status:</strong> Symbol nové elektrické éry. Jack Smith přišel za první světové války o&nbsp;část hlasivek po zásahu plynem a&nbsp;nemůže hlasitě zpívat. Před rokem by byl pro gramofonový průmysl nepoužitelný. S&nbsp;novým kondenzátorovým mikrofonem se jeho tlumený, lehce chraplavý šepot stal senzací. Dámy omdlévají a&nbsp;konzervativní tisk píše o&nbsp;„zženštilém šeptání, které rozvrací britský charakter“.</li>
-</ul>
-<h4>3. Fred Astaire &amp; Adele Astaire (klavír: George Gershwin) – <em>Fascinating Rhythm</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> English Columbia (Columbia 3970, nahráno v&nbsp;Londýně)</li>
-<li><strong>Žánr:</strong> Broadwayský synkopický step</li>
-<li><strong>Status:</strong> Absolutní sběratelský klenot. Fred a&nbsp;Adele Astairovi válcují londýnské divadlo Shaftesbury v&nbsp;revui <em>Stop Flirting</em>. V&nbsp;červnu vstoupili do studií Columbia v&nbsp;Petty France v&nbsp;Londýně a&nbsp;u&nbsp;klavíru neseděl nikdo menší než sedmadvacetiletý George Gershwin. Na nahrávce je kromě klavíru zřetelně slyšet i&nbsp;perkusivní klepání Fredových podrážek o&nbsp;dřevěnou podlahu studia – detail, který před elektrickým záznamem nebylo možné zachytit.</li>
-</ul>
-<h4>4. The Savoy Orpheans – <em>The Black Bottom</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> His Master’s&nbsp;Voice (HMV B-5140)</li>
-<li><strong>Žánr:</strong> Excentrický tanec | <strong>Skladatel:</strong> Ray Henderson</li>
-<li><strong>Status:</strong> Horká novinka z&nbsp;broadwayské revue George White’s&nbsp;Scandals, která právě dorazila parníkem do Southamptonu a&nbsp;vyhlašuje válku dosud kralujícímu Charlestonu. Rychlejší tempo, synkopické poskoky a&nbsp;tleskání o&nbsp;stehna. V&nbsp;londýnském hotelu Savoy tančí páry mezi stoly tak divoce, že personál musel odklidit křišťálové servisy.</li>
-</ul>
-<h4>5. Mistinguett &amp; Maurice Chevalier – <em>Ça c'est Paris!</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> Odéon / Pathé (matrice Ki 1042)</li>
-<li><strong>Žánr:</strong> Pařížský revuální šanson | <strong>Skladatel:</strong> José Padilla</li>
-<li><strong>Status:</strong> Hvězda Moulin Rouge Mistinguett s&nbsp;péřovým boa o&nbsp;rozpětí tří metrů zpívá hymnu pařížského nočního života. Rytmus, v&nbsp;němž se mísí flašinet z&nbsp;Montmartru s&nbsp;dravým americkým dixielandem. V&nbsp;pařížských prodejnách se deska prodává přímo z&nbsp;přepravních beden.</li>
-</ul>
-<h4>6. Paul Godwin Tanz-Orchester – <em>Was machst du mit dem Knie, lieber Hans?</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> Polydor / Deutsche Grammophon (kat. č. 19482)</li>
-<li><strong>Žánr:</strong> Berlínský kabaretní foxtrot</li>
-<li><strong>Status:</strong> Divoká dekadence Výmarské republiky. Berlín tančí na sopce hyperinflační kocoviny. Kousavý humor, dravé saxofony a&nbsp;text na hranici dobové cenzury. Deska se z&nbsp;Německa valí přes pohraničí do Karlových Varů i&nbsp;do Prahy.</li>
-</ul>
-<h4>7. Karel Hašler – <em>Po starých zámeckých schodech</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> His Master’s&nbsp;Voice / The Gramophone Co. (česká řada AM 412)</li>
-<li><strong>Žánr:</strong> Pražský lidový popěvek | <strong>Skladatel:</strong> Karel Hašler</li>
-<li><strong>Status:</strong> Domácí triumf. Karel Hašler přišel do provizorního studia Gramophone Co. na pražském Poříčí a&nbsp;za doprovodu salonního tria nahrál píseň, která se okamžitě stala symbolem Prahy. Zatímco mládež v&nbsp;kavárně Lloyd šílí po Charlestonu, české rodiny kupují desku s&nbsp;pejskem Nipperem pro domácí gramofony v&nbsp;pokojích s&nbsp;kachlovými kamny.</li>
-</ul>
-<h4>8. The Savoy Havana Band – <em>Always</em></h4>
-<ul>
-<li><strong>Vydavatel:</strong> Columbia (Columbia 3925)</li>
-<li><strong>Žánr:</strong> Pomalý valčík | <strong>Skladatel:</strong> Irving Berlin</li>
-<li><strong>Status:</strong> Romantická balada, kterou Irving Berlin napsal jako svatební dar pro svou nevěstu Ellin Mackay. Melodický lék na hektické tempo moderní doby. Pomalý valčík s&nbsp;hedvábnými smyčci hraje v&nbsp;každé britské čajovně a&nbsp;prodává se jako vánoční dárek pro zamilované.</li>
-</ul>
-<h4>III. Hmotná podstata šelaku: Indický hmyz, velšský kámen a&nbsp;stroboskop 50 Hz</h4>
+<div class="num-item"><b>1.</b> <b>Frekvenční rozsah se rozšířil z&nbsp;původních 250–2 500 Hz na 50–5 000 Hz.</b> Poprvé v&nbsp;historii lidstva je z&nbsp;gramofonové plotny slyšet hluboký tlukot velkého bubnu, přirozené tělo kontrabasu a&nbsp;kovový třpyt činelů.</div>
+<div class="num-item"><b>2.</b> *<i>Objevil se fenomén intimního zpěvu (</i>crooning<i>):</i>* Zpěvák už nemusí řvát. Může stát deset centimetrů od mikrofonu a&nbsp;polohlasem šeptat do ucha posluchače. Zrodila se moderní intimita populární hudby.</div>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>II. Top 8 evropské hitparády: Co se v&nbsp;listopadu 1926 točí na plotnách</h3>
+<p>Prošli jsme prodejní výkazy gramofonových salonů v&nbsp;Londýně (Oxford Street), Paříži (Boulevard des Italiens), Berlíně (Kurfürstendamm) a&nbsp;v Praze (prodejna Gramophone Co. v&nbsp;pasáži U&nbsp;Nováků a&nbsp;sklad na Poříčí). Zde je osm nejprodávanějších šelakových desek, které tento týden beznadějně mizí z&nbsp;polic:</p>
+<p>#### 1. Jack Hylton and His Orchestra – <i>Valencia (A&nbsp;Song of Spain)</i></p>
+<li><b>Vydavatel:</b> His Master’s Voice (HMV B-5085, matrice Bb 8352)</li>
+<li><b>Žánr:</b> Paso-doble foxtrot | <b>Skladatel:</b> José Padilla</li>
+<li><b>Status:</b> Nekorunovaný král evropských tančíren. Španělská melodie, kterou Jack Hylton upravil s&nbsp;dravou británskou rytmikou a&nbsp;plnými žesti. V&nbsp;Londýně se prodalo přes 200 000 výlisků během čtyř měsíců. Melodii si pískají kameloti na Picadilly, hraje se v&nbsp;kabaretech na Montmartru a&nbsp;v pražské kavárně Lloyd na Národní třídě ji orchestr musí opakovat třikrát za večer.</li>
+<p>#### 2. Whispering Jack Smith – <i>Bye Bye Blackbird</i></p>
+<li><b>Vydavatel:</b> His Master’s Voice (HMV B-5110)</li>
+<li><b>Žánr:</b> Tichý foxtrot | <b>Skladatelé:</b> Ray Henderson / Mort Dixon</li>
+<li><b>Status:</b> Symbol nové elektrické éry. Jack Smith přišel za první světové války o&nbsp;část hlasivek po zásahu plynem a&nbsp;nemůže hlasitě zpívat. Před rokem by byl pro gramofonový průmysl nepoužitelný. S&nbsp;novým kondenzátorovým mikrofonem se jeho tlumený, lehce chraplavý šepot stal senzací. Dámy omdlévají a&nbsp;konzervativní tisk píše o&nbsp;„zženštilém šeptání, které rozvrací britský charakter“.</li>
+<p>#### 3. Fred Astaire & Adele Astaire (klavír: George Gershwin) – <i>Fascinating Rhythm</i></p>
+<li><b>Vydavatel:</b> English Columbia (Columbia 3970, nahráno v&nbsp;Londýně)</li>
+<li><b>Žánr:</b> Broadwayský synkopický step</li>
+<li><b>Status:</b> Absolutní sběratelský klenot. Fred a&nbsp;Adele Astairovi válcují londýnské divadlo Shaftesbury v&nbsp;revui <i>Stop Flirting</i>. V&nbsp;červnu vstoupili do studií Columbia v&nbsp;Petty France v&nbsp;Londýně a&nbsp;u klavíru neseděl nikdo menší než sedmadvacetiletý George Gershwin. Na nahrávce je kromě klavíru zřetelně slyšet i&nbsp;perkusivní klepání Fredových podrážek o&nbsp;dřevěnou podlahu studia – detail, který před elektrickým záznamem nebylo možné zachytit.</li>
+<p>#### 4. The Savoy Orpheans – <i>The Black Bottom</i></p>
+<li><b>Vydavatel:</b> His Master’s Voice (HMV B-5140)</li>
+<li><b>Žánr:</b> Excentrický tanec | <b>Skladatel:</b> Ray Henderson</li>
+<li><b>Status:</b> Horká novinka z&nbsp;broadwayské revue George White’s Scandals, která právě dorazila parníkem do Southamptonu a&nbsp;vyhlašuje válku dosud kralujícímu Charlestonu. Rychlejší tempo, synkopické poskoky a&nbsp;tleskání o&nbsp;stehna. V&nbsp;londýnském hotelu Savoy tančí páry mezi stoly tak divoce, že personál musel odklidit křišťálové servisy.</li>
+<p>#### 5. Mistinguett & Maurice Chevalier – <i>Ça c'est Paris!</i></p>
+<li><b>Vydavatel:</b> Odéon / Pathé (matrice Ki 1042)</li>
+<li><b>Žánr:</b> Pařížský revuální šanson | <b>Skladatel:</b> José Padilla</li>
+<li><b>Status:</b> Hvězda Moulin Rouge Mistinguett s&nbsp;péřovým boa o&nbsp;rozpětí tří metrů zpívá hymnu pařížského nočního života. Rytmus, v&nbsp;němž se mísí flašinet z&nbsp;Montmartru s&nbsp;dravým americkým dixielandem. V&nbsp;pařížských prodejnách se deska prodává přímo z&nbsp;přepravních beden.</li>
+<p>#### 6. Paul Godwin Tanz-Orchester – <i>Was machst du mit dem Knie, lieber Hans?</i></p>
+<li><b>Vydavatel:</b> Polydor / Deutsche Grammophon (kat. č. 19482)</li>
+<li><b>Žánr:</b> Berlínský kabaretní foxtrot</li>
+<li><b>Status:</b> Divoká dekadence Výmarské republiky. Berlín tančí na sopce hyperinflační kocoviny. Kousavý humor, dravé saxofony a&nbsp;text na hranici dobové cenzury. Deska se z&nbsp;Německa valí přes pohraničí do Karlových Varů i&nbsp;do Prahy.</li>
+<p>#### 7. Karel Hašler – <i>Po starých zámeckých schodech</i></p>
+<li><b>Vydavatel:</b> His Master’s Voice / The Gramophone Co. (česká řada AM 412)</li>
+<li><b>Žánr:</b> Pražský lidový popěvek | <b>Skladatel:</b> Karel Hašler</li>
+<li><b>Status:</b> Domácí triumf. Karel Hašler přišel do provizorního studia Gramophone Co. na pražském Poříčí a&nbsp;za doprovodu salonního tria nahrál píseň, která se okamžitě stala symbolem Prahy. Zatímco mládež v&nbsp;kavárně Lloyd šílí po Charlestonu, české rodiny kupují desku s&nbsp;pejskem Nipperem pro domácí gramofony v&nbsp;pokojích s&nbsp;kachlovými kamny.</li>
+<p>#### 8. The Savoy Havana Band – <i>Always</i></p>
+<li><b>Vydavatel:</b> Columbia (Columbia 3925)</li>
+<li><b>Žánr:</b> Pomalý valčík | <b>Skladatel:</b> Irving Berlin</li>
+<li><b>Status:</b> Romantická balada, kterou Irving Berlin napsal jako svatební dar pro svou nevěstu Ellin Mackay. Melodický lék na hektické tempo moderní doby. Pomalý valčík s&nbsp;hedvábnými smyčci hraje v&nbsp;každé britské čajovně a&nbsp;prodává se jako vánoční dárek pro zamilované.</li>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>III. Hmotná podstata šelaku: Indický hmyz, velšský kámen a&nbsp;stroboskop 50 Hz</h3>
 <p>Zatímco posluchač v&nbsp;salonu vnímá pouze chytlavou melodii, technické pozadí desky je triumfem raného koloniálního materiálového inženýrství:</p>
-<ul>
-<li><strong>Z&nbsp;čeho je deska vyrobena?</strong> Žádný plast! Základem je <strong>šelak</strong> – přírodní pryskyřice získávaná z&nbsp;výměšků červce lakového (<em>Kerria lacca</em>), který cizopasí na stromech v&nbsp;indickém Ásámu a&nbsp;Thajsku. Surový šelak se mele a&nbsp;mísí s&nbsp;jemnou <strong>břidličnou moučkou</strong> (těženou v&nbsp;lomech severního Walesu), bavlněným prachem a&nbsp;sazemi pro sytě černou barvu.</li>
-<li><strong>Lisovací proces:</strong> Směs se zahřeje na parním stole na 120 °C, vznikne měkká placka zvaná „sušenka“ (<em>biscuit</em>), položí se mezi dvě niklové matrice a&nbsp;hydraulický lis pod tlakem <strong>100 tun</strong> vylisuje za 45 sekund hotovou desku.</li>
-<li><strong>Rychlost otáčení:</strong> Žádných kulatých 78 otáček! V&nbsp;Británii a&nbsp;Evropě, kde se začíná šířit synchronní střídavá elektrická síť o&nbsp;frekvenci <strong>50 Hz</strong>, jsou gramofonové motory kalibrovány stroboskopickým kotoučem se 77 zuby. Při osvětlení běžnou žárovkou napájenou 50Hz proudem se zuby opticky zastaví při přesné rychlosti <strong>77,92 otáčky za minutu</strong><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>.</li>
-<li><strong>Smrtící ocelová jehla:</strong> Gramofonová přenoska váží přes <strong>100 gramů</strong> (pro srovnání: moderní vinylová vložka váží 1,5 gramu). Masivní ocelová jehla o&nbsp;poloměru hrotu 76 mikrometrů rve šelakovou rýhu ohromným tlakem. Po <strong>třech přehráních</strong> je hrot jehly obroušen do ostrého dláta a&nbsp;začne nemilosrdně ničit zvukový záznam. Každý gramofonista proto musí mít na skříňce krabičku nových jehel: <em>„Loud Tone“</em> pro tanec, <em>„Soft Tone“</em> pro večerní poslech.</li>
-</ul>
-<h4>IV. Morální a&nbsp;lékařská panika: „Syncopic Dementia“ v&nbsp;denním tisku</h4>
-<p>Žádná technologická a&nbsp;hudební revoluce se neobejde bez odporu mravokárců. Konzervativní deníky v&nbsp;Londýně, Paříži i&nbsp;v&nbsp;Praze plní v&nbsp;listopadu 1926 zděšené komentáře:</p>
-<ul>
-<li>Britský lékařský týdeník <em>The Lancet</em> otiskl varování ortopedů: prudké vnitřní vytáčení kolen a&nbsp;trhavé poskoky při tanci Charleston a&nbsp;Black Bottom způsobují nevratné poškození menisků, které lékaři nazývají <strong>„Charleston Knee“</strong>.</li>
-<li>Kazatel v&nbsp;londýnské katedrále svatého Pavla označil gramofon za <em>„pekelný troubící stroj, který vyhnal z&nbsp;rodin společný zpěv žalmů a&nbsp;nahradil jej hříšným afrokubánským rykem“</em>.</li>
+<li><b>Z čeho je deska vyrobena?</b> Žádný plast! Základem je <b>šelak</b> – přírodní pryskyřice získávaná z&nbsp;výměšků červce lakového (<i>Kerria lacca</i>), který cizopasí na stromech v&nbsp;indickém Ásámu a&nbsp;Thajsku. Surový šelak se mele a&nbsp;mísí s&nbsp;jemnou <b>břidličnou moučkou</b> (těženou v&nbsp;lomech severního Walesu), bavlněným prachem a&nbsp;sazemi pro sytě černou barvu.</li>
+<li><b>Lisovací proces:</b> Směs se zahřeje na parním stole na 120 °C, vznikne měkká placka zvaná „sušenka“ (<i>biscuit</i>), položí se mezi dvě niklové matrice a&nbsp;hydraulický lis pod tlakem <b>100 tun</b> vylisuje za 45 sekund hotovou desku.</li>
+<li><b>Rychlost otáčení:</b> Žádných kulatých 78 otáček! V&nbsp;Británii a&nbsp;Evropě, kde se začíná šířit synchronní střídavá elektrická síť o&nbsp;frekvenci <b>50 Hz</b>, jsou gramofonové motory kalibrovány stroboskopickým kotoučem se 77 zuby. Při osvětlení běžnou žárovkou napájenou 50Hz proudem se zuby opticky zastaví při přesné rychlosti <b>77,92 otáčky za minutu</b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[2]</sup>.</li>
+<li><b>Smrtící ocelová jehla:</b> Gramofonová přenoska váží přes <b>100 gramů</b> (pro srovnání: moderní vinylová vložka váží 1,5 gramu). Masivní ocelová jehla o&nbsp;poloměru hrotu 76 mikrometrů rve šelakovou rýhu ohromným tlakem. Po <b>třech přehráních</b> je hrot jehly obroušen do ostrého dláta a&nbsp;začne nemilosrdně ničit zvukový záznam. Každý gramofonista proto musí mít na skříňce krabičku nových jehel: <i>„Loud Tone“</i> pro tanec, <i>„Soft Tone“</i> pro večerní poslech.</li>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>IV. Morální a&nbsp;lékařská panika: „Syncopic Dementia“ v&nbsp;denním tisku</h3>
+<p>Žádná technologická a&nbsp;hudební revoluce se neobejde bez odporu mravokárců. Konzervativní deníky v&nbsp;Londýně, Paříži i&nbsp;v Praze plní v&nbsp;listopadu 1926 zděšené komentáře:</p>
+<li>Britský lékařský týdeník <i>The Lancet</i> otiskl varování ortopedů: prudké vnitřní vytáčení kolen a&nbsp;trhavé poskoky při tanci Charleston a&nbsp;Black Bottom způsobují nevratné poškození menisků, které lékaři nazývají <b>„Charleston Knee“</b>.</li>
+<li>Kazatel v&nbsp;londýnské katedrále svatého Pavla označil gramofon za <i>„pekelný troubící stroj, který vyhnal z&nbsp;rodin společný zpěv žalmů a&nbsp;nahradil jej hříšným afrokubánským rykem“</i>.</li>
 <li>V&nbsp;Mnichově vydalo policejní ředitelství nařízení pokutující každého, kdo po desáté hodině večerní nechá otevřené okno do ulice, pokud v&nbsp;místnosti hraje gramofon.</li>
-<li>Pražské <em>Národní listy</em> si povzdechly: <em>„Kde jsou časy našich polek a&nbsp;sousedských! Dnešní mládež v&nbsp;paláci Lucerna kroutí boky, jako by spolkla elektrický drát, a&nbsp;za každou novou desku z&nbsp;ciziny ochotně utratí pětadvacet korun, za něž by rodina měla oběd na celý týden.“</em></li>
-</ul>
-<h4>V. Epilog: Praskot v&nbsp;rýze a&nbsp;šálek horké cikorky</h4>
-<p>Za oknem padá tma a&nbsp;pražské lampy na Václavském náměstí se rozsvěcejí žlutým plynovým světlem. V&nbsp;pokoji voní pečené kaštany, cikorková káva a&nbsp;horké železo kamínek.</p>
-<p>Zatáhnete za pozlacenou kličku gramofonu. Pružinový motor uvnitř dřevěné skříně se napne, mechanický regulátor otáček tiše zašumí. Položíte těžké raménko s&nbsp;novou ocelovou jehlou do vnější náběhové drážky. Z&nbsp;hlubin černé šelakové plotny se ozve dobře známý, konejšivý praskot – rytmické <em>ššš-chrr-ššš-chrr</em> v&nbsp;tempu sedmdesáti osmi otáček.</p>
-<p>A&nbsp;pak se z&nbsp;plechové trouby vyvalí plný, čistý zvuk trumpety Jacka Hyltona. <em>Valencia!</em></p>
+<li>Pražské <i>Národní listy</i> si povzdechly: <i>„Kde jsou časy našich polek a&nbsp;sousedských! Dnešní mládež v&nbsp;paláci Lucerna kroutí boky, jako by spolkla elektrický drát, a&nbsp;za každou novou desku z&nbsp;ciziny ochotně utratí pětadvacet korun, za něž by rodina měla oběd na celý týden.“</i></li>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>V. Epilog: Praskot v&nbsp;rýze a&nbsp;šálek horké cikorky</h3>
+<p>Za oknem padá tma a&nbsp;pražské lampy na Václavském náměstí se rozsvěcejí žlutým plynovým světlem. V&nbsp;pokoji voní pečené kaštany, cikorková káva a&nbsp;horké železo kamínek. </p>
+<p>Zatáhnete za pozlacenou kličku gramofonu. Pružinový motor uvnitř dřevěné skříně se napne, mechanický regulátor otáček tiše zašumí. Položíte těžké raménko s&nbsp;novou ocelovou jehlou do vnější náběhové drážky. Z&nbsp;hlubin černé šelakové plotny se ozve dobře známý, konejšivý praskot – rytmické <i>ššš-chrr-ššš-chrr</i> v&nbsp;tempu sedmdesáti osmi otáček.</p>
+<p>A&nbsp;pak se z&nbsp;plechové trouby vyvalí plný, čistý zvuk trumpety Jacka Hyltona. <i>Valencia!</i></p>
 <p>Sto let před internetem, digitálními streamy a&nbsp;algoritmy Silicon Valley dokázal tento křehký kousek indické pryskyřice a&nbsp;velšského kamene spojit miliony lidí napříč rozbitým evropským kontinentem v&nbsp;jediné společné radosti z&nbsp;tance. Bez obrazovek, bez předplatného, jen silou natažené pružiny a&nbsp;lidského důvtipu.</p>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
-        <button type="button" class="approve-btn" data-slug="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak" onclick="toggleApproval('27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+<p class="sig"><b>--τέχνη &amp; kof</b></p>
     </div>
+
     <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
-    <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
-    }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
 </body>
 </html>
