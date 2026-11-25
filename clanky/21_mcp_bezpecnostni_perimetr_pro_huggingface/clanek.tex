@@ -44,7 +44,7 @@
 \tolerance=5000
 \hbadness=5000
 \hfuzz=2pt
-\setlength{\columnsep}{16pt}
+\setlength{\columnsep}{18pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2.5pt}
@@ -76,9 +76,10 @@
 
 \begin{multicols}{2}
 \begin{center}
-\includegraphics[width=0.94\linewidth]{../../assets/art16_triple_node_config_drift.png}\\[2pt]
+\includegraphics[width=0.96\linewidth]{../../assets/art16_triple_node_config_drift.png}\\[3pt]
 {\scriptsize\foliofont Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.}
 \end{center}\vspace{4pt}
+
 
 Když se dnes řekne \emph{Model Context Protocol (MCP)}\textsuperscript{[1]}, většina vývojářů si představí těžké balíky v~Node.js, stovky megabajtů závislostí v~adresáři \texttt{node\_modules} a~složité frameworky, které bez připojení k~internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https://pešek.com/mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v~čistém standardním Pythonu bez jediné externí knihovny.
 
