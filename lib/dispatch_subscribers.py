@@ -88,20 +88,39 @@ def generate_200dpi_pdf(src_pdf):
     return src_pdf
 
 def load_dispatches_log(log_path):
-    if os.path.exists(log_path):
-        try:
-            with open(log_path, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            pass
+    paths_to_check = [log_path]
+    fallback = os.path.join(REPO_ROOT, "subscriber_dispatches.json")
+    if fallback not in paths_to_check:
+        paths_to_check.append(fallback)
+    for p in paths_to_check:
+        if os.path.exists(p):
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    if isinstance(data, list) and data:
+                        return data
+            except Exception:
+                pass
     return []
 
 def save_dispatches_log(log_path, log_entries):
     try:
         with open(log_path, "w", encoding="utf-8") as f:
             json.dump(log_entries, f, indent=2, ensure_ascii=False)
+        return True
     except Exception as e:
-        sys.stderr.write(f"[-] Warning: Failed to save dispatches log: {e}\n")
+        sys.stderr.write(f"[-] Warning: Failed to save dispatches log to {log_path}: {e}\n")
+        # Try fallback to REPO_ROOT
+        try:
+            fallback = os.path.join(REPO_ROOT, "subscriber_dispatches.json")
+            if fallback != log_path:
+                with open(fallback, "w", encoding="utf-8") as f:
+                    json.dump(log_entries, f, indent=2, ensure_ascii=False)
+                sys.stderr.write(f"[+] Saved fallback dispatches log to {fallback}\n")
+                return True
+        except Exception:
+            pass
+        return False
 
 def main():
     parser = argparse.ArgumentParser(description="Konzdat Samizdat Subscriber PDF Dispatcher")

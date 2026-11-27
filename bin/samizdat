@@ -424,7 +424,9 @@ def cmd_deploy(args):
         f"ln -sfn {log_code}/issue.md issue.md && "
         f"ln -sfn {log_code}/issue.txt issue.txt && "
         f"chmod -R a+rX {log_code} {legacy_code} {year_code} clanky perex assets lib approve.php && "
-        f"chmod -R a+w {log_code} clanky/approved.json"
+        f"chmod -R a+w {log_code} clanky/approved.json && "
+        f"chgrp -R www-data {log_code} clanky perex assets lib 2>/dev/null || true && "
+        f"chmod -R g+rwX {log_code} clanky perex assets lib 2>/dev/null || true"
     )
     subprocess.run(["ssh", "boxc", ssh_cmds], check=True)
     print(f"[✓] Successfully deployed to http://pešek.com/konzdat/{log_code}/ (and aliases: {legacy_code}, {year_code})")
