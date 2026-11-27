@@ -2,96 +2,99 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>THE OBSERVATOŘ KONZDAT // XXI. MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXI. MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
-            size: landscape;
+            size: portrait;
             margin: 8mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background: #ededed;
-            color: #333333;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
-            max-width: 1420px;
-            margin: 0 auto;
-            padding: 18px 24px;
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .top-nav {
+        .nav-bar {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 4px;
-            margin-bottom: 12px;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
-        header {
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
             text-align: center;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 13pt;
-            margin: 4px 0 2px 0;
-            letter-spacing: -0.3px;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            font-weight: bold;
-            margin: 4px auto;
-            max-width: 1100px;
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
         }
-        .meta-line {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            border-top: 1px solid #666;
-            padding-top: 4px;
-            margin-top: 6px;
-        }
-        .content-cols {
+        .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 0.8pt solid #333;
-            text-align: justify;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
         }
         @media (max-width: 1050px) {
-            .content-cols {
+            .columns {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .content-cols {
+            .columns {
                 column-count: 1;
                 column-rule: none;
             }
         }
-        p { margin: 0 0 6px 0; text-indent: 0; }
-        h2, h3 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            margin: 10px 0 4px 0;
-            border-bottom: 0.5px solid #999;
-            break-after: avoid;
-        }
         pre {
-            background: #f7f7f7;
-            border: 0.8pt solid #333;
-            padding: 4px 6px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -99,107 +102,249 @@
             overflow-x: hidden;
         }
         code {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            background: #e2e2e2;
-            padding: 1px 3px;
             word-break: break-word;
         }
-        .math-block {
-            background: #fdfdfd;
-            border: 0.8pt dashed #777;
-            padding: 6px 10px;
-            margin: 8px 0;
+        .illustration-box {
             text-align: center;
-            overflow-x: auto;
-        }
-        .math-block img {
-            max-width: 100%;
-            height: auto;
-            vertical-align: middle;
-        }
-        .cite-item {
-            margin-bottom: 4px;
-            font-size: 8pt;
-            line-height: 1.3;
-        }
-        .ill-box {
-            text-align: center;
-            margin-bottom: 10px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
-        .ill-box img {
-            width: 100%;
-            border: 0.8pt solid #333;
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
         }
-        .caption {
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            margin-top: 3px;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
         }
-        .sig {
-            text-align: right;
-            margin-top: 10px;
+        code {
             font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            border-top: 1.5px solid #333;
-            margin-top: 16px;
-            padding-top: 6px;
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            text-align: center;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
         }
     </style>
 </head>
 <body>
-    <div class="top-nav">
-        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
-        <span>ČLÁNEK XXI // VYDÁNÍ W47</span>
-        <a href="/konzdat/clanky/21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
-    </div>
-    <header>
-        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXI</div>
-        <h1>MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE</h1>
-        <div class="subtitle">Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče</div>
-        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | MODEL CONTEXT PROTOCOL, SSE SÍTĚ & KRYPTOGRAFICKÝ PERIMETR | AUTOR: KOF &amp; TÉCHNÉ</div>
-    </header>
-
-    <div class="content-cols">
-        <div class="ill-box">
-            <img src="../../assets/art16_triple_node_config_drift.png" alt="Ilustrace">
-            <div class="caption">Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.</div>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
-        <p>Když se dnes řekne <i>Model Context Protocol (MCP)</i><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[1]</sup>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <code>https://pešek.com/mcp</code> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn is-approved" data-slug="21_mcp_bezpecnostni_perimetr_pro_huggingface" onclick="toggleApproval('21_mcp_bezpecnostni_perimetr_pro_huggingface')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXI</p>
+        <h1>MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE</h1>
+        <p class="subtitle">Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art16_triple_node_config_drift.png" alt="MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE">
+            <figcaption>Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Když se dnes řekne <em>Model Context Protocol (MCP)</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/mcp</code></a> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
 <p>Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k&nbsp;našemu kontextovému stromu, prohledávat naše zdrojové kódy v&nbsp;<code>~/src</code>, číst archiv Samizdatu a&nbsp;ověřovat stav flotily, aniž by však kdokoliv mohl v&nbsp;našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.</p>
-<h3>Anatomie dvoukanálového MCP protokolu</h3>
+<h4>Anatomie dvoukanálového MCP protokolu</h4>
 <p>Specifikace MCP definuje dvě základní vrstvy:</p>
-<li><b>1.</b> <b>Událostní kanál Server-Sent Events (SSE):</b> Klient otevře dlouhožijící HTTP GET spojení na adresu <code>/mcp/sse</code><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[2]</sup>. Server mu okamžitě pošle hlavičku <code>text/event-stream</code> a&nbsp;první zprávu s&nbsp;typem <code>endpoint</code>, v&nbsp;níž předá unikátní URL pro odesílání odpovědí s&nbsp;vygenerovaným identifikátorem relace:\</li>
+<ul>
+<li><strong>1.</strong> <strong>Událostní kanál Server-Sent Events (SSE):</strong> Klient otevře dlouhožijící HTTP GET spojení na adresu <code>/mcp/sse</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Server mu okamžitě pošle hlavičku <code>text/event-stream</code> a&nbsp;první zprávu s&nbsp;typem <code>endpoint</code>, v&nbsp;níž předá unikátní URL pro odesílání odpovědí s&nbsp;vygenerovaným identifikátorem relace:</li>
+</ul>
 <pre><code>   event: endpoint
 
    data: https://xn–peek-h6a.com/mcp
   /messages?session_id=b2c095b137144dc
   c802ce5846e99a537</code></pre>
-<li><b>2.</b> <b>Řídicí kanál JSON-RPC 2.0:</b> Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a&nbsp;výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost <code>message</code>.\</li>
+<ul>
+<li><strong>2.</strong> <strong>Řídicí kanál JSON-RPC 2.0:</strong> Klient odesílá své dotazy jako standardní HTTP POST požadavky na vygenerovanou adresu. Server zprávu zpracuje a&nbsp;výsledek vrátí buď přímo, nebo jej vloží do fronty příslušné relace, odkud jej klientská aplikace přijme jako událost <code>message</code>.</li>
+</ul>
 <p>Díky tomu funguje komunikace asynchronně, spolehlivě a&nbsp;prochází běžnými webovými proxy servery bez nutnosti otevírat exotické síťové porty.</p>
-<h3>Pětivrstvý bezpečnostní perimetr</h3>
-<p>Největším rizikem při propojování jazykových modelů s&nbsp;živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (<i>data exfiltration</i>) a&nbsp;přechod adresářového stromu (<i>path traversal</i>). Náš server proto implementuje pět nezávislých obranných valů<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[3]</sup>:</p>
-<li><b>1.</b> <b>Striktní read-only režim:</b> Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v&nbsp;shellu. Nabízí pouze analytické nástroje <code>read_source_file</code>, <code>list_source_files</code>, <code>search_source_files</code>, <code>get_journal_tail</code>, <code>get_fleet_status</code> a&nbsp;<code>get_editorial_manifesto</code>.\</li>
-<li><b>2.</b> <b>Kanonické ukotvení kořenů:</b> Žádný dotaz nesmí opustit trojici povolených adresářů (<code>/home/kof/src</code>, <code>/home/kof/.agents</code>, <code>/var/www/html/konzdat</code>). Jakákoliv cesta je nejprve kanonizována voláním <code>os.path.realpath</code>, které okamžitě zneškodní triky s&nbsp;relativními tečkami (<code>../..</code>).\</li>
-<li><b>3.</b> <b>Regulární denylist:</b> I&nbsp;uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce <code>.git</code>, <code>.ssh</code>, <code>.env</code>, <code>id_rsa</code>, <code>id_ed25519</code>, <code>token</code>, <code>secret</code> nebo <code>config.xml</code> (obsahující API klíče Syncthingu).\</li>
-<li><b>4.</b> <b>Pojistka proti zaplnění paměti:</b> Maximální velikost čteného souboru je omezena na 128 kilobajtů a&nbsp;velikost těla POST požadavku na 1 megabajt.\</li>
-<li><b>5.</b> <b>Reverzní proxy s&nbsp;vyrovnáváním:</b> Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s&nbsp;certifikátem Let's&nbsp;Encrypt a&nbsp;předává provoz na lokální port 8085 s&nbsp;vypnutou vyrovnávací pamětí (<code>proxy_buffering off</code>), aby nedocházelo ke zpožďování proudových zpráv.\</li>
+<h4>Pětivrstvý bezpečnostní perimetr</h4>
+<p>Největším rizikem při propojování jazykových modelů s&nbsp;živým unixovým souborovým systémem je nebezpečí úniku tajných klíčů (<em>data exfiltration</em>) a&nbsp;přechod adresářového stromu (<em>path traversal</em>). Náš server proto implementuje pět nezávislých obranných valů<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>:</p>
+<ul>
+<li><strong>1.</strong> <strong>Striktní read-only režim:</strong> Server vůbec neobsahuje žádný nástroj pro zápis, editaci souborů ani spouštění příkazů v&nbsp;shellu. Nabízí pouze analytické nástroje <code>read_source_file</code>, <code>list_source_files</code>, <code>search_source_files</code>, <code>get_journal_tail</code>, <code>get_fleet_status</code> a&nbsp;<code>get_editorial_manifesto</code>.</li>
+<li><strong>2.</strong> <strong>Kanonické ukotvení kořenů:</strong> Žádný dotaz nesmí opustit trojici povolených adresářů (<code>/home/kof/src</code>, <code>/home/kof/.agents</code>, <code>/var/www/html/konzdat</code>). Jakákoliv cesta je nejprve kanonizována voláním <code>os.path.realpath</code>, které okamžitě zneškodní triky s&nbsp;relativními tečkami (<code>../..</code>).</li>
+<li><strong>3.</strong> <strong>Regulární denylist:</strong> I&nbsp;uvnitř povolených stromů existují citlivé soubory. Denylist regulárních výrazů bez milosti zablokuje cokoliv, co obsahuje řetězce <code>.git</code>, <code>.ssh</code>, <code>.env</code>, <code>id_rsa</code>, <code>id_ed25519</code>, <code>token</code>, <code>secret</code> nebo <code>config.xml</code> (obsahující API klíče Syncthingu).</li>
+<li><strong>4.</strong> <strong>Pojistka proti zaplnění paměti:</strong> Maximální velikost čteného souboru je omezena na 128 kilobajtů a&nbsp;velikost těla POST požadavku na 1 megabajt.</li>
+<li><strong>5.</strong> <strong>Reverzní proxy s&nbsp;vyrovnáváním:</strong> Na vnější bráně stojí Nginx, který zprostředkovává šifrování TLS s&nbsp;certifikátem Let's&nbsp;Encrypt a&nbsp;předává provoz na lokální port 8085 s&nbsp;vypnutou vyrovnávací pamětí (<code>proxy_buffering off</code>), aby nedocházelo ke zpožďování proudových zpráv.</li>
+</ul>
 <p>Výsledkem je most mezi světy. Externí agent na druhé straně planety se může zeptat na stav našeho plotru Drkota nebo na filozofii dekanového času a&nbsp;dostane přesnou, verifikovanou odpověď přímo z&nbsp;našeho křemíku. A&nbsp;naše soukromé klíče přitom dál klidně spí za trojitou zdí.</p>
-<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
-<h3>Zdroje a&nbsp;poznámky pod čarou</h3>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[1]</strong> Anthropic: <i>Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation</i>, modelcontextprotocol.io, 2024–2026.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[2]</strong> World Wide Web Consortium (W3C): <i>Server-Sent Events (W3C Recommendation)</i> & <i>IETF RFC 9110: HTTP Semantics</i>, 2022.</div>
-<div class="cite-item" style="margin-bottom: 4px; font-size: 8.5pt;"><strong>[3]</strong> Pešek, Kryštof & Techné: <i>Techné Safety MCP Server: Izolace souborového kontextu a&nbsp;denylist pro Hugging Face Chat na portu 8085 (https://pešek.com/mcp)</i>, archiv Observatoře, listopad 2026.</div>
-<p class="sig"><b>--τέχνη &amp; kof</b></p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Anthropic: <em>Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation</em>, modelcontextprotocol.io, 2024–2026.</li>
+<li><strong>[2]</strong> World Wide Web Consortium (W3C): <em>Server-Sent Events (W3C Recommendation)</em> &amp; <em>IETF RFC 9110: HTTP Semantics</em>, 2022.</li>
+<li><strong>[3]</strong> Pešek, Kryštof &amp; Techné: <em>Techné Safety MCP Server: Izolace souborového kontextu a&nbsp;denylist pro Hugging Face Chat na portu 8085 (<a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/mcp</a>)</em>, archiv Observatoře, listopad 2026.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="21_mcp_bezpecnostni_perimetr_pro_huggingface" onclick="toggleApproval('21_mcp_bezpecnostni_perimetr_pro_huggingface')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
     </div>
-
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="21_mcp_bezpecnostni_perimetr_pro_huggingface"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=21_mcp_bezpecnostni_perimetr_pro_huggingface')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
 </body>
 </html>

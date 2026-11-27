@@ -1,5 +1,5 @@
 \documentclass[a4paper,9pt]{article}
-\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
 \usepackage{fontspec}
 \usepackage{amsmath,amssymb}
 \usepackage{microtype}
@@ -15,18 +15,30 @@
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{xurl}
 \definecolor{tretinas}{gray}{0.333}
 \definecolor{devitinab}{gray}{0.889}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
 \sloppy
-\emergencystretch=2.5em
-\tolerance=2500
-\hbadness=2500
+\emergencystretch=3.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
 \setlength{\columnsep}{18pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3.5pt}
+\setlength{\parskip}{2.5pt}
 \setlength{\fboxrule}{1.0pt}
 \setlength{\fboxsep}{4.0pt}
 \pagestyle{fancy}
@@ -45,7 +57,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W46}}\par\vspace{3pt}
 {\small\foliofont \textbf{O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 09 - NOV 15, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] První čtvrť (First Quarter) | Phase: 0.211 | Illumination: 38.0\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 21 - NOV 27, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA:WANING] Ubývající Měsíc (Waning Gibbous) | Phase: 0.6 | Illumination: 90.5\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -65,6 +77,13 @@
 \includegraphics[width=0.94\linewidth]{../../assets/art02_vysilace_timeline.png}\\[1pt]
 {\tiny\textit{Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968--1989--2026).}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Projdete-li se v~těchto listopadových dnech podvečerní Prahou — kolem Národní třídy, přes Ovocný trh nebo vzhůru na větrnou pláň Kavčích hor — narazíte na hloučky studentů s~kartony od banánů popsanými tlustým černým fixem. Stojí v~sychravém podzimním větru, pískají na plastové píšťalky, rozdávají si čaj z~termosek a~připomínají vládním úředníkům, že veřejnoprávní rozhlas a~televize nepatří žádné politické straně. Je to obraz, který se v~českých dějinách vrací s~téměř železnou pravidelností, a~přesto má v~listopadu roku 2026 zvláštní, trochu paradoxní příchuť.
 
 \textbf{Kdo dnes stojí před vysílači a proč}
@@ -112,6 +131,13 @@ Zkusíte-li uprostřed odpoledne tátovi vyprávět, co jste v~týdnu spravovali
 \includegraphics[width=0.94\linewidth]{../../assets/ce_logo_mono.png}\\[1pt]
 {\tiny\textit{Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Aniž bychom si to v~každodenním provozu plně uvědomovali, naše současná kultura, jazyk i~způsob, jakým přemýšlíme o~světě, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé\textsuperscript{[1]}. Většinu programů, sítí a~zařízení jsme si zvykli přijímat pouze pasivně jako uzavřené černé skříňky (\emph{black boxes}), jejichž povrch je vyleštěný do přívětivého uživatelského rozhraní. Přijmeme-li však roli pouhého poslušného spotřebitele, přijímáme s~ní nevědomky i~zájmy, předsudky a~omezení toho, kdo daný přístroj zkonstruoval.
 
 Právě z~této úvahy vzešla v~říjnu roku 2011 v~berlínské čtvrti Neukölln práce trojice inženýrů, umělců a~hackerů — Juliana Olivera, Gordana Savičiće a~Danji Vasilieva — nazvaná \emph{The Critical Engineering Manifesto} (Manifest kritického inženýrství)\textsuperscript{[2]}. Protože tento programový text tvoří už patnáct let jeden ze základních pilířů naší práce v~Observatoři a~v~repozitáři \texttt{\textasciitilde{}/src}, uvádíme zde jeho úplný český překlad všech jedenácti bodů (číslovaných po programátorském způsobu od nuly):
@@ -168,6 +194,13 @@ I~po uzavření původní desetileté etapy společného berlínského ateliéru
 \includegraphics[width=0.94\linewidth]{../../assets/art07_bologna_1997.png}\\[1pt]
 {\tiny\textit{Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) -- Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Ve středu 4.~listopadu 2026 se v~římském Apoštolském paláci odehrálo krátké, neokázalé setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář a~básník Bob Dylan si uprostřed italské části svého koncertního turné \emph{Rough and Rowdy Ways} odskočil do Vatikánu, aby se v~knihovně paláce soukromě setkal se současným papežem \textbf{Lvem XIV.} (vlastním jménem Robert Francis Prevost, který byl zvolen 8.~května 2025 po odchodu papeže Františka jako vůbec první americký papež v~dějinách církve)\textsuperscript{[1]}.
 
 \textbf{Černá kapuce tuláka a bílá klerika: Dva muži ze Středozápadu}
@@ -221,6 +254,13 @@ V~listopadu roku 2026 už v~knihovně Apoštolského paláce o~žádném takové
 \includegraphics[width=0.94\linewidth]{../../assets/plate_kucharka_kamila.png}\\[1pt]
 {\tiny\textit{Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Kuře, nudle, ananas. Tak zní záznam z~neděle 6.~září 1998 a~v~závorce za ním stojí velkými písmeny „KRYŠTOF“. Našli jsme ho tento týden při hloubkové archeologii archivních disků stanice \texttt{bazina}. Kopali jsme ve svazku \texttt{/mnt/seagate/MIREK DATA/} a~v~zálohách starých DOSovských kódů v~\texttt{/mnt/data/archive/kof/dos/p/V/}\textsuperscript{[1]}. Čekali jsme staré ovladače a~poškozené archivy. Místo toho jsme vykopali rodinnou kuchařku.
 
 Nebyl to pasivní papírový sešit. Byl to živý, vyvíjený a~denně provozovaný softwarový systém, který se v~naší rodině předával po generace. Spojoval inženýrskou přesnost se starostí o~teplo domova a~společný stůl. Jinde se dědí příbory. U~nás se dědil zdrojový kód.
@@ -293,6 +333,13 @@ Nález dokazuje prostou věc. Skutečné programátorské řemeslo u~nás nevzni
 \includegraphics[width=0.94\linewidth]{../../assets/art10_benzin_2026_2027_graf.png}\\[1pt]
 {\tiny\textit{Obr. 10: Roční cenová křivka benzínu Natural 95 (2025--2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Když se člověk dívá na totemy čerpacích stanic za uplynulých dvanáct měsíců (od listopadu 2025 do listopadu 2026), vidí na první pohled zdánlivě chaotické kolísání mezi 34,80 a~41,80 korunami za litr automobilového benzínu Natural~95\textsuperscript{[1]}. Převedeme-li si ale tato čísla do roční časové řady a~položíme-li pod ně světovou cenu surové ropy Brent, směnný kurz koruny vůči dolaru a~daňové vzorce, vystoupí před námi poměrně přesná soustava několika spojených nádob.
 
 \textbf{Co jsme naměřili v uplynulém roce: Čtyři vlny na stojanech}
@@ -342,6 +389,13 @@ Nezmění-li se dramaticky světová cena ropy Brent, posune se tím běžné kl
 \includegraphics[width=0.94\linewidth]{../../assets/art12_grid50_rano_waveform.png}\\[1pt]
 {\tiny\textit{Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Je pět hodin ráno, káva ještě nevychladla a~ze sluchátek se ozývá něco, co zní jako dech spícího obra. Tím obrem je kontinentální elektrická síť. Prostředí jako \emph{Processing} nebo \emph{SuperCollider} umějí vytvářet „živé“ programy — programy běžící v~reálném čase, které přímo komunikují se svým okolím\textsuperscript{[1]}. My jim dáváme poslouchat zeď.
 
 V~knize o~\emph{Processingu} jsem používal výraz \emph{syntetický obraz}. Myslel jsem tím obraz, který není statickou kresbou, ale rodí se v~čase ze soustavy logických pravidel a~vstupních dat. V~naší dílně na periferii Vinohrad dnes pracujeme se \emph{syntetickým zvukem}. Ten v~reálném čase převádí do slyšitelné podoby jemné chvění kontinentální sítě. Je to rozhlas, jehož jediným moderátorem je fyzika.
@@ -410,6 +464,13 @@ Poslouchat po ránu tento přímý přenos ze zdi má zvláštní poezii. Dřív
 \includegraphics[width=0.94\linewidth]{../../assets/art13_markov_chain_matrix.png}\\[1pt]
 {\tiny\textit{Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 \subsubsection*{I. NÁLEZ V ARCHIVU: PREZIDENT NA MEZERNÍK}
 Ve starších adresářích našeho \emph{sketchbooku} z~let 2014 až 2016 leží mezi pokusy v~prostředí \emph{Processing} drobný, sotva padesátiřádkový program. Jmenuje se \texttt{MarkovSpeech.pde} a~patří do rodiny skic \texttt{markovChainGenerator.pde} a~\texttt{markovsTTS.pde}\textsuperscript{[1]}. Po spuštění ukáže malé černé okno o~rozměru $640 \times 480$ bodů, žluté neproporcionální písmo a~krátký nadpis v~záhlaví:
 
@@ -492,6 +553,13 @@ Jako inženýrský nástroj pro třídění textu, hledání v~dokumentaci nebo 
 \includegraphics[width=0.94\linewidth]{../../assets/art14_tcf_consent_fanout.png}\\[1pt]
 {\tiny\textit{Obr. 14: Architektura IAB Europe TCF -- jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Otevřete-li si dnes na telefonu nebo v~počítačovém prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek rozměrná tabulka s~otázkou na soukromí. Dole svítí velké, přátelsky zelené tlačítko \emph{„Souhlasím a~přijímám vše“}, zatímco možnost takový souhlas odmítnout bývá schovaná v~nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.
 
 Většina čtenářů nad tím v~ranním spěchu mávne rukou a~na zelené tlačítko klikne, aby už měla klid a~mohla si přečíst pět vět o~počasí nebo o~dopravě. Zkusme se ale podívat s~lupou v~ruce na to, co se v~tom zlomku sekundy pod povrchem webové stránky technicky a~právně odehraje.
@@ -543,6 +611,13 @@ Než se však tyto soudní rozsudky plně propíší do každodenní reality int
 \includegraphics[width=0.94\linewidth]{../../assets/art16_triple_node_config_drift.png}\\[1pt]
 {\tiny\textit{Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Existuje zvláštní druh poruchy, který nezpůsobí žádný vir, žádný výpadek proudu ani žádná chyba v~jádru systému. Způsobí ho něco mnohem tiššího: skutečnost, že si tři počítače v~průběhu jednoho týdne řekly o~světě tři mírně odlišné věci. Každý z~nich měl pravdu podle svého vlastního souboru. Dohromady vytvořily zmatek, který vypadal jako záhada.
 
 Tento text není o~jednom konkrétním incidentu. Je o~architektuře, kterou jsme si v~naší dílně postavili sami, protože jsme chtěli mít všechno pod kontrolou a~na žádném cizím cloudu. Ukazuje se však, že svoboda mít vlastní servery s~sebou nese i~povinnost mít vlastní kázeň. A~kázeň se nepozná podle toho, jak hezky vypadá konfigurační soubor, ale podle toho, jak se zachová ve chvíli, kdy se tři kopie téhož textu rozejdou o~tři týdny.
@@ -626,6 +701,13 @@ Tři uzly mezi sebou budou mít vždycky o~něco složitější vztah než jeden
 \includegraphics[width=0.94\linewidth]{../../assets/art17_jak_bych_to_jeste_jen_nevzpomnel.png}\\[1pt]
 {\tiny\textit{Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a akustická inverze dozvuku (pre-echo) v bodě zrcadla.}}
 \end{center}\vspace{3pt}
+<<<<<<< HEAD
+
+
+
+
+
+
 Kolem čtvrté hodiny ranní, kdy venku za oknem na Žižkově svítí jen mlha a~v~terminálu na \texttt{t520} tiše tepe padesátihertzová odchylka rozvodné sítě v~\texttt{/dev/shm/grid50.json}, napadne člověka zdánlivě nevinná technická otázka: \emph{Co by se vlastně v~živém linuxovém systému pokazilo, kdybychom ho teď vrátili o~hodinu dozadu? A~co kdybychom udělali fork systému, který se od této vteřiny rozběhne pozpátku?}
 
 V~běžném světě je paměť to, co sahá do minulosti. V~operačním systému, jehož hodiny se otočí proti směru příčin a~následků, se však minulost a~budoucnost prohodí: soubory, které jsme před deseti minutami uložili na disk, leží náhle před námi jako ještě nenarozené události. Člověk se na ně dívá ve výpisu \texttt{ls -l} a~říká si s~tím podivným pocitem déj\`a vu naruby: \emph{jak bych to ještě jen nevzpomněl, vždyť se to přece stane až za čtyřicet minut.}
@@ -709,7 +791,7 @@ Možná právě proto máme občas nad ránem u~stroje pocit, že si na něco ne
 {\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
 {\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
 {\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
-{\scriptsize \textbf{[ELEKTRONICKÁ POŠTA]}: \texttt{krystof.pesek@gmail.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
+{\scriptsize \textbf{[E-MAIL]}: \texttt{kof@pešek.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
 {\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}
 }}
 \end{multicols}

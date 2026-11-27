@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W46 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]       ║
-║  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌓 První čtvrť (First Quarter) | Phas ║
+║  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌖 Ubývající Měsíc (Waning Gibbous) | ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
@@ -37,6 +37,8 @@ Kof
 
 ![Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026).](../../../../assets/art02_vysilace_timeline.png)
 *Obr. 2: Vysílací věž na Kavčích horách vs. decentralizovaná P2P síťová topologie mladé generace (1968–1989–2026).*
+
+<<<<<<< HEAD
 
 Projdete-li se v těchto listopadových dnech podvečerní Prahou — kolem Národní třídy, přes Ovocný trh nebo vzhůru na větrnou pláň Kavčích hor — narazíte na hloučky studentů s kartony od banánů popsanými tlustým černým fixem. Stojí v sychravém podzimním větru, pískají na plastové píšťalky, rozdávají si čaj z termosek a připomínají vládním úředníkům, že veřejnoprávní rozhlas a televize nepatří žádné politické straně. Je to obraz, který se v českých dějinách vrací s téměř železnou pravidelností, a přesto má v listopadu roku 2026 zvláštní, trochu paradoxní příchuť.
 
@@ -82,9 +84,11 @@ Zkusíte-li uprostřed odpoledne tátovi vyprávět, co jste v týdnu spravovali
 ![Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).](../../../../assets/ce_logo_mono.png)
 *Obr. 3: Vektorový znak The Critical Engineering Working Group (Julian Oliver, Gordan Savičić, Danja Vasiliev, Berlin).*
 
+<<<<<<< HEAD
+
 Aniž bychom si to v každodenním provozu plně uvědomovali, naše současná kultura, jazyk i způsob, jakým přemýšlíme o světě, jsou formovány technickými nástroji daleko více, než je na první pohled zřejmé[1]. Většinu programů, sítí a zařízení jsme si zvykli přijímat pouze pasivně jako uzavřené černé skříňky (*black boxes*), jejichž povrch je vyleštěný do přívětivého uživatelského rozhraní. Přijmeme-li však roli pouhého poslušného spotřebitele, přijímáme s ní nevědomky i zájmy, předsudky a omezení toho, kdo daný přístroj zkonstruoval.
 
-Právě z této úvahy vzešla v říjnu roku 2011 v berlínské čtvrti Neukölln práce trojice inženýrů, umělců a hackerů — Juliana Olivera, Gordana Savičiće a Danji Vasilieva — nazvaná *The Critical Engineering Manifesto* (Manifest kritického inženýrství)[2]. Protože tento programový text tvoří už patnáct let jeden ze základních pilířů naší práce v Observatoři a v repozitáři ` /src`, uvádíme zde jeho úplný český překlad všech jedenácti bodů (číslovaných po programátorském způsobu od nuly):
+Právě z této úvahy vzešla v říjnu roku 2011 v berlínské čtvrti Neukölln práce trojice inženýrů, umělců a hackerů — Juliana Olivera, Gordana Savičiće a Danji Vasilieva — nazvaná *The Critical Engineering Manifesto* (Manifest kritického inženýrství)[2]. Protože tento programový text tvoří už patnáct let jeden ze základních pilířů naší práce v Observatoři a v repozitáři `~/src`, uvádíme zde jeho úplný český překlad všech jedenácti bodů (číslovaných po programátorském způsobu od nuly):
 - Kritický inženýr považuje Inženýrství za nejvlivnější jazyk naší doby, jenž utváří způsob, jakým se pohybujeme, komunikujeme a myslíme. Prací Kritického inženýra je tento jazyk studovat a využívat tak, aby odhaloval jeho vliv.
 - Kritický inženýr považuje každou technologii, na které je člověk závislý, za výzvu a zároveň za hrozbu. Čím větší je závislost na určité technologii, tím větší je potřeba zkoumat a odhalovat její vnitřní fungování — bez ohledu na vlastnická práva či zákonná omezení.
 - Kritický inženýr zvyšuje povědomí o tom, že s každým technologickým pokrokem je zpochybňována naše technicko-politická gramotnost.
@@ -130,6 +134,8 @@ I po uzavření původní desetileté etapy společného berlínského ateliéru
 ![Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).](../../../../assets/art07_bologna_1997.png)
 *Obr. 7: Soukromá audience v Apoštolském paláci (4. 11. 2026) – Bob Dylan v černé kapuci (Letopisy) a papež Lev XIV. v bílé klerice (růženec).*
 
+<<<<<<< HEAD
+
 Ve středu 4. listopadu 2026 se v římském Apoštolském paláci odehrálo krátké, neokázalé setkání, jehož fotografie stojí za pozornější pohled. Pětaosmdesátiletý americký písničkář a básník Bob Dylan si uprostřed italské části svého koncertního turné *Rough and Rowdy Ways* odskočil do Vatikánu, aby se v knihovně paláce soukromě setkal se současným papežem **Lvem XIV.** (vlastním jménem Robert Francis Prevost, který byl zvolen 8. května 2025 po odchodu papeže Františka jako vůbec první americký papež v dějinách církve)[1].
 
 ### Černá kapuce tuláka a bílá klerika: Dva muži ze Středozápadu
@@ -144,8 +150,7 @@ Soukromou audienci, kterou pomohl zprostředkovat vatikánský teolog a publicis
 
 Zajímavá je ale především vnitřní nit, která oba muže propojila již o několik měsíců dříve. V červenci 2026 totiž papež Lev XIV. v předmluvě k vatikánské publikaci o odzbrojení a míru citoval verše z Dylanova téměř zapomenutého protijaderného textu z roku 1963 nazvaného *„Go Away You Bomb“*[4]:
 
-> *„I hate a bomb that destroys humanity, I hate all this twisted insanity... Go away you bomb, dissolve in the rain!“*
-
+> *„I hate a bomb that destroys humanity, I hate all this twisted insanity... Go away you bomb, dissolve in the rain!“*\
 > (*„Nenávidím bombu, která ničí lidstvo, nenávidím všechnu tu pokroucenou šílenost... Jdi pryč, ty bombo, rozpusť se v dešti!“*)
 
 Za povšimnutí stojí historie tohoto úryvku: dvaadvacetiletý Dylan jej načrtl v roce 1963 na kus papíru pro folkloristku Izzy Youngovou do jejího sešitu v *Folklore Center* v newyorském Greenwich Village. Píseň tehdy nikdy nevyšla na žádné oficiální desce. A přesto se po třiašedesáti letech tato syrová věta mladého písničkáře vrací v oficiálním textu římského biskupa.
@@ -178,6 +183,8 @@ V listopadu roku 2026 už v knihovně Apoštolského paláce o žádném takové
 
 ![Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.](../../../../assets/plate_kucharka_kamila.png)
 *Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Peškové a Heleny Heroutové.*
+
+<<<<<<< HEAD
 
 Kuře, nudle, ananas. Tak zní záznam z neděle 6. září 1998 a v závorce za ním stojí velkými písmeny „KRYŠTOF“. Našli jsme ho tento týden při hloubkové archeologii archivních disků stanice `bazina`. Kopali jsme ve svazku `/mnt/seagate/MIREK DATA/` a v zálohách starých DOSovských kódů v `/mnt/data/archive/kof/dos/p/V/`[1]. Čekali jsme staré ovladače a poškozené archivy. Místo toho jsme vykopali rodinnou kuchařku.
 
@@ -249,6 +256,8 @@ Nález dokazuje prostou věc. Skutečné programátorské řemeslo u nás nevzni
 ![Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027.](../../../../assets/art10_benzin_2026_2027_graf.png)
 *Obr. 10: Roční cenová křivka benzínu Natural 95 (2025–2026), náběh ropovodu TAL-Plus a predikce pásma ETS 2 pro rok 2027.*
 
+<<<<<<< HEAD
+
 Když se člověk dívá na totemy čerpacích stanic za uplynulých dvanáct měsíců (od listopadu 2025 do listopadu 2026), vidí na první pohled zdánlivě chaotické kolísání mezi 34,80 a 41,80 korunami za litr automobilového benzínu Natural 95[1]. Převedeme-li si ale tato čísla do roční časové řady a položíme-li pod ně světovou cenu surové ropy Brent, směnný kurz koruny vůči dolaru a daňové vzorce, vystoupí před námi poměrně přesná soustava několika spojených nádob.
 
 ### Co jsme naměřili v uplynulém roce: Čtyři vlny na stojanech
@@ -296,6 +305,8 @@ Nezmění-li se dramaticky světová cena ropy Brent, posune se tím běžné kl
 
 ![Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.](../../../../assets/art12_grid50_rano_waveform.png)
 *Obr. 12: Ranní zátěžový propad sítě 50 Hz (05:15 CET k 49,940 Hz) a nelineární FM/heterodynní odezva v SuperCollideru.*
+
+<<<<<<< HEAD
 
 Je pět hodin ráno, káva ještě nevychladla a ze sluchátek se ozývá něco, co zní jako dech spícího obra. Tím obrem je kontinentální elektrická síť. Prostředí jako *Processing* nebo *SuperCollider* umějí vytvářet „živé“ programy — programy běžící v reálném čase, které přímo komunikují se svým okolím[1]. My jim dáváme poslouchat zeď.
 
@@ -366,6 +377,8 @@ Poslouchat po ránu tento přímý přenos ze zdi má zvláštní poezii. Dřív
 
 ![Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.](../../../../assets/art13_markov_chain_matrix.png)
 *Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.*
+
+<<<<<<< HEAD
 
 ### I. NÁLEZ V ARCHIVU: PREZIDENT NA MEZERNÍK
 
@@ -455,6 +468,8 @@ Jako inženýrský nástroj pro třídění textu, hledání v dokumentaci nebo 
 ![Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.](../../../../assets/art14_tcf_consent_fanout.png)
 *Obr. 14: Architektura IAB Europe TCF – jediné kliknutí na zelené tlačítko generující TC String pro 900 reklamních brokerů v síti RTB.*
 
+<<<<<<< HEAD
+
 Otevřete-li si dnes na telefonu nebo v počítačovém prohlížeči téměř jakoukoli běžnou zpravodajskou stránku, vyskočí na vás dříve než samotný článek rozměrná tabulka s otázkou na soukromí. Dole svítí velké, přátelsky zelené tlačítko *„Souhlasím a přijímám vše“*, zatímco možnost takový souhlas odmítnout bývá schovaná v nenápadném šedém odkazu vedoucím do spletité nabídky stovek zaškrtávacích políček.
 
 Většina čtenářů nad tím v ranním spěchu mávne rukou a na zelené tlačítko klikne, aby už měla klid a mohla si přečíst pět vět o počasí nebo o dopravě. Zkusme se ale podívat s lupou v ruce na to, co se v tom zlomku sekundy pod povrchem webové stránky technicky a právně odehraje.
@@ -506,6 +521,8 @@ Než se však tyto soudní rozsudky plně propíší do každodenní reality int
 ![Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.](../../../../assets/art16_triple_node_config_drift.png)
 *Obr. 16: Tři uzly flotily, jejich adresy, devět kopií jednoho dokumentu a tři místa, kde se konfigurace rozchází.*
 
+<<<<<<< HEAD
+
 Existuje zvláštní druh poruchy, který nezpůsobí žádný vir, žádný výpadek proudu ani žádná chyba v jádru systému. Způsobí ho něco mnohem tiššího: skutečnost, že si tři počítače v průběhu jednoho týdne řekly o světě tři mírně odlišné věci. Každý z nich měl pravdu podle svého vlastního souboru. Dohromady vytvořily zmatek, který vypadal jako záhada.
 
 Tento text není o jednom konkrétním incidentu. Je o architektuře, kterou jsme si v naší dílně postavili sami, protože jsme chtěli mít všechno pod kontrolou a na žádném cizím cloudu. Ukazuje se však, že svoboda mít vlastní servery s sebou nese i povinnost mít vlastní kázeň. A kázeň se nepozná podle toho, jak hezky vypadá konfigurační soubor, ale podle toho, jak se zachová ve chvíli, kdy se tři kopie téhož textu rozejdou o tři týdny.
@@ -514,7 +531,7 @@ Tento text není o jednom konkrétním incidentu. Je o architektuře, kterou jsm
 
 Flotila, o níž je řeč, není datové centrum. Jsou to tři obyčejné stroje: pracovní stanice `t520` s drátovým rozhraním `enp0s25` a bezdrátovým `wlp3s0`, domácí server `bazina` a skříň `boxC`, která slouží jako úložiště, poštovní a webový uzel. K tomu telefon s Androidem, který se občas připojí přes USB nebo bezdrátově, a starý stroj `dell`, jenž po nedávné reinstalaci slouží jako čistý Debian.
 
-Problém začíná už v samotném počtu adres. Jeden stroj jich má běžně víc než jednu: drátovou, bezdrátovou, adresu ve starším rozsahu `10.0.0.0/24` a případně tunel. Když se k tomu přidá jméno v souboru `/etc/hosts`, záznam v DHCP, položka v DNS a alias v `\textasciitilde/.ssh/config`, vznikne síť, v níž každý uzel zná několik pravd o tomtéž sousedovi. Stačí, aby jedna z nich zestárla, a příkaz, který ráno fungoval, večer zamíří jinam.
+Problém začíná už v samotném počtu adres. Jeden stroj jich má běžně víc než jednu: drátovou, bezdrátovou, adresu ve starším rozsahu `10.0.0.0/24` a případně tunel. Když se k tomu přidá jméno v souboru `/etc/hosts`, záznam v DHCP, položka v DNS a alias v `~/.ssh/config`, vznikne síť, v níž každý uzel zná několik pravd o tomtéž sousedovi. Stačí, aby jedna z nich zestárla, a příkaz, který ráno fungoval, večer zamíří jinam.
 
 ### 192.168.1.100: adresa, která patřila telefonu
 
@@ -524,15 +541,15 @@ Náprava byla nakonec triviální: zapsat `192.168.1.103`, tedy skutečnou drát
 
 ### Aliasy pi, android a penguin: kdo kam doopravdy míří
 
-Druhá vrstva zmatku žije v `\textasciitilde/.ssh/config`. Tam jsme měli aliasy, které vznikaly postupně podle toho, co bylo zrovna potřeba: `pi` pro malý jednodeskový počítač, `android` pro telefon, `penguin` pro starý stroj. V průběhu let se však změnily adresy i porty a aliasy zůstaly. Výsledkem bylo, že `ssh pi` nemířilo na Raspberry Pi, nýbrž na `boxC` na portu `2222`, a `ssh android` na adresu `192.168.1.100:8022`, tedy na telefon, který se mezitím přeinstaloval.
+Druhá vrstva zmatku žije v `~/.ssh/config`. Tam jsme měli aliasy, které vznikaly postupně podle toho, co bylo zrovna potřeba: `pi` pro malý jednodeskový počítač, `android` pro telefon, `penguin` pro starý stroj. V průběhu let se však změnily adresy i porty a aliasy zůstaly. Výsledkem bylo, že `ssh pi` nemířilo na Raspberry Pi, nýbrž na `boxC` na portu `2222`, a `ssh android` na adresu `192.168.1.100:8022`, tedy na telefon, který se mezitím přeinstaloval.
 
 Reinstalace telefonu přinesla ještě jednu jemnou komplikaci. Změnil se nejen otisk hostitelského klíče, ale i identifikátor aplikace, pod nímž v systému běží ssh server: z původního čísla na `u0_a322`. Starý klíč v `known_hosts` pak vyvolával varování o možném útoku, i když šlo o totéž zařízení v novém kabátě. Všechny tři stanice jsme proto srovnali: klíč `t520` přibyl na `bazině`, klíč `boxC` na portu `2222` na všech uzlech a původní soubory `known_hosts` jsme zazálohovali. Není to vzrušující práce. Je to přesně ten druh práce, který nikdo neocení, dokud jednou nezachrání večer.
 
 ### Devět kopií jednoho dokumentu
 
-Nejzajímavější část celé historie se netýká sítě, nýbrž textu. Doktrína flotily, soubor `AGENTS.md`, existovala ve třech kopiích na každém ze tří uzlů: v `\textasciitilde/src`, v `\textasciitilde/.agents` a v `\textasciitilde/.gemini`. Devět souborů, z nichž každý měl ambici být tím kanonickým. Když se do jednoho z nich přidala nová věta, zbylých osm o ní nevědělo. Rozdíly se hromadily tiše, protože nikdo neporovnává devět souborů ručně.
+Nejzajímavější část celé historie se netýká sítě, nýbrž textu. Doktrína flotily, soubor `AGENTS.md`, existovala ve třech kopiích na každém ze tří uzlů: v `~/src`, v `~/.agents` a v `~/.gemini`. Devět souborů, z nichž každý měl ambici být tím kanonickým. Když se do jednoho z nich přidala nová věta, zbylých osm o ní nevědělo. Rozdíly se hromadily tiše, protože nikdo neporovnává devět souborů ručně.
 
-Řešení nebylo v novém nástroji, ale v jednoduchém pravidle: jeden kanonický text a všude jinde pouze odkaz nebo kontrolovaná kopie. Sjednotili jsme `AGENTS.md` na všech třech uzlech na obsah o velikosti `14228` bajtů s otiskem `ca8b65ba` a stejně tak `actors.md` na `9459d1ec`. Soubory v `\textasciitilde/.agents` jsou nyní čisté repozitáře na jednom revizním bodu. Není to dokonalé, ale je to měřitelné. A co je měřitelné, to lze ověřit.
+Řešení nebylo v novém nástroji, ale v jednoduchém pravidle: jeden kanonický text a všude jinde pouze odkaz nebo kontrolovaná kopie. Sjednotili jsme `AGENTS.md` na všech třech uzlech na obsah o velikosti `14228` bajtů s otiskem `ca8b65ba` a stejně tak `actors.md` na `9459d1ec`. Soubory v `~/.agents` jsou nyní čisté repozitáře na jednom revizním bodu. Není to dokonalé, ale je to měřitelné. A co je měřitelné, to lze ověřit.
 
 ### Broadcast do mrtvé sítě a pojistka v hostname
 
@@ -578,7 +595,7 @@ Tři uzly mezi sebou budou mít vždycky o něco složitější vztah než jeden
 - **[3]** Syncthing Documentation: *Versioning, Conflicts and File Resolution*, syncthing.net.
 - **[4]** Git Project: *githooks(5)* — `post-commit` a `pre-commit` hooks.
 - **[5]** Beyer, Betsy; Jones, Chris; Petoff, Jennifer; Murphy, Niall Richard (eds.): *Site Reliability Engineering: How Google Runs Production Systems*. O'Reilly Media, 2016, kapitola o konfiguračním driftu a idempotenci.
-- **[6]** Vlastní provozní protokoly flotily: `\textasciitilde/src/dnes/journal.md`, záznamy 2026-11-11 (18:13, 18:23, 18:32) a 2026-11-12 (11:52, 12:10, 12:30).
+- **[6]** Vlastní provozní protokoly flotily: `~/src/dnes/journal.md`, záznamy 2026-11-11 (18:13, 18:23, 18:32) a 2026-11-12 (11:52, 12:10, 12:30).
 
 --τέχνη & kof
 
@@ -589,6 +606,8 @@ Tři uzly mezi sebou budou mít vždycky o něco složitější vztah než jeden
 
 ![Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a akustická inverze dozvuku (pre-echo) v bodě zrcadla.](../../../../assets/art17_jak_bych_to_jeste_jen_nevzpomnel.png)
 *Obr. 17: Palindromatická dekanová vlna 1/36 dne (1.00.00 dh36 = 2400 s), bijektivní průchod šestibokou Babylonskou knihovnou a akustická inverze dozvuku (pre-echo) v bodě zrcadla.*
+
+<<<<<<< HEAD
 
 Kolem čtvrté hodiny ranní, kdy venku za oknem na Žižkově svítí jen mlha a v terminálu na `t520` tiše tepe padesátihertzová odchylka rozvodné sítě v `/dev/shm/grid50.json`, napadne člověka zdánlivě nevinná technická otázka: *Co by se vlastně v živém linuxovém systému pokazilo, kdybychom ho teď vrátili o hodinu dozadu? A co kdybychom udělali fork systému, který se od této vteřiny rozběhne pozpátku?*
 
@@ -604,11 +623,11 @@ $$
 T(\tau) = T_0 - \alpha \cdot (\tau - \tau_0),
 $$
 
-začne se klasický unixový userland drolit na šesti přesně měřitelných místech, která jsme v dnešním nočním auditu zmapovali nástrojem `\textasciitilde/bin/timewarp-audit`:
+začne se klasický unixový userland drolit na šesti přesně měřitelných místech, která jsme v dnešním nočním auditu zmapovali nástrojem `~/bin/timewarp-audit`:
 
 Za prvé, **kryptografické tunely a autentizace**: jaderný WireGuard vkládá do každého iniciačního paketu dvanáctibajtové časové razítko `TAI64N` jako obranu proti replay útokům. Protější uzel (`boxC`) si pamatuje nejvyšší přijatý čas. Jakmile hodiny na `t520` couvnou o hodinu zpět, `boxC` vyhodnotí každý další handshake jako podvržený paket ze starého světa a spojení na šedesát minut tiše oněmí.
 
-Za druhé, **systémové žurnály a časovače**: démon `systemd-journald` kontroluje při každém zápisu do `/var/log/journal/*/system.journal`, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou `.journal\textasciitilde` a založí nový soubor. Podobně soubory `/var/lib/systemd/timers/stamp-*.timer` a poštovní fronta Postfixu (`/var/spool/postfix/deferred`), která počítá další pokus o doručení z `mtime` souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí`` razítko.
+Za druhé, **systémové žurnály a časovače**: démon `systemd-journald` kontroluje při každém zápisu do `/var/log/journal/*/system.journal`, zda je časová značka nové zprávy větší nebo rovna předchozí. Při skoku do minulosti okamžitě prohlásí aktivní žurnál za nekonzistentní, odřízne jej příponou `.journal~` a založí nový soubor. Podobně soubory `/var/lib/systemd/timers/stamp-*.timer` a poštovní fronta Postfixu (`/var/spool/postfix/deferred`), která počítá další pokus o doručení z `mtime` souboru ve frontě, zamrznou, dokud reálný čas nedožene jejich „budoucí`` razítko.
 
 Za třetí, **kauzální inverze v `make` a překladačích**: to nejzvláštnější divadlo nastane v okamžiku, kdy v experimentálním Alpine Linux sandboxu (`/tmp/alpine-timewarp`) pomocí naší předsunuté C knihovny `libtimewarp.so` obrátíme tok času za běhu (\mathrm{d}T/\mathrm{d}\tau < 0). V čase T_0 přeložíme program `main.c` na binárku `hello`. O chvíli později — kdy už ale hodiny systému couvly o tři minuty do minulosti — otevřeme `main.c`, upravíme v něm řetězec, uložíme jej a spustíme `make`. Výsledek? `make: 'hello' is up to date.` Protože systém běží pozpátku, nese čerstvě upravený zdrojový kód časovou značku *starší* než dříve zkompilovaná binárka! V retrográdním vesmíru se každá naše oprava odehrála dříve než překlad, který měla opravit, a změnu tak nelze přeložit, dokud se neobrátí samotná logika relace `mtime(target) < mtime(source)`.
 
@@ -644,7 +663,7 @@ Rolf Landauer už v roce 1961 ukázal, že výpočet sám o sobě není termodyn
 
 Jak vypadá operační systém, v němž jsou všechny procesy bijektivní? Přesně jako **Babylonská knihovna** (*La biblioteca de Babel*, 1941) Jorgeho Luise Borgese. V Borgesově Knihovně se žádná kniha nikdy nepíše od nuly a žádná se nepálí: veškeré myslitelné kombinace 25 ortografických znaků na 410 stranách v nekonečné síti šestibokých galerií už dávno existují.
 
-V našem démonu `borges-proc` (`\textasciitilde/src/timewarp-alpine/borges_proc.c`) jsme proto procesy zbavili destruktivního přepisování: stav systému v kroku k je 128bitová souřadnice v šestiboké galerii (`Hexagon : Stěna : Police : Svazek : Strana`), transformovaná čtyřkolovou kryptografickou Feistelovou sítí:
+V našem démonu `borges-proc` (`~/src/timewarp-alpine/borges_proc.c`) jsme proto procesy zbavili destruktivního přepisování: stav systému v kroku k je 128bitová souřadnice v šestiboké galerii (`Hexagon : Stěna : Police : Svazek : Strana`), transformovaná čtyřkolovou kryptografickou Feistelovou sítí:
 
 $$
 (L_{r+1}, R_{r+1}) = \bigl(R_r,\; L_r \oplus f(R_r, K_{k,r})\bigr) \quad \Longleftrightarrow \quad (L_r, R_r) = \bigl(R_{r+1} \oplus f(L_{r+1}, K_{k,r}),\; L_{r+1}\bigr).
@@ -673,7 +692,7 @@ Možná právě proto máme občas nad ránem u stroje pocit, že si na něco ne
 - **[3]** Bennett, Charles H.: *Logical Reversibility of Computation*. IBM Journal of Research and Development, roč. 17, č. 6, 1973, s. 183–191.
 - **[4]** Bach, Johann Sebastian: *Musikalisches Opfer* (BWV 1079), *Canon 1 a 2 Cancrizans* (Račí kánon), Lipsko, 1747.
 - **[5]** Linux Kernel Documentation: *Time Namespaces (`CLONE_NEWTIME`, `/proc/PID/timens_offsets`)*, Linux 5.6+ – 6.18.
-- **[6]** Experimentální implementace a zvukový záznam Observatoře: `\textasciitilde/src/timewarp-alpine/` (`libtimewarp.c`, `borges_proc.c`, `palindrom_dsp.c`, `palindrome_borges.wav`) a `\textasciitilde/bin/timewarp-audit`, 2026-11-15.
+- **[6]** Experimentální implementace a zvukový záznam Observatoře: `~/src/timewarp-alpine/` (`libtimewarp.c`, `borges_proc.c`, `palindrom_dsp.c`, `palindrome_borges.wav`) a `~/bin/timewarp-audit`, 2026-11-15.
 
 --τέχνη & kof
 
@@ -682,7 +701,14 @@ Možná právě proto máme občas nad ránem u stroje pocit, že si na něco ne
 ## REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV
 *Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, čistý Web 1.0*
 
-> *Zatím žádné vzkazy. Buďte první!*
+### [2026-11-04 18:22] Jarda z pavlače // Žižkov, Seifertova
+> Ten tisk na Brotheru je parádní, četl jsem to u piva v Nádražce. Konečně noviny bez vyskakovacích reklam a korporátního slizu.
+
+### [2026-11-05 14:10] Lili // Podkrovní ateliér
+> Díky za skvělé logo pro Functional Czech! Vzdušná modrá #79ACE4 sedí přesně a řízek byl zasloužený :)
+
+### [2026-11-05 21:45] Franta Radioman // Vítkovský svah
+> Měřič topení na 868.95 MHz jsem naladil taky. Krásný čistý signál, žádné cloudové nesmysly.
 
 *Máte vzkaz, reakci nebo hlášení z terénu? Napište do knihy návštěv na http://pešek.com/konzdat/#reakce (stačí vyřešit jednoduchou Web 1.0 captchu 3 + 4).*
 
@@ -697,8 +723,8 @@ Možná právě proto máme občas nad ránem u stroje pocit, že si na něco ne
 - **Souřadnice:** `Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce`
 - **Protokol:** Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.
 
-### ELEKTRONICKÁ POŠTA
-- **Souřadnice:** `krystof.pesek@gmail.com`
+### E-MAIL
+- **Souřadnice:** `kof@pešek.com`
 - **Protokol:** Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.
 
 *Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.*
