@@ -2,7 +2,7 @@
 > *Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.*  
 > **The Observatoř Konzdat** | Fyzikální kalendář & generativní folklor | Listopad 2026 (Log_26_W48)
 
-![Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.](../../assets/plate_w45_06_malostranske_noc.png)
+![Obr. 29: První sníh na vinohradských střechách z okna podkroví, 26. 11. 2026 v 19:16 (1-bit Floyd-Steinberg Xerox, Syncthing DCIM).](../../assets/art29_prvni_snih_20261126.png)
 
 Ve čtvrtek 26. listopadu 2026 v devatenáct hodin spadla nad Prahou první vločka. Neohlásila se. Nesvítila, nevyhrála žádnou předpověď, jen se posadila na chodník a začala počítat. Podle staré pranostiky měl svatý Martin přijet na bílém koni už jedenáctého. Letos přijel o patnáct dní později a kůň se zpozdil ještě o kousek navíc.
 

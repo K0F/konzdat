@@ -183,8 +183,8 @@ ARTICLES = [
         "title": "PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ",
         "subtitle": "Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.",
         "rubric": "PRVNÍ SNÍH, DH36 LAG, 50HZ SÍŤ, GENERATIVNÍ PRANOSTIKY & SYNDICKÁ LUNACE 332",
-        "ill": "assets/plate_w45_06_malostranske_noc.png",
-        "caption": "Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.",
+        "ill": "assets/art29_prvni_snih_20261126.png",
+        "caption": "Obr. 29: První sníh na vinohradských střechách z okna podkroví, 26. 11. 2026 v 19:16 (1-bit Floyd-Steinberg Xerox, Syncthing DCIM).",
         "date": "26. LISTOPADU 2026",
         "issue": "W48"
     },
