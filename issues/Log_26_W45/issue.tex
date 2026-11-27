@@ -1,7 +1,7 @@
 \documentclass[a4paper,9pt]{article}
-\usepackage[a4paper,top=14mm,bottom=15mm,left=10mm,right=10mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
 \usepackage{fontspec}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{microtype}
 \defaultfontfeatures{Kerning=On,Ligatures=TeX}
 \setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]
@@ -15,14 +15,30 @@
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{xurl}
 \definecolor{tretinas}{gray}{0.333}
 \definecolor{devitinab}{gray}{0.889}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\setlength{\columnsep}{16pt}
-\setlength{\columnseprule}{0.5pt}
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+\sloppy
+\emergencystretch=3.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2.5pt}
 \setlength{\fboxrule}{1.0pt}
 \setlength{\fboxsep}{4.0pt}
 \pagestyle{fancy}
@@ -30,7 +46,7 @@
 \renewcommand{\headrulewidth}{1.2pt}
 \renewcommand{\footrulewidth}{1.2pt}
 \fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W45}}
-\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: [LUNA] Ubývající srpek (Waning Crescent)}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: 332. SYNODICKÁ LUNACE}}
 \fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
 \fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
 \begin{document}
@@ -41,7 +57,7 @@
 {\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W45}}\par\vspace{3pt}
 {\small\foliofont \textbf{O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
-{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 01 - NOV 07, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: [LUNA] Ubývající srpek (Waning Crescent) | Phase: 0.9296 | Illumination: 4.8\%}}\par\vspace{3pt}
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 21 - NOV 27, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA:WANING] Ubývající Měsíc (Waning Gibbous) | Phase: 0.6 | Illumination: 90.4\%}}\par\vspace{3pt}
 {\color{tretinas}\hrule height 2pt}\par
 \end{center}\vspace{4pt}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
@@ -52,710 +68,7 @@
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large\headfont PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES}
 }}\par\vspace{3pt}
-{\small ZÁVĚREČNÝ PEREX ČÍSLA Log\_26\_W45 [SOUPIS MILNÍKŮ Z GITU DNES --- 07. 11. 2026]:\par\vspace{3pt} Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři \textasciitilde{}/src/dnes:\par\vspace{3pt} \textbullet{}  LOGO SEZENÍ S LILI ZA KUŘECÍ ŘÍZEK (FUNCTIONAL CZECH FCZ): V podkroví proběhlo intenzivní logo sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový reprezentativní brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá \#79ACE4, státní červená \#D7141A a krémový podklad \#FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických faktur.\par\vspace{3pt} \textbullet{}  VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth), telefon Termux (192.168.1.103) a terénní Chromebook penguin/crostini (192.168.1.105). Aktualizovány SSH konfigurace (\textasciitilde{}/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.\par\vspace{3pt} \textbullet{}  STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) --- hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.\par\vspace{3pt} \textbullet{}  SUB-MIKROSEKUNDOVÝ BENCHMARK NETJITTER \& JITTER-PING: Vyvinut a do ostrého provozu nasazen nízkoúrovňový nástroj 'netjitter' v čistém C a bash skript 'jitter-ping' pro sub-mikrosekundový benchmark síťového jitteru a jednosměrného zpoždění (One-Way Delay) přes PTP rámce. Kód byl publikován jako svobodný repozitář K0F/netjitter na GitHubu a zrcadlen na boxC i home.\par\vspace{3pt} \textbullet{}  PĚTIBODOVÁ MATICE KVM SYNERGY \& DYNAMICKÉ PŘIPOJENÍ: Ukotvena nová fyzická geometrie monitorů na stole: t520 (centrální server / střed), bazina (levý horní monitor), penguin (levý dolní Chromebook), boxC (pravý monitor úložiště) a mobilní telefon Termux pod stolem vlevo. Vyvinut inteligentní spojovač 'synergy-client-connect', který dynamicky testuje aktivní server na rozhraních (Ethernet 192.168.1.100, WiFi 192.168.1.102 i WireGuard 10.39.9.100) a ošetřuje absenci crypto přepínače na Debianu.\par\vspace{3pt} \textbullet{}  CENTRÁLNÍ VPN BRÁNA NA BOXC (WIREGUARD \& OPENVPN): Headless uzel boxC zkonfigurován jako centrální VPN host flotily. Na veřejné bráně 91.139.118.43 byl otevřen WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) s kryptografií ChaCha20-Poly1305 a OpenVPN (port 1194 UDP 10.39.10.0/24 i nouzový TCP fallback 10.39.11.0/24). Vygenerovány certifikáty a profily pro všechny členy flotily.\par\vspace{3pt} \textbullet{}  OTOP TELEMETRICKÝ MONITOR S OSCILOSKOPEM 50 HZ V PURE C: Monitorovací nástroj btop byl forknut na 'otop' v src/observator/otop. Přímo do vykreslovací smyčky terminálu byl integrován živý osciloskop fázového driftu 50Hz elektrické sítě (49.970--50.030 Hz) a telemetrická matice všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' plně nahradil předchozí Python skript.\par\vspace{3pt} \textbullet{}  RTL-SDR ODEČET MĚŘIČŮ TOPENÍ NA 868.95 MHz: RTL-SDR USB dongle na t520 byl osvobozen z blokování systémovým démonem rngd. Vytvořen autonomní skener 'sdr-heat-scanner' nepřetržitě zachycující pakety Wireless M-Bus (Mode C\&T, protokol 104) z poměrových měřičů tepla a ukládající telemetrii do lokálního JSONL archivu \textasciitilde{}/src/observator/data/heat\_meters.jsonl.\par\vspace{3pt} \textbullet{}  ODPOJENÍ DÁNSKÉHO VETERÁNA (ZYXEL) \& INTEGRACE STB GXBOX: Starý router Zyxel (Danish member) byl po letech neúnavného routování, tichého blikání diod a poctivé služby definitivně odpojen s plnými poctami flotily. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch (192.168.1.107) a vytvořeny nástroje 'cast-gxbox' a 'stream-gxbox' pro okamžité UPnP/DLNA streamování.\par\vspace{3pt} \textbullet{}  NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap\_t520.img) a exportován přes nbd-server (port 10809). Na t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).\par\vspace{3pt} \textbullet{}  ZÁLOHA 64GB USB DISKU MIREK NA 1TB SEAGATE BAZINY: Z externího disku Mirek (NTFS, 45 GB multimédií a archivu) byla zahájena a zajištěna kompletní bezeztrátová záloha po lokální gigabitové síti na 1TB plotnové úložiště baziny (/mnt/seagate/MIREK\_64GB\_backup\_20261105/).\par\vspace{3pt} \textbullet{}  ACPI HARDWAROVÝ HOOK PRO T520 (ZTLUMENÍ ZVUKU PŘI ZAVŘENÍ VÍKA): Vyřešena stabilita t520: zakázán pádový S3 spánkový režim při zavření víka displeje a nasazen přímý acpid hardware hook, který při sklopení displeje okamžitě ztlumí všechny ALSA audio kanály a při otevření je plynule odemkne.\par\vspace{3pt} \textbullet{}  TERMINÁTOR 4-GRID WASD \& DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.\par\vspace{3pt} \textbullet{}  ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.\par\vspace{3pt} \textbullet{}  VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.\par\vspace{3pt} ---------------------------------------------------------------------- DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL --- TÝDEN W45): ---------------------------------------------------------------------- \textbullet{}  2026-11-02 [1 záznamů z terénu]:   - [15:22] Inicializováno repo \textasciitilde{}/src, zaznamenány stavy/kontexty (.agents, actors.md, stavy.md) a pushnuto do boxC:repos/src.git \textbullet{}  2026-11-03 [17 záznamů z terénu]:   - [09:30] Techné budíček: zazněl analogový zvon Western Electric 500 z \textasciitilde{}/phone-Alarms, fleet probuzena do úterního rytmu (komunální svoz odpadu v ulicích, 50Hz grid drží kmitočet)   - [09:50] Stav po řádění veliké okurky z Číny (Xiaomi 22101316G): Syncthing mesh natlačil do boxC:/mnt/kof17 DCIM a data až po okraj --- disk visí na pouhých 15.8 MB (100\% plno, 870 GB ze 916 GB), zatímco bazina dýchá na /mnt/ssd s 609 GB a t520 drží 179 GB   - [09:55] Inventura a zřetězení všech inicializovaných .agents souborů flotily pod sebou v \textasciitilde{}/src/AGENTS.md (Techné doktrína, samizdatový kompas, manifest a rubriky) a inicializace zrcadleného repozitáře agents.git na boxC i home   - [09:53] AGENTS manifest sestaven v \textasciitilde{}/src/AGENTS.md a zrcadlen repos/agents.git na boxC i home   - [10:57] Vyčištěno 143 duplicit a incomplete souborů v hudbě (+2.0 GB na boxC:/mnt/kof17)   - [12:25] Vyřešena rekonstrukce kalendáře ze záloh z Dellu (OKsoftware Svátky a výročí 2006). Zrekonstruován formát Borland Delphi streamu (.imp), napsán převodník \textasciitilde{}/bin/imp2ics a exportovány .ics soubory pro Google Calendar i Wine launcher \textasciitilde{}/bin/vyroci   - [12:46] Nakonfigurována navigace AWSD (<Alt>w/a/s/d) pro 4 terminály v Terminatoru (\textasciitilde{}/bin/term4), nainstalován a aktivován devilspie na celé flotile (t520, bazina, boxC) a uložen detailní snapshot všech otevřených session a logů do dnes.   - [13:48] Restrukturalizován \textasciitilde{}/src/.agents z chybného souboru na čistý adresář, vytvořena operační vrstva actors.sh a commands.log, rozšířen actors.md o propojení na flotilu a uložen roční cíl 2027 CIL\_2027\_JIHLAVA\_DH.md.   - [13:56] Průzkum eldar.cz: přidán do konspiscény v now a zaznamenán kontext (archiv Jitro kouzelníků, megality, Blažek, YaCy)   - [17:08] Konzdat Log\_26\_W45: nasazeny permalinky, závěrečný perex, hlasy autorů ze spekulativních prostředí městské vesnice na http://pešek.com/konzdat   - [19:37] Nasazen autonomní OSC recorder na bazina (/mnt/ssd/recordings/osc) pro Android Sensors2OSC (porty 9000, 8000, 57120, automatické datované CSV relace)   - [20:06] Konfigurace a reboot baziny: 8GB RAM disk exportován přes NBD jako prioritní síťový swap pro t520 (řešení swappiness), záložní cíl /mnt/ssd/kof17\_backup připraven   - [20:17] Sepsán a publikován kompletní manuál posledních nástrojů flotily do dnes/README\_COMMANDS.md (nbd-swap, backup-kof17, osc-recorder, synergy-fleet, term4)   - [20:30] Stabilní setup flotily uložen do src/.agents a synchronizován na celou flotilu (t520, bazina, boxC, home na commitu 108348f)   - [23:28] Configured zram0 (zstd, 7.6GB, prio 100) and tuned vm.swappiness=100, vm.dirty\_ratio=10 on t520 to eliminate mechanical HDD swap stalls   - [22:00] Letraset \& Bauer Folio (1957) font family (42 TTF/OTF cuts: Folio BT/T EE, Compacta BT/P EE, Univers LT Std, Plantin Std, Futura BT, Alte Haas Grotesk) installed \& cached on bazina and boxC, and mirrored to /mnt/data/fonts/letraset for the entire fleet   - [23:59] Konzdat Log\_26\_W45 vysázen s novými fonty Letraset Folio/Compacta (včetně Unicode české diakritiky) a kompletní sítí 36 přispěvatelů a 36 stromů z actors.md; nasazeno na pešek.com/konzdat \textbullet{}  2026-11-04 [13 záznamů z terénu]:   - [06:53] Sestavena 24h svodka flotily, ulozena do \textasciitilde{}/src/SVODKA\_24H\_2026-11-04.md a pushnuta do boxC:repos/src.git   - [07:58] Publikovany recepty: KamilaRecepty.pdf (67 MB) nahrano na boxC do /var/www/html/kamila/, dostupne na https://kamila.pešek.com/KamilaRecepty.pdf   - [08:16] Opraveno poradi stran v KamilaRecepty.pdf (otoceno z 92..1 na 1..92 bezeztratove pres qpdf), nahrano na boxC: https://kamila.pešek.com/KamilaRecepty.pdf   - [11:22] Archer LAN migrace: t520 (192.168.1.100), boxC (192.168.1.101), NFS /mnt/data, Synergy KVM a webove sluzby (pešek.com) plne prepojeny a funkcni   - [12:05] Dokoncena migrace site na TP-Link 192.168.1.0/24: zprovozneny NFS mounty (/mnt/data, /mnt/ssd, /mnt/seagate), Synergy KVM a NBD 8GB ramdisk swap z baziny   - [12:27] Zprovoznen IEEE 1588 PTP Grandmaster na t520 (/dev/ptp0 Intel 82579LM + linuxptp ptp4l/phc2sys) - odchylka HW hodin site 6 nanosekund   - [12:58] Refaktoring a nasazení Konzdatu Log\_26\_W45: redukce na faktický perex z dnes, týdenní konfigurace flotily (W44/W45), Kamiliny recepty a Klášter Karla Brzobohatého   - [14:48] Export zrekonstruovaného kalendáře (Svátky a výročí 2006) do RFC 5545 iCalendar (.ics) a Google CSV (.csv), nasazeno na https://pešek.com/konzdat/kalendar/   - [16:36] Vyvinut a nasazen nástroj netjitter (čisté C) a jitter-ping (bash) pro sub-mikrosekundový benchmark jitteru a One-Way Delay přes PTP flotilu   - [19:30] Inicializován a zrcadlen samostatný repozitář netjitter.git na boxC i home obsahující C benchmark netjitter, bash skript jitter-ping, Makefile a dokumentaci   - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)   - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj \textasciitilde{}/bin/phone-timesync   - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher) \textbullet{}  2026-11-05 [48 záznamů z terénu]:   - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)   - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)   - [08:43] Sestavena a publikována 24h svodka flotily (\textasciitilde{}/src/SVODKA\_24H\_2026-11-04.md), pushnuto do boxC:repos/src.git   - [10:07] fork btop to otop with live 50Hz grid drift oscilloscope and fleet telemetry matrix in src/observator/otop   - [11:02] LogoLili: Traced both FCZ raster logos to clean SVG and created parametric Processing deconstruction sketch   - [11:48] LogoLili: Reconstructed pure mathematical vector SVGs (Czech flag blue/red, \#FAF6EE bg), compiled 6-page color \& B\&W brand manuals (PDF), and synchronized to boxC:/var/www/html/LogoLili/   - [12:07] LogoLili: Exported 104x82px header logo variants and dispatched email package with manuals to krystof.pesek@gmail.com   - [12:41] Identified and synchronized sonoro1234/DWGReverb in src/sc/utils/DWGReverb; built DWGReverb.so with C++17 against SC 3.14   - [12:58] LogoLili: Regenerated all vector SVGs, 104x82px web PNGs, and 6-page XeLaTeX manuals with lowercase 'functional czech' typography from remake.svg (\#11457E / \#D7141A / \#FAF6EE). Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed package to krystof.pesek@gmail.com.   - [13:12] Synchronized Evolution account, sources, databases, keyrings, and dconf settings across fleet (bazina, boxC); created \textasciitilde{}/bin/sync-evolution   - [13:28] LogoLili: Updated brand blue to \#79ACE4 across all SVG assets, 104x82px PNGs, Go server, Processing sketch, and 6-page XeLaTeX manuals. Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed to krystof.pesek@gmail.com.   - [13:44] LogoLili: Embodied psychological safety and airy design philosophy for overworked learners (\#79ACE4 \& \#BD6656 on \#FAF6EE). Created dedicated printable A4 study worksheet (fcz\_poznamkovy\_list\_a4.pdf) with dot-grid and freedom margin. Pushed to boxC and emailed to krystof.pesek@gmail.com.   - [13:52] LogoLili: Generated high-resolution brand palette PNG (2400x1350px, fcz\_palette.png) showing complete color harmony, exact codes (HEX/RGB/CMYK/Pantone), and pedagogical philosophy. Pushed to boxC and emailed to krystof.pesek@gmail.com.   - [14:49] Installed and verified Odin programming language across entire fleet (t520, bazina, boxC); completed full KDE Plasma environment installation on bazina; fixed Evolution Google OAuth2 account credentials across fleet   - [16:42] Fleet Beacon \& Otop: added penguin (Chromebook) as 4th node; configured NTP bootstrap and remote telemetry targets   - [16:54] Bootstrap \& Techne: added zsh and /bin/zsh symlink into penguin.sh; made techne seamlessly fall back to af on remote nodes   - [17:04] Otop Deployment: compiled x86\_64 otop on bazina with 4-node fleet matrix; deployed binary to web root and updated \textasciitilde{}/bin/otop launcher   - [17:08] Android (phone-termux) logged into fleet: Syncthing online via 89.24.56.152, SSH/af unified session active on boxC   - [17:16] Observator Otop \& Fleet Beacon: added 5-node support (t520, bazina, boxC, penguin, phone); established HTTP telemetry bridge for Staroměstská field nodes   - [17:20] OpenVPN server deployed on boxC as fallback to WireGuard (dual UDP/TCP 1194 channels, persistent iptables NAT/forwarding, client profiles in \textasciitilde{}/openvpn and \textasciitilde{}/Sync/openvpn)   - [18:01] Penguin (Chromebook field node) offline: vypnutí kvůli vybité baterii (poslední telemetrický beacon v 18:00:12 CET)   - [18:03] feat(bin): multi-architecture separation arch/\{x86\_64,aarch64,armv6l,i386\} with bin-env PATH loader and arch-dispatcher   - [19:26] Investigated t520 downtime: isolated hard freeze during S3 resume at 15:00:13 CET triggered by lid close/open suspend; verified t520 recovered at 18:59:15 with active Synergy server   - [19:38] Configured t520 power and audio behavior: disabled S3 suspend on lid close in xfce4-power-manager and logind; deployed acpid hardware hook to mute all ALSA outputs on lid close and unmute on open   - [20:06] Redirected af unified session to bazina (Debian/Ryzen/RX 5700 XT) with automatic -c (continue previous session); synced antigravity state, conversations, and \textasciitilde{}/bin across fleet   - [20:13] Fleet alignment: made bazina default session for af; assigned unique identifier and architecture sign across all nodes (boxC, bazina, t520, android, penguin) in bin-env and fleet-id; fully synchronized \textasciitilde{}/bin git parity across all active nodes   - [20:27] Zpracována a do deníku integrována svodka dokumentů (blank.pdf): SOC L1 T-Mobile požadavky, gamedev/creative tech příležitosti (C/SC/Processing pro FAMU/AVU), retro triáda a FCZ paleta (\#79ACE4), 4-monitorová geometrie Synergy KVM   - [20:33] Skipped penguin Chromebook partition resizing for now; fleet cluster operating smoothly with bazina, t520, boxC, and android fully synchronized   - [20:35] Fleet naming update: adopted crostini as canonical node identifier for Chromebook ([crostini:x86\_64]); deployed provision-crostini and synced c55b114 across fleet   - [20:51] Synergy KVM: zprovozněna dynamická multi-interface detekce (WiFi/Ethernet/VPN) pro celou flotilu; bazina a boxC aktivně připojeni k t520; opraveny screen linky s penguinem   - [20:52] Aktualizován otop pro registraci všech 5 uzlů flotily (t520, bazina, boxC, penguin, phone) s dynamickou lokální telemetrií, rozšířeným beaconem a nasazením binárky   - [21:05] boxC VPN Host: zprovozněn centrální WireGuard (10.39.9.0/24) i OpenVPN (10.39.10.0 UDP / 10.39.11.0 TCP); vygenerovány klíče, certifikáty a profily pro všechny členy flotily (t520, bazina, penguin, android)   - [21:10] Installed uniform Go 1.27.1 across fleet Linux nodes (boxC, bazina, t520)   - [21:10] Adopted native C beacon dispatcher with Bash fallback in \textasciitilde{}/bin/fleet-beacon, eliminating Python dependency across all nodes   - [21:10] Updated otop sources to adopt crostini node naming and architecture signature badges; rebuilt and deployed arch/x86\_64/otop   - [21:17] SDR odečet topení: uvolněn RTL-SDR dongle z rngd zámku; nasazen nástroj \textasciitilde{}/bin/sdr-heat-scanner pro 868.95 MHz Wireless M-Bus odečet indikátorů topení do \textasciitilde{}/src/observator/data/heat\_meters.jsonl   - [21:28] Synergy KVM ověření: restart a znovupřipojení ověřeno, t520, bazina i boxC aktivní a spojení ESTAB; penguin integrován do synergy-fleet   - [21:38] TESLA set-top box: t520 propojeno se Zyxel WiFi (10.0.0.1/24), ověřena dostupnost TESLA TE-300 (10.0.0.11); streamování připraveno přes \textasciitilde{}/bin/cast-tesla (UPnP/DLNA)   - [23:07] gxbox připojena do flotily: Zyxel definitivně odpojen, gxbox nalezena na 192.168.1.107; vytvořeny CLI nástroje \textasciitilde{}/bin/cast-gxbox a \textasciitilde{}/bin/stream-gxbox s automatickou detekcí DMR   - [23:07] Čest veteránovi: ZyXEL (Danish member) po letech neúnavného routování, tichého blikání diod a spolehlivé služby definitivně odpojen s plnými poctami flotily.   - [23:27] Konzdat W45 synchronizován: přidáno sezení LogoLili za kuřecí řízek, Xerox přílohy OBR 9-12, Web 1.0 reakce čtenářů s captchou a automatický post-commit hook   - [23:29] Test automatického propojení dnes a Konzdatu přes git hook   - [23:32] Ověření řetězu dnes -> git commit -> post-commit hook -> samizdat build -> boxC deploy   - [23:35] Test automatického řetězce dnes -> Konzdat po čisté synchronizaci repositáře   - [23:46] Fyzické plátno flotily: zachycení obrazovek přes scrot, sesazení dle geometrie stolu v fleet-canvas, uložení do \textasciitilde{}/.agents napříč flotilou a publikace na web   - [20:14] Synchronized \textasciitilde{}/bin (668295e) and otop (5ad1f75, 5-node matrix + battery telemetry) across bazina, t520, and boxC; enabled fleet-beacon.service on all nodes   - [22:03] Compiled, deployed, and verified otop + native C fleet-beacon across all 5 fleet targets (t520, bazina, boxC, crostini/penguin, android) with make deploy \& make test   - [22:09] Fix GPU rendering and restore window decorations on bazina: installed kwin-x11, restored VT2 Xorg session, configured Breeze decorations \textbullet{}  2026-11-06 [19 záznamů z terénu]:   - [00:03] android-cast \& cast-tesla android live/latest/watch screencast modes deployed across bazina, t520, boxC, and android (192.168.1.103) with Termux android-tools   - [01:20] Recreate Functional Czech brand manuals (color \& B\&W) from new line-art vector model (author: Kof)   - [01:25] Terénní mise Staroměstské náměstí \& sjednocení archivů: kof17 odlehčen v 1. fázi na 16 GB volného místa, běží odsun 2K balíku AsTheCrowFlies (8.2 GB) a záloha USB /mnt/mirek; opraveny staré 10.0.0.14 git remote a /etc/hosts na bazině; vytvořen /mnt/ssd/archive -> /mnt/ssd/kof17\_backup   - [01:28] Odečet radiátorů 868.95MHz: nasazen sdr-heat-daemon a CLI nástroj \textasciitilde{}/bin/heat; ověřen příjem z Qundis indikátorů v domě, SQLite archivace a OSC pro SuperCollider   - [02:06] Cloned, ported, and compiled last 14 projects from t520 to bazina (rtl\_sdr-heat\_wmbus\_parser/heat\_graph, metricTime/dh+dh36, gram+dada, netjitter, player/mpdplayer, chessmaster0thEdition, observator/otop+grid50\_pll, sc/DWGReverb.so, mocp, processing.h/pde2c+pdeide+sketch, palStreamer, gestureConductor, pijockey-sound, Shem)   - [02:31] Unified SuperCollider (sclang, scsynth, PipeWire-JACK, DWGReverb.so, XYScope.so, NetProxy, scvim, KOLEKTIV startup.scd) across t520, bazina, boxC, and crostini (setup-sc-node + sc-crostini.tar.gz)   - [03:32] Záloha Mirek 64GB USB dokončena a 100\% ověřena (45 GB, 21961 souborů na bazina:/mnt/seagate/MIREK\_64GB\_backup\_20261105/), disk bezpečně odpojen   - [04:56] Přesun souboru Vasulka synchro.mov (23 GB) na bazina SSD dokončen a ověřen, volné místo na boxC:/mnt/kof17 vzrostlo na 47 GB   - [05:45] Cíl uvolnění 50+ GB na kof17 splněn: kof17 má nyní 53 GB volného místa (uvolněno 51.8 GB celkem)   - [10:24] OpenVPN Fleet Mesh: zprovozněno propojení t520 a bazina na centrální OpenVPN boxC (10.39.10.x); vyřešen konflikt Archer DMZ vs OpenVPN; přidány aliasy boxc.vpn, t520.vpn, bazina.vpn   - [10:24] Tesla TE-300: dokončen technický manuál doc/TESLA\_TE300\_GXBOX.md (Alma 2820, čipset ALi M3821, teletext, raw TS demux, UART, servisní kódy) a rozšířen gxbox-cli o UPnP RenderingControl hlasitost/mute   - [10:24] Chromebook Liberation: vytvořen plán přechodu z restriktivního ChromeOS/Crostini na nativní Debian GNU/Linux (MrChromebox UEFI, Intel SOF audio, keyd)   - [12:20] IndieAuth.com endpoints and OpenPGP keyring deployed on boxC (pešek.com) with full diacritics support, PGP keys for all 11 family members, and pgp-mail RFC 3156 signer   - [16:53] Gitea local repository integration on boxC: 75 bare repos migrated to /mnt/kof17 (liberated 1.6GB on root SD card), adopted in Gitea under user kof, symlinks preserved with safe.directory for seamless fleet git push/pull, local Nginx proxy on http://boxc.vpn / http://10.39.10.1 and HTTPS on https://git.xn--peek-h6a.com   - [18:00] Restored 50Hz continental grid telemetry in otop: resolved Fraunhofer 404 with live netzfrequenz stream, offline Markov synthesis, and otop REF fallback   - [22:22] Cleaned up stale/disconnected CUPS printer queues across fleet (purged dead 10.0.0.15 queues on t520/boxC and duplicate USB queue on bazina)   - [22:55] Samizdat typesetting fix: restored IBM Plex Mono and eliminated parbox page overflows; synchronized across bazina and t520   - [23:36] Tisk Samizdatu W45: opravená sazba (12 stran, IBM Plex Mono, bez přetékání) odeslána na tiskárnu Brother DCP-J4120DW   - [23:48] Vyčištěny staré tiskové úlohy, obnovena nativní CUPS fronta DCPJ4120DW s Brother 32-bit filtrem a odeslán tisk Samizdatu W45 \textbullet{}  2026-11-07 [10 záznamů z terénu]:   - [00:26] Made clip-sanitizer fleet-wide: compiled clipnotify on bazina and boxC, hardened clip-sanitizer.sh with X11 wait loop, enabled and started persistent systemd user services on t520, bazina, and boxC with reboot persistence (WantedBy=default.target + Linger=yes)   - [02:13] Vysazeni 11 samostatnych redakcnich clanku v Konzdatu: sazba do bloku, program vlna, historicke slitky, rekonstrukce kucharky v Pascalu s recepty Kamily   - [05:05] Archeologie kuchařky: objeven původní Delphi program KUCHARKA.EXE a 510 záznamů JIDLA-bohnice.TXT z let 1998-2021, zrekonstruován modul vaření podle surovin v Free Pascalu (kucharka.pas)   - [05:27] Publikovan 12. redakcni clanek: Sonifikace po ranu - akusticka telemetrie probouzeni site a mesta v SuperCollideru (5 formatu, 600 DPI PDF, nasazeno na boxC)   - [05:44] Vektorizace a geometrická dekonstrukce nového loga functional czech z WhatsApp (05:07): lowercase f+c+z v azurové \#32AEE3 a korálové \#FD5F54, upraven Processing sketch LogoLiliDeconstruct.pde, přegenerovány PDF manuály XeLaTeXem a nasazen interaktivní web na boxC (https://10.0.0.14/logolili/)   - [08:49] Příprava Synergy/KVM klienta pro Android (Input Leaf \& Deskflow): APK nahrány do telefonu i na boxC, synergys nakonfigurován pro obrazovku android (pod t520)   - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --kof na konci   - [09:59] Nalezen Processing sketch MarkovSpeech.pde (One-Button Presidential Speech) a sepsán článek XIII o Markovových řetězcích, vnímání legrace v roce 2014 a prázdnotě pravděpodobnostních map bez obsahu   - [10:36] Sepsán a vysázen článek XIV: 900 smluv jedním klikem 148 dodavatelům (analýza IAB TCF, dark patterns, rozsudek CJEU C-604/22 a chystané regulace GPC)   - [11:04] Všech 14 redakčních článků integrováno do připravovaného čísla Konzdatu Log\_26\_W46 (W46), vysázeno ve všech 5 formátech a nasazeno na boxC}\par\vspace{4pt}
-{\color{tretinas}\hrule height 1pt}\vspace{6pt}
-\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
-\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W45}
-}}\par\vspace{3pt}
-{\scriptsize\textit{Kompletní soubor čtrnácti samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [I] NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG}\\[2pt]
-{\scriptsize\foliofont \textit{Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/ce_logo_mono.png}\\[1pt]
-{\tiny\textit{Obr. 1: Znak Kritického inženýrství -- ochrana sémantické suverenity proti neviditelné syntetické manipulaci.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/ce_logo_mono.png}\\[2pt]
-{\scriptsize\foliofont Obr. 1: Znak Kritického inženýrství – ochrana sémantické suverenity proti neviditelné syntetické manipulaci.}
-\end{center}\vspace{4pt}
-
-V~posledních měsících jsme svědky tiché, ale zásadní strukturální proměny digitálního písma. Běžný uživatel, novinář či programátor stále vnímá text jako prostou a~čitelnou sekvenci viditelných glyfů – písmen, číslic a~interpunkčních znamének. Pod tímto zdánlivě klidným povrchem se však rozprostírá rozsáhlé a~nebezpečné spektrum tzv. neviditelných znaků standardu Unicode. Původně vznikly s~bohulibým záměrem: měly řešit jemnou mikrotypografii, vícejazyčnou sazbu arabského či indického písma nebo řízení dvousměrného toku textu. Dnes se však staly primárním nástrojem pro neviditelnou steganografii, skryté sledování původu textu a~utajenou komunikaci mezi autonomními boty za zády člověka.
-
-\textbf{Anatomie neviditelného spektra Unicode}
-Standard Unicode definuje celou řadu znaků, které při běžném vykreslení nezabírají žádnou šířku nebo dokonale napodobují běžnou mezeru:
-\begin{itemize}
-\item \textbf{ZWSP (U+200B, Zero Width Space):} Nulová mezera (UTF-8 bajty \texttt{0xE2 0x80 0x8B}). Slouží jako neviditelný oddělovač slov.
-\item \textbf{ZWNJ (U+200C, Zero Width Non-Joiner):} Zabraňuje slití ligatur (\texttt{0xE2 0x80 0x8C}).
-\item \textbf{ZWJ (U+200D, Zero Width Joiner):} Vynucuje spojení glyfů (\texttt{0xE2 0x80 0x8D}), masivně zneužívaný u~složených emoji.
-\item \textbf{WJ (U+2060, Word Joiner):} Zabraňuje zalomení řádku v~daném bodě bez jakékoli viditelné mezery.
-\item \textbf{BOM / ZWNBSP (U+FEFF):} Byte Order Mark, v~textu fungující jako neviditelná nezlomitelná mezera nulové šířky (\texttt{0xEF 0xBB 0xBF}).
-\item \textbf{NBSP (U+00A0):} Nezlomitelná mezera (\texttt{0xC2 0xA0}), která má viditelnou šířku, ale jiný bajtový kód než ASCII mezera (\texttt{0x20}).
-\item \textbf{Tag Characters (Plane 14, U+E0001–U+E007F):} Sada 128 neviditelných řídicích znaků zrcadlících celou ASCII tabulku.
-\item \textbf{Bidi Overrides (RLO U+202E, LRO U+202D):} Řídicí znaky pro změnu směru toku textu zleva doprava a~zprava doleva.
-\end{itemize}
-
-\textbf{Steno-komunikace a~skryté kanály syntetických agentů}
-Propojením těchto neviditelných entit vznikají tzv. covert channels (skryté komunikační kanály). Dva autonomní softwaroví boti si mohou vyměňovat binární data přímo v~těle veřejného tweetu, git commitu, komentáře na sociální síti nebo e-mailu. Stačí prostá binární modulace: ZWSP představuje logickou nulu a~ZWNJ logickou jedničku. Do zdánlivě nevinné věty o~počasí tak lze bez vědomí lidského čtenáře vložit zašifrovaný hash, exfiltrovaný privátní klíč nebo instrukci pro koordinovaný útok botnetu. Při použití čtyřstavové modulace (ZWSP, ZWNJ, ZWJ, BOM) lze na jediný neviditelný znak zakódovat rovnou dva bity informace.
-
-Korporátní laboratoře vyvíjející velké jazykové modely (LLM) tuto techniku cynicky adoptovaly pro tzv. \emph{LLM watermarking}. Každý odstavec textu vygenerovaný komerční neuronovou sítí je nepozorovaně proložen matematicky spočítaným vzorcem nulových mezer. Tento digitální cejch slouží korporacím k~detekci syntetického obsahu a~sledování jeho šíření po síti, aniž by uživatel tušil, že přenáší skrytý tracker. Stejně tak útočníci používají nulové mezery k~rozbíjení detekčních regexů (např. řetězec \texttt{s\textbackslash{}u200be\textbackslash{}u200bl\textbackslash{}u200be\textbackslash{}u200bc\textbackslash{}u200bt} projde přes bezpečnostní filtr hledající SQL injection, ale cílový interpret jej po normalizaci vyhodnotí jako platný příkaz).
-
-\textbf{Kataklyzma pro kompilátory a~lexikální analyzátory}
-Počítačové překladače, linkery a~systémové shelly jsou striktně deterministické automaty stavěné na čisté ASCII nebo striktně specifikované UTF-8 gramatice. Když se neviditelný znak dostane do zdrojového kódu přes schránku (clipboard) při kopírování z~webového prohlížeče, nastává totální kolaps lexikální analýzy:
-\begin{itemize}
-\item \textbf{GCC a~Clang v~C/C++:} Kompilátor narazí na neočekávaný bajt a~vygeneruje kryptickou chybu: \texttt{error: stray '\textbackslash{}302' in program}. Číslo 302 je osmičkový zápis hexadecimálního bajtu \texttt{0xC2}, což je první polovina dvoubajtové sekvence pro nezlomitelnou mezeru NBSP (\texttt{0xC2 0xA0}). Vývojář vidí na obrazovce naprosto bezchybný kód s~mezerami, ale překladač jej odmítá zpracovat.
-\item \textbf{Python a~whitespace sémantika:} Python definuje blokovou strukturu programu pomocí odsazení řádků. Pokud se mezi standardní mezery (\texttt{0x20}) vloudí nezlomitelná mezera (\texttt{0xC2 0xA0}) nebo ZWSP, interpret selže s~chybou \texttt{IndentationError: unindent does not match any outer indentation level} nebo \texttt{SyntaxError: invalid non-printable character U+200B}. Hledání takové chyby v~rozsáhlém skriptu představuje hodiny marné frustrace.
-\item \textbf{POSIX Shell a~globbing:} V~bashi způsobí neviditelný znak rozpad proměnných. Příkaz \texttt{[\ "\$a"\ =\ "b"\ ]} selže, protože skrytý znak způsobí neshodu řetězců. Znak ZWSP na konci shebangu (\texttt{\#!/bin/bash\textbackslash{}u200b}) způsobí, že jádro Linuxu ohlásí: \texttt{no such file or directory}, protože hledá binárku \texttt{bash} s~neviditelným ocáskem.
-\item \textbf{Zranitelnost Trojan Source (CVE-2021-42574):} Zneužitím znaků pro změnu směru toku textu (RLO/LRO) lze v~textovém editoru opticky prohodit pořadí tokenů. Kód, který se lidskému recenzentovi jeví jako bezpečný komentář, je kompilátorem přeložen jako kritická bezpečnostní zadní vrátka.
-\end{itemize}
-
-\textbf{Etická podlost a~zrada principu WYSIWYG}
-Proč musíme tuto techniku označit za ze své podstaty \emph{podlou}? Písmo je nejstarší společenskou smlouvou lidstva. Po tisíciletí platil základní etický axiom: \emph{Co vidíš, to čteš}. Princip WYSIWYG (What You See Is What You Get) není jen sloganem prvních grafických textových procesorů Xerox PARC, ale fundamentálním pilířem kognitivní důvěry mezi člověkem, textem a~strojem.
-
-Použití neviditelných znaků zakládá hlubokou mocenskou asymetrii. Autonomní algoritmy, dohledové platformy a~korporátní monopoly vidí a~manipulují celou skrytou dimenzi dat, zatímco lidský operátor zůstává záměrně slepý a~bezbranný. Je to digitální obdoba neviditelného inkoustu tajné policie, zákeřná forma sémantického znečištění společného prostoru.
-
-Obrana samizdatu je proto jednoznačná a~radikální: musíme odmítnout tichou infiltraci. Náš démon \texttt{clip-sanitizer}, nasazený napříč celou flotilou, zachytává schránku X11 a~nemilosrdně čistí veškeré neviditelné paznaky. Text musí zůstat poctivý, transparentní a~lidský.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [II] STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY}\\[2pt]
-{\scriptsize\foliofont \textit{Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_w45_06_malostranske_noc.png}\\[1pt]
-{\tiny\textit{Obr. 2: Noční ulice Prahy v odlesku tramvajových kolejí -- prostor občanského odporu a střetu generací.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_06_malostranske_noc.png}\\[2pt]
-{\scriptsize\foliofont Obr. 2: Noční ulice Prahy v~odlesku tramvajových kolejí – prostor občanského odporu a~střetu generací.}
-\end{center}\vspace{4pt}
-
-Listopadový vzduch nad Prahou je ostrý, vlhký a~nese v~sobě povědomou vůni dýmovnic, parafínu ze svíček a~lidského odhodlání. Na Národní třídě, pod podloubím Kaňkova paláce a~ve strmém stoupání z~Podolí na Kavčí hory se v~těchto dnech shromažďují tisíce studentů, pedagogů a~občanů. V~rukou drží narychlo vyrobené transparenty z~vlnité lepenky od banánů, na nichž tlustý černý fix hlásá: \emph{„Vysílače patří všem, ne holdingu!“}, \emph{„Koncesionáři nejsou poddaní!“} a~\emph{„Ruce pryč od Kavčích hor!“}. Ostrý svist kovových píšťalek a~rytmický cinkot svazků klíčů se odrážejí od chladných fasád činžovních domů.
-
-\textbf{Fronta odporu: Kdo všechno stojí v~ulicích}
-Pokus o~politické ovládnutí Rady České televize a~Rady Českého rozhlasu ze strany populistické a~oligarchické moci vyvolal reakci, která překvapila i~samotné strůjce mediálního převratu. Do ulic nevyšla jen hrstka aktivistů, ale ucelená fronta kulturní a~akademické obce:
-\begin{itemize}
-\item \textbf{Studentské hnutí a~akademické senáty:} Spolek \emph{Díky, že můžem}, Studentská komora Rady vysokých škol (SK RVŠ), stávkové výbory a~iniciativy z~Divadelní fakulty AMU (DAMU), Filmové a~televizní fakulty AMU (FAMU), Fakulty sociálních věd (FSV UK) a~Filozofické fakulty UK. Přidaly se také umělecké akademie UMPRUM a~AVU i~zástupci středoškolských sněmů.
-\item \textbf{Profesní a~novinářské cechy:} Syndikát novinářů ČR, Český filmový a~televizní svaz FITES, Asociace nezávislých producentů a~reportéři odmítající normalizační poslušnost.
-\item \textbf{Občanská společnost a~nezávislá kultura:} Hnutí Milion chvilek pro demokracii, pražská nezávislá divadla a~kulturní fóra (Studio Hrdinů, Divadlo Archa, Dejvické divadlo, Punctum Krásovka).
-\end{itemize}
-
-\textbf{Historická paměť: Duchové Vinohradské '68 a~Kavčích hor '89}
-Český národ má v~genech hluboce zakódovanou pravdu: každý boj o~svobodu a~nezávislost v~této zemi vždy začíná a~končí bitvou o~vysílače. V~srpnu 1968 na Vinohradské třídě 12 neváhali neozbrojení občané stavět barikády z~převrácených tramvají, autobusů a~vlastních těl proti sovětským okupačním tankům T-55. Z~rozhlasového éteru se tehdy za ohlušujícího praskotu kulek provrtávajících omítku budovy ozývalo nesmrtelné poselství: \emph{„Jsme s~vámi, buďte s~námi! Svobodu si vzít nedáme!“}.
-
-O~jednadvacet let později, v~mrazivém listopadu 1989, to byli právě studioví technici a~vzbouření redaktoři Československé televize na Kavčích horách, kteří vypověděli poslušnost komunistickému aparátu. Odmítli vysílat cenzurované lži ÚV KSČ a~pustili do celostátního vysílání autentické záběry ze surového zmlácení studentů na Národní třídě. V~momentě, kdy totalitní moc ztratila kontrolu nad televizní obrazovkou, se režim zhroutil jako domeček z~karet.
-
-\textbf{Setrvačnost 20. století a~hlad po voličstvu ANO}
-Proč se politická oligarchie v~čele s~hnutím ANO a~jeho satelity tak zoufale snaží podmanit si veřejnoprávní média? Odpověď leží v~hluboké mentální setrvačnosti 20. století. Političtí stratégové, marketéři a~post-normalizační apparátčíci jsou myšlenkově uvězněni v~éře televizního monopolu. Věří iluzi, že kdo ovládá hlavní zprávy v~19:00 na ČT1 a~Události, komentáře, ten automaticky drží moc nad celým státem.
-
-Televizní obrazovka je pro ně kritickým kanálem k~ovládání jejich jádrového voličstva – starších generací a~seniorů, pro které zůstává televizor ústředním oltářem obývacího pokoje a~jediným garantem „oficiální pravdy“. Snaha o~politické dosazení poslušných radních do mediálních rad není ničím jiným než pokusem monopolizovat tento mentální prostor pro volební zisk.
-
-\textbf{Totální imunita mladé generace a~konec linearity}
-Tento mocenský plán má však fatální trhlinu: mladá generace pod třicet let lineární televizní vysílání vůbec nesleduje. Mladí lidé se stali vůči tradičním televizním manipulacím absolutně imunní. Jejich mediální ekologie je decentralizovaná, asynchronní a~síťová – skládá se z~podcastů, YouTube kanálů, šifrovaného Telegramu, Discordových serverů, fanzinů a~malých webů. Pokoušet se ovládnout společnost v~roce 2026 skrze ovládnutí televizních Kavčích hor je stejně tragikomické jako pokoušet se kontrolovat národní komunikaci obsazením stanic s~poštovními holuby v~době satelitního internetu.
-
-\textbf{Situační komedie: Nedělní sledování TV u~rodičů}
-Z~tohoto civilizačního zlomu vyvěrá nepřekonatelná situační komedie nedělních rodinných návštěv. Přijedete na návštěvu k~rodičům. Byt voní poctivým hovězím vývarem, pečeným kuřetem a~kávou podávanou ve skle s~plastovým podšálkem. Na stole leží bábovka – a~v~rohu obývacího pokoje nepřetržitě burácí obrovská plochá obrazovka jako třetí, autoritativní a~věčně mrzutý člen rodiny.
-
-Dálkový ovladač je pro jistotu stále pečlivě zataven v~igelitovém sáčku, aby se nezamastil a~neošoupala se tlačítka. Hlasitost je vytočena na stupeň 38. Na obrazovce rotuje nekonečná politická debata, dramatické znělky s~basovým duněním a~svítivě žlutá lišta hlásající „MIMOŘÁDNÁ ZPRÁVA: ZDRAŽENÍ MÁSLA“.
-
-Pokusíte se tátovi říct, co se děje v~dílně na Žižkově, ale on vás rázně utne s~rukou vytrčenou k~obrazovce: \emph{„Pst! Počkej chvíli, teď mluví premiér! Musíme vědět, co nám dají!“}. Sedíte tam se starým ThinkPadem na kolenou nebo rozečtenou knihou a~tiše pozorujete tu propast dvou světů. Dva světy, které dělí třicet let svobody, ale spojuje je jeden obývák a~nezlomná láska k~rodičům, kterým člověk odpustí i~ten igelitem obalený televizní hypnotizér.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [III] MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA}\\[2pt]
-{\scriptsize\foliofont \textit{Kompletní autorizovaný překlad manifestu, mise Weise7 v Neuköllnu, policejní hrozby BKA pro PRISM a nejnovější intervence (2021--2026)}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/ce_logo_mono.png}\\[1pt]
-{\tiny\textit{Obr. 3: Vektorové logo The Critical Engineering Working Group (Berlin).}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/ce_logo_mono.png}\\[2pt]
-{\scriptsize\foliofont Obr. 3: Vektorové logo The Critical Engineering Working Group (Berlin).}
-\end{center}\vspace{4pt}
-
-V~říjnu roku 2011 zformulovala trojice mezinárodních inženýrů, umělců a~hackerů v~berlínské dělnické čtvrti Neukölln dokument, který se stal formativní doktrínou pro celou generaci tvůrců odmítajících přijímat technologie jako pasivní, poslušní spotřebitelé. Julian Oliver, Gordan Savičić a~Danja Vasiliev založili The Critical Engineering Working Group a~vyhlásili manifest, jehož platnost s~nástupem korporátní umělé inteligence a~všudypřítomného dohledu exponenciálně roste.
-
-Přinášíme kompletní, autorizovaný překlad všech jedenácti bodů této nezlomné inženýrské charty:
-
-\textbf{MANIFEST KRITICKÉHO INŽENÝRSTVÍ}
-\begin{enumerate}
-\setcounter{enumi}{-1}
-\item \textbf{Kritický inženýr považuje Inženýrství za nejvlivnější jazyk naší doby,} který formuje způsob, jakým se pohybujeme, komunikujeme a~myslíme. Úkolem Kritického inženýra je tento jazyk zkoumat a~využívat, a~odhalovat tak jeho vliv.
-\item \textbf{Kritický inženýr považuje jakoukoli technologii, na níž jsme závislí, za výzvu i~hrozbu.} Čím větší je závislost na technologii, tím větší je nutnost zkoumat a~odhalovat její vnitřní mechanismy, bez ohledu na vlastnická práva či právní omezení.
-\item \textbf{Kritický inženýr zvyšuje povědomí o~tom,} že s~každým technologickým pokrokem je zpochybňována naše techno-politická gramotnost.
-\item \textbf{Kritický inženýr dekonstruuje a~vyvolává podezřívavost vůči bohatým uživatelským rozhraním} (rich user experiences).
-\item \textbf{Kritický inženýr nahlíží za „úžas z~realizace“} (awe of implementation), aby identifikoval metody vlivu a~jejich konkrétní dopady.
-\item \textbf{Kritický inženýr si uvědomuje, že každé inženýrské dílo přetváří svého uživatele} úměrně tomu, jak moc je na něm uživatel závislý.
-\item \textbf{Kritický inženýr rozšiřuje pojem „stroj“,} aby obsáhl vzájemné vztahy zahrnující zařízení, těla, agenty, síly a~sítě.
-\item \textbf{Kritický inženýr sleduje prostor mezi výrobou a~spotřebou technologie.} Rychlým reagováním na změny v~tomto prostoru odhaluje momenty nerovnováhy a~klamu.
-\item \textbf{Kritický inženýr čerpá z~historie umění, architektury, aktivismu, filozofie a~vynálezectví,} kde nachází příkladná díla Kritického inženýrství. Strategie a~myšlenky z~těchto oborů přejímá a~nově nasazuje.
-\item \textbf{Kritický inženýr si všímá, že psaný kód proniká do sociální a~psychologické sféry,} kde reguluje chování mezi lidmi a~stroji. Snahou je rekonstruovat tato omezení skrze digitální exkavaci.
-\item \textbf{Kritický inženýr považuje exploit (zranitelnost) za nejžádoucnější formu odhalení pravdy.}
-\end{enumerate}
-
-\textbf{Poslání Studia Weise7 a~střety se státní mocí}
-Fyzickou základnou hnutí se stalo Studio Weise7 na adrese Weisestraße 7 v~Berlíně. Studio vzniklo jako nezávislý prostor fungující na pomezí hardwarové dílny, výzkumné laboratoře a~otevřeného fóra. Jeho posláním bylo a~je demystifikovat síťovou infrastrukturu – brát telekomunikační hardware, proprietární protokoly a~proprietární čipy a~rozebírat je v~otevřených kurzech (Networkshop, UNIX CLI, Othernet) přímo před zraky veřejnosti.
-
-Činnost skupiny se však záhy ocitla v~hledáčku státních orgánů. Nejznámější incident proběhl na festivalu \textbf{Transmediale 2014} v~berlínském Haus der Kulturen der Welt. Julian Oliver a~Danja Vasiliev zde vystavili intervenci \emph{PRISM: The Beacon Frame} (též známou jako PRISM: Tower). Šlo o~funkční mobilní GSM odposlechovou buňku, postavenou na open-source softwaru a~SDR rádiu, demonstrující techniky plošného šmírování NSA. Instalace zachycovala signály telefonů v~sále a~rozesílala návštěvníkům automatické SMS zprávy s~varováním o~zranitelnosti jejich přístrojů.
-
-Vedení festivalu a~technický dozor propadli panice. Kvůli stížnostem diváků pohrozili umělcům, že pokud okamžitě nevypnou napájení, nahlásí je německé federální kriminální policii (\textbf{BKA}). Vzhledem k~tomu, že německé zákony trestají neoprávněné zachycení rádiového provozu několikaletým vězením a~organizátoři odmítli poskytnout právní ochranu, muselo být dílo umlčeno.
-
-Podobný rozruch vzbudil dřívější projekt \emph{Newstweek} (cena Golden Nica na festivalu Prix Ars Electronica) – zařízení maskované jako běžná elektrická rozdvojka do zdi v~kavárnách, které nepozorovaně provádělo man-in-the-middle útok na Wi-Fi a~v~reálném čase přepisovalo novinové titulky na obrazovkách hostů, či \emph{The Transparency Grenade} – funkční odposlechová a~útočná platforma uzavřená v~průhledném pouzdře sovětského ručního granátu F1.
-
-\textbf{Poslední intervence a~vývoj (2021–2026)}
-I~po formálním uzavření desetiletého cyklu pracovní skupiny (2011–2021) zůstávají autoři v~první linii technologického odporu:
-\begin{itemize}
-\item \textbf{Science is Poetry (Julian Oliver, 2026):} Nejnovější softwarová past nasazená na webu. Využívá procedurální generátory k~lapení agresivních web crawlerů a~AI harvesterů korporací do nekonečného, rekurzivního labyrintu nonsensových básní a~falešných sémantických struktur, čímž vyčerpává jejich servery.
-\item \textbf{WannaScry! (Danja Vasiliev, 2023/2026):} Intervence simulující kompromitaci videokonferenčních platforem. Demonstruje, jak strojové vidění tajně extrahuje nálady, mikrovýrazy a~biometrické ukazatele účastníků firemních porad.
-\item \textbf{Professorship na Merz Akademie (2025/2026):} Danja Vasiliev byl jmenován profesorem nových médií na Merz Akademie ve Stuttgartu, čímž se doktrína Critical Engineering stává pevnou součástí akademického vzdělávání nové generace.
-\item \textbf{Phase Shift (Studio Weise7, 2023):} Rotující mechanická soustava antén měřící prostorové vyzařování a~paprskové formování (beamforming) 5G vysílačů v~Neuköllnu.
-\end{itemize}
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [IV] ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY}\\[2pt]
-{\scriptsize\foliofont \textit{Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_w45_07_kniha_samizdat.png}\\[1pt]
-{\tiny\textit{Obr. 4: Otevřená samizdatová kniha -- paměť digitálního disentu a technologické subverze.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_07_kniha_samizdat.png}\\[2pt]
-{\scriptsize\foliofont Obr. 4: Otevřená samizdatová kniha – paměť digitálního disentu a~technologické subverze.}
-\end{center}\vspace{4pt}
-
-Server \texttt{eldar.cz} funguje v~českém internetovém prostoru jako nezlomný maják už od konce devadesátých let. V~době, kdy korporátní sítě polykají osobní weby a~nutí uživatele do sterilních šablon, zůstává Eldar svobodným archivem indimédií, filmů, orální historie, filosofie a~partyzánského disentu. Nahlédli jsme do digitální dílny jeho správce Jakuba „Klokánka“ Goldmanna (filmového dokumentaristy, fotografa a~pedagoga FAMU Honzy Šípka), abychom zjistili, na čem v~těchto podzimních dnech pracuje.
-
-\textbf{Co Klokánek právě kutí v~terénu}
-Klokánkův tvůrčí rozptyl propojuje precizní vědecký dokument s~citlivým lidským vhledem a~angažovanou investigativou:
-\begin{itemize}
-\item \textbf{Voda pro život (Světová premiéra v~Divadle Viola, říjen 2026):} Režisérka Martina Spurná dokončila ve spolupráci s~Akademií věd ČR rozsáhlý třídílný populárně vědecký cyklus (\emph{Pitná voda}, \emph{Znečištění vody} a~\emph{Voda v~krajině}). Honza Šípek stál za kamerou celého projektu. Výsledkem je vizuálně poctivá freska shrnující mnohaleté výzkumy českých hydrologů, pedologů a~hydrobiologů – od hlubinných vrtů přes lesní rašeliniště až po analytické laboratoře.
-\item \textbf{Nedej se: Politika rozkladu (Česká televize, 2026):} Investigativní dokumentární snímek z~cyklu Nedej se (režie Vojta Koštíř, kamera Honza Šípek). Film bez příkras zmapoval systematickou likvidaci záchranných programů péče o~přírodu a~vzácné biotopy, paralyzování národních parků a~škrcení ekologické výchovy pod současným politickým vedením resortu.
-\item \textbf{Černobílý film pro knihu Saši Uhlové:} V~pražské literární kavárně Kafe nůžky papír byla uvedena kniha investigativní novinářky Saši Uhlové \emph{„V pasti české pomoci: Ukrajinci mezi solidaritou, odmítáním a~selháním státu“}. Klokánek doprovodil knihu souborem reportážních fotografií exponovaných postaru na klasický černobílý kinofilm s~poctivou zrnitostí.
-\item \textbf{Dumaj, jak tam budeš žít (ČT2):} Dokumentární trojportrét režiséra Jakuba Fišera s~Klokánkovou kamerou, který s~mimořádnou citlivostí sleduje osudy a~vnitřní zrání ukrajinských dospívajících uprchlíků žijících v~Brně.
-\end{itemize}
-
-\textbf{Stav Nebezpečné knihy v~nakladatelství Dokořán}
-Největší legendou obestřený projekt serveru Eldar je bezpochyby \emph{Nebezpečná kniha – umění digitální války}. Tuto monumentální příručku připravují Shaddack (legendární encyklopedista, chemik a~hardwarový hacker z~Křemencárny) a~Klokánek pro prestižní nakladatelství Dokořán.
-
-Na webové stránce \texttt{eldar.cz/kniha} svítí lakonická, ale odzbrojující odpověď na věčnou otázku čtenářů:
-\begin{quote}
-\emph{„KDY UŽ KONEČNĚ VYJDE? Děláme na tom jedenáctý rok. Máme napsáno. Editujeme a~updatujeme.“}
-\end{quote}
-
-Kniha je zamýšlena jako nekompromisní „průvodce praktického paranoika po vlastním soukromí“. Mapuje stopy, které moderní člověk zanechává od kapes s~chytrým telefonem a~platebními kartami přes fyzickou architekturu PC až po sociální grafy nad sítí, algoritmy Facebooku a~sledovací mašinérii tajných služeb odhalené Edwardem Snowdenem.
-
-Dobrou zprávou pro netrpělivou komunitu je fakt, že z~knihy začaly do veřejného prostoru unikat první ucelené kapitoly. V~kulturním čtrnáctideníku \textbf{A2 (číslo 9/2026)} vyšla Klokánkova esej \emph{Podzemní knihovna knihoven}, detailně rozebírající fenomén stínové undergroundové digitální knihovny Anna's Archive, která zachraňuje světové literární dědictví před korporátními paywally. Současně v~Deníku Alarm vyšel rozsáhlý text \emph{Svobodný Mastodon ve svobodném Fediversu}.
-
-Nebezpečná kniha tak po jedenácti letech zrání vstupuje do cílové rovinky. V~době, kdy se internet mění v~korporátní oplocenou past, bude její vydání pro český samizdat zásadní událostí.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [V] PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE ,,SPEKULANTI BUDOU SPEKULOVAT''}\\[2pt]
-{\scriptsize\foliofont \textit{Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_04_substation_grid.png}\\[1pt]
-{\tiny\textit{Obr. 5: Elektrická transformační stanice -- skutečná fyzická infrastruktura oproti finančním iluzím Wall Street.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_04_substation_grid.png}\\[2pt]
-{\scriptsize\foliofont Obr. 5: Elektrická transformační stanice – skutečná fyzická infrastruktura oproti finančním iluzím Wall Street.}
-\end{center}\vspace{4pt}
-
-V~přímém televizním a~internetovém přenosu z~Manhattanu sledoval svět v~těchto dnech fascinující podívanou. Jakmile renomované zpravodajské agentury potvrdily volební porážku Donalda Trumpa, masivní obrazovky na parketu Newyorské burzy cenných papírů (NYSE) a~burzy NASDAQ se zbarvily do ruda. Algoritmické vysokofrekvenční obchodní systémy (HFT) zareagovaly v~řádu milisekund a~spustily kaskádový výprodej akciových futures.
-
-Během několika hodin se z~globálních indexů S\&P 500 a~Dow Jones vypařily stovky miliard dolarů nominální hodnoty. Globální televizní stanice okamžitě spustily panické vysílání: analytici ve střižených oblecích s~vytřeštěnýma očima předpovídají zdražení ropy Brent, propad dolaru, skokové zdražení polovodičů, kolaps dodavatelských řetězců a~zdražení základních potravin na celém světě.
-
-\textbf{Anatomie spekulativního šílenství}
-Z~pozice naší samizdatové dílny na pražském Žižkově sledujeme tento burzovní cirkus s~klidným pobavením. Naše diagnóza je prostá a~neměnná: \emph{Spekulanti budou spekulovat.}
-
-Moderní finanční trhy už nemají prakticky nic společného s~reálnou ekonomikou, výrobou zboží ani lidskou prací. Staly se gigantickým globálním kasinem, v~němž automatizované neuronové sítě a~hedgové fondy obchodují deriváty postavené na jiných derivátech, sázky na nálady na sociálních sítích a~vteřinové výkyvy volatility. Když spekulativní bublina splaskne a~botům dojde marže, finančníci se okamžitě snaží přesvědčit celou planetu, že nastal konec světa a~běžný občan musí za chléb, elektřinu a~benzín zaplatit dvojnásobek, aby zalepil jejich virtuální ztráty.
-
-\textbf{Odtrženost od hmotné reality}
-Tento burzovní propad obnažuje fatální křehkost neoliberalismu. Stačí jeden volební výsledek za oceánem, a~podle burzovních tabulek má mít rázem tona pšenice na Moravě nebo kubík plynu v~podzemním zásobníku v~Dolních Bojanovicích úplně jinou hodnotu. Jenže hodnota věcí nevzniká na monitorech na Wall Street.
-
-Ať už burzovní křivky v~New Yorku padají střemhlav dolů, nebo letí do nebes:
-\begin{itemize}
-\item Půda v~polabské nížině stále vyžaduje poctivou orbu a~setí ozimů bez ohledu na kurz indexu Nasdaq.
-\item Pekař v~pekařství na Seifertově ulici musí ve čtyři hodiny ráno vstát, zadělat kvas a~sázet křupavé rohlíky do rozpálené pece.
-\item Litinový radiátor pod oknem potřebuje teplou vodu ohřátou na 50 stupňů, kterou pohání oběhové čerpadlo napájené stabilním kmitočtem 50,000 Hz z~kontinentální sítě.
-\item Inženýr na ThinkPadu t520 musí napsat deterministický kód v~jazyce C, zkompilovat jej a~ověřit logickou integritu registrů.
-\end{itemize}
-
-Svět nestojí na spekulacích ani na panice burzovních makléřů, kteří se hroutí u~skleněných pultů. Svět stojí a~padá s~fyzickou prací lidí, kteří umějí vzít do ruky šroubovák, lopatu, páječku a~chléb. Ať si burzy padají třeba do pekla – naše dílna pracuje dál.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [VI] SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC}\\[2pt]
-{\scriptsize\foliofont \textit{Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_w44_opncam_vecer.png}\\[1pt]
-{\tiny\textit{Obr. 6: Večerní pouliční osvětlení -- kulisa městských grotesek a nočních policejních zásahů.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w44_opncam_vecer.png}\\[2pt]
-{\scriptsize\foliofont Obr. 6: Večerní pouliční osvětlení – kulisa městských grotesek a~nočních policejních zásahů.}
-\end{center}\vspace{4pt}
-
-České a~moravské policejní svodky představují fascinující literární žánr. Kdyby dnes žil Karel Čapek, nemusel by chodit k~pražskému policejnímu ředitelství na Karlově náměstí pro materiál do svých legendárních soudniček v~Lidových novinách; stačilo by mu projít ranní hlášení z~okresních měst. Uplynulý týden přinesl příběhy, v~nichž se lidská pošetilost, bizar a~nečekaná noblesa mísí do ryzí české grotesky.
-
-\textbf{Vyškovská lekce ze společenské etikety}
-Jednoznačným vítězem týdenní přehlídky absurdit se stal případ z~jihomoravského Vyškova. Dva mladíci se v~pozdních nočních hodinách vloupali do místního restauračního zařízení. Akce proběhla bez větších zádrhelů: pachatelé napěchovali sportovní tašky drahým alkoholem, cigaretami a~pokladnou s~hotovostí a~vydali se svižným krokem na ústup spícími ulicemi.
-
-Když přicházeli k~přechodu pro chodce na hlavní třídě, blížil se k~nim osobní automobil. Řidič vozu, vida dva chodce s~těžkými taškami hodlající přejít vozovku, vzorně zpomalil a~zastavil před bílými pruhy, aby jim dal přednost.
-
-Mladíky toto gentlemanské gesto natolik dojalo, že zapomněli na veškerou kriminální obezřetnost. Místo aby sklopili zrak a~zmizeli ve tmě, projevili příkladné vychování: oba se na řidiče široce usmáli, svorně mu pokynuli rukou a~sborově a~zřetelně pronesli: \emph{„Děkujeme, šéfe!“}.
-
-Drobný háček spočíval v~tom, že zastavivším vozidlem byl služební vůz Policie České republiky v~civilním provedení se dvěma uniformovanými policisty za sklem. Policisté si v~záři halogenových světel z~bezprostřední blízkosti prohlédli nejen rozzářené tváře obou slušňáků, ale především lahve značkového rumu a~páčidlo vykukující z~polorozepnutého batohu. Než zloději stačili dokončit krok na protějším chodníku, zaklapla za nimi pouta. Slušnost sice šlechtí člověka, ale v~tomto případě zkrátila vyšetřování z~obvyklých týdnů na pouhých dvanáct sekund.
-
-\textbf{Letecká paranoia a~anonymní útočníci}
-Na opačném pólu stála situace na pražském Letišti Václava Havla v~Ruzyni. Začátkem listopadu paralyzovala provoz série anonymních e-mailových výhrůžek, které tvrdily, že na palubách letadel směřujících do Prahy jsou umístěny nástražné výbušné systémy. 
-
-Pyrotechnici, kynologové se speciálně vycvičenými psy a~elitní složky Národní centrály proti terorismu (NCOT) strávili desítky hodin v~terénu evakuací terminálů a~prohlídkami trupů letadel. Všechny hrozby se naštěstí ukázaly jako falešné. Šlo o~koordinovaný hybridní útok vedený skrze anonymní zahraniční sítě Tor a~VPN s~cílem vyvolat paniku a~ekonomické škody.
-
-\textbf{Dopravní folklor: Rekordmani bez papírů}
-Moravská metropole Brno nezůstala pozadu. Hlídka městské policie v~Židenicích zastavila řidiče ve staré Škodě Felicia, který jel v~protisměru a~bez rozsvícených světel. Při kontrole vyšlo najevo, že čtyřicetiletý muž má vysloveno neuvěřitelných sedm platných zákazů řízení, test na amfetamin svítil jako vánoční stromeček a~na zadním sedadle vezl ukradenou dopravní značku „Zákaz vjezdu všech vozidel“, kterou si podle vlastních slov vezl domů, aby si ji pověsil nad postel pro štěstí.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [VII] BOB DYLAN U PAPEŽE V BOLOGNI 1997: DECH DUCHA A SKEPSE KARDINÁLA RATZINGERA}\\[2pt]
-{\scriptsize\foliofont \textit{Eucharistický kongres, Knockin' on Heaven's Door, Blowin' in the Wind v papežském kázání a spor o ,,popového proroka''}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_w45_02_mariansky_sloup.png}\\[1pt]
-{\tiny\textit{Obr. 7: Sakrální vertikála města -- kulisa duchovního dialogu mezi poezií vzdoru a autoritou církve.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_02_mariansky_sloup.png}\\[2pt]
-{\scriptsize\foliofont Obr. 7: Sakrální vertikála města – kulisa duchovního dialogu mezi poezií vzdoru a~autoritou církve.}
-\end{center}\vspace{4pt}
-
-Dne 27. září 1997 se italská Bologna stala dějištěm jednoho z~nejneuvěřitelnějších, nejsurrealističtějších a~zároveň nejhlubších kulturně-duchovních setkání 20. století. V~rámci XXIII. Světového eucharistického kongresu vystoupil před třemi sty tisíci mladých katolíků a~před zraky těžce nemocného papeže Jana Pavla II. americký židovský písničkář, básník a~ikona kontrakultury šedesátých let Bob Dylan.
-
-\textbf{Vystoupení na eucharistickém pódiu}
-Scéna měla téměř biblické rozměry. Dylan, oděný v~tmavém obleku a~s~bílým kovbojským kloboukem naraženým hluboko do čela, přistoupil k~mikrofonu se svou kapelou. Zahrál tři zásadní písně své kariéry: eschatologickou hymnu \emph{Knockin' on Heaven's Door}, apokalyptické varování \emph{A~Hard Rain's A-Gonna Fall} a~jako slavnostní přídavek píseň \emph{Forever Young}.
-
-Když dozněly poslední tóny elektrické kytary, Dylan sundal kovbojský klobouk, pomalým a~uctivým krokem vystoupal po schodech na vyvýšenou tribunu k~papežskému trůnu, hluboce se uklonil a~podal ruku Janu Pavlu II. Polský papež, ač sám zlomený Parkinsonovou chorobou a~únavou, se na amerického rebela vřele usmál a~oběma rukama sevřel jeho dlaň.
-
-\textbf{Papežovo kázání: Kde vane vítr?}
-Následovalo kázání, které vešlo do dějin moderní homiletiky. Jan Pavel II. odložil předem připravené teologické formule a~ve své řeči přímo zareagoval na Dylanův nejslavnější protestsong \emph{Blowin' in the Wind}:
-\begin{quote}
-\emph{„Právě zde zazněla píseň vašeho přítele, v~níž se říká, že odpověď vane ve větru. Ano, přátelé! Odpověď skutečně vane ve větru! Ale není to ten vítr, který věci odnáší do nicoty a~prázdna; je to vítr, který je dechem a~hlasem Ducha svatého, dechem života, hlasem, který volá a~praví: Přijďte!}\\
-\emph{Ptáte se mě, kolik cest musí člověk ujít, než se stane mužem? Říkám vám: Je jen jedna jediná cesta pro člověka, a~tou je cesta Ježíše Krista, který o~sobě řekl: Já jsem Cesta, Pravda a~Život.“}
-\end{quote}
-Tato schopnost propojit sekulární protestsong s~teologií Ducha svatého vyvolala u~třísettisícového davu nepopsatelné nadšení. Jan Pavel II. ukázal neobyčejnou pastorační velkorysost a~porozumění pro existenciální úzkost moderního člověka.
-
-\textbf{Hněv kardinála Ratzingera a~spor o~popového proroka}
-Ne všichni ve Vatikánu však sdíleli papežovo nadšení. V~zákulisí kongresu zuřil ostrý teologický spor. V~čele odporu stál tehdejší prefekt Kongregace pro nauku víry, kardinál Joseph Ratzinger (pozdější papež Benedikt XVI.).
-
-Ratzinger byl z~přítomnosti Boba Dylana na eucharistické bohoslužbě hluboce znechucen. Ve svých pamětech z~roku 2007 bez obalu přiznal, že vyvinul veškeré úsilí, aby vystoupení zabránil:
-\begin{quote}
-\emph{„Měl jsem vážné důvody k~pochybnostem – a~stále je mám – zda bylo správné nechat vystoupit tento typ proroků na takovém shromáždění. Dylan představuje zcela odlišný kulturní proud, popový fenomén, který je vnitřně cizí posvátnému charakteru eucharistie.“}
-\end{quote}
-Ratzinger argumentoval, že rocková hudba je nástrojem dionýského opojení, které potlačuje rozum a~kontemplaci, a~že Dylanovo poselství je relativistické a~neslučitelné s~katolickým dogmatem. Jan Pavel II. však svého prefekta rázně přehlasoval.
-
-Tato historická epizoda demonstruje věčný vnitřní zápas církve i~celé evropské kultury: na jedné straně stojí mystická, dialogická otevřenost, která dokáže najít zrnko božské pravdy i~v~chraplavém hlase židovského barda z~Minnesoty, na straně druhé přísná dogmatická skepse, střežící čistotu tradice před vpádem profánního světa.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [VIII] SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ}\\[2pt]
-{\scriptsize\foliofont \textit{Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_w45_03_pekac_zebra_chleb.png}\\[1pt]
-{\tiny\textit{Obr. 8: Pečicí plech a poctivý domácí chléb -- nejlepší protilátka proti supermarketovému oligopolu.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_w45_03_pekac_zebra_chleb.png}\\[2pt]
-{\scriptsize\foliofont Obr. 8: Pečicí plech a~poctivý domácí chléb – nejlepší protilátka proti supermarketovému oligopolu.}
-\end{center}\vspace{4pt}
-
-Česká republika drží v~rámci celé Evropské unie jedno smutné, ponižující prvenství: více než šedesát procent veškerých potravin se v~tuzemských obchodech prodá výhradně v~tzv. „akčních slevách“. Žádná jiná země na kontinentu nepropadla tak brutální slevové psychóze jako my. Tato situace však není výsledkem přirozené konkurence na volném trhu, ale důsledkem dokonale zorganizovaného chování nadnárodního obchodního oligopolu.
-
-\textbf{Svatá trojice českého maloobchodu}
-Trh s~potravinami v~ČR je pevně rozdělen mezi tři gigantické zahraniční holdingy:
-\begin{itemize}
-\item \textbf{Schwarz Gruppe (Německo):} Provozuje diskontní řetězec \textbf{Lidl} a~hypermarkety \textbf{Kaufland}.
-\item \textbf{Ahold Delhaize (Nizozemsko):} Provozuje supermarkety a~hypermarkety \textbf{Albert}.
-\item \textbf{REWE Group (Německo):} Ovládá diskonty \textbf{Penny Market} a~supermarkety \textbf{Billa}.
-\end{itemize}
-
-Tato skupina ovládá přes osmdesát procent distribuce potravin v~zemi. Vztahy mezi nimi nenesou znaky otevřené tržní soutěže, ale tichého, algoritmicky řízeného kartelu.
-
-\textbf{Mechanismus letákové iluze a~umělých marží}
-Jak tato past funguje v~praxi? Základní mechanismus spočívá v~umělém nafukování tzv. „doporučených běžných cen“. Řetězec nasadí na kostku obyčejného másla absurdní regálovou cenu 75 Kč. Tuto cenu prakticky nikdo nekupuje a~slouží pouze jako psychologická kotva. Následně řetězec vytiskne lesklý mnohastránkový leták, v~němž velkolepě oznámí „NEUVĚŘITELNOU SLEVU 33 \%“ a~nabídne máslo za 49,90 Kč.
-
-Když se podíváte na časovou osu letáků, spatříte dokonalou kartelovou choreografii:
-\begin{itemize}
-\item \textbf{1. týden:} Slevu na máslo za 49,90 Kč nasadí Lidl. Zákazníci vezmou prodejny útokem.
-\item \textbf{2. týden:} Akce v~Lidlu končí, máslo vrací na 75 Kč. Štafetu přebírá Albert s~máslem za 49,90 Kč.
-\item \textbf{3. týden:} Albert zdražuje, slevu ohlašuje Penny Market.
-\end{itemize}
-Zboží se točí v~nekonečném cyklickém tanci. Zákazník je držen v~permanentním stresu a~pocitu nedostatku, kvůli němuž plánuje své týdenní cesty městem nikoli podle toho, co potřebuje, ale podle toho, který řetězec má zrovna „svůj slevový týden“.
-
-\textbf{Digitální klec: Od papíru k~biometrickému profilování}
-V~posledních dvou letech prochází tento kartel zlověstnou mutací. Řetězce začaly masivně omezovat tištěné papírové letáky a~nutí zákazníky instalovat mobilní aplikace: \emph{Lidl Plus}, \emph{Můj Albert}, \emph{Penny karta}.
-
-Mnoho lidí se domnívá, že jde o~modernizaci a~ekologii. Ve skutečnosti jde o~brutální nástroj behaviorálního dohledu. Za slevu tří korun na litru mléka zákazník platí tím, že aplikaci povolí přístup k~přesné GPS poloze, Bluetooth majákům na prodejně, identifikátoru telefonu a~kompletní historii svých rodinných nákupů. Algoritmy dynamického naceňování přesně vědí, v~kolik hodin přicházíte, jaké značce dáváte přednost a~jakou maximální cenu jste ochotni zaplatit, než odejdete ke konkurenci.
-
-\textbf{Bezzubý ÚOHS a~samizdatová obrana}
-Český Úřad pro ochranu hospodářské soutěže (ÚOHS) v~Brně zůstává k~tomuto stavu tradičně slepý. Pravidelně vydává tiskové zprávy, v~nichž konstatuje, že „při kontrolách nebyly nalezeny písemné dohody o~cenách“. Že kartelové chování dnes neřídí ředitelé v~zakouřených saloncích, ale prediktivní algoritmy monitorující konkurenční letáky v~reálném čase, úředníci odmítají vzít na vědomí. Obchodní přirážky zahraničních řetězců na českém trhu tak zůstávají jedny z~nejvyšších v~celé Evropě.
-
-Jaká je odpověď svobodného člověka? Odmítnout tuto hru. Smazat sledovací aplikace z~telefonů. Vrátit se k~nákupu základních surovin od lokálních sedláků a~farmářů. A~především: péct vlastní chléb, vařit poctivá rodinná jídla podle sešitu babiččiných receptů a~nekrmit algoritmickou hydru supermarketů.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [IX] KUCHAŘKA V PASCALU OD HELENY A KAMILY HEROUTOVÉ: ARCHEOLOGIE ZDROJOVÝCH KÓDŮ A VAŘENÍ PODLE SUROVIN}\\[2pt]
-{\scriptsize\foliofont \textit{Nález programu KUCHARKA.EXE a 510 záznamů rodinného jídelníčku z let 1998--2021 na starých discích stanice bazina. Rekonstrukce algoritmu vaření podle zásob ve špajzu v jazyce Free Pascal.}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_kucharka_kamila.png}\\[1pt]
-{\tiny\textit{Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.72\linewidth]{/home/kof/src/konzdat/assets/plate_kucharka_kamila.png}\\[1pt]
-{\tiny\foliofont Obr. 9: 1-bitový ditherovaný sken z autentického ručně psaného sešitu receptů Kamily Heroutové.}
-\end{center}\vspace{2pt}
-
-Při hloubkové archeologii archivních disků stanice \texttt{bazina} (svazek \texttt{/mnt/seagate/MIREK DATA/} a zálohy DOSovských kódů v \texttt{/mnt/data/archive/kof/dos/p/V/}) jsme učinili objev mimořádného významu: rodinná kuchařka nebyla pouhým pasivním sešitem kulinářských receptů, ale po generace živým, vyvíjeným a provozovaným softwarovým systémem, který propojoval programátorskou exaktnost se starostí o teplo domova a společný stůl.
-
-\textbf{1. Nález v Dejvicích a Bohnicích: Software-salon ALTÁN}
-V archivních souborech jednotky Turbo Pascalu (\texttt{POMUCKY.BAK}) jsme nalezli původní stopu zakladatelky:
-\begin{verbatim}
-const rec : array[1..3] of string =
-  ('S PRIPOMINKAMI SE OBRACEJTE:',
-   '  Ing. B. Mikulecky, CSc., Ing. H. Heroutova',
-   '  Software-salon ALTAN, Vaclavkova 2, Praha 6');
-\end{verbatim}
-Ing. Helena Heroutová patřila k průkopnické generaci českých softwarových inženýrek, které v 80. a 90. letech tvořily procedurální knihovny pro Turbo Pascal a DOS v Dejvicích. Na přelomu tisíciletí se koncept rodinné kuchařky přetavil do 32bitové aplikace \texttt{KUCHARKA.EXE} v Delphi 4 (nalezené v \texttt{/mnt/seagate/MIREK DATA/Kucharka 2/}).
-
-\textbf{2. 510 zapsaných večeří a obědů: Kronika 1998--2021}
-Společně s binárkou ležely v archivu databázové soubory \texttt{JIDLA.TXT} a \texttt{JIDLA-bohnice.TXT}. Jde o gastronomickou kroniku čítající 510 autentických záznamů rozložených přes více než dvě dekády:
-\begin{itemize}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{3. srpna 1998:} Zahájení zápisů v Bohnicích večeří: \emph{„PIZZA“}.
-\item \textbf{4. srpna 1998:} \emph{„Špenát, uzené maso, bramborový knedlík [večeře]“}.
-\item \textbf{6. září 1998:} Záznam z dětství: \emph{„Kuře, nudle, ananas (KRYŠTOF) [oběd]“}.
-\item \textbf{13. září 1998:} Sváteční stůl: \emph{„Maso -- uzený jazyk, brambory [oslava]“}.
-\item \textbf{2019--2021:} Záznamy s typizací surovin: \emph{„MASO-kuřecí, SMETANA, RÝŽE, kuřecí-srdce“}, \emph{„FAZOLKY, BRAMBOR, SMETANOVÁ OMÁČKA, NIVA“}, \emph{„SÝR SMAŽENÝ, BRAMBOR, TATARSKÁ OMÁČKA“}.
-\end{itemize}
-
-\textbf{3. Jádro algoritmu: „Vařit podle surovin“}
-Při reverzním inženýrství formuláře \texttt{TForm1} a událostí \texttt{DoporucODblClick} a \texttt{DoporucDDblClick} v \texttt{KUCHARKA.EXE} vyšlo najevo, v čem spočívala skutečná síla programu:
-\begin{enumerate}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Vaření podle surovin:} Kuchař zadal, co má ve špajzu a lednici (\emph{brambory, maso, smetana, vejce, špenát}). Algoritmus prohledal databázi a ohodnotil recepty podle počtu shodných surovin.
-\item \textbf{Dávno nevařeno (\texttt{DoporucD}):} Program spočítal čas od posledního navaření pokrmu a nabídl jídla, která rodina dlouho neměla, aby se jídelníček netočil v kruhu.
-\item \textbf{Oblíbená jídla (\texttt{DoporucO}):} Frekvenční analýza vyhodnocovala stálice rodiny (smažený sýr 32$\times$, milánské špagety 29$\times$, domácí lečo 27$\times$, rizoto 25$\times$, řízek 24$\times$, sekaná 23$\times$, bramborák 22$\times$).
-\end{enumerate}
-
-\textbf{4. Obnovený Free Pascal: kucharka.pas (2026)}
-V duchu naší offline-first doktríny jsme obě větve paměti sjednotili do moderního zdrojového kódu \texttt{kucharka.pas}, zkompilovaného pomocí Free Pascalu (\texttt{fpc -O2}) do binárky \texttt{kucharka}.
-
-Program v terminálu spojuje:
-\begin{itemize}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Plné recepty z ručního sešitu Kamily Heroutové} s gramážemi a postupy: Zavářená kmínová polévka pro dva, Dělové koule, Vosí hnízda s rumovým krémem, Kočičí oči s rybízovou marmeládou, Kuře na česneku a slanině, Sváteční taštičky s vepřovým masem, Zapečené fleky se špenátem a Kuřecí srdíčka na smetaně s rýží.
-\item \textbf{Algoritmus Vařit podle surovin:} Interaktivní dotaz na zásoby ve špajzu s okamžitým vyčíslením shody ingrediencí.
-\item \textbf{Doporučení Dávno nevařeno a Železnou statistiku oblíbených jídel.}
-\end{itemize}
-
-Software dokazuje, že rodinné programátorské řemeslo nevzniklo ve vzduchoprázdnu korporací, nýbrž u teplého sporáku v Dejvicích a Bohnicích, z lásky k lidem a dobrému jídlu.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [X] CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027}\\[2pt]
-{\scriptsize\foliofont \textit{Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_02_sensor_chassis.png}\\[1pt]
-{\tiny\textit{Obr. 10: Telemetrické a měřicí šasi -- přesné sledování termodynamických a ekonomických oscilací.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_02_sensor_chassis.png}\\[2pt]
-{\scriptsize\foliofont Obr. 10: Telemetrické a~měřicí šasi – přesné sledování termodynamických a~ekonomických oscilací.}
-\end{center}\vspace{4pt}
-
-Cena pohonných hmot na českých čerpacích stanicích (zejména nejprodávanějšího automobilového benzínu Natural 95 a~motorové nafty) představuje seismografický záznam globálních krizí, ropné diplomacie a~fiskální politiky. Pohled na roční cenovou křivku od listopadu 2025 do listopadu 2026 ukazuje, jak křehký je mýtus o~energetické stabilitě v~době rozpadajícího se bipolárního řádu.
-
-\textbf{Roční trajektorie a~geopolitické milníky (2025–2026)}
-Během uplynulých dvanácti měsíců prošla cena Naturalu 95 čtyřmi výraznými vlnami:
-\begin{itemize}
-\item \textbf{Zimní stabilita (listopad 2025 – únor 2026):} Průměrná cena Naturalu 95 oscilovala v~úzkém pásmu \textbf{36,20 až 37,80 Kč/l}. Globální poptávka byla tlumena mírnou zimou a~zpomalením čínského průmyslu. Barel severomořské ropy Brent se držel kolem 74–77 USD.
-\item \textbf{Jarní eskalace v~Hormuzu (březen – květen 2026):} Série útoků bezpilotních člunů a~dronů na ropné tankery v~Hormuzském průlivu a~Rudém moři vyhnala pojišťovací sazby námořní dopravy do astronomických výšin. Ropa Brent prudce vystřelila k~92 USD za barel. V~ČR reagovaly rafinerie okamžitým zdražením: Natural 95 prolomil psychologickou hranici a~v~dubnu dosáhl ročního maxima \textbf{41,80 Kč/l} (na dálničních tazích D1 až 46,50 Kč/l).
-\item \textbf{Letní korekce (červen – srpen 2026):} Nástup vyšší těžby z~břidličných ložisek v~USA a~z~nových nalezišť v~Guayaně stabilizoval trh. Cena klesla na průměrných \textbf{38,90 Kč/l}.
-\item \textbf{Předvolební a~povolební turbulence (září – listopad 2026):} Před americkými prezidentskými volbami došlo k~masivnímu uvolnění strategických ropných rezerv v~USA s~cílem srazit ceny paliv pro americké voliče. Cena Naturalu 95 v~ČR klesla na podzimních \textbf{35,60 až 36,90 Kč/l}. Okamžitě po volebním debaklu Donalda Trumpa a~propadu burzy v~New Yorku však trh zachvátila nová vlna volatility.
-\end{itemize}
-
-\textbf{Strukturální přelom: Konec Družby a~náběh TAL-Plus}
-Z~hlediska české energetické bezpečnosti byl uplynulý rok přelomový. Byla dokončena modernizace a~navýšení kapacity transalpínského ropovodu TAL z~italského Terstu (projekt TAL-Plus) a~navazujícího ropovodu IKL. Česká republika tím definitivně získala technickou kapacitu pokrýt celou svou spotřebu ropy (cca 8 milionů tun ročně) ze západního směru a~odstřihnout se od dodávek ruské ropy ropovodem Družba. Přechod na lehkou mořskou ropu sice zvyšuje technologickou nezávislost, avšak zahrnuje vyšší tranzitní a~přístavní poplatky, což vytváří trvalý tlak na mírné zvýšení základní rafinérské marže v~řádu cca 0,80 až 1,20 Kč na litr.
-
-\textbf{Ekonometrická predikce pro rok 2027: Tři nárazové vlny}
-Při modelování cenového vývoje pro rok 2027 musíme započítat tři klíčové strukturální faktory:
-\begin{enumerate}
-\item \textbf{Systém ETS 2 (Emisní povolenky pro dopravu):} V~roce 2027 vstupuje v~platnost nová unijní legislativa zahrnující pohonné hmoty do systému obchodování s~emisními povolenkami. Podle našich propočtů bude náběh znamenat přímé zdražení litru benzínu a~nafty o~\textbf{+2,80 až +3,50 Kč/l} čistě na bázi uhlíkové daně.
-\item \textbf{Celní války a~oslabení koruny:} Očekávané zavádění protekcionistických cel mezi USA, Čínou a~Evropou povede k~nárůstu nákladů na námořní logistiku a~možnému oslabení české koruny vůči dolaru, což zdraží nákup ropy.
-\item \textbf{Těžební politika kartelu OPEC+:} Omezení těžby v~Saúdské Arábii a~Emirátech bude bránit poklesu ropy pod 80 USD za barel.
-\end{enumerate}
-
-\textbf{Syntetický výhled pro rok 2027:}
-Na základě těchto proměnných predikujeme, že průměrná hladina Naturalu 95 se v~průběhu roku 2027 usadí v~pásmu \textbf{42,50 až 45,80 Kč/l}, přičemž v~letní motoristické špičce nelze vyloučit testování úrovně 48 Kč/l. Éra levných fosilních paliv definitivně skončila. Nejlepší investicí proti cenovým šokům zůstává železniční síť, spolehlivý bicykl a~chůze po vlastních nohou.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [XI] BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU}\\[2pt]
-{\scriptsize\foliofont \textit{Hybridní anonymní vydírání na Letišti Václava Havla a technická analýza rizik kolapsu přenosové soustavy v metropoli}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_04_nocni_svetlo.png}\\[1pt]
-{\tiny\textit{Obr. 11: Noční silueta Prahy s Žižkovským vysílačem -- zranitelná metropole závislá na nepřetržitém toku 50 Hz.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.92\linewidth]{/home/kof/src/konzdat/assets/plate_04_nocni_svetlo.png}\\[2pt]
-{\scriptsize\foliofont Obr. 11: Noční silueta Prahy s~Žižkovským vysílačem – zranitelná metropole závislá na nepřetržitém toku 50 Hz.}
-\end{center}\vspace{4pt}
-
-Uplynulý týden ukázal, jak nebezpečně zranitelná je moderní metropolitní infrastruktura vůči asymetrickým a~hybridním útokům. Zatímco Letiště Václava Havla v~Ruzyni čelilo masivní vlně anonymních bombových hrozeb, energetici v~dispečinku ČEPS a~PREdistribuce museli řešit souběh napěťových výkyvů a~rizik, které by za nepříznivých okolností mohly vést k~obávanému systémovému výpadku – celoměstskému blackoutu.
-
-\textbf{Ruzyňská hybridní operace: Levný útok, obrovské škody}
-První listopadové dny přinesly sérii koordinovaných e-mailových výhrůžek cílících na linková letadla mířící do Prahy nebo startující z~ruzyňských drah. Neznámý útočník odeslal desítky zpráv varujících před instalovanými časovanými náložemi.
-
-Ačkoli se po důkladných pyrotechnických prohlídkách ukázalo, že šlo o~planý poplach, dopady byly reálné a~drtivé:
-\begin{itemize}
-\item Zpoždění desítek mezinárodních spojů, odklon letadel na záložní letiště v~Drážďanech a~Vídni.
-\item Nouzová evakuace tisíců cestujících z~obou terminálů do chladného podzimního počasí.
-\item Nasazení stovek policistů, zásahové jednotky, psovodů se psy na vyhledávání trhavin a~operátorů Národní centrály proti terorismu a~hybridním hrozbám (NCTH).
-\end{itemize}
-Podle stop digitální exkavace byl útok veden přes řetězec anonymních VPN a~šifrovaných služeb ProtonMail a~onion relay serverů. Jde o~typickou ukázku moderní asymetrické subverze: útočníka stojí odeslání zprávy nula korun a~pět minut času, zatímco napadený státní uzel vynaloží miliony korun na bezpečnostní manévry a~utrpí těžké logistické škody.
-
-\textbf{Anatomie pražského blackoutu: Jak padá síť}
-Mnohem vážnějším, byť méně viditelným rizikem zůstává zranitelnost pražské elektroenergetické soustavy. Praha spotřebovává v~zimních špičkách přes 1200 MW elektrického výkonu. Metropole přitom nemá na svém území žádný velký systémový zdroj elektřiny – je stoprocentně závislá na dálkovém napájení z~přenosové soustavy 400 kV přes tři hlavní transformační uzly:
-\begin{itemize}
-\item \textbf{Rozvodna Chodov (400/110 kV):} Klíčový jižní napájecí uzel pro pravobřežní část Prahy a~metro C.
-\item \textbf{Rozvodna Malešice (400/110 kV):} Páteřní uzel pro východní a~severovýchodní část města.
-\item \textbf{Rozvodna Řeporyje (400/110 kV):} Západní brána napájející levý břeh Vltavy a~letiště Ruzyně.
-\end{itemize}
-
-Představa, že k~blackoutu je potřeba masivní fyzická sabotáž, je mylná. K~rozpadu ostrova Prahy stačí kaskádový souběh událostí: například prudký pokles systémové frekvence v~kontinentální síti ENTSO-E pod kritickou mez 49,800 Hz (způsobený náhlým výpadkem velké větrné farmy v~Severním moři nebo přetížením německých severo-jižních koridorů), následovaný přetížením a~automatickým odpojením transformátoru v~Chodově ochranou proti přetížení.
-
-\textbf{Prvních 120 minut tmy}
-Pokud by došlo k~odpojení všech tří uzlů, Praha se propadne do úplné tmy. Náš model ukazuje kaskádu prvních dvou hodin:
-\begin{itemize}
-\item \textbf{Minuta 0 až 5:} Okamžité zastavení všech souprav metra v~tunelech. Výpadek 650 světelných křižovatek v~celé metropoli. Kolaps povrchové tramvajové dopravy (troleje bez napětí 600V DC). Autonomní náběh záložních dieselagregátů v~nemocnicích (Motol, Královské Vinohrady, IKEM).
-\item \textbf{Minuta 15 až 30:} Zastavení čerpadel vodárenské sítě (úpravna Želivka a~Podolí). Tlak ve vodovodním řadu ve vyšších patrech pražských domů klesá k~nule.
-\item \textbf{Minuta 60:} Přetížení a~vyčerpání záložních akumulátorů v~základnových stanicích mobilních operátorů (BTS). Ztráta mobilního signálu a~internetového připojení.
-\item \textbf{Minuta 120:} Zastavení plynových kotelen kvůli absenci elektřiny pro oběhová čerpadla. Chladnutí bytů.
-\end{itemize}
-
-\textbf{Samizdatová odolnost: Nezávislost na centrálním drátu}
-V~naší dílně bereme hrozbu blackoutu nikoli jako strašák, ale jako technické zadání. Celá naše infrastruktura (\texttt{t520}, \texttt{bazina}, \texttt{boxC}) je navržena jako offline-first ekologie s~vlastními bateriovými zálohami, nezávislými rádiovými spoji AX.25 (144,800 MHz) a~manuálními nástroji. 
-
-Zatímco společnost spoléhající na bezbřehý cloud a~nepřetržitý proud zkolabuje během dvou hodin tmy, člověk vybavený poctivým hardwarem, analogovým přijímačem, krbovými kamny a~samizdatovým tiskem si udrží čistou hlavu i~plnou suverenitu.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [XII] SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA}\\[2pt]
-{\scriptsize\foliofont \textit{Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál.}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\begin{center}
-\includegraphics[width=0.96\linewidth]{../../assets/plate_w45_08_merici_stul.png}\\[1pt]
-{\tiny\textit{Obr. 12: Měřicí a poslechový stůl v ranní dílně: osciloskop, bezhlavý terminál SuperCollideru a cívka snímající rozptylové pole 50 Hz.}}
-\end{center}\vspace{2pt}
-\begin{center}
-\includegraphics[width=0.72\linewidth]{/home/kof/src/konzdat/assets/plate_w45_08_merici_stul.png}\\[1pt]
-{\tiny\foliofont Obr. 12: Měřicí a poslechový stůl v ranní dílně: osciloskop, bezhlavý terminál SuperCollideru a cívka snímající rozptylové pole 50 Hz.}
-\end{center}\vspace{2pt}
-
-Pátá hodina ranní v~Praze na Žižkově. Okno do vnitrobloku je pootevřené na škvíru, dovnitř se vkrádá sychravý listopadový vzduch a~pach chladnoucího kouře z~komínů starých činžáků. V~rohu stolu chladne plecháček s~černou kávou bez cukru. Na stole nebzučí žádný komerční chytrý telefon naprogramovaný na syntetický dopaminový budík. Místo toho se v~terminálu ThinkPadu \texttt{t520} rozbíhá bezhlavý zvukový server \texttt{scsynth}.
-
-Na vstupní zvukovou kartu není připojen mikrofon snímající hluk ulice, nýbrž jednoduchá pasivní induktivní cívka -- vyřazené vinutí relé z~telefonní ústředny položené v~těsné blízkosti stěnového vedení 230~V. Do sluchátek AKG začíná proudit živá sonifikace kontinentální energetické soustavy.
-
-\textbf{1. Noční spánek a~mrtvé pásmo sítě (03:30--04:45)}
-Během hluboké noci je elektrická síť téměř nehybná. Spotřeba spí, těžké synchronní alternátory uhelných a~jaderných bloků se točí v~líném setrvačném vakuu a~frekvence v~celoevropské soustavě ENTSO-E nepatrně plave v~pásmu $\pm 10\,\text{mHz}$ kolem nominálních 50,000~Hz.
-
-V~logaritmickém mapování SuperCollideru zní tato noční hodina jako hluboký, meditativní proud. Nelineární heterodyn vytváří zázněje s~periodou desítek sekund -- je to pomalý, organický dech krajiny. Sluch zachytává čistý sinusový tón bez vyšších harmonických, prostorově zakotvený přesně uprostřed stereofonní báze.
-
-\textbf{2. Zátěžový ráz mezi pátou a~šestou: Město se probouzí}
-V~05:15 nastává zlom. Na Žižkově, v~Karlíně i~v~průmyslových předměstích se rozsvěcují první okna. Pekaři v~pekárnách na Seifertově ulici zapínají masivní elektrické rotační pece. V~měnírnách Dopravního podniku na Olšanské cvakají usměrňovače pro ranní výjezd prvních tramvají linek 9 a~26. Sto tisíc lidí najednou zapíná rychlovarné konvice a~průtokové ohřívače.
-
-Tento simultánní nápor spotřeby způsobí okamžitý deficit kinetické energie v~soustavě. Frekvence sítě prudce padá: z~50,012~Hz přes 49,980~Hz až k~hranici 49,940~Hz. Pokles o~pouhých 60~mHz představuje pro přenosovou soustavu gigantický dynamický náraz o~výkonu tisíců megawattů.
-
-\textbf{3. Akustika exponenciálního stresu}
-Zatímco lidské ucho by 49,940~Hz sluchem od 50,000~Hz nerozeznalo, náš exponenciální syntezátor reaguje jako seismograf:
-\begin{enumerate}
-\setlength{\itemsep}{0pt}\setlength{\parskip}{1pt}
-\item \textbf{Zrychlení heterodynu:} Zázněj mezi virtuálním krystalem 50,000~Hz a~živou sítí se díky mocninné funkci roztočí z~nočního klidu do rytmického staccata 6 až 8 úderů za sekundu. Zvuk začíná mechanicky pulzovat.
-\item \textbf{Expanze FM spektra:} Modulační index nosného tónu roste exponenciálně s~druhou mocninou odchylky. Původně kulatý basový drone se tříští do ostrých bronzových a~kovových postranních pásem -- jako když se pod napětím chvějí vysokonapěťové keramické izolátory.
-\item \textbf{Subharmonické zahlcení (tanh saturace):} Protože jde o~zápornou odchylku ($\Delta f < 0$), aktivuje se spodní rezonátor. Zvuk se zahltí subbasovým vrčením a~přebuzením, které fyzicky vibruje na membránách sluchátek. Město se opřelo do sítě a~my to slyšíme v~celé syrovosti.
-\end{enumerate}
-
-O~několik minut později zareagují řídicí systémy: vodní přečerpávací elektrárna Dlouhé Stráně a~vltavská kaskáda roztáčejí Francisovy turbíny, primární regulace začíná pumpovat megawatty zpět a~frekvence stoupá. Disonance ustupuje, zvuk se vyhlazuje.
-
-\textbf{4. Ranní cybernetický rituál proti iluzi cloudu}
-Většina moderní společnosti začíná den konzumací iluze: kontrolou notifikací, sociálních sítí a~zpráv o~abstraktní politice, servírovaných datacentry, která spotřebovávají gigawatty energie daleko za obzorem.
-
-Sedět v~šeru za svítání u~měřicího stolu s~běžícím SuperColliderem a~poslouchat reálné chvění 50~Hz sítě je hlubokým uzemněním. Není to hudba pro zábavu ani dekorativní ambient. Je to termodynamická pravda v~reálném čase. Poslech okamžitého energetického metabolismu lidského společenství v~celé jeho zranitelnosti a~síle. Než vyjdeme do ulic a~nastoupíme do první ranní tramvaje, víme přesně, kolik uhlí a~vody stálo její rozjetí.
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [XIII] ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014}\\[2pt]
-{\scriptsize\foliofont \textit{O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku --- a jak se z nevinného dadaistického gagu stalo stomiliardové korporátní náboženství.}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\subsubsection*{I. NÁLEZ V ARCHIVU: JEDEN STISK KLÁVESY}
-V hlubinách archivu našich neuronových experimentů (\texttt{MarkovSpeech.pde}, přímý potomek skic \texttt{markovChainGenerator.pde} a \texttt{markovsTTS.pde} z let 2014--2016) leží zakonzervovaný drobný program. Nese lakonický záhlavní nápis:
-\begin{center}
-\texttt{\scriptsize ONE-BUTTON PRESIDENTIAL SPEECH [NEURAL LLM PRECURSOR]}
-\end{center}
-Černá plocha plátna, monochromatické žluté písmo a jediné interakční pravidlo: stiskni mezerník. S každým stiskem tlačítka se z terminálu začne linout proud státnické řeči:
-\begin{quote}
-\small\itshape
-„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a práce. Pravda a láska musí zvítězit nad lží a nenávistí v této chvíli, kdy hospodářská síla a technologická tvořivost tvoří budoucnost...“
-\end{quote}
-Čtete to a v hlavě se vám okamžitě rozeznívá známý tón. Slyšíte slavnostní fanfáry z Libuše, vidíte červený koberec ve Španělském sále Pražského hradu a vážnou tvář prezidenta republiky pronášejícího novoroční poselství. Má to neotřesitelnou vážnost, má to bezchybnou českou gramatiku, správné pády i dokonalou rétorickou kadenci syntézy Masaryka, Havla, Klause a Zemana.
-
-Má to všechno — kromě jediné věci: nemá to ani stopový atom skutečného myšlenkového obsahu.
-
-\subsubsection*{II. ANATOMIE STUPIDNÍHO ALGORITMU}
-Když ruský matematik Andrej Andrejevič Markov v roce 1906 počítal střídání samohlásek a souhlásek v Puškinově \textit{Evženu Oněginovi}, zkoumal řetězce náhodných proměnných s naprostou absencí paměti:
-\begin{equation*}
-P(X_{t+1} = x \mid X_t = x_t, \dots, X_0 = x_0) = P(X_{t+1} = x \mid X_t = x_t)
-\end{equation*}
-Markovův řetězec 1. řádu je výpočetně téměř urážlivě primitivní. Nemá žádné skryté stavy, žádnou sémantickou mapu světa, žádné povědomí o tom, co je stát, občan či inflace. Je to pouhá dvourozměrná tabulka — vážená matice přechodů mezi sousedními slovy.
-
-Pokud se generátor nachází ve stavu \texttt{historické}, s pravděpodobností 70\,\% skočí na slovo \texttt{křižovatce}. Když dorazí na \texttt{křižovatce}, hodí kostkou a vybere buď tečku, nebo spojku \texttt{kde}, anebo odbočí na vedlejší rétorickou větev o \texttt{společenském smíru}.
-
-Je to kulička kutálející se po nakloněné desce s hřebíky. Algoritmus je slepý, hluchý a v nejhlubším smyslu slova stupidní. Je to statistická mapa lokálního sousedství, která produkuje syntaktickou plausibilitu: text, který na povrchu „dává smysl“, ale uvnitř nenese žádné sdělení.
-
-\subsubsection*{III. LEGRACE ROKU 2014: SMÍCH NAD DUTOSTÍ MOCI}
-Proč jsme z toho měli před deseti lety takovou neskonalou legraci? Proč se nad těmito Processingovými skicami v dílnách, ateliérech akademií a po žižkovských hospodách řvali smíchy lidé od výtvarného umění po teoretickou fyziku?
-
-Ten smích pramenil z okamžitého a nemilosrdného odhalení:
-
-\textbf{1. Smáli jsme se politikům, nikoli počítači:} Vtip nespočíval v tom, jak je ten kód chytrý. Vtip byl v tom, jak primitivní je jazyk politické moci. Náš stostránkový korpus prezidentských projevů odhalil, že státníci na tribunách nemyslí o nic hlouběji než náš čtyřicetiřádkový skript v Javě. Celý ten majestátní aparát státu operoval v nízkoentropickém kruhu třiceti vyprázdněných frází. Politik nepromýšlí ontologii národa; provádí náhodnou procházku grafem bezpečných spojení. Jakmile řekne „stojíme na...“, pud sebezáchovy mu nedovolí říct nic jiného než „křižovatce“.
-
-\textbf{2. Dadaistická tradice a patafyzický automat:} V roce 2014 jsme vnímali Markovovy generátory v přímé linii Tristana Tzary (stříhání novinových článků z klobouku), Raymonda Queneaua a skupiny Oulipo (\textit{Sto tisíc miliard básní}). Byl to mechanický vtip. Patafyzický aparát, který zhmotnil absurditu byrokracie do jednoho kliknutí tlačítka. Každý věděl, že jde o trik, zrcadlo nastavené společenskému divadlu.
-
-Nikoho by tenkrát ani v nejdivočejším deliriu nenapadlo tvrdit, že ten Processingový sketch „myslí“, nebo že v něm dřímá zárodek obecné inteligence. Byla to veselá, osvobozující a drzá technická satira.
-
-\subsubsection*{IV. KOCOVINA ROKU 2026: Z GROTESKY NÁBOŽENSTVÍ}
-A pak se stalo něco nepochopitelného. Uplynula dekáda — a globální technosféra ztratila smysl pro humor.
-
-Vezměte tentýž naprosto stupidní princip pravděpodobnostního přechodu mezi slovy:
-\begin{equation*}
-w_{t+1} \sim \mathcal{P}(W \mid w_1, w_2, \dots, w_t)
-\end{equation*}
-Místo matice o rozměru $50 \times 50$ slov ji nafoukněte do matice o stovkách miliard parametrů. Místo jednoho projevu do ní nasypte celý digitalizovaný internet bez autorských práv. Místo jednoho ThinkPadu zapojte tisíce vodou chlazených grafických procesorů napájených z vlastních elektráren. A na výstupu dostanete... přesně totéž.
-
-Dnešní Large Language Models (LLM) nejsou ontologicky ničím jiným než monumentálně předimenzovanými, vysokorozměrnými Markovovými aproximátory. Jsou to gigantické stochastické papoušky, které generují text, jenž má dokonalou gramatickou strukturu, uhlazenou korporátní dikci a působí dojmem hlubokého smyslu — ale uvnitř stále neobsahuje ani zrnko tělesné zkušenosti, morální odpovědnosti nebo skutečného poznání.
-
-Jenže zatímco v roce 2014 byl „One-Button Presidential Speech“ otevřeným vtipem, v roce 2026 před tímto principem klečí generální ředitelé nadnárodních korporací, vládní zmocněnci a zástupy fascinovaných uživatelů, kteří v prázdné pravděpodobnostní mapě hledají orákulum.
-
-Z dadaistického gagu se stala nová teologie. A to je skutečná tragikomedie naší doby: když zapomenete, jak funguje triviální algoritmus přechodu stavů, začnete kukačkové hodiny považovat za živého boha.
-
-\subsubsection*{V. ZÁCHRANA KRITICKÉHO ROZUMU}
-Proto se v naší dílně ke skriptu \texttt{MarkovSpeech.pde} stále vracíme. Ne jako k muzeálnímu kousku, ale jako k očistné lázni kritického inženýrství:
-
-\textbf{1. Průhlednost proti mýtu:} Kód, který má 180 řádků a běží offline na starém notebooku bez kapky cloudu, nelze obestřít korporátní mystikou. Vidíte každou váhu, každý přechod, každé cinknutí kuličky mezi uzly sítě.
-
-\textbf{2. Hranice mezi formou a obsahem:} Připomíná nám základní lidskou pravdu — to, že něco zní vznešeně, gramaticky správně a plynule, ještě neznamená, že je v tom přítomna pravda. Jazyk zbavený lidského těla, potu, chyb a politické odvahy je pouhým šumem v Markovově korytě.
-
-Až budete příště poslouchat slavnostní projev politika — ať už z televizní obrazovky, nebo vygenerovaný nejnovějším komerčním cloudovým modelem za miliardy dolarů — vzpomeňte si na žluté okno Processingu z roku 2014.
-
-Stačí stisknout jedno tlačítko. Kulička se rozběhne po hřebících. Spoluobčané stojí na křižovatce. A za tím vším je jen tiché, prázdné a nekonečně směšné cvakání mechanických relé.
-
-\vspace{8pt}
-\begin{flushright}
-\textbf{--τέχνη \& kof}
-\end{flushright}
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-\textbf{\normalsize\headfont [XIV] 900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM}\\[2pt]
-{\scriptsize\foliofont \textit{Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o naše data se právě chystá.}}\\[2pt]
-{\tiny\color{tretinas}\hrule}\vspace{3pt}
-\subsubsection*{I. RANNÍ OPTICKÝ KLAM: ZELENÉ TLAČÍTKO}
-Stojíte v ranní sychravé mlze na tramvajové zastávce na Seifertově ulici. V jedné ruce držíte horký plecháček s kávou, druhou rukou v kapse vytáhnete telefon, abyste se podívali, kdy jede tramvaj, nebo si přečetli zprávu.
-
-Než se vám však načte jediná věta, displej ztmavne a přes celou obrazovku se rozlije obrovské vyskakovací okno:
-\begin{quote}
-\small\itshape
-„Vážíme si vašeho soukromí. My a naši partneři používáme cookies a další technologie k personalizaci obsahu a analýze provozu.“
-\end{quote}
-V dolní části okna svítí velké, oblé, uklidňující a přátelsky \textbf{zelené tlačítko}: \textbf{„Rozumím a přijímám vše“}. Hned vedle něj — nebo ještě lépe schovaný kdesi v rohu jako nevýrazný šedý text — se krčí odkaz: \textit{„Nastavení partnerů a oprávněný zájem“}.
-
-Spěcháte. Tramvaj už drnčí na kolejích. Prst automaticky klepne na zelené tlačítko. Zabere to přesně dvě desetiny sekundy. Načte se článek. Máte pocit, že jste povolili webu uložit malé textové razítko.
-
-Ve skutečnosti jste však během těch dvou desetin sekundy \textbf{právně podepsali mnohostrannou syndikovanou smlouvu o sdílení dat s 900 nezávislými korporacemi, datovými brokery a sledovacími agenturami po celém světě}.
-
-\subsubsection*{II. ANATOMIE NEVIDITELNÉHO TRHU: TC STRING}
-Jak je technicky možné uzavřít stovky smluv jedním kliknutím? Za tímto mechanismem nestojí jednotliví programátoři webu, ale největší mezinárodní kartel digitální reklamy: \textbf{IAB Europe} (Interactive Advertising Bureau).
-
-Když v roce 2018 vstoupilo v platnost nařízení GDPR, reklamní průmysl propadl panice. Základní axiom GDPR totiž zní: \textit{„Osobní údaje lze zpracovávat pouze na základě svobodného, konkrétního, informovaného a jednoznačného souhlasu.“} Kdyby se lidé museli u každého reklamního brokeru zvlášť rozhodnout, 99\,\% lidí by řeklo ne — a stomiliardový byznys sledovacího kapitalismu by zkolaboval.
-
-Proto IAB Europe vymyslelo systém jménem \textbf{TCF (Transparency and Consent Framework)}:
-\begin{itemize}
-\item \textbf{CMP (Consent Management Platform):} Lišta na webu je software pronajatý od platforem jako Didomi, OneTrust či Cookiebot.
-\item \textbf{TC String (kryptografická digitální známka):} CMP vygeneruje binární, base64 kódovaný řetězec znaků (např. \texttt{CPz8...AAAEAA.YAAAAAAAA}). Tento řetězec obsahuje soupis toho, kterému z 900 partnerů dáváte bianco šek na čtení zařízení.
-\item \textbf{Real-Time Bidding (RTB):} TC String je v milisekundách odeslán do celosvětové aukční sítě RTB. Než prohlížeč vykreslí první titulek, proběhne blesková aukce: IP adresa, typ telefonu, rozlišení, GPS a historie jsou odvysílány stovkám firem přihazujícím haléře.
-\end{itemize}
-Mezi těmito 900 partnery jsou Criteo, LiveRamp, PubMatic, The Trade Desk, Outbrain, Google, Amazon a desítky neprůhledných datových brokerů.
-
-\subsubsection*{III. KOGNITIVNÍ PAST: ÚNAVA A DARK PATTERNS}
-Jak je možné, že lidé takové šílenství potvrzují? Odpovědí je vyvolaná psychologická patologie zvaná \textbf{Consent Fatigue (únava ze souhlasu)} a nasazení \textbf{Dark Patterns (klamavých rozhraní)}:
-\begin{itemize}
-\item \textbf{Barevná asymetrie:} Tlačítko pro schválení je velké, zářivě zelené pod palec. Tlačítko pro odmítnutí chybí nebo je maskováno jako šedý text.
-\item \textbf{Asymetrie námahy (Friction):} K souhlasu stačí \textbf{1 kliknutí} (0.2\,s). K odmítnutí musíte otevřít Nastavení a 900$\times$ ručně kliknout na přepínač, nebo pátrat po skrytém odkazu.
-\item \textbf{Podvod jménem „Oprávněný zájem“:} Reklamní systémy tvrdí, že sledovat vás za účelem profilování je jejich „oprávněným zájmem“, který platí automaticky, pokud proti němu nevznesete aktivní námitku u každého zvlášť.
-\end{itemize}
-Člověk v dešti nemá čas studovat 80 stránek textu. Klikne na zelenou. Reklamní lobby pak před soudy mává statistikami: \textit{„85\,\% uživatelů nám dává nadšený souhlas!“}
-
-\subsubsection*{IV. ZÁSAH SOUDNÍHO DVORA EU (BŘEZEN 2024)}
-Tento podvod však narazil na odpor nezávislých aktivistů (NOYB Maxe Schremse) a evropských regulátorů.
-
-Dne \textbf{7. března 2024 vynesl Soudní dvůr EU (CJEU, věc C-604/22)} přelomový rozsudek:
-\begin{enumerate}
-\item \textbf{TC String je osobní údaj:} Kódovaný řetězec zachycující preference je ve spojení s IP adresou plnohodnotným osobním údajem chráněným GDPR.
-\item \textbf{IAB Europe je společný správce (Joint Controller):} IAB léta tvrdila, že je jen tvůrcem standardu. Soud to smetl: IAB nese plnou právní odpovědnost za nezákonné zpracování dat společně se všemi 900 vendory.
-\item \textbf{Fikce souhlasu padá:} Souhlas vynucený nepřehlednou spletí stovek firem a temnými vzorci \textbf{není a nikdy nebyl platným souhlasem podle práva}.
-\end{enumerate}
-Zákon o digitálních službách (\textbf{DSA, čl. 25}) od roku 2024 navíc přímo zakazuje klamavá rozhraní. Tlačítko pro odmítnutí musí mít stejnou velikost a barvu jako tlačítko pro přijetí.
-
-\subsubsection*{V. PROČ TO STÁLE STRAŠÍ A CO SE CHYSTÁ?}
-Důvodem je tzv. \textbf{Compliance Lag} a setrvačnost kapitálu:
-\begin{itemize}
-\item \textbf{Pomalost vymáhání:} Národní úřady (včetně ÚOOÚ) jsou personálně poddimenzované a velká média hrají o čas.
-\item \textbf{Vyděračská finta „Pay or Okay“:} Vydavatelé přešli k nátlaku: \textit{„Buď zaplatíte 79 Kč měsíčně, nebo musíte souhlasit s předáním dat našim partnerům.“} EDPB však v dubnu 2024 vydal stanovisko, že u velkých platforem a médií je i tento model v rozporu s GDPR.
-\end{itemize}
-\textbf{Co se neúprosně chystá v letech 2026--2027?}
-\begin{enumerate}
-\item \textbf{Povinnost respektovat signály prohlížeče (GPC):} Připravuje se evropské ukotvení standardu \textit{Global Privacy Control}. Pokud máte v prohlížeči nastaveno „Nesledovat“, web nesmí žádné okno vůbec zobrazit a musí vás automaticky považovat za odmítnuté.
-\item \textbf{Pád sledovacího RTB:} Reklamní trh bude donucen vrátit se ke \textbf{kontextové reklamě} (čtete o autech, vidíte reklamu na pneumatiky bez sledování identity).
-\end{enumerate}
-
-\subsubsection*{VI. LIDSKÁ SEBEOBRANA NA VLASTNÍM ŽELEZE}
-Zatímco se právníci v Bruselu přetahují o odstavce, my v naší dílně nečekáme:
-\begin{itemize}
-\item \textbf{Lokální DNS sinkhole (Pi-hole / AdGuard na uzlu \texttt{boxC}):} Žádný požadavek na sledovací domény z TCF seznamu se z našich počítačů nedostane ven. Domény končí v černé díře \texttt{0.0.0.0}.
-\item \textbf{uBlock Origin:} Žádný kód CMP platformy se v prohlížeči nespustí.
-\item \textbf{Návrat k malému webu (Small-Web):} Čisté statické HTML bez cizích skriptů.
-\end{itemize}
-Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si: v té malé zelené ploše je zabalen digitální biřic, který vás chce prodat devíti stovkám překupníků. Neklikejte. Odmítněte, zablokujte — anebo ten komerční web prostě zavřete.
-
-\vspace{8pt}
-\begin{flushright}
-\textbf{--τέχνη \& kof}
-\end{flushright}
-\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
-}}
-\vspace{4pt}
+{\small ZÁVĚREČNÝ PEREX ČÍSLA Log\_26\_W45 [SOUPIS MILNÍKŮ Z GITU DNES --- 27. 11. 2026]:\par\vspace{3pt} Věcná a faktická kronika práce dílny, správy flotily a lidského úsilí zaznamenaná v repozitáři \textasciitilde{}/src/dnes:\par\vspace{3pt} \textbullet{}  LOGO SEZENÍ S LILI ZA KUŘECÍ ŘÍZEK (FUNCTIONAL CZECH FCZ): V podkroví proběhlo intenzivní logo sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový reprezentativní brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá \#79ACE4, státní červená \#D7141A a krémový podklad \#FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických faktur.\par\vspace{3pt} \textbullet{}  VELKÁ SÍŤOVÁ MIGRACE FLOTILY NA TP-LINK ARCHER VR400 (192.168.1.0/24): Úspěšný přesun celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Stabilizováno nové adresní schéma napříč fyzickými i virtuálními rozhraními: t520 (centrála 192.168.1.100 eth, 192.168.1.102 wlan), boxC (úložiště a server 192.168.1.101 eth), bazina (grafická a výpočetní stanice 192.168.1.104 eth), telefon Termux (192.168.1.103) a terénní Chromebook penguin/crostini (192.168.1.105). Aktualizovány SSH konfigurace (\textasciitilde{}/.ssh/config), lokální DNS záznamy v /etc/hosts a rodinné weby pod doménou pešek.com.\par\vspace{3pt} \textbullet{}  STRATUM 1 ATOMOVÝ ČAS A IEEE 1588 PTP GRANDMASTER: Celá flotila (t520, bazina, boxC) byla přímo napojena na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s latencí pouhých 7.3 ms. Na síťové kartě Intel 82579LM na t520 byl spuštěn hardware PTP Grandmaster (/dev/ptp0 + linuxptp ptp4l/phc2sys) --- hardwarový oscilátor síťovky sleduje atomový čas jádra s odchylkou pouhých 6 nanosekund.\par\vspace{3pt} \textbullet{}  SUB-MIKROSEKUNDOVÝ BENCHMARK NETJITTER \& JITTER-PING: Vyvinut a do ostrého provozu nasazen nízkoúrovňový nástroj 'netjitter' v čistém C a bash skript 'jitter-ping' pro sub-mikrosekundový benchmark síťového jitteru a jednosměrného zpoždění (One-Way Delay) přes PTP rámce. Kód byl publikován jako svobodný repozitář K0F/netjitter na GitHubu a zrcadlen na boxC i home.\par\vspace{3pt} \textbullet{}  PĚTIBODOVÁ MATICE KVM SYNERGY \& DYNAMICKÉ PŘIPOJENÍ: Ukotvena nová fyzická geometrie monitorů na stole: t520 (centrální server / střed), bazina (levý horní monitor), penguin (levý dolní Chromebook), boxC (pravý monitor úložiště) a mobilní telefon Termux pod stolem vlevo. Vyvinut inteligentní spojovač 'synergy-client-connect', který dynamicky testuje aktivní server na rozhraních (Ethernet 192.168.1.100, WiFi 192.168.1.102 i WireGuard 10.39.9.100) a ošetřuje absenci crypto přepínače na Debianu.\par\vspace{3pt} \textbullet{}  CENTRÁLNÍ VPN BRÁNA NA BOXC (WIREGUARD \& OPENVPN): Headless uzel boxC zkonfigurován jako centrální VPN host flotily. Na veřejné bráně 91.139.118.43 byl otevřen WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) s kryptografií ChaCha20-Poly1305 a OpenVPN (port 1194 UDP 10.39.10.0/24 i nouzový TCP fallback 10.39.11.0/24). Vygenerovány certifikáty a profily pro všechny členy flotily.\par\vspace{3pt} \textbullet{}  OTOP TELEMETRICKÝ MONITOR S OSCILOSKOPEM 50 HZ V PURE C: Monitorovací nástroj btop byl forknut na 'otop' v src/observator/otop. Přímo do vykreslovací smyčky terminálu byl integrován živý osciloskop fázového driftu 50Hz elektrické sítě (49.970--50.030 Hz) a telemetrická matice všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' plně nahradil předchozí Python skript.\par\vspace{3pt} \textbullet{}  RTL-SDR ODEČET MĚŘIČŮ TOPENÍ NA 868.95 MHz: RTL-SDR USB dongle na t520 byl osvobozen z blokování systémovým démonem rngd. Vytvořen autonomní skener 'sdr-heat-scanner' nepřetržitě zachycující pakety Wireless M-Bus (Mode C\&T, protokol 104) z poměrových měřičů tepla a ukládající telemetrii do lokálního JSONL archivu \textasciitilde{}/src/observator/data/heat\_meters.jsonl.\par\vspace{3pt} \textbullet{}  ODPOJENÍ DÁNSKÉHO VETERÁNA (ZYXEL) \& INTEGRACE STB GXBOX: Starý router Zyxel (Danish member) byl po letech neúnavného routování, tichého blikání diod a poctivé služby definitivně odpojen s plnými poctami flotily. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch (192.168.1.107) a vytvořeny nástroje 'cast-gxbox' a 'stream-gxbox' pro okamžité UPnP/DLNA streamování.\par\vspace{3pt} \textbullet{}  NBD 8GB SÍŤOVÝ RAM SWAP Z BAZINY A ZRAM0: Pro eliminaci prodlev mechanického disku při nedostatku operační paměti na t520 byl na bazině vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap\_t520.img) a exportován přes nbd-server (port 10809). Na t520 je swap připojen jako /dev/nbd0 s prioritou 100 vedle komprimovaného zram0 (8GB zstd).\par\vspace{3pt} \textbullet{}  ZÁLOHA 64GB USB DISKU MIREK NA 1TB SEAGATE BAZINY: Z externího disku Mirek (NTFS, 45 GB multimédií a archivu) byla zahájena a zajištěna kompletní bezeztrátová záloha po lokální gigabitové síti na 1TB plotnové úložiště baziny (/mnt/seagate/MIREK\_64GB\_backup\_20261105/).\par\vspace{3pt} \textbullet{}  ACPI HARDWAROVÝ HOOK PRO T520 (ZTLUMENÍ ZVUKU PŘI ZAVŘENÍ VÍKA): Vyřešena stabilita t520: zakázán pádový S3 spánkový režim při zavření víka displeje a nasazen přímý acpid hardware hook, který při sklopení displeje okamžitě ztlumí všechny ALSA audio kanály a při otevření je plynule odemkne.\par\vspace{3pt} \textbullet{}  TERMINÁTOR 4-GRID WASD \& DEVILSPIE MATICE: Zaveden pořádek do oken terminálu: přesná matice 2x2 ('term4') s přirozenou navigací <Alt>w/s/a/d a nasazen démon Devilspie pro automatické usazování oken napříč celou flotilou.\par\vspace{3pt} \textbullet{}  ZÁCHRANA VINTAGE KALENDÁŘE OKSOFTWARE 2006: Z archivních ploten Dellu vydolován proprietární kalendář Borland Delphi (.imp), zreverzován formát, napsán převodník 'imp2ics' a vygenerovány standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'.\par\vspace{3pt} \textbullet{}  VYČIŠTĚNÍ ÚLOŽIŠTĚ BOXC PO ZÁLOZE TELEFONU: Odstraněno 143 hudebních duplicit po velkém zálohování a získány 2 GB místa na disku kof17.\par\vspace{3pt} ---------------------------------------------------------------------- DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL --- TÝDEN W45): ---------------------------------------------------------------------- \textbullet{}  2026-11-02 [1 záznamů z terénu]:   - [15:22] Inicializováno repo \textasciitilde{}/src, zaznamenány stavy/kontexty (.agents, actors.md, stavy.md) a pushnuto do boxC:repos/src.git \textbullet{}  2026-11-03 [17 záznamů z terénu]:   - [09:30] Techné budíček: zazněl analogový zvon Western Electric 500 z \textasciitilde{}/phone-Alarms, fleet probuzena do úterního rytmu (komunální svoz odpadu v ulicích, 50Hz grid drží kmitočet)   - [09:50] Stav po řádění veliké okurky z Číny (Xiaomi 22101316G): Syncthing mesh natlačil do boxC:/mnt/kof17 DCIM a data až po okraj --- disk visí na pouhých 15.8 MB (100\% plno, 870 GB ze 916 GB), zatímco bazina dýchá na /mnt/ssd s 609 GB a t520 drží 179 GB   - [09:55] Inventura a zřetězení všech inicializovaných .agents souborů flotily pod sebou v \textasciitilde{}/src/AGENTS.md (Techné doktrína, samizdatový kompas, manifest a rubriky) a inicializace zrcadleného repozitáře agents.git na boxC i home   - [09:53] AGENTS manifest sestaven v \textasciitilde{}/src/AGENTS.md a zrcadlen repos/agents.git na boxC i home   - [10:57] Vyčištěno 143 duplicit a incomplete souborů v hudbě (+2.0 GB na boxC:/mnt/kof17)   - [12:25] Vyřešena rekonstrukce kalendáře ze záloh z Dellu (OKsoftware Svátky a výročí 2006). Zrekonstruován formát Borland Delphi streamu (.imp), napsán převodník \textasciitilde{}/bin/imp2ics a exportovány .ics soubory pro Google Calendar i Wine launcher \textasciitilde{}/bin/vyroci   - [12:46] Nakonfigurována navigace AWSD (<Alt>w/a/s/d) pro 4 terminály v Terminatoru (\textasciitilde{}/bin/term4), nainstalován a aktivován devilspie na celé flotile (t520, bazina, boxC) a uložen detailní snapshot všech otevřených session a logů do dnes.   - [13:48] Restrukturalizován \textasciitilde{}/src/.agents z chybného souboru na čistý adresář, vytvořena operační vrstva actors.sh a commands.log, rozšířen actors.md o propojení na flotilu a uložen roční cíl 2027 CIL\_2027\_JIHLAVA\_DH.md.   - [13:56] Průzkum eldar.cz: přidán do konspiscény v now a zaznamenán kontext (archiv Jitro kouzelníků, megality, Blažek, YaCy)   - [17:08] Konzdat Log\_26\_W45: nasazeny permalinky, závěrečný perex, hlasy autorů ze spekulativních prostředí městské vesnice na http://pešek.com/konzdat   - [19:37] Nasazen autonomní OSC recorder na bazina (/mnt/ssd/recordings/osc) pro Android Sensors2OSC (porty 9000, 8000, 57120, automatické datované CSV relace)   - [20:06] Konfigurace a reboot baziny: 8GB RAM disk exportován přes NBD jako prioritní síťový swap pro t520 (řešení swappiness), záložní cíl /mnt/ssd/kof17\_backup připraven   - [20:17] Sepsán a publikován kompletní manuál posledních nástrojů flotily do dnes/README\_COMMANDS.md (nbd-swap, backup-kof17, osc-recorder, synergy-fleet, term4)   - [20:30] Stabilní setup flotily uložen do src/.agents a synchronizován na celou flotilu (t520, bazina, boxC, home na commitu 108348f)   - [23:28] Configured zram0 (zstd, 7.6GB, prio 100) and tuned vm.swappiness=100, vm.dirty\_ratio=10 on t520 to eliminate mechanical HDD swap stalls   - [22:00] Letraset \& Bauer Folio (1957) font family (42 TTF/OTF cuts: Folio BT/T EE, Compacta BT/P EE, Univers LT Std, Plantin Std, Futura BT, Alte Haas Grotesk) installed \& cached on bazina and boxC, and mirrored to /mnt/data/fonts/letraset for the entire fleet   - [23:59] Konzdat Log\_26\_W45 vysázen s novými fonty Letraset Folio/Compacta (včetně Unicode české diakritiky) a kompletní sítí 36 přispěvatelů a 36 stromů z actors.md; nasazeno na pešek.com/konzdat \textbullet{}  2026-11-04 [13 záznamů z terénu]:   - [06:53] Sestavena 24h svodka flotily, ulozena do \textasciitilde{}/src/SVODKA\_24H\_2026-11-04.md a pushnuta do boxC:repos/src.git   - [07:58] Publikovany recepty: KamilaRecepty.pdf (67 MB) nahrano na boxC do /var/www/html/kamila/, dostupne na https://kamila.pešek.com/KamilaRecepty.pdf   - [08:16] Opraveno poradi stran v KamilaRecepty.pdf (otoceno z 92..1 na 1..92 bezeztratove pres qpdf), nahrano na boxC: https://kamila.pešek.com/KamilaRecepty.pdf   - [11:22] Archer LAN migrace: t520 (192.168.1.100), boxC (192.168.1.101), NFS /mnt/data, Synergy KVM a webove sluzby (pešek.com) plne prepojeny a funkcni   - [12:05] Dokoncena migrace site na TP-Link 192.168.1.0/24: zprovozneny NFS mounty (/mnt/data, /mnt/ssd, /mnt/seagate), Synergy KVM a NBD 8GB ramdisk swap z baziny   - [12:27] Zprovoznen IEEE 1588 PTP Grandmaster na t520 (/dev/ptp0 Intel 82579LM + linuxptp ptp4l/phc2sys) - odchylka HW hodin site 6 nanosekund   - [12:58] Refaktoring a nasazení Konzdatu Log\_26\_W45: redukce na faktický perex z dnes, týdenní konfigurace flotily (W44/W45), Kamiliny recepty a Klášter Karla Brzobohatého   - [14:48] Export zrekonstruovaného kalendáře (Svátky a výročí 2006) do RFC 5545 iCalendar (.ics) a Google CSV (.csv), nasazeno na https://pešek.com/konzdat/kalendar/   - [16:36] Vyvinut a nasazen nástroj netjitter (čisté C) a jitter-ping (bash) pro sub-mikrosekundový benchmark jitteru a One-Way Delay přes PTP flotilu   - [19:30] Inicializován a zrcadlen samostatný repozitář netjitter.git na boxC i home obsahující C benchmark netjitter, bash skript jitter-ping, Makefile a dokumentaci   - [19:37] Vytvořen veřejný GitHub repozitář K0F/netjitter a synchronizován se všemi remotes (GitHub, boxC, home)   - [19:48] Android připojen přes USB/Wireless ADB (port 5555), nastaven jako NTP slave na t520 (192.168.1.100), vytvořen nástroj \textasciitilde{}/bin/phone-timesync   - [21:40] Instalace Processing 4.5.6 na bazina přes snap (snapd, classic confinement, desktop launcher) \textbullet{}  2026-11-05 [48 záznamů z terénu]:   - [03:39] Refaktoring gram na metodologicky konzistentní toolkit (streamy, stdin/file dispatch, help, --limit fix, dynamické buffery)   - [08:41] Implementace 36hodinového cyklu v src/metricTime (36-Decan Harmonic Day, Siffre circabidian engine, multi-scale dashboard, test suite)   - [08:43] Sestavena a publikována 24h svodka flotily (\textasciitilde{}/src/SVODKA\_24H\_2026-11-04.md), pushnuto do boxC:repos/src.git   - [10:07] fork btop to otop with live 50Hz grid drift oscilloscope and fleet telemetry matrix in src/observator/otop   - [11:02] LogoLili: Traced both FCZ raster logos to clean SVG and created parametric Processing deconstruction sketch   - [11:48] LogoLili: Reconstructed pure mathematical vector SVGs (Czech flag blue/red, \#FAF6EE bg), compiled 6-page color \& B\&W brand manuals (PDF), and synchronized to boxC:/var/www/html/LogoLili/   - [12:07] LogoLili: Exported 104x82px header logo variants and dispatched email package with manuals to krystof.pesek@gmail.com   - [12:41] Identified and synchronized sonoro1234/DWGReverb in src/sc/utils/DWGReverb; built DWGReverb.so with C++17 against SC 3.14   - [12:58] LogoLili: Regenerated all vector SVGs, 104x82px web PNGs, and 6-page XeLaTeX manuals with lowercase 'functional czech' typography from remake.svg (\#11457E / \#D7141A / \#FAF6EE). Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed package to krystof.pesek@gmail.com.   - [13:12] Synchronized Evolution account, sources, databases, keyrings, and dconf settings across fleet (bazina, boxC); created \textasciitilde{}/bin/sync-evolution   - [13:28] LogoLili: Updated brand blue to \#79ACE4 across all SVG assets, 104x82px PNGs, Go server, Processing sketch, and 6-page XeLaTeX manuals. Pushed to boxC:repos/LogoLili.git, deployed to /var/www/html/LogoLili/, and emailed to krystof.pesek@gmail.com.   - [13:44] LogoLili: Embodied psychological safety and airy design philosophy for overworked learners (\#79ACE4 \& \#BD6656 on \#FAF6EE). Created dedicated printable A4 study worksheet (fcz\_poznamkovy\_list\_a4.pdf) with dot-grid and freedom margin. Pushed to boxC and emailed to krystof.pesek@gmail.com.   - [13:52] LogoLili: Generated high-resolution brand palette PNG (2400x1350px, fcz\_palette.png) showing complete color harmony, exact codes (HEX/RGB/CMYK/Pantone), and pedagogical philosophy. Pushed to boxC and emailed to krystof.pesek@gmail.com.   - [14:49] Installed and verified Odin programming language across entire fleet (t520, bazina, boxC); completed full KDE Plasma environment installation on bazina; fixed Evolution Google OAuth2 account credentials across fleet   - [16:42] Fleet Beacon \& Otop: added penguin (Chromebook) as 4th node; configured NTP bootstrap and remote telemetry targets   - [16:54] Bootstrap \& Techne: added zsh and /bin/zsh symlink into penguin.sh; made techne seamlessly fall back to af on remote nodes   - [17:04] Otop Deployment: compiled x86\_64 otop on bazina with 4-node fleet matrix; deployed binary to web root and updated \textasciitilde{}/bin/otop launcher   - [17:08] Android (phone-termux) logged into fleet: Syncthing online via 89.24.56.152, SSH/af unified session active on boxC   - [17:16] Observator Otop \& Fleet Beacon: added 5-node support (t520, bazina, boxC, penguin, phone); established HTTP telemetry bridge for Staroměstská field nodes   - [17:20] OpenVPN server deployed on boxC as fallback to WireGuard (dual UDP/TCP 1194 channels, persistent iptables NAT/forwarding, client profiles in \textasciitilde{}/openvpn and \textasciitilde{}/Sync/openvpn)   - [18:01] Penguin (Chromebook field node) offline: vypnutí kvůli vybité baterii (poslední telemetrický beacon v 18:00:12 CET)   - [18:03] feat(bin): multi-architecture separation arch/\{x86\_64,aarch64,armv6l,i386\} with bin-env PATH loader and arch-dispatcher   - [19:26] Investigated t520 downtime: isolated hard freeze during S3 resume at 15:00:13 CET triggered by lid close/open suspend; verified t520 recovered at 18:59:15 with active Synergy server   - [19:38] Configured t520 power and audio behavior: disabled S3 suspend on lid close in xfce4-power-manager and logind; deployed acpid hardware hook to mute all ALSA outputs on lid close and unmute on open   - [20:06] Redirected af unified session to bazina (Debian/Ryzen/RX 5700 XT) with automatic -c (continue previous session); synced antigravity state, conversations, and \textasciitilde{}/bin across fleet   - [20:13] Fleet alignment: made bazina default session for af; assigned unique identifier and architecture sign across all nodes (boxC, bazina, t520, android, penguin) in bin-env and fleet-id; fully synchronized \textasciitilde{}/bin git parity across all active nodes   - [20:27] Zpracována a do deníku integrována svodka dokumentů (blank.pdf): SOC L1 T-Mobile požadavky, gamedev/creative tech příležitosti (C/SC/Processing pro FAMU/AVU), retro triáda a FCZ paleta (\#79ACE4), 4-monitorová geometrie Synergy KVM   - [20:33] Skipped penguin Chromebook partition resizing for now; fleet cluster operating smoothly with bazina, t520, boxC, and android fully synchronized   - [20:35] Fleet naming update: adopted crostini as canonical node identifier for Chromebook ([crostini:x86\_64]); deployed provision-crostini and synced c55b114 across fleet   - [20:51] Synergy KVM: zprovozněna dynamická multi-interface detekce (WiFi/Ethernet/VPN) pro celou flotilu; bazina a boxC aktivně připojeni k t520; opraveny screen linky s penguinem   - [20:52] Aktualizován otop pro registraci všech 5 uzlů flotily (t520, bazina, boxC, penguin, phone) s dynamickou lokální telemetrií, rozšířeným beaconem a nasazením binárky   - [21:05] boxC VPN Host: zprovozněn centrální WireGuard (10.39.9.0/24) i OpenVPN (10.39.10.0 UDP / 10.39.11.0 TCP); vygenerovány klíče, certifikáty a profily pro všechny členy flotily (t520, bazina, penguin, android)   - [21:10] Installed uniform Go 1.27.1 across fleet Linux nodes (boxC, bazina, t520)   - [21:10] Adopted native C beacon dispatcher with Bash fallback in \textasciitilde{}/bin/fleet-beacon, eliminating Python dependency across all nodes   - [21:10] Updated otop sources to adopt crostini node naming and architecture signature badges; rebuilt and deployed arch/x86\_64/otop   - [21:17] SDR odečet topení: uvolněn RTL-SDR dongle z rngd zámku; nasazen nástroj \textasciitilde{}/bin/sdr-heat-scanner pro 868.95 MHz Wireless M-Bus odečet indikátorů topení do \textasciitilde{}/src/observator/data/heat\_meters.jsonl   - [21:28] Synergy KVM ověření: restart a znovupřipojení ověřeno, t520, bazina i boxC aktivní a spojení ESTAB; penguin integrován do synergy-fleet   - [21:38] TESLA set-top box: t520 propojeno se Zyxel WiFi (10.0.0.1/24), ověřena dostupnost TESLA TE-300 (10.0.0.11); streamování připraveno přes \textasciitilde{}/bin/cast-tesla (UPnP/DLNA)   - [23:07] gxbox připojena do flotily: Zyxel definitivně odpojen, gxbox nalezena na 192.168.1.107; vytvořeny CLI nástroje \textasciitilde{}/bin/cast-gxbox a \textasciitilde{}/bin/stream-gxbox s automatickou detekcí DMR   - [23:07] Čest veteránovi: ZyXEL (Danish member) po letech neúnavného routování, tichého blikání diod a spolehlivé služby definitivně odpojen s plnými poctami flotily.   - [23:27] Konzdat W45 synchronizován: přidáno sezení LogoLili za kuřecí řízek, Xerox přílohy OBR 9-12, Web 1.0 reakce čtenářů s captchou a automatický post-commit hook   - [23:29] Test automatického propojení dnes a Konzdatu přes git hook   - [23:32] Ověření řetězu dnes -> git commit -> post-commit hook -> samizdat build -> boxC deploy   - [23:35] Test automatického řetězce dnes -> Konzdat po čisté synchronizaci repositáře   - [23:46] Fyzické plátno flotily: zachycení obrazovek přes scrot, sesazení dle geometrie stolu v fleet-canvas, uložení do \textasciitilde{}/.agents napříč flotilou a publikace na web   - [20:14] Synchronized \textasciitilde{}/bin (668295e) and otop (5ad1f75, 5-node matrix + battery telemetry) across bazina, t520, and boxC; enabled fleet-beacon.service on all nodes   - [22:03] Compiled, deployed, and verified otop + native C fleet-beacon across all 5 fleet targets (t520, bazina, boxC, crostini/penguin, android) with make deploy \& make test   - [22:09] Fix GPU rendering and restore window decorations on bazina: installed kwin-x11, restored VT2 Xorg session, configured Breeze decorations \textbullet{}  2026-11-06 [19 záznamů z terénu]:   - [00:03] android-cast \& cast-tesla android live/latest/watch screencast modes deployed across bazina, t520, boxC, and android (192.168.1.103) with Termux android-tools   - [01:20] Recreate Functional Czech brand manuals (color \& B\&W) from new line-art vector model (author: Kof)   - [01:25] Terénní mise Staroměstské náměstí \& sjednocení archivů: kof17 odlehčen v 1. fázi na 16 GB volného místa, běží odsun 2K balíku AsTheCrowFlies (8.2 GB) a záloha USB /mnt/mirek; opraveny staré 10.0.0.14 git remote a /etc/hosts na bazině; vytvořen /mnt/ssd/archive -> /mnt/ssd/kof17\_backup   - [01:28] Odečet radiátorů 868.95MHz: nasazen sdr-heat-daemon a CLI nástroj \textasciitilde{}/bin/heat; ověřen příjem z Qundis indikátorů v domě, SQLite archivace a OSC pro SuperCollider   - [02:06] Cloned, ported, and compiled last 14 projects from t520 to bazina (rtl\_sdr-heat\_wmbus\_parser/heat\_graph, metricTime/dh+dh36, gram+dada, netjitter, player/mpdplayer, chessmaster0thEdition, observator/otop+grid50\_pll, sc/DWGReverb.so, mocp, processing.h/pde2c+pdeide+sketch, palStreamer, gestureConductor, pijockey-sound, Shem)   - [02:31] Unified SuperCollider (sclang, scsynth, PipeWire-JACK, DWGReverb.so, XYScope.so, NetProxy, scvim, KOLEKTIV startup.scd) across t520, bazina, boxC, and crostini (setup-sc-node + sc-crostini.tar.gz)   - [03:32] Záloha Mirek 64GB USB dokončena a 100\% ověřena (45 GB, 21961 souborů na bazina:/mnt/seagate/MIREK\_64GB\_backup\_20261105/), disk bezpečně odpojen   - [04:56] Přesun souboru Vasulka synchro.mov (23 GB) na bazina SSD dokončen a ověřen, volné místo na boxC:/mnt/kof17 vzrostlo na 47 GB   - [05:45] Cíl uvolnění 50+ GB na kof17 splněn: kof17 má nyní 53 GB volného místa (uvolněno 51.8 GB celkem)   - [10:24] OpenVPN Fleet Mesh: zprovozněno propojení t520 a bazina na centrální OpenVPN boxC (10.39.10.x); vyřešen konflikt Archer DMZ vs OpenVPN; přidány aliasy boxc.vpn, t520.vpn, bazina.vpn   - [10:24] Tesla TE-300: dokončen technický manuál doc/TESLA\_TE300\_GXBOX.md (Alma 2820, čipset ALi M3821, teletext, raw TS demux, UART, servisní kódy) a rozšířen gxbox-cli o UPnP RenderingControl hlasitost/mute   - [10:24] Chromebook Liberation: vytvořen plán přechodu z restriktivního ChromeOS/Crostini na nativní Debian GNU/Linux (MrChromebox UEFI, Intel SOF audio, keyd)   - [12:20] IndieAuth.com endpoints and OpenPGP keyring deployed on boxC (pešek.com) with full diacritics support, PGP keys for all 11 family members, and pgp-mail RFC 3156 signer   - [16:53] Gitea local repository integration on boxC: 75 bare repos migrated to /mnt/kof17 (liberated 1.6GB on root SD card), adopted in Gitea under user kof, symlinks preserved with safe.directory for seamless fleet git push/pull, local Nginx proxy on http://boxc.vpn / http://10.39.10.1 and HTTPS on https://git.xn--peek-h6a.com   - [18:00] Restored 50Hz continental grid telemetry in otop: resolved Fraunhofer 404 with live netzfrequenz stream, offline Markov synthesis, and otop REF fallback   - [22:22] Cleaned up stale/disconnected CUPS printer queues across fleet (purged dead 10.0.0.15 queues on t520/boxC and duplicate USB queue on bazina)   - [22:55] Samizdat typesetting fix: restored IBM Plex Mono and eliminated parbox page overflows; synchronized across bazina and t520   - [23:36] Tisk Samizdatu W45: opravená sazba (12 stran, IBM Plex Mono, bez přetékání) odeslána na tiskárnu Brother DCP-J4120DW   - [23:48] Vyčištěny staré tiskové úlohy, obnovena nativní CUPS fronta DCPJ4120DW s Brother 32-bit filtrem a odeslán tisk Samizdatu W45 \textbullet{}  2026-11-07 [20 záznamů z terénu]:   - [00:26] Made clip-sanitizer fleet-wide: compiled clipnotify on bazina and boxC, hardened clip-sanitizer.sh with X11 wait loop, enabled and started persistent systemd user services on t520, bazina, and boxC with reboot persistence (WantedBy=default.target + Linger=yes)   - [02:13] Vysazeni 11 samostatnych redakcnich clanku v Konzdatu: sazba do bloku, program vlna, historicke slitky, rekonstrukce kucharky v Pascalu s recepty Kamily   - [05:05] Archeologie kuchařky: objeven původní Delphi program KUCHARKA.EXE a 510 záznamů JIDLA-bohnice.TXT z let 1998-2021, zrekonstruován modul vaření podle surovin v Free Pascalu (kucharka.pas)   - [05:27] Publikovan 12. redakcni clanek: Sonifikace po ranu - akusticka telemetrie probouzeni site a mesta v SuperCollideru (5 formatu, 600 DPI PDF, nasazeno na boxC)   - [05:44] Vektorizace a geometrická dekonstrukce nového loga functional czech z WhatsApp (05:07): lowercase f+c+z v azurové \#32AEE3 a korálové \#FD5F54, upraven Processing sketch LogoLiliDeconstruct.pde, přegenerovány PDF manuály XeLaTeXem a nasazen interaktivní web na boxC (https://10.0.0.14/logolili/)   - [08:49] Příprava Synergy/KVM klienta pro Android (Input Leaf \& Deskflow): APK nahrány do telefonu i na boxC, synergys nakonfigurován pro obrazovku android (pod t520)   - [09:33] Zavedena redakční doktrína pro všechny články: povinný autorský podpis --kof na konci   - [09:59] Nalezen Processing sketch MarkovSpeech.pde (One-Button Presidential Speech) a sepsán článek XIII o Markovových řetězcích, vnímání legrace v roce 2014 a prázdnotě pravděpodobnostních map bez obsahu   - [10:36] Sepsán a vysázen článek XIV: 900 smluv jedním klikem 148 dodavatelům (analýza IAB TCF, dark patterns, rozsudek CJEU C-604/22 a chystané regulace GPC)   - [11:04] Všech 14 redakčních článků integrováno do připravovaného čísla Konzdatu Log\_26\_W46 (W46), vysázeno ve všech 5 formátech a nasazeno na boxC   - [16:16] Vytvořen a sesynchronizován ucelený přehled flotily v \textasciitilde{}/src/dnes/resume.md (symlink \textasciitilde{}/src/resume.md) a nasazen CLI nástroj \textasciitilde{}/bin/resume   - [18:38] Nasazena Kuchařka Heleny a Kamily Heroutové v Turbo Pascal 7.0 CRT rozhraní na pešek.com/kucharka/ a registrována v Gitea jako repo \#79   - [18:57] Kuchařka Kamily Peškové nakrmena všemi 331 recepty a 568 jídly, opraveno jméno na Kamila Pešková v aplikaci, článcích i PDF   - [19:13] Vyreseny vsechny zlomky frac a LaTeX matematicke bloky na ciste UTF-8 znaky v receptari Kamily Peskove   - [19:27] Opraven a nasazen robustni cesky fulltextovy vyhledavac s flexi pro kucharku Kamily Peskove   - [20:19] Vyreseno cekani otopu na boxC: aktualizovan repozitar observator, nasazen a spusten grid50-reflector daemon, PLL status LOCKED   - [21:07] Redakční podpis všech 14 článků i čísel sjednocen (i zpětně) na doktrínu --τέχνη \& kof (MD, TXT, HTML, XeLaTeX, PDF na boxC)   - [21:45] Android CLI a Device Hub sidecar úspěšně nainstalován a spuštěn na t520 (port 8899)   - [22:32] Integrace článku 15 (Anatomie útoku ransomware na Dell) do čísla Log\_26\_W46, master indexu a kompilace 27stránkového issue.pdf s návratovým kódem 0   - [22:40] Článek 15 (Anatomie nočního útoku WannaCry a záchrana Dellu) vysázen v 5 formátech a integrován do Konzdatu W46 na boxC \textbullet{}  2026-11-08 [6 záznamů z terénu]:   - [08:44] Telefon Xiaomi 12T Pro úspěšně připojen přes bezdrátové ADB (192.168.1.103:5555) k Device Hubu   - [09:21] Gram: synchronizovány submoduly (OperatorOmikron, dada, michacka, tj, genmontage), Makefile a install\_deps pushnuty; Android Graph (cz.kof.graph) zkompilován a otestován na telefonu s úspěšným renderem PAL SD MP4   - [10:50] Výchozí pešek.com přepnut na Hotglue CMS (uživatel: pesek, heslo: pesek), zachován původní portál na /portal.html   - [16:13] Meteostanice: nasazena detekce anomálií a spike filtr pro EMOS E6016, Open-Meteo fallback a oprava status.json observatoře   - [17:29] Gemini Bot (fleet-com): přidána integrace s Antigravity (agy) -- příkazy !agy, !agy-session, !agy-new a !agy-list pro vzdálené dotazování relací z WhatsAppu   - [21:34] Sestavena nativní Android Bionic aarch64 binárka otop (NDK LLVM API 30), nasazena na boxC a do \textasciitilde{}/bin/arch/android-aarch64/otop s auto-stahováním}\par\vspace{4pt}
 {\color{tretinas}\hrule height 1pt}\vspace{6pt}
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large I. REVOLUČNÍ TECHNO-OPTIMISMUS}\\[2pt]
@@ -792,8 +105,6 @@ Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si:
 \textbf{PÁSKY ZE SKLEPA: ODKAZ DRUHÉ KULTURY}\\
 {\scriptsize \textbf{Když se muzika nahrávala na kazeťák a texty se bušily přes kopírák}}\\[2pt]
 {\small V sedmdesátých a osmdesátých letech napsal Ivan Martin Jirous slavnou větu: 'Cílem undergroundu je vytvoření druhé kultury, která bude naprosto nezávislá na oficiálních kanálech.'\par \par Lidé se scházeli ve sklepích, někdo přinesl starý kotoučák Tesla B100, z pásku padal rezavý prach a z reproduktorů zněl syrový hlas Pavla Zajíčka nebo saxofon Vráti Brabence. Nikdo za to neplatil žádné poplatky, nikdo neměl smlouvu s nahrávací společností. Byla to čistá radost z toho, že jsme spolu a že pravda se dá říct i v době největšího marasmu.\par \par Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hudbu. My říkáme: vemte kytaru, zapněte starý zesilovač, nahrajte písničku kamarádovi na kazetu nebo na flashku. Druhá kultura nepotřebovala povolení Pragokoncertu a my nepotřebujeme souhlas kalifornských serverů. Pravda je v přítomnosti, v hluku a v lidském hlase.}\par\vspace{4pt}
-\hrule\vspace{3pt}
-\textbf{\large VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU}\\[2pt]
 \noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{devitinab}\textbf{\large IN MEMORIAM: VZPOMÍNKA A RADOSTNÁ ZPRÁVA // ŽIVÍ A ODEŠLÍ}\\[2pt]
 \color{devitinab}\textbf{• VRÁŤA BRABENEC ŽIJE A FOUKÁ DÁL! (Básník, zahradník a saxofonista The Plastic People of the Universe)}\\[1pt]
@@ -872,8 +183,6 @@ Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si:
 \fbox{\includegraphics[width=0.94\linewidth]{../../assets/plate_w45_04_sklep_potrubi.png}}\\[2pt]
 {\scriptsize \textbf{OBR. 4 --- Žižkovské sklepní potrubí, staré litinové rozvody a zemní uzly pod dlažbou.}}
 \end{center}\vspace{4pt}
-\hrule\vspace{3pt}
-\textbf{\large XIV. RECENT HARDWARE \& KERNEL HACKS}\\[2pt]
 \hrule\vspace{3pt}
 \textbf{\large XV.B. KABINET ZBYTEČNÝCH A MILÝCH INFORMACÍ}\\[2pt]
 {\scriptsize \textbf{Drobnosti, které k ničemu nepotřebujete, ale je hezké o nich vědět}}\\[2pt]
@@ -970,77 +279,6 @@ Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si:
 {\small \textbf{Náprava s cibulí:} Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.}\par\vspace{3pt}
 \hrule\vspace{3pt}
 \noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
-\color{white}\textbf{\large SÍŤ 36 PŘISPĚVATELŮ A 36 STROMŮ OBSERVATOŘE (ACTORS.MD)}\\[1pt]
-\color{white}\scriptsize\foliofont Paritní architektura přispěvatelů po třetinách (12 Techniků · 12 Normies · 12 Umělců) \& 36 telemetrických stromů sítě}
-}}\vspace{3pt}
-\textbf{\scriptsize\headfont I. TECHNICI (C, DSP, SÍTĚ, HARDWARE) --- 12 AKTÉRŮ}\par\vspace{1pt}
-{\scriptsize \textbf{01. Kryštof ,,Kof'' Pešek} (\textit{Praha}) --- SuperCollider, C/C++, grid-sonifikace}\par\vspace{1pt}
-{\scriptsize \textbf{02. Mirek Pešek} (\textit{Praha}) --- Hardware, 12V DC zdroje, Class D zesilovače}\par\vspace{1pt}
-{\scriptsize \textbf{03. Evelyn ,,Ev'' Vance} (\textit{Seattle}) --- C++ optimalizace raylib, bezbloatwarový kód}\par\vspace{1pt}
-{\scriptsize \textbf{04. Marcus Brody} (\textit{Austin}) --- ChromaDB, vektorové databázové indexování}\par\vspace{1pt}
-{\scriptsize \textbf{05. Devon Ray} (\textit{San Francisco}) --- Linux admin, Fail2ban, nftables firewall}\par\vspace{1pt}
-{\scriptsize \textbf{06. Kenji Sato} (\textit{Tokio}) --- Zakázkové DSP rutiny, wavetable generátory}\par\vspace{1pt}
-{\scriptsize \textbf{07. Min-Ho Park} (\textit{Soul}) --- Low-level C ring buffers v /dev/shm, nulová latence}\par\vspace{1pt}
-{\scriptsize \textbf{08. Fatima Al-Hassan} (\textit{Dubaj}) --- Síťová NTP synchronizace, distribuované uzly}\par\vspace{1pt}
-{\scriptsize \textbf{09. Kwame Mensah} (\textit{Akkra}) --- Solární regulátory, ostrovní napájecí systémy}\par\vspace{1pt}
-{\scriptsize \textbf{10. Tariq Dlamini} (\textit{Johannesburg}) --- Analogové obvody, chlazení výkonových členů}\par\vspace{1pt}
-{\scriptsize \textbf{11. Thiago Santos} (\textit{Belo Horizonte}) --- Zpětná kompatibilita gcc/clang na starém Linuxu}\par\vspace{1pt}
-{\scriptsize \textbf{12. Ignác} (\textit{Praha}) --- Správa uzlů, konfigurační automatizace}\par\vspace{1pt}
-\vspace{2pt}
-\textbf{\scriptsize\headfont II. NORMIES (PROVOZ, LOGISTIKA, TEXTY, SPRÁVA) --- 12 AKTÉRŮ}\par\vspace{1pt}
-{\scriptsize \textbf{13. Barbora} (\textit{Praha}) --- Archivní křížové vazby, korekce textů, malé weby}\par\vspace{1pt}
-{\scriptsize \textbf{14. Pavel} (\textit{Brno/Praha}) --- Fakturace, procesní skripty, logistika dodávek}\par\vspace{1pt}
-{\scriptsize \textbf{15. Aarav Sharma} (\textit{Bengaluru}) --- Správa pythonovského prostředí, správce uv.lock}\par\vspace{1pt}
-{\scriptsize \textbf{16. Lucia Morales} (\textit{Buenos Aires}) --- Python parsování starých textových logů}\par\vspace{1pt}
-{\scriptsize \textbf{17. Amina Bello} (\textit{Káhira}) --- Archivářka textových protokolů, struktura dat}\par\vspace{1pt}
-{\scriptsize \textbf{18. Joaquín Valdés} (\textit{Montevideo}) --- Terminal-first utility (tmux, zsh, vim)}\par\vspace{1pt}
-{\scriptsize \textbf{19. Liam O'Connor} (\textit{Chicago}) --- Skenování starých hardwarových manuálů}\par\vspace{1pt}
-{\scriptsize \textbf{20. Vincent} (\textit{Praha}) --- Audio streamy, DVB-T2 / USB tuner testy}\par\vspace{1pt}
-{\scriptsize \textbf{21. Isla MacLeod} (\textit{Melbourne}) --- Auditní revize dokumentace a síťových tabulek}\par\vspace{1pt}
-{\scriptsize \textbf{22. Greta Lindqvist} (\textit{Stockholm}) --- Čisté SVG šablony, minimalistický layout webu}\par\vspace{1pt}
-{\scriptsize \textbf{23. Anomálie-00} (\textit{Virtuální uzel}) --- Simulovaný logovací servisní profil}\par\vspace{1pt}
-{\scriptsize \textbf{24. Kamil} (\textit{Praha}) --- Lokální správa záloh a správce lokálního git zrcadla}\par\vspace{1pt}
-\vspace{2pt}
-\textbf{\scriptsize\headfont III. UMĚLCI \& UMĚLKYNĚ (AUDIO, VIZUÁL, FILM, TELEMETRIE) --- 12 AKTÉRŮ}\par\vspace{1pt}
-{\scriptsize \textbf{25. Kamila} (\textit{Praha}) --- Fotochemie, 35mm film, vývojka Rodinal, zrno}\par\vspace{1pt}
-{\scriptsize \textbf{26. Sarah ,,Satch'' Miller} (\textit{Montreal}) --- Živá elektroakustická improvizace, Ndef/NodeProxy}\par\vspace{1pt}
-{\scriptsize \textbf{27. Matteo Rossi} (\textit{Milán}) --- Optoelektronika, fotorezistory, patch kabely}\par\vspace{1pt}
-{\scriptsize \textbf{28. Hans Weber} (\textit{Berlín}) --- Sonifikace 50Hz rozvoden, německé grid datasety}\par\vspace{1pt}
-{\scriptsize \textbf{29. Claire Laurent} (\textit{Paříž}) --- Výpočty candel/luxů pro optické scope projekce}\par\vspace{1pt}
-{\scriptsize \textbf{30. Elena Rostova} (\textit{Boston}) --- NURBS křivky, parametrické plochy, geometrický art}\par\vspace{1pt}
-{\scriptsize \textbf{31. Zoe Kurosawa} (\textit{Vancouver}) --- FFmpeg převody a střih audiovizuálních záznamů}\par\vspace{1pt}
-{\scriptsize \textbf{32. Mateo Silva} (\textit{São Paulo}) --- Terénní nahrávky (field recording), geomagnetismus}\par\vspace{1pt}
-{\scriptsize \textbf{33. Camila Rojas} (\textit{Santiago}) --- Seismická telemetrie, převod zlomů do zvukových vln}\par\vspace{1pt}
-{\scriptsize \textbf{34. Mei-Ling Zhou} (\textit{Šanghaj}) --- Harmonická analýza kmitočtů, filtry vnímaného šumu}\par\vspace{1pt}
-{\scriptsize \textbf{35. Hiroshi Tanaka} (\textit{Kjóto}) --- Real-time 3D shadery pro osciloskopové kreslení}\par\vspace{1pt}
-{\scriptsize \textbf{36. Jáchym} (\textit{Praha}) --- Testování XYScope, zvukové performance v prostoru}\par\vspace{1pt}
-\vspace{2pt}
-{\scriptsize\foliofont \textbf{36 REFERENČNÍCH STROMŮ SÍTĚ: 01. Hollar (Praha 3) · 02. Soběslavská (boxC) · 03. Anežka (Staré Město) · 04. Berlin-Grid · 05. Milano-Optic · 06. Paris-Lux · 07. Stockholm-SVG · 08. London-NTP · 09. Seattle-C++ · 10. Austin-Chroma · 11. Montreal-Ndef · 12. SF-Firewall · 13. Boston-NURBS · 14. Chicago-Archive · 15. Vancouver-FFmpeg · 16. São Paulo-Noise · 17. Buenos Aires-Log · 18. Belo Horizonte-GCC · 19. Santiago-Seismic · 20. Montevideo-Zsh · 21. Tokio-DSP · 22. Shanghai-FFT · 23. Bengaluru-Lock · 24. Seoul-Buffer · 25. Dubai-Sync · 26. Kyoto-Shader · 27. Akkra-Solar · 28. Cairo-Protocol · 29. Johannesburg-Amp · 30. Melbourne-Audit · 31. Vítkov · 32. Stromovka · 33. Brdy · 34. Šumava · 35. Krkonoše · 36. Null-Zero (Root).}}\par\vspace{3pt}
-\hrule\vspace{3pt}
-\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
-\color{white}\textbf{\large HLASY Z MĚSTSKÉ VESNICE}\\[1pt]
-\color{white}\scriptsize \textit{Příspěvky autorů ze spekulativních prostředí}
-}}\vspace{3pt}
-\textbf{\foliofont [Kof // Žižkovské podkroví // Pavlač nad kmitočtem sítě]}\par\vspace{1pt}
-{\scriptsize \textit{Prostředí: Křemíkový oltář ThinkPad t520, osciloskop XYScope, 50 Hz síť v reproduktorech, sušení šípků na plechu}}\par\vspace{1pt}
-{\small Úterní ráno v městské vesnici začíná rachotem popelářů v ulici a sousedkou vyklepávající koberec přes pavlač v pravidelném rytmu 120 BPM. Na naší stanici jsme po letech definitivně zrušili chaos plovoucích oken: zavedena přesná matice čtyř terminálů 2x2 v Terminatoru ('term4') s přirozenou navigací na styl AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) jsme nasadili démona Devilspie, který hlídá geometrii oken jako domovník na návsi a každou novou instanci usazuje tam, kam patří, aniž by člověk musel sahat na myš.\par\vspace{2pt} Z ploten patnáctiletého Dellu, který šel se ctí na odpočinek, jsme vydolovali starý kalendář OKsoftware 2006 (Svátky a výročí). Proprietární binární stream Borland Delphi (.imp) jsme do hloubky rozlouskli, napsali čistý převodník 'imp2ics' a vygenerovali standardní RFC 5545 ICS soubory i Wine spouštěč 'vyroci'. Všechny svátky našich přátel a předků jsou zpět na světle. Není třeba platit měsíční předplatné za cloud; v podkroví stačí staré dobré železo, kapka lihu na hlavy a dobrá paměť.}\par\vspace{3pt}
-\textbf{\foliofont [Pavel // Vápencový horizont // Lomy Barrandienu a podzemní štole pod Prahou]}\par\vspace{1pt}
-{\scriptsize \textit{Prostředí: Ordovické břidlice, zkamenělí trilobiti pod základy činžáků, sluneční stín Mariánského sloupu}}\par\vspace{1pt}
-{\small Lidé dole na náměstí se mačkají s kelímky kávy a koukají do svítících placek, aniž by tušili, že šlapou po vápencích starých 450 milionů let. Stín Mariánského sloupu na Staroměstském rynku vrhá poledník se stejnou neúprosností jako v době baroka --- nepotřebuje satelity ani GPS čipy.\par\vspace{2pt} Propojili jsme roční cíl pro rok 2027 s kurátorem Milošem Vojtěchovským pro Galerii Igloo v Oblastní galerii Vysočiny v Jihlavě: ekospirituální sonickou instalaci '20dh --- Čas pro třetí milénium'. Původní hrubé dělení lunárního měsíce jsme povýšili na plný kruh 360 stupňů zemského azimutu (1° = 1h 58m 07s = 1.64 DH). Při časové dilataci 1:360 se pozemský den zkomprimuje do čtyř minut pomalého, hlubokého vlnění v SuperCollideru. Zemská osa v Jihlavě promluví jako starý kostelní zvon natažený přes celou krajinu.}\par\vspace{3pt}
-\textbf{\foliofont [Bára // Sklepní zahrada a temná komora u potoka // Botičský meandr]}\par\vspace{1pt}
-{\scriptsize \textit{Prostředí: Fermentační kádě, vývojka Rodinal, byliny zavěšené mezi litinovým potrubím, krystal skeneru}}\par\vspace{1pt}
-{\small Městská vesnice není žádná načančaná kavárna, ale každodenní práce s hmotou a hlínou. Když v noci zahltila velká čínská okurka (záloha telefonu Xiaomi) síťové úložiště boxC:/mnt/kof17 tak, že na disku zbylo pouhých patnáct megabajtů, museli jsme rázně zakročit. Prošli jsme adresáře, vyčistili 143 hudebních duplicit a nedotažených fragmentů a získali zpět dva gigabajty čistého prostoru. Je to stejná úleva, jako když vyplejete záhon před příchodem mrazíků.\par\vspace{2pt} V temné komoře mezitím schne čerstvý tiskový arch. Na skle skeneru Brother DCP-J4120DW prošlo do bezpečí všech 21 stran samizdatového strojopisu Karla Brzobohatého o Klášteře z roku 1989. Žádný text nesmí zůstat ležet v zapomnění; když otočíš stranu na skle a stiskneš Enter, vracíš staré věci zpátky do života.}\par\vspace{3pt}
-\textbf{\foliofont [Lucia // Rezonanční světlík // Punctum Krásovka]}\par\vspace{1pt}
-{\scriptsize \textit{Prostředí: Světlíky pavlačových domů jako pasivní akustické filtry, kontaktní piezoměniče, 50 Hz brum sítě}}\par\vspace{1pt}
-{\small Když otevřete okno do žižkovského světlíku, slyšíte, jak si činžovní domy mezi sebou šeptají. Z přízemí stoupá vůně smažené cibulky, o patro výš někdo ladí violoncello a nahoře na střeše píská vítr v uvolněném televizním svodu. Světlík funguje jako gigantický akustický rezonátor.\par\vspace{2pt} Nalepili jsme piezoměniče na okenní tabulky a nahráváme mikrozvuky večerního zklidnění. Kolem čtvrté ráno, kdy vyjíždějí první tramvaje, kmitočet 50Hz sítě v drátech lehce zakolísá a v reproduktoru se ozve hluboké zadunění. Na Krásovce pouštíme tyto záchvěvy do analogových filtrů: to, co inženýři nazývají parazitním brumem, je ve skutečnosti tepem naší čtvrti. Domy nejsou z kamene a malty; jsou z paměti lidí, kteří v nich bydlí.}\par\vspace{3pt}
-\textbf{\foliofont [Matouš // Lampová garáž za tratí // Bunkr s magnetofony pod Vítkovem]}\par\vspace{1pt}
-{\scriptsize \textit{Prostředí: Pásky Tesla B100 a BASF, kalafuna, rozžhavené anody elektronek ECC83, trafa z vyhozených televizí Merkur}}\par\vspace{1pt}
-{\small Za náspem vítkovské trati v garáži voní horká kalafuna a starý pertinax. Počítače mají dnes všichni plné řečí o cloudu, ale když se podíváte pod kapotu, je to pořád jen křemík a dráty. Zkoumali jsme staré magnetofonové záznamy a objevili poklad: server Eldar.cz. Trojice kamarádů --- Hade, Klokánek a Picard --- drží v Nymburce už od roku 1999 nezávislou mašinu pod Linuxem, postavenou přímo na chodbě paneláku.\par\vspace{2pt} Leží tam osm gigabajtů audio archivu pořadu Jitro kouzelníků z někdejšího studentského Rádia Akropolis, terénní soupisy českých megalitů a menhirů, texty sociálního ekologa Bohuslava Blažka i kořeny P2P vyhledávače YaCy. Druhá kultura nikdy nezanikla. Stačí vzít pájku, vytočit bias na předzesilovači a mluvit s lidmi z očí do očí.}\par\vspace{3pt}
-\textbf{\foliofont [Jakub // Půdní retranslátor a kryptografická mansarda // Žižkovský hřeben]}\par\vspace{1pt}
-{\scriptsize \textit{Prostředí: Krabička Raspberry Pi boxC ve větrací šachtě, drátová anténa mezi komíny, P2P šifrovací klíče}}\par\vspace{1pt}
-{\small Na střeše pod plechovým komínem fouká studený vítr od Olšan. Naše malá ústředna boxC tam tiše přede a hlídá spojení celé flotily. Dnes jsme opravili systémový strom: chybně založený soubor \textasciitilde{}/src/.agents jsme přebudovali na plnohodnotný operační adresář, napsali vyhledávací motor 'actors.sh' a propojili 36 herců a stromů z doktríny přímo na hardware t520, bazina a boxC.\par\vspace{2pt} Každý spuštěný příkaz se poctivě zapisuje do 'commands.log' a zrcadlí na boxC i na domácí uzel. Je to jako vesnická obecní kronika: nic se neztratí, nic se nemaže pod tlakem cizích algoritmů. Máme vlastní poštu, vlastní tiskový arch i vlastní čas. Městská vesnice drží pohromadě.}\par\vspace{3pt}
-\hrule\vspace{3pt}
-\noindent\colorbox{black}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
 \color{white}\textbf{\large CHŘTÁN ARCHIVU DOKOŘÁN!}\\[1pt]
 \color{white}\scriptsize \textbf{KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)}
 }}\vspace{3pt}
@@ -1133,9 +371,9 @@ Až příště uvidíte na displeji zářivě zelené tlačítko, vzpomeňte si:
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
 \textbf{\large XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU}\\[2pt]
 {\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
-{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví Žižkov --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
+{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
 {\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
-{\scriptsize \textbf{[ELEKTRONICKÁ POŠTA]}: \texttt{krystof.pesek@gmail.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
+{\scriptsize \textbf{[E-MAIL]}: \texttt{kof@pešek.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
 {\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}
 }}
 \end{multicols}

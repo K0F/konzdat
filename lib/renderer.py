@@ -946,16 +946,32 @@ def render_html(issue, output_path):
     html.append("</header>")
 
     # Navigation Bar for Permalinks (pešek.com/konzdat)
-    cur_code = issue.get("issue_code", "Log_26_W46")
+    raw_code = str(issue.get("issue_code", "Log_26_W47"))
+    m_code = re.search(r"Log_\d{2}_W\d{2}", raw_code)
+    cur_code = m_code.group(0) if m_code else "Log_26_W47"
+
+    import glob
+    issues_dir = os.path.join(REPO_ROOT, "issues")
+    available_issues = []
+    if os.path.isdir(issues_dir):
+        for d in sorted(glob.glob(os.path.join(issues_dir, "Log_[0-9][0-9]_W[0-9][0-9]")), reverse=True):
+            bname = os.path.basename(d)
+            if bname not in available_issues:
+                available_issues.append(bname)
+    if not available_issues:
+        available_issues = ["Log_26_W48", "Log_26_W47", "Log_26_W46", "Log_26_W45", "Log_26_W44"]
+
     html.append("<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>")
-    html.append("<span><strong>ARCHIV VYDÁNÍ (PERMALINKY):</strong></span> ")
-    html.append(f"<a href='/konzdat/{cur_code}/' style='color:#000; font-weight:bold; margin-right:8px;'>[{cur_code} (Aktuální)]</a> ")
-    for past in ["Log_26_W45", "Log_26_W44"]:
-        if past != cur_code:
-            html.append(f"<a href='/konzdat/{past}/' style='color:#444; margin-right:8px;'>[{past}]</a> ")
+    html.append("<span><strong>ARCHIV VYDÁNÍ:</strong></span> ")
+    for past in available_issues:
+        if past == cur_code:
+            html.append(f"<a href='/konzdat/{past}/' style='color:#000; font-weight:bold; margin-right:8px;'>[{past} (Zobrazeno)]</a> ")
+        else:
+            html.append(f"<a href='/konzdat/{past}/' style='color:#333; margin-right:8px;'>[{past}]</a> ")
     html.append("<a href='/konzdat/perex/' style='color:#004d40; font-weight:bold; margin-right:8px;'>[Perex: Kronika flotily]</a> ")
     html.append("<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> ")
-    html.append("<a href='/konzdat/admin.php' style='color:#fff; background:#222; padding:1px 6px; font-weight:bold; margin-right:8px; text-decoration:none;'>[⚙️ Redakční pult / Přispět (admin.php)]</a> ")
+    html.append("<a href='/konzdat/clanky/cislo.php' style='color:#004d40; font-weight:bold; margin-right:8px;'>[★ Články v čísle (cislo.php)]</a> ")
+    html.append("<a href='/konzdat/admin.php' style='color:#fff; background:#222; padding:1px 6px; font-weight:bold; margin-right:8px; text-decoration:none;'>[⚙️ Redakční pult / Přispět]</a> ")
     html.append("<a href='#reakce' style='color:#222; font-weight:bold; margin-right:8px;'>[💬 Kniha návštěv]</a> ")
     html.append("<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>")
     html.append("</div>")

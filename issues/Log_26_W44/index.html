@@ -5,6 +5,74 @@
 <title>KONZDAT Log_26_W44 — THE OBSERVATOŘ KONZDAT</title>
 <style>
     @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLTLight';
+        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        font-weight: 300;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Italic.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'FolioBoldCond';
+        src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioMedium';
+        src: url('assets/fonts/Folio-TEE-Medium.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioExtraBold';
+        src: url('assets/fonts/FOLIOXB.TTF') format('truetype');
+    }
+    @font-face {
+        font-family: 'CompactaBlack';
+        src: url('assets/fonts/Compacta-PEE-Black.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'AlteHaasGrotesk';
+        src: url('assets/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+    }
+    @font-face {
         font-family: 'GoudyBookletter';
         src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
     }
@@ -47,8 +115,9 @@
         margin: 10mm;
     }
     body {
-        font-family: 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', 'Century Old Style T EE', 'Charis SIL', Georgia, serif;
-        font-feature-settings: "liga" 1, "dlig" 1, "onum" 1, "kern" 1;
+        font-family: 'PlantinStd', 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', Georgia, serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
         background-color: #dcdcdc;
@@ -75,6 +144,8 @@
         color: #555555;
     }
     .page-border {
+        max-width: 1420px;
+        margin: 0 auto;
         border: 3px solid #555555;
         padding: 18px;
         position: relative;
@@ -99,23 +170,30 @@
         text-align: center;
     }
     h1 {
-        font-family: 'PosterBodoni', 'BodoniBT', 'Bauer Bodoni D EE', 'Bodoni MT', Didot, serif;
-        font-size: 32pt;
-        letter-spacing: 2px;
+        font-family: 'UniversLT', 'FolioBoldCond', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-size: 30pt;
+        letter-spacing: 0.4px;
         margin: 6px 0;
         text-transform: uppercase;
-        font-weight: 900;
+        font-weight: bold;
         color: #555555;
     }
     .subtitle {
-        font-family: 'GoudyBookletter', 'CenturySch', serif;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
         font-size: 10.5pt;
         font-weight: bold;
-        letter-spacing: 1px;
+        letter-spacing: 0.3px;
         margin: 4px 0;
         color: #555555;
     }
     .masthead-bar {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
         border-top: 2px solid #555555;
         border-bottom: 2px solid #555555;
         display: flex;
@@ -128,12 +206,116 @@
         gap: 6px;
         color: #555555;
     }
+    * {
+        box-sizing: border-box;
+    }
     .columns {
-        display: flex;
-        gap: 16px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
     }
     .col {
-        flex: 1;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+    .col + .col {
+        border-left: 1.5px solid #444444;
+        padding-left: 20px;
+    }
+    .art-two-col, .art-three-col {
+        column-count: 2;
+        column-gap: 22px;
+        column-rule: 1.2px solid #444444;
+        text-align: justify;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        font-size: 8.8pt;
+        line-height: 1.40;
+        color: #222222;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+    @media (max-width: 900px) {
+        .art-two-col, .art-three-col {
+            column-count: 2;
+        }
+        .columns {
+            grid-template-columns: 1fr;
+        }
+        .col + .col {
+            border-left: none;
+            padding-left: 0;
+        }
+    }
+    @media (max-width: 600px) {
+        .art-two-col, .art-three-col {
+            column-count: 1;
+            column-rule: none;
+        }
+    }
+    .art-two-col h4, .art-three-col h4 {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.8pt;
+        text-transform: uppercase;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin: 10px 0 5px 0;
+        color: #222222;
+        break-after: avoid;
+        text-align: left;
+    }
+    .art-two-col p, .art-three-col p {
+        margin: 0 0 7px 0;
+    }
+    .art-two-col ul, .art-two-col ol, .art-three-col ul, .art-three-col ol {
+        margin: 4px 0 8px 18px;
+        padding: 0;
+    }
+    .art-two-col li, .art-three-col li {
+        margin-bottom: 3px;
+    }
+    .art-two-col pre, .art-three-col pre {
+        background: #d4d4d4;
+        border: 1px solid #555555;
+        padding: 6px 8px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.2pt;
+        line-height: 1.25;
+        white-space: pre-wrap;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        break-inside: avoid;
+        text-align: left;
+    }
+    .art-two-col code, .art-three-col code {
+        font-family: 'IBM Plex Mono', monospace;
+        background: #d8d8d8;
+        padding: 0 3px;
+        font-size: 8pt;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .art-two-col pre code, .art-three-col pre code {
+        background: none;
+        padding: 0;
+        font-size: inherit;
+    }
+    .art-two-col blockquote {
+        border-left: 3px solid #333333;
+        background: #dadada;
+        margin: 6px 0;
+        padding: 5px 9px;
+        font-style: italic;
+        break-inside: avoid;
     }
     .box {
         border: 2px solid #555555;
@@ -142,6 +324,11 @@
         background: #e3e3e3;
         box-shadow: 3px 3px 0px #555555;
         position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .box-invert {
         background: #555555;
@@ -151,22 +338,36 @@
         margin-bottom: 14px;
         box-shadow: 3px 3px 0px #777777;
         position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
     }
     .box-invert h2, .box-invert h3, .box-invert p {
         color: #e3e3e3;
     }
     h2 {
-        font-size: 11pt;
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 11.5pt;
         text-transform: uppercase;
         border-bottom: 2px solid #555555;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.2px;
         color: #555555;
     }
     h3 {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
         font-size: 9.5pt;
         text-transform: uppercase;
+        letter-spacing: 0.1px;
         margin: 8px 0 3px 0;
         color: #555555;
     }
@@ -279,9 +480,13 @@
         background: #ffeb3b;
         color: #000;
     }
+    @page {
+        size: landscape;
+        margin: 8mm;
+    }
     @media print {
         body { background: #e3e3e3; color: #555555; padding: 0; }
-        .page-border { box-shadow: none; border-width: 1.5px; }
+        .page-border { max-width: 100%; box-shadow: none; border-width: 1.5px; }
         #editor-bar, .delete-block-btn { display: none !important; }
     }
     </style>
@@ -296,27 +501,331 @@
 <div class='subtitle'>ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
 <div class='masthead-bar'>
 <span>VOL: KONZDAT Log_26_W44 — ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT</span>
-<span>CYKLUS: 7-DAY ENCLOSED CYCLE [OCT 28 - NOV 03, 2026]</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [NOV 21 - NOV 27, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
-<span>LUNA: 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.7955 | Illumination: 35.9%</span>
+<span>LUNA: 332. SYNODICKÁ LUNACE | 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.6 | Illumination: 90.4%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
 <div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>
-<span><strong>ARCHIV VYDÁNÍ (PERMALINKY):</strong></span> 
-<a href='/konzdat/Log_26_W45/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W45 (Aktuální)]</a> 
-<a href='/konzdat/Log_26_W44/' style='color:#444; margin-right:8px;'>[Log_26_W44]</a> 
-<span style='color:#888;'>| Stálá adresa: <a href='http://xn--peek-h6a.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>
+<span><strong>ARCHIV VYDÁNÍ:</strong></span> 
+<a href='/konzdat/Log_26_W48/' style='color:#333; margin-right:8px;'>[Log_26_W48]</a> 
+<a href='/konzdat/Log_26_W47/' style='color:#333; margin-right:8px;'>[Log_26_W47]</a> 
+<a href='/konzdat/Log_26_W46/' style='color:#333; margin-right:8px;'>[Log_26_W46]</a> 
+<a href='/konzdat/Log_26_W45/' style='color:#333; margin-right:8px;'>[Log_26_W45]</a> 
+<a href='/konzdat/Log_26_W44/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W44 (Zobrazeno)]</a> 
+<a href='/konzdat/perex/' style='color:#004d40; font-weight:bold; margin-right:8px;'>[Perex: Kronika flotily]</a> 
+<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> 
+<a href='/konzdat/clanky/cislo.php' style='color:#004d40; font-weight:bold; margin-right:8px;'>[★ Články v čísle (cislo.php)]</a> 
+<a href='/konzdat/admin.php' style='color:#fff; background:#222; padding:1px 6px; font-weight:bold; margin-right:8px; text-decoration:none;'>[⚙️ Redakční pult / Přispět]</a> 
+<a href='#reakce' style='color:#222; font-weight:bold; margin-right:8px;'>[💬 Kniha návštěv]</a> 
+<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>
 </div>
 <div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
-<h2>DUŠIČKOVÝ EDITORIAL // SLOVA REDAKCE</h2>
-<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>Ve dnech ubývajícího veřejného prostoru jsme se rozhodli opustit rodinné kruhy a vydat se do neprozkoumaných vod neméně upřímného a pokrouceně jiného.
+<h2>EDITORIAL // SLOVA REDAKCE</h2>
+<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>List The Observatoř Konzdat vychází jako přímá, faktická a&nbsp;necenzurovaná kronika naší flotily, svobodné dílny a&nbsp;lidského úsilí. Žádný balast, žádný korporátní cloud, jen čisté železo, lidská setkání a&nbsp;svobodná data.
 
-Nadcházející dny se nesou v souznění s mrtvými, jakkoli doopravdy tu stále ještě přetrvávají. Mějte je na mysli, a ne pod postelí.
+— Redakce The Observatoř Konzdat.</div>
+<div style='margin-top:10px; padding-top:8px; border-top:1px dashed #555; font-family:monospace; font-size:8pt; font-style:normal; display:flex; flex-wrap:wrap; gap:8px; align-items:center;'>
+<strong>⚡ ZAPOJTE SE DO PŘÍŠTÍHO ČÍSLA (PÁTEK 16:00):</strong>
+<a href='/konzdat/admin.php' style='background:#222; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[1. Redakční pult & Štěrbina u kamen (/konzdat/admin.php)]</a>
+<a href='/konzdat/clanky/' style='background:#004d40; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[2. Schvalování traktátů [APPROVED] (/konzdat/clanky/)]</a>
+<a href='#reakce' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[3. Rychlý vzkaz pod čarou (#reakce)]</a>
+<a href='mailto:kof@xn--peek-h6a.com?subject=Konzdat%20-%20namet%20do%20cisla' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[4. E-mail: kof@pešek.com]</a>
+</div>
+</div>
+<div class='box' style='border: 3px solid #000; background:#f9f9f9; box-shadow: 4px 4px 0px #000; margin-bottom: 14px;'>
+<h2>PEREX // SOUPIS UDÁLOSTÍ A MILNÍKŮ Z GITU DNES</h2>
+<div style='font-size:8.5pt; line-height:1.45; white-space: pre-line;'>PEREX ČÍSLA Log_26_W44: ŽÁDNÝ GRUNT, ALE GRÓ [SEDM DNÍ V PODKROVÍ A DÍLNĚ — 30. 10. 2026]:
 
-Zdravíme opatrovníky z říší jakkoli odlehlých.
+Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pravém gró věcí, kterých se dá dotknout rukama, zasmát se jim a vidět svět v jeho přirozené, lehce psychedelické kráse. Zapisujeme do kroniky naší dílny a života:
 
-— S pozdravem dušičkový editorial.</div>
+• ROZLOUČENÍ SE STARÝM STROJEM DELL: Starý počítač Dell, který věrně hučel pod stolem přes patnáct let, dospěl na konec své cesty. V tichu noci jsme z jeho ploten opatrně vytáhli staré fotografie, rodinné archivy, zapomenuté dopisy a dětské nahrávky z let 2009 až 2017. Všechno je v bezpečí na tichém disku.
+
+• SPOJENÍ PŘES DATA A STÁLÁ ADRESA FLOTILY: Telefon v kapse trucoval, na mobilních datech odmítal mluvit s podkrovím. Stačilo povolit globální relé v Syncthingu a přihodit dohledovaný tunel na boxC (port 22022). Obrázky tečou do archu.
+
+• KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru Brother do bezpečí.</div>
+</div>
+<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>
+<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W44</h2>
+<div style='font-size:8pt; margin-bottom:10px; font-style:italic;'>Do současného čísla a výtisku vstupují výhradně články, které prošly redakčním schválením (tlačítko <b>[ APPROVED ]</b> u článku). Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>
+<div style='background:#dcdcdc; border:1px solid #444; padding:8px 10px; margin-bottom:14px; font-family:monospace; font-size:8pt;'>
+<div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>
+<span><b>STAV SCHVÁLENÍ DO ČÍSLA:</b> <span id='approved-counter' style='background:#004d40; color:#fff; padding:1px 6px; font-weight:bold;'>0 / 30 APPROVED</span></span>
+<a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a>
+</div>
+<details style='margin-top:6px;' open><summary style='cursor:pointer; font-weight:bold; color:#222;'>[ + Přehled a schvalování článků pro toto číslo (0/30 schváleno) ]</summary>
+<div style='margin-top:8px; display:flex; flex-direction:column; gap:5px;'>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[I]</b> <a href='/konzdat/clanky/01_prazdne_znaky_a_steganografie_botu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='01_prazdne_znaky_a_steganografie_botu' data-approved='0' onclick='toggleArticleApproval("01_prazdne_znaky_a_steganografie_botu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[II]</b> <a href='/konzdat/clanky/02_studentske_revoluce_statni_media/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='02_studentske_revoluce_statni_media' data-approved='1' onclick='toggleArticleApproval("02_studentske_revoluce_statni_media", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[III]</b> <a href='/konzdat/clanky/03_critical_engineering_manifesto_weise7/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='03_critical_engineering_manifesto_weise7' data-approved='1' onclick='toggleArticleApproval("03_critical_engineering_manifesto_weise7", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[IV]</b> <a href='/konzdat/clanky/04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='04_zprava_z_eldaru_klokanek_nebezpecna_kniha' data-approved='0' onclick='toggleArticleApproval("04_zprava_z_eldaru_klokanek_nebezpecna_kniha", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[V]</b> <a href='/konzdat/clanky/05_pad_burzy_v_nyc_spekulanti/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='05_pad_burzy_v_nyc_spekulanti' data-approved='0' onclick='toggleArticleApproval("05_pad_burzy_v_nyc_spekulanti", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[VI]</b> <a href='/konzdat/clanky/06_kuriozity_tydne_vyskov_zlodeji/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='06_kuriozity_tydne_vyskov_zlodeji' data-approved='0' onclick='toggleArticleApproval("06_kuriozity_tydne_vyskov_zlodeji", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[VII]</b> <a href='/konzdat/clanky/07_bob_dylan_u_papeze_bologna_1997/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='07_bob_dylan_u_papeze_bologna_1997' data-approved='1' onclick='toggleArticleApproval("07_bob_dylan_u_papeze_bologna_1997", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[VIII]</b> <a href='/konzdat/clanky/08_slevovy_kartel_lidl_albert_penny/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='08_slevovy_kartel_lidl_albert_penny' data-approved='0' onclick='toggleArticleApproval("08_slevovy_kartel_lidl_albert_penny", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[IX]</b> <a href='/konzdat/clanky/09_kucharka_v_pascalu_heroutova_kamila/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='09_kucharka_v_pascalu_heroutova_kamila' data-approved='1' onclick='toggleArticleApproval("09_kucharka_v_pascalu_heroutova_kamila", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[X]</b> <a href='/konzdat/clanky/10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='10_ceny_benzinu_rocni_graf_predikce_2027' data-approved='1' onclick='toggleArticleApproval("10_ceny_benzinu_rocni_graf_predikce_2027", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XI]</b> <a href='/konzdat/clanky/11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='11_bombove_hrozby_ruzyne_a_prazsky_blackout' data-approved='0' onclick='toggleArticleApproval("11_bombove_hrozby_ruzyne_a_prazsky_blackout", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XII]</b> <a href='/konzdat/clanky/12_sonifikace_po_ranu_probouzeni_site/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='12_sonifikace_po_ranu_probouzeni_site' data-approved='1' onclick='toggleArticleApproval("12_sonifikace_po_ranu_probouzeni_site", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XIII]</b> <a href='/konzdat/clanky/13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014' data-approved='1' onclick='toggleArticleApproval("13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XIV]</b> <a href='/konzdat/clanky/14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf' data-approved='1' onclick='toggleArticleApproval("14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XV]</b> <a href='/konzdat/clanky/15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu' data-approved='0' onclick='toggleArticleApproval("15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XVI]</b> <a href='/konzdat/clanky/16_slozitost_serveru_mezi_trema_uzly/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='16_slozitost_serveru_mezi_trema_uzly' data-approved='1' onclick='toggleArticleApproval("16_slozitost_serveru_mezi_trema_uzly", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XVII]</b> <a href='/konzdat/clanky/17_jak_bych_to_jeste_jen_nevzpomnel/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='17_jak_bych_to_jeste_jen_nevzpomnel' data-approved='1' onclick='toggleArticleApproval("17_jak_bych_to_jeste_jen_nevzpomnel", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XVIII]</b> <a href='/konzdat/clanky/18_cvakani_v_podpeti_a_zachrana_kof17/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='18_cvakani_v_podpeti_a_zachrana_kof17' data-approved='1' onclick='toggleArticleApproval("18_cvakani_v_podpeti_a_zachrana_kof17", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XIX]</b> <a href='/konzdat/clanky/19_hlas_kasandry_a_diftongy_v_piperu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='19_hlas_kasandry_a_diftongy_v_piperu' data-approved='0' onclick='toggleArticleApproval("19_hlas_kasandry_a_diftongy_v_piperu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XX]</b> <a href='/konzdat/clanky/20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='20_pocitacove_uceni_na_bazine_a_prizrak_navi10' data-approved='1' onclick='toggleArticleApproval("20_pocitacove_uceni_na_bazine_a_prizrak_navi10", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXI]</b> <a href='/konzdat/clanky/21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='21_mcp_bezpecnostni_perimetr_pro_huggingface' data-approved='1' onclick='toggleArticleApproval("21_mcp_bezpecnostni_perimetr_pro_huggingface", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXII]</b> <a href='/konzdat/clanky/22_lagrange_spirograph_a_depece_esa/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='22_lagrange_spirograph_a_depece_esa' data-approved='1' onclick='toggleArticleApproval("22_lagrange_spirograph_a_depece_esa", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIII]</b> <a href='/konzdat/clanky/23_bankovni_oligopol_stat_bez_penez_a_menova_ustava/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BANKOVNÍ OLIGOPOL, STÁT BEZ PENĚZ A MĚNOVÁ ÚSTAVA: KDO SKUTEČNĚ VLÁDNE REPUBLICE?</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='23_bankovni_oligopol_stat_bez_penez_a_menova_ustava' data-approved='1' onclick='toggleArticleApproval("23_bankovni_oligopol_stat_bez_penez_a_menova_ustava", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIII]</b> <a href='/konzdat/clanky/23_inspekce_zdravotnich_ukonu_bulovka/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>NOČNÍ PŘEPADOVÁ KONTROLA NA BULOVCE: ANATOMIE KÓDU 00999, AUDIT POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='23_inspekce_zdravotnich_ukonu_bulovka' data-approved='1' onclick='toggleArticleApproval("23_inspekce_zdravotnich_ukonu_bulovka", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIV]</b> <a href='/konzdat/clanky/24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='24_velka_mozaika_prelomu_kapital_pamet_a_gulas' data-approved='1' onclick='toggleArticleApproval("24_velka_mozaika_prelomu_kapital_pamet_a_gulas", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXV]</b> <a href='/konzdat/clanky/25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>GLOBÁLNÍ TISKOVÝ TRIPTYCH: HYPERSONICKÝ OREŠNIK, 22 LET FREECADU, ZATYKAČ V HAAGU, VIKTORIÁNSKÁ MLHA A BOJ O MÁSLO ZA STOVKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='25_svodka_tisku_oresnik_kicad_a_maslove_inferno' data-approved='1' onclick='toggleArticleApproval("25_svodka_tisku_oresnik_kicad_a_maslove_inferno", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVI]</b> <a href='/konzdat/clanky/26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>APOLYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley' data-approved='1' onclick='toggleArticleApproval("26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVII]</b> <a href='/konzdat/clanky/27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak' data-approved='1' onclick='toggleArticleApproval("27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVIII]</b> <a href='/konzdat/clanky/28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory' data-approved='1' onclick='toggleArticleApproval("28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[29]</b> <a href='/konzdat/clanky/29_prvni_snih_v_praze_26_listopadu_2026/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>Ranní seed pod bodem mrazu (27. 11. v 10:00):</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='29_prvni_snih_v_praze_26_listopadu_2026' data-approved='1' onclick='toggleArticleApproval("29_prvni_snih_v_praze_26_listopadu_2026", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+</div></details>
+</div>
+<div style='background:#f4f4f4; border:1.5px dashed #555; padding:14px; text-align:center; font-size:8.5pt; color:#333;'>Zatím nebyl do současného čísla schválen žádný článek. Otevřete vybraný článek v přehledu výše nebo na <a href='/konzdat/clanky/' style='color:#004d40; font-weight:bold;'>/konzdat/clanky/</a> a stiskněte tlačítko <b>[ APPROVED ]</b>.</div>
+<script>
+function toggleArticleApproval(slug, btn, reloadIssue) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Ukládám...'; }
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            if (reloadIssue) {
+                window.location.reload();
+            }
+        } else {
+            alert('Chyba při ukládání schválení: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            if (btn) btn.disabled = false;
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení se serverem: ' + err);
+        if (btn) btn.disabled = false;
+    });
+}
+</script>
+</div>
+<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
+<h2>SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:8px;'>Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Vyřazení stanice Dell OptiPlex 790 a konsolidace disků</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Stará stanice Dell OptiPlex 790 byla po 15 letech provozu bezpečně odstavena. Uživatelský profil z Windows 7 (4.2 GB dat: Plocha, Dokumenty, Obrázky) byl zmigrován do bazina:/mnt/ssd/dell_backup/. Oba externí USB disky (WD My Passport 466GB a Seagate Expansion 1TB) byly trvale přepojeny na bazinu a jsou z ní exportovány do sítě přes NFSv4 a Sambu.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Pracovní stanice Bazina: Debian 13 Trixie & GPU AMD Navi 10</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Na stanici bazina proběhlo smazání pozůstatků Windows, čistá instalace Debianu 13 (Trixie), zprovoznění ovladačů amdgpu s proprietárním firmwarem a ROCm OpenCL. Zvukový výstup byl trvale přesměrován na HDMI monitor ASUS VX248 pomocí konfigurace WirePlumber (50-default-hdmi.conf, priorita 1500). Interní 1TB SSD zformátován na ext4 a připojen jako /mnt/ssd.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Tiskový a skenovací server Brother DCP-J4120DW</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Multifunkční zařízení Brother DCP-J4120DW na bazině zprovozněno jako síťový tiskový a skenovací server. Nainstalován 32bit i386 CUPS filtr a skenovací démon brscan-skey. Vytvořen Antigravity skill 'fleet-print' pro 600 DPI monochromatický tisk výkresů v poměru zlatého řezu (φ = 1.618) a nástroj 'scan-book' (skill fleet-scan) pro pohodlné knižní skenování z terminálu i displeje tiskárny.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W44] Gesture Conductor (PixelSense) & PiJockey DRM/KMS</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Optický detektor dirigentských gest PixelSense byl z Pythonu kompletně přepsán do čistého C (V4L2 mmap zero-copy DMA, 1-Euro kinematics filtr, binární OSC, latence pod 0.2 ms). Vytvořena nativní Android aplikace (Camera2 + AAudio). Na uzlu boxC (Raspberry Pi 4) byl zprovozněn PiJockey s přímým DRM/KMS scanoutem bez X11/Waylandu.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Záchrana kalendáře OKsoftware 2006 (Borland Delphi .imp)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Z archivních ploten Dellu vydolován zapomenutý kalendář 'Svátky a výročí 2006'. Reverzním inženýrstvím byl rozluštěn proprietární binární formát Borland Delphi streamu (.imp), napsán převodník '~/bin/imp2ics' pro export do univerzálního standardu RFC 5545 ICS a připraven skript '~/bin/vyroci' pro spouštění původní aplikace pod Wine.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Terminátor 4-Grid WASD & Devilspie matice napříč flotilou</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Zrušen chaos plovoucích oken na t520: vytvořena přesná 2x2 matice čtyř terminálů ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) nasazen správce Devilspie, který automaticky ukotvuje každou novou instanci terminálu na vyhrazené místo bez sahání na myš.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Paměťový profil zram0 na stanici t520</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Pro eliminaci záseků mechanického disku při vysokém zatížení RAM byl na stanici t520 zprovozněn komprimovaný zram0 swap (algoritmus zstd, velikost 7.6 GB, priorita 100) a doladěny parametry jádra vm.swappiness=100 a vm.dirty_ratio=10.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Velká síťová migrace na TP-Link Archer VR400 (192.168.1.0/24)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Kompletní přepojení celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Nové IP adresy: t520 (192.168.1.100 eth, 192.168.1.102 wlan), boxC (192.168.1.101 eth), bazina (192.168.1.104 eth), android (192.168.1.103 wlan). Převedeny SSH konfigurace, soubory /etc/hosts a rodinné webové služby na doméně pešek.com.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] NBD 8GB síťový RAM swap z baziny</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Na bazině byl v paměti vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován po síti přes nbd-server (port 10809). Na stanici t520 se připojuje skriptem '~/bin/nbd-swap start' jako síťový blokový oddíl /dev/nbd0 s prioritou 100, což t520 poskytuje celkem 16 GB bleskového RAM swapu.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) se automaticky připojují přes systemd.automount. Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Stratum 1 atomová synchronizace času</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Démon chrony na t520, bazina i boxC byl přímo napojen na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s pingem pouhých 7.3 ms. t520 zároveň slouží jako lokální NTP server pro flotilu. Odchylka času mezi bazinou a t520 je pouhých 9 mikrosekund.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Logo sezení s Lili za kuřecí řízek: Functional Czech (#79ACE4)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>V podkroví proběhlo intenzivní sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických smluv.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Sub-mikrosekundový benchmark jitteru netjitter & jitter-ping</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Vyvinut měřicí nástroj 'netjitter' v čistém POSIX C a doplňkový bash skript 'jitter-ping'. Umožňuje sub-mikrosekundové měření jitteru a jednosměrného zpoždění (One-Way Delay) síťových rámců přes hardwarové PTP časové značky. Projekt byl publikován na GitHubu (K0F/netjitter) a zrcadlen po flotile.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Centrální VPN brána flotily na uzlu boxC (WireGuard + OpenVPN)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Headless uzel boxC zkonfigurován jako centrální VPN hub flotily. Zprovozněn WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) i OpenVPN (port 1194 UDP 10.39.10.0/24 a TCP 10.39.11.0/24). Vygenerovány šifrovací klíče a profily pro všechny uzly (t520, bazina, penguin, android).</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] RTL-SDR odečet měřičů topení na 868.95 MHz (sdr-heat-scanner)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>RTL-SDR dongle na t520 byl osvobozen z blokace systémovým démonem rngd (RNGD_OPTS="-x rtlsdr"). Vytvořen autonomní skener '~/bin/sdr-heat-scanner' zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla na radiátorech a ukládající telemetrii do ~/src/observator/data/heat_meters.jsonl.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] otop telemetrický monitor flotily s osciloskopem 50Hz sítě</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>btop byl přebudován na terminálový monitor flotily 'otop' (src/observator/otop) s integrovaným osciloskopem fázového driftu 50Hz sítě v čistém C a maticí stavů všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' odstranil závislost na Pythonu napříč architekturami x86_64 i aarch64.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Odpojení routeru ZyXEL & migrace set-top boxu gxbox (192.168.1.107)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Router Zyxel (Danish member) byl po letech věrné služby se ctí odpojen. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch Archeru (192.168.1.107). Vytvořeny CLI nástroje 'cast-gxbox' a 'stream-gxbox' s automatickou detekcí DMR pro okamžité UPnP/DLNA streamování.</p>
+</div>
+<div style='margin-bottom:8px; border-left:3px solid #555555; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>[TÝDEN W45] Hardwarový acpid hook pro t520 (ztlumení ALSA zvuku při zavření víka)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Zrušen pádový S3 spánkový režim při zavření displeje t520 v xfce4-power-manageru a logind.conf. Nasazen přímý acpid skript (/etc/acpi/actions/lid.sh), který při sklopení displeje okamžitě ztlumí všechny ALSA kanály a při otevření je plynule odemkne.</p>
+</div>
+</div>
+<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
+<h2>KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kompletní faksimile 92 stran ručně psaného sešitu Kamily Peškové // Seřazeno 1..92</div>
+<p style='font-size:7.5pt; font-style:italic;'>Celý sešit 92 ručně psaných receptů paní Kamily Peškové byl digitalizován a bezeztrátově seřazen z původního obráceného pořadí stránek (92..1 na 1..92) do jednoho přehledného PDF svazku (70 MB). Dokument je trvale přístupný a volně ke stažení na https://kamila.pešek.com/KamilaRecepty.pdf. Zde přinášíme výběr osvědčených receptů rodinné kuchyně, které provoněly náš domov:</p>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Bramborové placky na sucho (Pečené na litinovém tálu)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Vařené brambory ve slupce nechte zcela vychladnout (nejlépe z předešlého dne). Oloupejte, najemno nastrouhejte, přidejte špetku soli a polohrubou mouku v poměru 3:1. Rychle zpracujte vláčné těsto (brambory stáním řídnou). Vyválejte tenké placky a pečte zprudka na suché litinové pánvi nebo tálu plotny, dokud se neobjeví typické hnědé puchýřky. Ihned po sundání potřete rozpuštěným sádlem nebo máslem. Křehké, voňavé a poctivé.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Jablečný koláč s tvarohem a máslovou drobenkou</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Křehké těsto ze žloutků, másla a hladké mouky rozválejte na plech. Na něj rozprostřete vrstvu měkkého tvarohu utřeného s vanilkovým cukrem a kapkou rumu. Poklaďte hustou vrstvou nastrouhaných podzimních jablek ochucených skořicí a rozinkami namočenými v tuzemáku. Bohatě posypte poctivou máslovou drobenkou (máslo, hrubá mouka, cukr krupice 1:1:1). Pečte při 180°C dozlatova. Vůně jablek a skořice prostoupí celý dům.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Domácí paštika z drůbežích jater s tymiánem a portským vínem</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Čerstvá drůbeží játra očistěte. Na másle orestujte nakrájenou šalotku s čerstvým tymiánem, přidejte játra a zprudka opečte, aby uvnitř zůstala lehce růžová (cca 4 minuty). Zalijte panákem portského vína nebo koňaku a nechte odpařit. Rozmixujte dohladka s kostkami studeného másla (poměr 2:1 játra k máslu) a špetkou muškátového oříšku. Přelijte do misek a zalijte tenkou vrstvou přepuštěného másla s lístkem bobkového listu. Nechte v chladu odležet.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Kynuté buchty s povidly a mákem (Vláčné poctivé těsto)</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Vlažné mléko, čerstvé droždí, lžíce cukru a trocha mouky na kvásek. Zpracujte s polohrubou moukou, žloutky, rozpuštěným máslem a špetkou soli ve vláčné těsto, které se nelepí na mísu. Nechte hodinu kynout na teplém místě. Tvořte buchty plněné švestkovými povidly s kapkou rumu nebo mletým mákem svařeným v mléce. Každou buchtu v pekáči ze všech stran poctivě omastěte máslem, aby se po upečení krásně oddělovaly. Pečte dozlatova a po vytažení ještě horké pokapejte máslem s rumem a poprašte vanilkovým cukrem.</p>
+</div>
+<div style='margin-bottom:10px; border-left:3px solid #000; padding-left:8px;'>
+<h3 style='margin-bottom:2px; font-size:8pt;'>Sváteční vánočka z osmi pramenů s mandlemi a rozinkami</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.</p>
+</div>
+</div>
+<div class='box' style='border-left: 5px solid #555555; margin-bottom: 14px;'>
+<h2>CHŘTÁN ARCHIVU DOKOŘÁN!</h2>
+<div style='font-size:7.5pt; font-weight:bold;'>KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)</div>
+<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]</div>
+<p style='font-size:7.5pt; margin-bottom:6px;'>Faksimile: <a href='https://pešek.com/konzdat/klaster.pdf' style='color:#0066cc; font-weight:bold;'>klaster.pdf</a> | Repozitář: <code>boxC:repos/klaster.git</code></p>
+<p style='font-size:7.5pt; font-style:italic;'>Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.</p>
+<h3 style='font-size:8pt; margin-top:6px;'>FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
+
+Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
+
+Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...</p>
+<h3 style='font-size:8pt; margin-top:6px;'>FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI</h3>
+<p style='font-size:7.5pt; line-height:1.35; white-space: pre-line;'>Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
+
+Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.</p>
 </div>
 <div class='columns'>
 <div class='col'>
@@ -379,29 +888,8 @@ Lidé se scházeli ve sklepích, někdo přinesl starý kotoučák Tesla B100, z
 
 Dnes nám tvrdí, že bez předplatného streamovací služby nemůžeme mít hudbu. My říkáme: vemte kytaru, zapněte starý zesilovač, nahrajte písničku kamarádovi na kazetu nebo na flashku. Druhá kultura nepotřebovala povolení Pragokoncertu a my nepotřebujeme souhlas kalifornských serverů. Pravda je v přítomnosti, v hluku a v lidském hlase.</p>
 </div>
-<div class='box' style='border-left: 5px solid #555555;'>
-<h2>CHŘTÁN ARCHIVU DOKOŘÁN!</h2>
-<div style='font-size:7.5pt; font-weight:bold;'>KAREL BRZOBOHATÝ: KLÁŠTER (SAMIZDATOVÝ STROJOPIS 1989)</div>
-<div style='font-size:7pt; font-family:monospace; background:#555555; color:#e3e3e3; padding:2px 4px; margin:4px 0;'>[OBS-ARCH-1989-BRZOBOHATY-01 // REPO: boxC:repos/klaster.git // FOLIO 01-21]</div>
-<p style='font-size:7.5pt; font-style:italic; border-bottom:1px solid #555555; padding-bottom:4px;'>Archivní signatura OBS-ARCH-1989-BRZOBOHATY-01. Původní strojopis z roku 1989 naskenován na plochém loži Brother DCP-J4120DW ve 300 DPI True Gray dne 30. října 2026. Všech 21 stran uloženo v repozitáři boxC:repos/klaster.git včetně faksimile v PDF a OCR transliterace. Následuje přesná textová transkripce klíčových částí bez komentáře.</p>
-<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>
-<div style='font-size:7.5pt; font-weight:bold;'>FOLIO 04–05: STROJ S NEUSTÁLE SE POHYBUJÍCÍ MŘÍŽÍ A NEČITELNÁ ADRESA</div>
-<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>Ze zkoumání pocitu divného neklidu mě vyruší hluk z ulice. Za plotem spatřím ženu. Zastaví se a měří si mě pohledem skrz plaňky. Vzápětí sama otevírá vrátka. Nikdy je nezamykám. Mezi sloupky se snaží protlačit zvláštní věc. Je to podivný motocykl. S údivem přicházím až k ní...
-
-Mou pozornost teď poutá především podivný motocykl. Smysl a účel některých jeho částí a dílů je pro mě záhadou. Překrásná rukojeť řidítek. Chromované tyče na bocích. Tuším v nich skryté možnosti. Přitahován stále více si prohlížím mříž namontovanou nad zadním blatníkem. Zdá se mi nesmyslná. Bližším pohledem zkoumám dokonalost provedení. Celá září. Je z pevné ocele a přesto v neustálém třpytivém pohybu. Ta mříž je tak krásná a líbezná. Nezabývám se dál přemýšlením o jejím smyslu. Cítím úžasnou touhu takový motocykl získat.
-
-Žena vstupuje do našeho domu. Podávám jí papír k napsání adresy. Chci za ní přijet a vybrat si u nich v bazaru. Celý nedočkavý pozoruji tužku v její ruce. Píše adresu. Jednotlivá písmena znám. Nemohu pochopit význam celého textu. Čtu znovu a znovu. Slova chápu. Sestavit z nich větu neumím. Prosím ji. Píše ochotně ještě jednou. Za žádnou cenu nejsem schopen se v její adrese zorientovat. Usmívá se a napsaný text mi zřetelně předčítá. Kývám nadšeně hlavou. Po dočtení zase nic nevím. Jsem z toho nešťastný. Žena chápe můj smutek. Nabízí pomoc...</p>
 </div>
-<div style='border-left:2px solid #555555; padding-left:6px; margin:6px 0;'>
-<div style='font-size:7.5pt; font-weight:bold;'>FOLIO 20–21: PODSTATA KLÁŠTERA A OBZOR NAMALOVANÝ NA ZDI</div>
-<p style='font-size:7.8pt; line-height:1.3; text-align:justify; white-space: pre-line;'>Napadá mě děsivé podobenství. Co byl klášter. Abstrakce abstrahovaná ze mne. Všechny zdi. Všechny komnaty a podzemní cely. Všechny děje. Můj vnitřní svět. Mimo své vědomí jsem do něj přiveden. Sám sobě pak postupně odhalován. Novými a dosud neznámými postupy. Odmítám je přijmout. Bráním se ze všech sil. Nepřekonatelné zajetí sama sebe se zaštiťuje konstrukcí iluze zla.
-
-Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.</p>
-</div>
-</div>
-<div class='box'>
-<h2>VII. RADICAL SOFTWARE (1970) V LUNÁRNÍM CYKLU</h2>
-</div>
+<div class='col'>
 <div class='box-invert'>
 <h2>VZPOMÍNKA A RADOSTNÁ ZPRÁVA // ŽIVÍ A ODEŠLÍ</h2>
 <div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kdo s námi stále je a kdo už hraje na druhém břehu</div>
@@ -412,8 +900,37 @@ Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného
 <h3 style='color:#fff;'>• STEVE ALBINI (1962–2024) (Zvukař, který nahrával lidi, ne počítače)</h3>
 <p style='font-size:7.5pt; line-height:1.25;'>Steve Albini celý život odmítal digitální leštění a nahrával kapely přímo na magnetofonový pás. Říkal: 'Kapela má znít tak, jak hraje v místnosti. Moje práce je postavit mikrofon a nepřekážet.' Čest jeho poctivému přístupu k řemeslu.</p>
 </div>
+<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>
+<h2>XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY // DEPEŠE NA HRANĚ UZÁVĚRKY</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chodce těsně před páteční 16:00</div>
+<div style='font-size:7pt; font-style:italic; background:#dedede; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> HLAVU VZHŮRU, NIKÝM SE NESOUDIT, MILOVAT SAMOTNÝ ŽIVOT A JÍT DÁL.</div>
+<div style='font-size:7pt; color:#555555; margin-bottom:5px;'>UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[02:18 CET // NOČNÍ ŠICHTA] — Depeše o datech: Telefon konečně mluví</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Dílna v podkroví & noční linka</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Žádná velká náboženská bitva, ale prosté vítězství nad rozmary sítě. Telefon, co se na mobilních datech tvářil jako poustevník na skále, konečně přijal rodinnou dohodu. Stačilo otočit dvě relé v konfiguraci Syncthingu, nakrmit ho poctivým portem na boxC (22022) a odteď synchronizuje obrázky z kapsy rovnou do tiskového archu, ať je majitel kdekoli. Skutečnost je dostatečně psychedelická sama o sobě, netřeba k tomu vymýšlet zázraky.</div>
 </div>
-<div class='col'>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)] — Citace z pozdního skenu: O svobodě a obzoru na zdi</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Karel Brzobohatý: Klášter (poslední strana 21, strojopis 1989)</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[02:27 CET // NOČNÍ NÁLEZ V ZÁPISNÍKU] — O básnické pravdě mezi věcmi a kótě +15,230</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Pozorovatelna pod Vítkovem // Volná linka</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku klidného prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Nehonit se za žádným těžkým potemnělým gruntem, ale chytit to pravé gró věci: horký čaj, přesně změřený sloup, tichou linku a kamaráda na telefonu. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM] — Hlášení o nočním průvanu a 50,003 Hz</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Chladný tunel Karlín–Žižkov</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký podzimní chlad. Šalotky na ranní Tarte Tatin jsou oloupané, litina připravená na plotně. Kdo vstává dřív než v pět, ať si uvaří horký čaj z cibulových slupek, neposlouchá poplašné zprávy a sleduje první noční tramvaj číslo devět.</div>
+</div>
+<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
+<div style='font-size:7pt; font-weight:bold;'>[15:55 CET // PĚT MINUT PŘED GILOTINOU] — Poslední varování k cibulovému perníku</div>
+<div style='font-size:6.5pt; color:#666;'><em>Od: Zadýchaný posel s brašnou na schodech</em></div>
+<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!</div>
+</div>
+</div>
 <div class='box'>
 <h2>VIII. AI HACKING: 1-BIT WEIGHTS ON CPU</h2>
 <h3>[POLOVODIČE // BJT & FET] POSUN PRACOVNÍHO BODU TRANZISTORU (BIASING JAKO ESTETICKÁ VOLBA)</h3>
@@ -482,6 +999,8 @@ Z tohoto odporu se zrodil skutečný český internet: malý, textový, drsný a
 <p style='font-size:8pt; white-space: pre-line;'>Ozvěny festivalu dokumentárních filmů Ji.hlava: syrové portréty lidí z českých periferií, železničářů a venkovských samotářů za lidové vstupné.
 — Kof</p>
 </div>
+</div>
+<div class='col'>
 <div class='box'>
 <h2>STAROMĚSTSKÝ ORLOJ A LIDSKÝ ČAS</h2>
 <div style='font-size:7.5pt; font-weight:bold;'>Jak měřit den podle slunce, stínu a Měsíce, a ne podle budíku</div>
@@ -505,9 +1024,6 @@ Dnešní člověk je uštvaný vteřinovými ručičkami a kalendáři v telefon
 <div class='plate'>
 <img src='../../assets/plate_w44_krajina_pole.png' alt='plate'>
 <div class='plate-caption'><strong>OBR. 4 — Říjnová krajina za tratí (24. října, Camera). Suchá tráva, vlhká hlína a obzor namalovaný na zdi.</strong></div>
-</div>
-<div class='box'>
-<h2>XIV. RECENT HARDWARE & KERNEL HACKS</h2>
 </div>
 <div class='box'>
 <h2>XV.B. KABINET ZBYTEČNÝCH A MILÝCH INFORMACÍ</h2>
@@ -539,40 +1055,66 @@ Dnešní člověk je uštvaný vteřinovými ručičkami a kalendáři v telefon
 <p style='font-size:7.5pt; white-space: pre-line;'>Tonda jezdí devítkou tam a zpátky od roku 2011. Má přesně spočítané, na kterých sedadlech nad topením hřeje odporový článek nejlépe. 'Na Spojovací nastoupíš, na Národní třídě tě vzbudí revizor, řekneš mu, že ti ujel vlak do Votic, on mávne rukou a na Kotlářce zase usneš,' popisuje Tonda svůj režim. Řidiči tramvají ho znají: když na konečné čistí vůz, Tonda jim pomůže vymést zpod sedadel kelímky a za odměnu smí dospat přestávku v teple kabiny. Je to nejlepší mobilní penzion v republice — bez recepce, bez televizních poplatků a s výhledem na noční Prahu.</p>
 </div>
 <div class='box'>
-<h2>UŽITEČNÉ HACKY PRO ŽIVOT, ZIMU A PŘEŽITÍ NA PAVLAČI</h2>
-<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Jak přechcat drahotu, zimu a vládní nezájem vlastní hlavou a šikovnýma rukama</div>
-<h3>[1] Hliněné květináčové topení za pětikorunu</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Když venku mrzne a uhlí nebo plyn stojí majlant: vezměte obyčejný neglazovaný terakotový květináč a postavte ho dnem vzhůru na tři obrácené čajové svíčky na plechovém talíři (podložte dvěma matkami M10, aby dovnitř mohl vzduch). Hliněný střep akumuluje teplo a začne vyzařovat příjemné sálavé teplo přímo do místnosti. Ohřeje zkřehlé ruce i malý pokoj.</p>
-<h3>[2] Jak odemknout zaseklou poštovní schránku nebo visací zámek</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Nevolte drahého zámečníka za 1500 Kč! Vezměte dvě obyčejné kancelářské sponky. První ohněte do tvaru 'L' jako páčidlo na spodek vložky a jemně vytvářejte mírný tah ve směru otáčení. Druhou sponku na konci lehce zvlňte kleštěmi, zasuňte nahoru a třikrát jemně 'pročešte' stavítka. Jakmile poslední cvakne, západka povolí. Funguje na 90% starých českých schránek.</p>
-<h3>[3] Ztvrdlý chleba jako z parní pekárny na Biskupcově</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Starou suchou patku chleba nikdy nevyhazujte! Lehce ji omyjte pod proudem studené vody (jen vteřinu, aby navlhla kůrka), zabalte do čisté lněné utěrky a položte na teplý radiátor nebo na obrácený pekáč nad plotýnku na mírný plamen. Pára zevnitř změkčí střídku a kůrka bude křupavá, jako byste ji právě koupili u pekaře.</p>
-<h3>[4] Lék na dunící starou lednici a pračku v garsonce</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Pokud vám stará lednice Calex nebo pračka v noci vibruje podlahou až do postele, kupte v bazaru nebo na zimním stadionu dva staré hokejové puky (á 10 Kč). Podložte jimi přední nožky. Tvrdá vulkanizovaná pryž přesně pohlcuje síťový kmitočet 50 Hz a v bytě bude ticho jako v kostele.</p>
-<h3>[5] Záchrana před ranní šichtou po divoké noci (Dělnický elixír)</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Když se člověk probudí v 5:30 s hlavou jako střep a v 6:00 musí stát u mašiny: do sklenice nalijte deci láku z kyselých okurek, přisypte půl lžičky jedlé sody a doplňte studenou vodou. Vypít naráz, nechat vyšumět v žaludku. Kyselina octová se sodou srovná pH, draslík nakopne srdce a do deseti minut můžete vzít do ruky kladivo.</p>
-<h3>[6] Oživení vyschlého lihového fixu a čisté brýle na čtení</h3>
-<p style='font-size:7.5pt; white-space: pre-line;'>Vyschlému fixu kápněte do zadní plsti tři kapky Alpy Francovky — píše dalších půl roku. A zamlžené brýle na čtení nemyjte drahými spreji z optiky: stačí kapka saponátu na nádobí, opláchnout vlažnou vodou a vyleštit kouskem novinového papíru. Tiskařská čerň na novinách obsahuje jemný uhlík, který zanechá sklo křišťálově čisté beze stop mastnoty.</p>
+<h2>SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Detailní technická inventura změn, kernelu, sítí, mountů a časových standardů po týdnech</div>
+<h3>[1] [TÝDEN W44] Vyřazení stanice Dell OptiPlex 790 a konsolidace disků</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Stará stanice Dell OptiPlex 790 byla po 15 letech provozu bezpečně odstavena. Uživatelský profil z Windows 7 (4.2 GB dat: Plocha, Dokumenty, Obrázky) byl zmigrován do bazina:/mnt/ssd/dell_backup/. Oba externí USB disky (WD My Passport 466GB a Seagate Expansion 1TB) byly trvale přepojeny na bazinu a jsou z ní exportovány do sítě přes NFSv4 a Sambu.</p>
+<h3>[2] [TÝDEN W44] Pracovní stanice Bazina: Debian 13 Trixie & GPU AMD Navi 10</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Na stanici bazina proběhlo smazání pozůstatků Windows, čistá instalace Debianu 13 (Trixie), zprovoznění ovladačů amdgpu s proprietárním firmwarem a ROCm OpenCL. Zvukový výstup byl trvale přesměrován na HDMI monitor ASUS VX248 pomocí konfigurace WirePlumber (50-default-hdmi.conf, priorita 1500). Interní 1TB SSD zformátován na ext4 a připojen jako /mnt/ssd.</p>
+<h3>[3] [TÝDEN W44] Tiskový a skenovací server Brother DCP-J4120DW</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Multifunkční zařízení Brother DCP-J4120DW na bazině zprovozněno jako síťový tiskový a skenovací server. Nainstalován 32bit i386 CUPS filtr a skenovací démon brscan-skey. Vytvořen Antigravity skill 'fleet-print' pro 600 DPI monochromatický tisk výkresů v poměru zlatého řezu (φ = 1.618) a nástroj 'scan-book' (skill fleet-scan) pro pohodlné knižní skenování z terminálu i displeje tiskárny.</p>
+<h3>[4] [TÝDEN W44] Gesture Conductor (PixelSense) & PiJockey DRM/KMS</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Optický detektor dirigentských gest PixelSense byl z Pythonu kompletně přepsán do čistého C (V4L2 mmap zero-copy DMA, 1-Euro kinematics filtr, binární OSC, latence pod 0.2 ms). Vytvořena nativní Android aplikace (Camera2 + AAudio). Na uzlu boxC (Raspberry Pi 4) byl zprovozněn PiJockey s přímým DRM/KMS scanoutem bez X11/Waylandu.</p>
+<h3>[5] [TÝDEN W45] Záchrana kalendáře OKsoftware 2006 (Borland Delphi .imp)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Z archivních ploten Dellu vydolován zapomenutý kalendář 'Svátky a výročí 2006'. Reverzním inženýrstvím byl rozluštěn proprietární binární formát Borland Delphi streamu (.imp), napsán převodník '~/bin/imp2ics' pro export do univerzálního standardu RFC 5545 ICS a připraven skript '~/bin/vyroci' pro spouštění původní aplikace pod Wine.</p>
+<h3>[6] [TÝDEN W45] Terminátor 4-Grid WASD & Devilspie matice napříč flotilou</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Zrušen chaos plovoucích oken na t520: vytvořena přesná 2x2 matice čtyř terminálů ('term4') s přirozeným pohybem prstů přes klávesy AWSD (<Alt>w/s/a/d). Na celou flotilu (t520, bazina i boxC) nasazen správce Devilspie, který automaticky ukotvuje každou novou instanci terminálu na vyhrazené místo bez sahání na myš.</p>
+<h3>[7] [TÝDEN W45] Paměťový profil zram0 na stanici t520</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Pro eliminaci záseků mechanického disku při vysokém zatížení RAM byl na stanici t520 zprovozněn komprimovaný zram0 swap (algoritmus zstd, velikost 7.6 GB, priorita 100) a doladěny parametry jádra vm.swappiness=100 a vm.dirty_ratio=10.</p>
+<h3>[8] [TÝDEN W45] Velká síťová migrace na TP-Link Archer VR400 (192.168.1.0/24)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Kompletní přepojení celé flotily ze starého routeru Zyxel na gigabitový router TP-Link Archer VR400. Nové IP adresy: t520 (192.168.1.100 eth, 192.168.1.102 wlan), boxC (192.168.1.101 eth), bazina (192.168.1.104 eth), android (192.168.1.103 wlan). Převedeny SSH konfigurace, soubory /etc/hosts a rodinné webové služby na doméně pešek.com.</p>
+<h3>[9] [TÝDEN W45] NBD 8GB síťový RAM swap z baziny</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Na bazině byl v paměti vytvořen 8GB tmpfs ramdisk (/mnt/ramdisk/swap_t520.img) a exportován po síti přes nbd-server (port 10809). Na stanici t520 se připojuje skriptem '~/bin/nbd-swap start' jako síťový blokový oddíl /dev/nbd0 s prioritou 100, což t520 poskytuje celkem 16 GB bleskového RAM swapu.</p>
+<h3>[10] [TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) se automaticky připojují přes systemd.automount. Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo.</p>
+<h3>[11] [TÝDEN W45] Stratum 1 atomová synchronizace času</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Démon chrony na t520, bazina i boxC byl přímo napojen na národní Stratum 1 cesiové atomové hodiny v Praze (tik.cesnet.cz, tak.cesnet.cz, ntp.nic.cz) s pingem pouhých 7.3 ms. t520 zároveň slouží jako lokální NTP server pro flotilu. Odchylka času mezi bazinou a t520 je pouhých 9 mikrosekund.</p>
+<h3>[12] [TÝDEN W45] Hardware IEEE 1588 PTP Grandmaster na stanici t520</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Na stanici t520 byl aktivován křemíkový hardware PTP čip síťové karty Intel 82579LM (/dev/ptp0). Služba phc2sys zrcadlí atomový čas jádra do hardwarového oscilátoru síťovky s odchylkou pouhých 6 nanosekund. Démon ptp4l běží v roli Grandmastera a vysílá PTP rámce přes switch Archeru na bazinu i boxC.</p>
+<h3>[13] [TÝDEN W45] Logo sezení s Lili za kuřecí řízek: Functional Czech (#79ACE4)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>V podkroví proběhlo intenzivní sezení s Lili. Značka Functional Czech byla matematicky rekonstruována v čistém vektorovém SVG z remake.svg, srovnána typografie s nízkými litérami a sestaven šestistránkový brand manuál v XeLaTeXu. Paleta byla vyladěna pro psychologické bezpečí unavených studentů (vzdušná modrá #79ACE4, státní červená #D7141A a krémový podklad #FAF6EE). Autorská práce vyrovnána poctivým domácím kuřecím řízkem z litinové pánve namísto korporátních byrokratických smluv.</p>
+<h3>[14] [TÝDEN W45] Sub-mikrosekundový benchmark jitteru netjitter & jitter-ping</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Vyvinut měřicí nástroj 'netjitter' v čistém POSIX C a doplňkový bash skript 'jitter-ping'. Umožňuje sub-mikrosekundové měření jitteru a jednosměrného zpoždění (One-Way Delay) síťových rámců přes hardwarové PTP časové značky. Projekt byl publikován na GitHubu (K0F/netjitter) a zrcadlen po flotile.</p>
+<h3>[15] [TÝDEN W45] Centrální VPN brána flotily na uzlu boxC (WireGuard + OpenVPN)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Headless uzel boxC zkonfigurován jako centrální VPN hub flotily. Zprovozněn WireGuard (port 22222 UDP, rozsah 10.39.9.0/24) i OpenVPN (port 1194 UDP 10.39.10.0/24 a TCP 10.39.11.0/24). Vygenerovány šifrovací klíče a profily pro všechny uzly (t520, bazina, penguin, android).</p>
+<h3>[16] [TÝDEN W45] RTL-SDR odečet měřičů topení na 868.95 MHz (sdr-heat-scanner)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>RTL-SDR dongle na t520 byl osvobozen z blokace systémovým démonem rngd (RNGD_OPTS="-x rtlsdr"). Vytvořen autonomní skener '~/bin/sdr-heat-scanner' zachycující pakety Wireless M-Bus (Mode C&T, protokol 104) z poměrových měřičů tepla na radiátorech a ukládající telemetrii do ~/src/observator/data/heat_meters.jsonl.</p>
+<h3>[17] [TÝDEN W45] otop telemetrický monitor flotily s osciloskopem 50Hz sítě</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>btop byl přebudován na terminálový monitor flotily 'otop' (src/observator/otop) s integrovaným osciloskopem fázového driftu 50Hz sítě v čistém C a maticí stavů všech 5 uzlů flotily. Nativní C beacon dispečer 'fleet-beacon' odstranil závislost na Pythonu napříč architekturami x86_64 i aarch64.</p>
+<h3>[18] [TÝDEN W45] Odpojení routeru ZyXEL & migrace set-top boxu gxbox (192.168.1.107)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Router Zyxel (Danish member) byl po letech věrné služby se ctí odpojen. Multimediální set-top box gxbox (Tesla TE-300) byl přepojen na gigabitový switch Archeru (192.168.1.107). Vytvořeny CLI nástroje 'cast-gxbox' a 'stream-gxbox' s automatickou detekcí DMR pro okamžité UPnP/DLNA streamování.</p>
+<h3>[19] [TÝDEN W45] Hardwarový acpid hook pro t520 (ztlumení ALSA zvuku při zavření víka)</h3>
+<p style='font-size:7.5pt; white-space: pre-line;'>Zrušen pádový S3 spánkový režim při zavření displeje t520 v xfce4-power-manageru a logind.conf. Nasazen přímý acpid skript (/etc/acpi/actions/lid.sh), který při sklopení displeje okamžitě ztlumí všechny ALSA kanály a při otevření je plynule odemkne.</p>
 </div>
 <div class='box'>
-<h2>VAŘME V RYTMU: RECEPTY S CIBULÍ, KTERÉ MUSÍ BEJT DOBRÝ</h2>
-<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kulinářská alchymie pro zedníky, jazzmany a noční chodce // Cibule jako skrytý génius chuti</div>
-<p style='font-size:7.5pt; font-style:italic;'>Žádné nechutné schválnosti! Jídlo musí bejt kurva dobrý, jinak nemá smysl stát u plotny. Vaření je hudba: ostré ťukání nože o dubové prkénko (120 BPM allegro), syčení másla na litině (bílý šum) a pomalý kontrabas táhlého karamelizování. Všechny měšťácké kuchařky zbaběle vynechávají cibuli tam, kde je přitom tajným klíčem k dokonalosti. Když cibuli zkrotíte časem, teplem a správným rytmem, stane se z ní čisté kulinářské zlato. Tady jsou recepty, kde cibule oficiálně nemá co dělat, ale když je ochutnáte v rytmu, už nikdy nebudete vařit jinak.</p>
-<h3 style='margin-top:6px;'>🧅 Jablečno-šalotkový Tarte Tatin (Karamelový rytmus 75 BPM)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Křehké těsto, jablka, cukr, máslo.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Šest podlouhlých šalotek nakrájejte na čtvrtky a pomalu opékejte na pánvi na másle s třtinovým cukrem a snítkou tymiánu přesně 12 minut (75 BPM), dokud nezesklovatí a nepustí přírodní sirup. Přidejte nakrájená kyselá jablka (Boskoop nebo Reneta). Přikryjte kruhem těsta a upečte dozlatova. Přírodní cibulové cukry se propojí s jablečným pektinem v neuvěřitelnou, máslově hlubokou karamelovou chuť. Sladko-slaný zázrak, který voní po celé pavlači.</div>
-<h3 style='margin-top:6px;'>🧅 Pohankové galetky s cibulovým džemem a sýrem (120 BPM staccato)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suché palačinky potřené taveným sýrem.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Červená cibule krájená v ostrém rytmu nože (ťuk-ťuk-ťuk-ťuk). Půl kila cibule na tenká kolečka, dvě lžíce másla, lžíce medu, lžíce jablečného octa, špetka soli a drceného pepře. Dusit 25 minut na mírném plamenu do temně fialového marmeládového lesku. Do horké křupavé pohankové placky zabalte lžíci tohoto cibulového džemu a plátek zralého sýra nebo žižkovského tvarohu. Dokonalý kontrast sladkosti, kyselosti a křupavosti.</div>
-<h3 style='margin-top:6px;'>🧅 Hustá česnečka s cibulovým grilovaným chlebem (40 BPM largo)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Voda z masoxu s plovoucím stroužkem česneku.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Základem dobré česnečky není jen česnek, ale dvě celé velké žluté cibule orestované na vepřovém sádle s drceným kmínem do tmavě oříškové barvy. Teprve pak zalijte bramborovým vývarem a utřený česnek přidejte až nakonec mimo var. Krajíc starého chleba potřete sádlem a opečte na pánvi s tenkými plátky cibule, dokud na střídce nezkřehne. Poctivé jídlo s hlubokou chutí, které postaví na nohy i polomrtvého zedníka.</div>
-<h3 style='margin-top:6px;'>🧅 Kakaový perník s konfitovanou cibulkou a čokoládou (90 BPM valčík)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suchá perníková buchta z krabice ze supermarketu.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Zní to nečekaně, ale v chuti je to naprostý triumf. Dvě cibule rozvařte doměkka s trochou jablečného moštu a švestkových povidel. Vmíchejte do těsta na perník s perníkovým kořením, žitnou moukou a hořkým kakaem. Cibule v těstě není chuťově poznat jako zelenina, ale dodá mu neuvěřitelnou šťavnatost a vláčnost, takže perník nevyschne ani po pěti dnech. Přelité 70% hořkou čokoládou chutná jako z prvotřídní vídeňské cukrárny.</div>
-<h3 style='margin-top:6px;'>🧅 Žižkovský čaj s praženou cibulovou slupkou a mátou (60 BPM adagio)</h3>
-<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Vyčichlý ovocný čaj z papírového pytlíku.</div>
-<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Stará moudrost našich babiček: čisté vnější suché slupky z cibule zlehka opražte na suché pánvi (30 vteřin, dokud nerozvoní oříškově) a zalijte vroucí vodou společně s lístky máty a lžičkou lesního medu. Žádný zápach cibule: nálev získá rubínovou barvu starého koňaku, plné tělo a jemnou kouřovou linku. Balzám na hlasivky, bolavý krk a noční klid po celodenním shonu.</div>
+<h2>KAMILINY RECEPTY: VYHLEDÁVANÝ POKLAD RODINNÉHO RECEPTÁŘE</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:4px;'>Kompletní faksimile 92 stran ručně psaného sešitu Kamily Peškové // Seřazeno 1..92</div>
+<p style='font-size:7.5pt; font-style:italic;'>Celý sešit 92 ručně psaných receptů paní Kamily Peškové byl digitalizován a bezeztrátově seřazen z původního obráceného pořadí stránek (92..1 na 1..92) do jednoho přehledného PDF svazku (70 MB). Dokument je trvale přístupný a volně ke stažení na https://kamila.pešek.com/KamilaRecepty.pdf. Zde přinášíme výběr osvědčených receptů rodinné kuchyně, které provoněly náš domov:</p>
+<h3 style='margin-top:6px;'>🧅 Bramborové placky na sucho (Pečené na litinovém tálu)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Kupované polotovary plné škrobu a konzervantů.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Vařené brambory ve slupce nechte zcela vychladnout (nejlépe z předešlého dne). Oloupejte, najemno nastrouhejte, přidejte špetku soli a polohrubou mouku v poměru 3:1. Rychle zpracujte vláčné těsto (brambory stáním řídnou). Vyválejte tenké placky a pečte zprudka na suché litinové pánvi nebo tálu plotny, dokud se neobjeví typické hnědé puchýřky. Ihned po sundání potřete rozpuštěným sádlem nebo máslem. Křehké, voňavé a poctivé.</div>
+<h3 style='margin-top:6px;'>🧅 Jablečný koláč s tvarohem a máslovou drobenkou</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Práškový polotovar ze supermarketu.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Křehké těsto ze žloutků, másla a hladké mouky rozválejte na plech. Na něj rozprostřete vrstvu měkkého tvarohu utřeného s vanilkovým cukrem a kapkou rumu. Poklaďte hustou vrstvou nastrouhaných podzimních jablek ochucených skořicí a rozinkami namočenými v tuzemáku. Bohatě posypte poctivou máslovou drobenkou (máslo, hrubá mouka, cukr krupice 1:1:1). Pečte při 180°C dozlatova. Vůně jablek a skořice prostoupí celý dům.</div>
+<h3 style='margin-top:6px;'>🧅 Domácí paštika z drůbežích jater s tymiánem a portským vínem</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Průmyslová paštika plná separátu a mouky.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Čerstvá drůbeží játra očistěte. Na másle orestujte nakrájenou šalotku s čerstvým tymiánem, přidejte játra a zprudka opečte, aby uvnitř zůstala lehce růžová (cca 4 minuty). Zalijte panákem portského vína nebo koňaku a nechte odpařit. Rozmixujte dohladka s kostkami studeného másla (poměr 2:1 játra k máslu) a špetkou muškátového oříšku. Přelijte do misek a zalijte tenkou vrstvou přepuštěného másla s lístkem bobkového listu. Nechte v chladu odležet.</div>
+<h3 style='margin-top:6px;'>🧅 Kynuté buchty s povidly a mákem (Vláčné poctivé těsto)</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Trvanlivé buchty plněné škrobovým gelem.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Vlažné mléko, čerstvé droždí, lžíce cukru a trocha mouky na kvásek. Zpracujte s polohrubou moukou, žloutky, rozpuštěným máslem a špetkou soli ve vláčné těsto, které se nelepí na mísu. Nechte hodinu kynout na teplém místě. Tvořte buchty plněné švestkovými povidly s kapkou rumu nebo mletým mákem svařeným v mléce. Každou buchtu v pekáči ze všech stran poctivě omastěte máslem, aby se po upečení krásně oddělovaly. Pečte dozlatova a po vytažení ještě horké pokapejte máslem s rumem a poprašte vanilkovým cukrem.</div>
+<h3 style='margin-top:6px;'>🧅 Sváteční vánočka z osmi pramenů s mandlemi a rozinkami</h3>
+<div style='font-size:7pt; color:#555;'><strong>Bez cibule (omyl):</strong> Suchá průmyslová pletýnka bez chuti.</div>
+<div style='font-size:7.5pt; margin-top:2px;'><strong>Náprava s cibulí:</strong> Kilo výběrové mouky, čtvrt kila másla, žloutky, citrónová kůra, vanilka, rozinky a sekané mandle. Poctivě propracované tuhé těsto nechte kynout zvolna. Pletení: spodní patro ze čtyř pramenů, střední patro ze tří pramenů a vrchní patro ze dvou stočených pramenů. Před pečením potřete rozšlehaným vejcem a posypte plátky mandlí. Pečte zpočátku zprudka na 200°C a pak zvolna dopékejte na 160°C. Výsledek je nadýchaný jako peřina.</div>
 </div>
 <div class='box'>
 <h2>LIDL TÝDEN: AKČNÍ LETÁK PRO CHUDÝ LID, DŮCHODCE A PRACOVITOU TŘÍDU</h2>
@@ -675,43 +1217,12 @@ Zhasněte světlo. Otevřete okno. Nadechněte se chladného nočního vzduchu. 
 <div style='font-size:7.5pt; margin-bottom:3px;'><strong>• Člověk sedící u stolu:</strong> Vypněte obrazovku aspoň hodinu před spaním. Uvařte si heřmánkový čaj, otevřete starou knihu a uvidíte, jak se vám vrátí klid.</div>
 <div style='font-size:7.5pt; margin-bottom:3px;'><strong>• Noční chodec:</strong> Projděte se po ztichlých uličkách kolem Olšan nebo podél dráhy. Noční město má svou vlastní tichou moudrost pro každého, kdo umí mlčet.</div>
 </div>
-<div class='box' style='border: 2px dashed #555555; background: #e3e3e3;'>
-<h2>XVIII. VELMI RANÉ A POZDNÍ PŘÍSPĚVKY // DEPEŠE NA HRANĚ UZÁVĚRKY</h2>
-<div style='font-size:7.5pt; font-weight:bold; margin-bottom:3px;'>Když noční hlídka potká ranní posly, depeše z roku 1989 a uřícené chodce těsně před páteční 16:00</div>
-<div style='font-size:7pt; font-style:italic; background:#dedede; padding:3px; margin-bottom:5px;'><strong>MOTTO:</strong> HLAVU VZHŮRU, NIKÝM SE NESOUDIT, MILOVAT SAMOTNÝ ŽIVOT A JÍT DÁL.</div>
-<div style='font-size:7pt; color:#555555; margin-bottom:5px;'>UZÁVĚRKA PÁTEK 16:00 CET: Rané noční záblesky (01:00–05:00) a pozdní depeše na poslední chvíli (15:30–15:59) vhazujte do štěrbiny u kamen. Sazečský stůl je připraven na každého opozdilce.</div>
-<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
-<div style='font-size:7pt; font-weight:bold;'>[02:18 CET // NOČNÍ ŠICHTA] — Depeše o datech: Telefon konečně mluví</div>
-<div style='font-size:6.5pt; color:#666;'><em>Od: Dílna v podkroví & noční linka</em></div>
-<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Žádná velká náboženská bitva, ale prosté vítězství nad rozmary sítě. Telefon, co se na mobilních datech tvářil jako poustevník na skále, konečně přijal rodinnou dohodu. Stačilo otočit dvě relé v konfiguraci Syncthingu, nakrmit ho poctivým portem na boxC (22022) a odteď synchronizuje obrázky z kapsy rovnou do tiskového archu, ať je majitel kdekoli. Skutečnost je dostatečně psychedelická sama o sobě, netřeba k tomu vymýšlet zázraky.</div>
-</div>
-<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
-<div style='font-size:7pt; font-weight:bold;'>[02:24 CET // VELMI POZDNÍ PŘÍCHOD ZE SKENERU (1989)] — Citace z pozdního skenu: O svobodě a obzoru na zdi</div>
-<div style='font-size:6.5pt; color:#666;'><em>Od: Karel Brzobohatý: Klášter (poslední strana 21, strojopis 1989)</em></div>
-<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>„Odcházím do zvlněné podzimní krajiny ozářené sluncem. Tíhu překotného dění posledních dnů nechávám daleko za sebou. Radost z volnosti přehlušuje vše ostatní. Pocit svobody je stále silnější. Cesta se příjemně vine malebným údolím. Potok s průzračnou vodou ústí do malé říčky. Vše je tak čisté. Dokonalé. Z návrší nad řekou se rozhlížím do kraje. Hledám směr další cesty. Neznám jej. Nevím kudy dál jít. Nespěchám. Je tu tak hezky. Putuji krásnou podzimní krajinou dál a dál. Blížím se k obzoru namalovaném na zdi.“</div>
-</div>
-<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
-<div style='font-size:7pt; font-weight:bold;'>[02:27 CET // NOČNÍ NÁLEZ V ZÁPISNÍKU] — O básnické pravdě mezi věcmi a kótě +15,230</div>
-<div style='font-size:6.5pt; color:#666;'><em>Od: Pozorovatelna pod Vítkovem // Volná linka</em></div>
-<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>„Být tou básnickou pravdou mezi slovy a tichem, kterou lze spatřit jen v okamžiku klidného prozření. Držet hlavu vzhůru, nikým se nesoudit, milovat samotný život a jít dál. Nehonit se za žádným těžkým potemnělým gruntem, ale chytit to pravé gró věci: horký čaj, přesně změřený sloup, tichou linku a kamaráda na telefonu. A držte lunární čas: vrhá světlo na slunce tam, kde v tu chvíli právě není — vždyť je to slunce, víte to.“</div>
-</div>
-<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
-<div style='font-size:7pt; font-weight:bold;'>[04:45 CET // MEZI SPÁNKEM A ROZBŘESKEM] — Hlášení o nočním průvanu a 50,003 Hz</div>
-<div style='font-size:6.5pt; color:#666;'><em>Od: Chladný tunel Karlín–Žižkov</em></div>
-<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Proudy v Karlíně hučí rovnoměrně, z tunelu pod Vítkovem táhne vlhký podzimní chlad. Šalotky na ranní Tarte Tatin jsou oloupané, litina připravená na plotně. Kdo vstává dřív než v pět, ať si uvaří horký čaj z cibulových slupek, neposlouchá poplašné zprávy a sleduje první noční tramvaj číslo devět.</div>
-</div>
-<div style='border-top:1px dotted #888; padding-top:3px; margin-top:3px;'>
-<div style='font-size:7pt; font-weight:bold;'>[15:55 CET // PĚT MINUT PŘED GILOTINOU] — Poslední varování k cibulovému perníku</div>
-<div style='font-size:6.5pt; color:#666;'><em>Od: Zadýchaný posel s brašnou na schodech</em></div>
-<div style='font-size:7.2pt; line-height:1.25; margin-top:2px;'>Nesu urgentní vzkaz do kuchyně! Do těsta na perník s konfitovanou cibulkou patří jedině poctivá žitná mouka, hořká čokoláda a špetka kardamomu. Pokud to tam nedáte, perník vám v troubě nezatančí valčík na 90 BPM! Sazeči, vsaďte to na stránku za tepla, tiskové válce se už roztáčejí!</div>
-</div>
-</div>
 <div class='box' style='border-width: 2px;'>
 <h2>XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU</h2>
 <div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY</div>
-<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[POŠTOVNÍ SCHRÁNKA A DVEŘE]</strong><br><code>Podkroví Žižkov — zaklepejte třikrát na dřevěné dveře, když se svítí</code><br><em>Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[POŠTOVNÍ SCHRÁNKA A DVEŘE]</strong><br><code>Podkroví na periferii Vinohrad — zaklepejte třikrát na dřevěné dveře, když se svítí</code><br><em>Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.</em></div>
 <div style='font-size:7.5pt; margin-bottom:4px;'><strong>[DOPIS PO PŘÁTELÍCH]</strong><br><code>Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce</code><br><em>Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.</em></div>
-<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[ELEKTRONICKÁ POŠTA]</strong><br><code>krystof.pesek@gmail.com</code><br><em>Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[E-MAIL]</strong><br><a href='mailto:kof@xn--peek-h6a.com' style='color:#000; font-weight:bold; text-decoration:underline;'><code>kof@pešek.com</code></a><br><em>Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.</em></div>
 <div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #555555; padding-top:4px; margin-top:4px;'>Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.</div>
 </div>
 </div>
@@ -728,8 +1239,43 @@ Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pra
 
 • KNIHA BRZOBOHATÉHO, SKENER A KRYSTAL: V noční šichtě jsme zprovoznili poctivé knižní skenování. Dvacet jedna stran strojopisu Karla Brzobohatého o klášteře z roku 1989 prošlo přes krystal skeneru Brother do bezpečí.</div>
 </div>
+<div id='reakce' class='box' style='border: 3px solid #000; background:#fdfdfd; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>
+<h2>REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:10px;'>Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, žádné špehování, poctivý Web 1.0 styl</div>
+<div style='display:flex; flex-direction:column; gap:8px; margin-bottom:14px;'>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-04 18:22] Jarda z pavlače <span style='font-weight:normal; color:#666;'>// Žižkov, Seifertova</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Ten tisk na Brotheru je parádní, četl jsem to u piva v Nádražce. Konečně noviny bez vyskakovacích reklam a korporátního slizu.</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-05 14:10] Lili <span style='font-weight:normal; color:#666;'>// Podkrovní ateliér</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Díky za skvělé logo pro Functional Czech! Vzdušná modrá #79ACE4 sedí přesně a řízek byl zasloužený :)</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-05 21:45] Franta Radioman <span style='font-weight:normal; color:#666;'>// Vítkovský svah</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Měřič topení na 868.95 MHz jsem naladil taky. Krásný čistý signál, žádné cloudové nesmysly.</div>
+</div>
+</div>
+<div style='border-top:2px dashed #000; padding-top:10px;'>
+<div style='font-size:8pt; font-weight:bold; margin-bottom:6px;'>NAPSAT VZKAZ NEBO REAKCI DO REDAKCE:</div>
+<form action='/konzdat/reakce.php' method='POST' style='display:flex; flex-direction:column; gap:6px;'>
+<div style='display:flex; gap:8px;'>
+<input type='text' name='jmeno' placeholder='Vaše jméno nebo přezdívka' required style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>
+<input type='text' name='odkud' placeholder='Odkud píšete (např. Žižkov, Kuřim, dílna...)' style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>
+</div>
+<textarea name='vzkaz' rows='3' placeholder='Váš vzkaz, reakce na články, postřeh z terénu nebo zpráva pro flotilu...' required style='width:100%; box-sizing:border-box; font-family:inherit; font-size:8.5pt; padding:6px 8px; border:2px solid #000; background:#fff;'></textarea>
+<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;'>
+<div style='font-size:8pt;'>
+<strong>Web 1.0 Captcha (proti robotům):</strong> Kolik je 3 + 4? 
+<input type='text' name='captcha' placeholder='výsledek číslem či slovem' required style='font-family:inherit; font-size:8pt; padding:3px 6px; border:2px solid #000; width:160px; background:#fff;'>
+</div>
+<button type='submit' style='font-family:inherit; font-size:8pt; font-weight:bold; background:#000; color:#fff; padding:6px 16px; border:2px solid #000; cursor:pointer;'>[ ODESLAT VZKAZ DO REDAKCE ]</button>
+</div>
+</form>
+</div>
+</div>
 <footer>
-<span>REDAKCE: Kof, Pavel, Bára, Lucia, Matouš, Jakub</span>
+<span>REDAKCE: --τéχνη & kof</span>
 <span>UZÁVĚRKA PŘÍŠTÍHO ČÍSLA: KAŽDÝ PÁTEK 16:00 CET</span>
 <span>TISK: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch</span>
 </footer>
@@ -740,7 +1286,7 @@ Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pra
         <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
         <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
         <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
-        <a href="admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <a href="/konzdat/admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
         <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
     </div>
 
@@ -802,10 +1348,11 @@ Uplynulý týden nebyl o žádném těžkém, potemnělém gruntu, ale o tom pra
         if (wasEditing) toggleEditMode();
 
         try {
-            const resp = await fetch('save.php', {
+            const saveUrl = window.location.pathname.includes('/konzdat/') ? '/konzdat/save.php' : 'save.php';
+            const resp = await fetch(saveUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ html: fullHtml })
+                body: JSON.stringify({ html: fullHtml, path: window.location.pathname })
             });
             const data = await resp.json();
             if (data.status === 'ok') {

@@ -10,6 +10,7 @@ Hlavní strana (index.html a odkaz current) VŽDY ukazuje MINULÉ (již vydané)
 import os
 import sys
 import shutil
+import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -52,6 +53,54 @@ def get_published_issue_info():
     }
 
 
+def maintain_root_issue_links(base_dir):
+    """
+    Zajišťuje, aby pro každé číslo v issues/ existoval platný symbolický odkaz
+    v kořenovém adresáři i uvnitř issues/ (např. Log_26_W46, W46 -> issues/Log_26_W46).
+    Tím se zabrání chybám 404 při proklikávání starších i současných čísel.
+    """
+    issues_d = os.path.join(base_dir, "issues")
+    if not os.path.isdir(issues_d):
+        return
+    for item in os.listdir(issues_d):
+        item_path = os.path.join(issues_d, item)
+        if os.path.isdir(item_path) and re.match(r"^Log_\d{2}_W\d{2}$", item):
+            log_code = item
+            m = re.match(r"^Log_(\d{2})_W(\d{2})$", log_code)
+            aliases = [log_code]
+            if m:
+                y = m.group(1)
+                w = int(m.group(2))
+                aliases.extend([f"W{w}", f"20{y}_W{w:02d}"])
+            for al in aliases:
+                # Link in base_dir -> issues/Log_26_WXX
+                sym_path = os.path.join(base_dir, al)
+                if os.path.islink(sym_path):
+                    try:
+                        os.unlink(sym_path)
+                    except Exception:
+                        pass
+                if not os.path.exists(sym_path):
+                    try:
+                        os.symlink(f"issues/{log_code}", sym_path)
+                    except Exception:
+                        pass
+
+                # Link inside issues/ -> Log_26_WXX
+                if al != log_code:
+                    i_sym = os.path.join(issues_d, al)
+                    if os.path.islink(i_sym):
+                        try:
+                            os.unlink(i_sym)
+                        except Exception:
+                            pass
+                    if not os.path.exists(i_sym):
+                        try:
+                            os.symlink(log_code, i_sym)
+                        except Exception:
+                            pass
+
+
 def main():
     force_publish = False
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -78,20 +127,6 @@ def main():
         os.makedirs(issues_sub, exist_ok=True)
         targets.append(issues_sub)
 
-    # Maintain aliases inside issues/
-    for alias in [year_code, legacy_code]:
-        alias_path = os.path.join(REPO_ROOT, "issues", alias)
-        if os.path.islink(alias_path):
-            try:
-                os.unlink(alias_path)
-            except Exception:
-                pass
-        if not os.path.exists(alias_path):
-            try:
-                os.symlink(log_code, alias_path)
-            except Exception:
-                pass
-
     for tdir in targets:
         md_path = os.path.join(tdir, "issue.md")
         html_path = os.path.join(tdir, "issue.html")
@@ -104,10 +139,12 @@ def main():
         render_ascii(issue, txt_path)
         render_latex(issue, tex_path)
 
+    # Maintain root symlinks for all issues
+    maintain_root_issue_links(REPO_ROOT)
+
     # Pouze pokud se jedná o naposledy vydané číslo (nebo byl předán příznak --publish),
     # aktualizujeme hlavní stránku index.html a odkaz current!
     if is_published:
-        # Maintain symlink issues/current
         issues_curr = os.path.join(REPO_ROOT, "issues", "current")
         if os.path.islink(issues_curr):
             try:
@@ -119,7 +156,6 @@ def main():
         except Exception:
             pass
 
-        # Maintain root symlink current
         root_current = os.path.join(REPO_ROOT, "current")
         if os.path.islink(root_current):
             try:
@@ -131,7 +167,6 @@ def main():
         except Exception:
             pass
 
-        # Update root index.html / issue.html
         shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(REPO_ROOT, "index.html"))
         shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(REPO_ROOT, "issue.html"))
 
@@ -146,19 +181,7 @@ def main():
                 if os.path.exists(src_f):
                     shutil.copyfile(src_f, os.path.join(dest_issue, fname))
 
-            # Maintain alias symlinks on var_www
-            for alias in [year_code, legacy_code]:
-                v_alias = os.path.join(var_www, "issues", alias)
-                if os.path.islink(v_alias):
-                    try:
-                        os.unlink(v_alias)
-                    except Exception:
-                        pass
-                if not os.path.exists(v_alias):
-                    try:
-                        os.symlink(log_code, v_alias)
-                    except Exception:
-                        pass
+            maintain_root_issue_links(var_www)
 
             if is_published:
                 v_curr = os.path.join(var_www, "issues", "current")
