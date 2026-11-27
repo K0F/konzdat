@@ -6,8 +6,6 @@
 
 <<<<<<< HEAD
 
-=======
->>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Kolem čtvrté hodiny ranní, kdy venku za oknem na Žižkově svítí jen mlha a v terminálu na `t520` tiše tepe padesátihertzová odchylka rozvodné sítě v `/dev/shm/grid50.json`, napadne člověka zdánlivě nevinná technická otázka: *Co by se vlastně v živém linuxovém systému pokazilo, kdybychom ho teď vrátili o hodinu dozadu? A co kdybychom udělali fork systému, který se od této vteřiny rozběhne pozpátku?*
 
 V běžném světě je paměť to, co sahá do minulosti. V operačním systému, jehož hodiny se otočí proti směru příčin a následků, se však minulost a budoucnost prohodí: soubory, které jsme před deseti minutami uložili na disk, leží náhle před námi jako ještě nenarozené události. Člověk se na ně dívá ve výpisu `ls -l` a říká si s tím podivným pocitem déj\`a vu naruby: *jak bych to ještě jen nevzpomněl, vždyť se to přece stane až za čtyřicet minut.*

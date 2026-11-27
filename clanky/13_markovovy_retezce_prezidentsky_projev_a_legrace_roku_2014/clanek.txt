@@ -8,9 +8,6 @@
 
 <<<<<<< HEAD
 
-=======
->>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
-
 
 --- I. NÁLEZ V ARCHIVU: PREZIDENT NA MEZERNÍK ---
 

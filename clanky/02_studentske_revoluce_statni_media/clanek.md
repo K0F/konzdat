@@ -6,8 +6,6 @@
 
 <<<<<<< HEAD
 
-=======
->>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Projdete-li se v těchto listopadových dnech podvečerní Prahou — kolem Národní třídy, přes Ovocný trh nebo vzhůru na větrnou pláň Kavčích hor — narazíte na hloučky studentů s kartony od banánů popsanými tlustým černým fixem. Stojí v sychravém podzimním větru, pískají na plastové píšťalky, rozdávají si čaj z termosek a připomínají vládním úředníkům, že veřejnoprávní rozhlas a televize nepatří žádné politické straně. Je to obraz, který se v českých dějinách vrací s téměř železnou pravidelností, a přesto má v listopadu roku 2026 zvláštní, trochu paradoxní příchuť.
 
 ### Kdo dnes stojí před vysílači a proč

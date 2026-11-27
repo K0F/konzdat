@@ -219,6 +219,13 @@ ARTICLE_META = {
         "subtitle": "Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů",
         "ill": "assets/art27_hitparada_gramodesky_1926.png",
         "caption": "Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric."
+    },
+    "28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory": {
+        "num": "XXVIII",
+        "title": "VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016",
+        "subtitle": "Jak Kryštof Pešek v červenci 2016 zachránil v bednách zapomenutý válečný stůl Friendly Fire, proč Woody Vašulka skládal umění z leteckého hliníku bombardérů B-52 a negativů plošných spojů, temný stín otce nuceně nasazeného ve Zbrojovce a existenciální paradox muže, který teoretizoval paměť strojů v okamžiku, kdy jeho vlastní biologická paměť začala tát",
+        "ill": "assets/friendly_fire_16.png",
+        "caption": "Obr. 28: Woody Vašulka: Table #3 (Friendly Fire), The Brotherhood (1998). Hliníkový stůl, pneumatické písty, padací clony, optické stolice a projekce armádního materiálu."
     }
 }
 
