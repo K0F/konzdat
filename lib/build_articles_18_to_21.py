@@ -199,6 +199,18 @@ ARTICLES = [
         "caption": "Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům.",
         "date": "27. LISTOPADU 2026",
         "issue": "W48"
+    },
+    {
+        "slug": "31_robotizovana_kooperace_a_tarot",
+        "orientation": "portrait",
+        "num": "XXXI",
+        "title": "ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI",
+        "subtitle": "Rozjímání nad existenciálním deníkem osamělého serveru posledniping.cz, falešnými poplachy swapu, tarotovou entropií v ranní údržbě a přechodem od osamělé hlídky ke společné robotizované kooperaci čtyř uzlů flotily přes fleet-board a semafory .locks.",
+        "rubric": "ROBOTIZOVANÁ KOOPERACE, TAROT, POSLEDNIPING.CZ, FLEET-BOARD & .LOCKS",
+        "ill": "assets/art31_robot_tarot.png",
+        "caption": "Obr. 31: Tři arkány robotizované kooperace – Mág (fleet-board zadání), Poustevník (osamělý server posledniping.cz se swapem 871 MB a nulovým vmstatem) a Kolo štěstí (atomické zámky .locks napříč čtyřmi uzly).",
+        "date": "27. LISTOPADU 2026",
+        "issue": "W48"
     }
 ]
 

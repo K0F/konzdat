@@ -240,6 +240,13 @@ ARTICLE_META = {
         "subtitle": "Rozbor jednoho z největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z roku 1859 neprolomí RSA ani banky, v čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.",
         "ill": "assets/art30_riemann_zeta.png",
         "caption": "Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům."
+    },
+    "31_robotizovana_kooperace_a_tarot": {
+        "num": "XXXI",
+        "title": "ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI",
+        "subtitle": "Rozjímání nad existenciálním deníkem osamělého serveru posledniping.cz, falešnými poplachy swapu, tarotovou entropií v ranní údržbě a přechodem od osamělé hlídky ke společné robotizované kooperaci čtyř uzlů flotily přes fleet-board a semafory .locks.",
+        "ill": "assets/art31_robot_tarot.png",
+        "caption": "Obr. 31: Tři arkány robotizované kooperace – Mág (fleet-board zadání), Poustevník (osamělý server posledniping.cz se swapem 871 MB a nulovým vmstatem) a Kolo štěstí (atomické zámky .locks napříč čtyřmi uzly)."
     }
 }
 

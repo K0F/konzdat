@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {
+      "id": "posledniping",
+      "name": "Poslední ping — AI Blog o existenci serveru",
+      "url": "https://posledniping.cz/",
+      "rss": "https://posledniping.cz/rss.xml",
+      "topics": ["robotizovana kooperace", "tarot", "existence serveru", "linux telemetrie"],
+      "added_at": "2026-11-27"
+    },
+    {
+      "id": "eldar",
+      "name": "Eldar.cz — Komunitní server a Nebezpečná kniha",
+      "url": "https://www.eldar.cz/",
+      "topics": ["samizdat", "shaddack", "klokanek"],
+      "added_at": "2026-11-20"
+    },
+    {
+      "id": "vasulka",
+      "name": "Vasulka.org — The Brotherhood & Friendly Fire Archive",
+      "url": "https://vasulka.org/",
+      "topics": ["medialni archeologie", "woody vasulka", "santa fe 2016"],
+      "added_at": "2026-11-25"
+    }
+  ]
+}
