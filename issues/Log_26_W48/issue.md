@@ -12,11 +12,13 @@
 ```
 
 ## EDITORIAL // SLOVA REDAKCE
-> Dámstvo a panstvo, zdravím vás z editorialu 47. čísla online i samodomo tištěného Zinu Konzdat!
+> Dámstvo a panstvo, zdravím vás z editorialu 48. čísla online i samodomo tištěného Zinu Konzdat!
 
 Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.
 
 Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).
+
+Errata a omluva redakce: Z kruhů blízkých autorům se nám dostalo laskavého a s úsměvem míněného upozornění na nepřesnost v časové ose vzniku rozsáhlého rukopisu Nebezpečné knihy (Článek IV). V našem textu jsme otrocky převzali údaj o jedenácti letech podle staršího počítadla na webu. Ve skutečnosti však práce na díle probíhají nepřetržitě již od roku 2010 — rok 2026 je tak úctyhodným šestnáctým rokem (2010–2026) tohoto vyvzdorovaného titulu. Redakce se za nepozornost omlouvá, v archivním znění traktátu byla chronologie napravena. Zároveň s radostí kvitujeme připomenutí spřízněného odkazu na Poslední ping (posledniping.cz), jehož správcovská poetika zápasu s fyzickým železem a nočními restarty je naší podkrovní dílně nanejvýš blízká.
 
 Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.
 
@@ -956,8 +958,8 @@ Veškerý kód, firmware pro Arduino, řídicí skripty i záchranná dokumentac
 ### [TRAKTÁT 29] Ranní seed pod bodem mrazu (27. 11. v 10:00):
 > *Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.*
 
-![Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.](../../../../assets/plate_w45_06_malostranske_noc.png)
-*Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.*
+![Obr. 29: První sníh na vinohradských střechách z okna podkroví, 26. 11. 2026 v 19:16 (1-bit Floyd-Steinberg Xerox, Syncthing DCIM).](../../../../assets/art29_prvni_snih_20261126.png)
+*Obr. 29: První sníh na vinohradských střechách z okna podkroví, 26. 11. 2026 v 19:16 (1-bit Floyd-Steinberg Xerox, Syncthing DCIM).*
 
 Ve čtvrtek 26. listopadu 2026 v devatenáct hodin spadla nad Prahou první vločka. Neohlásila se. Nesvítila, nevyhrála žádnou předpověď, jen se posadila na chodník a začala počítat. Podle staré pranostiky měl svatý Martin přijet na bílém koni už jedenáctého. Letos přijel o patnáct dní později a kůň se zpozdil ještě o kousek navíc.
 
@@ -1138,6 +1140,9 @@ Riemannova hypotéza je kosmickým řádem prvočíselné krajiny. Říká nám,
 
 ### [2026-11-05 21:45] Franta Radioman // Vítkovský svah
 > Měřič topení na 868.95 MHz jsem naladil taky. Krásný čistý signál, žádné cloudové nesmysly.
+
+### [2026-11-26 22:40] Hlas ze sítě // Od terminálu a kamer
+> Pročítal jsem redakční pult a narazil na hezkou zmínku o zdejších krajích, která mne potěšila. Ale web Knihy kecá, děláme ji od roku 2010, takže nějakej 16. rok ;-))))) Editorial je boží. Nikdy mne nenapadlo ty dennodenní IT starosti přetavit do vyprávění. Znáte https://posledniping.cz/ ? Jestli něco napíšu, neslibuju, jsem rád, že stíhám, co mám, ale třeba se i stane. Zdar a sílu!
 
 *Máte vzkaz, reakci nebo hlášení z terénu? Napište do knihy návštěv na http://pešek.com/konzdat/#reakce (stačí vyřešit jednoduchou Web 1.0 captchu 3 + 4).*
 
