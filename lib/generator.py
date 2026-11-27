@@ -21,8 +21,10 @@ def load_approved_map(konzdat_root=None, sync_from_remote=True):
     clanky_dir = os.path.join(konzdat_root, "clanky")
     os.makedirs(clanky_dir, exist_ok=True)
     app_file = os.path.join(clanky_dir, "approved.json")
-    # Pull latest web approvals from boxC when running on workstation
-    if sync_from_remote and not os.environ.get("KONZDAT_NO_PULL_APPROVED") and not app_file.startswith("/var/www/"):
+    # Pull latest web approvals from boxC when running on workstation (NOT on boxC itself!)
+    import socket
+    is_boxc = (socket.gethostname().lower() == "boxc")
+    if sync_from_remote and not is_boxc and not os.environ.get("KONZDAT_NO_PULL_APPROVED") and not app_file.startswith("/var/www/"):
         if os.path.isdir(os.path.expanduser("~/.ssh")):
             try:
                 subprocess.run(
@@ -38,7 +40,7 @@ def load_approved_map(konzdat_root=None, sync_from_remote=True):
             with open(app_file, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 if isinstance(data, dict):
-                    approved = {k: bool(v) for k, v in data.items()}
+                    approved = {k: v for k, v in data.items()}
         except Exception:
             pass
     return approved
@@ -83,7 +85,18 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
             try:
                 dt = datetime.strptime(day, '%Y-%m-%d')
                 match = False
-                if target_week == 47:
+                if target_week == 48:
+                    if (day >= '2026-11-20' and dt.year == target_year) or dt.isocalendar()[1] == 48:
+                        if day == '2026-11-20':
+                            filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
+                            if filtered_entries:
+                                out.append(f"• {day} (po uzávěrce W47 v 16:00) [{len(filtered_entries)} záznamů z terénu]:")
+                                for e in filtered_entries:
+                                    out.append(f"  {e}")
+                            continue
+                        else:
+                            match = True
+                elif target_week == 47:
                     if (day >= '2026-11-13' and dt.year == target_year) or dt.isocalendar()[1] == 47:
                         if day == '2026-11-13':
                             filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
@@ -118,7 +131,7 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
     except Exception:
         return ""
 
-def load_all_articles(konzdat_root=None, only_approved=True):
+def load_all_articles(konzdat_root=None, only_approved=True, target_issue=None):
     if not konzdat_root:
         konzdat_root = REPO_ROOT
     clanky_dir = os.path.join(konzdat_root, "clanky")
@@ -128,9 +141,26 @@ def load_all_articles(konzdat_root=None, only_approved=True):
         d for d in glob.glob(os.path.join(clanky_dir, "[0-9][0-9]_*"))
         if os.path.isdir(d) and not os.path.basename(d).startswith("00_")
     ])
+    
+    target_log_code = None
+    if target_issue:
+        target_log_code = parse_log_identity(target_issue)[0]
+
     for d in dirs:
         slug = os.path.basename(d)
-        is_approved = bool(approved_map.get(slug, False))
+        val = approved_map.get(slug, False)
+        
+        is_approved = False
+        if val is True:
+            # Legacy boolean true: only match if no target_issue specified, or if target is current W48
+            is_approved = True
+        elif isinstance(val, str) and val.strip():
+            val_log = parse_log_identity(val)[0]
+            if target_log_code:
+                is_approved = (val_log == target_log_code)
+            else:
+                is_approved = True
+
         if only_approved and not is_approved:
             continue
         md_file = os.path.join(d, "clanek.md")
@@ -263,7 +293,9 @@ def build_issue(issue_code=None):
     issue_names = {
         44: "ŽÁDNÝ GRUNT, ALE GRÓ // VOLNÁ DATA, CHLADNÉ JITRO A OBYČEJNÝ ŽIVOT",
         45: "O TICHÉM VĚTRU POD VÍTKOVEM A KAMENNÝCH DOMECH",
-        46: "O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV"
+        46: "O ZTRACENÉM ČASE, ATOMECH SÍTĚ A MATICÍCH SMLUV",
+        47: "O JAZYKU, GULÁŠI V TROUBĚ, BANKÁCH A NAPŘÍMENÉM SLOUPCI",
+        48: "O VŠEDNÍM DNI, JAZYKU BEZ SÁDLA, MŮSTCÍCH A OSVOBOZENÉM DISKU"
     }
     issue_name = issue_names.get(week_num, "KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ")
 
@@ -425,6 +457,34 @@ def build_issue(issue_code=None):
         f"{dnes_chronicle_w47}\n\n"
         "--τέχνη & kof"
     )
+
+    dnes_chronicle_w48 = get_dnes_chronicle(dnes_repo_dir, target_week=48, target_year=2026)
+
+    perex_w48 = (
+        f"PEREX VYDÁNÍ {log_code}: KRONIKA SEDMI DNÍ, JAZYK BEZ SÁDLA A OSVOBOZENÝ DISK [METABOLISMUS DÍLNY A FLOTILY — {now.strftime('%d. %m. %Y')}]:\n\n"
+        f"Páteční tiskový cyklus čísla W47 padl v pátek v 16:00 CET. Na výstupním zásobníku tiskárny Brother DCP-J4120DW ještě chladly tiskové archy s 600 DPI monochrome rastrem v písmu IBM Plex Mono. První výtisky odešly po síti a do poštovních schránek, ale v naší dílně se čas nezastavil ani na jedinou minutu. Vstoupili jsme do 48. týdne roku 2026 a pokračujeme v {lun_num}. synodické lunaci. Za oknem podkroví na periferii Vinohrad sychravý listopadový soumrak rozostřuje siluety komínů starých činžáků a na stole chladne plecháček s černou kávou. Vstupujeme do další etapy s vědomím, že zatímco komerční digitální svět se propadá do pastí algoritmického dohledu, syntetického balastu a pronajatých cloudů, my držíme pevně v rukou čisté železo a svobodný kód.\n\n"
+        "1. KOFŮV KULINÁŘSKÝ KÁNON: PĚTIHODINOVÝ GULÁŠ Z JAZYKA 1:1, PŘÍSNĚ BEZ SÁDLA\n"
+        "Během chladného listopadového víkendu jsme do doktríny dílny zapsali nezvratný gastronomický kánon: poctivý pěti-hodinový guláš z hovězího jazyka v poměru 1:1 s cibulí. Žádné komerční sádlo, žádná instantní mouka ani chemické bujóny. Základem je poctivé pomalé zatažení masa a cibule v troubě v těžkém litinovém pekáči, kde se kolagen rozpadá do sametové šťávy a chuť zůstává čistá a hluboká. Jídlo v naší filozofii není pouhým palivem pro tělo, ale přímým prodloužením dílenské integrity: co dáte do hrnce, to se vám vrátí v jasné hlavě a klidných rukou.\n\n"
+        "2. SAZBA KONZDATU VÝHRADNĚ NA VÝŠKU: A4 PORTRAIT, 2 VYVÁŽENÉ SLOUPCE A SAMIZDATOVÁ KŘÍŽOVKA\n"
+        "Provedli jsme zásadní typografickou reformu celého Konzdatu: definitivní sjednocení veškeré sazby výhradně na výšku (A4 portrait 9pt, 2 vyvážené sloupce). Odstranili jsme jakékoliv přetékání rámečků i monospace verbatimu (max 48 znaků na řádek), vyčistili XeLaTeX escapování a dosáhli 100% vizuální parity mezi webovým broadsheetem a 600 DPI tiskovým PDF. Do vydání jsme navíc vložili plnohodnotnou samizdatovou křížovku s tajenkou »POSLI JAZYK DO ROURY A TAHNI BEZ SADLA« doprovázenou nočním programem TV Mystery a přehledem pražských večerek.\n\n"
+        "3. TRAKTÁTY PŘELOMU: BANKOVNÍ OLIGOPOL, CAMUSŮV COMBAT A SANDERSOVA THEODICEA\n"
+        "Redakční rada obohatila katalog o sérii břevnovských traktátů: Traktát XXIII o bankovním oligopolu a měnové ústavě, zkoumající jak soukromé banky skrze úrokové renty vysávají státní rozpočet; Traktát XXIV 'Velká mozaika přelomu' propojující bruselské petrodolary, rehabilitaci Džugašviliho, Paměť národa a teorii Micro vs. Macro; Traktát XXV analyzující hypersonický Orešnik na Dněpru, máslové inferno v Česku, KiCad Apollo a Camusův ilegální deník Combat z roku 1944; Traktát XXVI reflektující křemíkovou theodiceu a bunkry v Silicon Valley podle Bernieho Sanderse; a Traktát XXVII mapující sto let starou šelakovou hitparádu roku 1926.\n\n"
+        "4. INTERVENCE V DIVADLE ABC: 1938ABC A ČTYŘI SAMPY ČERVENÉHO MÍČE\n"
+        "V divadle ABC proběhla úspěšná ostrá zvuková mise projektu 1938ABC. Do stálého výpočetního uzlu Box A byly integrovány 4 nové precizní audio samply pro červený míč, opravena matice map.csv a zkontrolována synchronizace real-time přehrávání. Celý jevištní audio engine funguje spolehlivě bez latence a výpadků.\n\n"
+        "5. SÍŤOVÁ OBRANA, FLEET BEACON A BEZPEČNOSTNÍ MŮSTKY BBCTL\n"
+        "Na serveru boxC jsme zpevnili síťový perimetr: journal-ssh-blocker v součinnosti s drop.sh automaticky detekuje preauth sondy a útoky na neexistující uživatele a shazuje celé /24 CIDR podsítě do nftables. Propojili jsme telemetrii fleet-beacon přes lokální UDP port 9850, nasadili nástroj bbctl v0.15.0 pro self-hosted šifrované můstky Beeper a do Observatoře uložili autoritativní manuál FLEET_COMMANDS.md shrnující všechny nástroje flotily.\n\n"
+        "6. VYLADĚNÍ SYNERGY KVM: CENTRÁLNÍ T520 A FYZICKÝ DISPLEJ :0 NA BOXC\n"
+        "Dlouhodobý rébus se ztrátou kurzoru myši byl definitivně vyřešen. Zjistili jsme, že klient synergyc na boxC byl při startu unesen lokálním SSH tunelem x11-to-t520 na virtuální DISPLAY=:10, kvůli čemuž myš mizela do prázdna namísto zobrazení na fyzickém HDMI monitoru. Do systemd jednotky synergy-client jsme vložili striktní Environment=DISPLAY=:0. Na serveru t520 jsme navíc aktivovali xtestIsXineramaUnaware=true a switchDelay=250ms, čímž vznikla dokonale plynulá lineární KVM plocha: [permafrost vlevo] <-> [t520 ve středu] <-> [boxC vpravo].\n\n"
+        "7. OSVOBOZENÍ 3.4 GB NA ROOTU BOXC A ROTACE XORG LOGŮ\n"
+        "Na kořenovém diskovém svazku serveru boxC hrozilo vyčerpání kapacity (volno kleslo na pouhých 2.5 GB / 91 % zaplněno). Během noční revize jsme uvolnili 3.4 GB místa (volno vzrostlo na 5.9 GB / 78 %): vyčistili a rotovali jsme přebujelý 1GB Xorg.0.log s novým pravidlem logrotate (copytruncate, size 20M), smazali 570 MB apt cache a 1.1 GB go modcache. Zastaralé, nepoužívané webové kořeny jsme bezpečně odsunuli na záložní SSD permafrostu (/mnt/ssd/backups/boxC/).\n\n"
+        "8. KŘEHKÁ POEZIE VŠEDNÍHO DNE: HORKÁ KÁVA A CINKNUTÍ ŠROUBKU\n"
+        "Všechna tato neproniknutelná věda — od Lagrangeových bodů přes borgesovskou reverzibilitu až po tenzory v C — by zůstala chladným cvičením intelektu bez obyčejného lidského tepla. Síla naší dílny pramení z vůně čerstvého rohlíku z večerky, z kouřící černé kávy v otlučeném plecháčku vedle teplého transformátoru a ze společného smíchu nad tím, že nejhlubší pravdy světa nepotřebují miliardové rozpočty, ale čistou hlavu, svobodné nástroje a přátele u stolu.\n\n"
+        "----------------------------------------------------------------------\n"
+        "DETAILNÍ CHRONOLOGICKÝ DENÍK FLOTILY (REPOZITÁŘ DNES JOURNAL — TÝDEN W48):\n"
+        "----------------------------------------------------------------------\n"
+        f"{dnes_chronicle_w48}\n\n"
+        "--τέχνη & kof"
+    )
     illustrations_w44 = [
         {"id": "plate_01", "file": "assets/plate_01_syncthing_noc.png", "caption": "OBR. 1 — Noční stůl a ticho v podkroví (01:55 ráno, 30. října, Camera). ThinkPad t520, kabely a synchronizace z telefonu přes Syncthing na boxC."},
         {"id": "plate_02", "file": "assets/plate_w44_stul_aparat.png", "caption": "OBR. 2 — Pracovní deska s měřicím přístrojem a kmitočtovým čítačem (25. října, Camera). Křemík a analogový svět v přímém dotyku."},
@@ -453,7 +513,10 @@ def build_issue(issue_code=None):
         {"id": "plate_12", "file": "assets/plate_w45_12_vecerni_stul_t520.png", "caption": "OBR. 12 — Večerní oltář flotily na Žižkově (5. listopadu 20:04). Křemíková stanice ThinkPad t520, ticho v éteru a synchronizace uzlů."}
     ]
 
-    if week_num >= 47:
+    if week_num >= 48:
+        chosen_perex = perex_w48
+        chosen_illustrations = illustrations_w45
+    elif week_num == 47:
         chosen_perex = perex_w47
         chosen_illustrations = illustrations_w45
     elif week_num == 46:
@@ -515,7 +578,7 @@ def build_issue(issue_code=None):
             "— Redakce The Observatoř Konzdat."
         ),
         "perex": chosen_perex,
-        "articles": load_all_articles(REPO_ROOT, only_approved=True),
+        "articles": load_all_articles(REPO_ROOT, only_approved=True, target_issue=issue_id),
         "all_articles_meta": load_all_articles(REPO_ROOT, only_approved=False),
         "manifesto": (
             "MÁME DOST LESKLÝCH DISPLEJŮ A CHLADNÉHO PLASTU. Svět kolem nás je zahlcen křikem firem, "

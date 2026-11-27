@@ -401,6 +401,7 @@ $current_html = file_exists($issue_file) ? file_get_contents($issue_file) : '';
         <div>Otevřená dílna pro přátele, čtenáře a spolupracovníky: pošlete námět na článek, surovou depeši z terénu, inzerát z budoucnosti nebo recept. Uzávěrka každého čísla: <strong>pátek v 16:00 CET</strong>.</div>
         <div class="nav">
             <a href="issue.html" target="_blank">🌐 Aktuální vydání (<?= htmlspecialchars($active_issue) ?>)</a>
+            <a href="clanky/cislo.php" target="_blank" style="background:#004d40; color:#fff; font-weight:bold;">⭐ Články v čísle (<?= htmlspecialchars($active_issue) ?>)</a>
             <a href="clanky/" target="_blank">🗳️ Katalog traktátů &amp; [APPROVED]</a>
             <a href="perex/" target="_blank">🧭 Perex (Kronika flotily)</a>
             <a href="issue.pdf" target="_blank">📄 Tiskové PDF (600 DPI)</a>

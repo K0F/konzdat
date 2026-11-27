@@ -22,7 +22,7 @@ def main():
     log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
     issue = build_issue(log_code)
 
-    # Support both workstation layout (issues/Log_26_W47) and boxC web root layout (Log_26_W47)
+    # Support both workstation layout (issues/Log_26_W48) and boxC web root layout (Log_26_W48)
     targets = []
     web_dir = os.path.join(REPO_ROOT, log_code)
     issues_sub = os.path.join(REPO_ROOT, "issues", log_code)
@@ -31,6 +31,33 @@ def main():
     if os.path.isdir(issues_sub) or not targets:
         os.makedirs(issues_sub, exist_ok=True)
         targets.append(issues_sub)
+
+    # Maintain symlinks inside issues/
+    for alias in [year_code, legacy_code, "current"]:
+        alias_path = os.path.join(REPO_ROOT, "issues", alias)
+        if os.path.islink(alias_path):
+            try:
+                os.unlink(alias_path)
+            except Exception:
+                pass
+        if not os.path.exists(alias_path):
+            try:
+                os.symlink(log_code, alias_path)
+            except Exception:
+                pass
+
+    # Maintain root symlink current
+    root_current = os.path.join(REPO_ROOT, "current")
+    if os.path.islink(root_current):
+        try:
+            os.unlink(root_current)
+        except Exception:
+            pass
+    if not os.path.exists(root_current):
+        try:
+            os.symlink(f"issues/{log_code}", root_current)
+        except Exception:
+            pass
 
     for tdir in targets:
         md_path = os.path.join(tdir, "issue.md")
@@ -43,6 +70,26 @@ def main():
         shutil.copyfile(html_path, idx_path)
         render_ascii(issue, txt_path)
         render_latex(issue, tex_path)
+
+        # Update root index.html / issue.html if this is the active issue
+        shutil.copyfile(html_path, os.path.join(REPO_ROOT, "index.html"))
+        shutil.copyfile(html_path, os.path.join(REPO_ROOT, "issue.html"))
+
+    # If running in /home/kof/src/konzdat, sync to /var/www/html/konzdat
+    var_www = "/var/www/html/konzdat"
+    if REPO_ROOT != var_www and os.path.isdir(var_www):
+        try:
+            # Sync issue directory
+            dest_issue = os.path.join(var_www, "issues", log_code)
+            os.makedirs(dest_issue, exist_ok=True)
+            for fname in ["index.html", "issue.html", "issue.md", "issue.txt", "issue.tex"]:
+                src_f = os.path.join(issues_sub, fname)
+                if os.path.exists(src_f):
+                    shutil.copyfile(src_f, os.path.join(dest_issue, fname))
+            shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(var_www, "index.html"))
+            shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(var_www, "issue.html"))
+        except Exception:
+            pass
 
 if __name__ == "__main__":
     main()

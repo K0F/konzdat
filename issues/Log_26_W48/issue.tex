@@ -1,0 +1,1228 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\monofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\definecolor{tretinas}{gray}{0.333}
+\definecolor{devitinab}{gray}{0.889}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+\sloppy
+\emergencystretch=3.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W48}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: 332. SYNODICKÁ LUNACE}}
+\fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W48}}\par\vspace{3pt}
+{\small\foliofont \textbf{O VŠEDNÍM DNI, JAZYKU BEZ SÁDLA, MŮSTCÍCH A OSVOBOZENÉM DISKU // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 21 - NOV 27, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA:WANING] Ubývající Měsíc (Waning Gibbous) | Phase: 0.599 | Illumination: 90.7\%}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
+{\itshape\small Dámstvo a panstvo, zdravím vás z editorialu 47. čísla online i samodomo tištěného Zinu Konzdat!\par\vspace{2pt} Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.\par\vspace{2pt} Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).\par\vspace{2pt} Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci --- posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.\par\vspace{2pt} → Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php → Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/ → Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/ → Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/\#reakce | E-mail do strojovny: kof@pešek.com\par\vspace{2pt} Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\par\vspace{2pt} Pojďme to trochu rozbít))\par\vspace{2pt} --- kof \& Techné (τέχνη)}}}
+\vspace{6pt}
+\begin{multicols}{2}
+\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W48}
+}}\par\vspace{3pt}
+{\scriptsize\textit{Soubor 5 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XXIII] NOČNÍ PŘEPADOVÁ KONTROLA NA BULOVCE: ANATOMIE KÓDU 00999, AUDIT POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{O tom, co se stane, když revizní lékaři VZP a státní inspekce začnou porovnávat elektronické dekurzy s docházkovými pípačkami RFID na pavilonu 7, proč mladé sekundářky slouží 32 hodin v kuse a jak se virtuální body ze sazebníku mění v legální šikanu}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art23_bulovka_inspekce.png}\\[1pt]
+{\tiny\textit{Obr. 23: Srovnávací bilanční matice revizní zprávy VZP a Státního zdravotního dozoru: časové razítko příchodového terminálu RFID vs. signace dekurzů s kódy 00901, 00999 a 25211 na lůžkovém oddělení FN Bulovka.}}
+\end{center}\vspace{3pt}
+Pátek, půl čtvrté ráno. Mlha od Vltavy stoupá po svahu Libně vzhůru kolem Rokosky k~Budínově ulici. V~pavilonu 7 Fakultní nemocnice Bulovka bliká zářivka nad lůžkovým traktem a~vzduch voní sterilním fenolem, lékárenským lihem a~studenou kávou ze zapomenutého plastového kelímku. Zvenčí areál vypadá jako spící město z~počátku minulého století, uvnitř však běží chladný účetní a~vyšetřovací algoritmus, který nemá se záchranou lidských životů téměř nic společného.
+
+V~suterénní zasedačce vedle ředitelství už třetí týden sedí kontrolní tým složený z~revizních lékařů Všeobecné zdravotní pojišťovny (VZP) a~inspektorů Státního úřadu pro kontrolu zdravotní péče (SÚKZP) vyslaných Ministerstvem zdravotnictví. Na stolech leží stohy vytištěných chorobopisů a~vedle nich otevřené notebooky s~revizním modulem pojišťovny. Jejich cíl není medicínský, nýbrž finančně-penitenciární: prokázat, že nemocnice vykazuje fiktivní či neprovedené úkony, a~srazit čtvrtletní úhrady v~systému CZ-DRG o~desítky milionů korun.
+
+V~křížové palbě mezi vedením nemocnice, revizními auditory a~rozpočtovou krizí však nestojí management, ale ti nejzranitelnější na samotném spodku hierarchie: mladé sekundární lékařky a~rezidentky, které v~libeňských pavilonech slouží nezákonné dvaatřicetihodinové šichty.
+
+
+\textbf{Dekurz versus pípačka: Křížový výslech v~databázi}
+
+
+Základním nástrojem současné revizní kontroly už dávno není pouhé listování papírovými kartami. Auditoři pojišťovny si vyžádali kompletní transakční log nemocničního informačního systému (NIS) a~spárovali jej s~docházkovým systémem docházky a~RFID čtečkami na vstupech do jednotlivých pavilonů\textsuperscript{[1]}. 
+
+Pokud sekundární lékařka v~dekurzu pacienta ve 03:15 ráno podepsala elektronickou signaturou kód \textbf{00901} (cílené vyšetření) nebo signální kód \textbf{00999} (vykázání klinického kontaktu u~lůžka), ale její RFID čip zaznamenal průchod turniketem mezi pavilonem 7 a~pavilonem 10 ve 03:13, revizní algoritmus označí úkon za „fyzicky neproveditelný“. 
+
+Výkon je okamžitě škrtnut, nemocnici je vyměřena penále podle § 42 zákona č. 48/1997 Sb.\textsuperscript{[2]} a~primariát přenáší tlak přímo na sloužící lékařku, která má nesrovnalost písemně obhájit.
+
+
+\textbf{Svědectví zevnitř: MUDr. K. P. a~MUDr. E. Š.}
+
+
+V~redakci Konzdatu jsme shromáždili podrobné výpovědi dvou sekundárních lékařek, které na Bulovce působí v~předatestační přípravě na infekčním a~interním příjmu. Z~důvodu ochrany před profesní likvidací a~disciplinárním řízením jejich skutečná jména neuvádíme.
+
+> \emph{„Nastoupila jsem v~pátek v~7:00 ráno. Po celém dni na ambulanci a~oddělení mi v~15:30 začala noční příslužba. Na celém pavilonu zůstávají dvě lékařky na šedesát těžkých pacientů, z~toho polovina jsou komplikované sepse, geriatričtí pacienti s~demencí a~těžké jaterní cirhózy z~celého spádového území Prahy 8 a~Středočeského kraje,“} popisuje \textbf{MUDr. K. P.} (28 let).  
+
+> \emph{„Kolem druhé ráno začal na lůžku 12 dekompenzovat pacient s~ascitem. Musela jsem provést urgentní punkci (kód 25211), mezitím sestra hlásila zástavu na trojce. Běhala jsem v~plášti mezi patry, neměla jsem ani vteřinu sednout k~počítači. Dekurzy a~kódování píšete zpětně ve čtyři ráno z~poznámek načmáraných na rukavici nebo kousku receptu. A~druhý den přijde revizor z~pojišťovny a~řekne vám, že kód 00999 vám neuzná, protože jste podle pípnutí na kávomatu byla o~patro jinde. Je to naprosté ponížení.“}
+
+Druhá z~lékařek, rezidentka \textbf{MUDr. E. Š.} (29 let), upozorňuje na systematické vydírání ze strany vedení oddělení:
+
+> \emph{„Vedení nemocnice ví, že základní paušál za pacienta nepokryje ani náklady na infuze a~antibiotika. Proto je z~vrchu vyvíjen neformální, ale brutální tlak: musíte vykázat maximální bodové ohodnocení. Říkají tomu ‚optimalizace kódování‘. Když napíšete obyčejné vyšetření, primář vás seřve, že oddělení kvůli vám prodělává. Když ale úkony nakódujete tak, jak management požaduje, a~přijde hloubková kontrola VZP, vedení dá ruce pryč a~řekne, že jde o~individuální pochybení mladé nezkušené lékařky. Sloužíme 32 hodin v~kuse, porušujeme zákoník práce\textsuperscript{[3]}, a~ještě nám hrozí, že po nás nemocnice bude vymáhat neuznané korekce.“}
+
+
+\textbf{Anatomie kódů: Bodový sazebník jako nástroj trestu}
+
+
+Podle vyhlášky MZ ČR č. 134/1998 Sb.\textsuperscript{[4]} má každý zdravotní výkon přesně stanovenou minutovou režii a~bodovou hodnotu:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent KÓD   NÁZEV VÝKONU (VYHL. 134/1998) \par
+\noindent \ \ \ \ \ \ ČAS  BODY\par
+\noindent \par
+\noindent ------------------------------------\par
+\noindent \ \ -------------\par
+\noindent \par
+\noindent 00901 CÍLENÉ VYŠETŘENÍ LÉKAŘEM      \par
+\noindent \ \ \ \ \ 20m   215\par
+\noindent \par
+\noindent 00999 SIGNÁLNÍ KÓD - ÚSTAVNÍ PÉČE   \par
+\noindent \ \ \ \ \ \ --    10\par
+\noindent \par
+\noindent 25211 PUNKCE A\textasciitilde{}EVAKUACE ASCITU      \par
+\noindent \ \ \ \ \ 30m   348\par
+\noindent \par
+\noindent 09513 KANYLACE PERIFERNÍ ŽÍLY       \par
+\noindent \ \ \ \ \ 15m   112\par\vspace{2pt}}}
+
+Vtip spočívá v~tom, že časové normy jednotlivých výkonů jsou aditivní. Pokud sloužící lékařka během noční dvanáctihodinovky vykáže péči o~30 lůžkových pacientů s~kontrolním vyšetřením (30 × 20 minut = 600 minut = 10 hodin čistého času), plus dvě punkce a~pět zavedení kanyl, revizní software VZP vyhodnotí směnu jako „časově přepjatou“ (kapacitní přetížení přesahující 100 \% fondu). 
+
+Výsledek? Pojišťovna jednoduše paušálně zkrátí úhradu o~30 až 40 procent a~označí péči za „formální“. Lékařka je postavena před absurdní volbu: buď pacienta neošetřit, nebo úkon provést zadarmo a~bez záznamu, anebo záznam vytvořit a~čelit obvinění z~podvodu.
+
+
+\textbf{Státní inspekce a~zatajený protokol}
+
+
+Podle interního dokumentu č. j. 2026/88-REV, do něhož měla redakce Konzdatu možnost nahlédnout, zjistila státní inspekce ve FN Bulovka během prvních tří kvartálů roku 2026 celkem 1 420 sporných signací v~celkové hodnotě přes 14,8 milionu Kč. 
+
+Místo toho, aby inspekce poukázala na chronický personální podstav a~fatální selhání organizace práce, navrhla zavedení biometrických snímačů přímo u~lůžek pacientů: lékař by se musel před každým kontaktem s~nemocným identifikovat otiskem prstu na tabletu připevněném k~pelesti postele.
+
+Tento kafkovský technologický krunýř neřeší vyhoření lékařů ani nedostatek sester. Proměňuje nemocnici v~digitální panoptikon, kde je pacient pouhým nosičem DRG kódů a~lékař štvanou zvěří mezi pojišťovnou a~administrativou.
+
+Zatímco v~suterénu úředníci počítají desetiny bodů, na pavilonu 7 v~Libni se otevírají dveře sanitky a~mladá sekundářka si nasazuje gumové rukavice k~dalšímu nočnímu příjmu.
+
+
+\textbf{Zdroje a~poznámky pod čarou}
+
+
+\textbf{[1]}\ \emph{Směrnice FN Bulovka č. 14/2024 o~provozu elektronického docházkového a~identifikačního systému RFID a~nemocničního informačního systému (NIS).} Interní předpis poskytovatele.\\
+
+\textbf{[2]}\ \emph{Zákon č. 48/1997 Sb., o~veřejném zdravotním pojištění.} § 40 (podmínky úhrady), § 42 (kontrola poskytnuté péče revizním lékařem, penále a~smluvní pokuty).\\
+
+\textbf{[3]}\ \emph{Zákon č. 262/2006 Sb., zákoník práce.} § 93 a~§ 93a (další dohodnutá práce přesčas ve zdravotnictví, limit 8 hodin týdně a~povinné nepřetržité odpočinky mezi směnami).\\
+
+\textbf{[4]}\ \emph{Vyhláška Ministerstva zdravotnictví ČR č. 134/1998 Sb., kterou se vydává seznam zdravotních výkonů s~bodovými hodnotami}, ve znění pozdějších předpisů (položky klinických vyšetření 00901, signální kódy 00999, chirurgické punkce 25211).\\
+
+\textbf{[5]}\ \emph{Metodika VZP ČR pro revizní a~kontrolní činnost (Věstník VZP č. 02/2025).} Pravidla pro časovou kolizi souběhu výkonů a~křížovou validaci signatury lékaře.\\
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XXIV] VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Kritický rozbor politické moci bankovního kapitálu, 260 miliard eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art24_global_mosaic_matrix.png}\\[1pt]
+{\tiny\textit{Obr. 24: Srovnávací tripartitní matice: Bankovní hegemonie a Euroclear Brusel vs. Osa paměti (Jáchymov a archivy Memorialu) vs. Kofův litinový hrnec (pomalé 5hodinové tažení uzeného jazyka 1:1, micro vs. macro).}}
+\end{center}\vspace{3pt}
+Předadventní neděle v~pražské kuchyni začíná tichým kovovým cvaknutím digitální váhy. Na misce leží uzený hovězí jazyk a~vedle něj na dřevěném prkénku navršená oloupaná žlutá cibule. Poměr masa ku cibuli na váhu jedna ku jedné. Žádné kompromisy, žádné šizení základního tělesa. Jazyk se nejprve krátce spaří ve vroucí vodě, aby z~něj šla čistě a~bez odporu stáhnout hrubá bílá svrchní kůže. Pod ní se obnaží hutné, tmavě růžové vláknité maso. Žádné sádlo – sádlo škrtnout; cibule a~maso se začnou potit a~pouštět vlastní šťávu přímo na dně těžkého litinového hrnce.
+
+Zatímco se v~litině rozbíhá několikahodinový alchymistický proces – pomalé tažení po dobu rovnající se zhruba 1/36 toho, co toto maso putovalo kolem půli světa v~lodním mrazáku z~Argentiny až do mrazicího boxu nejmenovaného Lidlu na Vinohradské třídě –, za okny leží na střechách těžká listopadová mlha. A~v téže chvíli se napříč celým evropským kontinentem – od bruselských finančních depozitářů přes polské pohraničí až po sibiřské hřbitovy – odehrávají pohyby tak kolosální, že se lidský rozum zdráhá uvěřit, jak těsně jsou svázány s~našimi všedními životy.
+
+
+\textbf{I. Síla bank versus bezzubá politická moc}
+
+
+Když se řekne moc ve státě, učebnice občanské výchovy hovoří o~parlamentu, vládě a~ústavním soudu. Skutečná, materiální architektura moci však v~České republice leží jinde: v~bilančních knihách čtyř největších bankovních domů (Česká spořitelna/Erste, ČSOB/KBC, Komerční banka/Société Générale a~UniCredit). 
+
+Tento bankovní oligopol představuje suveréna, který formální politickou reprezentaci drží v~permanentním šachu. Zahraniční matky v~Rakousku, Belgii a~Francii vykazují na svých domácích přesycených trzích běžnou návratnost vlastního kapitálu (ROE) mezi 5 až 8 procenty. V~české kotlině však jejich dcery stabilně dosahují rekordního zhodnocení mezi 16 až 22 procenty\textsuperscript{[1]}. Čistý úrokový spread – rozdíl mezi tím, jak mizerně banky úročí běžné a~spořicí vklady občanů, a~tím, za kolik samy bezrizikově ukládají likviditu u~ČNB či půjčují na předražených hypotékách – je v~Česku dlouhodobě jedním z~nejvyšších v~celé Evropské unii.
+
+Když se český stát v~době energetické krize a~rekordních schodků pokusil zavést daň z~neočekávaných zisků (\emph{windfall tax}), bankovní sektor předvedl lekci z~reálpolitiky. Finanční domy jednoduše přelily účetní zisky do vnitroskupinových nákladů, nákupů státních dluhopisů a~optimalizačních operací. Výnos daně od bank skončil fiaskem a~přinesl pouhý zlomek původně plánovaných desítek miliard. Politická moc kapitulovala. Nemohla jinak: státní pokladna je na bankách existenčně závislá, neboť jsou to právě tyto zahraniční banky, které skrze nákup vládních dluhopisů financují chronický deficit českého státního rozpočtu přesahující 250 miliard korun ročně. Banky nevládnou z~tribuny, vládnou z~pozice věřitele.
+
+
+\textbf{II. Dvě stě šedesát miliard v~Bruselu a~ruské petrodolary}
+
+
+Zatímco z~české montovny odtéká kapitál na západ, v~samém srdci Bruselu leží hora peněz, která definuje současné geopolitické dilema. V~mezinárodním zúčtovacím centru \textbf{Euroclear} v~Belgii je zmrazeno přibližně 190 miliard eur ze zhruba 260 až 300 miliard eur suverénních rezerv Ruské centrální banky, zablokovaných po invazi v~únoru 2022\textsuperscript{[2]}. Jde o~koncentrovanou podobu petrodolarů – peněz, které Evropa po celá desetiletí posílala do Moskvy za ropu a~zemní plyn, a~které ruský režim ukládal do západních cenných papírů.
+
+Na půdě Evropského parlamentu dnes probíhá urputná právní a~etická bitva. Jedna strana požaduje plné vyvlastnění a~konfiskaci této jistiny ve prospěch fondu na obnovu zdevastované Ukrajiny na základě mezinárodního principu, že agresor musí nahradit způsobené škody. Druhá strana – v~čele s~Evropskou centrální bankou (ECB) a~předními evropskými právníky – bije na poplach. Přímá konfiskace suverénních devizových rezerv cizího státu by totiž prolomila staletý princip suverénní imunity centrálních bank. Pokud by Evropa tyto peníze zkonfiskovala pouhým politickým rozhodnutím, státy Globálního Jihu (Čína, Indie, Saúdská Arábie, Brazílie) by mohly v~panice začít stahovat své rezervy z~eura, což by mohlo podkopat mezinárodní status evropské měny. Kompromisem se tak stalo zdanění mimořádných úrokových výnosů (\emph{windfall profits}), které ročně generují 3 až 5 miliard eur.
+
+Moskva mezitím v~zákulisí usiluje o~rychlé diplomatické příměří na současné linii dotyku. Klíčovým, byť často zamlčovaným motivem těchto snah je právě záchrana zmrazených petrodolarů: dosáhnout ukončení konfliktu bez formálního přiznání právní odpovědnosti, aby se Rusko vyhnulo povinnosti platit válečné reparace a~dosáhlo postupného odblokování těchto stamiliardových rezerv v~Euroclearu.
+
+
+\textbf{III. Válečná realita a~narušené nebe nad Evropou}
+
+
+Tyto abstraktní miliardy v~bruselských počítačích jsou však vykoupeny krví v~zákopech východní Evropy. Podle ověřených zpráv Úřadu vysokého komisaře OSN pro lidská práva (OHCHR) přesáhl počet potvrzených civilních obětí na Ukrajině 11 000 zabitých a~desítky tisíc zraněných\textsuperscript{[3]}. Skutečná čísla jsou nepochybně vyšší. Ztráty na frontě dosahují rozměrů, jaké Evropa neviděla od roku 1945. Britské vojenské zpravodajství (UK Defence Intelligence / MoD) odhaduje celkové ruské ztráty (zabití a~těžce ranění) na více než 600 000 až 700 000 mužů\textsuperscript{[4]}. Nezávislý projekt novinářů Mediazony a~BBC Russian, který ověřuje ztráty výhradně na základě veřejných nekrologů, hřbitovních záznamů a~dědických spisů, k~listopadu 2026 jmenovitě potvrdil smrt více než 80 000 konkrétních ruských vojáků. Ohromné ztráty na životech a~zničené technice nese i~bránící se ukrajinská armáda.
+
+Tato válka se přitom dávno neodehrává v~izolaci. Vzdušný prostor států na východním křídle NATO je vystaven permanentnímu testování. Polské operační velení (DORSZ) opakovaně zaznamenalo narušení vzdušného prostoru ruskými střelami s~plochou dráhou letu Ch-101 a~bezpilotními letouny – od tragického dopadu v~Przewodówě po incident v~Oserdówě, kdy střela křižovala polské území téměř čtyřicet sekund. Pobaltské státy (Litva, Lotyšsko, Estonsko) čelí neustálým provokacím: ruské stíhací letouny létají nad Baltským mořem bez zapnutých odpovídačů a~letových plánů, což vyvolává desítky ostrých startů stíhaček mise NATO Baltic Air Policing. V~Lotyšsku u~města Rēzekne dopadl ruský dron naložený trhavinou. Britské královské letectvo (RAF) mezitím vysílá své strategické průzkumné letouny RC-135W Rivet Joint do mezinárodního prostoru nad Černým mořem s~doprovodem stíhaček Typhoon, aby monitorovaly pohyb nepřátelských radarů.
+
+Tato militarizace kontinentu probíhá na pozadí vzdálenějších otřesů: dohoda EU s~jihoamerickým blokem \textbf{Mercosur} odhaluje hluboký rozpor mezi německým automobilovým exportem a~středoevropským zemědělstvím. Zatímco průmyslový sever touží vyvážet do Latinské Ameriky stroje a~chemii výměnou za levné jihoamerické hovězí a~sóju, na moři mezi kontinenty běží tichý chladírenský řetězec. Maso z~pamp putuje týdny v~temnotě lodního mrazáku přes oceán, kolem slábnoucího atlantického Golfského proudu (\textbf{AMOC}), aby skončilo v~regálech středoevropských diskontů. Tyto globální kulisy jen podtrhují zranitelnost a~absurditu kontinentu, který vyváží vlastní průmysl a~dováží potraviny z~druhého konce planety.
+
+
+\textbf{IV. Česká montovna a~demografický náraz}
+
+
+Vraťme se však domů, kde se tato geopolitická realita potkává s~každodenní ekonomikou. Česká republika je učebnicovým příkladem vnitřní kolonie. Hrubý domácí produkt (HDP) vykazuje zdánlivou sílu, ale hrubý národní důchod (HND) odhaluje pravdu: z~české ekonomiky odtéká každoročně přes 350 až 420 miliard korun na dividendách a~vnitroskupinových převodních cenách do zahraničí\textsuperscript{[5]}. Kumulativně od roku 2004 tak z~kotliny odteklo přes 4 200 miliard korun.
+
+Maloobchodní kartel supermarketů (Schwarz Gruppe – Lidl a~Kaufland, Ahold Delhaize – Albert, REWE – Billa a~Penny) drží ceny potravin na úrovni vyšší než v~sousedním Německu, zatímco výkupní ceny od českých zemědělců tlačí na existenční hranici a~zisky účetně stlačuje licenčními poplatky za centrální software. V~automobilovém průmyslu vygenerovala mladoboleslavská Škoda Auto pro koncern Volkswagen desítky miliard čistého zisku, zatímco musela odvádět miliardy na vývoj zpožděného a~chybového koncernového softwaru CARIAD a~marže lokálních českých dodavatelů lisovaných dílů a~kabelových svazků jsou drceny otevřenými kalkulacemi.
+
+Tento model byl udržitelný, dokud v~továrnách pracovala početně nejsilnější generace v~dějinách státu – tzv. „Husákovy děti“ narozené v~70. letech. Jenže demografická křivka je neúprosná. Mezi lety 2026 a~2038 tato generace odchází do starobního důchodu. Český trh práce ztratí přes 650 000 ekonomicky aktivních lidí, zatímco počet seniorů překročí 2,7 milionu. 
+
+Vzniká matematická past: český daňový systém získává 85 \% veškerých příjmů ze zdanění práce a~spotřeby (mzdy, sociální a~zdravotní pojištění, DPH). Zisky z~kapitálu a~automatizace odtékají do zahraničí nezdaněné. Když se fond práce propadne o~stovky tisíc lidí, státní rozpočet nebude mít z~čeho sanovat důchody ani veřejné zdravotnictví. 
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent EKONOMICKÝ MODEL ČESKÉ MONTOVNY:\par
+\noindent \par
+\noindent ----------------------------------\par
+\noindent \par
+\noindent Zdanění práce a\textasciitilde{}odvody : 85\% příjmů\par
+\noindent \par
+\noindent Odliv dividend ročně   : 350-420 mld.\par
+\noindent \par
+\noindent Strukturální schodek   : 250+ mld. Kč\par
+\noindent \par
+\noindent Demografický úbytek    : -650 000 lidí\par\vspace{2pt}}}
+
+
+\textbf{V. České reálie a~Paměť národa: Uranový Jáchymov}
+
+
+Abychom pochopili, proč je česká společnost v~této situaci tak bezbranná, musíme nahlédnout do naší vlastní historické paměti. V~archivech \textbf{Paměti národa} (Post Bellum) a~Ústavu pro studium totalitních režimů (ÚSTR) leží tisíce nahraných svědectví politických vězňů z~padesátých let\textsuperscript{[6]}.
+
+Právě na českém území vybudoval komunistický režim soustavu táborů nucené práce na těžbu uranu pro sovětský jaderný program. Tábory jako Rovnost, Svornost, Bratrství, Nikolaj či pověstná „Věž smrti“ ve Vykmanově u~Ostrova nad Ohří nebyly jen věznicemi. Byly to mlecí kameny na likvidaci demokratických elit národa – vojáků ze západní fronty, skautů, kněží, sedláků a~nepohodlných intelektuálů. Vězňové těžili radioaktivní rudu holýma rukama bez ochranných pomůcek a~Československo posílalo vagony strategické suroviny do SSSR výměnou za politické vazalství.
+
+Když se v~prosinci 1989 hroutil normalizační režim, funkcionáři Státní bezpečnosti (StB) vyvezli do lesů a~papíren stovky pytlů kádrových svazků a~operativních spisů. Systematická skartace měla zajistit, aby se společnost nikdy nedozvěděla plný rozsah kolaborace a~jména těch, kteří lámali lidské životy. Paměť národa tak musela být v~90. letech pracně rekonstruována z~ústních svědectví těch, kteří přežili.
+
+
+\textbf{VI. Doktrína trezorů na Východě a~likvidace Memorialu}
+
+
+Zatímco my jsme se snažili paměť zachránit, na Východě proběhl opačný proces. V~90. letech za vlády Borise Jelcina došlo k~historickému nadechnutí. Archivy KGB a~ÚV KSSS se na krátký čas pootevřely badatelům. Vzniklo hnutí \textbf{Memorial}, založené jaderným fyzikem a~disidentem Andrejem Sacharovem, historikem Arsenijem Roginským a~Sergejem Kovaljovem. 
+
+Byla to nejsvětější práce nového Ruska: badatelé Memorialu po celá desetiletí jezdili do tajgy, odkrývali masové hroby po popravách z~doby Velkého teroru (jako byl Sandarmoch v~Karélii) a~vytvořili jmennou databázi více než tří milionů konkrétních obětí stalinských Gulagů. Chtěli dokázat, že ruský občan není bezejmenný prach dějin, ale lidská bytost se jménem a~tváří.
+
+Jenže po nástupu struktur KGB k~moci pod Vladimirem Putinem nastoupila nová doktrína: \textbf{doktrína zamčených trezorů}. Archivy byly znovu neprodyšně uzavřeny. Historici, kteří zkoumali masové hroby, byli kriminalizováni – symbolem se stal proces s~badatelem Jurijem Dmitrijevem, který byl na základě vykonstruovaných obvinění odsouzen na patnáct let vězení. 
+
+V~ruské státní propagandě a~nových jednotných školních učebnicích Vladimira Medinského začala plíživá, ale důsledná rehabilitace \textbf{Josifa Vissarionoviče Džugašviliho (Stalina)}. Stalin už není masovým vrahem milionů vlastních občanů; je líčen jako „efektivní manažer“, který vybudoval impérium a~atomovou bombu. Teror je v~učebnicích zredukován na „nevyhnutelnou daň za industrializaci“. 
+
+Vyvrcholení přišlo v~prosinci 2021: Nejvyšší soud Ruské federace mezinárodní sdružení Memorial úředně zlikvidoval a~zakázal. V~říjnu 2022, v~den, kdy Memorial v~Oslu obdržel Nobelovu cenu za mír, zabavily ruské úřady jeho moskevské ústředí. Stát, který se rozhodl rehabilitovat Džugašviliho a~vymazat paměť lágrů, musel nevyhnutelně dospět k~nové imperiální válce.
+
+
+\textbf{VII. Micro versus Macro a~teorie rovnosti hlasů}
+
+
+V~této křižovatce dějin se otevírá zásadní filozofická otázka: Jaký je vztah mezi mikrosvětem obyčejného člověka a~makrosvětem geopolitických kolosů?
+
+Moderní demokracie stojí na posvátném axiomu \textbf{rovnosti hlasů}: jeden občan, jeden hlas. Teoreticky má hlas soustružníka z~Kolína nebo zdravotní sestry z~Bulovky stejnou váhu jako hlas generálního ředitele nadnárodní banky nebo zbrojařského magnáta. Jenže praxe odhaluje skrytý, hluboce zakořeněný \textbf{elitářský paternalismus}. Technokratické elity, nadnárodní korporace a~finanční instituce operují na úrovni, která je demokratickému rozhodování zcela nepřístupná. Politici se mění, vlády padají, ale mechanismus odlivu dividend, bankovní spready a~převodní ceny zůstávají netknuté. Volič má právo rozhodnout o~tom, kdo usedne ve sněmovně, ale nemá žádný vliv na to, že banka vyvede desítky miliard nezdaněného zisku do Vídně, zatímco jemu zdraží vedení účtu.
+
+A~přesto: velké tektonické posuny dějin nejsou ničím jiným než součtem milionů mikroskopických lidských rozhodnutí. Když člověk rezignuje na vlastní paměť, když přestane rozlišovat mezi lží a~faktem, když vymění občanskou bdělost za levný konzum a~lhostejnost, uvolňuje cestu Džugašviliho pohrobkům i~bezohledným finančním oligarchiím. Makrosvět drtí mikrosvět jen tehdy, když mikrosvět dobrovolně vyklidí pole.
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent DIALEKTIKA ROVNOSTI A\textasciitilde{}MOCI:\par
+\noindent \par
+\noindent ----------------------------------\par
+\noindent \par
+\noindent Ústavní teorie : 1 občan = 1 hlas\par
+\noindent \par
+\noindent Reálná praxe   : Bankovní oligopol\par
+\noindent \par
+\noindent Dějinný rozměr : Otevírání vs. trezor\par
+\noindent \par
+\noindent Osobní rovina  : Bdělost vs. lhostej\par
+\noindent \ \ nost\par\vspace{2pt}}}
+
+
+\textbf{VIII. Dokončení guláše a~předadventní katarze}
+
+
+V~hrnci na plotně mezitím dohořívá pátá hodina – přesně jedna šestatřicetina doby, kterou maso strávilo v~lodním mrazáku na vlnách Atlantiku cestou z~argentinské pampy do mrazicího boxu vinohradského Lidlu.
+
+Kilogram cibule se beze zbytku rozpadl a~ve vlastní šťávě – bez jediné kapky sádla – vytvořil temně zlatavou, karamelizovanou základní emulzi. Plátky uzeného hovězího jazyka jsou po pěti hodinách mírného tažení neuvěřitelně křehké – maso se rozplývá pod lehkým dotykem vařečky. Do hrnce přichází rozetřený česnek, poctivá lžička pálivé i~sladké paprikové pasty a~trochu masoxového vývaru pro plnost chuti. 
+
+Nyní přichází finální akord: do vroucího základu vlijeme kelímek sladké smetany, v~níž jsme pečlivě rozmíchali dvě lžíce hladké mouky. Šťáva se okamžitě prosvětlí, zhoustne do sametové, lesklé konzistence a~po dalších deseti minutách mírného prováření získá plnou, harmonickou chuť. Na úplný závěr přijdou dlaně: mezi nimi rozemneme hrst sušené majoránky. V~horké páře se uvolní její omamná silice a~litinový hrnec můžeme odstavit.
+
+Na stole leží těžký keramický talíř. Vůně guláše z~uzeného jazyka přemáhá studený chlad listopadového odpoledne. Je to jídlo prosté, poctivé a~trpělivé. Připomíná, že navzdory bankovním kartelům, bruselským petrodolarům, válečným střelám a~pokusům o~vymazání dějin zůstává základní lidská důstojnost ukotvena v~poctivém řemesle, rodinném stole a~nezlomné historické paměti. 
+
+Začíná předadventní ztišení. Paměť národa nelze zamknout do trezoru, dokud lidé vědí, odkud přišli a~z čeho žijí.
+
+
+\textbf{IX. Samizdatová křížovka: Forenzní synkréze Unixu, kulinářství, dějin umění, undergroundu a~TV Mystery}
+
+
+Aby byl čtenář po pouti mezi bankovními trezory, uranovým prachem Jáchymova a~pěti hodinami bublání cibule s~láskou a~něhou uzemněn, připravila redakce odpočinkovou křížovku. Vodorovné nápovědy propojují nekompromisní fakta systémového jádra, černý humor, undergroundovou estetiku, radikální konceptuální umění i~noční program kanálu TV Mystery.
+
+Zvýrazněná pole v~hranatých závorkách tvoří \textbf{velkou kulinářsko-unixovou tajenku}:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent \ 1. [ P ] O\textasciitilde{}S I\textasciitilde{}X               Zákl\par
+\noindent \ \ adní norma OS: kde i\textasciitilde{}tvoje babička j\par
+\noindent \ \ e jen file descriptor\par
+\noindent \par
+\noindent \ 2.   [ O\textasciitilde{}] R I\textasciitilde{}O N             Souh\par
+\noindent \ \ vězdí, odkud podle TV Mystery přilet\par
+\noindent \ \ ěli stavitelé pyramid s\textasciitilde{}laserem\par
+\noindent \par
+\noindent \ 3.   [ Š ] V\textasciitilde{}A N K\textasciitilde{}M A\textasciitilde{}J E R   Surr\par
+\noindent \ \ ealista: obživlé flákoty syrového ma\par
+\noindent \ \ sa a\textasciitilde{}jazyky v\textasciitilde{}pásmu Jídlo\par
+\noindent \par
+\noindent \ 4.   [ L ] I\textasciitilde{}D L               Vino\par
+\noindent \ \ hradský mrazák: konečná stanice arge\par
+\noindent \ \ ntinského hovězího v\textasciitilde{}akci\par
+\noindent \par
+\noindent \ 5.   [ I\textasciitilde{}] N O\textasciitilde{}D E             Inde\par
+\noindent \ \ xový uzel na ext4 nesoucí metadata o\textasciitilde{}tvém pětihodinovém tažení\par
+\noindent \par
+\noindent \ 6.   [ J ] I\textasciitilde{}R O\textasciitilde{}U S\textasciitilde{}Ivan\par
+\noindent \ \ \ Martin řečený Magor: Zpráva o\textasciitilde{}3. hu\par
+\noindent \ \ debním obrození a\textasciitilde{}valdické verše\par
+\noindent \par
+\noindent \ 7.   [ A\textasciitilde{}] K\textasciitilde{}T U\textasciitilde{}A L           Unde\par
+\noindent \ \ rgroundová smečka Milana Knížáka z\textasciitilde{}r\par
+\noindent \ \ oku 1967: Děti bolševismu\par
+\noindent \par
+\noindent \ 8.   [ Z\textasciitilde{}] Á H A\textasciitilde{}D A\textasciitilde{}Dram\par
+\noindent \ \ aturgický pilíř TV Mystery vysílaný \par
+\noindent \ \ ve 23:45 hned po proutkařích\par
+\noindent \par
+\noindent \ 9.   [ Y ] E L L O\textasciitilde{}W           Barv\par
+\noindent \ \ a\textasciitilde{}ponorky Beatles i\textasciitilde{}barva kurkumy, k\textasciitilde{}terá do guláše nesmí páchnout\par
+\noindent \par
+\noindent 10.   [ K\textasciitilde{}] E R N E L           Mono\par
+\noindent \ \ litické jádro přidělující paměť stej\par
+\noindent \ \ ně přísně jako poměr cibule 1:1\par
+\noindent \par
+\noindent 11.   [ D ] U\textasciitilde{}C H A\textasciitilde{}M P         Marc\par
+\noindent \ \ el: instalatérský pisoár Fontána, po\par
+\noindent \ \ dpis R. Mutt 1917 a\textasciitilde{}readymade\par
+\noindent \par
+\noindent 12.   [ O\textasciitilde{}] S\textasciitilde{}V Ě T I\textasciitilde{}M A\textasciitilde{}N Y   Hrad\par
+\noindent \ \ \ bez sněhu a\textasciitilde{}tajné shromaždiště hled\par
+\noindent \ \ ačů hrobu svatého Metoděje\par
+\noindent \par
+\noindent 13.   [ R ] O\textasciitilde{}O T               UID \par
+\noindent \ \ 0: všemocný vládce procesů, daňových\par
+\noindent \ \ \ sazeb i\textasciitilde{}plotny\par
+\noindent \par
+\noindent 14.   [ O\textasciitilde{}] S\textasciitilde{}N                 Mise\par
+\noindent \ \ \ OHCHR neúnavně sčítající civilní ob\par
+\noindent \ \ ěti pod dělostřeleckou palbou\par
+\noindent \par
+\noindent 15.   [ U\textasciitilde{}] Z\textasciitilde{}E N Ý             Přív\par
+\noindent \ \ lastek jazyka, který musíš před vlož\par
+\noindent \ \ ením do hrnce stáhnout z\textasciitilde{}kůže\par
+\noindent \par
+\noindent 16.   [ R ] I\textasciitilde{}V E T             Kódo\par
+\noindent \ \ vé jméno RC-135W Rivet Joint hlídají\par
+\noindent \ \ cího nebe nad Pobaltím\par
+\noindent \par
+\noindent 17.   [ Y ] E T I\textasciitilde{}Hima\par
+\noindent \ \ lájský tvor nalezený v\textasciitilde{}01:20 v\textasciitilde{}archi\par
+\noindent \ \ vu TV Mystery na základně UFO\par
+\noindent \par
+\noindent 18.   [ A\textasciitilde{}] T L A\textasciitilde{}N T I\textasciitilde{}K       Oceá\par
+\noindent \ \ n, kde kolabuje oběh AMOC a\textasciitilde{}kudy plu\par
+\noindent \ \ l jazyk 36 týdnů v\textasciitilde{}kontejneru\par
+\noindent \par
+\noindent 19.   [ T ] A\textasciitilde{}I L               Přík\par
+\noindent \ \ az -f: sleduješ průběžný výpis systé\par
+\noindent \ \ mových logů i\textasciitilde{}bublání guláše\par
+\noindent \par
+\noindent 20.   [ Á ] R I\textasciitilde{}E               Zpěv\par
+\noindent \ \ ní forma v\textasciitilde{}opeře i\textasciitilde{}zvuk syčení páry \par
+\noindent \ \ unikající zpod těžké litinové poklic\par
+\noindent \ \ e\par
+\noindent \par
+\noindent 21.   [ H ] U\textasciitilde{}S Á K\textasciitilde{}Jeho\par
+\noindent \ \ \ „děti“ ze 70. let právě odcházejí d\par
+\noindent \ \ o\textasciitilde{}penze a\textasciitilde{}bourají rozpočet\par
+\noindent \par
+\noindent 22.   [ N ] U\textasciitilde{}L L               /dev\par
+\noindent \ \ /null: černá díra na chybové hlášky \par
+\noindent \ \ i\textasciitilde{}vládní sliby o\textasciitilde{}windfall tax\par
+\noindent \par
+\noindent 23.   [ I\textasciitilde{}] N K\textasciitilde{}V I\textasciitilde{}Z I\textasciitilde{}C E     Nočn\par
+\noindent \ \ í pořad TV Mystery: templářské perga\par
+\noindent \ \ meny, Gisors a\textasciitilde{}mučicí lavice\par
+\noindent \par
+\noindent 24.   [ B ] O\textasciitilde{}N D Y             Egon\par
+\noindent \ \ : Invalidní sourozenci, podzemní fil\par
+\noindent \ \ ozofie a\textasciitilde{}totalitní realismus\par
+\noindent \par
+\noindent 25.   [ E ] U\textasciitilde{}R O\textasciitilde{}C L E A\textasciitilde{}R     Belg\par
+\noindent \ \ ický trezor v\textasciitilde{}Bruselu strážící 260 m\par
+\noindent \ \ iliard eur ruských deviz\par
+\noindent \par
+\noindent 26.   [ Z\textasciitilde{}] W S\textasciitilde{}P               Zero\par
+\noindent \ \ -Width Space U+200B: neviditelná mez\par
+\noindent \ \ era pro boty i\textasciitilde{}skryté bankovní marže\par
+\noindent \par
+\noindent 27.   [ S\textasciitilde{}] M E T A\textasciitilde{}N A\textasciitilde{}Kelí\par
+\noindent \ \ mek sladké 33\% smetany s\textasciitilde{}moukou zahu\par
+\noindent \ \ šťující pětihodinový svár\par
+\noindent \par
+\noindent 28.   [ Á ] R Ó N               Bibl\par
+\noindent \ \ ický velekněz, jehož hůl kvetla mimo\par
+\noindent \ \ zemskou nanotechnologií\par
+\noindent \par
+\noindent 29.   [ D ] A\textasciitilde{}D A\textasciitilde{}Cury\par
+\noindent \ \ šský Cabaret Voltaire 1916: Tristan \par
+\noindent \ \ Tzara, náhoda a\textasciitilde{}rozstříhané noviny\par
+\noindent \par
+\noindent 30.   [ L ] U\textasciitilde{}N A\textasciitilde{}C E           Syno\par
+\noindent \ \ dický měsíční cyklus 29,53 dne, podl\par
+\noindent \ \ e nějž se pečetí samizdat\par
+\noindent \par
+\noindent 31.   [ A\textasciitilde{}] R G E N T I\textasciitilde{}N A\textasciitilde{}Pamp\par
+\noindent \ \ a, odkud chlaďák vezl maso půl roku \par
+\noindent \ \ kolem světa do vinohradského Lidlu\par\vspace{2pt}}}
+
+\textbf{TAJENKA KŘÍŽOVKY:}  
+
+\texttt{[ P O~Š L I~J A~Z Y K~D O~R O~U R Y   A~T Á H N I~B E Z~S Á D L A~]}
+
+\#\#\#\# Doplňkový noční program TV Mystery (Pocta pozdnímu undergroundu):
+
+\textbullet\ \textbf{22:00} \emph{Vetřelci dávnověku: Byli stavitelé Karlštejna napojeni na POSIX shm?} (Hypotéza badatelů, že Karel IV. synchronizoval svatovítské relikviáře přes lock-free ring buffery).\\
+
+\textbullet\ \textbf{23:15} \emph{Proutkaři v~jáchymovských lágrech: Uranové záření 50. let a~telepatický odposlech.} (Mimosmyslové hledání bohatých žil pro sovětskou atomovku bez Geigerova počítače).\\
+
+\textbullet\ \textbf{00:30} \emph{Ztracený pergamen z~Chinonu: Proč Jacques de Molay v~templářském guláši zakázal vepřové sádlo?} (Forenzní rozbor stravy templářských rytířů z~roku 1307 a~kánon cibule 1:1).\\
+
+\textbullet\ \textbf{01:45} \emph{Paranormální teletext: Duch Ivana Martina Jirouse na frekvenci 144.800 MHz.} (Měření spektrálního rušení televizního vysílače Cukrák v~pásmu radioamatérů).\\
+
+\textbullet\ \textbf{02:50} \emph{Zpomalení proudu AMOC a~tajemství mrazírenské lodi z~Buenos Aires.} (Záhada bludného kontejneru plujícího 36 týdnů bez posádky přímo do mrazicího boxu na Vinohradské).\\
+
+\textbullet\ \textbf{04:00} \emph{Monotónní zkušební kmitočet 1000 Hz a~zrnění obrazovky.} (Finální uzemnění a~tiché pohlazení před ranním probuzením kontinentální elektrické sítě na 50,014 Hz).\\
+
+
+
+
+\textbf{Zdroje a~poznámky pod čarou}
+
+
+\textbf{[1]}\ \emph{Česká národní banka (ČNB): Zpráva o~finanční stabilitě 2024–2026.} Ukazatele ziskovosti bankovního sektoru, srovnání ROE tuzemských dcer a~mateřských zahraničních skupin, úrokové marže a~výnosy z~repo operací.\\
+
+\textbf{[2]}\ \emph{Euroclear Bank SA/NV: Financial Statements \& Operational Reports on Frozen Russian Assets (2023–2026).} Přehled držených aktiv Ruské centrální banky v~belgickém depozitáři, zdanění neočekávaných zisků (windfall tax) a~právní analýzy Evropského parlamentu k~suverénní imunitě.\\
+
+\textbf{[3]}\ \emph{Úřad vysokého komisaře OSN pro lidská práva (OHCHR): Civilian Casualties in Ukraine.} Pravidelné monitorovací zprávy mise OSN pro lidská práva o~počtu civilních obětí válečného konfliktu.\\
+
+\textbf{[4]}\ \emph{UK Ministry of Defence (MoD) / Defence Intelligence:} Denní situační zprávy o~vývoji ruské agrese proti Ukrajině, odhady celkových ztrát a~analýzy narušení vzdušného prostoru. Nezávislá jmenná databáze padlých: \emph{Mediazona \& BBC News Russian (záznamy nekrologů a~dědických spisů)}.\\
+
+\textbf{[5]}\ \emph{Český statistický úřad \& ČNB: Platební bilance ČR (časové řady 2004–2025) a~Projekce obyvatelstva ČR do roku 2070.} Bilance primárních důchodů, odliv dividend, stárnutí generace 70. let a~strukturální deficit důchodového účtu.\\
+
+\textbf{[6]}\ \emph{Paměť národa (Post Bellum) \& Ústav pro studium totalitních režimů (ÚSTR):} Archiv orální historie, sbírka \emph{Uranové tábory na Jáchymovsku a~Slavkovsku}, dokumentace procesů 50. let a~skartace materiálů StB v~prosinci 1989.\\
+
+\textbf{[7]}\ \emph{Mezinárodní Memorial (Nobelova cena za mír 2022):} Databáze politického teroru a~represí v~SSSR (1917–1991), fondy archivního bádání a~dokumentace soudního rozpuštění sdružení Nejvyšším soudem RF v~prosinci 2021.\\
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XXV] GLOBÁLNÍ TISKOVÝ TRIPTYCH: HYPERSONICKÝ OREŠNIK, 22 LET FREECADU, ZATYKAČ V HAAGU, VIKTORIÁNSKÁ MLHA A BOJ O MÁSLO ZA STOVKU}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Panoramatický telegraf světových událostí a kánon přelomu: Od zatykačů Mezinárodního trestního soudu přes kinetickou fyziku šesti meteorů v Dnipru, lunární KiCad z Apolla a rozpad COP29 až po Dickensovu mlhu u Nejvyššího kancléřského soudu, britský žal nad Linekerem a moravský trezor nacpaný v ponožce}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art25_global_press_triptych.png}\\[1pt]
+{\tiny\textit{Obr. 25: Globální tiskový triptych -- Geopolitika Al Jazeery (Orešnik, ICC), Křemíková partyzánština Hackaday (FreeCAD 1.0, Apollo KiCad, Pico W) a panoptikum Guardianu s Bleskem (máslo 99,90 Kč, ponožka se zlatem a 49,998 Hz).}}
+\end{center}\vspace{3pt}
+\textbf{Prolog: Dickensova mlha nad Temží, Dněprem a~Vinohrady}
+
+
+\emph{„Mlha všude. Mlha na řece, kde se valí mezi zelenými ostrůvky a~lučinami; mlha po proudu dolů, kde se špinavě válí mezi lesem stožárů a~nábřežními nečistotami velkého (a~špinavého) města. Mlha v~očích i~krku starých penzistů z~Greenwichského špitálu, chraptících u~krbů svých světnic; mlha v~hlavičce dýmky zarmouceného kapitána ve světlíku jeho kajuty; mlha krutě štípající do prstů malého poslíčka, který se brodí kalužemi.“}  
+
+— \textbf{Charles Dickens, Ponurý dům (Bleak House, 1853)}
+
+V~listopadu roku 1852 Charles Dickens otevřel svůj \emph{Bleak House}. Nepsal tehdy pouze o~londýnském smogu a~nekonečném, generace požírajícím soudním sporu \emph{Jarndyce versus Jarndyce}. Zachytil děsivou setrvačnost lidských aparátů: institucí, které vznikly proto, aby zjednávaly pořádek a~spravedlnost, ale časem zbytněly do samoúčelného mlýna na lidské životy, majetky a~rozum.
+
+Při pohledu na zpravodajské archivy světových redakcí za posledních sedm dní zjišťujeme, že dickensovská mlha se nerozptýlila – pouze se digitalizovala, zrychlila na Mach 10 a~dostala rozlišení 4K.
+
+Svět posledního týdne nevysílá na jedné frekvenci. Rozpadl se do tří nesmiřitelných rovin, které se navzájem ignorují, ačkoliv obývají tutéž planetu:
+
+\textbf{1.}\ \textbf{Geopolitická Al Jazeera:} Svět rozpadlého mezinárodního práva, kde se zatykače haagského tribunálu potkávají s~hypersonickými balistickými oříšky padajícími z~kosmu a~ropnými summity o~klimatu.\\
+
+\textbf{2.}\ \textbf{Kutilský Hackaday:} Křemíková partyzánština podzemních dílen, kde po dvaceti dvou letech vychází svobodný 3D CAD a~inženýři pájejí repliky lunárních počítačů z~Apolla, aby unikli korporátnímu předplatnému.\\
+
+\textbf{3.}\ \textbf{Groteskní The Guardian a~Blesk.cz:} Svět britské melancholie nad zánikem fotbalového rituálu a~české maloměstské panoptikum, kde se oteplení planety o~1,5 °C potkává se soubojem důchodců o~kostku másla za 99,90 Kč a~zlatými cihlami nacpanými ve staré froté ponožce.\\
+
+Vítejte v~týdenní kronice světa, který se možná zbláznil, ale v~němž se stále vyplatí postavit vodu na čaj a~držet v~rukou pevnou vařečku.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{I. Al Jazeera a~geopolitika: Haagský paragraf proti hypersonickému oříšku}
+
+
+Dvacátý první listopad vstoupí do učebnic mezinárodního práva buď jako den jeho znovuzrození, nebo jako zápis o~jeho definitivní komické pitvě.
+
+V~Haagu tříčlenný senát Mezinárodního trestního soudu (ICC) – složený ze soudců z~Rumunska, Beninu a~Slovinska – po měsících zkoumání vydal zatykače na izraelského premiéra Benjamina Netanjahua a~bývalého ministra obrany Jo’ava Gallanta podle článku 58 Římského statutu. Obvinění? Použití hladu jako metody vedení války, úmyslné útoky na civilní obyvatelstvo a~zločiny proti lidskosti v~Pásmu Gazy. Zatykač je právně závazný pro 124 signatářských zemí.
+
+Diplomacie 21. století se rázem proměnila v~logistickou hru \emph{Letecký dispečer: Edice Haag}. Přední evropští státníci nyní sedí nad atlasem a~s kružítkem počítají, kudy vládní speciál poletí na Valné shromáždění OSN, aniž by musel nouzově přistát kvůli doplňování paliva v~zemi, kde by službu konající policejní komisař musel podle mezinárodního práva zaklepat na dveře letadla s~želízky v~ruce. Bílý dům označuje rozhodnutí soudu za „pobuřující a~nehorázné“, zatímco maďarský premiér Viktor Orbán již v~pátek ráno odeslal do Jeruzaléma pozvánku na guláš s~ujištěním, že na břehu Balatonu mezinárodní zatykače neplatí. Mezinárodní právo tak v~přímém přenosu dosáhlo stavu Schrödingerovy kočky: existuje pouze v~těch vzdušných koridorech, kde právě nefouká geopolitický vítr.
+
+A~zatímco právníci v~Haagu formulovali odstavce, z~polygonu Kapustin Jar v~Astrachaňské oblasti odstartovala nová kapitola vojenské balistiky. V~reakci na ukrajinské údery americkými raketami ATACMS a~britskými Storm Shadow odpálila Ruská federace na zbrojovku Južmaš v~Dnipru experimentální střelu středního doletu (IRBM) nazvanou poeticky \textbf{Orešnik} (\emph{Lískový oříšek}).
+
+Šest samostatně naváděných bojových těles (MIRV), z~nichž každé neslo dalších šest subkazet, dopadlo z~horních vrstev atmosféry rychlostí přesahující Mach 10 (2,5 až 3 kilometry za sekundu). Kinetická energie těles pronikajících desítky metrů do země bez konvenční výbušniny vyvolala otřesy zachycené seismografy. Ruský prezident v~klidném televizním vystoupení oznámil, že zbraň nemá na světě obdoby a~protivzdušná obrana na ni hledí stejně bezradně jako řidič žebřiňáku na padající meteorit.
+
+Zde se o~slovo hlásí další viktoriánský vizionář:
+
+\emph{„Na sklonku devatenáctého století by nikdo nevěřil, že náš svět bedlivě a~zblízka sledují inteligence větší než lidské, a~přece stejně smrtelné jako naše; že zatímco se lidé zaměstnávají svými rozmanitými starostmi, jsou zkoumáni a~studováni, snad téměř tak pozorně, jako člověk s~mikroskopem zkoumá pomíjivé tvory, kteří se hemží a~množí v~kapce vody.“}  
+
+— \textbf{H. G. Wells, Válka světů (The War of the Worlds, 1898)}
+
+Jenže inteligence, která dnes zkoumá lidi jako tvory v~kapce vody, nesestoupila z~Marsu. Jsou to algoritmy jako \emph{Lavender} a \emph{Where's~Daddy?}, vytrénované v~cloudu, které na bejrútském předměstí Dahíja srovnávají se zemí celé obytné bloky podle metadat z~WhatsAppu, zatímco v~ropném emirátu Ázerbájdžán končí summit COP29 fraškou, kde Globální Jih opouští jednací sál poté, co mu bohatý Sever nabídl almužnu 300 miliard dolarů splatnou v~roce 2035.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{II. Hackaday: Křemíková partyzánština proti zániku světa}
+
+
+Uprostřed válečného a~diplomatického šílenství však existuje podzemní paralelní polis. Není ozbrojená puškami, ale páječkami vyhřátými na 320 °C, multimetrem a~odhodláním nenechat si korporacemi sebrat kontrolu nad hardwarem.
+
+Uplynulý týden na serveru \textbf{Hackaday} přinesl hned tři zásadní zprávy pro každého, kdo věří v~technologickou autonomii:
+
+\#\#\#\# 1. FreeCAD 1.0 po 22 letech vývoje
+
+Parametrický 3D modelář FreeCAD dosáhl verze 1.0. Vývoj trval neuvěřitelných dvacet dva let. Proč tak dlouho? Komunita odmítla zkratky a~dvě dekády řešila fundamentální matematický problém geometrického modelování – \emph{topological naming problem} (stav, kdy drobná úprava zaoblení na začátku stromu způsobí, že navazující otvory ztratí identitu své referenční plochy a~model exploduje). Komerční CAD giganti jako Autodesk mezitím zavedli nucené cloudové předplatné, zakázali trvalé licence a~začali uživatelům účtovat poplatky za každý vyexportovaný soubor. FreeCAD 1.0 je odpověď: svobodný, robustní, offline nástroj, který vám nikdo nevypne, až v~Silicon Valley dojdou investiční pobídky.
+
+\#\#\#\# 2. Lunární desky z~Apolla zrekonstruované v~KiCadu
+
+Hardwaroví archeologové vzali dochovanou diskrétní avioniku z~programu Apollo z~roku 1969, pod mikroskopem zrekonstruovali ručně navržené třívrstvé spoje zalité v~epoxidu a~převedli je do moderního open-source návrhového systému KiCad. Pohled na schéma odhaluje krutou pravdu: s~diskrétní logikou DTL a~pamětí tkanou z~feritových kroužků dokázalo lidstvo doletět na Měsíc a~bezpečně se vrátit. Dnes potřebuje operační systém šestnáct gigabajtů RAM jen proto, aby vám v~menu zobrazil animované počasí a~reklamu na nákup herních kreditů.
+
+\#\#\#\# 3. Supercon 2024: Odznaky, které nepotřebují cloud
+
+Každoroční hackerská konference v~Pasadeně představila oficiální konferenční odznak postavený na čipu Raspberry Pi Pico W. Účastníci během víkendu propojili desítky těchto mikrokontrolérů přes I2C a~lokální MQTT a~vytvořili zcela nezávislou textovou síť na tělech účastníků, nezávislou na telekomunikačních operátorech. K~tomu se přidal projekt \textbf{HIDman}, který umožňuje připojit nejmodernější bezdrátovou USB myš ke starému počítači 386 z~roku 1991 a~ovládat MS-DOS přes 1200baudovou sériovou linku bez jediného zpožděného mikrosekundy.
+
+Zpráva z~podzemí je jasná: \emph{Skutečný pokrok nespočívá v~tom, že své myšlení odevzdáte do pronájmu korporátnímu cloudu, ale v~tom, že rozumíte každému bytu a~každému spoji na své desce.}
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{III. The Guardian a~Blesk.cz: Britská melancholie a~máslové inferno}
+
+
+Zatímco Hackaday pájí a~Al Jazeera sleduje dopady střel, v~běžném civilním tisku probíhá psychologická bitva o~přežití všedního dne.
+
+Na stránkách britského \textbf{The Guardian} vládne existenciální splín. Služba Copernicus potvrdila, že rok 2024 byl prvním rokem v~historii měření, kdy globální teplota prolomila kritickou hranici oteplení o~+1,5 °C. Britská kancléřka Rachel Reeves mezitím obhajuje zvýšení daní o~40 miliard liber a~farmáři protestují v~ulicích Londýna, protože nové daně ohrožují rodinná hospodářství. 
+
+Skutečná národní tragédie Spojeného království však v~očích čtenářů neleží v~tání ledovců, ale v~oznámení, že \textbf{Gary Lineker po 25 letech končí jako moderátor fotbalového pořadu BBC Match of the Day}. Impérium ztratilo kolonie, průmysl i~levný plyn, ale Gary v~sobotu večer seděl ve studiu a~usmíval se. Teď končí i~on a~Británie se propadá do stavu, kdy z~Dickensova světa zbyla jen ta studená mlha a~nekonečný účet za topení.
+
+A~v tutéž chvíli na českém serveru \textbf{Blesk.cz} kulminuje drama, které zajímá středoevropského člověka neskonale víc než summit v~Baku: \textbf{Máslové inferno}.
+
+Cena čtvrtky másla olízla psychologickou hranici \textbf{99,90 Kč}. V~ranních hodinách se před supermarkety na pražských Vinohradech, v~Brně i~Ostravě tvoří fronty důchodců v~šusťákových bundách. Úderem sedmé ranní nastává scéna hodná Dickensova popisu chudobince: běh k~chladicímu pultu s~akčním máslem za 59,90 Kč (limit 5 kusů na osobu a~věrnostní aplikaci). Mlékaři tvrdí, že krávy dojí málo tuku, obchodní řetězce obviňují inflaci a~vláda uklidňuje národ tvrzením, že trh vše vyřeší.
+
+K~tomu Blesk přináší kriminální baladu z~Novojičínska: trojice zlodějů z~Kavkazu v~rodinném domě vytrhla ze zdi celý ocelový trezor, uvnitř našla hotovost a~zlaté investiční slitky za dva miliony korun – a~celý lup nacpala do staré \textbf{froté ponožky}. S~ponožkou plnou zlata prchali ve Volkswagenu po dálnici D1 k~polským hranicím, kde na ně u~Bohumína spadla klec v~podobě policejních zastavovacích pásů.
+
+A~korunu všemu nasazuje zpráva o~sedmačtyřicetiletém recidivistovi, který se před policií dvě hodiny bez hnutí ukrýval na půdě starého domu – v~čtyřiceticentimetrové škvíře za teplým cihlovým komínem, zapadlý v~pavučinách a~sazích, dokud ho neprozradil dech.
+
+Zde se kruh uzavírá. Satelity sledují každý pohyb, střely létají desetinásobkem rychlosti zvuku, ale český člověk instinktivně ví: když jde do tuhého, vezmi ponožku, kup máslo a~schovej se za komín.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{IV. Mezi Tulim Kupferbergem, plotýnkou Hollise Framptona a~obhajobami na FF UK}
+
+
+Když se člověk dívá na srážku hypersonických raket s~cenou másla, uvědomí si, že toto panoptikum už před půl stoletím popsala americká beatnická avantgarda i~strukturální film.
+
+V~roce 1965 založili básníci Ed Sanders a~Tuli Kupferberg v~manhattanském East Village hudební skupinu \textbf{The Fugs} – pojmenovanou po eufemismu pro slovo \emph{fuck}, kterým Norman Mailer obcházel cenzuru v~románu \emph{Nahé a~mrtvé}. Tuli Kupferberg, muž, který v~roce 1945 skočil z~Manhattan Bridge a~přežil (což Allen Ginsberg zvěčnil v \emph{Kvílení} veršem o~tom, kdo \emph{„skočil z~Brooklynského mostu a~odešel neznámý a~zapomenutý do stínů“}), napsal pro The Fugs hymnu, která dodnes visí na jeho webovém archivu i~YouTube kanálu jako nejlepší komentář k~summitu v~Baku i~zatykačům v~Haagu:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent „Monday, nothing,\par
+\noindent \par
+\noindent \ Tuesday, nothing,\par
+\noindent \par
+\noindent \ Wednesday and Thursday, nothing.\par
+\noindent \par
+\noindent \ Friday, for a\textasciitilde{}change, a\textasciitilde{}little more\par
+\noindent \ \ \ nothing,\par
+\noindent \par
+\noindent \ Saturday once more, nothing...\par
+\noindent \par
+\noindent \ Reading, nothing,\par
+\noindent \par
+\noindent \ Writing, nothing,\par
+\noindent \par
+\noindent \ Marx, nothing,\par
+\noindent \par
+\noindent \ Engels, nothing,\par
+\noindent \par
+\noindent \ All the world's\textasciitilde{}intellectuals,\par
+\noindent \par
+\noindent \ Sitting around talking about NOTHIN\par
+\noindent \ \ G!“\par
+\noindent \par
+\noindent — Tuli Kupferberg \& The Fugs, Nothin\par
+\noindent \ \ g (1965)\par\vspace{2pt}}}
+
+A~když mluvčí Pentagonu i~Kremlu vysvětlují novinářům, proč bylo nezbytné odpálit zbraň Orešnik a~vybombardovat další předměstí, stačí si pustit jejich nesmrtelný protiválečný škleb: \emph{„Kill, kill, kill for peace... If you don't like the people or the way that they talk, kill them! Kill it for peace!“} Tuli Kupferberg na sklonku života, ve věku pětaosmdesáti let, seděl před webkamerou ve svém brooklynském bytě, s~bílým vousem proroka a~kulichem na hlavě, a~pro svůj pořad \emph{The Daily Daily News} zpíval na internetu krátké aforismy o~tom, že impéria se nehroutí pod náporem barbarů, ale pod tíhou vlastní trapnosti.
+
+Tuto trapnost a~pomíjivost zachytil nejradikálněji americký strukturální filmař \textbf{Hollis Frampton} ve svém slavném filmu \emph{(nostalgia)} z~roku 1971. 
+
+Frampton položil černobílou fotografii na elektrickou plotýnku spirálového vařiče. Kamera bez pohnutí sleduje, jak horko zespodu zahřívá papír, emulze bublá, obraz hnědne, kroutí se, vzplane plamenem a~promění se v~šedivý popel. Ale Framptonův geniální tah spočívá ve zvukové stopě: komentář, který slyšíme, nepopisuje fotografii, která právě hoří, nýbrž fotografii \emph{následující}, kterou divák teprve uvidí. Divák je tak uvězněn v~čase: dívá se na to, co už zaniká, a~poslouchá o~tom, co teprve přijde.
+
+\emph{„Jak se dívám na tu fotografii, vidím to, co tam není... Je zcela pohlcena. Popel bude odfouknut.“}  
+
+— \textbf{Hollis Frampton, (nostalgia), 1971}
+
+Přesně tak funguje moderní mediální prostor: televizní zprávy nám ukazují trosky, které už shořely, zatímco komentátoři mluví o~katastrofách, které teprve přijdou, a~přítomný okamžik mezi nimi vyhoří na elektrické plotně.
+
+A~kde v~tomto vyhořelém meziprostoru hledá útěchu současná česká akademická obec? Na Palachově náměstí, v~posvátných chodbách Filozofické fakulty Univerzity Karlovy (FF UK).
+
+Zatímco ve světě taje permafrost, hypersonická tělesa provrtávají zemskou kůru a~v Nuslích stojí fronta na máslo, v~univerzitním repozitáři závěrečných prací kvetou témata bakalářských prací posledních let, která představují vrchol postmoderního eskapismu. Student humanitních věd již neřeší Dickensovu sociální bídu ani Framptonovu strukturální teorii; místo toho s~kamennou tváří obhajuje před komisí spisy s~tituly jako:
+
+\textbullet\ \emph{„Performativita maskulinity a~komodifikace bolesti v~českém porevolučním rapu na příkladu desek Yzomandiase a~Viktora Sheena“} (Katedra filmových studií / kulturologie)\\
+
+\textbullet\ \emph{„Konstrukce abjekce, tělesnosti a~posttraumatu v~narativu televizního seriálu Sanitka 2“} (Katedra estetiky)\\
+
+\textbullet\ \emph{„Diskursivní konstrukce mateřství, toxické pozitivity a~identity v~internetových diskusích na serveru eMimino.cz“} (Katedra genderových studií / sociologie)\\
+
+\textbullet\ \emph{„Feministické čtení kuchařských knih Magdaleny Dobromily Rettigové a~dekonstrukce národní identity skrze omáčku z~kořenové zeleniny“} (Katedra české literatury a~komparatistiky)\\
+
+\textbullet\ \emph{„Autoetnografie hraní hry Animal Crossing: New Horizons během pandemie COVID-19 jako prostor rezistence proti pozdně kapitalistickému odcizení“} (Katedra sociologie)\\
+
+Je v~tom cosi neuvěřitelně dojemného a~zároveň komického. Když se venku hroutí světové instituce a~na D1 chytají zloděje s~ponožkou plnou zlata, mladý český intelektuál sedí u~stolu v~Národní knihovně a~s pomocí Jacquese Derridy a~Judith Butler analyzuje, jak maminky na eMiminu v~sekci „Snažilky“ performují své genderové role při diskusích o~bazální teplotě. 
+
+Tuli Kupferberg by se usmál pod vousy: \emph{„Reading, nothing / Writing, nothing / Postmodernism, nothing / All the world's~intellectuals, sitting around talking about eMimino!“}
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{V. Hlasy zpoza Rýna a~Alp: Francouzské a~švýcarské týdeníky (Do češtiny a~slovenštiny)}
+
+
+Aby byla tisková mozaika úplná, musíme opustit anglosaský prostor a~nahlédnout do salónů a~stávkujících ulic kontinentální Evropy – do francouzských a~švýcarských týdeníků (\emph{Le Canard Enchaîné}, \emph{Le Point}, \emph{Le Temps}, \emph{Die Weltwoche}). Zde se totiž odehrává drama, které propojuje pařížskou politickou agónii, vzpouru traktorů proti dohodě Mercosur a~paniku curyšských bankéřů nad monstrem jménem UBS.
+
+\#\#\#\# 1. Le Canard Enchaîné \& Le Point: Hněv sedláků, hnůj před prefekturou a~pád Barniera
+
+> \textbf{Le Canard Enchaîné (20. listopadu):}  
+
+> \emph{„Mercosur: Les tracteurs encerclent Paris, Bruxelles compte les bœufs et Barnier compte ses jours.“}  
+
+> \emph{(Mercosur: Traktory obkličují Paříž, Brusel počítá hovězí dobytek a~premiér Barnier počítá své dny.)}
+
+\textbullet\ \textbf{Český rozbor:}\\
+
+  Francouzský venkov se znovu vzbouřil. Tisíce traktorů odborů \emph{Coordination Rurale} a \emph{FNSEA} zablokovaly dálnice A10 a~A6, vysypaly fůry hnoje před prefekturami v~Châteauroux a~Agenu a~zapálily balíky slámy. Důvod? Chystaný podpis obchodní dohody EU–Mercosur, který má otevřít evropský trh pro 99 000 tun jihoamerického hovězího masa a~180 000 tun drůbeže ročně – masa produkovaného za podmínek, které by francouzského chovatele poslaly rovnou do kriminálu. Premiér Michel Barnier, visící na vlásku menšinové vlády a~čelící hrozbě vyslovení nedůvěry ze strany Marine Le Penové, v~panice ujišťuje parlament, že Francie dohodu nepodepíše. Jenže Brusel spěchá: německý autoprůmysl nutně potřebuje prodávat elektromobily do Brazílie, a~tak je ochoten obětovat francouzské a~polské sedláky jako drobný vedlejší výdaj.
+
+\textbullet\ \textbf{Slovenský preklad a~reflexia:}\\
+
+  \emph{„Francúzsky gazda na traktore dnes robí to, na čo slovenský roľník už rezignoval. Keď vidí, že bruselský úradník chce vymeniť domáci dobytok za lacné hovädzie z~pampy kŕmené hormónmi, aby nemecká fabrika mohla vyviezť o~päťtisíc limuzín viac do Sao Paula, vysype fúru hnoja priamo pred dvere prefektúry. Na Slovensku sme ticho sledovali, ako nám skrachovali cukrovary, zlikvidovali chovy ošípaných a~z polí sa stali logistické parky pre montážne haly. Vo Francúzsku však sedliak vie: národ, ktorý si nedokáže sám dochovať kravu a~upiecť vlastný chlieb, prestáva byť národom a~stáva sa len žalostným spotrebiteľským číslom v~tabuľke nadnárodného reťazca.“}
+
+\#\#\#\# 2. Die Weltwoche \& Le Temps: Monstrum UBS a~konec švýcarského poklidu
+
+> \textbf{Die Weltwoche (21. listopadu, Roger Köppel):}  
+
+> \emph{„Das UBS-Monster: Wenn die Bank grösser ist als das Vaterland.“}  
+
+> \emph{(Monstrum UBS: Když je banka větší než vlast.)}
+
+\textbullet\ \textbf{Český rozbor:}\\
+
+  V~Curychu a~Ženevě padá mýtus o~nedobytné švýcarské stabilitě. Po loňském nuceném pohlcení zkrachovalé Credit Suisse narostla bilanční suma obří banky UBS na \textbf{1,7 bilionu dolarů} – což představuje téměř dvojnásobek celého hrubého domácího produktu Švýcarské konfederace. Švýcarský tisk bije na poplach: pokud se toto gigantické finanční monstrum dostane do potíží, celá země alpských kantonů nemá dostatek peněz na jeho záchranu a~stát padne do finančního kolapsu. A~do toho přichází zatykač z~Haagu na Netanjahua: švýcarské ministerstvo zahraničí v~Bernu v~tichosti zkoumá, co by se stalo, kdyby izraelský vládní speciál přistál na mezinárodním letišti Cointrin v~Ženevě. Pět set let budovaná švýcarská neutralita dostává trhliny: v~digitálním světě totální transparentnosti a~sankčních seznamů již nelze sedět v~horské chatě a~počítat cizí dukáty se zavřenými okenicemi.
+
+\textbullet\ \textbf{Slovenský preklad a~reflexia:}\\
+
+  \emph{„Švajčiarsko, ktoré po stáročia prežilo všetky európske búrky, náboženské vojny aj Napoleona vďaka tomu, že s~kamennou tvárou strážilo trezory oboch znepriatelených strán, dnes s~hrôzou zisťuje, že digitálny svet nepozná neutrálne údolia. Keď banka UBS zhltla Credit Suisse, nevznikla pýcha Helvétskej konfederácie, ale finančný dinosaurus, ktorého tieň siaha od Bodamského jazera až po Matterhorn. Švajčiarsky občan sa dnes budí s~vedomím, že ak v~New Yorku alebo Londýne zakolíše trh s~derivátmi, jeho čisté franky a~pokojné dôchodky sa vyparia rýchlejšie než sneh na alpskom ľadovci. Ani najpevnejší trezor na svete vás neochráni pred vlastnou chamtivosťou, keď zradíte mieru a~skromnosť.“}
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{VI. Evangelický kalendář, Věčnost a~Morana: Církevní a~pohanské křižovatky týdne}
+
+
+Zatímco tiskové agentury počítají zatykače, padající rakety a~kostky másla, pod povrchem všednosti se tiše otáčí mnohem starší, cyklický mechanismus – liturgický a~lidový kalendář. Konec listopadu je totiž v~celé evropské i~blízkovýchodní duchovní tradici momentem nejhlubšího přelomu: časem, kdy starý rok umírá a~nový se ještě nenarodil.
+
+Pohled na evangelické, katolické, židovské i~archaické lidové weby ukazuje fascinující synkretismus víry, eschatologie a~ročních cyklů.
+
+\#\#\#\# 1. Evangelická E-církev: Neděle věčnosti a~lampy bez oleje
+
+> \textbf{E-cirkev.cz \& Evangelický týdeník (24. listopadu):}  
+
+> \emph{„Poslední neděle církevního roku: Neděle věčnosti (Ewigkeitssonntag). Text: Matouš 25, 1–13.“}
+
+\textbullet\ \textbf{Teologický a~existenciální rozměr:}\\
+
+  V~evangelické tradici (Českobratrská církev evangelická, luterské i~kalvínské sbory) je poslední neděle před Adventem dnem vzpomínky na zesnulé a~ztišení před tváří věčnosti. Čtení z~25. kapitoly evangelia podle Matouše přináší podobenství o~deseti družičkách, které vyšly vstříc ženichovi. Pět bylo moudrých a~vzalo si s~lampami i~olej v~nádobkách; pět bylo pošetilých a~na olej zapomnělo. Když o~půlnoci zazněl hlas: \emph{„Hle, ženich přichází!“}, pošetilým lampy zhasínaly a~dveře svatební hostiny se před nimi zavřely.  
+
+  Kazatelé na evangelických kazatelnách v~Praze u~Salvátora, v~Brně i~na Vysočině připomínají: \emph{Olej v~lampě je lidská víra, laskavost a~věrnost v~malých věcech.} Ten nelze na poslední chvíli koupit v~akci v~supermarketu ani vygooglit na internetu. V~čase geopolitických otřesů zní evangelické poselství mrazivě střízlivě: nepřipravenost duše nelze omluvit tím, že byl venku zrovna historický zmatek. A~kniha Zjevení (Zjv 21, 4) k~tomu dodává útěchu, která převyšuje všechny mírové rezoluce: \emph{„A~setře jim každou slzu z~očí a~smrti již nebude, ani žalu ani nářku ani bolesti již nebude, neboť první věci pominuly.“}
+
+\#\#\#\# 2. Katolická liturgie: Král bez vojska a~Kateřina věšící housle do komína
+
+\textbullet\ \textbf{Slavnost Ježíše Krista Krále (24. listopadu):}\\
+
+  V~katolickém kalendáři vrcholí liturgický rok slavností Krista Krále. V~době, kdy se světoví vládci předhánějí v~dosahu balistických střel a~velikosti bankovních rozpočtů, předstupuje před věřící Král stojící před Pilátem Pontským se svázanýma rukama a~říká: \emph{„Moje království není z~tohoto světa. Kdyby mé království bylo z~tohoto světa, moji služebníci by bojovali...“} (Jan 18, 36).  
+
+\textbullet\ \textbf{Svatá Cecilie (22. listopadu) a~Svatá Kateřina (25. listopadu):}\\
+
+  V~pátek oslavili varhaníci a~chrámoví zpěváci svatou Cecilii, patronku hudby, která podle legendy v~plamenech mučednictví nepřestala zpívat Bohu ve svém srdci. A~v pondělí 25. listopadu přichází svatá Kateřina Alexandrijská – mezník lidového roku. Staré české přísloví praví: \emph{„Svatá Kateřina věší housle do komína.“} Končí podzimní tancovačky, utichá vesnický bál a~nastává čtyřtýdenní postní a~adventní usebrání. Kdo se nevytancoval do Kateřiny, musí počkat až na masopust.
+
+\#\#\#\# 3. Židovský kalendář (Luach): Páraša Chajej Sara, nákup hrobu a~mísa čočovice
+
+\textbullet\ \textbf{Měsíc Marchešvan přecházející v~Kislev:}\\
+
+  V~synagogách po celém světě se o~uplynulém šabatu četla týdenní paraša \textbf{Chajej Sara} (\emph{Život Sáry}, Genesis 23, 1 – 25, 18). Text začíná paradoxně smrtí: Sára umírá v~Kirjat-arbě (v~Hebronu) a~praotec Abraham kupuje od Chetejce Efróna jeskyni Machpela s~polem za \emph{„čtyři sta šekelů stříbra běžné váhy kupců“}. Je to vůbec první zaznamenaná koupě pozemku v~biblickém textu – Abraham odmítá dar a~trvá na poctivém zaplacení plné tržní ceny před svědky v~městské bráně.  
+
+\textbullet\ \textbf{Paraša Toldot (Pokolení):}\\
+
+  V~navazujícím čtení přichází zrození Ezaua a~Jákoba a~slavný příběh o~tom, jak hladový Ezau prodal své prvorozenství za mísu červené čočovice. V~kontextu moderního světa, kde státy prodávají svou energetickou soběstačnost a~průmyslové kořeny za okamžitý volební zisk, působí tato prastará zpráva jako blesk z~čistého nebe. A~na obzoru je již novoluní měsíce \textbf{Kislev} – měsíce, na jehož 25. den připadá svátek světel \textbf{Chanuka}, připomínka zázraku oleje v~jeruzalémském Chrámu, který hořel osm dní namísto jednoho.
+
+\#\#\#\# 4. Pohanská paměť: Zrození Morany a~příchod vlčích nocí
+
+\textbullet\ \textbf{Zimní zámrz a~otevírání Navu:}\\
+
+  Předkřesťanská, slovanská a~keltogermánská tradice v~tomto týdnu slavila definitivní příchod zimy. Vládu nad světem přebírá \textbf{Morana} (Smrtka, Marzanna) – bohyně zimy, ledu, spánku a~noci. Země zamrzá, matka Mokoš usíná a~podle staré víry se až do jara nesmí do země rýt motykou ani orat pluhem, aby nebyl rušen její posvátný odpočinek.  
+
+\textbullet\ \textbf{Ondřejské věštění (30. listopadu):}\\
+
+  Konec listopadu je časem, kdy se ztenčuje závoj mezi tímto světem a~světem předků (\emph{Nav}). Na svatého Ondřeje se lilo roztavené olovo do studené vody a~z tvarů se hádala budoucnost; dívky třásly plotem a~poslouchaly, odkud zaštěká pes, z~ořechových skořápek se dělaly lodičky se svíčkami. V~chalupách se začínalo příst len a~peří, loupaly se ořechy a~u pece se vyprávěly pověsti o~bludičkách a~vlkodlacích. Začínaly „vlčí noci“ – období, kdy člověk přežil jen tehdy, když držel pohromadě s~rodinou u~teplých kamen.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{VII. Středozem, Železný pas a~alžírský Combat: Vyvrácené stromy průmyslu a~Camusovo odmítnutí teroru}
+
+
+Geopolitické křeče listopadu 2024 a~2026 nejsou ničím novým; jsou to jen staré archetypy převlečené do kevlaru a~křemíkových pouzder. Dvě literární a~filozofické paralely nám pomáhají udržet pevnou půdu pod nohama, když se mediální prostor hroutí do paniky: Tolkienova vize zkázy přírody technokratickou pýchou a~zápas Alberta Camuse o~zachování čistého lidství uprostřed válečného barbarství.
+
+\#\#\#\# 1. Tolkienova Středozem: Sarumanův Železný pas versus tiché hospodaření v~Kraji
+
+J. R. R. Tolkien psal \emph{Pána prstenů} v~době, kdy průmyslová mašinérie 20. století pohlcovala starou anglickou krajinu a~miliony mladých mužů mizely v~blátě zákopů. V~postavě čaroděje Sarumana vykreslil dokonalý portrét moderního technokrata a~zbrojařského oligarchy:
+
+> \emph{„Saruman má mysl z~kovu a~koleček; nestará se o~věci, které rostou, leda potud, pokud mu mohou v~dané chvíli posloužit.“}  
+
+> — \textbf{J. R. R. Tolkien, Pán prstenů: Dvě věže (The Two Towers, 1954)}
+
+Saruman proměnil někdejší kvetoucí zahradu Železného pasu (\emph{Isengard}) v~průmyslovou pustinu: prastaré stromy byly bezohledně pokáceny, aby krmily nenasytné pece podzemních kováren, země byla rozrytá šachtami, vzduch zamořil černý dým a~pod povrchem se dnem i~nocí bušilo kladivy na zbraně pro armádu orků. Když se dnes podíváte na satelitní snímky montážních hal na balistické rakety nebo zbrojních kombinátů chrlících tisíce dronů za cenu zničených řek a~otrávených lánů, vidíte Železný pas v~plném provozu.
+
+Proti této chladné mechanizaci zkázy však Tolkien nestaví ještě větší zbraň, ale \textbf{Kraj (Hobitín)}: společenství malých lidí, kteří neprahnou po moci, nevedou armády a~nemají žádnou centrální vládu. Jejich obranou je hluboká zakořeněnost v~půdě, poctivé hospodaření, láska k~dobrému jídlu, pěstování dýní, dýmkový tabák a~sousedské pivo U~Zeleného draka. A~když se hobit Frodo Pytlík pod tíhou hrozivých zpráv hroutí a~lituje doby, do níž se narodil, dostává od čaroděje Gandalfa odpověď, která platí pro každého z~nás:
+
+> \emph{„Kéž by se to nemuselo stát za mých časů,“ řekl Frodo.}  
+
+> \emph{„To bych si přál i~já,“ řekl Gandalf, „a~stejně tak všichni, kdo se dožijí takových časů. Ale o~tom my nerozhodujeme. Jediné, o~čem můžeme rozhodnout, je, jak naložit s~časem, který nám byl dán.“}  
+
+> — \textbf{J. R. R. Tolkien, Společenstvo Prstenu (The Fellowship of the Ring, 1954)}
+
+Nerozhodujeme o~tom, zda v~našem století poletí hypersonické střely nebo zda zkolabují bankovní domy. Rozhodujeme jen o~tom, zda se v~tom čase necháme proměnit v~cyniky, anebo zasadíme strom, uvaříme polévku a~zachováme si lidskou tvář.
+
+\#\#\#\# 2. Albert Camus a~odbojový list Combat: Ani oběti, ani kati
+
+Druhou velkou morální kotvou tohoto týdne je francouzsko-alžírský spisovatel, novinář a~filozof Albert Camus. Během nacistické okupace Francie řídil v~hluboké ilegalitě pařížský odbojový list \textbf{Combat} s~podtitulem \emph{De la Résistance à la Révolution} (Od odboje k~revoluci). V~listopadu 1946 v~tomto listu vydal zásadní sérii článků \textbf{Ani oběti, ani kati (Ni victimes ni bourreaux)}, v~níž s~chirurgickou přesností popsal patologii 20. a~21. století:
+
+> \emph{„Sedmnácté století bylo stoletím matematiky, osmnácté stoletím fyzických věd a~devatenácté stoletím biologie. Naše dvacáté století je stoletím strachu. (...) Strach není věda, ale je to technika. A~z této techniky strachu se rodí ochota stát se katem, abychom nebyli obětí.“}  
+
+> — \textbf{Albert Camus, Combat (listopad 1946)}
+
+Camus odmítl logiku abstraktního ospravedlňování násilí. Odmítl představu, že pro nějaký budoucí politický ideál, historickou spravedlnost nebo státní zájem je přípustné obětovat byť jediného živého člověka. Když v~50. letech propukla krvavá \textbf{alžírská válka} – země jeho dětství, chudého chlapce z~Mondovi (Dréanu), jehož otec padl v~bitvě na Marně a~matka pracovala jako negramotná pradlena – ocitl se Camus v~tragickém sevření. Teroristé z~FLN odpalovali bomby v~civilních kavárnách a~tramvajích v~Alžíru a~francouzská koloniální armáda na to odpovídala systematickým mučením a~represemi.
+
+Camus odmítl tleskat oběma stranám. Když v~prosinci 1957 přebíral ve Stockholmu Nobelovu cenu za literaturu a~radikální alžírský student mu před novináři vyčetl jeho zdrženlivost k~teroristickým útokům, pronesl Camus větu, která otřásla světem a~dodnes zůstává nejvyšším manifestem lásky proti ideologii:
+
+> \emph{„Právě teď vybuchují bomby v~tramvajích v~Alžíru. Moje matka může jet v~jedné z~těch tramvají. Pokud je toto vaše spravedlnost, pak dávám přednost své matce před spravedlností.“}  
+
+> \emph{(„En ce moment, on lance des bombes dans les tramways d'Alger. Ma mère peut se trouver dans un de ces tramways. Si c'est cela la justice, je préfère ma mère à la justice.“)}  
+
+> — \textbf{Albert Camus, tisková konference ve Stockholmu (prosinec 1957)}
+
+Tato Camusova věta je klíčem k~celému tomuto číslu. Všechny ty velké pojmy – mezinárodní spravedlnost, geopolitická rovnováha, bankovní stabilita, státní suverenita – jsou jen prázdnými modlami, pokud v~jejich jménu necháme roztrhat tělo staré mámy cestující tramvají pro nákup. Skutečná spravedlnost nezačíná u~mezinárodního tribunálu, ale u~ochrany toho nejzranitelnějšího lidského života.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{VIII. Oscar Wilde a~závěrečné uzemnění: Chléb, sůl a~49,998 Hz}
+
+
+\emph{„V~dnešní době lidé znají cenu všeho, ale hodnotu ničeho.“}  
+
+— \textbf{Oscar Wilde, Obraz Doriana Graye (The Picture of Dorian Gray, 1890)}
+
+Wildeův aforismus z~roku 1890 dnes visí nad celou mediální mašinérií. Znají cenu másla na haléř přesně (99,90 Kč), znají cenu balistické střely (miliony dolarů), znají cenu emisní povolenky i~cenu nového iPhonu. Ale hodnotu – hodnotu klidného rána, čistého svědomí, rodinného stolu a~lidské pospolitosti – v~excelových tabulkách nikdo nevede.
+
+Milý čtenáři,
+
+podívej se na ten týdenní triptych ještě jednou:
+
+\textbullet\ Na jedné straně hypersonický Orešnik, zatykače v~Haagu a~Sarumanovy vyvrácené lesy Železného pasu.\\
+
+\textbullet\ Na druhé straně parta hackerů oživující počítač z~Apolla, svobodný FreeCAD 1.0 a~tiché dílny, kde se pájí s~láskou ke kráse kódu.\\
+
+\textbullet\ Uprostřed toho Camus bránící svou mámu před bombami v~alžírské tramvaji a~babička v~supermarketu zápasící o~kostku másla.\\
+
+Svět je obrovské, hlučné, občas strašidelné a~občas neskonale směšné panoptikum. Ale tvůj život se neodehrává v~televizním studiu Al Jazeery ani v~tiskové zprávě britského ministerstva financí.
+
+Tvůj život je tady:
+
+V~teple tvé místnosti. V~hrnku s~čajem, který hřeje do dlaní. V~krajíci chleba namazaném máslem a~posoleném špetkou soli. V~elektrické zásuvce ve zdi, kde kontinentální energetická síť drží svůj neúnavný, klidný a~spolehlivý tep na \textbf{49,998 Hz}.
+
+Nenech se vystrašit titulky. Apokalypsa se odkládá pokaždé, když člověk vezme do ruky nářadí, postaví hrnec na plotnu, obejme své blízké a~s laskavým úsměvem se podívá na absurdní divadlo světa.
+
+Dýchej zhluboka. Jsme tady, držíme hlídku a~nenecháme se obrat o~pokoj v~duši.
+
+
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{Zdroje, citace a~archivní reference}
+
+
+\textbf{[1]}\ \emph{Mezinárodní trestní soud (ICC), Haag:} Tisková zpráva k~vydání zatykačů na Benjamina Netanjahua a~Jo’ava Gallanta podle čl. 58 Římského statutu (21. listopadu 2024/2026).\\
+
+\textbf{[2]}\ \emph{Al Jazeera English / Military Analysis:} Zprávy o~nasazení balistické střely Orešnik (Dnipro, závod Južmaš, MIRV kinetické hlavice Mach 10) a~summitu COP29 v~Baku.\\
+
+\textbf{[3]}\ \emph{Hackaday.com Archive (Listopad 2024):} Projekty \emph{FreeCAD 1.0 Release Notes \& Topological Naming Fix}, \emph{Apollo PCB Reverse Engineering in KiCad}, \emph{Supercon 2024 Raspberry Pi Pico W Badge Architecture} a \emph{HIDman USB-to-Vintage PC Interface}.\\
+
+\textbf{[4]}\ \emph{The Guardian (Listopad 2024):} Zprávy služby \emph{Copernicus Climate Change Service (1.5C threshold)}, podzimní rozpočet kancléřky Rachel Reevesové a~odchod Garyho Linekera z \emph{Match of the Day}.\\
+
+\textbf{[5]}\ \emph{Blesk.cz (Listopad 2024):} Policejní svodky PČR Nový Jičín (vytržený trezor, dopadení u~Bohumína s~ponožkou), cenový barometr másla v~obchodních řetězcích (atak 100 Kč) a~kuriózní zásah na půdě u~komína.\\
+
+\textbf{[6]}\ \emph{Viktoriánský literární kánon \& Středozem:} Charles Dickens (\emph{Bleak House}, 1853; \emph{A Tale of Two Cities}, 1859), H. G. Wells (\emph{The War of the Worlds}, 1898), Oscar Wilde (\emph{The Picture of Dorian Gray}, 1890), J. R. R. Tolkien (\emph{The Fellowship of the Ring}, 1954; \emph{The Two Towers}, 1954).\\
+
+\textbf{[7]}\ \emph{Francouzský odboj \& Existencialismus:} Albert Camus (\emph{Combat}, 1944–1946; \emph{Ni victimes ni bourreaux}, 1946; proslov ve Stockholmu, 1957).\\
+
+\textbf{[8]}\ \emph{Česká přenosová soustava (ČEPS) \& Observatoř Telemetrie:} Síťová frekvence kontinentální synchronní zóny ENTSO-E (49,998 Hz, Δ -2,0 mHz).\\
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XXVI] APOLYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{,,Pokud technologie umělé inteligence a robotiky dramaticky zvýší produktivitu práce v této zemi, otázka zní velmi jednoduše: Kdo z toho bude mít prospěch? Budou z toho těžit pracující rodiny v podobě kratšího pracovního týdne, vyšších mezd a lepšího života, nebo všechny zisky shrábne hrstka miliardářů, kteří už dnes vlastní víc než polovina amerického národa?''}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art26_sanders_agi_oligarchy.png}\\[1pt]
+{\tiny\textit{Obr. 26: Tripartitní mocenský diagram AGI: Senátní pult Bernieho Sanderse (návrh 32hodinového týdne S.3832) vs. Křemíkový monolit Silicon Valley (\$10T Capex a bunkry miliardářů) vs. Rozevírající se nůžky bohatství a bezradný formulář Form 404 »Kontaktuj svého senátora«.}}
+\end{center}\vspace{3pt}
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{I. Bernie Sanders v~americkém Senátu: Otázka za sedm bilionů dolarů}
+
+
+Před mikrofony v~mramorové aule amerického Senátu stojí třiaosmdesátiletý senátor za stát Vermont. Rozcuchané bílé vlasy, gestikulující pravice, žádný naleštěný PR avatar ze sociálních sítí. V~momentě, kdy Bernie Sanders otevře desky a~začne číst čísla z~výkazu amerického Úřadu pro statistiku práce, v~sále ustává veškerý posměch neoliberálních komentátorů.
+
+Sanders položil otázku, kterou se celá technologická elita ze Sand Hill Road snaží ze všech sil zamluvit: \textbf{Kdo z~toho všeho bude profitovat?}
+
+V~březnu 2024 předložil Sanders v~Senátu přelomový návrh zákona \textbf{Thirty-Two-Hour Workweek Act (S.3832)}, který požaduje zkrácení standardního pracovního týdne ze 40 na 32 hodin během čtyř let – bez jakéhokoliv snížení mezd pracujících. Jeho argumentace nestojí na utopických snech, ale na tvrdých historických a~statistických datech amerického Úřadu pro statistiku práce (BLS):
+
+\textbf{1.}\ \textbf{Růst produktivity vs. stagnace reálných mezd:}\\
+
+   Od roku 1940 do roku 1973 rostla produktivita americké práce ruku v~ruce s~reálnými mzdami. Od roku 1979 do roku 2023 však produktivita vzrostla o \textbf{více než 400 \%}, zatímco reálná týdenní mzda průměrného amerického dělníka po započtení inflace dnes dosahuje \emph{nižší} kupní síly než před padesáti lety. Kam tedy odtekly biliony dolarů z~automatizace, počítačů a~internetu?
+
+\textbf{2.}\ \textbf{Pracovní doba:}\\
+
+   Američtí zaměstnanci dnes pracují v~průměru o~stovky hodin ročně více než jejich kolegové v~Německu, Francii nebo Norsku. Více než 28 milionů Američanů nemá ze zákona garantovaný jediný den placené dovolené a~téměř 40 \% populace nemá na bankovním účtu rezervu ani 400 dolarů pro případ náhlé lékařské pohotovosti či opravy auta.
+
+\textbf{3.}\ \textbf{Příchod generativní AI a~AGI:}\\
+
+   A~do této křehké, vyčerpané reality nyní vstupuje technologie, o~níž šéfové technologických monopolů tvrdí, že během pěti let nahradí desítky procent veškeré lidské kognitivní práce: programátory, překladatele, účetní, právní koncipienty, diagnostiky, administrativní pracovníky i~zákaznickou podporu.
+
+Sanders to shrnul bez obalu:  
+
+\emph{„Pokud dovolíme, aby transformaci umělou inteligencí řídila výhradně chamtivost Wall Streetu a~hrstky technologických oligarchů ze Silicon Valley, nečeká nás zářivý věk prosperity, ale sociální katastrofa nepředstavitelných rozměrů. Výsledkem bude masová nezaměstnanost, prohloubení chudoby a~koncentrace politické moci, jakou svět od dob faraonů neviděl.“}
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{II. Křemíková theodicea: Temné vize a~bunkry šéfů Big Techu}
+
+
+Zatímco Sanders varuje před chudobou v~továrních halách a~kancelářích, v~klimatizovaných konferenčních sálech v~Menlo Parku a~San Franciscu se odehrává podívaná, která připomíná spíše náboženský kult konce světa než racionální inženýrství.
+
+Přední představitelé oboru umělé inteligence se předhánějí v~apokalyptických proroctvích, která však paradoxně používají jako nejlepší možný marketingový tahák pro získání dalších desítek miliard dolarů od investorů:
+
+\#\#\#\# 1. Sam Altman (OpenAI): Bůh za sedm bilionů a~úkryt se zbraněmi
+
+Šéf OpenAI Sam Altman v~uplynulých měsících otevřeně požadoval po vládách a~investičních fondech Blízkého východu investice ve výši \textbf{7 bilionů dolarů (7 000 000 000 000 USD)} na výstavbu globální infrastruktury dedikovaných továren na čipy a~gigawattových datacenter. Altman bez mrknutí oka hovoří o~tom, že budují entitu obecné umělé inteligence (AGI), která předčí celou lidskou rasu.  
+
+A~jak se na tento příchod připravuje sám velekněz pokroku? V~rozhovorech pro \emph{The New Yorker} Altman již před lety přiznal, že je připraven na kolaps civilizace: vlastní rozsáhlé pozemky v~kalifornském Big Suru, úkryt v~Napa Valley, zásoby zbraní, zlata, jodidu draselného, antibiotik a~plynových masek. Pokud AGI náhodou „nevyjde“, její tvůrci přežijí v~luxusním betonu, zatímco zbytek společnosti zůstane venku bez práce a~elektřiny.
+
+\#\#\#\# 2. Dario Amodei (Anthropic): Stroje milující milosti vs. syntetické bioviry
+
+Dario Amodei, bývalý viceprezident OpenAI a~zakladatel společnosti Anthropic (tvůrce modelů Claude), vydal v~říjnu 2024 rozsáhlý manifest s~názvem \textbf{Machines of Loving Grace (Stroje milující milosti)}. V~něm sice maluje líbezný obraz světa, kde výkonná AI do deseti let vyléčí většinu infekčních chorob a~rakovinu, zdvojnásobí lidský věk a~odstraní chudobu, avšak ve svých slyšeních před Senátem a~v bezpečnostních zprávách otevřeně varuje: modely roku 2025 a~2026 budou schopny poskytovat návody k~výrobě biologických a~chemických zbraní pro teroristické skupiny a~šance na katastrofický scénář (včetně zániku lidstva) není nulová, ale pohybuje se mezi 10 až 25 procenty.  
+
+Představte si leteckou společnost, jejíž generální ředitel by řekl: \emph{„Naše letadla jsou úžasná, možná vás dovezou do ráje, ale každé čtvrté spadne a~zabije všechny na palubě. Přesto musíme létat rychleji než konkurence!“} Přesně v~této logice se dnes pohybuje křemíkový závod.
+
+\#\#\#\# 3. Jensen Huang (Nvidia): Gigawatty, Blackwell a~roztavené sítě
+
+Generální ředitel společnosti Nvidia Jensen Huang – jejíž tržní kapitalizace vystřelila přes magické \textbf{3,5 bilionu dolarů}, čímž překonala HDP většiny zemí planety – mezitím prodává lopaty v~této nové zlaté horečce. Nová výpočetní architektura Nvidia Blackwell spotřebovává \textbf{120 kilowattů na jediný rack} a~vyžaduje přímé chlazení kapalinou.  
+
+Stavba obřích datacenter pro trénink dalších generací frontier modelů si dnes vynucuje oživování odstavených uhelných elektráren v~USA a~nákup jaderných bloků (jako reaktor na Three Mile Island zakoupený Microsoftem). Uhlíková stopa a~energetický hlad Big Techu rostou exponenciálně, zatímco běžným občanům je doporučováno méně topit a~šetřit plastovými brčky.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{III. Skutečnost rozevírání nůžek: 3 lidé vs. 165 milionů občanů}
+
+
+Když odhlédneme od sci-fi fantazií o~kybernetických božstvech a~terminátorech, vynoří se před námi skutečná, přízemní a~o to brutálnější realita: \textbf{ekonomické nůžky, které se rozevírají tak divoce, že hrozí přestřižením samotné společenské smlouvy}.
+
+Statistika Federálního rezervního systému (Fed) a~analytických center hovoří neúprosnou řečí:
+
+\textbullet\ \textbf{Tři nejbohatší jednotlivci v~USA} – Elon Musk, Jeff Bezos a~Mark Zuckerberg – dnes disponují větším čistým jměním než celá spodní \textbf{polovina americké společnosti dohromady (165 milionů lidí)}.\\
+
+\textbullet\ \textbf{Top 1 \% nejbohatších Američanů} ovládá více než \textbf{30 \% veškerého národního bohatství}, zatímco spodních 50 \% obyvatel vlastní pouhá \textbf{2,5 \%}.\\
+
+\textbullet\ Růst amerických akciových trhů (index S\&P 500) za poslední dva roky táhne téměř výhradně skupina zvaná \textbf{Magnificent Seven} (Apple, Microsoft, Alphabet, Amazon, Nvidia, Meta, Tesla). Pokud tyto technologické giganty odečtete, zbytek reálné ekonomiky – strojírenství, zemědělství, stavebnictví, malé služby – prakticky stagnuje nebo upadá do recese.\\
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent \ \ \ \ \ \ \ KONCENTRACE BOHATSTVÍ A\textasciitilde{}KŘEMÍ\par
+\noindent \ \ KOVÝCH ZISKŮ (USA 2024/2026)\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ ─────────────────────────────\par
+\noindent \ \ ────────────────────────────\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ [ TOP 1 \% ELITA ]       █████\par
+\noindent \ \ █████████████████████████ 30.6 \%\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ [ HORNÍCH 9 \% ]         █████\par
+\noindent \ \ ████████████████████ 37.2 \%\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ [ STŘEDNÍ TŘÍDA 40 \% ]  █████\par
+\noindent \ \ █████████████ 29.7 \%\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ [ SPODNÍCH 50 \% LIDÍ ]  ██ 2.\par
+\noindent \ \ 5 \%  <── (165 MILIONŮ LIDÍ)\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ ─────────────────────────────\par
+\noindent \ \ ────────────────────────────\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ Kapitál Big Techu:     Nvidia\par
+\noindent \ \ \ \$3.5T | Apple \$3.4T | Microsoft \$3.\par
+\noindent \ \ 1T\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ Reálná mzda mediánu:   -1.4 \%\par
+\noindent \ \ \ kupní síly oproti roku 1973\par
+\noindent \par
+\noindent \ \ \ \ \ \ \ Kostka másla v ČR:     99.90 \par
+\noindent \ \ Kč (rekordní marže řetězců)\par\vspace{2pt}}}
+
+Jak do této rovnice zapadá umělá inteligence? Zcela jednoduše jako multiplikátor nerovnosti:
+
+Dříve potřebovala korporace k dosažení stomiliardového obratu desítky tisíc zaměstnanců – od inženýrů po uklízečky, skladníky a sekretářky. Peníze z obratu se vracely do ekonomiky formou mezd, za něž lidé kupovali domy, jídlo a posílali děti do škol.  
+
+Dnešní AI jednorožci a technologické giganty dosahují stomiliardových valuací s hrstkou několika set kmenových inženýrů. Zisky z nahrazené lidské práce se již nerozpouštějí ve mzdách, ale končí v masivních zpětných odkupech vlastních akcií (\emph{share buybacks}), v astronomických bonusech managementu a v nákupu dalších ostrovů na Havaji.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{IV. Groteska v praxi: »Kontaktuj svého senátora...«}
+
+
+A v této mrazivé kulise přichází největší černohumorná fraška moderní doby: doporučení, které dostane každý propuštěný zaměstnanec, student s neúplatným dluhem nebo zoufalý nájemník od liberálních médií a nevládních organizací:  
+
+\textbf{„Contact your senator! Write to your representative!“ (Kontaktuj svého senátora! Napiš svému poslanci!)}
+
+Představme si typickou všední scénu roku 2024:
+
+Sedíte v garsonce na předměstí, za oknem padá studený listopadový déšť a na monitoru svítí e-mail od personálního oddělení. Váš tým technické podpory nebo překladatelské oddělení byl s okamžitou platností zrušen. Vaše práce byla konsolidována do jednoho API skriptu, který za 20 dolarů měsíčně volá model Claude 3.5 Sonnet.  
+
+Na internetu vám algoritmus nabídne návod: \emph{Občane, braň se! Vyjádři svůj názor! Napiš svému volenému zástupci!}
+
+Kliknete na odkaz. Otevře se formulář:
+
+\textbf{1.}\ Zadáte své jméno, e-mail a ZIP code.\\
+
+\textbf{2.}\ Napíšete upřímný, srdceryvný dopis o tom, že vám hrozí vystěhování, že automatizace bez zdanění kapitálu ničí rodiny a že senátor musí podpořit Sandersův návrh na 32hodinový pracovní týden nebo zdanění výpočetního výkonu robotů.\\
+
+\textbf{3.}\ Kliknete na tlačítko: \texttt{[ ODESLAT ZPRÁVU OBČANA ]}.\\
+
+A co se stane na druhém konci drátu ve Washingtonu D.C.?
+
+\textbullet\ Váš dopis nikdy neuvidí lidské oko senátora. Neuvidí ho dokonce ani špatně placený dvacetiletý stážista.\\
+
+\textbullet\ Zpráva spadne do senátního CRM systému (jako je \emph{Quorum} nebo \emph{Fireside}), který je napojen na – ano, hádáte správně – \textbf{velký jazykový model (LLM)}.\\
+
+\textbullet\ Algoritmus text během tří milisekund analyzuje, zařadí vás do kategorie \emph{„Tech/Labor/Complaint“}, vyhodnotí míru sentimentu a z předpřipravené šablony sestaví automatickou odpověď:\\
+
+  > \emph{„Vážený voliči, děkuji vám, že jste se na mne obrátil s~touto důležitou otázkou. Americké inovace v~oblasti špičkových technologií jsou motorem naší národní bezpečnosti a~globálního prvenství. Ujišťuji vás, že pečlivě sleduji rovnováhu mezi inovacemi a~ochranou pracovních míst. Bůh žehnej vám i~vaší rodině. S~úctou, váš senátor.“}
+
+Kruh absurdity se dokonale uzavřel:  
+
+Byl jste propuštěn umělou inteligencí, abyste ušetřil náklady korporaci. Šel jste si stěžovat státu, a~stát vám odpověděl tou samou umělou inteligencí, aby ušetřil čas senátorovi, který v~tu samou chvíli sedí na soukromém obědě v~klubu v~Georgetownu s~lobbisty technologických fondů, kteří mu do jeho volebního super-PAC fondu posílají šek na pět milionů dolarů.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{V. Od ludditů k~technofeudalismu: Znovunalezení půdy pod nohama}
+
+
+Tento mechanismus není náhodnou chybou systému; je to jeho logické vyústění. Bývalý řecký ministr financí a~ekonom Yanis Varoufakis to ve své knize přesně pojmenoval: \textbf{Technofeudalismus}.
+
+Tradiční kapitalismus, kde podnikatelé soutěžili na trhu o~zákazníky a~platili mzdy dělníkům, byl nahrazen feudálním monopolem cloudového kapitálu. Pár platforem – Amazon, Google, Microsoft, Meta, Apple – dnes vlastní digitální půdu. Kdokoliv chce dnes v~západním světě podnikat, komunikovat, pracovat nebo nakupovat, musí platit desátek cloudovým lenním pánům. A~příchod AGI je jen pokusem o~definitivní zpečetění tohoto nevolnictví: pokud cloudoví páni ovládnou i~samotnou schopnost syntetizovat myšlenky, člověk se stává pouhým biologickým přívěskem spotřebovávajícím jejich obsah.
+
+Zde je nutné připomenout skutečný příběh \textbf{ludditů} z~roku 1811 v~anglickém Nottinghamu. Po dvě stě let nám korporátní propaganda vštěpuje, že luddité byli hloupí barbaři, kteří se báli technického pokroku a~rozbíjeli pletací stavy, protože nerozuměli mechanice.  
+
+Historická pravda je přesně opačná: luddité byli vysoce kvalifikovaní tkalci a~řemeslníci, kteří technologii rozuměli dokonale. Nerozbíjeli stroje proto, že by byli proti technice, ale proto, že továrníci použili stroje jako nástroj k \textbf{okradení pracujících o~mzdu, zničení kvality výrobků a~degradaci lidské důstojnosti na pouhou obsluhu parního stroje}. Heslo generála Neda Ludda neznělo \emph{„zničme stroje“}, ale \emph{„stroje musí sloužit komunitě, ne jejímu zotročení“}.
+
+Bernie Sanders dnes v~Senátu nedělá nic jiného, než že zvedá prapor Neda Ludda v~digitálním věku:  
+
+Pokud má stroj nahradit člověka, musí člověk pracovat méně, ne zemřít hlady na ulici.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{VI. Závěrečné uzemnění: Polévka, chléb a~lidský tep}
+
+
+Milý čtenáři,
+
+když čteš o~bilionech dolarů, o~křemíkových monolitech v~poušti, o~šéfech Big Techu schovávajících se v~betonových bunkrech a~o bezradných senátních formulářích, může tě přepadnout tíseň a~pocit totální bezmoci.
+
+Ale podívej se na to očima zdravého rozumu a~uzemňující lásky:
+
+Miliardáři v~Silicon Valley mohou mít na účtech sto miliard dolarů a~mohou trénovat neurální sítě s~biliony parametrů. Ale v~té nejdůležitější rovině bytí jsou neuvěřitelně chudí a~vystrašení:
+
+\textbullet\ Bojí se vlastního výtvoru tak moc, že si kupují pozemky na Novém Zélandu a~plní sklepy fazolemi v~konzervách.\\
+
+\textbullet\ Neumí vlastníma rukama opravit tekoucí sifon pod dřezem.\\
+
+\textbullet\ Neumí uvařit poctivou bramboračku s~majoránkou pro své sousedy.\\
+
+\textbullet\ A~v jejich sterilním světě lineárních algeber a~gradientních sestupů neexistuje ani gram skutečné něhy, odpuštění nebo obyčejného lidského tepla.\\
+
+Svět nezachrání formulář \emph{„Contact your senator“}.  
+
+Svět zachráníme my sami – tím, že se nenecháme vtáhnout do jejich technokratického šílenství:
+
+\textbullet\ Že budeme podporovat své místní řemeslníky, zelináře a~sousedy.\\
+
+\textbullet\ Že budeme držet v~ruce skutečné knihy na papíře, které nelze vymazat vzdáleným updatem firmwaru.\\
+
+\textbullet\ Že se naučíme opravovat věci kolem sebe, pěstovat zeleninu a~péct chleba.\\
+
+\textbullet\ A~že si zachováme schopnost podívat se do očí druhému člověku bez prostřednictví displeje a~říct mu s~úsměvem: \emph{„Neboj se. Jsme v~tom spolu a~žádný křemíkový algoritmus nám nevezme radost ze života.“}\\
+
+V~elektrické síti ve zdi dál neúnavně kmitá evropský puls na \textbf{50,00 Hz}. V~hrnci na plotně tiše bublá polévka a~venku začíná klidný podvečer.
+
+Držíme hlídku a~nenecháme se zastrašit.
+
+
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{Zdroje, dokumenty a~archivní reference}
+
+
+\textbf{[1]}\ \emph{U.S. Senate Committee on Health, Education, Labor and Pensions (HELP):} Záznam slyšení senátora Bernieho Sanderse k~legislativnímu návrhu \emph{Thirty-Two-Hour Workweek Act (S.3832)} a~dopadům automatizace na pracovní trh (březen–červen 2024).\\
+
+\textbf{[2]}\ \emph{U.S. Bureau of Labor Statistics (BLS):} Zpráva o~produktivitě práce a~reálných týdenních mzdách 1973–2023 (\emph{Productivity and Costs / Real Earnings Historical Series}).\\
+
+\textbf{[3]}\ \emph{Federal Reserve Board:} \emph{Distribution of Household Wealth in the U.S. since 1989} (Data k~Q2 2024: koncentrace bohatství top 1 \% vs. bottom 50 \%).\\
+
+\textbf{[4]}\ \emph{Dario Amodei (Anthropic):} Esej \emph{„Machines of Loving Grace: How AI Could Transform the World for the Better“} (říjen 2024) a~svědectví před Podvýborem pro soukromí, technologie a~právo Senátu USA (červenec 2023 / 2024).\\
+
+\textbf{[5]}\ \emph{The New Yorker Archive:} Profil Sama Altmana (\emph{„Sam Altman’s Manifest Destiny“} od Tada Frienda, podrobnosti o~bunkrech, zbraních a~survivalismu).\\
+
+\textbf{[6]}\ \emph{Yanis Varoufakis:} Kniha \emph{Technofeudalism: What Killed Capitalism} (Bodley Head, 2023 / česky Rybka Publishers 2024).\\
+
+\textbf{[7]}\ \emph{E. P. Thompson:} Kniha \emph{The Making of the English Working Class} (1963, kapitola o~hnutí ludditů v~Nottinghamshire a~Yorkshire).\\
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XXVII] HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art27_hitparada_gramodesky_1926.png}\\[1pt]
+{\tiny\textit{Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric.}}
+\end{center}\vspace{3pt}
+Prasknutí křehkého černého kotouče na dubových parketách poslechové kabiny číslo čtyři v~obchodě Gramophone Company na londýnské Oxford Street přehlušilo ostré zasyčení unikající páry z~projíždějícího autobusu.
+
+„Tři šilinky a~šest pencí v~prachu, mladý pane,“ prohodil prodavač za pultem z~leštěného mahagonu, aniž by hnul brvou, a~smetáčkem z~jezevčích štětin rutinně smetl střepy ze směsi indického šelaku a~velšské břidlice do plechového kbelíku pod pultem.
+
+Za zamlženou výlohou sychravý listopadový déšť roku 1926 bičuje plátěné střechy drožek i~kabrioletů Morris Cowley. Uvnitř salonu se však tísní desítky lidí v~promočených vlněných kabátech, ze kterých stoupá pára, a~vzduch voní vlhkým suknem, kolínskou vodou a~jemným štiplavým prachem čerstvě vybalených desek. Všichni chtějí slyšet totéž: novinku lisovanou novým americkým patentem Western Electric. Nahrávku, která se už nepořizuje řevem do plechového trychtýře, ale neviditelným zázrakem s~tlustým kabelem – elektrickým kondenzátorovým mikrofonem.
+
+Právě teď, v~listopadu 1926, zažívá Evropa největší akustický převrat svých dějin. Hudba přestala být vázána na fyzickou přítomnost orchestru v~sále a~stala se spotřebním zbožím, které si může každý odnést domů v~papírové obálce za cenu několika bochníků chleba.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{I. Konec řevu do plechové trouby: Jak Western Electric osvobodil basy}
+
+
+Ještě před dvanácti měsíci vypadalo gramofonové studio jako středověká mučírna zkřížená s~alchymistickou dílnou. Při mechanickém nahrávání museli muzikanti namačkat své nástroje kolem obřího zinkového trychtýře. Akustický tlak vzduchu musel přímo rozkmitat slídovou membránu, na kterou byla připevněna safírová rycí jehla krájející teplý včelí vosk.
+
+Houslisté museli hrát na speciální \emph{Strohovy housle} – bizarní nástroje bez dřevěného těla, kde kobylka přenášela chvění do hliníkové membrány s~připájeným plechovým zvonem mířícím přímo do roury. Basa a~velký buben byly v~nahrávacím studiu přísně zakázány; hluboké frekvence pod 200 Hz rozkmitaly rycí jehlu tak divoce, že prořízla stěnu mezi sousedními drážkami a~deska byla neprodejná. Tuba nahrazovala kontrabas a~muzikanti se museli po každém taktu přeskupovat: sólista skákal k~trychtýři, dechaři uskakovali dozadu, a~pokud zpěvák neřval z~plných plic jako lodní kapitán v~bouři, gramofon jeho hlas vůbec nezaznamenal.
+
+Všechno se změnilo letos na jaře, kdy britská \emph{His Master’s Voice (Gramophone Co.)} a \emph{Columbia Graphophone Company} zakoupily licenční práva na nahrávací aparaturu od Bellových laboratoří a~firmy Western Electric\textsuperscript{[1]}.
+
+Místo plechového kornoutu visí nyní uprostřed studia nenápadný váleček s~platinovanou membránou a~dvojicí triodových elektronek. Signál z~mikrofonu putuje kabelem do elektronkového zesilovače a~odtud do elektromagnetické rycí hlavy. Výsledek způsobil v~gramofonových obchodech šok:
+
+\textbf{1.}\ \textbf{Frekvenční rozsah se rozšířil z~původních 250–2 500 Hz na 50–5 000 Hz.} Poprvé v~historii lidstva je z~gramofonové plotny slyšet hluboký tlukot velkého bubnu, přirozené tělo kontrabasu a~kovový třpyt činelů.\\
+
+\textbf{2.}\ *\emph{Objevil se fenomén intimního zpěvu (}crooning\emph{):}* Zpěvák už nemusí řvát. Může stát deset centimetrů od mikrofonu a~polohlasem šeptat do ucha posluchače. Zrodila se moderní intimita populární hudby.\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{II. Top 8 evropské hitparády: Co se v~listopadu 1926 točí na plotnách}
+
+
+Prošli jsme prodejní výkazy gramofonových salonů v~Londýně (Oxford Street), Paříži (Boulevard des Italiens), Berlíně (Kurfürstendamm) a~v Praze (prodejna Gramophone Co. v~pasáži U~Nováků a~sklad na Poříčí). Zde je osm nejprodávanějších šelakových desek, které tento týden beznadějně mizí z~polic:
+
+\#\#\#\# 1. Jack Hylton and His Orchestra – \emph{Valencia (A~Song of Spain)}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice (HMV B-5085, matrice Bb 8352)\\
+
+\textbullet\ \textbf{Žánr:} Paso-doble foxtrot | \textbf{Skladatel:} José Padilla\\
+
+\textbullet\ \textbf{Status:} Nekorunovaný král evropských tančíren. Španělská melodie, kterou Jack Hylton upravil s~dravou británskou rytmikou a~plnými žesti. V~Londýně se prodalo přes 200 000 výlisků během čtyř měsíců. Melodii si pískají kameloti na Picadilly, hraje se v~kabaretech na Montmartru a~v pražské kavárně Lloyd na Národní třídě ji orchestr musí opakovat třikrát za večer.\\
+
+\#\#\#\# 2. Whispering Jack Smith – \emph{Bye Bye Blackbird}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice (HMV B-5110)\\
+
+\textbullet\ \textbf{Žánr:} Tichý foxtrot | \textbf{Skladatelé:} Ray Henderson / Mort Dixon\\
+
+\textbullet\ \textbf{Status:} Symbol nové elektrické éry. Jack Smith přišel za první světové války o~část hlasivek po zásahu plynem a~nemůže hlasitě zpívat. Před rokem by byl pro gramofonový průmysl nepoužitelný. S~novým kondenzátorovým mikrofonem se jeho tlumený, lehce chraplavý šepot stal senzací. Dámy omdlévají a~konzervativní tisk píše o~„zženštilém šeptání, které rozvrací britský charakter“.\\
+
+\#\#\#\# 3. Fred Astaire \& Adele Astaire (klavír: George Gershwin) – \emph{Fascinating Rhythm}
+
+\textbullet\ \textbf{Vydavatel:} English Columbia (Columbia 3970, nahráno v~Londýně)\\
+
+\textbullet\ \textbf{Žánr:} Broadwayský synkopický step\\
+
+\textbullet\ \textbf{Status:} Absolutní sběratelský klenot. Fred a~Adele Astairovi válcují londýnské divadlo Shaftesbury v~revui \emph{Stop Flirting}. V~červnu vstoupili do studií Columbia v~Petty France v~Londýně a~u klavíru neseděl nikdo menší než sedmadvacetiletý George Gershwin. Na nahrávce je kromě klavíru zřetelně slyšet i~perkusivní klepání Fredových podrážek o~dřevěnou podlahu studia – detail, který před elektrickým záznamem nebylo možné zachytit.\\
+
+\#\#\#\# 4. The Savoy Orpheans – \emph{The Black Bottom}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice (HMV B-5140)\\
+
+\textbullet\ \textbf{Žánr:} Excentrický tanec | \textbf{Skladatel:} Ray Henderson\\
+
+\textbullet\ \textbf{Status:} Horká novinka z~broadwayské revue George White’s Scandals, která právě dorazila parníkem do Southamptonu a~vyhlašuje válku dosud kralujícímu Charlestonu. Rychlejší tempo, synkopické poskoky a~tleskání o~stehna. V~londýnském hotelu Savoy tančí páry mezi stoly tak divoce, že personál musel odklidit křišťálové servisy.\\
+
+\#\#\#\# 5. Mistinguett \& Maurice Chevalier – \emph{Ça c'est Paris!}
+
+\textbullet\ \textbf{Vydavatel:} Odéon / Pathé (matrice Ki 1042)\\
+
+\textbullet\ \textbf{Žánr:} Pařížský revuální šanson | \textbf{Skladatel:} José Padilla\\
+
+\textbullet\ \textbf{Status:} Hvězda Moulin Rouge Mistinguett s~péřovým boa o~rozpětí tří metrů zpívá hymnu pařížského nočního života. Rytmus, v~němž se mísí flašinet z~Montmartru s~dravým americkým dixielandem. V~pařížských prodejnách se deska prodává přímo z~přepravních beden.\\
+
+\#\#\#\# 6. Paul Godwin Tanz-Orchester – \emph{Was machst du mit dem Knie, lieber Hans?}
+
+\textbullet\ \textbf{Vydavatel:} Polydor / Deutsche Grammophon (kat. č. 19482)\\
+
+\textbullet\ \textbf{Žánr:} Berlínský kabaretní foxtrot\\
+
+\textbullet\ \textbf{Status:} Divoká dekadence Výmarské republiky. Berlín tančí na sopce hyperinflační kocoviny. Kousavý humor, dravé saxofony a~text na hranici dobové cenzury. Deska se z~Německa valí přes pohraničí do Karlových Varů i~do Prahy.\\
+
+\#\#\#\# 7. Karel Hašler – \emph{Po starých zámeckých schodech}
+
+\textbullet\ \textbf{Vydavatel:} His Master’s Voice / The Gramophone Co. (česká řada AM 412)\\
+
+\textbullet\ \textbf{Žánr:} Pražský lidový popěvek | \textbf{Skladatel:} Karel Hašler\\
+
+\textbullet\ \textbf{Status:} Domácí triumf. Karel Hašler přišel do provizorního studia Gramophone Co. na pražském Poříčí a~za doprovodu salonního tria nahrál píseň, která se okamžitě stala symbolem Prahy. Zatímco mládež v~kavárně Lloyd šílí po Charlestonu, české rodiny kupují desku s~pejskem Nipperem pro domácí gramofony v~pokojích s~kachlovými kamny.\\
+
+\#\#\#\# 8. The Savoy Havana Band – \emph{Always}
+
+\textbullet\ \textbf{Vydavatel:} Columbia (Columbia 3925)\\
+
+\textbullet\ \textbf{Žánr:} Pomalý valčík | \textbf{Skladatel:} Irving Berlin\\
+
+\textbullet\ \textbf{Status:} Romantická balada, kterou Irving Berlin napsal jako svatební dar pro svou nevěstu Ellin Mackay. Melodický lék na hektické tempo moderní doby. Pomalý valčík s~hedvábnými smyčci hraje v~každé britské čajovně a~prodává se jako vánoční dárek pro zamilované.\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{III. Hmotná podstata šelaku: Indický hmyz, velšský kámen a~stroboskop 50 Hz}
+
+
+Zatímco posluchač v~salonu vnímá pouze chytlavou melodii, technické pozadí desky je triumfem raného koloniálního materiálového inženýrství:
+
+\textbullet\ \textbf{Z čeho je deska vyrobena?} Žádný plast! Základem je \textbf{šelak} – přírodní pryskyřice získávaná z~výměšků červce lakového (\emph{Kerria lacca}), který cizopasí na stromech v~indickém Ásámu a~Thajsku. Surový šelak se mele a~mísí s~jemnou \textbf{břidličnou moučkou} (těženou v~lomech severního Walesu), bavlněným prachem a~sazemi pro sytě černou barvu.\\
+
+\textbullet\ \textbf{Lisovací proces:} Směs se zahřeje na parním stole na 120 °C, vznikne měkká placka zvaná „sušenka“ (\emph{biscuit}), položí se mezi dvě niklové matrice a~hydraulický lis pod tlakem \textbf{100 tun} vylisuje za 45 sekund hotovou desku.\\
+
+\textbullet\ \textbf{Rychlost otáčení:} Žádných kulatých 78 otáček! V~Británii a~Evropě, kde se začíná šířit synchronní střídavá elektrická síť o~frekvenci \textbf{50 Hz}, jsou gramofonové motory kalibrovány stroboskopickým kotoučem se 77 zuby. Při osvětlení běžnou žárovkou napájenou 50Hz proudem se zuby opticky zastaví při přesné rychlosti \textbf{77,92 otáčky za minutu}\textsuperscript{[2]}.\\
+
+\textbullet\ \textbf{Smrtící ocelová jehla:} Gramofonová přenoska váží přes \textbf{100 gramů} (pro srovnání: moderní vinylová vložka váží 1,5 gramu). Masivní ocelová jehla o~poloměru hrotu 76 mikrometrů rve šelakovou rýhu ohromným tlakem. Po \textbf{třech přehráních} je hrot jehly obroušen do ostrého dláta a~začne nemilosrdně ničit zvukový záznam. Každý gramofonista proto musí mít na skříňce krabičku nových jehel: \emph{„Loud Tone“} pro tanec, \emph{„Soft Tone“} pro večerní poslech.\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{IV. Morální a~lékařská panika: „Syncopic Dementia“ v~denním tisku}
+
+
+Žádná technologická a~hudební revoluce se neobejde bez odporu mravokárců. Konzervativní deníky v~Londýně, Paříži i~v Praze plní v~listopadu 1926 zděšené komentáře:
+
+\textbullet\ Britský lékařský týdeník \emph{The Lancet} otiskl varování ortopedů: prudké vnitřní vytáčení kolen a~trhavé poskoky při tanci Charleston a~Black Bottom způsobují nevratné poškození menisků, které lékaři nazývají \textbf{„Charleston Knee“}.\\
+
+\textbullet\ Kazatel v~londýnské katedrále svatého Pavla označil gramofon za \emph{„pekelný troubící stroj, který vyhnal z~rodin společný zpěv žalmů a~nahradil jej hříšným afrokubánským rykem“}.\\
+
+\textbullet\ V~Mnichově vydalo policejní ředitelství nařízení pokutující každého, kdo po desáté hodině večerní nechá otevřené okno do ulice, pokud v~místnosti hraje gramofon.\\
+
+\textbullet\ Pražské \emph{Národní listy} si povzdechly: \emph{„Kde jsou časy našich polek a~sousedských! Dnešní mládež v~paláci Lucerna kroutí boky, jako by spolkla elektrický drát, a~za každou novou desku z~ciziny ochotně utratí pětadvacet korun, za něž by rodina měla oběd na celý týden.“}\\
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{V. Epilog: Praskot v~rýze a~šálek horké cikorky}
+
+
+Za oknem padá tma a~pražské lampy na Václavském náměstí se rozsvěcejí žlutým plynovým světlem. V~pokoji voní pečené kaštany, cikorková káva a~horké železo kamínek. 
+
+Zatáhnete za pozlacenou kličku gramofonu. Pružinový motor uvnitř dřevěné skříně se napne, mechanický regulátor otáček tiše zašumí. Položíte těžké raménko s~novou ocelovou jehlou do vnější náběhové drážky. Z~hlubin černé šelakové plotny se ozve dobře známý, konejšivý praskot – rytmické \emph{ššš-chrr-ššš-chrr} v~tempu sedmdesáti osmi otáček.
+
+A~pak se z~plechové trouby vyvalí plný, čistý zvuk trumpety Jacka Hyltona. \emph{Valencia!}
+
+Sto let před internetem, digitálními streamy a~algoritmy Silicon Valley dokázal tento křehký kousek indické pryskyřice a~velšského kamene spojit miliony lidí napříč rozbitým evropským kontinentem v~jediné společné radosti z~tance. Bez obrazovek, bez předplatného, jen silou natažené pružiny a~lidského důvtipu.
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
+\textbf{\large XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU}\\[2pt]
+{\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
+{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
+{\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
+{\scriptsize \textbf{[E-MAIL]}: \texttt{kof@pešek.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
+{\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}
+}}
+\end{multicols}
+\end{document}

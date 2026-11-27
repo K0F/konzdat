@@ -2,13 +2,13 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>REDAKČNÍ TRAKTÁTY & PEREX // THE OBSERVATOŘ KONZDAT</title>
+    <title>REDAKČNÍ TRAKTÁTY // THE OBSERVATOŘ KONZDAT</title>
     <style>
         body {
             background: #e3e3e3;
             color: #222;
             font-family: "IBM Plex Mono", monospace;
-            max-width: 920px;
+            max-width: 940px;
             margin: 0 auto;
             padding: 28px 20px;
         }
@@ -20,17 +20,45 @@
             margin-bottom: 20px;
         }
         h1 { font-size: 19pt; margin: 0 0 6px 0; }
-        .lead { font-size: 9pt; margin: 0; }
+        .lead { font-size: 9pt; margin: 0; color: #333; }
         .top-nav {
             background: #d4d4d4;
             border: 1px solid #444;
-            padding: 6px 12px;
-            margin-bottom: 18px;
+            padding: 8px 12px;
+            margin-bottom: 14px;
             font-size: 8.5pt;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
         }
         .top-nav a { color: #111; font-weight: bold; text-decoration: none; }
+        .top-nav a:hover { text-decoration: underline; }
+        .filter-bar {
+            background: #ddd;
+            border: 1px solid #666;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            font-size: 8.5pt;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            cursor: pointer;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            padding: 3px 8px;
+            border: 1px solid #555;
+            background: #eee;
+        }
+        .filter-btn.active {
+            background: #222;
+            color: #fff;
+            border-color: #000;
+        }
         ul.art-list { list-style: none; padding: 0; margin: 0; }
         li.art-card {
             background: #d8d8d8;
@@ -38,6 +66,7 @@
             padding: 14px;
             margin-bottom: 12px;
             box-shadow: 2px 2px 0px #999;
+            transition: opacity 0.3s ease;
         }
         .art-header { display: flex; align-items: baseline; gap: 10px; }
         .badge { font-size: 8.5pt; font-weight: bold; padding: 2px 6px; }
@@ -50,7 +79,7 @@
             margin: 6px 0 10px 0;
             color: #333;
         }
-        .formats { display: flex; gap: 8px; flex-wrap: wrap; }
+        .formats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .fmt-btn {
             font-family: "IBM Plex Mono", monospace;
             font-size: 8pt;
@@ -65,6 +94,8 @@
         .fmt-btn:hover { background: #000; color: #fff; }
         .approve-card-btn { font-weight: bold; border-width: 1.5px; }
         .approve-card-btn.is-approved { background: #004d40; color: #fff; border-color: #002b24; }
+        .approve-card-btn.is-past { background: #555; color: #eee; border-color: #333; }
+        .del-btn:hover { background: #a00; color: #fff; }
         footer {
             margin-top: 28px;
             border-top: 2px solid #444;
@@ -76,17 +107,28 @@
 </head>
 <body>
     <div class="top-nav">
-        <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W46]</a>
-        <span>STAV SCHVÁLENÍ DO ČÍSLA: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">12 / 27 APPROVED</b></span>
-        <a href="/konzdat/perex/">[Samostatný Perex: /konzdat/perex/]</a>
+        <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W48]</a>
+        <span>V ČÍSLE W48: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">5 / 27 ČLÁNKŮ</b></span>
+        <a href="/konzdat/clanky/cislo.php" style="background:#004d40; color:#fff; padding:3px 10px; text-decoration:none; font-weight:bold;">★ ZOBRAZIT POUZE ČLÁNKY V ČÍSLE W48 →</a>
+        <a href="/konzdat/perex/">[Perex: /konzdat/perex/]</a>
     </div>
+
+    <div class="filter-bar">
+        <span>FILTR KATALOGU:</span>
+        <button type="button" class="filter-btn active" onclick="filterCatalog('all', this)">Všechny traktáty (27)</button>
+        <button type="button" class="filter-btn" style="background:#004d40; color:#fff; font-weight:bold;" onclick="filterCatalog('current', this)">★ Jen zařazené v W48 (5)</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('unapproved', this)">☐ Nezařazené</button>
+        <button type="button" class="filter-btn" onclick="filterCatalog('past', this)">Archiv starších čísel</button>
+    </div>
+
     <header>
         <h1>THE OBSERVATOŘ KONZDAT // REDAKČNÍ TRAKTÁTY</h1>
-        <p class="lead">SAMOSTATNÉ ČLÁNKY VYDÁNÍ LOG_26_W46 | POUZE SCHVÁLENÉ (APPROVED) ČLÁNKY JDOU DO SOUČASNÉHO ČÍSLA</p>
+        <p class="lead">KATALOG SAMOSTATNÝCH ČLÁNKŮ PRO VYDÁNÍ Log_26_W48 | ČLÁNKY SE MEZI ČÍSLY NEOPAKUJÍ</p>
     </header>
-    <ul class="art-list">
+
+    <ul class="art-list" id="articles-list">
         
-        <li class="art-card" style="border: 2px solid #a00; background: #ece4e4;">
+        <li class="art-card" id="card-00_sedmidenni_kronika_flotily_a_metabolismus_casu" data-status="perex" style="border: 2px solid #a00; background: #ece4e4;">
             <div class="art-header">
                 <span class="badge" style="background:#a00; color:#fff;">PEREX</span>
                 <a href="/konzdat/perex/" class="art-link">KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM</a>
@@ -98,411 +140,439 @@
                 <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="00_sedmidenni_kronika_flotily_a_metabolismus_casu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-01_prazdne_znaky_a_steganografie_botu" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">I</span>
                 <a href="01_prazdne_znaky_a_steganografie_botu/clanek.html" class="art-link">NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</a>
             </div>
             <p class="art-desc">Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a etika neviditelnosti</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="01_prazdne_znaky_a_steganografie_botu" onclick="toggleCardApproval('01_prazdne_znaky_a_steganografie_botu', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="01_prazdne_znaky_a_steganografie_botu" onclick="toggleCardApproval('01_prazdne_znaky_a_steganografie_botu', this)">☐ APPROVE DO W48</button>
                 <a href="01_prazdne_znaky_a_steganografie_botu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="01_prazdne_znaky_a_steganografie_botu/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="01_prazdne_znaky_a_steganografie_botu/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="01_prazdne_znaky_a_steganografie_botu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('01_prazdne_znaky_a_steganografie_botu')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-02_studentske_revoluce_statni_media" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">II</span>
                 <a href="02_studentske_revoluce_statni_media/clanek.html" class="art-link">STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY</a>
             </div>
             <p class="art-desc">Kavčí hory a Národní třída v listopadu 2026, paměť let 1968 a 1989, setrvačnost aparátu ANO a televizní rituál u rodičů</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="02_studentske_revoluce_statni_media" onclick="toggleCardApproval('02_studentske_revoluce_statni_media', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="02_studentske_revoluce_statni_media" onclick="toggleCardApproval('02_studentske_revoluce_statni_media', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="02_studentske_revoluce_statni_media/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="02_studentske_revoluce_statni_media/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="02_studentske_revoluce_statni_media/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="02_studentske_revoluce_statni_media/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('02_studentske_revoluce_statni_media')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-03_critical_engineering_manifesto_weise7" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">III</span>
                 <a href="03_critical_engineering_manifesto_weise7/clanek.html" class="art-link">MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA</a>
             </div>
             <p class="art-desc">Kompletní autorizovaný překlad manifestu, mise Weise7 v Neuköllnu, policejní hrozby BKA pro PRISM a nejnovější intervence (2021–2026)</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="03_critical_engineering_manifesto_weise7" onclick="toggleCardApproval('03_critical_engineering_manifesto_weise7', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="03_critical_engineering_manifesto_weise7" onclick="toggleCardApproval('03_critical_engineering_manifesto_weise7', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="03_critical_engineering_manifesto_weise7/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="03_critical_engineering_manifesto_weise7/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="03_critical_engineering_manifesto_weise7/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="03_critical_engineering_manifesto_weise7/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('03_critical_engineering_manifesto_weise7')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-04_zprava_z_eldaru_klokanek_nebezpecna_kniha" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">IV</span>
                 <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html" class="art-link">ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY</a>
             </div>
             <p class="art-desc">Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="04_zprava_z_eldaru_klokanek_nebezpecna_kniha" onclick="toggleCardApproval('04_zprava_z_eldaru_klokanek_nebezpecna_kniha', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="04_zprava_z_eldaru_klokanek_nebezpecna_kniha" onclick="toggleCardApproval('04_zprava_z_eldaru_klokanek_nebezpecna_kniha', this)">☐ APPROVE DO W48</button>
                 <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('04_zprava_z_eldaru_klokanek_nebezpecna_kniha')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-05_pad_burzy_v_nyc_spekulanti" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">V</span>
                 <a href="05_pad_burzy_v_nyc_spekulanti/clanek.html" class="art-link">PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</a>
             </div>
             <p class="art-desc">Krvavá čísla na NYSE po prohře Donalda Trumpa, kaskádový výprodej komodit a nezlomná realita lidské práce</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="05_pad_burzy_v_nyc_spekulanti" onclick="toggleCardApproval('05_pad_burzy_v_nyc_spekulanti', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="05_pad_burzy_v_nyc_spekulanti" onclick="toggleCardApproval('05_pad_burzy_v_nyc_spekulanti', this)">☐ APPROVE DO W48</button>
                 <a href="05_pad_burzy_v_nyc_spekulanti/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="05_pad_burzy_v_nyc_spekulanti/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="05_pad_burzy_v_nyc_spekulanti/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="05_pad_burzy_v_nyc_spekulanti/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('05_pad_burzy_v_nyc_spekulanti')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-06_kuriozity_tydne_vyskov_zlodeji" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">VI</span>
                 <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.html" class="art-link">SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC</a>
             </div>
             <p class="art-desc">Když lupiči poděkují policejní hlídce za přednost na přechodu a další panoptikální střípky z městských svodek</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="06_kuriozity_tydne_vyskov_zlodeji" onclick="toggleCardApproval('06_kuriozity_tydne_vyskov_zlodeji', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="06_kuriozity_tydne_vyskov_zlodeji" onclick="toggleCardApproval('06_kuriozity_tydne_vyskov_zlodeji', this)">☐ APPROVE DO W48</button>
                 <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="06_kuriozity_tydne_vyskov_zlodeji/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('06_kuriozity_tydne_vyskov_zlodeji')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-07_bob_dylan_u_papeze_bologna_1997" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">VII</span>
                 <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.html" class="art-link">BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997</a>
             </div>
             <p class="art-desc">Soukromá audience v Apoštolském paláci 4. listopadu 2026, růženec za Letopisy, protijaderný citát „Go Away You Bomb“ a devětadvacetiletý oblouk od Jana Pavla II.</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="07_bob_dylan_u_papeze_bologna_1997" onclick="toggleCardApproval('07_bob_dylan_u_papeze_bologna_1997', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="07_bob_dylan_u_papeze_bologna_1997" onclick="toggleCardApproval('07_bob_dylan_u_papeze_bologna_1997', this)">☐ APPROVE DO W48</button>
                 <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="07_bob_dylan_u_papeze_bologna_1997/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('07_bob_dylan_u_papeze_bologna_1997')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-08_slevovy_kartel_lidl_albert_penny" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">VIII</span>
                 <a href="08_slevovy_kartel_lidl_albert_penny/clanek.html" class="art-link">SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ</a>
             </div>
             <p class="art-desc">Algoritmická psychóza slevových letáků, umělé marže, sledování přes aplikace a obrana rodinným sešitem</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="08_slevovy_kartel_lidl_albert_penny" onclick="toggleCardApproval('08_slevovy_kartel_lidl_albert_penny', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="08_slevovy_kartel_lidl_albert_penny" onclick="toggleCardApproval('08_slevovy_kartel_lidl_albert_penny', this)">☐ APPROVE DO W48</button>
                 <a href="08_slevovy_kartel_lidl_albert_penny/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="08_slevovy_kartel_lidl_albert_penny/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="08_slevovy_kartel_lidl_albert_penny/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="08_slevovy_kartel_lidl_albert_penny/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('08_slevovy_kartel_lidl_albert_penny')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-09_kucharka_v_pascalu_heroutova_kamila" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">IX</span>
                 <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.html" class="art-link">KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</a>
             </div>
             <p class="art-desc">Rekonstrukce rodinné gastronomické paměti Heroutových do deterministických struktur Free Pascalu</p>
             <div class="formats">
-                <a href="/kucharka/" target="_blank" class="fmt-btn" style="background:#0000aa; color:#ffff55; font-weight:bold; border-color:#000;">💻 ONLINE SIMULÁTOR (/kucharka/)</a> <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="09_kucharka_v_pascalu_heroutova_kamila" onclick="toggleCardApproval('09_kucharka_v_pascalu_heroutova_kamila', this)">✓ APPROVED (V ČÍSLE)</button>
+                <a href="/kucharka/" target="_blank" class="fmt-btn" style="background:#0000aa; color:#ffff55; font-weight:bold; border-color:#000;">💻 ONLINE SIMULÁTOR (/kucharka/)</a> <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="09_kucharka_v_pascalu_heroutova_kamila" onclick="toggleCardApproval('09_kucharka_v_pascalu_heroutova_kamila', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="09_kucharka_v_pascalu_heroutova_kamila/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('09_kucharka_v_pascalu_heroutova_kamila')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-10_ceny_benzinu_rocni_graf_predikce_2027" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">X</span>
                 <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html" class="art-link">CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027</a>
             </div>
             <p class="art-desc">Korelace cen Naturalu 95 s ropou Brent, ropovodem TAL-Plus a modelem zavedení emisních povolenek ETS 2</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="10_ceny_benzinu_rocni_graf_predikce_2027" onclick="toggleCardApproval('10_ceny_benzinu_rocni_graf_predikce_2027', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="10_ceny_benzinu_rocni_graf_predikce_2027" onclick="toggleCardApproval('10_ceny_benzinu_rocni_graf_predikce_2027', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="10_ceny_benzinu_rocni_graf_predikce_2027/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('10_ceny_benzinu_rocni_graf_predikce_2027')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-11_bombove_hrozby_ruzyne_a_prazsky_blackout" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XI</span>
                 <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html" class="art-link">BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU</a>
             </div>
             <p class="art-desc">Hybridní anonymní vydírání na Letišti Václava Havla a technická analýza rizik kolapsu přenosové soustavy v metropoli</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="11_bombove_hrozby_ruzyne_a_prazsky_blackout" onclick="toggleCardApproval('11_bombove_hrozby_ruzyne_a_prazsky_blackout', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="11_bombove_hrozby_ruzyne_a_prazsky_blackout" onclick="toggleCardApproval('11_bombove_hrozby_ruzyne_a_prazsky_blackout', this)">☐ APPROVE DO W48</button>
                 <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('11_bombove_hrozby_ruzyne_a_prazsky_blackout')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-12_sonifikace_po_ranu_probouzeni_site" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XII</span>
                 <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.html" class="art-link">SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA</a>
             </div>
             <p class="art-desc">Termodynamický tep 50 Hz, ranní zátěžový ráz mezi pátou a šestou hodinou a nelineární syntéza v SuperCollideru jako ranní rituál</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="12_sonifikace_po_ranu_probouzeni_site" onclick="toggleCardApproval('12_sonifikace_po_ranu_probouzeni_site', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="12_sonifikace_po_ranu_probouzeni_site" onclick="toggleCardApproval('12_sonifikace_po_ranu_probouzeni_site', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="12_sonifikace_po_ranu_probouzeni_site/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('12_sonifikace_po_ranu_probouzeni_site')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XIII</span>
                 <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html" class="art-link">ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014</a>
             </div>
             <p class="art-desc">O naprosto stupidním algoritmu pravděpodobnostních přechodů, který dokonale napodobil státnickou rétoriku — a jak se z dadaistického gagu stalo stomiliardové korporátní náboženství</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014" onclick="toggleCardApproval('13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014" onclick="toggleCardApproval('13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XIV</span>
                 <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html" class="art-link">900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU</a>
             </div>
             <p class="art-desc">Aneb co ve skutečnosti znamená pěkně obarvené tlačítko souhlasu, jak je to vůbec právně a technicky možné, co na to evropská ochrana spotřebitele a jaká válka o data se právě chystá</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf" onclick="toggleCardApproval('14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf" onclick="toggleCardApproval('14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XV</span>
                 <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html" class="art-link">ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU</a>
             </div>
             <p class="art-desc">Dekompozice útoku na starý SMBv1 port, šifrování prvních 4 KB hlaviček, přežití 1TB externích disků Seagate/Passport a offline-first doktrína záchrany dat na Debianu 13</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu" onclick="toggleCardApproval('15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu" onclick="toggleCardApproval('15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu', this)">☐ APPROVE DO W48</button>
                 <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-16_slozitost_serveru_mezi_trema_uzly" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XVI</span>
                 <a href="16_slozitost_serveru_mezi_trema_uzly/clanek.html" class="art-link">SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH</a>
             </div>
             <p class="art-desc">Proč se tři počítače rozejdou za jediný týden: mrtvé adresy v /etc/hosts, aliasy mířící na telefon, devět kopií AGENTS.md, broadcast do mrtvé sítě Zyxelů a hodiny, které přepíšou rozpracovanou práci</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="16_slozitost_serveru_mezi_trema_uzly" onclick="toggleCardApproval('16_slozitost_serveru_mezi_trema_uzly', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="16_slozitost_serveru_mezi_trema_uzly" onclick="toggleCardApproval('16_slozitost_serveru_mezi_trema_uzly', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="16_slozitost_serveru_mezi_trema_uzly/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="16_slozitost_serveru_mezi_trema_uzly/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="16_slozitost_serveru_mezi_trema_uzly/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="16_slozitost_serveru_mezi_trema_uzly/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('16_slozitost_serveru_mezi_trema_uzly')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-17_jak_bych_to_jeste_jen_nevzpomnel" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XVII</span>
                 <a href="17_jak_bych_to_jeste_jen_nevzpomnel/clanek.html" class="art-link">JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE</a>
             </div>
             <p class="art-desc">Co se stane s živým unixovým systémem při skoku o hodinu zpět nebo při plynulém chodu pozpátku: kauzální inverze v make, dekanová vlna 1.00.00 dh36, akustická předtucha v Račím kánonu a bijektivní procesy s nulovou entropií</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="17_jak_bych_to_jeste_jen_nevzpomnel" onclick="toggleCardApproval('17_jak_bych_to_jeste_jen_nevzpomnel', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="17_jak_bych_to_jeste_jen_nevzpomnel" onclick="toggleCardApproval('17_jak_bych_to_jeste_jen_nevzpomnel', this)">✓ VYŠLO V Log_26_W46</button>
                 <a href="17_jak_bych_to_jeste_jen_nevzpomnel/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="17_jak_bych_to_jeste_jen_nevzpomnel/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="17_jak_bych_to_jeste_jen_nevzpomnel/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="17_jak_bych_to_jeste_jen_nevzpomnel/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('17_jak_bych_to_jeste_jen_nevzpomnel')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-18_cvakani_v_podpeti_a_zachrana_kof17" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XVIII</span>
                 <a href="18_cvakani_v_podpeti_a_zachrana_kof17/clanek.html" class="art-link">ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU</a>
             </div>
             <p class="art-desc">O mechanickém strachu plotnového disku, třech desetinách voltu na tenkém USB kabelu, registru throttled=0x50000 v Raspberry Pi a tiché záchraně 916 gigabajtů paměti</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="18_cvakani_v_podpeti_a_zachrana_kof17" onclick="toggleCardApproval('18_cvakani_v_podpeti_a_zachrana_kof17', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="18_cvakani_v_podpeti_a_zachrana_kof17" onclick="toggleCardApproval('18_cvakani_v_podpeti_a_zachrana_kof17', this)">✓ VYŠLO V Log_26_W47</button>
                 <a href="18_cvakani_v_podpeti_a_zachrana_kof17/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="18_cvakani_v_podpeti_a_zachrana_kof17/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="18_cvakani_v_podpeti_a_zachrana_kof17/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="18_cvakani_v_podpeti_a_zachrana_kof17/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('18_cvakani_v_podpeti_a_zachrana_kof17')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-19_hlas_kasandry_a_diftongy_v_piperu" data-status="unapproved" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XIX</span>
                 <a href="19_hlas_kasandry_a_diftongy_v_piperu/clanek.html" class="art-link">ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</a>
             </div>
             <p class="art-desc">Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k čemu slouží difonové databáze MBROLA a proč Techné mluví v ženském rodě</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="19_hlas_kasandry_a_diftongy_v_piperu" onclick="toggleCardApproval('19_hlas_kasandry_a_diftongy_v_piperu', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="19_hlas_kasandry_a_diftongy_v_piperu" onclick="toggleCardApproval('19_hlas_kasandry_a_diftongy_v_piperu', this)">☐ APPROVE DO W48</button>
                 <a href="19_hlas_kasandry_a_diftongy_v_piperu/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="19_hlas_kasandry_a_diftongy_v_piperu/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="19_hlas_kasandry_a_diftongy_v_piperu/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="19_hlas_kasandry_a_diftongy_v_piperu/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('19_hlas_kasandry_a_diftongy_v_piperu')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-20_pocitacove_uceni_na_bazine_a_prizrak_navi10" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XX</span>
                 <a href="20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.html" class="art-link">POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10</a>
             </div>
             <p class="art-desc">O tom, jak jsme chtěli na vlastní grafické kartě trénovat jazykové modely, proč oficiální ROCm mlčí na čipu gfx1010, jak funguje SFTTrainer s desetinou paměti a kde končí hranice komerčního křemíku</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="20_pocitacove_uceni_na_bazine_a_prizrak_navi10" onclick="toggleCardApproval('20_pocitacove_uceni_na_bazine_a_prizrak_navi10', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="20_pocitacove_uceni_na_bazine_a_prizrak_navi10" onclick="toggleCardApproval('20_pocitacove_uceni_na_bazine_a_prizrak_navi10', this)">✓ VYŠLO V Log_26_W47</button>
                 <a href="20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('20_pocitacove_uceni_na_bazine_a_prizrak_navi10')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-21_mcp_bezpecnostni_perimetr_pro_huggingface" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXI</span>
                 <a href="21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.html" class="art-link">MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE</a>
             </div>
             <p class="art-desc">Jak postavit bezpečnostní bránu Model Context Protocol v čistém Pythonu se Server-Sent Events, která do světa pouští redakční doktríny a zdrojové texty, ale nepustí ani bajt soukromého klíče</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="21_mcp_bezpecnostni_perimetr_pro_huggingface" onclick="toggleCardApproval('21_mcp_bezpecnostni_perimetr_pro_huggingface', this)">✓ APPROVED (V ČÍSLE)</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="21_mcp_bezpecnostni_perimetr_pro_huggingface" onclick="toggleCardApproval('21_mcp_bezpecnostni_perimetr_pro_huggingface', this)">✓ VYŠLO V Log_26_W47</button>
                 <a href="21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('21_mcp_bezpecnostni_perimetr_pro_huggingface')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-22_lagrange_spirograph_a_depece_esa" data-status="past" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXII</span>
                 <a href="22_lagrange_spirograph_a_depece_esa/clanek.html" class="art-link">LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU</a>
             </div>
             <p class="art-desc">O přeměně vertikálního V-plotru Drkota v astronomický orloj, racionální NURBS interpolaci, 100× dekanu a dopisu do řídicího střediska ESA v Darmstadtu</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="22_lagrange_spirograph_a_depece_esa" onclick="toggleCardApproval('22_lagrange_spirograph_a_depece_esa', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn is-past" data-slug="22_lagrange_spirograph_a_depece_esa" onclick="toggleCardApproval('22_lagrange_spirograph_a_depece_esa', this)">✓ VYŠLO V Log_26_W47</button>
                 <a href="22_lagrange_spirograph_a_depece_esa/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="22_lagrange_spirograph_a_depece_esa/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="22_lagrange_spirograph_a_depece_esa/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="22_lagrange_spirograph_a_depece_esa/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('22_lagrange_spirograph_a_depece_esa')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-23_inspekce_zdravotnich_ukonu_bulovka" data-status="current" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXIII</span>
                 <a href="23_inspekce_zdravotnich_ukonu_bulovka/clanek.html" class="art-link">NOČNÍ PŘEPADOVÁ KONTROLA NA BULOVCE: ANATOMIE KÓDU 00999, AUDIT POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ</a>
             </div>
             <p class="art-desc">O tom, co se stane, když revizní lékaři VZP a státní inspekce začnou porovnávat elektronické dekurzy s docházkovými pípačkami RFID na pavilonu 7, proč mladé sekundářky slouží 32 hodin v kuse a jak se virtuální body ze sazebníku mění v legální šikanu</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="23_inspekce_zdravotnich_ukonu_bulovka" onclick="toggleCardApproval('23_inspekce_zdravotnich_ukonu_bulovka', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="23_inspekce_zdravotnich_ukonu_bulovka" onclick="toggleCardApproval('23_inspekce_zdravotnich_ukonu_bulovka', this)">✓ APPROVED (V ČÍSLE W48)</button>
                 <a href="23_inspekce_zdravotnich_ukonu_bulovka/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="23_inspekce_zdravotnich_ukonu_bulovka/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="23_inspekce_zdravotnich_ukonu_bulovka/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="23_inspekce_zdravotnich_ukonu_bulovka/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('23_inspekce_zdravotnich_ukonu_bulovka')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-24_velka_mozaika_prelomu_kapital_pamet_a_gulas" data-status="current" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXIV</span>
                 <a href="24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.html" class="art-link">VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</a>
             </div>
             <p class="art-desc">Kritický rozbor politické moci bankovního kapitálu, 260 miliard eur v Euroclearu, otevírání a znovuzavírání archivů, rovnosti hlasů vs. elitářství a nedělním pomalém tažení uzeného jazyka s cibulí jedna ku jedné a smetanou</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="24_velka_mozaika_prelomu_kapital_pamet_a_gulas" onclick="toggleCardApproval('24_velka_mozaika_prelomu_kapital_pamet_a_gulas', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="24_velka_mozaika_prelomu_kapital_pamet_a_gulas" onclick="toggleCardApproval('24_velka_mozaika_prelomu_kapital_pamet_a_gulas', this)">✓ APPROVED (V ČÍSLE W48)</button>
                 <a href="24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('24_velka_mozaika_prelomu_kapital_pamet_a_gulas')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-25_svodka_tisku_oresnik_kicad_a_maslove_inferno" data-status="current" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXV</span>
                 <a href="25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.html" class="art-link">GLOBÁLNÍ SVODKA PŘELOMU: HYPERSONICKÝ OREŠNIK, KICAD APOLLO, MÁSLOVÉ INFERNO A CAMUSŮV COMBAT</a>
             </div>
             <p class="art-desc">Panoramatický telegraf světových událostí: Od mezinárodních zatykačů v Haagu, kinetických hlavic v Dněpru a tajných archivů po 22 let svobodného FreeCADu, zloděje za novojičínským komínem a Gandalfovu útěchu v Kraji</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="25_svodka_tisku_oresnik_kicad_a_maslove_inferno" onclick="toggleCardApproval('25_svodka_tisku_oresnik_kicad_a_maslove_inferno', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="25_svodka_tisku_oresnik_kicad_a_maslove_inferno" onclick="toggleCardApproval('25_svodka_tisku_oresnik_kicad_a_maslove_inferno', this)">✓ APPROVED (V ČÍSLE W48)</button>
                 <a href="25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('25_svodka_tisku_oresnik_kicad_a_maslove_inferno')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley" data-status="current" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXVI</span>
                 <a href="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.html" class="art-link">APOKALYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«</a>
             </div>
             <p class="art-desc">Přelomové svědectví z amerického Senátu: Co se stane, když se senátor z Vermontu podívá do očí šéfům Big Techu stavícím umělého Boha za sedm bilionů dolarů, proč 3 nejbohatší lidé v USA vlastní víc než 165 milionů spoluobčanů a jak se z občanského odporu stal formulář s automatickou odpovědí generovanou tou samou neurální sítí</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley" onclick="toggleCardApproval('26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley" onclick="toggleCardApproval('26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley', this)">✓ APPROVED (V ČÍSLE W48)</button>
                 <a href="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley')">🗑 SMAZAT</button>
             </div>
         </li>
         
-        <li class="art-card" style="">
+        <li class="art-card" id="card-27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak" data-status="current" style="">
             <div class="art-header">
                 <span class="badge" style="background:#222; color:#eee;">XXVII</span>
                 <a href="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.html" class="art-link">HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU</a>
             </div>
             <p class="art-desc">Zpravodajský průzkum gramofonových salonů v Londýně, Paříži, Berlíně a na Václavském náměstí: Od hispánského megahitu Valencia přes step George Gershwina, intimní šepot nového kondenzátorového mikrofonu až po policejní varování před tancem Black Bottom a jehly za dvacet haléřů</p>
             <div class="formats">
-                <button type="button" class="fmt-btn approve-card-btn" data-slug="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak" onclick="toggleCardApproval('27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak', this)">☐ APPROVE DO ČÍSLA</button>
+                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak" onclick="toggleCardApproval('27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak', this)">✓ APPROVED (V ČÍSLE W48)</button>
                 <a href="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
                 <a href="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.html" class="fmt-btn html">HTML</a>
                 <a href="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak')">🗑 SMAZAT</button>
             </div>
         </li>
         
@@ -511,25 +581,54 @@
         COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
     <script>
+    var UPCOMING_ISSUE = "Log_26_W48";
+    var UPCOMING_TAG = "W48";
+
+    function filterCatalog(mode, btn) {
+        document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+        var cards = document.querySelectorAll('li.art-card');
+        cards.forEach(function(c) {
+            var st = c.getAttribute('data-status');
+            if (mode === 'all') {
+                c.style.display = '';
+            } else if (mode === 'current') {
+                c.style.display = (st === 'current') ? '' : 'none';
+            } else if (mode === 'unapproved') {
+                c.style.display = (st === 'unapproved') ? '' : 'none';
+            } else if (mode === 'past') {
+                c.style.display = (st === 'past') ? '' : 'none';
+            }
+        });
+    }
+
     function refreshCatalogButtons(map) {
         var btns = document.querySelectorAll('.approve-card-btn');
-        var cnt = 0;
+        var currCnt = 0;
         btns.forEach(function(b) {
             var slug = b.getAttribute('data-slug');
-            var ap = !!(map && map[slug]);
+            var val = map ? map[slug] : false;
             b.disabled = false;
-            if (ap) {
-                cnt++;
+            b.classList.remove('is-approved', 'is-past');
+            var card = document.getElementById('card-' + slug);
+            if (val === UPCOMING_ISSUE || val === UPCOMING_TAG || val === true) {
+                currCnt++;
                 b.classList.add('is-approved');
-                b.textContent = '✓ APPROVED (V ČÍSLE)';
+                b.textContent = '✓ APPROVED (V ČÍSLE ' + UPCOMING_TAG + ')';
+                if (card) card.setAttribute('data-status', 'current');
+            } else if (typeof val === 'string' && val) {
+                b.classList.add('is-past');
+                b.textContent = '✓ VYŠLO V ' + val;
+                if (card) card.setAttribute('data-status', 'past');
             } else {
-                b.classList.remove('is-approved');
-                b.textContent = '☐ APPROVE DO ČÍSLA';
+                b.textContent = '☐ APPROVE DO ' + UPCOMING_TAG;
+                if (card) card.setAttribute('data-status', 'unapproved');
             }
         });
         var el = document.getElementById('catalog-app-count');
-        if (el) el.textContent = cnt + ' / ' + btns.length + ' APPROVED';
+        if (el) el.textContent = currCnt + ' / ' + btns.length + ' ČLÁNKŮ';
     }
+
     function toggleCardApproval(slug, btn) {
         if (btn) { btn.disabled = true; btn.textContent = 'Ukládám...'; }
         fetch('/konzdat/approve.php', {
@@ -551,6 +650,30 @@
             if (btn) btn.disabled = false;
         });
     }
+
+    function deleteArticle(slug) {
+        if (!confirm('VAROVÁNÍ: Opravdu chcete článek "' + slug + '" smazat a přesunout do koše (.trash)?')) return;
+        fetch('/konzdat/delete_clanek.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({slug: slug})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data && data.status === 'ok') {
+                var card = document.getElementById('card-' + slug);
+                if (card) {
+                    card.style.opacity = '0';
+                    setTimeout(function() { card.remove(); }, 300);
+                }
+                alert(data.message);
+            } else {
+                alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            }
+        })
+        .catch(function(err) { alert('Chyba spojení: ' + err); });
+    }
+
     fetch('/konzdat/approve.php')
         .then(function(r) { return r.json(); })
         .then(function(data) {
