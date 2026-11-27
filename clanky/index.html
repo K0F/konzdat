@@ -108,15 +108,15 @@
 <body>
     <div class="top-nav">
         <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W48]</a>
-        <span>V ČÍSLE W48: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">7 / 29 ČLÁNKŮ</b></span>
+        <span>V ČÍSLE W48: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">8 / 30 ČLÁNKŮ</b></span>
         <a href="/konzdat/clanky/cislo.php" style="background:#004d40; color:#fff; padding:3px 10px; text-decoration:none; font-weight:bold;">★ ZOBRAZIT POUZE ČLÁNKY V ČÍSLE W48 →</a>
         <a href="/konzdat/perex/">[Perex: /konzdat/perex/]</a>
     </div>
 
     <div class="filter-bar">
         <span>FILTR KATALOGU:</span>
-        <button type="button" class="filter-btn active" onclick="filterCatalog('all', this)">Všechny traktáty (29)</button>
-        <button type="button" class="filter-btn" style="background:#004d40; color:#fff; font-weight:bold;" onclick="filterCatalog('current', this)">★ Jen zařazené v W48 (7)</button>
+        <button type="button" class="filter-btn active" onclick="filterCatalog('all', this)">Všechny traktáty (30)</button>
+        <button type="button" class="filter-btn" style="background:#004d40; color:#fff; font-weight:bold;" onclick="filterCatalog('current', this)">★ Jen zařazené v W48 (8)</button>
         <button type="button" class="filter-btn" onclick="filterCatalog('unapproved', this)">☐ Nezařazené</button>
         <button type="button" class="filter-btn" onclick="filterCatalog('past', this)">Archiv starších čísel</button>
     </div>
@@ -605,6 +605,22 @@
                 <a href="29_prvni_snih_v_praze_26_listopadu_2026/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="29_prvni_snih_v_praze_26_listopadu_2026/clanek.txt" class="fmt-btn txt">ASCII</a>
                 <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('29_prvni_snih_v_praze_26_listopadu_2026')">🗑 SMAZAT</button>
+            </div>
+        </li>
+        
+        <li class="art-card" id="card-30_prolomeni_riemannovy_hypotezy_a_kryptografie" data-status="current" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XXX</span>
+                <a href="30_prolomeni_riemannovy_hypotezy_a_kryptografie/clanek.html" class="art-link">KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII</a>
+            </div>
+            <p class="art-desc">Rozbor jednoho z největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z roku 1859 neprolomí RSA ani banky, v čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.</p>
+            <div class="formats">
+                <button type="button" class="fmt-btn approve-card-btn is-approved" data-slug="30_prolomeni_riemannovy_hypotezy_a_kryptografie" onclick="toggleCardApproval('30_prolomeni_riemannovy_hypotezy_a_kryptografie', this)">✓ APPROVED (V ČÍSLE W48)</button>
+                <a href="30_prolomeni_riemannovy_hypotezy_a_kryptografie/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="30_prolomeni_riemannovy_hypotezy_a_kryptografie/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="30_prolomeni_riemannovy_hypotezy_a_kryptografie/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="30_prolomeni_riemannovy_hypotezy_a_kryptografie/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('30_prolomeni_riemannovy_hypotezy_a_kryptografie')">🗑 SMAZAT</button>
             </div>
         </li>
         
