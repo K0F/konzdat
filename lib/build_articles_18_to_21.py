@@ -187,6 +187,18 @@ ARTICLES = [
         "caption": "Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.",
         "date": "26. LISTOPADU 2026",
         "issue": "W48"
+    },
+    {
+        "slug": "30_prolomeni_riemannovy_hypotezy_a_kryptografie",
+        "orientation": "portrait",
+        "num": "XXX",
+        "title": "KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII",
+        "subtitle": "Rozbor jednoho z největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z roku 1859 neprolomí RSA ani banky, v čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.",
+        "rubric": "MATEMATIKA, DZETA FUNKCE, RSA FAKTORIZACE, POST-KVANTOVÁ KRYPTOGRAFIE",
+        "ill": "assets/art30_riemann_zeta.png",
+        "caption": "Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům.",
+        "date": "27. LISTOPADU 2026",
+        "issue": "W48"
     }
 ]
 

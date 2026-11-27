@@ -1,0 +1,145 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
+\sloppy
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{16pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XXX}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXX}}\par\vspace{1pt}
+{\Large \headfont \textbf{KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Rozbor jednoho z největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z roku 1859 neprolomí RSA ani banky, v čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 27. LISTOPADU 2026 | MATEMATIKA, DZETA FUNKCE, RSA FAKTORIZACE, POST-KVANTOVÁ KRYPTOGRAFIE | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/art30_riemann_zeta.png}\\[2pt]
+{\scriptsize\foliofont Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům.}
+\end{center}\vspace{4pt}
+
+Kdyby se dnes ráno objevila zpráva, že někdo \emph{prolomil Riemannovu hypotézu}, polovina technologických portálů by okamžitě vyhlásila konec internetu, bankéři by začali přepočítávat trezory v~papírových pytlích a~kryptobroni by hledali nejbližší sklep bez Wi-Fi.
+
+Jenže mezi tím, co dělá \textbf{Riemannova hypotéza (RH)}, a~tím, co drží pohromadě zámek na vašem internetovém bankovnictví, je jeden zásadní rozdíl. Pojďme si ho rozebrat bez mlhy — čistě a~na dřeň.
+
+
+\textbf{1. O~co v~Riemannově hypotéze vlastně jde?}
+
+
+Bernhard Riemann v~roce 1859 zkoumal funkci, která se jmenuje \textbf{dzeta funkce} ($\zeta(s)$). Je to jakýsi matematický spektrograf prvočísel. Když do ní dosadíte komplexní čísla, má v~jistých bodech nulové hodnoty (tzv. \emph{netriviální nuly}).
+
+Riemann vyslovil slavnou hypotézu: \textbf{všechny tyhle nuly leží přesně na jedné svislé přímce, kde reálná část čísla je $\mathrm{Re}(s) = 1/2$}.
+
+Proč na tom záleží? Protože poloha těchto nul přímo řídí, jak moc se prvočísla ($2, 3, 5, 7, 11, 13\dots$) odchylují od hladkého průměru:
+
+\textbullet\ \textbf{Když RH platí:} prvočísla se v~nekonečnu chovají jako poctivě promíchaný šum kolem jasné křivky. Odchylka od předpokládaného počtu prvočísel do čísla $x$ nikdy nepřeleze zhruba $\sqrt{x}\cdot\ln(x)$. Žádné zákeřné shluky, žádné nekonečné pustiny.\\
+
+\textbullet\ \textbf{Kdyby neplatila} (a~našla by se nula mimo přímku $1/2$): znamenalo by to, že v~rozložení prvočísel existují skryté rezonance, vlny nebo nečekané díry.\\
+
+
+\textbf{2. Dopad na kryptografii — jednoduše a~bez pohádek}
+
+
+Tady je nutné oddělit \textbf{důkaz}, \textbf{vyvrácení} a~samotnou \textbf{faktorizaci}.
+
+\textbf{A) Důkaz RH kryptografii NEPROLOMÍ}
+
+Pokud zítra někdo Riemannovu hypotézu \emph{dokáže}, \textbf{RSA, SSH ani banky nespadnou}. Naopak: řada algoritmů v~teorii čísel (například deterministický Millerův test prvočíselnosti) s~platností RH v~tichosti počítá už desítky let. Důkaz jen potvrdí, že svět prvočísel je tak „uklizený“, jak si matematici od roku 1859 mysleli.
+
+\textbf{B) Proč RSA nestojí přímo na RH}
+
+Šifra \textbf{RSA} funguje jednoduše: vyberete dvě obří prvočísla $p$ a~$q$ a~vynásobíte je $N = p \cdot q$, což trvá zlomek milisekundy. Veřejný klíč zná $N$, ale bez znalosti $p$ a~$q$ zprávu nerozšifrujete.
+
+Bezpečnost RSA tedy \textbf{nestojí na tom, kolik prvočísel existuje}, ale na tom, že \textbf{neumíme rychle rozložit součin $N$ zpátky na $p$ a~$q$} (problém faktorizace). Riemannova hypotéza hlídá \emph{globální mapu} prvočísel (hustotu a~statistiku), zatímco RSA stojí na \emph{lokální jednosměrnosti násobení}.
+
+\textbf{C) Kdy by nastal skutečný otřes?}
+
+Otřes pro kryptografii by nenastal samotným zjištěním, že nějaká nula leží na $0{,}500001$ místo $0{,}5$, ale ve třech konkrétních scénářích:
+
+\textbf{1.}\ \textbf{Vedlejší produkt — nová metoda:} Největší riziko není výsledek věty sám o~sobě, ale \emph{nástroj}, kterým by ji někdo dokázal nebo vyvrátil. Pokud by k~tomu musel objevit úplně nový způsob, jak ze struktury $\zeta(s)$ rychle číst aritmetické vlastnosti celých čísel, mohl by se ten samý trik časem přelít do rychlejších faktorizačních algoritmů (obdoba sita číselného tělesa GNFS).\\
+
+\textbf{2.}\ \textbf{Anomálie v~generování klíčů:} Kdyby vyvrácení RH ukázalo, že v~určitých obřích intervalech jsou prvočísla podivně seskupená nebo řídká, mohly by se ukázat slabší některé generátory klíčů spoléhající na rovnoměrné hledání náhodných prvočísel.\\
+
+\textbf{3.}\ \textbf{Co zůstane v~bezpečí za všech okolností:}\\
+
+   - \textbf{Symetrické šifry (\texttt{AES-256}, \texttt{ChaCha20}):} s~prvočísly vůbec nepracují, míchají bity v~tabulkách a~rotacích.
+
+   - \textbf{Hashovací funkce (\texttt{SHA-256}, \texttt{BLAKE3}):} čistá bitová kombinatorika a~entropie.
+
+   - \textbf{Post-kvantová kryptografie (\texttt{ML-KEM}, \texttt{ML-DSA}):} stojí na hledání nejkratších vektorů v~mnohorozměrných mřížkách.
+
+
+\textbf{3. Shrnutí na závěr}
+
+
+Kdo vám tvrdí, že „důkaz Riemannovy hypotézy okamžitě zničí šifrování internetu“, plete si \textbf{statistiku davu} s \textbf{rozpoznáním konkrétního obličeje v~davu}.
+
+Riemannova hypotéza popisuje, jak hustý je dav prvočísel. Rozlousknout RSA znamená vzít konkrétní výsledek srážky dvou lidí ($p \cdot q$) a~zpětně určit přesně ta dvě jména. To jsou dvě odlišné disciplíny. Skutečnou hrozbou pro dnešní veřejné klíče (RSA, ECC) není ani tak Riemannova přímka $1/2$, jako spíš \textbf{kvantový počítač} se Shorovým algoritmem — a~proti němu už dnes máme mřížkovou a~symetrickou kryptografii, která si na prvočísla ani nevzpomene.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+\end{multicols}
+
+\end{document}
