@@ -54,10 +54,10 @@ ARTICLE_META = {
     },
     "04_zprava_z_eldaru_klokanek_nebezpecna_kniha": {
         "num": "IV",
-        "title": "ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A JEDENÁCTÝ ROK NEBEZPEČNÉ KNIHY",
+        "title": "ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY",
         "subtitle": "Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka",
         "ill": "assets/art04_eldar_topology.png",
-        "caption": "Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – jedenáctý rok příprav Nebezpečné knihy na serveru Eldar.cz."
+        "caption": "Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – šestnáctý rok příprav Nebezpečné knihy Shaddacka a Klokánka na serveru Eldar.cz."
     },
     "05_pad_burzy_v_nyc_spekulanti": {
         "num": "V",
