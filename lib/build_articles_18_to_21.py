@@ -175,6 +175,18 @@ ARTICLES = [
         "rubric": "MEDIÁLNÍ ARCHEOLOGIE, ZBROJOVKA BRNO, LOS ALAMOS VÁLEČNÝ ŠROT & THE MYSTERY OF MEMORY",
         "ill": "assets/friendly_fire_16.png",
         "caption": "Obr. 28: Woody Vašulka: Table #3 (Friendly Fire), The Brotherhood (1998). Hliníkový stůl, pneumatické písty, padací clony, optické stolice a projekce armádního materiálu."
+    },
+    {
+        "slug": "29_prvni_snih_v_praze_26_listopadu_2026",
+        "orientation": "portrait",
+        "num": "XXIX",
+        "title": "PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ",
+        "subtitle": "Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.",
+        "rubric": "PRVNÍ SNÍH, DH36 LAG, 50HZ SÍŤ, GENERATIVNÍ PRANOSTIKY & SYNDICKÁ LUNACE 332",
+        "ill": "assets/plate_w45_06_malostranske_noc.png",
+        "caption": "Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.",
+        "date": "26. LISTOPADU 2026",
+        "issue": "W48"
     }
 ]
 
@@ -404,7 +416,7 @@ def generate_latex(art, md_content):
 {{\\Large \\headfont \\textbf{{{title_escaped}}}}}\\par\\vspace{{2pt}}
 {{\\scriptsize\\foliofont \\textbf{{{subtitle_escaped}}}}}\\par\\vspace{{2pt}}
 {{\\color{{tretinas}}\\hrule height 0.8pt}}\\vspace{{2pt}}\\par
-{{\\scriptsize\\foliofont \\textbf{{DATUM: 19. LISTOPADU 2026 | {rubric_escaped} | AUTOR: KOF \\& TÉCHNÉ}}}}\\par\\vspace{{2pt}}
+{{\\scriptsize\\foliofont \\textbf{{DATUM: {art.get('date', '19. LISTOPADU 2026')} | {rubric_escaped} | AUTOR: KOF \\& TÉCHNÉ}}}}\\par\\vspace{{2pt}}
 {{\\color{{tretinas}}\\hrule height 1.5pt}}
 \\end{{center}}
 
@@ -693,14 +705,14 @@ def markdown_to_html(art, md_content):
 <body>
     <div class="top-nav">
         <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
-        <span>ČLÁNEK {art['num']} // VYDÁNÍ W47</span>
+        <span>ČLÁNEK {art['num']} // VYDÁNÍ {art.get('issue', 'W47')}</span>
         <a href="/konzdat/clanky/{art['slug']}/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
     </div>
     <header>
         <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK {art['num']}</div>
         <h1>{art['title']}</h1>
         <div class="subtitle">{art['subtitle']}</div>
-        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | {art['rubric']} | AUTOR: KOF &amp; TÉCHNÉ</div>
+        <div class="meta-line">DATUM: {art.get('date', '19. LISTOPADU 2026')} | {art['rubric']} | AUTOR: KOF &amp; TÉCHNÉ</div>
     </header>
 
     <div class="content-cols">
@@ -730,7 +742,7 @@ def markdown_to_txt(art, md_content):
     txt_lines.append(art['title'])
     txt_lines.append(subsep)
     txt_lines.append(art['subtitle'])
-    txt_lines.append(f"DATUM: 19. LISTOPADU 2026 | {art['rubric']} | AUTOR: KOF & TÉCHNÉ")
+    txt_lines.append(f"DATUM: {art.get('date', '19. LISTOPADU 2026')} | {art['rubric']} | AUTOR: KOF & TÉCHNÉ")
     txt_lines.append(sep)
     txt_lines.append("")
 

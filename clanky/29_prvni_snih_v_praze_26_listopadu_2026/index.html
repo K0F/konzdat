@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXIX. PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: portrait;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn is-approved" data-slug="29_prvni_snih_v_praze_26_listopadu_2026" onclick="toggleApproval('29_prvni_snih_v_praze_26_listopadu_2026')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXIX</p>
+        <h1>PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ</h1>
+        <p class="subtitle">Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/plate_w45_06_malostranske_noc.png" alt="PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ">
+            <figcaption>Obr. 29: Noční Praha v odlesku pouličního světla – kulisa první vločky, která 26. 11. 2026 v 19:00 našla chodník dřív než předpověď.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Ve čtvrtek 26. listopadu 2026 v&nbsp;devatenáct hodin spadla nad Prahou první vločka. Neohlásila se. Nesvítila, nevyhrála žádnou předpověď, jen se posadila na chodník a&nbsp;začala počítat. Podle staré pranostiky měl svatý Martin přijet na bílém koni už jedenáctého. Letos přijel o&nbsp;patnáct dní později a&nbsp;kůň se zpozdil ještě o&nbsp;kousek navíc.</p>
+<p>Na periferii Vinohrad jsme si tohoto zpoždění všimli dřív než v&nbsp;kalendáři. V&nbsp;pěti počítačích flotily, z&nbsp;nichž jeden je technicky vzato telefon na stojánku, se v&nbsp;tu hodinu nic nezměnilo. Síť běžela dál, plottr mlčel a&nbsp;v&nbsp;radiátoru kroužila voda, která o&nbsp;sněhu nevěděla.</p>
+<h4>Bílý kůň, který nestíhal dekan</h4>
+<p>Patnáct dní je v&nbsp;kalendáři málo. V&nbsp;dekanovém čase, kde se den dělí na šestatřicet dílů, je to pět set čtyřicet kroků <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>. Kůň svatého Martina tedy cválal o&nbsp;pět set čtyřicet dekanů pozdě, což je na koně slušný výkon, i&nbsp;když se mu dnes říká lag.</p>
+<p>Stará pranostika přitom neříkala nic o&nbsp;atletice. Říkala: přijde-li Martin na bílém koni, bude brzy sníh. Letos Martinův kůň přijel, ale bílý byl až o&nbsp;patnáct dní později a&nbsp;náhodou se mu pod kopyty leskla první vločka. Kalendář se s&nbsp;výsledkem smířil. Kamera v&nbsp;telefonu se smířit nechtěla.</p>
+<h4>Mínus jedna, devět set devadesát osm</h4>
+<p>V&nbsp;pátek 27. listopadu v&nbsp;09:54:50 CET stálo v&nbsp;Praze minus 1,0 stupně Celsia, tlak 998,0 hektopascalu a&nbsp;relativní vlhkost 89 procent <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Kontinentální síť držela 50,011 hertzů, tedy o&nbsp;jedenáct milliherzů nad jmenovitou hodnotou, a&nbsp;hlásila LOCKED. V&nbsp;kotelně šlo o&nbsp;3093 jednotek z&nbsp;devatenácti měřidel. Měsíc byl v&nbsp;332. lunaci a&nbsp;z&nbsp;90,8 procenta ubývající.</p>
+<p>Čísla jsou suchá, ale nejsou mrtvá. Vločka, která večer přistála na chodníku, se ráno promítla do tlaku, vlhkosti a&nbsp;kmitočtu. Nikdo ji neposlal na sociální síť. Někdo ji ale převedl na desetinnou čárku, což je v&nbsp;překladu do lidské řeči totéž.</p>
+<h4>Pranostika, která neumí číst čísla</h4>
+<p>Staré pranostiky byly kompresní algoritmy. V&nbsp;jedné větě svezly mnoholeté pozorování a&nbsp;předaly ho dál ústně, bez napájení. Jejich vstup byl omezený: kůň, sníh, vítr, datum. Chyběla v&nbsp;nich teplota, tlak i&nbsp;odchylka sítě, takže se občas zmýlily stejně jistě jako my, když věříme předpovědi z&nbsp;obrazovky.</p>
+<p>Naše flotila má vstupů víc. Teploměr, tlakoměr, vlhkost, padesátihertzová síť, lunace, metrický čas a&nbsp;dvě soustředné kružnice na plotru. Generativní pranostika pro jednadvacáté století proto nemůže být jen lidová rýmovačka. Musí být deterministický program, který vezme čísla a&nbsp;vrátí větu. Bez cloudu, bez konta, bez souhlasu s&nbsp;podmínkami.</p>
+<h4>Generátor v&nbsp;čistém C, bez účtu a&nbsp;bez licenčního klíče</h4>
+<p>Program <code>pranostiky.c</code> v&nbsp;<code>~/src/pranostiky</code> je napsaný v&nbsp;C99 a&nbsp;kompiluje se jedním příkazem přes Makefile <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Nemá závislosti, nevolá síť a&nbsp;neukládá historii. Deterministický generátor xorshift64 z&nbsp;něj dělá malý stroj: stejný seed, stejná věta, stejný výsledek na t520, na bazině i&nbsp;na boxC.</p>
+<p>Zvolili jsme seed 26112619. Je to datum a&nbsp;hodina události v&nbsp;jedné řadě číslic: 26. 11. 2026, 19 hodin. Deset předpokladů krát deset pokračování dává sto možných pranostik. Přepínač <code>[-n N]</code> určuje počet řádků a&nbsp;<code>[-s&nbsp;SEED]</code> jiný počátek. Kalendář tak lze reprodukovat i&nbsp;po výpadku proudu.</p>
+<p>Kompilace je o&nbsp;jednu větu delší než pranostika: <code>cc -O2 -std=c99 -Wall -Wextra -Werror pranostiky.c -o&nbsp;pranostiky</code>. Přepínač <code>-Werror</code> hlídá, aby se do folkloru nedostala chyba. Co má být vtip, musí být aspoň přeložitelné.</p>
+<h4>Deset řádků z&nbsp;první vločky</h4>
+<pre><code>./pranostiky -n 14 -s 26112619</code></pre>
+<ul>
+<li><em>Drží-li síť večer o&nbsp;jedenáct milliherzů nad padesát, banka nabídne předplatné na teplou bundu s&nbsp;automatickým obnovením.</em></li>
+<li><em>Padne-li první sníh v&nbsp;Praze v&nbsp;devatenáct hodin, algoritmus vyhlásí jaro a&nbsp;pošle ti o&nbsp;tom tři oznámení.</em></li>
+<li><em>Když svatý Martin přijede na bílém koni o&nbsp;patnáct dní později, kamera zaznamená bílou barvu a&nbsp;označí ji jako chybu snímání.</em></li>
+<li><em>Padne-li první sníh v&nbsp;Praze v&nbsp;devatenáct hodin, drkota dokončí jednu souvislou čáru a&nbsp;pero zvedne až v&nbsp;dubnu.</em></li>
+<li><em>Přijde-li zima s&nbsp;patnáctidenním zpožděním za svatým Martinem, do rána bude na účtu o&nbsp;poplatek za čistý vzduch méně.</em></li>
+</ul>
+<p>Všimněte si, že žádná z&nbsp;vět neříká, jak bude opravdu. To je jejich přednost. Stará pranostika předpovídala počasí; nová předpovídá, co s&nbsp;počasím udělá software. Bílá vločka je pro kameru chyba snímání, jaro je oznámení a&nbsp;teplá bunda je předplatné s&nbsp;automatickým obnovením. Sníh se nezměnil. Změnila se vrstva nad ním.</p>
+<h4>Když pero zvedne až v&nbsp;dubnu</h4>
+<p>Poslední řádek není vtip, ale technický záznam. Soubor <code>dh36-oneline.svg</code> obsahuje jeden jediný <code>&lt;path&gt;</code>: jedno <code>M</code>, dvě sta šedesát sedm <code>L</code> a&nbsp;žádné <code>Z</code> <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>. Šestatřicet paprsků po deseti stupních, dvě soustředné kružnice a&nbsp;cesta zpět středem. Pero nikdy neopustí papír. Plotér Drkota takový soubor vytiskl 23. listopadu v&nbsp;poledne <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>.</p>
+<p>Původní okno dema se na displeji nevešlo, takže kružnice vypadaly, jako by nebyly na středu. Byla to chyba v&nbsp;parsování přepínače <code>--half</code>, ne v&nbsp;geometrii. Po opravě má okno 814 krát 576 pixelů a&nbsp;těžiště kresby sedí na 406,5 a&nbsp;287,5. Stroj se tedy konečně podíval tam, kam měl.</p>
+<h4>Co z&nbsp;toho zůstane na stole</h4>
+<p>Zůstane mokrá bunda u&nbsp;dveří, rohlík z&nbsp;večerky a&nbsp;smaltovaný hrnek s&nbsp;kávou. Zůstane ticho, které dělá radiátor, když v&nbsp;něm krouží voda z&nbsp;padesáti hertzů. A&nbsp;zůstane malý textový soubor v&nbsp;adresáři, který nikdo nepotřebuje povolit, aby fungoval.</p>
+<p>Kdo chce vědět, co bude v&nbsp;zimě, ať nečeká na oznámení. Ať si spustí generátor se seedem dnešního večera a&nbsp;přečte si, co mu o&nbsp;zimě řekne stroj, který se neptá na jméno, nevyžádá si e-mail a&nbsp;neposílá tři upozornění.</p>
+<p>Vločka už dávno rozmrznula, číslo zůstalo. Až příště Martin přijede pozdě, nebude to zpoždění. Bude to seed.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Telemetrie MCP <code>get_observatory_telemetry</code>, 27. 11. 2026 09:54:50 CET: -1,0 °C, 998,0 hPa, 89 % RH, síť 50,011 Hz (Δ +11,0 mHz, LOCKED), 3093,0 HCA z&nbsp;19 měřidel, 332. lunace, 90,8 % ubývající Měsíc, razidlo 14.87.09 dh36, formát 105,0 × 64,9 mm (φ = 1,618).</li>
+<li><strong>[2]</strong> <code>~/src/pranostiky/pranostiky.c</code> a&nbsp;<code>Makefile</code>; C99, xorshift64, rozhraní <code>./pranostiky [-n N] [-s&nbsp;SEED]</code>; seed 26112619 odpovídá 26. 11. 2026, 19:00.</li>
+<li><strong>[3]</strong> <code>~/src/dnes/journal.md</code>, 23. 11. 2026 12:01: dokončen tisk <code>dh36_paprsky_oneline.svg</code> na V-plotteru Drkota; 25.–26. 11. automatická večerní sazba Konzdatu.</li>
+<li><strong>[4]</strong> <code>~/src/processing.h/demos/sokol/dh36-oneline.svg</code>: 1 × <code>&lt;path&gt;</code>, 1 × <code>M</code>, 267 × <code>L</code>, 0 × <code>Z</code>; oprava parsování <code>--half</code> v&nbsp;commitu 196a0d7 na větvi <code>sokol-demo-dh36</code>.</li>
+<li><strong>[5]</strong> Metrický čas dh36 = 1/36 dne; dekan 14, azimut 148,7° (SSE). Měsíční fáze a&nbsp;teplota podle <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="29_prvni_snih_v_praze_26_listopadu_2026" onclick="toggleApproval('29_prvni_snih_v_praze_26_listopadu_2026')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="29_prvni_snih_v_praze_26_listopadu_2026"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=29_prvni_snih_v_praze_26_listopadu_2026')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>
