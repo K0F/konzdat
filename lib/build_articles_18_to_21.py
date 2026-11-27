@@ -165,6 +165,16 @@ ARTICLES = [
         "rubric": "AKUSTICKÁ ARCHEOLOGIE, 78 RPM ŠELAK, GRAMOFONOVÝ PRŮMYSL 1926 & KULTURNÍ DĚJINY",
         "ill": "assets/art27_hitparada_gramodesky_1926.png",
         "caption": "Obr. 27: Šelaková gramofonová plotna 78 otáček za minutu (HMV B-5085 Jack Hylton: Valencia), těžká zvuková hlava s ocelovou jehlou a evropský žebříček prodejů podzimu 1926 pod patentem Western Electric."
+    },
+    {
+        "slug": "28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory",
+        "orientation": "portrait",
+        "num": "XXVIII",
+        "title": "VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016",
+        "subtitle": "Jak Kryštof Pešek v červenci 2016 zachránil v bednách zapomenutý válečný stůl Friendly Fire, proč Woody Vašulka skládal umění z leteckého hliníku bombardérů B-52 a negativů plošných spojů, temný stín otce nuceně nasazeného ve Zbrojovce a existenciální paradox muže, který teoretizoval paměť strojů v okamžiku, kdy jeho vlastní biologická paměť začala tát.",
+        "rubric": "MEDIÁLNÍ ARCHEOLOGIE, ZBROJOVKA BRNO, LOS ALAMOS VÁLEČNÝ ŠROT & THE MYSTERY OF MEMORY",
+        "ill": "assets/friendly_fire_16.png",
+        "caption": "Obr. 28: Woody Vašulka: Table #3 (Friendly Fire), The Brotherhood (1998). Hliníkový stůl, pneumatické písty, padací clony, optické stolice a projekce armádního materiálu."
     }
 ]
 

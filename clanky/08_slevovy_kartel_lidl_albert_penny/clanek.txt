@@ -6,6 +6,10 @@
 
 [Vyobrazení: Obr. 8: Třítýdenní kartelová rotace cen másla mezi řetězci Lidl, Albert a Penny Market a sledovací klec mobilních aplikací.]
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 Kostka obyčejného másla stojí tento týden na regálu sedmdesát pět korun. Příští týden ji pod křiklavě červenou cedulí koupíte za devětačtyřicet. A o týden později se tatáž „mimořádná sleva“ na haléř přesně přestěhuje do jiného řetězce o dvě ulice dál[1]. Máslo se přitom nezměnilo. Změnila se jen kulisa.
 
 Je jedno, jestli na střeše svítí Lidl, Kaufland, Albert, Penny nebo Billa. Kdo jde ráno pro chleba, máslo, vejce a mléko, vstupuje do zvláštního cenového představení. Vstupenku neplatí u pokladny, ale pozorností. Představení se hraje denně, bez přestávky a bez možnosti odejít před koncem.

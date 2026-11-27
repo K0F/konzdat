@@ -4,6 +4,10 @@
 
 ![Obr. 11: Topologie tří klíčových rozvoden 400/110 kV (Chodov, Malešice, Řeporyje) a 120minutová kaskáda pražského blackoutu.](../../assets/art11_blackout_chodov_schema.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
 V uplynulých dnech muselo pražské Letiště Václava Havla v Ruzyni opakovaně čelit vlně anonymních elektronických výhrůžek o uložení výbušniny na palubách letadel a v odbavovacích halách[1]. Provoz na ranvejích se zastavil, k letadlům vyjeli policejní pyrotechnici, kynologové se psy a letištní hasiči, tisíce cestujících čekaly v chladném větru před terminály — a na druhém konci planety patrně seděl u obrazovky člověk nebo automatizovaný skript, kterému k vyvolání celého tohoto manévru stačilo odeslat několik řádků textu přes řetězec anonymních serverů.
 
 ### Asymetrie nákladů v síťovém světě

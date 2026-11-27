@@ -4,6 +4,11 @@
 
 ![Obr. 13: Pravděpodobnostní automat Markovova řetězce 1. řádu v Processingu (MarkovSpeech.pde, 2014) pro generování státnických frází.](../../assets/art13_markov_chain_matrix.png)
 
+<<<<<<< HEAD
+
+=======
+>>>>>>> f7d41fa (sazba: automatická večerní sazba článků a čísla [2026-11-21 23:55:02])
+
 ### I. NÁLEZ V ARCHIVU: PREZIDENT NA MEZERNÍK
 
 Ve starších adresářích našeho *sketchbooku* z let 2014 až 2016 leží mezi pokusy v prostředí *Processing* drobný, sotva padesátiřádkový program. Jmenuje se `MarkovSpeech.pde` a patří do rodiny skic `markovChainGenerator.pde` a `markovsTTS.pde`[1]. Po spuštění ukáže malé černé okno o rozměru 640 × 480 bodů, žluté neproporcionální písmo a krátký nadpis v záhlaví:
