@@ -1,5 +1,5 @@
 \documentclass[a4paper,9pt]{article}
-\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage[a4paper,top=14mm,bottom=14mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
 \usepackage{fontspec}
 \defaultfontfeatures{Kerning=On,Ligatures=TeX}
 
@@ -47,7 +47,7 @@
 \setlength{\columnsep}{18pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{2.5pt}
+\setlength{\parskip}{2.0pt}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -66,7 +66,7 @@
 {\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
 {\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXX}}\par\vspace{1pt}
 {\Large \headfont \textbf{KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII}}\par\vspace{2pt}
-{\scriptsize\foliofont \textbf{Rozbor jednoho z největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z roku 1859 neprolomí RSA ani banky, v čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Rozbor jednoho z~největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z~roku 1859 neprolomí RSA ani banky, v~čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a~proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.}}\par\vspace{2pt}
 {\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
 {\scriptsize\foliofont \textbf{DATUM: 27. LISTOPADU 2026 | MATEMATIKA, DZETA FUNKCE, RSA FAKTORIZACE, POST-KVANTOVÁ KRYPTOGRAFIE | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
 {\color{tretinas}\hrule height 1.5pt}
@@ -77,7 +77,7 @@
 \begin{multicols}{2}
 \begin{center}
 \includegraphics[width=0.96\linewidth]{../../assets/art30_riemann_zeta.png}\\[3pt]
-{\scriptsize\foliofont Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům.}
+{\scriptsize\foliofont Obr. 30: Komplexní rovina s~kritickou přímkou Re(s) = 1/2 a~prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a~kryptografickým modelům.}
 \end{center}\vspace{4pt}
 
 
@@ -95,10 +95,9 @@ Riemann vyslovil slavnou hypotézu: \textbf{všechny tyhle nuly leží přesně 
 
 Proč na tom záleží? Protože poloha těchto nul přímo řídí, jak moc se prvočísla ($2, 3, 5, 7, 11, 13\dots$) odchylují od hladkého průměru:
 
-\textbullet\ \textbf{Když RH platí:} prvočísla se v~nekonečnu chovají jako poctivě promíchaný šum kolem jasné křivky. Odchylka od předpokládaného počtu prvočísel do čísla $x$ nikdy nepřeleze zhruba $\sqrt{x}\cdot\ln(x)$. Žádné zákeřné shluky, žádné nekonečné pustiny.\\
+\textbullet\ \textbf{Když RH platí:} prvočísla se v~nekonečnu chovají jako poctivě promíchaný šum kolem jasné křivky. Odchylka od předpokládaného počtu prvočísel do čísla $x$ nikdy nepřeleze zhruba $\sqrt{x}\cdot\ln(x)$. Žádné zákeřné shluky, žádné nekonečné pustiny.\
 
-\textbullet\ \textbf{Kdyby neplatila} (a~našla by se nula mimo přímku $1/2$): znamenalo by to, že v~rozložení prvočísel existují skryté rezonance, vlny nebo nečekané díry.\\
-
+\textbullet\ \textbf{Kdyby neplatila} (a~našla by se nula mimo přímku $1/2$): znamenalo by to, že v~rozložení prvočísel existují skryté rezonance, vlny nebo nečekané díry.\
 
 \textbf{2. Dopad na kryptografii — jednoduše a~bez pohádek}
 
@@ -119,11 +118,11 @@ Bezpečnost RSA tedy \textbf{nestojí na tom, kolik prvočísel existuje}, ale n
 
 Otřes pro kryptografii by nenastal samotným zjištěním, že nějaká nula leží na $0{,}500001$ místo $0{,}5$, ale ve třech konkrétních scénářích:
 
-\textbf{1.}\ \textbf{Vedlejší produkt — nová metoda:} Největší riziko není výsledek věty sám o~sobě, ale \emph{nástroj}, kterým by ji někdo dokázal nebo vyvrátil. Pokud by k~tomu musel objevit úplně nový způsob, jak ze struktury $\zeta(s)$ rychle číst aritmetické vlastnosti celých čísel, mohl by se ten samý trik časem přelít do rychlejších faktorizačních algoritmů (obdoba sita číselného tělesa GNFS).\\
+\textbf{1.}\ \textbf{Vedlejší produkt — nová metoda:} Největší riziko není výsledek věty sám o~sobě, ale \emph{nástroj}, kterým by ji někdo dokázal nebo vyvrátil. Pokud by k~tomu musel objevit úplně nový způsob, jak ze struktury $\zeta(s)$ rychle číst aritmetické vlastnosti celých čísel, mohl by se ten samý trik časem přelít do rychlejších faktorizačních algoritmů (obdoba sita číselného tělesa GNFS).\
 
-\textbf{2.}\ \textbf{Anomálie v~generování klíčů:} Kdyby vyvrácení RH ukázalo, že v~určitých obřích intervalech jsou prvočísla podivně seskupená nebo řídká, mohly by se ukázat slabší některé generátory klíčů spoléhající na rovnoměrné hledání náhodných prvočísel.\\
+\textbf{2.}\ \textbf{Anomálie v~generování klíčů:} Kdyby vyvrácení RH ukázalo, že v~určitých obřích intervalech jsou prvočísla podivně seskupená nebo řídká, mohly by se ukázat slabší některé generátory klíčů spoléhající na rovnoměrné hledání náhodných prvočísel.\
 
-\textbf{3.}\ \textbf{Co zůstane v~bezpečí za všech okolností:}\\
+\textbf{3.}\ \textbf{Co zůstane v~bezpečí za všech okolností:}\
 
    - \textbf{Symetrické šifry (\texttt{AES-256}, \texttt{ChaCha20}):} s~prvočísly vůbec nepracují, míchají bity v~tabulkách a~rotacích.
 
@@ -135,7 +134,7 @@ Otřes pro kryptografii by nenastal samotným zjištěním, že nějaká nula le
 \textbf{3. Shrnutí na závěr}
 
 
-Kdo vám tvrdí, že „důkaz Riemannovy hypotézy okamžitě zničí šifrování internetu“, plete si \textbf{statistiku davu} s \textbf{rozpoznáním konkrétního obličeje v~davu}.
+Kdo vám tvrdí, že „důkaz Riemannovy hypotézy okamžitě zničí šifrování internetu“, plete si \textbf{statistiku davu} s~\textbf{rozpoznáním konkrétního obličeje v~davu}.
 
 Riemannova hypotéza popisuje, jak hustý je dav prvočísel. Rozlousknout RSA znamená vzít konkrétní výsledek srážky dvou lidí ($p \cdot q$) a~zpětně určit přesně ta dvě jména. To jsou dvě odlišné disciplíny. Skutečnou hrozbou pro dnešní veřejné klíče (RSA, ECC) není ani tak Riemannova přímka $1/2$, jako spíš \textbf{kvantový počítač} se Shorovým algoritmem — a~proti němu už dnes máme mřížkovou a~symetrickou kryptografii, která si na prvočísla ani nevzpomene.
 

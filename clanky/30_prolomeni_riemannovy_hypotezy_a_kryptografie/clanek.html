@@ -41,309 +41,293 @@
             margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
         .nav-bar a {
             color: #111;
-            font-weight: bold;
             text-decoration: none;
+            font-weight: bold;
         }
         .nav-bar a:hover {
             text-decoration: underline;
         }
-        header.masthead {
-            text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .approve-btn {
+            background: #444;
+            color: #fff;
+            border: 1px solid #222;
+            padding: 4px 10px;
             font-family: "IBM Plex Mono", monospace;
-        }
-        h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
-        }
-        .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
-        }
-        .columns {
-            column-count: 2;
-            column-gap: 24px;
-            column-rule: 1.2px solid #444;
-        }
-        @media (max-width: 1050px) {
-            .columns {
-                column-count: 2;
-            }
-        }
-        @media (max-width: 720px) {
-            .columns {
-                column-count: 1;
-                column-rule: none;
-            }
-        }
-        pre {
-            white-space: pre-wrap;
-            word-break: break-all;
-            max-width: 100%;
-            box-sizing: border-box;
-            overflow-x: hidden;
-        }
-        code {
-            word-break: break-word;
-        }
-        .illustration-box {
-            text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
-        }
-        .illustration-box img {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
-        }
-        .illustration-box figcaption {
             font-size: 8pt;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: bold;
+            transition: all 0.15s ease;
+        }
+        .approve-btn:hover {
+            background: #000;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #e0f2f1;
+            border-color: #00251a;
+        }
+        .header-meta {
+            border-bottom: 1.5pt solid #222;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .header-meta .series {
             font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #444;
+            margin-bottom: 4px;
+        }
+        .header-meta h1 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 14pt;
+            margin: 4px 0 6px 0;
+            line-height: 1.25;
+            text-transform: uppercase;
+            color: #111;
+        }
+        .header-meta .sub {
+            font-family: "Linux Libertine O", serif;
+            font-style: italic;
+            font-size: 10pt;
             color: #333;
-            line-height: 1.3;
+            max-width: 860px;
+            margin: 0 auto 6px auto;
+            line-height: 1.35;
+        }
+        .header-meta .date-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            color: #555;
+            border-top: 0.6pt solid #777;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .main-figure {
+            margin: 10px 0 16px 0;
+            text-align: center;
+        }
+        .main-figure img {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border: 1px solid #444;
+            background: #fff;
+            image-rendering: pixelated;
+        }
+        .main-figure figcaption {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            color: #333;
+            margin-top: 4px;
             text-align: left;
+            line-height: 1.3;
+        }
+        .content-cols {
+            column-count: 2;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
         }
         h4 {
             font-family: "IBM Plex Mono", monospace;
             font-size: 9.5pt;
+            margin: 12px 0 4px 0;
             text-transform: uppercase;
-            border-bottom: 1px solid #555;
+            border-bottom: 0.6pt solid #444;
             padding-bottom: 2px;
-            margin: 12px 0 6px 0;
             break-after: avoid;
-            text-align: left;
+        }
+        h5 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            margin: 8px 0 2px 0;
+            text-transform: uppercase;
+            break-after: avoid;
         }
         p {
-            margin: 0 0 8px 0;
+            margin: 0 0 6px 0;
+            text-indent: 12pt;
         }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
+        p:first-of-type, h4 + p, h5 + p {
+            text-indent: 0;
+        }
+        ul {
+            margin: 2px 0 8px 0;
+            padding-left: 16px;
         }
         li {
             margin-bottom: 4px;
-        }
-        pre {
-            background: #d4d4d4;
-            padding: 8px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
+            font-size: 9.5pt;
         }
         code {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
-        }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
-        }
-        footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
-        }
-        .approve-btn {
-            font-family: "IBM Plex Mono", monospace;
             font-size: 8.5pt;
+            background: #d8d8d8;
+            padding: 1px 3px;
+            border-radius: 2px;
+        }
+        .signature {
+            margin-top: 14px;
+            text-align: right;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9pt;
             font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
         }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
+        footer.page-foot {
             margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
+            border-top: 1.5pt solid #222;
+            padding-top: 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            color: #555;
             flex-wrap: wrap;
-            gap: 10px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+            gap: 6px;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+    <div class="nav-bar">
+        <div><strong>THE OBSERVATOŘ KONZDAT</strong> &nbsp;//&nbsp; TRAKTÁT XXX</div>
+        <div class="nav-links">
+            <a href="/konzdat/clanky/cislo.php">← ČLÁNKY ČÍSLA</a>
+            <a href="/konzdat/clanky/">KATALOG</a>
+            <a href="clanek.pdf">PDF (600 DPI)</a>
+            <a href="clanek.txt">ASCII</a>
+            <a href="clanek.md">MARKDOWN</a>
+            <button type="button" class="approve-btn" data-slug="30_prolomeni_riemannovy_hypotezy_a_kryptografie" onclick="toggleApproval('30_prolomeni_riemannovy_hypotezy_a_kryptografie')">☐ APPROVE</button>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn is-approved" data-slug="30_prolomeni_riemannovy_hypotezy_a_kryptografie" onclick="toggleApproval('30_prolomeni_riemannovy_hypotezy_a_kryptografie')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXX</p>
+    </div>
+
+    <header class="header-meta">
+        <div class="series">THE OBSERVATOŘ KONZDAT // REDAKČNÍ ČLÁNEK XXX</div>
         <h1>KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII</h1>
-        <p class="subtitle">Rozbor jednoho z největších matematických mýtů internetu: proč důkaz Riemannovy hypotézy z roku 1859 neprolomí RSA ani banky, v čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.</p>
+        <div class="sub">Rozbor jednoho z&nbsp;největších matematických mýtů internetu ve stínu listopadové zprávy o&nbsp;strojovém důkazu Leventa Alpögeho a&nbsp;Claude: proč důkaz Riemannovy hypotézy z&nbsp;roku 1859 neprolomí RSA ani banky, v&nbsp;čem se liší globální hustota prvočísel od lokální jednosměrnosti součinu p·q a&nbsp;proč je pro veřejné klíče skutečnou hrozbou spíš Shorův algoritmus na kvantovém počítači.</div>
+        <div class="date-line">DATUM: 27. LISTOPADU 2026 &nbsp;|&nbsp; MATEMATIKA, DZETA FUNKCE, LEAN VERIFIKACE, NIST PQC &nbsp;|&nbsp; AUTOR: KOF &amp; TÉCHNÉ</div>
     </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/art30_riemann_zeta.png" alt="KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII">
-            <figcaption>Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům.</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>Kdyby se dnes ráno objevila zpráva, že někdo <em>prolomil Riemannovu hypotézu</em>, polovina technologických portálů by okamžitě vyhlásila konec internetu, bankéři by začali přepočítávat trezory v&nbsp;papírových pytlích a&nbsp;kryptobroni by hledali nejbližší sklep bez Wi-Fi.</p>
-<p>Jenže mezi tím, co dělá <strong>Riemannova hypotéza (RH)</strong>, a&nbsp;tím, co drží pohromadě zámek na vašem internetovém bankovnictví, je jeden zásadní rozdíl. Pojďme si ho rozebrat bez mlhy — čistě a&nbsp;na dřeň.</p>
+
+    <figure class="main-figure">
+        <img src="../../assets/art30_riemann_zeta.png" alt="Riemann Zeta">
+        <figcaption>Obr. 30: Komplexní rovina s kritickou přímkou Re(s) = 1/2 a prvními netriviálními nulami dzeta funkce oproti rozdělení prvočísel a kryptografickým modelům.</figcaption>
+    </figure>
+
+    <div class="content-cols">
+        <p>Kdyby se dnes ráno objevila zpráva, že někdo <em>prolomil Riemannovu hypotézu</em>, polovina technologických portálů by okamžitě vyhlásila konec internetu, bankéři by začali přepočítávat trezory v&nbsp;papírových pytlích a&nbsp;kryptobroni by hledali nejbližší sklep bez Wi-Fi.</p>
+<p>Jenže ono se to stalo. Dvacátého listopadu 2026 — symbolicky v&nbsp;roce dvoustého výročí narození Bernharda Riemanna — oznámil matematik Levent Alpöge ve spolupráci s&nbsp;pokročilým modelem Claude ucelený formální důkaz Riemannovy hypotézy i&nbsp;zobecněné GRH v&nbsp;jazyce Lean. Nešlo o&nbsp;sto stran rukopisu v&nbsp;PDF, ale o&nbsp;gigantickou knihovnu o&nbsp;17 milionech řádků kódu a&nbsp;175 tisících souborů, kterou komunita Mathlibu a&nbsp;Andrew Sutherland z&nbsp;MIT obratem prohnali automatickými kontrolami: kód kompiluje, axiomy drží. A&nbsp;světové finanční trhy? Ani necukly. Servery běží dál, bankomaty vydávají bankovky a&nbsp;šifrovaná spojení přes TLS 1.3 neztratila ani bit integrity.</p>
+<p>Jak je to možné? Mezi tím, co dělá <strong>Riemannova hypotéza (RH)</strong>, a&nbsp;tím, co drží pohromadě zámek na vašem internetovém bankovnictví, je totiž propastný rozdíl. Pojďme si ho rozebrat bez mediální hysterie — čistě a&nbsp;na dřeň.</p>
 <h4>1. O&nbsp;co v&nbsp;Riemannově hypotéze vlastně jde?</h4>
-<p>Bernhard Riemann v&nbsp;roce 1859 zkoumal funkci, která se jmenuje <strong>dzeta funkce</strong> ($\zeta(s)$). Je to jakýsi matematický spektrograf prvočísel. Když do ní dosadíte komplexní čísla, má v&nbsp;jistých bodech nulové hodnoty (tzv. <em>netriviální nuly</em>).</p>
-<p>Riemann vyslovil slavnou hypotézu: <strong>všechny tyhle nuly leží přesně na jedné svislé přímce, kde reálná část čísla je $\mathrm{Re}(s) = 1/2$</strong>.</p>
-<p>Proč na tom záleží? Protože poloha těchto nul přímo řídí, jak moc se prvočísla ($2, 3, 5, 7, 11, 13\dots$) odchylují od hladkého průměru:</p>
+<p>Bernhard Riemann v&nbsp;roce 1859 zkoumal analytické vlastnosti funkce, která se jmenuje <strong>dzeta funkce</strong> ($\zeta(s)$). Je to jakýsi matematický spektrograf prvočísel. Když do ní dosadíte komplexní čísla, má v&nbsp;jistých diskrétních bodech nulové hodnoty (tzv. <em>netriviální nuly</em>).</p>
+<p>Riemann vyslovil slavnou hypotézu: <strong>všechny tyto netriviální nuly leží přesně na jedné svislé přímce komplexní roviny, kde reálná část čísla je $\mathrm{Re}(s) = 1/2$</strong>.</p>
+<p>Proč na tom teoretickým fyzikům i&nbsp;matematikům tolik záleží? Protože poloha těchto nul přímo řídí fluktuace, jak moc se skutečný počet prvočísel ($2, 3, 5, 7, 11, 13\dots$) odchyluje od hladkého integrálního logaritmu $\mathrm{Li}(x)$:</p>
 <ul>
-<li><strong>Když RH platí:</strong> prvočísla se v&nbsp;nekonečnu chovají jako poctivě promíchaný šum kolem jasné křivky. Odchylka od předpokládaného počtu prvočísel do čísla $x$ nikdy nepřeleze zhruba $\sqrt{x}\cdot\ln(x)$. Žádné zákeřné shluky, žádné nekonečné pustiny.</li>
-<li><strong>Kdyby neplatila</strong> (a&nbsp;našla by se nula mimo přímku $1/2$): znamenalo by to, že v&nbsp;rozložení prvočísel existují skryté rezonance, vlny nebo nečekané díry.</li>
+<li><strong>Když RH platí:</strong> prvočísla se v&nbsp;nekonečnu chovají jako poctivě promíchaný deterministický šum kolem jasné růstové křivky. Odchylka od předpokládaného počtu prvočísel do meze $x$ nikdy nepřekročí mez řádu $\mathcal{O}(\sqrt{x}\cdot\ln(x))$. Žádné zákeřné anomální shluky, žádné gigantické nečekané pustiny. Svět čísel je maximálně vyvážený a&nbsp;uspořádaný.</li>
+<li><strong>Kdyby RH neplatila</strong> (a&nbsp;našla se jediná nula mimo přímku $1/2$): znamenalo by to, že v&nbsp;distribuci prvočísel existují divoké interference, skryté harmonické vlny a&nbsp;lokální anomálie, které by v&nbsp;určitých řádech způsobovaly masivní nepředvídatelné výpadky či shlukování.</li>
 </ul>
 <h4>2. Dopad na kryptografii — jednoduše a&nbsp;bez pohádek</h4>
-<p>Tady je nutné oddělit <strong>důkaz</strong>, <strong>vyvrácení</strong> a&nbsp;samotnou <strong>faktorizaci</strong>.</p>
-<p><strong>A) Důkaz RH kryptografii NEPROLOMÍ</strong></p>
-<p>Pokud zítra někdo Riemannovu hypotézu <em>dokáže</em>, <strong>RSA, SSH ani banky nespadnou</strong>. Naopak: řada algoritmů v&nbsp;teorii čísel (například deterministický Millerův test prvočíselnosti) s&nbsp;platností RH v&nbsp;tichosti počítá už desítky let. Důkaz jen potvrdí, že svět prvočísel je tak „uklizený“, jak si matematici od roku 1859 mysleli.</p>
-<p><strong>B) Proč RSA nestojí přímo na RH</strong></p>
-<p>Šifra <strong>RSA</strong> funguje jednoduše: vyberete dvě obří prvočísla $p$ a&nbsp;$q$ a&nbsp;vynásobíte je $N = p \cdot q$, což trvá zlomek milisekundy. Veřejný klíč zná $N$, ale bez znalosti $p$ a&nbsp;$q$ zprávu nerozšifrujete.</p>
-<p>Bezpečnost RSA tedy <strong>nestojí na tom, kolik prvočísel existuje</strong>, ale na tom, že <strong>neumíme rychle rozložit součin $N$ zpátky na $p$ a&nbsp;$q$</strong> (problém faktorizace). Riemannova hypotéza hlídá <em>globální mapu</em> prvočísel (hustotu a&nbsp;statistiku), zatímco RSA stojí na <em>lokální jednosměrnosti násobení</em>.</p>
-<p><strong>C) Kdy by nastal skutečný otřes?</strong></p>
-<p>Otřes pro kryptografii by nenastal samotným zjištěním, že nějaká nula leží na $0{,}500001$ místo $0{,}5$, ale ve třech konkrétních scénářích:</p>
-<ol>
-<li><strong>Vedlejší produkt — nová metoda:</strong> Největší riziko není výsledek věty sám o&nbsp;sobě, ale <em>nástroj</em>, kterým by ji někdo dokázal nebo vyvrátil. Pokud by k&nbsp;tomu musel objevit úplně nový způsob, jak ze struktury $\zeta(s)$ rychle číst aritmetické vlastnosti celých čísel, mohl by se ten samý trik časem přelít do rychlejších faktorizačních algoritmů (obdoba sita číselného tělesa GNFS).</li>
-<li><strong>Anomálie v&nbsp;generování klíčů:</strong> Kdyby vyvrácení RH ukázalo, že v&nbsp;určitých obřích intervalech jsou prvočísla podivně seskupená nebo řídká, mohly by se ukázat slabší některé generátory klíčů spoléhající na rovnoměrné hledání náhodných prvočísel.</li>
-<li><strong>Co zůstane v&nbsp;bezpečí za všech okolností:</strong></li>
-</ol>
+<p>Tady je nutné striktně oddělit tři pojmy: <strong>důkaz platnosti</strong>, <strong>vyvrácení (protipříklad)</strong> a&nbsp;<strong>výpočetní faktorizaci</strong>.</p>
+<h5>A) Důkaz RH kryptografii NEPROLOMÍ — naopak ji zpevňuje</h5>
+<p>Pokud se formální důkaz z&nbsp;listopadu 2026 plně etabluje a&nbsp;projde dlouhou lidskou oponenturou Clayova matematického ústavu, <strong>RSA, SSH, Bitcoin ani banky nespadnou</strong>. Naopak. Řada algoritmů v&nbsp;teorii čísel — například deterministický Millerův test prvočíselnosti, který v&nbsp;polynomiálním čase $\mathcal{O}((\ln n)^4)$ ověřuje, zda zkoumané číslo je prvočíslem — s&nbsp;platností Riemannovy hypotézy výslovně počítá už od 70. let. Důkaz hypotézy neodhaluje slabinu, nýbrž odstraňuje podmíněnost desítek bezpečnostních vět: dává nám jistotu, že prvočísla nemají žádné skryté geometrické defekty.</p>
+<h5>B) Proč asymetrické šifry nestojí na hypotéze, ale na jednosměrnosti</h5>
+<p>Šifra <strong>RSA</strong> funguje na elementárním mechanickém principu: vygenerujete dvě obří náhodná prvočísla $p$ a&nbsp;$q$ (např. každé o&nbsp;délce 2048 bitů) a&nbsp;vynásobíte je do kompozitního modulu $N = p \cdot q$. Tento výpočet trvá na běžném procesoru pouhý zlomek mikrosekundy.</p>
+<p>Veřejný klíč vystaví číslo $N$. Každý ho zná. Ale dešifrovat zprávu vyžaduje najít zpět původní faktory $p$ a&nbsp;$q$. Bezpečnost RSA tedy <strong>vůbec nestojí na tom, kolik prvočísel v&nbsp;celém vesmíru existuje nebo kde mají nuly v&nbsp;komplexní rovině</strong>. Stojí na čisté <strong>výpočetní asymetrii operace násobení</strong>:</p>
 <ul>
-<li><strong>Symetrické šifry (<code>AES-256</code>, <code>ChaCha20</code>):</strong> s&nbsp;prvočísly vůbec nepracují, míchají bity v&nbsp;tabulkách a&nbsp;rotacích.</li>
-<li><strong>Hashovací funkce (<code>SHA-256</code>, <code>BLAKE3</code>):</strong> čistá bitová kombinatorika a&nbsp;entropie.</li>
-<li><strong>Post-kvantová kryptografie (<code>ML-KEM</code>, <code>ML-DSA</code>):</strong> stojí na hledání nejkratších vektorů v&nbsp;mnohorozměrných mřížkách.</li>
+<li>Násobit dvě čísla je triviální úloha třídy $\mathbf{P}$.</li>
+<li>Rozložit obří složené číslo zpět bez nápovědy je pro klasický Turingův stroj exponenciálně drahé; nejlepší známé algoritmy (obecné síto číselného tělesa — GNFS) vyžadují subexponenciální čas $L_N[1/3, c]$.</li>
 </ul>
-<h4>3. Shrnutí na závěr</h4>
-<p>Kdo vám tvrdí, že „důkaz Riemannovy hypotézy okamžitě zničí šifrování internetu“, plete si <strong>statistiku davu</strong> s&nbsp;<strong>rozpoznáním konkrétního obličeje v&nbsp;davu</strong>.</p>
-<p>Riemannova hypotéza popisuje, jak hustý je dav prvočísel. Rozlousknout RSA znamená vzít konkrétní výsledek srážky dvou lidí ($p \cdot q$) a&nbsp;zpětně určit přesně ta dvě jména. To jsou dvě odlišné disciplíny. Skutečnou hrozbou pro dnešní veřejné klíče (RSA, ECC) není ani tak Riemannova přímka $1/2$, jako spíš <strong>kvantový počítač</strong> se Shorovým algoritmem — a&nbsp;proti němu už dnes máme mřížkovou a&nbsp;symetrickou kryptografii, která si na prvočísla ani nevzpomene.</p>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
-        <button type="button" class="approve-btn is-approved" data-slug="30_prolomeni_riemannovy_hypotezy_a_kryptografie" onclick="toggleApproval('30_prolomeni_riemannovy_hypotezy_a_kryptografie')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+<p>Riemannova hypotéza mapuje <em>statistické rozložení celého hejna prvočísel</em>. Faktorizace RSA naproti tomu hledá <em>dvě konkrétní zrnka písku</em>, která byla kdysi smíchána dohromady. Znalost přesné globální hustoty vám nijak neusnadní vyhrabat zrovna tato dvě specifická čísla ze součinu $N$.</p>
+<h5>C) Kde leží hypotetické riziko a&nbsp;co je reálná hrozba?</h5>
+<p>Kdyby mělo dojít k&nbsp;otřesu moderní kryptografie v&nbsp;souvislosti s&nbsp;Riemannovou hypotézou, nebylo by to samotným faktem, že hypotéza platí, ale v&nbsp;těchto specifických rovinách:</p>
+<p>1. <strong>Konstruktivní vedlejší produkty důkazu:</strong> Pokud gigantický aparát formálního důkazu obsahuje radikálně nové algebraické identity spojující spektrum L-funkcí s&nbsp;rychlým rozkladem celých čísel, mohl by takový teoretický aparát inspirovat revizi faktorizačních sít. Nic takového však v&nbsp;oznámeném důkazu není — Lean verifikoval strukturální vlastnosti analytického prodloužení a&nbsp;geometrické analogie Weilových vět, nikoliv faktorizační orákulum.</p>
+<p>2. <strong>Kvantový Shorův algoritmus — skutečný dravce:</strong> Skutečnou noční můrou pro RSA a&nbsp;eliptické křivky (ECDSA, Ed25519) není Bernhard Riemann, ale Peter Shor. Shorův kvantový algoritmus dokáže díky Fourierově transformaci najít periodu funkce $f(x) = a^x \pmod N$ v&nbsp;polynomiálním čase $\mathcal{O}((\ln N)^3)$. Proti tomu žádná Riemannova hypotéza nepomůže ani neublíží.</p>
+<p>3. <strong>Kryptografické pilíře imunní vůči teorii prvočísel:</strong></p>
+<ul>
+<li><strong>Symetrické šifry (<code>AES-256</code>, <code>ChaCha20</code>):</strong> S&nbsp;prvočísly vůbec nepracují; jejich bezpečnost spočívá v&nbsp;nelineárních substitučních boxech (S-box), bitových permutacích a&nbsp;entropii klíče.</li>
+<li><strong>Kryptografické haše (<code>SHA-256</code>, <code>BLAKE3</code>):</strong> Deterministický chaos a&nbsp;lavinový efekt v&nbsp;bitových operacích.</li>
+<li><strong>Post-kvantové standardy NIST (<code>ML-KEM</code> / Kyber, <code>ML-DSA</code> / Dilithium):</strong> Založené na problému učení s&nbsp;chybami (LWE) v&nbsp;algebraických mřížkách, kde hledání nejkratšího vektoru zůstává těžké i&nbsp;pro kvantové procesory.</li>
+</ul>
+<h4>3. Shrnutí na periferii Vinohrad</h4>
+<p>Kdo tvrdí, že „důkaz Riemannovy hypotézy zbořil šifrování na internetu“, plete si <strong>statistiku celého národa</strong> s&nbsp;<strong>vyšetřováním konkrétního člověka</strong>.</p>
+<p>Riemannova hypotéza je kosmickým řádem prvočíselné krajiny. Říká nám, že v&nbsp;nekonečnu nevládne chaos, ale symetrie podél jediné přímky $1/2$. Rozlousknout bankovní klíč znamená provést reverzní inženýrství jednoho jediného součinu dvou obřích čísel. To jsou dvě zcela nesouvisející disciplíny. Můžeme v&nbsp;klidu spát: ani sedmnáct milionů řádků kódu v&nbsp;Leanu nesebere vašemu SSH klíči jeho matematickou nedobytnost.</p>
+<hr style='border:0; border-top:1px solid #777; margin:18px 0;'>
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Bernhard Riemann: <em>Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse</em>, Monatsberichte der Berliner Akademie, 1859.</li>
+<li><strong>[2]</strong> Oznámení formálního důkazu RH a&nbsp;GRH v&nbsp;systému Lean: Levent Alpöge & Anthropic (Claude), listopad 2026; nezávislé axiomatické verifikace týmu Mathlib (Andrew Sutherland, MIT).</li>
+<li><strong>[3]</strong> Gary L. Miller: <em>Riemann's&nbsp;Hypothesis and Tests for Primality</em>, Journal of Computer and System Sciences, 1976.</li>
+<li><strong>[4]</strong> Peter W. Shor: <em>Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a&nbsp;Quantum Computer</em>, SIAM J. Comput., 1997.</li>
+<li><strong>[5]</strong> NIST FIPS 203 & 204: Post-Quantum Cryptography Standards (ML-KEM, ML-DSA), srpen 2024.</li>
+</ul>
+<p>--τέχνη & kof</p>
     </div>
-    <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+
+    <footer class="page-foot">
+        <div>COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT</div>
+        <div>PERIFERIE VINOHRAD &nbsp;|&nbsp; --τέχνη &amp; kof</div>
     </footer>
+
     <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="30_prolomeni_riemannovy_hypotezy_a_kryptografie"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    function updateApprovalUI(isApproved) {
+        var btns = document.querySelectorAll('.approve-btn[data-slug="30_prolomeni_riemannovy_hypotezy_a_kryptografie"]');
+        btns.forEach(function(b) {
+            b.disabled = false;
+            if (isApproved) {
+                b.classList.add('is-approved');
+                b.textContent = '☒ APPROVED (ZAŘAZENO)';
+            } else {
+                b.classList.remove('is-approved');
+                b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+            }
+        });
     }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+
+    function toggleApproval(slug) {
+        var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+        btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám...'; });
+        fetch('/konzdat/approve.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({slug: slug, toggle: true})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data && data.status === 'ok') {
+                updateApprovalUI(!!data.approved);
+            } else {
+                alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+                btns.forEach(function(b) { b.disabled = false; });
+            }
+        })
+        .catch(function(err) {
+            alert('Chyba spojení: ' + err);
             btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=30_prolomeni_riemannovy_hypotezy_a_kryptografie')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
+        });
+    }
+
+    fetch('/konzdat/approve.php?slug=30_prolomeni_riemannovy_hypotezy_a_kryptografie')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+                updateApprovalUI(!!data.approved);
+            }
+        })
+        .catch(function() {});
+    </script>
 </body>
 </html>
