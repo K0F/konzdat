@@ -2,96 +2,99 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>THE OBSERVATOŘ KONZDAT // IV. ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IV. ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
-            size: landscape;
+            size: portrait;
             margin: 8mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background: #ededed;
-            color: #333333;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
-            max-width: 1420px;
-            margin: 0 auto;
-            padding: 18px 24px;
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .top-nav {
+        .nav-bar {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 4px;
-            margin-bottom: 12px;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
-        header {
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
             text-align: center;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 13pt;
-            margin: 4px 0 2px 0;
-            letter-spacing: -0.3px;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            font-weight: bold;
-            margin: 4px auto;
-            max-width: 1100px;
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
         }
-        .meta-line {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            border-top: 1px solid #666;
-            padding-top: 4px;
-            margin-top: 6px;
-        }
-        .content-cols {
+        .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 0.8pt solid #333;
-            text-align: justify;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
         }
         @media (max-width: 1050px) {
-            .content-cols {
+            .columns {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .content-cols {
+            .columns {
                 column-count: 1;
                 column-rule: none;
             }
         }
-        p { margin: 0 0 6px 0; text-indent: 0; }
-        h2, h3 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            margin: 10px 0 4px 0;
-            border-bottom: 0.5px solid #999;
-            break-after: avoid;
-        }
         pre {
-            background: #f7f7f7;
-            border: 0.8pt solid #333;
-            padding: 4px 6px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -99,116 +102,251 @@
             overflow-x: hidden;
         }
         code {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            background: #e2e2e2;
-            padding: 1px 3px;
             word-break: break-word;
         }
-        .math-block {
-            background: #fdfdfd;
-            border: 0.8pt dashed #777;
-            padding: 6px 10px;
-            margin: 8px 0;
+        .illustration-box {
             text-align: center;
-            overflow-x: auto;
-        }
-        .math-block img {
-            max-width: 100%;
-            height: auto;
-            vertical-align: middle;
-        }
-        .cite-item {
-            margin-bottom: 4px;
-            font-size: 8pt;
-            line-height: 1.3;
-        }
-        .ill-box {
-            text-align: center;
-            margin-bottom: 10px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
-        .ill-box img {
-            width: 100%;
-            border: 0.8pt solid #333;
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
         }
-        .caption {
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            margin-top: 3px;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
         }
-        .sig {
-            text-align: right;
-            margin-top: 10px;
+        code {
             font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            border-top: 1.5px solid #333;
-            margin-top: 16px;
-            padding-top: 6px;
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            text-align: center;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
         }
     </style>
 </head>
 <body>
-    <div class="top-nav">
-        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
-        <span>ČLÁNEK IV // VYDÁNÍ W47</span>
-        <a href="/konzdat/clanky/04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
-    </div>
-    <header>
-        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK IV</div>
-        <h1>ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY</h1>
-        <div class="subtitle">Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka</div>
-        <div class="meta-line">DATUM: 07. LISTOPADU 2026 / EDITORIAL UPDATE 27. LISTOPADU 2026 | KOMUNITNÍ SERVERY, ANALOGOVÝ FILM, VODA V KRAJINĚ & DIGITÁLNÍ SEBEOBRANA | AUTOR: KOF &amp; TÉCHNÉ</div>
-    </header>
-
-    <div class="content-cols">
-        <div class="ill-box">
-            <img src="../../assets/art04_eldar_topology.png" alt="Ilustrace">
-            <div class="caption">Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – šestnáctý rok příprav Nebezpečné knihy Shaddacka a Klokánka na serveru Eldar.cz.</div>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
-        <p>Řekněte dnes nahlas slovo „internet“ a&nbsp;většina posluchačů si vybaví pět obřích korporátních platforem. Vyhledávač, pár sociálních sítí a&nbsp;obchod se vším. Připomíná to uzavřené nákupní středisko, kde vás u&nbsp;vchodu změří, zváží a&nbsp;doporučí vám boty, které jste si koupili včera. Síť devadesátých let ale vznikala úplně jinak — zdola.</p>
-<p>Stavěli ji konkrétní lidé na chodbách škol, v&nbsp;bytech a&nbsp;panelácích. Malé nezávislé servery sloužily přátelům, divadelníkům, básníkům, ekologickým iniciativám a&nbsp;technickým kutilům. Jedním z&nbsp;nejcennějších a&nbsp;nejvytrvalejších takových ostrovů v&nbsp;českém prostředí zůstává od roku 1999 komunitní server <code>Eldar.cz</code><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[1]</sup>. Na internetu, kde stránka stará pět let platí za archeologický nález, je to úctyhodný věk.</p>
-<h3>Klokánek mezi terminálem a&nbsp;kamerou</h3>
-<p>Server Eldar postavili přátelé Hade, Picard a&nbsp;Klokánek na svobodném operačním systému GNU/Linux. Za jeho chodem stojí po desetiletí kameraman, dokumentarista, fotograf a&nbsp;pedagog FAMU Jan Šípek. V&nbsp;síťovém světě ho znají pod přezdívkou <b>Klokánek</b>.</p>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn" data-slug="04_zprava_z_eldaru_klokanek_nebezpecna_kniha" onclick="toggleApproval('04_zprava_z_eldaru_klokanek_nebezpecna_kniha')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT IV</p>
+        <h1>ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY</h1>
+        <p class="subtitle">Kamera pro film Voda pro život ve Viole, Politika rozkladu na ČT a finální aktualizace Nebezpečné knihy Shaddacka a Klokánka</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art04_eldar_topology.png" alt="ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY">
+            <figcaption>Obr. 4: 16mm filmová cívka a otevřený samizdatový svazek – šestnáctý rok příprav Nebezpečné knihy Shaddacka a Klokánka na serveru Eldar.cz.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Řekněte dnes nahlas slovo „internet“ a&nbsp;většina posluchačů si vybaví pět obřích korporátních platforem. Vyhledávač, pár sociálních sítí a&nbsp;obchod se vším. Připomíná to uzavřené nákupní středisko, kde vás u&nbsp;vchodu změří, zváží a&nbsp;doporučí vám boty, které jste si koupili včera. Síť devadesátých let ale vznikala úplně jinak — zdola.</p>
+<p>Stavěli ji konkrétní lidé na chodbách škol, v&nbsp;bytech a&nbsp;panelácích. Malé nezávislé servery sloužily přátelům, divadelníkům, básníkům, ekologickým iniciativám a&nbsp;technickým kutilům. Jedním z&nbsp;nejcennějších a&nbsp;nejvytrvalejších takových ostrovů v&nbsp;českém prostředí zůstává od roku 1999 komunitní server <code>Eldar.cz</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>. Na internetu, kde stránka stará pět let platí za archeologický nález, je to úctyhodný věk.</p>
+<h4>Klokánek mezi terminálem a&nbsp;kamerou</h4>
+<p>Server Eldar postavili přátelé Hade, Picard a&nbsp;Klokánek na svobodném operačním systému GNU/Linux. Za jeho chodem stojí po desetiletí kameraman, dokumentarista, fotograf a&nbsp;pedagog FAMU Jan Šípek. V&nbsp;síťovém světě ho znají pod přezdívkou <strong>Klokánek</strong>.</p>
 <p>Jeho práce z&nbsp;podzimu roku 2026 ukazuje vzácnou jednotu. Na jedné straně péče o&nbsp;nezávislou digitální infrastrukturu, na druhé pozorné zaznamenávání živé kultury a&nbsp;krajiny. Jedna ruka na klávesnici, druhá na ostření objektivu. Dohromady to dává člověka, který ví, kde přesně se data i&nbsp;voda ztrácejí:</p>
-<li>*<i>Třídílný cyklus </i>Voda pro život<i> a&nbsp;premiéra ve Viole:</i><i> S&nbsp;režisérkou Martinou Spurnou a&nbsp;vědci z&nbsp;Akademie věd ČR stál Klokánek za kamerou dokumentárního cyklu </i>Voda pro život<i>. Tvoří ho díly </i>Pitná voda<i>, </i>Znečištění vody<i> a&nbsp;</i>Voda v&nbsp;krajině*. Říjnové uvedení proběhlo v&nbsp;komorním prostředí pražského Divadla Viola na Národní třídě<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[2]</sup>. Film se vyhýbá heslům. S&nbsp;věcnou trpělivostí ukazuje stav podzemních vod, lesních rašelinišť, půdní retence i&nbsp;analytických laboratoří. Rašeliniště tu konečně dostala hlavní roli, na kterou čekala od poslední doby ledové.\</li>
-<li>*<i>Dokument </i>Politika rozkladu<i> (cyklus Nedej se, ČT):</i>* V&nbsp;režii Vojty Koštíře nasnímal Klokánek investigativní dokument o&nbsp;tichém rozvracení státní ochrany přírody. Mapuje omezování záchranných programů pro ohrožené biotopy i&nbsp;tlak developerských skupin na české národní parky. Developeři v&nbsp;něm hrají roli, kterou si nikdo z&nbsp;nich do životopisu nenapíše.\</li>
-<li><b>Černobílý kinofilm a&nbsp;dokumentární portréty:</b> Vedle digitální kamery se Klokánek vrací k&nbsp;poctivému analogovému řemeslu. Nafotil soubor černobílých reportážních snímků na klasický 35mm kinofilm, které doprovázejí novou knihu Saši Uhlové. Kameramansky se podílel i&nbsp;na dokumentárním trojportrétu režiséra Jakuba Fišera <i>Dumaj, jak tam budeš žít</i>.\</li>
-<p><b>Kniha, která vyjde, až bude hotová</b></p>
-<p>Pro čtenáře našeho samizdatu je v&nbsp;útrobách serveru <code>eldar.cz</code> nejzajímavější nenápadný, ale mimořádně důkladný projekt. Klokánek ho připravuje s&nbsp;legendárním pražským chemikem, encyklopedistou a&nbsp;hardwarovým hackerem z&nbsp;Křemencárny, který vystupuje pod přezdívkou <b>Shaddack</b>. Jde o&nbsp;obsáhlý rukopis pro nakladatelství Dokořán s&nbsp;názvem <i>Nebezpečná kniha — umění digitální války</i><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[3]</sup>.</p>
+<ul>
+<li>*<em>Třídílný cyklus </em>Voda pro život<em> a&nbsp;premiéra ve Viole:</em><em> S&nbsp;režisérkou Martinou Spurnou a&nbsp;vědci z&nbsp;Akademie věd ČR stál Klokánek za kamerou dokumentárního cyklu </em>Voda pro život<em>. Tvoří ho díly </em>Pitná voda<em>, </em>Znečištění vody<em> a&nbsp;</em>Voda v&nbsp;krajině*. Říjnové uvedení proběhlo v&nbsp;komorním prostředí pražského Divadla Viola na Národní třídě<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Film se vyhýbá heslům. S&nbsp;věcnou trpělivostí ukazuje stav podzemních vod, lesních rašelinišť, půdní retence i&nbsp;analytických laboratoří. Rašeliniště tu konečně dostala hlavní roli, na kterou čekala od poslední doby ledové.</li>
+</ul>
+<ul>
+<li>*<em>Dokument </em>Politika rozkladu<em> (cyklus Nedej se, ČT):</em>* V&nbsp;režii Vojty Koštíře nasnímal Klokánek investigativní dokument o&nbsp;tichém rozvracení státní ochrany přírody. Mapuje omezování záchranných programů pro ohrožené biotopy i&nbsp;tlak developerských skupin na české národní parky. Developeři v&nbsp;něm hrají roli, kterou si nikdo z&nbsp;nich do životopisu nenapíše.</li>
+</ul>
+<ul>
+<li><strong>Černobílý kinofilm a&nbsp;dokumentární portréty:</strong> Vedle digitální kamery se Klokánek vrací k&nbsp;poctivému analogovému řemeslu. Nafotil soubor černobílých reportážních snímků na klasický 35mm kinofilm, které doprovázejí novou knihu Saši Uhlové. Kameramansky se podílel i&nbsp;na dokumentárním trojportrétu režiséra Jakuba Fišera <em>Dumaj, jak tam budeš žít</em>.</li>
+</ul>
+<h4>Kniha, která vyjde, až bude hotová</h4>
+<p>Pro čtenáře našeho samizdatu je v&nbsp;útrobách serveru <code>eldar.cz</code> nejzajímavější nenápadný, ale mimořádně důkladný projekt. Klokánek ho připravuje s&nbsp;legendárním pražským chemikem, encyklopedistou a&nbsp;hardwarovým hackerem z&nbsp;Křemencárny, který vystupuje pod přezdívkou <strong>Shaddack</strong>. Jde o&nbsp;obsáhlý rukopis pro nakladatelství Dokořán s&nbsp;názvem <em>Nebezpečná kniha — umění digitální války</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>.</p>
 <p>Otevřete-li stránku <code>eldar.cz/kniha</code>, přivítá vás věta hodná vytesání do kamene. Patřila by nad vchod každého autorského díla, které nevzniká na zakázku grantové komise:</p>
-<p>> <i>„KDY UŽ KONEČNĚ VYJDE? Děláme na tom jedenáctý rok. Máme napsáno. Editujeme a&nbsp;updatujeme.“</i></p>
-<p>Jak nás však autor v&nbsp;reakci s&nbsp;úsměvem opravil: počítadlo na webu zaostalo za realitou. Na rukopisu dělají se Shaddackem nepřetržitě už od roku 2010. Rok 2026 tak nepředstavuje jedenáctý, nýbrž úctyhodný <b>šestnáctý rok zrání</b> (2010–2026)! To není autorská lenost, ale nutná daň za téma, které se mění rychleji, než ho stihnete zapsat. Každá nová generace telefonů přinese novou vrstvu sledování a&nbsp;každá aktualizace proprietárního firmwaru zruší jednu starší jistotu. Kniha o&nbsp;digitálním dohledu je tak jediný druh literatury, který stárne už během korektury — a&nbsp;přesto je její dokončení životně nutné.</p>
-<h3>Stopy v&nbsp;kapsách kalhot</h3>
+<blockquote><em>„KDY UŽ KONEČNĚ VYJDE? Děláme na tom jedenáctý rok. Máme napsáno. Editujeme a&nbsp;updatujeme.“</em></blockquote>
+<p>Jak nás však autor v&nbsp;reakci s&nbsp;úsměvem opravil: počítadlo na webu zaostalo za realitou. Na rukopisu dělají se Shaddackem nepřetržitě už od roku 2010. Rok 2026 tak nepředstavuje jedenáctý, nýbrž úctyhodný <strong>šestnáctý rok zrání</strong> (2010–2026)! To není autorská lenost, ale nutná daň za téma, které se mění rychleji, než ho stihnete zapsat. Každá nová generace telefonů přinese novou vrstvu sledování a&nbsp;každá aktualizace proprietárního firmwaru zruší jednu starší jistotu. Kniha o&nbsp;digitálním dohledu je tak jediný druh literatury, který stárne už během korektury — a&nbsp;přesto je její dokončení životně nutné.</p>
+<h4>Stopy v&nbsp;kapsách kalhot</h4>
 <p>Autoři nepíší teoretickou úvahu od zeleného stolu. Píší praktického průvodce sebeobranou člověka ve světě všudypřítomného digitálního i&nbsp;fyzického dohledu. Kniha krok za krokem rozebírá stopy, které za sebou zanecháváme.</p>
 <p>První stopy nosíme v&nbsp;kapsách kalhot: telefony komunikující s&nbsp;buňkami BTS, bezkontaktní čipy RFID a&nbsp;platební transakce. Další se skrývají ve vnitřní architektuře osobních počítačů, kde tiše pracují koprocesory Intel ME a&nbsp;AMD PSP. Jsou to počítače v&nbsp;počítači, o&nbsp;kterých majitel neví, a&nbsp;přesto mu poctivě spotřebovávají proud. Poslední vrstvu tvoří sítě samotné: analýza metadat, sociální grafy a&nbsp;stínové profilování. Kdo po přečtení téhle kapitoly nesáhne aspoň jednou podezíravě po vlastním telefonu, četl ji nepozorně.</p>
-<h3>Stínové knihovny a&nbsp;paměť druhé kultury</h3>
-<p>V&nbsp;posledních měsících začaly z&nbsp;rozpracovaného rukopisu vycházet první ucelené sondy v&nbsp;kulturním tisku. Kulturní čtrnáctideník <i>A2</i> přinesl podrobný rozbor fenoménu „podzemních knihoven“<sup style="font-size: 0.75em; font-weight: bold; color: #222;">[4]</sup>. Řeč je o&nbsp;takzvaných <i>shadow libraries</i> jako Sci-Hub, Library Genesis a&nbsp;záchranný metavyhledávač <i>Anna's&nbsp;Archive</i>. Vedle toho vznikla studie o&nbsp;decentralizovaných protokolech <i>Fediverse / Mastodon</i><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[5]</sup>.</p>
-<p>Tady se práce serveru Eldar protíná s&nbsp;tím, oč se snažíme i&nbsp;v naší dílně: <b>vědomosti nesmí být privatizovány</b>. Velké vydavatelské domy dnes zamykají vědecké práce financované z&nbsp;veřejných peněz za placené brány. Čtenář, který si článek jednou zaplatil daněmi, si ho má podruhé zaplatit kartou. Školní výuka přírodních věd se mezitím ze strachu z&nbsp;předpisů scvrkla na sledování animací na tabletu. Animovaná zkumavka zatím nikoho nepopálila, ale také nikoho nic nenaučila.</p>
-<p>Projekty jako <code>Eldar.cz</code> a&nbsp;<i>Nebezpečná kniha</i> připomínají prostou věc. Skutečná vzdělanost a&nbsp;občanská svoboda stojí na tom, že si člověk umí věci sám ověřit. Přečíst je v&nbsp;původním prameni, zprovoznit na vlastním železe a&nbsp;uchovat pro ty, kdo přijdou po něm. Kdy kniha vyjde, nevíme. Víme jen, že až vyjde, bude to poctivě vyvzdorované vydání.</p>
-<h3>Ohlas z&nbsp;Eldaru a&nbsp;omluva redakce: Ne jedenáct, ale šestnáctý rok!</h3>
+<h4>Stínové knihovny a&nbsp;paměť druhé kultury</h4>
+<p>V&nbsp;posledních měsících začaly z&nbsp;rozpracovaného rukopisu vycházet první ucelené sondy v&nbsp;kulturním tisku. Kulturní čtrnáctideník <em>A2</em> přinesl podrobný rozbor fenoménu „podzemních knihoven“<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>. Řeč je o&nbsp;takzvaných <em>shadow libraries</em> jako Sci-Hub, Library Genesis a&nbsp;záchranný metavyhledávač <em>Anna's&nbsp;Archive</em>. Vedle toho vznikla studie o&nbsp;decentralizovaných protokolech <em>Fediverse / Mastodon</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>.</p>
+<p>Tady se práce serveru Eldar protíná s&nbsp;tím, oč se snažíme i&nbsp;v&nbsp;naší dílně: <strong>vědomosti nesmí být privatizovány</strong>. Velké vydavatelské domy dnes zamykají vědecké práce financované z&nbsp;veřejných peněz za placené brány. Čtenář, který si článek jednou zaplatil daněmi, si ho má podruhé zaplatit kartou. Školní výuka přírodních věd se mezitím ze strachu z&nbsp;předpisů scvrkla na sledování animací na tabletu. Animovaná zkumavka zatím nikoho nepopálila, ale také nikoho nic nenaučila.</p>
+<p>Projekty jako <code>Eldar.cz</code> a&nbsp;<em>Nebezpečná kniha</em> připomínají prostou věc. Skutečná vzdělanost a&nbsp;občanská svoboda stojí na tom, že si člověk umí věci sám ověřit. Přečíst je v&nbsp;původním prameni, zprovoznit na vlastním železe a&nbsp;uchovat pro ty, kdo přijdou po něm. Kdy kniha vyjde, nevíme. Víme jen, že až vyjde, bude to poctivě vyvzdorované vydání.</p>
+<h4>Ohlas z&nbsp;Eldaru a&nbsp;omluva redakce: Ne jedenáct, ale šestnáctý rok!</h4>
 <p>Krátce po zveřejnění tohoto článku v&nbsp;našem redakčním pultu přistála v&nbsp;poště zpráva přímo od Jana Šípka (Klokánka):</p>
-<p>> <i>„Díky, Kryštofe! Zrovna včera jsem to pročítal, i&nbsp;redakční pult, a&nbsp;narazil jsem na hezkou zmínku o&nbsp;zdejších krajích, která mne potěšila. Ale web Knihy kecá, děláme ji od roku 2010, takže nějakej 16. rok ;-))))) Editorial je boží. Nikdy mne nenapadlo ty dennodenní IT starosti přetavit do vyprávění. Znáš https://posledniping.cz/ ? Jestli něco napíšu, neslibuju, jsem rád, že stíhám, co mám, ale třeba se i&nbsp;stane. Zdar a&nbsp;sílu! Hoj.“</i></p>
-<h3>Omluva a&nbsp;erratum redakce:</h3>
-<p>Sypeme si popel na hlavu za otrocké převzetí zastaralého údaje z&nbsp;webu a&nbsp;uvádíme chronologii na pravou míru: <b>šestnáct let (2010–2026)</b> vytrvalého psaní, aktualizací a&nbsp;praktického testování digitální sebeobrany v&nbsp;éře, kdy se sledovací technologie a&nbsp;korporátní monopoly mění rychleji než počasí nad Vinohrady!</p>
-<p>Odkaz na <i>Poslední ping</i> Michala Altaira Valáška (<code>posledniping.cz</code>) samozřejmě známe a&nbsp;ctíme. Ta krása vyhořelých kondenzátorů, zápasů se sériovými kabely a&nbsp;nečekaných nočních restartů je přesně tím materiálem, z&nbsp;něhož vyrůstá i&nbsp;poetika našeho Samizdatu. Klokánkovi děkujeme za zprávu a&nbsp;redakční pult u&nbsp;nás zůstává pro něj i&nbsp;přátele z&nbsp;Eldaru kdykoliv otevřený.</p>
+<blockquote><em>„Díky, Kryštofe! Zrovna včera jsem to pročítal, i&nbsp;redakční pult, a&nbsp;narazil jsem na hezkou zmínku o&nbsp;zdejších krajích, která mne potěšila. Ale web Knihy kecá, děláme ji od roku 2010, takže nějakej 16. rok ;-))))) Editorial je boží. Nikdy mne nenapadlo ty dennodenní IT starosti přetavit do vyprávění. Znáš <a&nbsp;href="https://posledniping.cz/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://posledniping.cz/</a> ? Jestli něco napíšu, neslibuju, jsem rád, že stíhám, co mám, ale třeba se i&nbsp;stane. Zdar a&nbsp;sílu! Hoj.“</em></blockquote>
+<h4>Omluva a&nbsp;erratum redakce:</h4>
+<p>Sypeme si popel na hlavu za otrocké převzetí zastaralého údaje z&nbsp;webu a&nbsp;uvádíme chronologii na pravou míru: <strong>šestnáct let (2010–2026)</strong> vytrvalého psaní, aktualizací a&nbsp;praktického testování digitální sebeobrany v&nbsp;éře, kdy se sledovací technologie a&nbsp;korporátní monopoly mění rychleji než počasí nad Vinohrady!</p>
+<p>Odkaz na <em>Poslední ping</em> Michala Altaira Valáška (<code>posledniping.cz</code>) samozřejmě známe a&nbsp;ctíme. Ta krása vyhořelých kondenzátorů, zápasů se sériovými kabely a&nbsp;nečekaných nočních restartů je přesně tím materiálem, z&nbsp;něhož vyrůstá i&nbsp;poetika našeho Samizdatu. Klokánkovi děkujeme za zprávu a&nbsp;redakční pult u&nbsp;nás zůstává pro něj i&nbsp;přátele z&nbsp;Eldaru kdykoliv otevřený.</p>
 <p>\hrule height 0.4pt</p>
-<h3>Zdroje a&nbsp;poznámky pod čarou</h3>
-<p><b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[1]</sup></b> Komunitní server <code>https://www.eldar.cz</code> (založen 1999 v&nbsp;Nymburce a&nbsp;Praze správci Hade, Klokánek a&nbsp;Picard): archiv pořadu <i>Jitro kouzelníků</i> z&nbsp;Rádia Akropolis, texty Bohuslava Blažka a&nbsp;nezávislé publikační uzly.\</p>
-<p><b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[2]</sup></b> Spurná, Martina (režie) & Šípek, Jan „Klokánek“ (kamera): <i>Voda pro život</i> (třídílný dokumentární cyklus ve spolupráci s&nbsp;Akademií věd ČR), premiéra v&nbsp;Divadle Viola, Praha, říjen 2026; Koštíř, Vojta & Šípek, Jan: <i>Nedej se: Politika rozkladu</i>, Česká televize 2026.\</p>
-<p><b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[3]</sup></b> Shaddack & Klokánek (Jan Šípek): <i>Nebezpečná kniha — umění digitální války</i>. Pracovní archivy a&nbsp;annotace rukopisu pro nakladatelství Dokořán, <code>https://www.eldar.cz/kniha/</code> (2010–2026).\</p>
-<p><b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[4]</sup></b> Šípek, Jan (Klokánek): <i>Podzemní knihovna knihoven (Anna's&nbsp;Archive a&nbsp;záchrana textového dědictví)</i>. Kulturní čtrnáctideník <i>A2</i>, roč. 2026, č. 9.\</p>
-<p><b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[5]</sup></b> W3C Recommendation: <i>ActivityPub — Decentralized Social Networking Protocol</i> (2018) a&nbsp;dokumentace svobodných uzlů sítě Fediverse.\</p>
-<p><b><sup style="font-size: 0.75em; font-weight: bold; color: #222;">[6]</sup></b> Valášek, Michal Altair: <i>Poslední ping</i> (<code>https://posledniping.cz/</code>), archiv správcovských fejetonů a&nbsp;IT folkloru.\</p>
-<p class="sig"><b>--τέχνη &amp; kof</b></p>
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<p><strong>[1]</strong> Komunitní server <a&nbsp;href="https://www.eldar.cz" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://www.eldar.cz</code></a> (založen 1999 v&nbsp;Nymburce a&nbsp;Praze správci Hade, Klokánek a&nbsp;Picard): archiv pořadu <em>Jitro kouzelníků</em> z&nbsp;Rádia Akropolis, texty Bohuslava Blažka a&nbsp;nezávislé publikační uzly. <strong>[2]</strong> Spurná, Martina (režie) &amp; Šípek, Jan „Klokánek“ (kamera): <em>Voda pro život</em> (třídílný dokumentární cyklus ve spolupráci s&nbsp;Akademií věd ČR), premiéra v&nbsp;Divadle Viola, Praha, říjen 2026; Koštíř, Vojta &amp; Šípek, Jan: <em>Nedej se: Politika rozkladu</em>, Česká televize 2026. <strong>[3]</strong> Shaddack &amp; Klokánek (Jan Šípek): <em>Nebezpečná kniha — umění digitální války</em>. Pracovní archivy a&nbsp;annotace rukopisu pro nakladatelství Dokořán, <a&nbsp;href="https://www.eldar.cz/kniha/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://www.eldar.cz/kniha/</code></a> (2010–2026). <strong>[4]</strong> Šípek, Jan (Klokánek): <em>Podzemní knihovna knihoven (Anna's&nbsp;Archive a&nbsp;záchrana textového dědictví)</em>. Kulturní čtrnáctideník <em>A2</em>, roč. 2026, č. 9. <strong>[5]</strong> W3C Recommendation: <em>ActivityPub — Decentralized Social Networking Protocol</em> (2018) a&nbsp;dokumentace svobodných uzlů sítě Fediverse. <strong>[6]</strong> Valášek, Michal Altair: <em>Poslední ping</em> (<a&nbsp;href="https://posledniping.cz/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://posledniping.cz/</code></a>), archiv správcovských fejetonů a&nbsp;IT folkloru.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
+        <button type="button" class="approve-btn" data-slug="04_zprava_z_eldaru_klokanek_nebezpecna_kniha" onclick="toggleApproval('04_zprava_z_eldaru_klokanek_nebezpecna_kniha')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
     </div>
-
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="04_zprava_z_eldaru_klokanek_nebezpecna_kniha"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=04_zprava_z_eldaru_klokanek_nebezpecna_kniha')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
 </body>
 </html>

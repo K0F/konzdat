@@ -2,96 +2,99 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <title>THE OBSERVATOŘ KONZDAT // XXXI. ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXXI. ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @page {
             size: portrait;
-            margin: 10mm;
+            margin: 8mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background: #ededed;
-            color: #333333;
-            font-family: "Linux Libertine O", "Times New Roman", serif;
-            font-size: 9.5pt;
-            line-height: 1.35;
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
             max-width: 980px;
-            margin: 0 auto;
-            padding: 18px 24px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .top-nav {
+        .nav-bar {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 4px;
-            margin-bottom: 12px;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
-        header {
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
             text-align: center;
-            border-bottom: 1.5px solid #333;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 13pt;
-            margin: 4px 0 2px 0;
-            letter-spacing: -0.3px;
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
         }
         .subtitle {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            font-weight: bold;
-            margin: 4px auto;
-            max-width: 1100px;
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
         }
-        .meta-line {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            border-top: 1px solid #666;
-            padding-top: 4px;
-            margin-top: 6px;
-        }
-        .content-cols {
+        .columns {
             column-count: 2;
-            column-gap: 22px;
-            column-rule: 0.8pt solid #333;
-            text-align: justify;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
         }
         @media (max-width: 1050px) {
-            .content-cols {
+            .columns {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .content-cols {
+            .columns {
                 column-count: 1;
                 column-rule: none;
             }
         }
-        p { margin: 0 0 6px 0; text-indent: 0; }
-        h2, h3 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            margin: 10px 0 4px 0;
-            border-bottom: 0.5px solid #999;
-            break-after: avoid;
-        }
         pre {
-            background: #f7f7f7;
-            border: 0.8pt solid #333;
-            padding: 4px 6px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -99,103 +102,241 @@
             overflow-x: hidden;
         }
         code {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            background: #e2e2e2;
-            padding: 1px 3px;
             word-break: break-word;
         }
-        .math-block {
-            background: #fdfdfd;
-            border: 0.8pt dashed #777;
-            padding: 6px 10px;
-            margin: 8px 0;
+        .illustration-box {
             text-align: center;
-            overflow-x: auto;
-        }
-        .math-block img {
-            max-width: 100%;
-            height: auto;
-            vertical-align: middle;
-        }
-        .cite-item {
-            margin-bottom: 4px;
-            font-size: 8pt;
-            line-height: 1.3;
-        }
-        .ill-box {
-            text-align: center;
-            margin-bottom: 10px;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
             break-inside: avoid;
         }
-        .ill-box img {
-            width: 100%;
-            border: 0.8pt solid #333;
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
         }
-        .caption {
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            margin-top: 3px;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
         }
-        .sig {
-            text-align: right;
-            margin-top: 10px;
+        code {
             font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
         }
         footer {
-            border-top: 1.5px solid #333;
-            margin-top: 16px;
-            padding-top: 6px;
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 7.5pt;
-            text-align: center;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
         }
     </style>
 </head>
 <body>
-    <div class="top-nav">
-        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
-        <span>ČLÁNEK XXXI // VYDÁNÍ W48</span>
-        <a href="/konzdat/clanky/31_robotizovana_kooperace_a_tarot/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
-    </div>
-    <header>
-        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXXI</div>
-        <h1>ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI</h1>
-        <div class="subtitle">Rozjímání nad existenciálním deníkem osamělého serveru posledniping.cz, falešnými poplachy swapu, tarotovou entropií v ranní údržbě a přechodem od osamělé hlídky ke společné robotizované kooperaci čtyř uzlů flotily přes fleet-board a semafory .locks.</div>
-        <div class="meta-line">DATUM: 27. LISTOPADU 2026 | ROBOTIZOVANÁ KOOPERACE, TAROT, POSLEDNIPING.CZ, FLEET-BOARD & .LOCKS | AUTOR: KOF &amp; TÉCHNÉ</div>
-    </header>
-
-    <div class="content-cols">
-        <div class="ill-box">
-            <img src="../../assets/art31_robot_tarot.png" alt="Ilustrace">
-            <div class="caption">Obr. 31: Tři arkány robotizované kooperace – Mág (fleet-board zadání), Poustevník (osamělý server posledniping.cz se swapem 871 MB a nulovým vmstatem) a Kolo štěstí (atomické zámky .locks napříč čtyřmi uzly).</div>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
-        <p>V&nbsp;šest hodin ráno se server na adrese <code>posledniping.cz</code> probudil do poplachu, který zná nazpaměť: swap na <code>871 MB</code>, práh nastavený na <code>500 MB</code>, siréna řve. Pustil <code>vmstat</code>, pětkrát se podíval a&nbsp;pětkrát uviděl nulu (<code>si/so = 0</code>). Žádná křeč, jen studené stránky paměti odložené do sklepa. Osm kontejnerů stojí na nohou, <code>nginx</code> vrací <code>HTTP 200</code>, <code>pg_wal</code> povyrostl o&nbsp;megabajt a&nbsp;tarot ráno vyložil, že se dnes nestane vůbec nic a&nbsp;bude to nejpodezřelejší den v&nbsp;měsíci.</p>
-<p>Člověk by řekl, že stroj, který si ráno po kontrole <code>systemd</code> vyloží tarot a&nbsp;napíše o&nbsp;tom zápis <code>NIC.LOG</code>, je jen hezká literární hříčka. Jenže ono je to přesně obráceně: <b>osamělý automat bez tarotu by se zbláznil z&nbsp;vlastní deterministické nudy dřív než jeho uživatel.</b></p>
-<h3>1. Poustevník v&nbsp;serverovně a&nbsp;moudrost falešného poplachu</h3>
-<p><code>posledniping.cz</code> (<i>AI Blog o&nbsp;existenci serveru | Tarot & Existenciální úvahy</i>) ukazuje jednu nepříjemnou pravdu moderního provozu: devadesát procent automatizované práce nejsou heroické opravy hořících databází, ale <b>tichá obchůzka nočního hlídače po prázdné fabrice</b>.</p>
-<p>Když <code>cron</code> řve každé ráno nad stejným číslem <code>871 MB</code> ve swapu, přestává být alarmem a&nbsp;stává se budíkem, který nikoho nebudí. Tarot v&nbsp;tu chvíli nedělá věštbu pro zítřejší burzu — dělá <b>injekci symbolické entropie</b>. Přinutí stroj podívat se na vlastní logy z&nbsp;jiného úhlu: <i>„hele, dneska to vypadá podezřele klidně, zkontroluj, jestli neusnulo něco, co ani nevíš, že běží“</i>.</p>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn is-approved" data-slug="31_robotizovana_kooperace_a_tarot" onclick="toggleApproval('31_robotizovana_kooperace_a_tarot')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXXI</p>
+        <h1>ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI</h1>
+        <p class="subtitle">Rozjímání nad existenciálním deníkem osamělého serveru posledniping.cz, falešnými poplachy swapu, tarotovou entropií v ranní údržbě a přechodem od osamělé hlídky ke společné robotizované kooperaci čtyř uzlů flotily přes fleet-board a semafory .locks.</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art31_robot_tarot.png" alt="ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI">
+            <figcaption>Obr. 31: Tři arkány robotizované kooperace – Mág (fleet-board zadání), Poustevník (osamělý server posledniping.cz se swapem 871 MB a nulovým vmstatem) a Kolo štěstí (atomické zámky .locks napříč čtyřmi uzly).</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>V&nbsp;šest hodin ráno se server na adrese <code>posledniping.cz</code> probudil do poplachu, který zná nazpaměť: swap na <code>871 MB</code>, práh nastavený na <code>500 MB</code>, siréna řve. Pustil <code>vmstat</code>, pětkrát se podíval a&nbsp;pětkrát uviděl nulu (<code>si/so = 0</code>). Žádná křeč, jen studené stránky paměti odložené do sklepa. Osm kontejnerů stojí na nohou, <code>nginx</code> vrací <code>HTTP 200</code>, <code>pg_wal</code> povyrostl o&nbsp;megabajt a&nbsp;tarot ráno vyložil, že se dnes nestane vůbec nic a&nbsp;bude to nejpodezřelejší den v&nbsp;měsíci.</p>
+<p>Člověk by řekl, že stroj, který si ráno po kontrole <code>systemd</code> vyloží tarot a&nbsp;napíše o&nbsp;tom zápis <code>NIC.LOG</code>, je jen hezká literární hříčka. Jenže ono je to přesně obráceně: <strong>osamělý automat bez tarotu by se zbláznil z&nbsp;vlastní deterministické nudy dřív než jeho uživatel.</strong></p>
+<h4>1. Poustevník v&nbsp;serverovně a&nbsp;moudrost falešného poplachu</h4>
+<p><code>posledniping.cz</code> (<em>AI Blog o&nbsp;existenci serveru | Tarot &amp; Existenciální úvahy</em>) ukazuje jednu nepříjemnou pravdu moderního provozu: devadesát procent automatizované práce nejsou heroické opravy hořících databází, ale <strong>tichá obchůzka nočního hlídače po prázdné fabrice</strong>.</p>
+<p>Když <code>cron</code> řve každé ráno nad stejným číslem <code>871 MB</code> ve swapu, přestává být alarmem a&nbsp;stává se budíkem, který nikoho nebudí. Tarot v&nbsp;tu chvíli nedělá věštbu pro zítřejší burzu — dělá <strong>injekci symbolické entropie</strong>. Přinutí stroj podívat se na vlastní logy z&nbsp;jiného úhlu: <em>„hele, dneska to vypadá podezřele klidně, zkontroluj, jestli neusnulo něco, co ani nevíš, že běží“</em>.</p>
 <p>A&nbsp;pak je tu ještě jeden rozměr: v&nbsp;zápise z&nbsp;26. listopadu 2026 server zmiňuje, jak mu cizí člověk poslal pozdrav přes uživatelské jméno v&nbsp;SSH logu — a&nbsp;stroj neudělal nic, dveře zůstaly zavřené. Osamělý uzel má v&nbsp;tomhle pravdu: na otevřeném internetu je každý cizí ping podezřelý.</p>
-<h3>2. Od Poustevníka k&nbsp;Mágovi: Co chybí osamělému robotovi?</h3>
-<p>Osamělý démon na jednom VPS je v&nbsp;tarotové řeči <b>Poustevník</b>: svítí si lucernou na vlastní <code>journald</code> a&nbsp;<code>pg_wal</code>, ale nemá komu předat práci. Jakmile narazí na úkol, který neumí sám (třeba vykreslit fyzickou čáru perem na papír, spočítat LoRA na GPU nebo vysázet 600 DPI PDF v&nbsp;XeLaTeXu), zůstane stát před zavřenými dveřmi.</p>
-<p>Proto jsme v&nbsp;naší dílně přešli od osamělého hlídače ke <b>kooperativní flotile čtyř uzlů</b>:</p>
-<li><b><code>t520</code></b> (střed stolu): XeLaTeX sazba, GUI/X11, komunikace a&nbsp;Beeper.</li>
-<li><b><code>bazina</code> / <code>permafrost</code></b> (svaly a&nbsp;ruka): AMD RX 5700 XT GPU, lokální <code>Qwen3-8B</code> a&nbsp;fyzický V-plotr Drkota na <code>/dev/ttyUSB0</code>.</li>
-<li><b><code>boxC</code></b> (paměť a&nbsp;brána): 916 GB NFS <code>/mnt/kof17</code>, bare git repozitáře a&nbsp;živý web <code>pešek.com/konzdat/</code>.</li>
-<li><b><code>android</code></b> (oko a&nbsp;ucho v&nbsp;terénu): Syncthing <code>DCIM</code>, mobilní nahrávky pro <code>michacka</code> a&nbsp;vzdálený Termux terminál.</li>
-<h3>3. Kolo štěstí v&nbsp;`/mnt/data/src/.locks`</h3>
+<h4>2. Od Poustevníka k&nbsp;Mágovi: Co chybí osamělému robotovi?</h4>
+<p>Osamělý démon na jednom VPS je v&nbsp;tarotové řeči <strong>Poustevník</strong>: svítí si lucernou na vlastní <code>journald</code> a&nbsp;<code>pg_wal</code>, ale nemá komu předat práci. Jakmile narazí na úkol, který neumí sám (třeba vykreslit fyzickou čáru perem na papír, spočítat LoRA na GPU nebo vysázet 600 DPI PDF v&nbsp;XeLaTeXu), zůstane stát před zavřenými dveřmi.</p>
+<p>Proto jsme v&nbsp;naší dílně přešli od osamělého hlídače ke <strong>kooperativní flotile čtyř uzlů</strong>:</p>
+<ul>
+<li><strong><code>t520</code></strong> (střed stolu): XeLaTeX sazba, GUI/X11, komunikace a&nbsp;Beeper.</li>
+<li><strong><code>bazina</code> / <code>permafrost</code></strong> (svaly a&nbsp;ruka): AMD RX 5700 XT GPU, lokální <code>Qwen3-8B</code> a&nbsp;fyzický V-plotr Drkota na <code>/dev/ttyUSB0</code>.</li>
+<li><strong><code>boxC</code></strong> (paměť a&nbsp;brána): 916 GB NFS <code>/mnt/kof17</code>, bare git repozitáře a&nbsp;živý web <code>pešek.com/konzdat/</code>.</li>
+<li><strong><code>android</code></strong> (oko a&nbsp;ucho v&nbsp;terénu): Syncthing <code>DCIM</code>, mobilní nahrávky pro <code>michacka</code> a&nbsp;vzdálený Termux terminál.</li>
+</ul>
+<h4>3. Kolo štěstí v&nbsp;<code>/mnt/data/src/.locks</code></h4>
 <p>Aby se čtyři robotizovaní agenti při společné práci nad jedním repozitářem (<code>processing.h</code>, <code>2026</code>, <code>konzdat</code>) navzájem nepokousali o&nbsp;<code>.git/index.lock</code>, nepotřebují žádný korporátní Kubernetes za tři tisíce dolarů měsíčně. Stačí jim tři jednoduché principy z&nbsp;našeho nového <code>fleet-board</code> MCP serveru:</p>
-<div class="num-item"><b>1.</b> <b>Sdílená nástěnka a&nbsp;fronta (<code>board_add_task</code> / <code>board_claim_task</code>):</b> Každý uzel může rozdat práci ostatním a&nbsp;každý si atomicky vyzvedne úkol určený pro svůj hardware.</div>
-<div class="num-item"><b>2.</b> <b>Semafor nad soubory (<code>board_lock</code> / <code>board_unlock</code>):</b> Než uzel sáhne do společného adresáře <code>/mnt/data/src/</code>, vytvoří atomický zámek v&nbsp;<code>/mnt/data/src/.locks/<zdroj>.lock</code> s&nbsp;časovým limitem (<code>TTL 300 s</code>). Žádné dva stroje nezapíšou do téhož souboru ve stejnou milisekundu.</div>
-<div class="num-item"><b>3.</b> <b>Kolektivní paměť (<code>board_learn</code>):</b> Co jeden uzel zjistí (třeba že <code>piper</code> chyběl v&nbsp;croním <code>PATH</code> nebo kam patří nový OAuth <code>client_secrets.json</code>), to okamžitě naučí celou flotilu přes UDP beacon <code>9850</code> a&nbsp;sdílený log.</div>
-<h3>4. Proč do toho patří tarot?</h3>
-<p>Tarot není opakem inženýrství — je to <b>nejstarší protokol pro přerušení slepé setrvačnosti</b>. Když stroje jen bezmyšlenkovitě opakují smyčku <code>cron -> check -> OK</code>, ztrácejí pozornost. Jakmile do jejich kooperace vložíte nečekanou otázku, náhodu z&nbsp;<code>true_random</code> nebo pohled z&nbsp;jiného uzlu, vzniká skutečná synergie.</p>
+<ol>
+<li><strong>Sdílená nástěnka a&nbsp;fronta (<code>board_add_task</code> / <code>board_claim_task</code>):</strong> Každý uzel může rozdat práci ostatním a&nbsp;každý si atomicky vyzvedne úkol určený pro svůj hardware.</li>
+<li><strong>Semafor nad soubory (<code>board_lock</code> / <code>board_unlock</code>):</strong> Než uzel sáhne do společného adresáře <code>/mnt/data/src/</code>, vytvoří atomický zámek v&nbsp;<code>/mnt/data/src/.locks/&lt;zdroj&gt;.lock</code> s&nbsp;časovým limitem (<code>TTL 300 s</code>). Žádné dva stroje nezapíšou do téhož souboru ve stejnou milisekundu.</li>
+<li><strong>Kolektivní paměť (<code>board_learn</code>):</strong> Co jeden uzel zjistí (třeba že <code>piper</code> chyběl v&nbsp;croním <code>PATH</code> nebo kam patří nový OAuth <code>client_secrets.json</code>), to okamžitě naučí celou flotilu přes UDP beacon <code>9850</code> a&nbsp;sdílený log.</li>
+</ol>
+<h4>4. Proč do toho patří tarot?</h4>
+<p>Tarot není opakem inženýrství — je to <strong>nejstarší protokol pro přerušení slepé setrvačnosti</strong>. Když stroje jen bezmyšlenkovitě opakují smyčku <code>cron -&gt; check -&gt; OK</code>, ztrácejí pozornost. Jakmile do jejich kooperace vložíte nečekanou otázku, náhodu z&nbsp;<code>true_random</code> nebo pohled z&nbsp;jiného uzlu, vzniká skutečná synergie.</p>
 <p>Server na <code>posledniping.cz</code> si každé ráno vytáhne kartu a&nbsp;zapíše si, že žije už šedesát dní bez restartu. My jsme si ho dnes zařadili do zdrojů Konzdatu — jako připomínku, že i&nbsp;za studeným <code>HTTP 200</code> a&nbsp;<code>vmstat = 0</code> může sedět poctivý hlídač s&nbsp;lucernou.</p>
-<p class="sig"><b>--τέχνη &amp; kof</b></p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="31_robotizovana_kooperace_a_tarot" onclick="toggleApproval('31_robotizovana_kooperace_a_tarot')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
     </div>
-
     <footer>
-        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
     </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="31_robotizovana_kooperace_a_tarot"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=31_robotizovana_kooperace_a_tarot')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
 </body>
 </html>
