@@ -23,7 +23,7 @@ This directory contains the foundational specifications, editorial doctrine, wee
 - **Enclosed Period**: Every 7 consecutive days.
 - **Strict Publication Deadline**: **Every Friday at 16:00 CET [Uzávěrka každý pátek v 16:00]**.
 - **Lunar Synchronization**: Each release is stamped with the exact lunar phase calculated via `~/bin/moonphase` / `moonphase.py` (synodic lunation number, illumination percentage, position, and ASCII moon glyph).
-- **Perex Rule**: The **Perex** MUST reflect all technical, environmental, and fleet milestones recorded in `~/src/dnes/journal.md` over the preceding 7 days.
+- **Perex Rule & Continuous Sync**: The **Perex** MUST reflect all technical, environmental, and fleet milestones recorded in `~/src/dnes/journal.md` over the preceding 7 days. Every update to `~/src/dnes` must trigger an immediate update of the current issue's perex.
 - **Hardware Telemetry Rule**: Active sonification stats and 50 Hz European electrical grid micro-deviations from `/home/kof/src/observator` MUST be woven into the dispatch.
 - **Photo Plate Rule**: Field photos from `/home/kof/phone-DCIM/Camera` MUST be converted into 1-bit Floyd-Steinberg dithered Xerox plates via `lib/dither.py`.
 
