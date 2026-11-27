@@ -2,99 +2,96 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XXVIII. VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016 — THE OBSERVATOŘ KONZDAT</title>
+    <title>THE OBSERVATOŘ KONZDAT // XXVIII. VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016</title>
     <style>
         @page {
             size: portrait;
-            margin: 8mm;
+            margin: 10mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
-            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10pt;
-            line-height: 1.40;
+            background: #ededed;
+            color: #333333;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
             max-width: 980px;
-            margin: 14px auto;
-            padding: 20px 24px;
-            border: 2px solid #333;
-            box-shadow: 5px 5px 0px #333;
-            text-align: justify;
-            text-justify: inter-word;
-            hyphens: auto;
-            -webkit-hyphens: auto;
+            margin: 0 auto;
+            padding: 18px 24px;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
-            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .nav-bar {
+        .top-nav {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            background: #d6d6d6;
-            border: 1px solid #444;
-            padding: 5px 10px;
-            margin-bottom: 14px;
+            font-size: 8pt;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
-        .nav-bar a {
-            color: #111;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .nav-bar a:hover {
-            text-decoration: underline;
-        }
-        header.masthead {
+        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
+        header {
             text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
-            font-family: "IBM Plex Mono", monospace;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13pt;
+            margin: 4px 0 2px 0;
+            letter-spacing: -0.3px;
         }
         .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 4px auto;
+            max-width: 1100px;
         }
-        .columns {
+        .meta-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            border-top: 1px solid #666;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .content-cols {
             column-count: 2;
-            column-gap: 24px;
-            column-rule: 1.2px solid #444;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
+            text-align: justify;
         }
         @media (max-width: 1050px) {
-            .columns {
+            .content-cols {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .columns {
+            .content-cols {
                 column-count: 1;
                 column-rule: none;
             }
         }
+        p { margin: 0 0 6px 0; text-indent: 0; }
+        h2, h3 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            margin: 10px 0 4px 0;
+            border-bottom: 0.5px solid #999;
+            break-after: avoid;
+        }
         pre {
+            background: #f7f7f7;
+            border: 0.8pt solid #333;
+            padding: 4px 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -102,312 +99,174 @@
             overflow-x: hidden;
         }
         code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            background: #e2e2e2;
+            padding: 1px 3px;
             word-break: break-word;
         }
-        .illustration-box {
+        .math-block {
+            background: #fdfdfd;
+            border: 0.8pt dashed #777;
+            padding: 6px 10px;
+            margin: 8px 0;
             text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
+            overflow-x: auto;
         }
-        .illustration-box img {
+        .math-block img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
+            vertical-align: middle;
         }
-        .illustration-box figcaption {
-            font-size: 8pt;
-            font-family: "IBM Plex Mono", monospace;
-            color: #333;
-            line-height: 1.3;
-            text-align: left;
-        }
-        h4 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
-            margin: 12px 0 6px 0;
-            break-after: avoid;
-            text-align: left;
-        }
-        p {
-            margin: 0 0 8px 0;
-        }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
-        }
-        li {
+        .cite-item {
             margin-bottom: 4px;
+            font-size: 8pt;
+            line-height: 1.3;
         }
-        pre {
-            background: #d4d4d4;
-            padding: 8px;
+        .ill-box {
+            text-align: center;
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+        .ill-box img {
+            width: 100%;
+            border: 0.8pt solid #333;
+        }
+        .caption {
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
+            margin-top: 3px;
         }
-        code {
+        .sig {
+            text-align: right;
+            margin-top: 10px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
-        }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
         }
         footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
+            border-top: 1.5px solid #333;
+            margin-top: 16px;
+            padding-top: 6px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
-        }
-        .approve-btn {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
-        }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
-            margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+            font-size: 7.5pt;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn is-approved" data-slug="28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory" onclick="toggleApproval('28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXVIII</p>
+    <div class="top-nav">
+        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
+        <span>ČLÁNEK XXVIII // VYDÁNÍ W47</span>
+        <a href="/konzdat/clanky/28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
+    </div>
+    <header>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXVIII</div>
         <h1>VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016</h1>
-        <p class="subtitle">Jak Kryštof Pešek v červenci 2016 zachránil v bednách zapomenutý válečný stůl Friendly Fire, proč Woody Vašulka skládal umění z leteckého hliníku bombardérů B-52 a negativů plošných spojů, temný stín otce nuceně nasazeného ve Zbrojovce a existenciální paradox muže, který teoretizoval paměť strojů v okamžiku, kdy jeho vlastní biologická paměť začala tát</p>
+        <div class="subtitle">Jak Kryštof Pešek v červenci 2016 zachránil v bednách zapomenutý válečný stůl Friendly Fire, proč Woody Vašulka skládal umění z leteckého hliníku bombardérů B-52 a negativů plošných spojů, temný stín otce nuceně nasazeného ve Zbrojovce a existenciální paradox muže, který teoretizoval paměť strojů v okamžiku, kdy jeho vlastní biologická paměť začala tát.</div>
+        <div class="meta-line">DATUM: 19. LISTOPADU 2026 | MEDIÁLNÍ ARCHEOLOGIE, ZBROJOVKA BRNO, LOS ALAMOS VÁLEČNÝ ŠROT & THE MYSTERY OF MEMORY | AUTOR: KOF &amp; TÉCHNÉ</div>
     </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/friendly_fire_16.png" alt="VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016">
-            <figcaption>Obr. 28: Woody Vašulka: Table #3 (Friendly Fire), The Brotherhood (1998). Hliníkový stůl, pneumatické písty, padací clony, optické stolice a projekce armádního materiálu.</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>Horký, suchý vzduch vanoucí od pohoří Sangre de Cristo v&nbsp;červenci roku 2016 chutnal po jemném křemičitém prachu a&nbsp;rozpáleném asfaltu dálnice Cerillos Road. V&nbsp;plechovém skladišti na Rodeo Road na jižním okraji Santa Fe bylo k&nbsp;zalknutí. Mezi regály s&nbsp;harampádím stály desítky dřevěných přepravních beden, na kterých ještě prosvítaly vybledlé nálepky v&nbsp;japonštině z&nbsp;tokijského bienále ICC roku 1998.</p>
+
+    <div class="content-cols">
+        <div class="ill-box">
+            <img src="../../assets/friendly_fire_16.png" alt="Ilustrace">
+            <div class="caption">Obr. 28: Woody Vašulka: Table #3 (Friendly Fire), The Brotherhood (1998). Hliníkový stůl, pneumatické písty, padací clony, optické stolice a projekce armádního materiálu.</div>
+        </div>
+        <p>Horký, suchý vzduch vanoucí od pohoří Sangre de Cristo v&nbsp;červenci roku 2016 chutnal po jemném křemičitém prachu a&nbsp;rozpáleném asfaltu dálnice Cerillos Road. V&nbsp;plechovém skladišti na Rodeo Road na jižním okraji Santa Fe bylo k&nbsp;zalknutí. Mezi regály s&nbsp;harampádím stály desítky dřevěných přepravních beden, na kterých ještě prosvítaly vybledlé nálepky v&nbsp;japonštině z&nbsp;tokijského bienále ICC roku 1998.</p>
 <p>Uvnitř těch beden ležely rozložené ostatky zbraňových instalací. Žádný katalog, žádný manuál, žádné schémata zapojení. Pouze změť pokroucených hliníkových profilů, zatuhlých pneumatických pístů, zpuchřelých tlakových hadic, spálených reléových desek a&nbsp;těžkých napájecích transformátorů.</p>
-<p>Uprostřed toho všeho stál devětasedmdesátiletý Bohuslav Woody Vašulka, rodák z&nbsp;Brna-Židenic, průkopník světového videoartu a&nbsp;zakladatel newyorské The Kitchen. V&nbsp;koutku úst měl zapálenou cigaretu, mžoural do šerosvitu haly a&nbsp;v&nbsp;jeho očích se mísila hluboká strojařská pýcha s&nbsp;tichou, znepokojivou bezradností. Člověk, který spolu se svou ženou Steinou naučil svět přemýšlet o&nbsp;elektronickém obraze a&nbsp;v&nbsp;80. letech definoval monumentální koncept strojové paměti (<em>The Art of Memory</em>), se díval na své vlastní vrcholné dílo – válečný stůl <em>Friendly Fire</em> – a&nbsp;v&nbsp;jeho pohledu bylo zřejmé, že mechanická paměť kovu zůstala zachována, zatímco jeho vlastní biologická paměť se začíná neodvolatelně rozpadat v&nbsp;mlze.</p>
-<p>Kryštof Pešek (kof) sem dorazil po náhlém telefonátu od Jennifer Helia DeFelice a&nbsp;Miloše Vojtěchovského. Zadání z&nbsp;Brna znělo zdánlivě jednoduše a&nbsp;zároveň šíleně: <em>„Woody potřebuje někoho, kdo ten stůl najde, složí, naprogramuje a&nbsp;přiveze na podzimní výstavu na hrad Špilberk.“</em> Kurátoři v&nbsp;Evropě i&nbsp;Americe celou věc předem odepsali jako neproveditelnou – instalace byla osmnáct let mrtvá, průmyslové řídicí systémy z&nbsp;90. let vyhynuly a&nbsp;LaserDisc přehrávače skončily ve šrotu.</p>
-<p>Následujících čtrnáct dní v&nbsp;poušti Nového Mexika se stalo jednou z&nbsp;nejpozoruhodnějších kapitol moderní mediální archeologie. Byla to mise, v&nbsp;níž se technická forenzní záchrana dat protnula s&nbsp;rodinnou historií zbrojní výroby za druhé světové války, s&nbsp;armádním šrotem z&nbsp;Los Alamos a&nbsp;s&nbsp;dojemným zápasem o&nbsp;záchranu autorova odkazu v&nbsp;okamžiku, kdy lidská paměť taje.</p>
-<h4>I. Zbrojovka Brno: Otec u&nbsp;soustruhu a&nbsp;dětství v&nbsp;náletech</h4>
+<p>Uprostřed toho všeho stál devětasedmdesátiletý Bohuslav Woody Vašulka, rodák z&nbsp;Brna-Židenic, průkopník světového videoartu a&nbsp;zakladatel newyorské The Kitchen. V&nbsp;koutku úst měl zapálenou cigaretu, mžoural do šerosvitu haly a&nbsp;v jeho očích se mísila hluboká strojařská pýcha s&nbsp;tichou, znepokojivou bezradností. Člověk, který spolu se svou ženou Steinou naučil svět přemýšlet o&nbsp;elektronickém obraze a&nbsp;v 80. letech definoval monumentální koncept strojové paměti (<i>The Art of Memory</i>), se díval na své vlastní vrcholné dílo – válečný stůl <i>Friendly Fire</i> – a&nbsp;v jeho pohledu bylo zřejmé, že mechanická paměť kovu zůstala zachována, zatímco jeho vlastní biologická paměť se začíná neodvolatelně rozpadat v&nbsp;mlze.</p>
+<p>Kryštof Pešek (kof) sem dorazil po náhlém telefonátu od Jennifer Helia DeFelice a&nbsp;Miloše Vojtěchovského. Zadání z&nbsp;Brna znělo zdánlivě jednoduše a&nbsp;zároveň šíleně: <i>„Woody potřebuje někoho, kdo ten stůl najde, složí, naprogramuje a&nbsp;přiveze na podzimní výstavu na hrad Špilberk.“</i> Kurátoři v&nbsp;Evropě i&nbsp;Americe celou věc předem odepsali jako neproveditelnou – instalace byla osmnáct let mrtvá, průmyslové řídicí systémy z&nbsp;90. let vyhynuly a&nbsp;LaserDisc přehrávače skončily ve šrotu.</p>
+<p>Následujících čtrnáct dní v&nbsp;poušti Nového Mexika se stalo jednou z&nbsp;nejpozoruhodnějších kapitol moderní mediální archeologie. Byla to mise, v&nbsp;níž se technická forenzní záchrana dat protnula s&nbsp;rodinnou historií zbrojní výroby za druhé světové války, s&nbsp;armádním šrotem z&nbsp;Los Alamos a&nbsp;s dojemným zápasem o&nbsp;záchranu autorova odkazu v&nbsp;okamžiku, kdy lidská paměť taje.</p>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>I. Zbrojovka Brno: Otec u&nbsp;soustruhu a&nbsp;dětství v&nbsp;náletech</h3>
 <p>Aby člověk pochopil, proč Woody Vašulka v&nbsp;90. letech opustil čistě elektronické zpracování signálu (Rutt/Etra scan procesor, Dual Colorizer) a&nbsp;začal konstruovat masivní kinetické stroje ze surového kovu a&nbsp;pneumatiky, musí se vrátit do Brna čtyřicátých let 20. století.</p>
-<p>Bohuslav se narodil v&nbsp;roce 1937 v&nbsp;Židenicích. Jeho otec byl dělník, nástrojař v&nbsp;proslulé <strong>Zbrojovce Brno</strong> (kterou nacistická správa po březnu 1939 přejmenovala na <em>Waffenwerke Brünn</em>). Zbrojovka byla za války gigantickým zbrojním arzenálem Třetí říše: chrlila statisíce pušek Mauser K98k, kulomety ZB vz. 26 (předchůdce britského BRENu) a&nbsp;součásti leteckých kanónů. Woodyho otec tam byl nuceně nasazen u&nbsp;přesných obráběcích strojů.</p>
+<p>Bohuslav se narodil v&nbsp;roce 1937 v&nbsp;Židenicích. Jeho otec byl dělník, nástrojař v&nbsp;proslulé <b>Zbrojovce Brno</b> (kterou nacistická správa po březnu 1939 přejmenovala na <i>Waffenwerke Brünn</i>). Zbrojovka byla za války gigantickým zbrojním arzenálem Třetí říše: chrlila statisíce pušek Mauser K98k, kulomety ZB vz. 26 (předchůdce britského BRENu) a&nbsp;součásti leteckých kanónů. Woodyho otec tam byl nuceně nasazen u&nbsp;přesných obráběcích strojů.</p>
 <p>Malý Bohuslav vyrůstal v&nbsp;kulisách válečného města. Zažíval spojenecké nálety na Zbrojovku a&nbsp;židenické seřaďovací nádraží, houkání sirén, pach spáleného koksu, řezných emulzí a&nbsp;kovových špon, které si otec nosil domů v&nbsp;záhybech montérek. Kov pro něj nebyl abstraktním sochařským materiálem. Kov byl nástrojem přežití i&nbsp;zkázy.</p>
-<p>Když přišel čas volby povolání, nešel Woody na uměleckou školu. Nastoupil na <strong>Vyšší průmyslovou školu strojnickou v&nbsp;Brně na Sokolské ulici</strong>. Vyučil se přesným mechanikem a&nbsp;strojařem. Naučil se počítat vůle ozubených soukolí, toleranční pole, pevnost tlakových nádob a&nbsp;kinematiku mechanismů. Teprve s&nbsp;touto tvrdou materiální průpravou odešel do Prahy na FAMU studovat dokumentární film.</p>
-<p>Když se v&nbsp;90. letech po dekádách experimentů s&nbsp;analogovým a&nbsp;digitálním videem rozhodl vytvořit své životní dílo, cyklus <em>The Brotherhood</em>, neobrátil se k&nbsp;virtuální realitě ani k&nbsp;čistému softwaru. Vrátil se do Židenic, k&nbsp;otcovu soustruhu a&nbsp;ke strojařskému řemeslu. Potřeboval, aby umění mělo váhu, aby syčelo stlačeným vzduchem a&nbsp;řinčelo železem.</p>
-<h4>II. The Black Hole v&nbsp;Los Alamos: Letecký hliník a&nbsp;negativy obvodů</h4>
-<p>Druhým klíčovým uzlem Woodyho materiálního světa se stalo Nové Mexiko. Když se Vašulkovi v&nbsp;roce 1980 přestěhovali z&nbsp;New Yorku do Santa Fe, ocitli se na prahu vojensko-průmyslového komplexu Spojených států. Jen několik desítek mil od jejich domu ležely dvě nejtajnější a&nbsp;nejlépe financované laboratoře planety: <strong>Los Alamos National Laboratory</strong> (rodiště atomové bomby) a&nbsp;<strong>Sandia National Laboratories</strong> v&nbsp;Albuquerque.</p>
-<p>V&nbsp;Los Alamos provozoval svérázný aktivista a&nbsp;bývalý zaměstnanec laboratoří Ed Grothus legendární zařízení zvané <strong>The Black Hole</strong>. Šlo o&nbsp;obří vrakoviště a&nbsp;sklad vyřazeného vojenského, jaderného a&nbsp;vědeckého odpadu. Vláda tam za zlomkové ceny odprodávala tuny materiálu, který přestal vyhovovat armádním standardům.</p>
+<p>Když přišel čas volby povolání, nešel Woody na uměleckou školu. Nastoupil na <b>Vyšší průmyslovou školu strojnickou v&nbsp;Brně na Sokolské ulici</b>. Vyučil se přesným mechanikem a&nbsp;strojařem. Naučil se počítat vůle ozubených soukolí, toleranční pole, pevnost tlakových nádob a&nbsp;kinematiku mechanismů. Teprve s&nbsp;touto tvrdou materiální průpravou odešel do Prahy na FAMU studovat dokumentární film.</p>
+<p>Když se v&nbsp;90. letech po dekádách experimentů s&nbsp;analogovým a&nbsp;digitálním videem rozhodl vytvořit své životní dílo, cyklus <i>The Brotherhood</i>, neobrátil se k&nbsp;virtuální realitě ani k&nbsp;čistému softwaru. Vrátil se do Židenic, k&nbsp;otcovu soustruhu a&nbsp;ke strojařskému řemeslu. Potřeboval, aby umění mělo váhu, aby syčelo stlačeným vzduchem a&nbsp;řinčelo železem.</p>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>II. The Black Hole v&nbsp;Los Alamos: Letecký hliník a&nbsp;negativy obvodů</h3>
+<p>Druhým klíčovým uzlem Woodyho materiálního světa se stalo Nové Mexiko. Když se Vašulkovi v&nbsp;roce 1980 přestěhovali z&nbsp;New Yorku do Santa Fe, ocitli se na prahu vojensko-průmyslového komplexu Spojených států. Jen několik desítek mil od jejich domu ležely dvě nejtajnější a&nbsp;nejlépe financované laboratoře planety: <b>Los Alamos National Laboratory</b> (rodiště atomové bomby) a&nbsp;<b>Sandia National Laboratories</b> v&nbsp;Albuquerque.</p>
+<p>V&nbsp;Los Alamos provozoval svérázný aktivista a&nbsp;bývalý zaměstnanec laboratoří Ed Grothus legendární zařízení zvané <b>The Black Hole</b>. Šlo o&nbsp;obří vrakoviště a&nbsp;sklad vyřazeného vojenského, jaderného a&nbsp;vědeckého odpadu. Vláda tam za zlomkové ceny odprodávala tuny materiálu, který přestal vyhovovat armádním standardům.</p>
 <p>Pro Woodyho byla The Black Hole rájem a&nbsp;zároveň posvátným chrámem technologického odpadu:</p>
-<ol>
-<li><strong>Letecký hliník a&nbsp;hydraulika:</strong> Woody zde nakupoval masivní hliníkové profily z&nbsp;vyřazených strategických bombardérů B-52, pneumatické ventily z&nbsp;balistických raket, těžké průmyslové servomotory a&nbsp;optické hranoly z&nbsp;tankových periskopů. Hliník stolu <em>Friendly Fire</em> nepochází z&nbsp;hobby marketu; je to armádní materiál projektovaný tak, aby vydržel přetížení a&nbsp;tlakové vlny výbuchů.</li>
-<li><strong>Fotografické negativy plošných spojů (PCB photomasks):</strong> Mezi odpadem z&nbsp;laboratoří objevil Woody balíky velkoformátových filmů – litografických masek sloužících k&nbsp;leptání tištěných spojů pro naváděcí systémy raket a&nbsp;počítače jaderných hlavic. Tyto černobílé negativy, plné mikroskopických cestiček, sběrnic a&nbsp;logických hradel, Woody nevnímatelně fascinovaly. Nezapojoval je; používal je jako <em>světelné a&nbsp;prostorové artefakty</em>. V&nbsp;instalaci <em>Friendly Fire</em> jsou tyto negativy zavěšeny v&nbsp;optické ose projekce – světlo diaprojektoru a&nbsp;LaserDisku prochází skrze geometrii vojenských procesorů a&nbsp;vrhá jejich stíny na kouřová zrcadla a&nbsp;translucentní plátna. Byla to archeologie elektroniky: procesor zbavený křemíku, proměněný v&nbsp;čirý světelný rituál.</li>
-</ol>
-<h4>III. The Brotherhood: Šest stolů, bratrstvo traumatu a&nbsp;epistémický prostor</h4>
-<p>Z&nbsp;tohoto materiálu a&nbsp;myšlenkového zlomu vyrostl v&nbsp;letech 1990 až 1998 monumentální cyklus šesti kinetických stolů nazvaný <strong>The Brotherhood</strong> (<em>Table #1: Translocations</em>, <em>Table #2: Automata</em>, <em>Table #3: Friendly Fire</em>, <em>Table #4: Stealth</em>, <em>Table #5: Scribe</em>, <em>Table #6: The Maiden</em>).</p>
-<p>Po desetiletích zkoumání čisté fenomenologie elektronického signálu, scan procesorů Rutt/Etra a&nbsp;odmítání narativního obsahu v&nbsp;rámci televizního rastru (<em>single frame</em>) se Woody po šoku z&nbsp;mediálního obrazu války v&nbsp;Zálivu (1991) obrátil k&nbsp;<strong>necentrickému prostoru</strong> (<em>non-centric / epistemic space</em>), k&nbsp;vojenské technologii a&nbsp;k&nbsp;tzv. „mužskému psychologickému teritoriu“. Název <em>Bratrstvo</em> nebyl oslavou kamarádství: Woody termínem <em>Brotherhood</em> označoval <strong>mužské bratrstvo ve zbrani – traumatické, deformované pouto veteránů, kteří prošli válečným peklem</strong>.</p>
+<div class="num-item"><b>1.</b> <b>Letecký hliník a&nbsp;hydraulika:</b> Woody zde nakupoval masivní hliníkové profily z&nbsp;vyřazených strategických bombardérů B-52, pneumatické ventily z&nbsp;balistických raket, těžké průmyslové servomotory a&nbsp;optické hranoly z&nbsp;tankových periskopů. Hliník stolu <i>Friendly Fire</i> nepochází z&nbsp;hobby marketu; je to armádní materiál projektovaný tak, aby vydržel přetížení a&nbsp;tlakové vlny výbuchů.</div>
+<div class="num-item"><b>2.</b> <b>Fotografické negativy plošných spojů (PCB photomasks):</b> Mezi odpadem z&nbsp;laboratoří objevil Woody balíky velkoformátových filmů – litografických masek sloužících k&nbsp;leptání tištěných spojů pro naváděcí systémy raket a&nbsp;počítače jaderných hlavic. Tyto černobílé negativy, plné mikroskopických cestiček, sběrnic a&nbsp;logických hradel, Woody nevnímatelně fascinovaly. Nezapojoval je; používal je jako <i>světelné a&nbsp;prostorové artefakty</i>. V&nbsp;instalaci <i>Friendly Fire</i> jsou tyto negativy zavěšeny v&nbsp;optické ose projekce – světlo diaprojektoru a&nbsp;LaserDisku prochází skrze geometrii vojenských procesorů a&nbsp;vrhá jejich stíny na kouřová zrcadla a&nbsp;translucentní plátna. Byla to archeologie elektroniky: procesor zbavený křemíku, proměněný v&nbsp;čirý světelný rituál.</div>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>III. The Brotherhood: Šest stolů, bratrstvo traumatu a&nbsp;epistémický prostor</h3>
+<p>Z&nbsp;tohoto materiálu a&nbsp;myšlenkového zlomu vyrostl v&nbsp;letech 1990 až 1998 monumentální cyklus šesti kinetických stolů nazvaný <b>The Brotherhood</b> (<i>Table #1: Translocations</i>, <i>Table #2: Automata</i>, <i>Table #3: Friendly Fire</i>, <i>Table #4: Stealth</i>, <i>Table #5: Scribe</i>, <i>Table #6: The Maiden</i>).</p>
+<p>Po desetiletích zkoumání čisté fenomenologie elektronického signálu, scan procesorů Rutt/Etra a&nbsp;odmítání narativního obsahu v&nbsp;rámci televizního rastru (<i>single frame</i>) se Woody po šoku z&nbsp;mediálního obrazu války v&nbsp;Zálivu (1991) obrátil k&nbsp;<b>necentrickému prostoru</b> (<i>non-centric / epistemic space</i>), k&nbsp;vojenské technologii a&nbsp;k tzv. „mužskému psychologickému teritoriu“. Název <i>Bratrstvo</i> nebyl oslavou kamarádství: Woody termínem <i>Brotherhood</i> označoval <b>mužské bratrstvo ve zbrani – traumatické, deformované pouto veteránů, kteří prošli válečným peklem</b>.</p>
 <p>Celý cyklus představuje ucelený arzenál kybernetických organismů:</p>
-<ol>
-<li><strong>Table 1: Translocations / Rails (1996, SFMOMA):</strong> Vyřazený námořní taktický plotr se světelnou mřížkou $17 \times 17$ buněk, XY vozík se 3 kamerami a&nbsp;20stopá kolejnicová konstrukce s&nbsp;pohyblivými projektory a&nbsp;plátny. Kamera před divákem uhýbá jako plaché zvíře, zatímco projektory na kolejnicích kopírují souřadnice a&nbsp;projíždějí vstříc člověku.</li>
-<li><strong>Table 2: Theater of Hybrid Automata (1990, Santa Fe):</strong> Vojenská gyroskopická kamerová hlavice RPT (<em>Rotate-Pan-Tilt</em>, původně pro navádění raket), trubková krychle $10 \times 10 \times 10$ stop s&nbsp;kalibračními terči, syntetický hlas, laserdisc a&nbsp;rotující 3D model prostoru.</li>
-<li><strong>Table 3: Friendly Fire (1994, Ars Electronica):</strong> Hliníkový stůl s&nbsp;optickým děličem paprsku, 5 velkých projekčních pláten + 6 malých monitorů, laserdisc, diapozitivy a&nbsp;bicí pad Roland PAD-5.</li>
-<li><strong>Table 4: Stealth (1998, NTT ICC Tokio):</strong> Kryté sedadlo tanku na kolejnicích, zaměřovač vrtulníku s&nbsp;laserem a&nbsp;rotujícím hranolem, světlocitlivé terče a&nbsp;miniaturní kamery projíždějící uvnitř starého stroje na výrobu křemíkových waferů. Jas obrazu v&nbsp;reálném čase generuje MIDI tóny.</li>
-<li><strong>Table 5: Scribe (1998, NTT ICC Tokio):</strong> Průmyslový stůl s&nbsp;pneumatickým ramenem a&nbsp;gumovými přísavkami listujícími speciální knihou, kamera s&nbsp;OCR, hlasový syntezátor a&nbsp;světelné pero kreslící na fosforeskující desku, odkud text po chvíli mizí – dokonalá metafora mediální zastaralosti a&nbsp;přepisu kódů.</li>
-<li><strong>Table 6: The Maiden (1998, NTT ICC Tokio):</strong> Upravený lékařský/operační stůl na pneumatických válcích (12 solenoidových okruhů), obří skládací překližkové vějíře Susan Hamilton, mikrofon, text Sumner Carnahan a&nbsp;Steina s&nbsp;elektrickými houslemi. Socha se vlní a&nbsp;zvedá na základě výšky a&nbsp;dynamiky hlasu či houslí, čímž ztělesňuje kybernetickou „svědkyni války“.</li>
-</ol>
-<p>Cílem systému přitom nebyla triviální deterministická interaktivita 1:1, ale tzv. <strong>affectual programming</strong> (afektuální programování): záměrné zahlcování front příkazů, ztráta paketů a&nbsp;náhodnost, aby stroj reagoval podle své vnitřní nátury jako živý, svéhlavý organismus.</p>
-<p>Vrcholem této dekonstrukce je právě <strong>Table #3: Friendly Fire</strong> (Střelba do vlastních řad):</p>
-<ul>
-<li>Válečný termín <em>friendly fire</em> označuje situaci, kdy naváděcí elektronika, zmatený radar nebo špatná komunikace způsobí, že armáda vybombarduje své vlastní pozice.</li>
+<div class="num-item"><b>1.</b> <b>Table 1: Translocations / Rails (1996, SFMOMA):</b> Vyřazený námořní taktický plotr se světelnou mřížkou $17 \times 17$ buněk, XY vozík se 3 kamerami a&nbsp;20stopá kolejnicová konstrukce s&nbsp;pohyblivými projektory a&nbsp;plátny. Kamera před divákem uhýbá jako plaché zvíře, zatímco projektory na kolejnicích kopírují souřadnice a&nbsp;projíždějí vstříc člověku.</div>
+<div class="num-item"><b>2.</b> <b>Table 2: Theater of Hybrid Automata (1990, Santa Fe):</b> Vojenská gyroskopická kamerová hlavice RPT (<i>Rotate-Pan-Tilt</i>, původně pro navádění raket), trubková krychle $10 \times 10 \times 10$ stop s&nbsp;kalibračními terči, syntetický hlas, laserdisc a&nbsp;rotující 3D model prostoru.</div>
+<div class="num-item"><b>3.</b> <b>Table 3: Friendly Fire (1994, Ars Electronica):</b> Hliníkový stůl s&nbsp;optickým děličem paprsku, 5 velkých projekčních pláten + 6 malých monitorů, laserdisc, diapozitivy a&nbsp;bicí pad Roland PAD-5.</div>
+<div class="num-item"><b>4.</b> <b>Table 4: Stealth (1998, NTT ICC Tokio):</b> Kryté sedadlo tanku na kolejnicích, zaměřovač vrtulníku s&nbsp;laserem a&nbsp;rotujícím hranolem, světlocitlivé terče a&nbsp;miniaturní kamery projíždějící uvnitř starého stroje na výrobu křemíkových waferů. Jas obrazu v&nbsp;reálném čase generuje MIDI tóny.</div>
+<div class="num-item"><b>5.</b> <b>Table 5: Scribe (1998, NTT ICC Tokio):</b> Průmyslový stůl s&nbsp;pneumatickým ramenem a&nbsp;gumovými přísavkami listujícími speciální knihou, kamera s&nbsp;OCR, hlasový syntezátor a&nbsp;světelné pero kreslící na fosforeskující desku, odkud text po chvíli mizí – dokonalá metafora mediální zastaralosti a&nbsp;přepisu kódů.</div>
+<div class="num-item"><b>6.</b> <b>Table 6: The Maiden (1998, NTT ICC Tokio):</b> Upravený lékařský/operační stůl na pneumatických válcích (12 solenoidových okruhů), obří skládací překližkové vějíře Susan Hamilton, mikrofon, text Sumner Carnahan a&nbsp;Steina s&nbsp;elektrickými houslemi. Socha se vlní a&nbsp;zvedá na základě výšky a&nbsp;dynamiky hlasu či houslí, čímž ztělesňuje kybernetickou „svědkyni války“.</div>
+<p>Cílem systému přitom nebyla triviální deterministická interaktivita 1:1, ale tzv. <b>affectual programming</b> (afektuální programování): záměrné zahlcování front příkazů, ztráta paketů a&nbsp;náhodnost, aby stroj reagoval podle své vnitřní nátury jako živý, svéhlavý organismus.</p>
+<p>Vrcholem této dekonstrukce je právě <b>Table #3: Friendly Fire</b> (Střelba do vlastních řad):</p>
+<li>Válečný termín <i>friendly fire</i> označuje situaci, kdy naváděcí elektronika, zmatený radar nebo špatná komunikace způsobí, že armáda vybombarduje své vlastní pozice.</li>
 <li>Woody tento vojenský eufemismus proměnil v&nbsp;kinetický systém: stůl je vybaven padacími clonami, které fungují jako neprůstřelné štíty. Jakmile divák udeří do Roland MIDI padu, stůl nezasáhne imaginárního nepřítele; písty hlasitě prásknou, clony spadnou dolů a&nbsp;projekce skrze optický dělič promítne autentické noční záběry z&nbsp;amerického vrtulníku Apache a&nbsp;výslech pilota, který právě omylem rozstřílel vlastní konvoj.</li>
 <li>Zbraňový systém se obrací proti svému operátorovi. Technologie požírá své vlastní tvůrce.</li>
-</ul>
-<h4>IV. The Mystery of Memory: Když tvůrce strojové paměti sám zapomíná</h4>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>IV. The Mystery of Memory: Když tvůrce strojové paměti sám zapomíná</h3>
 <p>A&nbsp;zde se otevírá nejhlubší, existenciální rovina celé mise v&nbsp;Santa Fe.</p>
-<p>V&nbsp;roce 1987 vytvořil Woody své nejslavnější videotextové dílo <strong>The Art of Memory</strong>. V&nbsp;monumentální scenérii jihozápadní pouště v&nbsp;něm nechal levitovat trojrozměrná geometrická tělesa, na jejichž stěnách se promítaly archivní záznamy nejstrašnějších traumat 20. století: španělská občanská válka, rozpadající se těla vojáků, atomový hřib nad Alamogordem, vzestup totalitních monster.</p>
-<p>Pro Woodyho nebyla paměť statickým skladem dat. Byla to <strong>aktivní elektromagnetická rekombinace</strong>. V&nbsp;textech k&nbsp;cyklu <em>The Mystery of Memory</em> definoval počítačový hardware (paměťové registry, feritová jádra, magnetické pásy a&nbsp;rotující disky) jako <em>externí protézu lidského vědomí</em>. Tvrdil, že stroje stavíme proto, aby si pamatovaly to, co lidská psychika neunese a&nbsp;co se společnost snaží vytěsnit.</p>
-<p>A&nbsp;v&nbsp;červenci 2016 stanul Kryštof Pešek v&nbsp;Santa Fe tváří v&nbsp;tvář tragickému paradoxu dějin: <strong>Woody Vašulka, filozof a&nbsp;stavitel strojové paměti, začal svou vlastní biologickou paměť ztrácet.</strong></p>
+<p>V&nbsp;roce 1987 vytvořil Woody své nejslavnější videotextové dílo <b>The Art of Memory</b>. V&nbsp;monumentální scenérii jihozápadní pouště v&nbsp;něm nechal levitovat trojrozměrná geometrická tělesa, na jejichž stěnách se promítaly archivní záznamy nejstrašnějších traumat 20. století: španělská občanská válka, rozpadající se těla vojáků, atomový hřib nad Alamogordem, vzestup totalitních monster.</p>
+<p>Pro Woodyho nebyla paměť statickým skladem dat. Byla to <b>aktivní elektromagnetická rekombinace</b>. V&nbsp;textech k&nbsp;cyklu <i>The Mystery of Memory</i> definoval počítačový hardware (paměťové registry, feritová jádra, magnetické pásy a&nbsp;rotující disky) jako <i>externí protézu lidského vědomí</i>. Tvrdil, že stroje stavíme proto, aby si pamatovaly to, co lidská psychika neunese a&nbsp;co se společnost snaží vytěsnit.</p>
+<p>A&nbsp;v červenci 2016 stanul Kryštof Pešek v&nbsp;Santa Fe tváří v&nbsp;tvář tragickému paradoxu dějin:</p>
+<p><b>Woody Vašulka, filozof a&nbsp;stavitel strojové paměti, začal svou vlastní biologickou paměť ztrácet.</b></p>
 <p>Byl to počátek demence, která se v&nbsp;dalších letech prohlubovala. Woody byl stále plný humoru, jeho strojařská intuice byla neomylná – stačilo, aby vzal do ruky pneumatický ventil, a&nbsp;přesně věděl, jaký tlak potřebuje. Pamatoval si vůni soustruhu ve Zbrojovce, pamatoval si válečné nálety, pamatoval si New York sedmdesátých let. Ale detaily ze sklonku 90. let, adresáře v&nbsp;Unixu, konfigurace sériových linek a&nbsp;to, které kabely patří k&nbsp;jakému stolu, se mu beznadějně ztrácely v&nbsp;mlze.</p>
-<p>Vznikla situace, kterou žádná teorie restaurování nezná: <strong>Autor žije, stojí vedle vás v&nbsp;montérkách, ale jeho paměť taje v&nbsp;přímém přenosu. Jedinou záchranou díla se stává chladná, netknutá magnetická stopa na starém plotnovém disku, který přežil osmnáct let v&nbsp;prachu skladiště.</strong></p>
-<h4>V. Záchrana z&nbsp;fragmentů: i386, QEMU a&nbsp;Steinin kompas</h4>
-<p>Rekonstrukce <em>Friendly Fire</em> proto nemohla probíhat podle výkresů, protože žádné výkresy neexistovaly. Byla to detektivní koláž z&nbsp;nesourodých střípků:</p>
-<h4>1. Steina jako živý lidský kompas</h4>
-<p>Zatímco Woody v&nbsp;dílně na Ruffina Street kouřil a&nbsp;vzpomínal na strojařinu, Steina Vašulková se stala absolutním navigačním centrem. Pořád opakovala: <em>„I&nbsp;have nothing to do with it, it's&nbsp;Woody's&nbsp;military table!“</em> Ale byla to ona, kdo přesně věděl, do kterého kouta skladu na Rodeo Road byly před 18 lety zastrčeny krabice s&nbsp;optikou Kodak Carousel, kde leží brašna s&nbsp;kabely a&nbsp;které NTSC DV kazety na Agua Fria obsahují původní video master. Byla lidskou paměťovou kotvou, která držela celou expedici pohromadě.</p>
-<h4>2. Nález zrezlého pokladu (Disk i386)</h4>
-<p>Na dně bedny s&nbsp;vyhořelými napájecími zdroji našel Kryštof původní plotnový pevný disk z&nbsp;řídicího počítače instalace (Intel i386). Připojil ho přes USB-IDE adaptér k&nbsp;modernímu notebooku se zatajeným dechem. Plotny se se zaskřípěním roztočily, hlavičky zaklapaly – a&nbsp;disk se načetl bez jediné vadné stopy! Okamžitý bitový dump přes <code>ddrescue</code> zachránil kompletní instalaci Linuxu z&nbsp;přelomu let 1997/1998.</p>
-<h4>3. Emulace v&nbsp;QEMU a&nbsp;síťová architektura UNICOM</h4>
+<p>Vznikla situace, kterou žádná teorie restaurování nezná: <b>Autor žije, stojí vedle vás v&nbsp;montérkách, ale jeho paměť taje v&nbsp;přímém přenosu. Jedinou záchranou díla se stává chladná, netknutá magnetická stopa na starém plotnovém disku, který přežil osmnáct let v&nbsp;prachu skladiště.</b></p>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>V. Záchrana z&nbsp;fragmentů: i386, QEMU a&nbsp;Steinin kompas</h3>
+<p>Rekonstrukce <i>Friendly Fire</i> proto nemohla probíhat podle výkresů, protože žádné výkresy neexistovaly. Byla to detektivní koláž z&nbsp;nesourodých střípků:</p>
+<p>#### 1. Steina jako živý lidský kompas</p>
+<p>Zatímco Woody v&nbsp;dílně na Ruffina Street kouřil a&nbsp;vzpomínal na strojařinu, Steina Vašulková se stala absolutním navigačním centrem. Pořád opakovala: <i>„I&nbsp;have nothing to do with it, it's&nbsp;Woody's&nbsp;military table!“</i> Ale byla to ona, kdo přesně věděl, do kterého kouta skladu na Rodeo Road byly před 18 lety zastrčeny krabice s&nbsp;optikou Kodak Carousel, kde leží brašna s&nbsp;kabely a&nbsp;které NTSC DV kazety na Agua Fria obsahují původní video master. Byla lidskou paměťovou kotvou, která držela celou expedici pohromadě.</p>
+<p>#### 2. Nález zrezlého pokladu (Disk i386)</p>
+<p>Na dně bedny s&nbsp;vyhořelými napájecími zdroji našel Kryštof původní plotnový pevný disk z&nbsp;řídicího počítače instalace (Intel i386). Připojil ho přes USB-IDE adaptér k&nbsp;modernímu notebooku se zatajeným dechem. Plotny se se zaskřípěním roztočily, hlavičky zaklapaly – a&nbsp;disk se načetl bez jediné vadné stopy!</p>
+<p>Okamžitý bitový dump přes <code>ddrescue</code> zachránil kompletní instalaci Linuxu z&nbsp;přelomu let 1997/1998.</p>
+<p>#### 3. Emulace v&nbsp;QEMU a&nbsp;síťová architektura UNICOM</p>
 <p>Namísto shánění prehistorické základní desky spustil Kryštof záchranný obraz disku ve virtuálním stroji QEMU přímo na Ruffina Street:</p>
 <pre><code>qemu-system-i386 -hda friendlyfire_1998.img -m 64 -serial pty -parallel /dev/parport0</code></pre>
-<p>Virtuální stroj nabootoval staré jádro 2.0.x a&nbsp;v&nbsp;emulovaném terminálu ožili původní démoni architektury <strong>UNICOM</strong> (1996–1998), kterou pro Woodyho napsali programátoři Russell Gritzo z&nbsp;Los Alamos Labs, Bruce Hamilton a&nbsp;Tim Odell:</p>
-<ul>
-<li><strong><code>logicdd</code> (<code>logicdd101.c</code>, port <code>9850</code>):</strong> Globální síťová tabule proměnných (<em>blackboard</em>) uchovávající stavy systému jako <code>%video_mode</code>, <code>%mnote</code> či <code>%mvel</code>.</li>
-<li><strong><code>mididd</code> (<code>mididd150.c</code>, port <code>9800</code>):</strong> Čte data z&nbsp;MIDI rozhraní (bicí pady Roland PAD-5 na kanálu 9, hexadecimální noty <code>0x23</code>) a&nbsp;distribuuje je přihlášeným klientským skriptům <code>pad1.sh</code>–<code>pad5.sh</code>.</li>
-<li><strong><code>serialdd</code> (<code>serialdd170</code>, port <code>9900</code> / <code>9902</code>):</strong> Sériová linka RS-232 posílající příkazy LaserDiscu (<code>:1000 se pl\r</code>, zpětný chod <code>:64 rb\r</code>).</li>
-<li><strong><code>optodd</code> / <code>opto22dd</code>:</strong> Ovladač průmyslových relé Opto 22 řízených přes paralelní port <code>/dev/lp2</code> v&nbsp;negované logice (aktivní v&nbsp;nule): bit 6 (<code>0x40</code> = 0) drží napájení; <code>\232</code> spíná video projekci (piny 0, 2, 5); <code>\254</code> přepíná na diaprojekci (piny 0, 1, 4); pulz <code>\247</code> posouvá karusel diaprojektoru.</li>
-<li><strong><code>picdd</code> (port <code>9700</code>) &amp; <code>omsdd</code> (port <code>9901</code>):</strong> Řízení krokových motorů PIC-Servo a&nbsp;RPT hlavic pro ostatní stoly <em>The Brotherhood</em>.</li>
-<li><strong><code>actor</code> (<code>actor132.c</code>, s&nbsp;<code>libgdbm</code>):</strong> Distribuovaní autonomní agenti, kteří na základě MIDI událostí spouštějí akce a&nbsp;mohou se navzájem dynamicky ukončovat (<code>PID kill</code>), čímž z&nbsp;diskrétních deterministických pravidel vznikalo překvapivé organické chování.</li>
-</ul>
-<h4>4. Rozetská deska: PITT.TXT z&nbsp;8. března 1997</h4>
-<p>V&nbsp;podadresáři Minicomu byl objeven textový soubor <code>minicom/PITT.TXT</code> s&nbsp;datem 8. března 1997. Šlo o&nbsp;surový komunikační log mezi programem <code>actor1</code> a&nbsp;LaserDiskem. Byla to <strong>Rosetská deska instalace</strong>:</p>
+<p>Virtuální stroj nabootoval staré jádro 2.0.x a&nbsp;v emulovaném terminálu ožili původní démoni architektury <b>UNICOM</b> (1996–1998), kterou pro Woodyho napsali programátoři Russell Gritzo z&nbsp;Los Alamos Labs, Bruce Hamilton a&nbsp;Tim Odell:</p>
+<li><b><code>logicdd</code> (<code>logicdd101.c</code>, port <code>9850</code>):</b> Globální síťová tabule proměnných (<i>blackboard</i>) uchovávající stavy systému jako <code>%video_mode</code>, <code>%mnote</code> či <code>%mvel</code>.</li>
+<li><b><code>mididd</code> (<code>mididd150.c</code>, port <code>9800</code>):</b> Čte data z&nbsp;MIDI rozhraní (bicí pady Roland PAD-5 na kanálu 9, hexadecimální noty <code>0x23</code>) a&nbsp;distribuuje je přihlášeným klientským skriptům <code>pad1.sh</code>–<code>pad5.sh</code>.</li>
+<li><b><code>serialdd</code> (<code>serialdd170</code>, port <code>9900</code> / <code>9902</code>):</b> Sériová linka RS-232 posílající příkazy LaserDiscu (<code>:1000 se pl\r</code>, zpětný chod <code>:64 rb\r</code>).</li>
+<li><b><code>optodd</code> / <code>opto22dd</code>:</b> Ovladač průmyslových relé Opto 22 řízených přes paralelní port <code>/dev/lp2</code> v&nbsp;negované logice (aktivní v&nbsp;nule): bit 6 (<code>0x40</code> = 0) drží napájení; <code>\232</code> spíná video projekci (piny 0, 2, 5); <code>\254</code> přepíná na diaprojekci (piny 0, 1, 4); pulz <code>\247</code> posouvá karusel diaprojektoru.</li>
+<li><b><code>picdd</code> (port <code>9700</code>) & <code>omsdd</code> (port <code>9901</code>):</b> Řízení krokových motorů PIC-Servo a&nbsp;RPT hlavic pro ostatní stoly <i>The Brotherhood</i>.</li>
+<li><b><code>actor</code> (<code>actor132.c</code>, s&nbsp;<code>libgdbm</code>):</b> Distribuovaní autonomní agenti, kteří na základě MIDI událostí spouštějí akce a&nbsp;mohou se navzájem dynamicky ukončovat (<code>PID kill</code>), čímž z&nbsp;diskrétních deterministických pravidel vznikalo překvapivé organické chování.</li>
+<p>#### 4. Rozetská deska: PITT.TXT z&nbsp;8. března 1997</p>
+<p>V&nbsp;podadresáři Minicomu byl objeven textový soubor <code>minicom/PITT.TXT</code> s&nbsp;datem 8. března 1997. Šlo o&nbsp;surový komunikační log mezi programem <code>actor1</code> a&nbsp;LaserDiskem. Byla to <b>Rosetská deska instalace</b>:</p>
 <pre><code>d08 for 1           # Posun diaprojektoru Carousel
 5se1801pl           # LaserDisc: skok na frame 5 a přehrávání
-echo -n &quot;\332&quot; &gt; /dev/lp1  # Clony nahoru přes Opto 22
+echo -n "\332" &gt; /dev/lp1  # Clony nahoru přes Opto 22
 wait 12             # Prodleva 12 vteřin
-echo -n &quot;\300&quot; &gt; /dev/lp1  # Clony s prásknutím dolů
+echo -n "\300" &gt; /dev/lp1  # Clony s prásknutím dolů
 29082sepl           # LaserDisc: okamžitý skok na scénu výslechu</code></pre>
-<p>Tento soubor obsahoval celou zapomenutou choreografii o&nbsp;délce přesně <strong>922 sekund</strong> (15 minut a&nbsp;22 vteřin). To, co si Woodyho mozek již nedokázal vybavit, bylo do posledního bajtu vytesáno v&nbsp;magnetické stopě disku.</p>
-<h4>VI. Resuscitace: Charles Tuttle, Arduino SSR a&nbsp;Raspberry Pi</h4>
-<p>Základní etické dogma mediální archeologie, které Kryštof v&nbsp;Santa Fe uplatnil, znělo: <strong>„Zachovat fyzické tělo a&nbsp;senzorickou zkušenost v&nbsp;plné autenticitě; nahradit zaniklé a&nbsp;neudržitelné vnitřní orgány otevřeným, trvanlivým systémem.“</strong></p>
+<p>Tento soubor obsahoval celou zapomenutou choreografii o&nbsp;délce přesně <b>922 sekund</b> (15 minut a&nbsp;22 vteřin). To, co si Woodyho mozek již nedokázal vybavit, bylo do posledního bajtu vytesáno v&nbsp;magnetické stopě disku.</p>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>VI. Resuscitace: Charles Tuttle, Arduino SSR a&nbsp;Raspberry Pi</h3>
+<p>Základní etické dogma mediální archeologie, které Kryštof v&nbsp;Santa Fe uplatnil, znělo:  </p>
+<p><b>„Zachovat fyzické tělo a&nbsp;senzorickou zkušenost v&nbsp;plné autenticitě; nahradit zaniklé a&nbsp;neudržitelné vnitřní orgány otevřeným, trvanlivým systémem.“</b></p>
 <p>Původní hliníkový rám, písty, translucentní clony, polopropustná kouřová zrcadla i&nbsp;Kodak Carousel zůstaly netknuté. Zaniklé orgány však musely být resuscitovány:</p>
-<ol>
-<li><strong>Opto 22 $\rightarrow$ Arduino Uno + Solid State Relays:</strong></li>
-</ol>
-<p>Původní obří deska Opto 22 byla spálená a&nbsp;závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s&nbsp;Arduinem Uno a&nbsp;opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a&nbsp;staré oktalové příkazy (<code>\332</code>) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (<code>echo -n "/1100000" &gt; /dev/ttyACM0</code>).</p>
-<ol>
-<li><strong>LaserDisc $\rightarrow$ Raspberry Pi s&nbsp;H.264:</strong></li>
-</ol>
-<p>LaserDisc přehrávač Pioneer byl neopravitelný a&nbsp;analogové disky ztracené. Na kazetě NTSC DV na Agua Fria však ležel původní záznam. Kryštof video digitalizoval, deinterlacoval filtrem <code>yadif</code> do H.264 a&nbsp;nasadil minipočítač Raspberry Pi s&nbsp;přehrávačem <code>omxplayer</code>. Pomocí vlastního démona komunikujícího přes D-Bus dosáhl odezvy seeku pod 80 milisekund – identické s&nbsp;mechanickou hlavou LaserDisku.</p>
-<ol>
-<li><strong>Steinino ucho:</strong></li>
-</ol>
-<p>Když se na Ruffina Street poprvé rozběhla synchronní projekce z&nbsp;Raspberry Pi, stála Steina uprostřed haly, poslouchala a&nbsp;rázně vykřikla: <em>„Stop! Ten industriální drone je moc nahlas! Dialogy operátorů a&nbsp;pilotů jsou utopené. Vytáhněte je do popředí – v&nbsp;těch slovech je celý smysl Friendly Fire!“</em> Zvuková stopa byla na místě zremasterována. Autentická surová angličtina vojenských posádek dostala absolutní přednost.</p>
-<h4>VII. Návrat na Špilberk, Light Revisited a&nbsp;nesmrtelnost na Islandu</h4>
-<p>Dne 27. července 2016 byl stůl zabalen do tří dřevěných beden o&nbsp;celkové váze <strong>67 kilogramů</strong> (<code>crates.txt</code>). Bedny putovaly letecky: Albuquerque ➔ Chicago ➔ Frankfurt ➔ Brno.</p>
-<p>Na podzim 2016 stanul Woody Vašulka v&nbsp;sálech hradu Špilberk v&nbsp;Brně na monumentální retrospektivě <em><strong>Bohuslav Woody Vašulka: Mystery of Memory</strong></em> pořádané Muzeem města Brna. Byl doma. Uprostřed gotického zdiva stál <em>Friendly Fire</em>, jeho kompresor tiše tlakoval vzduch na 6 atmosfér a&nbsp;skript <code>run.sh</code> zajišťoval ranní samočinný náběh, periodické zvednutí štítů, projekci diapozitivů i&nbsp;večerní bezpečné zaparkování pístů.</p>
-<p>V&nbsp;sousedním sále zářila rekonstruovaná prostorová instalace *<em>Light Revisited (</em>Light Revisited – Noisefields<em>)<strong>, odkazující na slavné video z&nbsp;roku 1974. Zde Woody s&nbsp;týmem uplatnil soustavu speciálních </strong>dichroických zrcadel<strong>, z&nbsp;nichž každé </strong>propouštělo a&nbsp;odráželo právě 1/3 viditelného spektra (R, G, B)</em>*. Světelný kužel projektoru se v&nbsp;temném sále štěpil do tří prostorově oddělených pulzujících kruhů čistého elektronického šumu. Divák procházel mezi vrstvami světla, zatímco o&nbsp;sál dál duněly údery do válečného stolu.</p>
+<div class="num-item"><b>1.</b> <b>Opto 22 $\rightarrow$ Arduino Uno + Solid State Relays:</b></div>
+<p>   Původní obří deska Opto 22 byla spálená a&nbsp;závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s&nbsp;Arduinem Uno a&nbsp;opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a&nbsp;staré oktalové příkazy (<code>\332</code>) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (<code>echo -n "/1100000" > /dev/ttyACM0</code>).</p>
+<div class="num-item"><b>2.</b> <b>LaserDisc $\rightarrow$ Raspberry Pi s&nbsp;H.264:</b></div>
+<p>   LaserDisc přehrávač Pioneer byl neopravitelný a&nbsp;analogové disky ztracené. Na kazetě NTSC DV na Agua Fria však ležel původní záznam. Kryštof video digitalizoval, deinterlacoval filtrem <code>yadif</code> do H.264 a&nbsp;nasadil minipočítač Raspberry Pi s&nbsp;přehrávačem <code>omxplayer</code>. Pomocí vlastního démona komunikujícího přes D-Bus dosáhl odezvy seeku pod 80 milisekund – identické s&nbsp;mechanickou hlavou LaserDisku.</p>
+<div class="num-item"><b>3.</b> <b>Steinino ucho:</b></div>
+<p>   Když se na Ruffina Street poprvé rozběhla synchronní projekce z&nbsp;Raspberry Pi, stála Steina uprostřed haly, poslouchala a&nbsp;rázně vykřikla: <i>„Stop! Ten industriální drone je moc nahlas! Dialogy operátorů a&nbsp;pilotů jsou utopené. Vytáhněte je do popředí – v&nbsp;těch slovech je celý smysl Friendly Fire!“</i> Zvuková stopa byla na místě zremasterována. Autentická surová angličtina vojenských posádek dostala absolutní přednost.</p>
+<hr style="border: 0; border-top: 1.5px solid #333; margin: 14px 0 8px 0;">
+<h3>VII. Návrat na Špilberk, Light Revisited a&nbsp;nesmrtelnost na Islandu</h3>
+<p>Dne 27. července 2016 byl stůl zabalen do tří dřevěných beden o&nbsp;celkové váze <b>67 kilogramů</b> (<code>crates.txt</code>). Bedny putovaly letecky: Albuquerque ➔ Chicago ➔ Frankfurt ➔ Brno.</p>
+<p>Na podzim 2016 stanul Woody Vašulka v&nbsp;sálech hradu Špilberk v&nbsp;Brně na monumentální retrospektivě <i><b>Bohuslav Woody Vašulka: Mystery of Memory</b></i> pořádané Muzeem města Brna. Byl doma. Uprostřed gotického zdiva stál <i>Friendly Fire</i>, jeho kompresor tiše tlakoval vzduch na 6 atmosfér a&nbsp;skript <code>run.sh</code> zajišťoval ranní samočinný náběh, periodické zvednutí štítů, projekci diapozitivů i&nbsp;večerní bezpečné zaparkování pístů.</p>
+<p>V&nbsp;sousedním sále zářila rekonstruovaná prostorová instalace *<i>Light Revisited (</i>Light Revisited – Noisefields<i>)<b>, odkazující na slavné video z&nbsp;roku 1974. Zde Woody s&nbsp;týmem uplatnil soustavu speciálních </b>dichroických zrcadel<b>, z&nbsp;nichž každé </b>propouštělo a&nbsp;odráželo právě 1/3 viditelného spektra (R, G, B)</i>*. Světelný kužel projektoru se v&nbsp;temném sále štěpil do tří prostorově oddělených pulzujících kruhů čistého elektronického šumu. Divák procházel mezi vrstvami světla, zatímco o&nbsp;sál dál duněly údery do válečného stolu.</p>
 <p>Diváci na Špilberku přicházeli, brali do rukou paličku a&nbsp;bušili do Roland MIDI padu. Clony padaly k&nbsp;zemi s&nbsp;hlasitým pneumatickým syčením, kov rachotil, diaprojektor cvakal a&nbsp;na zrcadle se míhaly obrazy vojenského šílenství. Byl to živý, dýchající, nebezpečný stroj – nikoliv muzeální exponát za sklem.</p>
 <p>Woody stál opodál, usmíval se a&nbsp;pozoroval reakce lidí. Nemusel si pamatovat parametry sériových portů ani řádky v&nbsp;C. Viděl, že mechanika jeho dětství, pocta otci z&nbsp;brněnské Zbrojovky a&nbsp;protiválečné memento fungují s&nbsp;milimetrovou přesností.</p>
 <p>Bohuslav Woody Vašulka zemřel v&nbsp;Santa Fe 20. prosince 2019 ve věku dvaaosmdesáti let.</p>
-<p>Jeho <em>Friendly Fire</em> ani ostatní stoly <em>The Brotherhood</em> však neumřely. Po jediném kompletním uvedení všech šesti stolů za Woodyho života v&nbsp;ICC Tokio (1998) a&nbsp;letech v&nbsp;prachu skladišť našlo dílo trvalé útočiště v&nbsp;rodné zemi Steiny — na <strong>Islandu</strong>. Při Národní galerii Islandu v&nbsp;Reykjavíku vzniklo výzkumné pracoviště a&nbsp;archiv <strong>Vasulka Chamber</strong>. Na přelomu let <strong>2024–2026</strong> uspořádala galerie <strong>BERG Contemporary v&nbsp;Reykjavíku</strong> velkou záchrannou výstavu celého cyklu <em>The Brotherhood</em>, provázenou mezinárodními konzervátorskými sympozii za účasti expertů z&nbsp;Tate či LACMA. Záchrana provedená v&nbsp;Santa Fe 2016 a&nbsp;technická genealogie se staly světovým modelem toho, jak lze komplexní interaktivní kybernetické umění 90. let udržet při životě pro další generace.</p>
-<p>Veškerý kód, firmware pro Arduino, řídicí skripty i&nbsp;záchranná dokumentace jsou veřejně a&nbsp;svobodně vystaveny v&nbsp;repozitáři <a&nbsp;href="https://github.com/k0f/friendlyfire" target="_blank" style="color:#111; text-decoration:underline;">github.com/k0f/friendlyfire</a>. Příběh záchrany válečného stolu z&nbsp;pouště Nového Mexika ukázal, že mediální archeologie není vědou o&nbsp;mrtvém šrotu. Je to umění naslouchat živým lidem, zachytit jejich mizející vzpomínky a&nbsp;přetavit je do otevřeného kódu dřív, než lidská paměť definitivně vyhasne.</p>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
-        <button type="button" class="approve-btn is-approved" data-slug="28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory" onclick="toggleApproval('28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+<p>Jeho <i>Friendly Fire</i> ani ostatní stoly <i>The Brotherhood</i> však neumřely. Po jediném kompletním uvedení všech šesti stolů za Woodyho života v&nbsp;ICC Tokio (1998) a&nbsp;letech v&nbsp;prachu skladišť našlo dílo trvalé útočiště v&nbsp;rodné zemi Steiny — na <b>Islandu</b>. Při Národní galerii Islandu v&nbsp;Reykjavíku vzniklo výzkumné pracoviště a&nbsp;archiv <b>Vasulka Chamber</b>. Na přelomu let <b>2024–2026</b> uspořádala galerie <b>BERG Contemporary v&nbsp;Reykjavíku</b> velkou záchrannou výstavu celého cyklu <i>The Brotherhood</i>, provázenou mezinárodními konzervátorskými sympozii za účasti expertů z&nbsp;Tate či LACMA. Záchrana provedená v&nbsp;Santa Fe 2016 a&nbsp;technická genealogie se staly světovým modelem toho, jak lze komplexní interaktivní kybernetické umění 90. let udržet při životě pro další generace.</p>
+<p>Veškerý kód, firmware pro Arduino, řídicí skripty i&nbsp;záchranná dokumentace jsou veřejně a&nbsp;svobodně vystaveny v&nbsp;repozitáři [github.com/k0f/friendlyfire](https://github.com/k0f/friendlyfire). Příběh záchrany válečného stolu z&nbsp;pouště Nového Mexika ukázal, že mediální archeologie není vědou o&nbsp;mrtvém šrotu. Je to umění naslouchat živým lidem, zachytit jejich mizející vzpomínky a&nbsp;přetavit je do otevřeného kódu dřív, než lidská paměť definitivně vyhasne.</p>
+<p class="sig"><b>--τέχνη &amp; kof</b></p>
     </div>
+
     <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
-    <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
-    }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
 </body>
 </html>

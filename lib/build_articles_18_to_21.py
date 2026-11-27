@@ -555,8 +555,8 @@ def markdown_to_html(art, md_content):
     <title>THE OBSERVATOŘ KONZDAT // {art['num']}. {art['title']}</title>
     <style>
         @page {{
-            size: landscape;
-            margin: 8mm;
+            size: {'portrait' if art.get('orientation') == 'portrait' else 'landscape'};
+            margin: {'10mm' if art.get('orientation') == 'portrait' else '8mm'};
         }}
         * {{
             box-sizing: border-box;
