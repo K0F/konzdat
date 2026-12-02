@@ -957,7 +957,7 @@ Veškerý kód, firmware pro Arduino, řídicí skripty i záchranná dokumentac
 
 ---
 
-### [TRAKTÁT 29] Ranní seed pod bodem mrazu (27. 11. v 10:00):
+### [TRAKTÁT XXIX] PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ
 > *Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.*
 
 ![Obr. 29: První sníh na vinohradských střechách z okna podkroví, 26. 11. 2026 v 19:16 (1-bit Floyd-Steinberg Xerox, Syncthing DCIM).](../../../../assets/art29_prvni_snih_20261126.png)
@@ -1012,6 +1012,7 @@ Kompilace je kratší než zafoukání větru: `cc -O2 -std=c99 -Wall -Wextra -W
 Seed kóduje datum a hodinu do jednoho celistvého čísla. Seed `26112619` odpovídá čtvrtku 26. 11. 2026 v 19:00, kdy spadla první vločka. Ranní seed `27112610` zachycuje pátek 27. 11. v 10:00, kdy teplota padla na -1,0 °C:
 
 ```sh
+# Večerní seed první vločky (26. 11. v 19:00):
 ./pranostiky -n 5 -s 26112619
 ```
 
@@ -1022,6 +1023,7 @@ Seed kóduje datum a hodinu do jednoho celistvého čísla. Seed `26112619` odpo
 - *Přijde-li zima s patnáctidenním zpožděním za svatým Martinem, do rána bude na účtu o poplatek za čistý vzduch méně.*
 
 ```sh
+# Ranní seed pod bodem mrazu (27. 11. v 10:00):
 ./pranostiky -n 3 -s 27112610
 ```
 
@@ -1177,7 +1179,7 @@ Server na `posledniping.cz` si každé ráno vytáhne kartu a zapíše si, že �
 
 ---
 
-### [TRAKTÁT 32] -> atomicky tmp.<host>.<pid> + mv (bez flock)
+### [TRAKTÁT XXXII] ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU
 > *Jak si čtyři odlišné stroje (t520, bazina, phaser, boxC) za prosincového mrazu v osm ráno zapojily plnou 4×4 síť přes acpx a sdílený hub, proč jim pod nohy skočily proměnné SSH, symlinky /mnt/kof17 i checkout PDF přes NFS a jak se starý samizdat, deník dnes a staré poučky slévají s čerstvou kolektivní pamětí flotily.*
 
 ![Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet_knowledge, samizdat) s novou (board_learn #15, .hub).](../../../../assets/art32_acpx_4x4_mesh.png)
@@ -1218,6 +1220,7 @@ Výsledek? Žádný blokující `flock` přes NFS: každý uzel zapisuje do vlas
 
 ```
 fleet-hub write <id> steps/03-bazina.md bazina
+  (atomicky tmp.<host>.<pid> + mv, bez flock)
 ```
 
 ### 3. Slučování staré paměti s novou (`merging old knowledge`)

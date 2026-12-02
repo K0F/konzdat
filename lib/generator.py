@@ -183,7 +183,7 @@ def load_all_articles(konzdat_root=None, only_approved=True, target_issue=None):
         body_lines = []
         in_header = True
         for line in lines:
-            if line.startswith("# "):
+            if line.startswith("# ") and not title:
                 title = line[2:].strip()
             elif line.startswith("> *") and in_header and not subtitle:
                 subtitle = line.strip("> * \t")

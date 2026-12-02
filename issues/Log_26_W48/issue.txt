@@ -3,7 +3,7 @@
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]
-  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.766 | Illumination: 45.0%
+  LUNÁRNÍ FÁZE: 332. SYNODICKÁ LUNACE | 🌗 Poslední čtvrť (Last Quarter) | Phase: 0.766 | Illumination: 44.9%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
@@ -1002,7 +1002,7 @@ Veškerý kód, firmware pro Arduino, řídicí skripty i záchranná dokumentac
 --τέχνη & kof
 ----------------------------------------------------------------------------
 
-[29] RANNÍ SEED POD BODEM MRAZU (27. 11. V 10:00):
+[XXIX] PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ
     Zápis o vločce, která 26. listopadu 2026 v sedm večer přistála na pražském chodníku, o koni s patnáctidenním zpožděním, o teplotě minus jedna a kmitočtu padesát celých jedenáct milliherzů a o generátoru v čistém C, který z čísla udělal větu.
 ----------------------------------------------------------------------------
 Ve čtvrtek 26. listopadu 2026 v devatenáct hodin spadla nad Prahou první vločka. Neohlásila se. Nesvítila, nevyhrála žádnou předpověď, jen se posadila na chodník a začala počítat. Podle staré pranostiky měl svatý Martin přijet na bílém koni už jedenáctého. Letos přijel o patnáct dní později a kůň se zpozdil ještě o kousek navíc.
@@ -1059,6 +1059,7 @@ Kompilace je kratší než zafoukání větru: cc -O2 -std=c99 -Wall -Wextra -We
 Seed kóduje datum a hodinu do jednoho celistvého čísla. Seed 26112619 odpovídá čtvrtku 26. 11. 2026 v 19:00, kdy spadla první vločka. Ranní seed 27112610 zachycuje pátek 27. 11. v 10:00, kdy teplota padla na -1,0 °C:
 
 
+# Večerní seed první vločky (26. 11. v 19:00):
 ./pranostiky -n 5 -s 26112619
 
 
@@ -1069,6 +1070,7 @@ Seed kóduje datum a hodinu do jednoho celistvého čísla. Seed 26112619 odpov�
 - Přijde-li zima s patnáctidenním zpožděním za svatým Martinem, do rána bude na účtu o poplatek za čistý vzduch méně.
 
 
+# Ranní seed pod bodem mrazu (27. 11. v 10:00):
 ./pranostiky -n 3 -s 27112610
 
 
@@ -1227,7 +1229,7 @@ Server na posledniping.cz si každé ráno vytáhne kartu a zapíše si, že ži
 --τέχνη & kof
 ----------------------------------------------------------------------------
 
-[32] -> ATOMICKY TMP.<HOST>.<PID> + MV (BEZ FLOCK)
+[XXXII] ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU
     Jak si čtyři odlišné stroje (t520, bazina, phaser, boxC) za prosincového mrazu v osm ráno zapojily plnou 4×4 síť přes acpx a sdílený hub, proč jim pod nohy skočily proměnné SSH, symlinky /mnt/kof17 i checkout PDF přes NFS a jak se starý samizdat, deník dnes a staré poučky slévají s čerstvou kolektivní pamětí flotily.
 ----------------------------------------------------------------------------
 V osm hodin ráno 2. prosince 2026 ukazuje teploměr Observatoře rovných −2,8 °C (venku v Praze je −4,6 °C při vlhkosti 79 % a tlaku 1009,8 hPa), Měsíc v 332. synodické lunaci dosahuje fáze 0,765 a kontinentální elektrická síť 50 Hz se houpe kolem 49,988–49,990 Hz (Δ −10 až −12 mHz, stav LOCKED). V tu samou chvíli rozehrává naše čtyřuzlová flotila malou termodynamickou frašku: pracovní stanice t520 topí procesorem při 59 °C za celou redakci, malinové Raspberry Pi boxC se potí na 54 °C, bazina (permafrost) s grafikou RX 5600 XT si hoví v zimním klidu při 27 °C a pasivně chlazený Chromebook phaser (Celeron N4020, 4 GB RAM + zram) drží mnišských 20 °C.
@@ -1267,6 +1269,7 @@ Výsledek? Žádný blokující flock přes NFS: každý uzel zapisuje do vlastn
 
 
 fleet-hub write <id> steps/03-bazina.md bazina
+  (atomicky tmp.<host>.<pid> + mv, bez flock)
 
 
 

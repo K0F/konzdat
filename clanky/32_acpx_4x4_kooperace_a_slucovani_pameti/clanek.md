@@ -39,7 +39,7 @@ Výsledek? Žádný blokující `flock` přes NFS: každý uzel zapisuje do vlas
 
 ```
 fleet-hub write <id> steps/03-bazina.md bazina
-# -> atomicky tmp.<host>.<pid> + mv (bez flock)
+  (atomicky tmp.<host>.<pid> + mv, bez flock)
 ```
 
 ### 3. Slučování staré paměti s novou (`merging old knowledge`)

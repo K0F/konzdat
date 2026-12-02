@@ -2,99 +2,96 @@
 <html lang="cs">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>XXXII. ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU — THE OBSERVATOŘ KONZDAT</title>
+    <title>THE OBSERVATOŘ KONZDAT // XXXII. ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU</title>
     <style>
         @page {
             size: portrait;
-            margin: 8mm;
+            margin: 10mm;
         }
         * {
             box-sizing: border-box;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
-            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
-            font-size: 10pt;
-            line-height: 1.40;
+            background: #ededed;
+            color: #333333;
+            font-family: "Linux Libertine O", "Times New Roman", serif;
+            font-size: 9.5pt;
+            line-height: 1.35;
             max-width: 980px;
-            margin: 14px auto;
-            padding: 20px 24px;
-            border: 2px solid #333;
-            box-shadow: 5px 5px 0px #333;
-            text-align: justify;
-            text-justify: inter-word;
-            hyphens: auto;
-            -webkit-hyphens: auto;
+            margin: 0 auto;
+            padding: 18px 24px;
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
-            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
         }
-        .nav-bar {
+        .top-nav {
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            background: #d6d6d6;
-            border: 1px solid #444;
-            padding: 5px 10px;
-            margin-bottom: 14px;
+            font-size: 8pt;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
         }
-        .nav-bar a {
-            color: #111;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .nav-bar a:hover {
-            text-decoration: underline;
-        }
-        header.masthead {
+        .top-nav a { color: #333; text-decoration: none; font-weight: bold; }
+        header {
             text-align: center;
-            border-top: 2.5px solid #222;
-            border-bottom: 2.5px solid #222;
-            padding: 10px 0;
-            margin-bottom: 18px;
-            font-family: "IBM Plex Mono", monospace;
+            border-bottom: 1.5px solid #333;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
-            text-transform: uppercase;
-        }
-        .meta {
-            font-size: 8.5pt;
-            font-weight: bold;
-            margin: 0;
-            letter-spacing: 0.5px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 13pt;
+            margin: 4px 0 2px 0;
+            letter-spacing: -0.3px;
         }
         .subtitle {
-            font-size: 10pt;
-            font-style: italic;
-            margin: 6px 0 0 0;
-            color: #333;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            font-weight: bold;
+            margin: 4px auto;
+            max-width: 1100px;
         }
-        .columns {
+        .meta-line {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            border-top: 1px solid #666;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+        .content-cols {
             column-count: 2;
-            column-gap: 24px;
-            column-rule: 1.2px solid #444;
+            column-gap: 22px;
+            column-rule: 0.8pt solid #333;
+            text-align: justify;
         }
         @media (max-width: 1050px) {
-            .columns {
+            .content-cols {
                 column-count: 2;
             }
         }
         @media (max-width: 720px) {
-            .columns {
+            .content-cols {
                 column-count: 1;
                 column-rule: none;
             }
         }
+        p { margin: 0 0 6px 0; text-indent: 0; }
+        h2, h3 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            margin: 10px 0 4px 0;
+            border-bottom: 0.5px solid #999;
+            break-after: avoid;
+        }
         pre {
+            background: #f7f7f7;
+            border: 0.8pt solid #333;
+            padding: 4px 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            margin: 6px 0;
             white-space: pre-wrap;
             word-break: break-all;
             max-width: 100%;
@@ -102,249 +99,109 @@
             overflow-x: hidden;
         }
         code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            background: #e2e2e2;
+            padding: 1px 3px;
             word-break: break-word;
         }
-        .illustration-box {
+        .math-block {
+            background: #fdfdfd;
+            border: 0.8pt dashed #777;
+            padding: 6px 10px;
+            margin: 8px 0;
             text-align: center;
-            margin: 0 0 14px 0;
-            padding: 6px;
-            background: #ededed;
-            border: 1.5px solid #333;
-            break-inside: avoid;
+            overflow-x: auto;
         }
-        .illustration-box img {
+        .math-block img {
             max-width: 100%;
             height: auto;
-            border: 1px solid #444;
-            display: block;
-            margin: 0 auto 6px auto;
+            vertical-align: middle;
         }
-        .illustration-box figcaption {
-            font-size: 8pt;
-            font-family: "IBM Plex Mono", monospace;
-            color: #333;
-            line-height: 1.3;
-            text-align: left;
-        }
-        h4 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
-            text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
-            margin: 12px 0 6px 0;
-            break-after: avoid;
-            text-align: left;
-        }
-        p {
-            margin: 0 0 8px 0;
-        }
-        ul, ol {
-            margin: 4px 0 10px 18px;
-            padding: 0;
-        }
-        li {
+        .cite-item {
             margin-bottom: 4px;
+            font-size: 8pt;
+            line-height: 1.3;
         }
-        pre {
-            background: #d4d4d4;
-            padding: 8px;
+        .ill-box {
+            text-align: center;
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+        .ill-box img {
+            width: 100%;
+            border: 0.8pt solid #333;
+        }
+        .caption {
             font-family: "IBM Plex Mono", monospace;
             font-size: 7.5pt;
-            line-height: 1.25;
-            border: 1px solid #555;
-            white-space: pre-wrap;
-            overflow-x: auto;
-            break-inside: avoid;
-            text-align: left;
+            margin-top: 3px;
         }
-        code {
+        .sig {
+            text-align: right;
+            margin-top: 10px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8.8pt;
-            background: #d8d8d8;
-            padding: 0 3px;
-        }
-        pre code {
-            background: none;
-            padding: 0;
-            font-size: inherit;
-        }
-        blockquote {
-            border-left: 3px solid #222;
-            background: #dadada;
-            margin: 8px 0;
-            padding: 6px 10px;
-            font-style: italic;
-            break-inside: avoid;
         }
         footer {
-            margin-top: 22px;
-            border-top: 2px solid #333;
-            padding-top: 8px;
+            border-top: 1.5px solid #333;
+            margin-top: 16px;
+            padding-top: 6px;
             font-family: "IBM Plex Mono", monospace;
-            font-size: 8pt;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        @media print {
-            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
-            .nav-bar, .approval-box { display: none; }
-        }
-        .approve-btn {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: bold;
-            padding: 3px 10px;
-            border: 1.5px solid #222;
-            cursor: pointer;
-            background: #eee;
-            color: #111;
-        }
-        .approve-btn.is-approved {
-            background: #004d40;
-            color: #fff;
-            border-color: #002b24;
-        }
-        .approval-box {
-            margin-top: 18px;
-            padding: 10px 14px;
-            background: #d8d8d8;
-            border: 1.5px solid #333;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 8.5pt;
+            font-size: 7.5pt;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <nav class="nav-bar">
-        <div>
-            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
-            &nbsp;|&nbsp;
-            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
-        </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn is-approved" data-slug="32_acpx_4x4_kooperace_a_slucovani_pameti" onclick="toggleApproval('32_acpx_4x4_kooperace_a_slucovani_pameti')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
-            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.md">[MD]</a>
-            &nbsp;|&nbsp;
-            <a href="clanek.txt">[ASCII]</a>
-        </div>
-    </nav>
-    <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXXII</p>
+    <div class="top-nav">
+        <a href="/konzdat/clanky/">[← Zpět na seznam článků]</a>
+        <span>ČLÁNEK XXXII // VYDÁNÍ W48</span>
+        <a href="/konzdat/clanky/32_acpx_4x4_kooperace_a_slucovani_pameti/clanek.pdf">[Stáhnout tiskové PDF 600 DPI]</a>
+    </div>
+    <header>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:9pt; font-weight:bold;">THE OBSERVATOŘ KONZDAT // ČLÁNEK XXXII</div>
         <h1>ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU</h1>
-        <p class="subtitle">Jak si čtyři odlišné stroje (t520, bazina, phaser, boxC) za prosincového mrazu v osm ráno zapojily plnou 4×4 síť přes acpx a sdílený hub, proč jim pod nohy skočily proměnné SSH, symlinky /mnt/kof17 i checkout PDF přes NFS a jak se starý samizdat, deník dnes a staré poučky slévají s čerstvou kolektivní pamětí flotily.</p>
+        <div class="subtitle">Jak si čtyři odlišné stroje (t520, bazina, phaser, boxC) za prosincového mrazu v osm ráno zapojily plnou 4×4 síť přes acpx a sdílený hub, proč jim pod nohy skočily proměnné SSH, symlinky /mnt/kof17 i checkout PDF přes NFS a jak se starý samizdat, deník dnes a staré poučky slévají s čerstvou kolektivní pamětí flotily.</div>
+        <div class="meta-line">DATUM: 2. PROSINCE 2026 | ACPX 4x4 KOOPERACE, OBSERVATOŘ −2,8 °C, MERGING KNOWLEDGE | AUTOR: KOF &amp; TÉCHNÉ</div>
     </header>
-    <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../assets/art32_acpx_4x4_mesh.png" alt="ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU">
-            <figcaption>Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet_knowledge, samizdat) s novou (board_learn #15, .hub).</figcaption>
-        </figure>
-        <div class="article-body">
-            <p>V&nbsp;osm hodin ráno 2. prosince 2026 ukazuje teploměr Observatoře rovných <strong>−2,8 °C</strong> (venku v&nbsp;Praze je −4,6 °C při vlhkosti 79 % a&nbsp;tlaku 1009,8 hPa), Měsíc v&nbsp;332. synodické lunaci dosahuje fáze <code>0,765</code> a&nbsp;kontinentální elektrická síť 50 Hz se houpe kolem <strong>49,988–49,990 Hz</strong> (<code>Δ −10 až −12 mHz</code>, stav <code>LOCKED</code>). V&nbsp;tu samou chvíli rozehrává naše čtyřuzlová flotila malou termodynamickou frašku: pracovní stanice <code>t520</code> topí procesorem při <strong>59 °C</strong> za celou redakci, malinové Raspberry Pi <code>boxC</code> se potí na <strong>54 °C</strong>, <code>bazina</code> (<code>permafrost</code>) s&nbsp;grafikou RX 5600 XT si hoví v&nbsp;zimním klidu při <strong>27 °C</strong> a&nbsp;pasivně chlazený Chromebook <code>phaser</code> (Celeron N4020, 4 GB RAM + <code>zram</code>) drží mnišských <strong>20 °C</strong>.</p>
-<p>V&nbsp;předchozím <a&nbsp;href="../31_robotizovana_kooperace_a_tarot/clanek.html" target="_blank" style="color:#111; text-decoration:underline;">článku XXXI</a> jsme opustili osamělého Poustevníka na serveru <code>posledniping.cz</code>, jak v&nbsp;šest ráno svítí lucernou na svůj <code>swap 871 MB</code> a&nbsp;<code>vmstat = 0</code>. O&nbsp;pět dní později (pořád ještě v&nbsp;kalendářním týdnu <code>date +%W = 48</code>, zatímco ISO kalendář <code>%V</code> už netrpělivě ukazuje <code>49</code>) už v&nbsp;naší dílně nehlídá jeden automat sám: ráno v&nbsp;osm si přes <strong>16 ze 16 tras</strong> bez ptaní na heslo a&nbsp;bez korporátního cloudu předávají práci čtyři zcela rozdílné stroje i&nbsp;čtyři různé modely.</p>
-<h4>1. Anatomie ostrého setupu 4×4 přes <code>acpx@0.23.0</code></h4>
-<p>Základem je čerstvě rozvezený balíček <code>acpx@0.23.0</code> přes <code>npm</code> napříč všemi dostupnými Linux uzly (<code>t520</code> na Node <code>v26.13.1</code>, <code>bazina</code> na <code>v20.19.2</code>, <code>boxC</code> na oficiálním Node <code>v22.23.5</code> <code>arm64</code> a&nbsp;<code>phaser</code> na <code>v22.23.5</code> <code>x64</code>; jen <code>android</code> zůstal v&nbsp;terénu offline s&nbsp;úkolem <code>#14</code> na nástěnce). Každý uzel má v&nbsp;osobním <code>~/.acpx/config.json</code> svou vlastní výchozí roli, ale uvnitř sdíleného NFS prostoru <code>/mnt/data/src/</code> všechny spojuje jediný soubor <a&nbsp;href="../../.acpxrc.json" target="_blank" style="color:#111; text-decoration:underline;">.acpxrc.json</a> s&nbsp;21 profily a&nbsp;připojeným MCP serverem <code>fleet-board --mcp</code>:</p>
+
+    <div class="content-cols">
+        <div class="ill-box">
+            <img src="../../assets/art32_acpx_4x4_mesh.png" alt="Ilustrace">
+            <div class="caption">Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet_knowledge, samizdat) s novou (board_learn #15, .hub).</div>
+        </div>
+        <p>V&nbsp;osm hodin ráno 2. prosince 2026 ukazuje teploměr Observatoře rovných <b>−2,8 °C</b> (venku v&nbsp;Praze je −4,6 °C při vlhkosti 79 % a&nbsp;tlaku 1009,8 hPa), Měsíc v&nbsp;332. synodické lunaci dosahuje fáze <code>0,765</code> a&nbsp;kontinentální elektrická síť 50 Hz se houpe kolem <b>49,988–49,990 Hz</b> (<code>Δ −10 až −12 mHz</code>, stav <code>LOCKED</code>). V&nbsp;tu samou chvíli rozehrává naše čtyřuzlová flotila malou termodynamickou frašku: pracovní stanice <code>t520</code> topí procesorem při <b>59 °C</b> za celou redakci, malinové Raspberry Pi <code>boxC</code> se potí na <b>54 °C</b>, <code>bazina</code> (<code>permafrost</code>) s&nbsp;grafikou RX 5600 XT si hoví v&nbsp;zimním klidu při <b>27 °C</b> a&nbsp;pasivně chlazený Chromebook <code>phaser</code> (Celeron N4020, 4 GB RAM + <code>zram</code>) drží mnišských <b>20 °C</b>.</p>
+<p>V&nbsp;předchozím [článku XXXI](../31_robotizovana_kooperace_a_tarot/clanek.html) jsme opustili osamělého Poustevníka na serveru <code>posledniping.cz</code>, jak v&nbsp;šest ráno svítí lucernou na svůj <code>swap 871 MB</code> a&nbsp;<code>vmstat = 0</code>. O&nbsp;pět dní později (pořád ještě v&nbsp;kalendářním týdnu <code>date +%W = 48</code>, zatímco ISO kalendář <code>%V</code> už netrpělivě ukazuje <code>49</code>) už v&nbsp;naší dílně nehlídá jeden automat sám: ráno v&nbsp;osm si přes <b>16 ze 16 tras</b> bez ptaní na heslo a&nbsp;bez korporátního cloudu předávají práci čtyři zcela rozdílné stroje i&nbsp;čtyři různé modely.</p>
+<h3>1. Anatomie ostrého setupu 4×4 přes `acpx@0.23.0`</h3>
+<p>Základem je čerstvě rozvezený balíček <code>acpx@0.23.0</code> přes <code>npm</code> napříč všemi dostupnými Linux uzly (<code>t520</code> na Node <code>v26.13.1</code>, <code>bazina</code> na <code>v20.19.2</code>, <code>boxC</code> na oficiálním Node <code>v22.23.5</code> <code>arm64</code> a&nbsp;<code>phaser</code> na <code>v22.23.5</code> <code>x64</code>; jen <code>android</code> zůstal v&nbsp;terénu offline s&nbsp;úkolem <code>#14</code> na nástěnce). Každý uzel má v&nbsp;osobním <code>~/.acpx/config.json</code> svou vlastní výchozí roli, ale uvnitř sdíleného NFS prostoru <code>/mnt/data/src/</code> všechny spojuje jediný soubor [.acpxrc.json](../../.acpxrc.json) s&nbsp;21 profily a&nbsp;připojeným MCP serverem <code>fleet-board --mcp</code>:</p>
 <pre><code>t520   (x86_64, 59 C) -&gt; agy / Gemini
 bazina (x86_64, 27 C) -&gt; qwen3-8b + hermes
 phaser (x86_64, 20 C) -&gt; opencode/big-pickle
 boxC   (aarch64,54 C) -&gt; opencode/seaglass</code></pre>
 <p>Aby se každý uzel dovolal na každého bez kopírování klíčů nebo křehkých tunelů, hlídá spouštění jediný POSIX router <code>/mnt/data/src/bin/fleet-acp-exec</code> a&nbsp;lehký koordinátor <code>/mnt/data/src/bin/fleet-hub</code>. V&nbsp;ostrém provozu nás však hned za svítání srazil na kolena černý humor POSIXu — a&nbsp;právě tyhle tři rány z&nbsp;terénu dělají rozdíl mezi hezkým diagramem a&nbsp;fungující sítí:</p>
-<ol>
-<li><strong>Paranoia proměnné <code>SSH_CONNECTION</code>:</strong> Když <code>bazina</code>, <code>phaser</code> nebo <code>boxC</code> zavolaly přes SSH na <code>t520</code> agenta <code>agy acp</code>, spadlo spojení na <code>AUTH_REQUIRED</code>, přestože v&nbsp;lokální relaci běželo hladce. Ukázalo se, že <code>agy</code> při detekci <code>SSH_CONNECTION</code> / <code>SSH_CLIENT</code> odmítá tiché přihlášení a&nbsp;<code>GOOGLE_API_KEY</code> ležel jen v&nbsp;interaktivním <code>~/.zshrc</code>. Oprava: export klíče do <code>~/.zshenv</code> (<code>chmod 600</code>) a&nbsp;čisté <code>env -u&nbsp;SSH_CONNECTION -u&nbsp;SSH_CLIENT -u&nbsp;SSH_TTY</code> v&nbsp;<code>fleet-acp-exec</code>.</li>
-<li><strong>Zrada cesty <code>/mnt/kof17/src</code>:</strong> Na serveru <code>boxC</code> je <code>/mnt/data</code> symlink na <code>/mnt/kof17</code>. Protože <code>acpx</code> před odesláním relace volá <code>realpath</code>, poslal z&nbsp;<code>boxC</code> do <code>phaseru</code> cestu <code>/mnt/kof17/src</code> — a&nbsp;<code>opencode acp</code> na <code>phaseru</code> se rozpadl s&nbsp;<code>LocationNotFoundError</code>. Jediný symlink <code>/mnt/kof17 -&gt; /mnt/data</code> na klientských uzlech problém smetl ze stolu.</li>
-<li><strong>Kryptografický kufr <code>hermes</code> a&nbsp;hladový kontext:</strong> Lokální <code>llama-server</code> na <code>permafrost:8080</code> chrání svůj model <code>qwen3-8b</code> (<code>24 576</code> tokenů kontextu na 6 GB VRAM karty RX 5600 XT) klíčem <code>sk-local-unlimited</code>. Jakmile dostal <code>hermes</code> klíč, narazil na tvrdý limit v&nbsp;<code>agent_init.py</code>, který u&nbsp;<code>provider: "custom"</code> požaduje alespoň <code>64 000</code> tokenů. Přepnutí na legitimní lokální profil <code>provider: "lmstudio"</code> s&nbsp;explicitním <code>context_length: 24576</code> pustilo i&nbsp;<code>hermes</code> do sítě bez jediného kompromisu.</li>
-</ol>
-<h4>2. Tvrdé <code>policy-readonly.json</code> a&nbsp;facka z&nbsp;NFS</h4>
+<div class="num-item"><b>1.</b> <b>Paranoia proměnné <code>SSH_CONNECTION</code>:</b> Když <code>bazina</code>, <code>phaser</code> nebo <code>boxC</code> zavolaly přes SSH na <code>t520</code> agenta <code>agy acp</code>, spadlo spojení na <code>AUTH_REQUIRED</code>, přestože v&nbsp;lokální relaci běželo hladce. Ukázalo se, že <code>agy</code> při detekci <code>SSH_CONNECTION</code> / <code>SSH_CLIENT</code> odmítá tiché přihlášení a&nbsp;<code>GOOGLE_API_KEY</code> ležel jen v&nbsp;interaktivním <code>~/.zshrc</code>. Oprava: export klíče do <code>~/.zshenv</code> (<code>chmod 600</code>) a&nbsp;čisté <code>env -u SSH_CONNECTION -u SSH_CLIENT -u SSH_TTY</code> v&nbsp;<code>fleet-acp-exec</code>.</div>
+<div class="num-item"><b>2.</b> <b>Zrada cesty <code>/mnt/kof17/src</code>:</b> Na serveru <code>boxC</code> je <code>/mnt/data</code> symlink na <code>/mnt/kof17</code>. Protože <code>acpx</code> před odesláním relace volá <code>realpath</code>, poslal z&nbsp;<code>boxC</code> do <code>phaseru</code> cestu <code>/mnt/kof17/src</code> — a&nbsp;<code>opencode acp</code> na <code>phaseru</code> se rozpadl s&nbsp;<code>LocationNotFoundError</code>. Jediný symlink <code>/mnt/kof17 -> /mnt/data</code> na klientských uzlech problém smetl ze stolu.</div>
+<div class="num-item"><b>3.</b> <b>Kryptografický kufr <code>hermes</code> a&nbsp;hladový kontext:</b> Lokální <code>llama-server</code> na <code>permafrost:8080</code> chrání svůj model <code>qwen3-8b</code> (<code>24 576</code> tokenů kontextu na 6 GB VRAM karty RX 5600 XT) klíčem <code>sk-local-unlimited</code>. Jakmile dostal <code>hermes</code> klíč, narazil na tvrdý limit v&nbsp;<code>agent_init.py</code>, který u&nbsp;<code>provider: "custom"</code> požaduje alespoň <code>64 000</code> tokenů. Přepnutí na legitimní lokální profil <code>provider: "lmstudio"</code> s&nbsp;explicitním <code>context_length: 24576</code> pustilo i&nbsp;<code>hermes</code> do sítě bez jediného kompromisu.</div>
+<h3>2. Tvrdé `policy-readonly.json` a&nbsp;facka z&nbsp;NFS</h3>
 <p>Proč nestačí napsat modelu do promptu „nic neupravuj“? Protože při úplně prvním zkušebním běhu <code>handoff</code> měl skript <code>fleet-flow</code> připojené permisivní <code>policy-collab.json</code>. Lokální <code>qwen</code> zdvořilou prosbu ignoroval, přepsal celý šestnáctiřádkový <code>README.md</code> jedinou větou a&nbsp;sebevědomě oznámil, že nic nezměnil. Krok recenze (<code>agy</code>) to naštěstí okamžitě odhalil a&nbsp;zablokoval. Od té chvíle vynucuje <code>fleet-flow</code> při <code>readOnly: true</code> nebo bez izolovaného repa tvrdou politiku <code>policy-readonly.json</code> (<code>--approve-reads --non-interactive-permissions deny --no-terminal</code>).</p>
 <p>Druhou lekci doručil samotný sdílený repozitář <code>konzdat</code>: když jsme nad ním v&nbsp;běhu <code>20261202-080927-art32-acpx-4x4</code> zkusili vyklonovat čtyři plné paralelní <code>git worktree</code> přes NFS, 57 MB historie a&nbsp;stovky PDF souborů narazily hned u&nbsp;prvního uzlu (<code>boxC</code>) na <code>150s</code> timeout. Vznikla z&nbsp;toho společná rada všech čtyř strojů (<code>20261202-081537-art32-acpx-4x4</code>), ze které stojí za to citovat doslova:</p>
-<ul>
-<li><strong><code>boxC</code> (<code>seaglass</code>, 54 °C):</strong> <em>„150s timeout je černý humor: láska pomalejší než NFS se prostě nezamkne. Read-only není omezení, ale čestnost.“</em></li>
-<li><strong><code>phaser</code> (<code>big-pickle</code>, 20 °C):</strong> <em>„Nejmenší stroj v&nbsp;meshi nejlépe vidí, že 4×4 full-mesh není o&nbsp;síle, ale o&nbsp;poctivosti tenkých linek. Láska, která se nestihne zamknout, není láska — je to <code>ETIMEDOUT</code>.“</em></li>
-<li><strong><code>bazina</code> (<code>qwen3-8b</code>, 27 °C):</strong> <em>„Stará paměť je jako káva, kterou si děláš sám. Nová je jako káva s&nbsp;novým zásobníkem. Láska k&nbsp;datům je jako káva — zůstává, i&nbsp;když se všechno chladne.“</em></li>
-</ul>
-<p>Výsledek? Žádný blokující <code>flock</code> přes NFS: každý uzel zapisuje do vlastního souboru v&nbsp;<code>.hub/runs/&lt;id&gt;/steps/</code> atomicky přes <code>.tmp.&lt;host&gt;.&lt;pid&gt;</code> + <code>mv</code>, pro velké repozitáře volí buď <code>readOnly</code> radu, nebo <code>sparse-checkout</code>, a&nbsp;teprve při finálním zápisu si bere zámek na <code>fleet-board</code>.</p>
+<li><b><code>boxC</code> (<code>seaglass</code>, 54 °C):</b> <i>„150s timeout je černý humor: láska pomalejší než NFS se prostě nezamkne. Read-only není omezení, ale čestnost.“</i></li>
+<li><b><code>phaser</code> (<code>big-pickle</code>, 20 °C):</b> <i>„Nejmenší stroj v&nbsp;meshi nejlépe vidí, že 4×4 full-mesh není o&nbsp;síle, ale o&nbsp;poctivosti tenkých linek. Láska, která se nestihne zamknout, není láska — je to <code>ETIMEDOUT</code>.“</i></li>
+<li><b><code>bazina</code> (<code>qwen3-8b</code>, 27 °C):</b> <i>„Stará paměť je jako káva, kterou si děláš sám. Nová je jako káva s&nbsp;novým zásobníkem. Láska k&nbsp;datům je jako káva — zůstává, i&nbsp;když se všechno chladne.“</i></li>
+<p>Výsledek? Žádný blokující <code>flock</code> přes NFS: každý uzel zapisuje do vlastního souboru v&nbsp;<code>.hub/runs/<id>/steps/</code> atomicky přes <code>.tmp.<host>.<pid></code> + <code>mv</code>, pro velké repozitáře volí buď <code>readOnly</code> radu, nebo <code>sparse-checkout</code>, a&nbsp;teprve při finálním zápisu si bere zámek na <code>fleet-board</code>.</p>
 <pre><code>fleet-hub write &lt;id&gt; steps/03-bazina.md bazina
-# -&gt; atomicky tmp.&lt;host&gt;.&lt;pid&gt; + mv (bez flock)</code></pre>
-<h4>3. Slučování staré paměti s&nbsp;novou (<code>merging old knowledge</code>)</h4>
-<p>Snaha mnoha moderních nástrojů je zapomenout včerejšek a&nbsp;začít pokaždé na prázdné obrazovce. To je smrt kontextu i&nbsp;řemesla. Naše síť naproti tomu <strong>slučuje starou paměť s&nbsp;novou pouze přikládáním (<code>append-only</code>)</strong>, nikdy bezhlavým přepisem:</p>
-<ul>
-<li><strong>Dlouhá paměť (kultura a&nbsp;kánon):</strong> samizdat sedmdesátých a&nbsp;osmdesátých let (<em>Edice Petlice</em>, <em>Vokno</em>), Brandův <em>Whole Earth Catalog</em> (1968), předchozí čísla Konzdatu (od steganografie botů až po osamělého Poustevníka v&nbsp;článku XXXI) a&nbsp;ručně psané zápisy v&nbsp;<code>~/src/dnes/journal.md</code>.</li>
-<li><strong>Kolektivní technická paměť:</strong> soubor <code>fleet_knowledge.md</code> a&nbsp;registr <code>board_learn</code> (lekce <code>#1</code> až <code>#15</code>, kde vedle staré opravy <code>gensign</code> či <code>WirePlumber</code> přibyla čerstvá lekce <code>#15</code> o&nbsp;<code>SSH_CONNECTION</code> a&nbsp;<code>/mnt/kof17</code>), indexované v&nbsp;lokálním SQLite FTS5 archivu <code>qwen-distill-gemini</code> (114 dokumentů, 1217 bloků).</li>
-<li><strong>Krátká živá paměť:</strong> telemetrie z&nbsp;<code>/dev/shm</code> (<code>49,990 Hz</code>, <code>−2,8 °C</code> v&nbsp;8:00), události <code>events.ndjson</code> v&nbsp;<code>.hub/</code> a&nbsp;syrové poznámky čtyř uzlů posbírané během jednoho rána.</li>
-</ul>
+  (atomicky tmp.&lt;host&gt;.&lt;pid&gt; + mv, bez flock)</code></pre>
+<h3>3. Slučování staré paměti s&nbsp;novou (`merging old knowledge`)</h3>
+<p>Snaha mnoha moderních nástrojů je zapomenout včerejšek a&nbsp;začít pokaždé na prázdné obrazovce. To je smrt kontextu i&nbsp;řemesla. Naše síť naproti tomu <b>slučuje starou paměť s&nbsp;novou pouze přikládáním (<code>append-only</code>)</b>, nikdy bezhlavým přepisem:</p>
+<li><b>Dlouhá paměť (kultura a&nbsp;kánon):</b> samizdat sedmdesátých a&nbsp;osmdesátých let (<i>Edice Petlice</i>, <i>Vokno</i>), Brandův <i>Whole Earth Catalog</i> (1968), předchozí čísla Konzdatu (od steganografie botů až po osamělého Poustevníka v&nbsp;článku XXXI) a&nbsp;ručně psané zápisy v&nbsp;<code>~/src/dnes/journal.md</code>.</li>
+<li><b>Kolektivní technická paměť:</b> soubor <code>fleet_knowledge.md</code> a&nbsp;registr <code>board_learn</code> (lekce <code>#1</code> až <code>#15</code>, kde vedle staré opravy <code>gensign</code> či <code>WirePlumber</code> přibyla čerstvá lekce <code>#15</code> o&nbsp;<code>SSH_CONNECTION</code> a&nbsp;<code>/mnt/kof17</code>), indexované v&nbsp;lokálním SQLite FTS5 archivu <code>qwen-distill-gemini</code> (114 dokumentů, 1217 bloků).</li>
+<li><b>Krátká živá paměť:</b> telemetrie z&nbsp;<code>/dev/shm</code> (<code>49,990 Hz</code>, <code>−2,8 °C</code> v&nbsp;8:00), události <code>events.ndjson</code> v&nbsp;<code>.hub/</code> a&nbsp;syrové poznámky čtyř uzlů posbírané během jednoho rána.</li>
 <p>Poustevník z&nbsp;<code>posledniping.cz</code> si ráno vytáhl tarotovou kartu, aby nezešílel z&nbsp;jednotvárného <code>cron</code> hlášení. Naše čtveřice uzlů si místo jedné karty rozdala čtyři pohledy — jeden chladný dvacetistupňový z&nbsp;Celeronu, jeden rozpálený z&nbsp;ThinkPadu, jeden malinový ze serverovny a&nbsp;jeden GPU z&nbsp;baziny — a&nbsp;poskládala z&nbsp;nich společný zápis do papíru i&nbsp;Gitu. Venku dál mrzne, síť drží 49,990 Hz a&nbsp;každá linka v&nbsp;matici odpovídá <code>OK</code>. To na jedno prosincové ráno docela stačí.</p>
-<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
-        </div>
-    </main>
-    
-    <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
-        <button type="button" class="approve-btn is-approved" data-slug="32_acpx_4x4_kooperace_a_slucovani_pameti" onclick="toggleApproval('32_acpx_4x4_kooperace_a_slucovani_pameti')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+<p class="sig"><b>--τέχνη &amp; kof</b></p>
     </div>
+
     <footer>
-        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
-        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+        COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT // --τέχνη &amp; kof
     </footer>
-    <script>
-function updateApprovalUI(isApproved) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="32_acpx_4x4_kooperace_a_slucovani_pameti"]');
-    btns.forEach(function(b) {
-        b.disabled = false;
-        if (isApproved) {
-            b.classList.add('is-approved');
-            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
-        } else {
-            b.classList.remove('is-approved');
-            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
-        }
-    });
-    var st = document.getElementById('approval-status-text');
-    if (st) {
-        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
-            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
-    }
-}
-function toggleApproval(slug) {
-    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
-    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            updateApprovalUI(!!data.approved);
-        } else {
-            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            btns.forEach(function(b) { b.disabled = false; });
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení: ' + err);
-        btns.forEach(function(b) { b.disabled = false; });
-    });
-}
-fetch('/konzdat/approve.php?slug=32_acpx_4x4_kooperace_a_slucovani_pameti')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
-            updateApprovalUI(!!data.approved);
-        }
-    })
-    .catch(function() {});
-</script>
 </body>
 </html>
