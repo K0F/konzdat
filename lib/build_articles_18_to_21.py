@@ -211,6 +211,18 @@ ARTICLES = [
         "caption": "Obr. 31: Tři arkány robotizované kooperace – Mág (fleet-board zadání), Poustevník (osamělý server posledniping.cz se swapem 871 MB a nulovým vmstatem) a Kolo štěstí (atomické zámky .locks napříč čtyřmi uzly).",
         "date": "27. LISTOPADU 2026",
         "issue": "W48"
+    },
+    {
+        "slug": "32_acpx_4x4_kooperace_a_slucovani_pameti",
+        "orientation": "portrait",
+        "num": "XXXII",
+        "title": "ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU",
+        "subtitle": "Jak si čtyři odlišné stroje (t520, bazina, phaser, boxC) za prosincového mrazu v osm ráno zapojily plnou 4×4 síť přes acpx a sdílený hub, proč jim pod nohy skočily proměnné SSH, symlinky /mnt/kof17 i checkout PDF přes NFS a jak se starý samizdat, deník dnes a staré poučky slévají s čerstvou kolektivní pamětí flotily.",
+        "rubric": "ACPX 4x4 KOOPERACE, OBSERVATOŘ −2,8 °C, MERGING KNOWLEDGE",
+        "ill": "assets/art32_acpx_4x4_mesh.png",
+        "caption": "Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet_knowledge, samizdat) s novou (board_learn #15, .hub).",
+        "date": "2. PROSINCE 2026",
+        "issue": "W48"
     }
 ]
 

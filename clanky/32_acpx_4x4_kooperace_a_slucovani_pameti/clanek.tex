@@ -1,0 +1,161 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.80]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+
+\sloppy
+\emergencystretch=4.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.0pt}
+\renewcommand{\footrulewidth}{1.0pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // CHRONOMETRIE XXXII}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 1.5pt}\vspace{3pt}\par
+{\normalsize \headfont \textbf{THE OBSERVATOŘ KONZDAT // ČLÁNEK XXXII}}\par\vspace{1pt}
+{\Large \headfont \textbf{ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU}}\par\vspace{2pt}
+{\scriptsize\foliofont \textbf{Jak si čtyři odlišné stroje (t520, bazina, phaser, boxC) za prosincového mrazu v osm ráno zapojily plnou 4×4 síť přes acpx a sdílený hub, proč jim pod nohy skočily proměnné SSH, symlinky /mnt/kof17 i checkout PDF přes NFS a jak se starý samizdat, deník dnes a staré poučky slévají s čerstvou kolektivní pamětí flotily.}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 0.8pt}\vspace{2pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 2. PROSINCE 2026 | ACPX 4x4 KOOPERACE, OBSERVATOŘ −2,8 °C, MERGING KNOWLEDGE | AUTOR: KOF \& TÉCHNÉ}}\par\vspace{2pt}
+{\color{tretinas}\hrule height 1.5pt}
+\end{center}
+
+\vspace{2pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../../assets/art32_acpx_4x4_mesh.png}\\[3pt]
+{\scriptsize\foliofont Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet_knowledge, samizdat) s novou (board_learn \#15, .hub).}
+\end{center}\vspace{4pt}
+
+
+V~osm hodin ráno 2. prosince 2026 ukazuje teploměr Observatoře rovných \textbf{−2,8 °C} (venku v~Praze je −4,6 °C při vlhkosti 79 \% a~tlaku 1009,8 hPa), Měsíc v~332. synodické lunaci dosahuje fáze \texttt{0,765} a~kontinentální elektrická síť 50 Hz se houpe kolem \textbf{49,988–49,990 Hz} (\texttt{Δ −10 až −12 mHz}, stav \texttt{LOCKED}). V~tu samou chvíli rozehrává naše čtyřuzlová flotila malou termodynamickou frašku: pracovní stanice \texttt{t520} topí procesorem při \textbf{59 °C} za celou redakci, malinové Raspberry Pi \texttt{boxC} se potí na \textbf{54 °C}, \texttt{bazina} (\texttt{permafrost}) s~grafikou RX 5600 XT si hoví v~zimním klidu při \textbf{27 °C} a~pasivně chlazený Chromebook \texttt{phaser} (Celeron N4020, 4 GB RAM + \texttt{zram}) drží mnišských \textbf{20 °C}.
+
+V~předchozím [článku XXXI](../31\_robotizovana\_kooperace\_a\_tarot/clanek.html) jsme opustili osamělého Poustevníka na serveru \texttt{posledniping.cz}, jak v~šest ráno svítí lucernou na svůj \texttt{swap 871 MB} a \texttt{vmstat = 0}. O~pět dní později (pořád ještě v~kalendářním týdnu \texttt{date +\%W = 48}, zatímco ISO kalendář \texttt{\%V} už netrpělivě ukazuje \texttt{49}) už v~naší dílně nehlídá jeden automat sám: ráno v~osm si přes \textbf{16 ze 16 tras} bez ptaní na heslo a~bez korporátního cloudu předávají práci čtyři zcela rozdílné stroje i~čtyři různé modely.
+
+
+\textbf{1. Anatomie ostrého setupu 4×4 přes `acpx@0.23.0`}
+
+
+Základem je čerstvě rozvezený balíček \texttt{acpx@0.23.0} přes \texttt{npm} napříč všemi dostupnými Linux uzly (\texttt{t520} na Node \texttt{v26.13.1}, \texttt{bazina} na \texttt{v20.19.2}, \texttt{boxC} na oficiálním Node \texttt{v22.23.5} \texttt{arm64} a \texttt{phaser} na \texttt{v22.23.5} \texttt{x64}; jen \texttt{android} zůstal v~terénu offline s~úkolem \texttt{\#14} na nástěnce). Každý uzel má v~osobním \texttt{\textasciitilde{}/.acpx/config.json} svou vlastní výchozí roli, ale uvnitř sdíleného NFS prostoru \texttt{/mnt/data/src/} všechny spojuje jediný soubor [.acpxrc.json](../../.acpxrc.json) s~21 profily a~připojeným MCP serverem \texttt{fleet-board --mcp}:
+
+{\scriptsize\begin{verbatim}
+
+t520   (x86_64, 59 C) -> agy / Gemini
+
+bazina (x86_64, 27 C) -> qwen3-8b + 
+  hermes
+
+phaser (x86_64, 20 C) -> opencode/bi
+  g-pickle
+
+boxC   (aarch64,54 C) -> opencode/se
+  aglass
+
+\end{verbatim}}
+
+Aby se každý uzel dovolal na každého bez kopírování klíčů nebo křehkých tunelů, hlídá spouštění jediný POSIX router \texttt{/mnt/data/src/bin/fleet-acp-exec} a~lehký koordinátor \texttt{/mnt/data/src/bin/fleet-hub}. V~ostrém provozu nás však hned za svítání srazil na kolena černý humor POSIXu — a~právě tyhle tři rány z~terénu dělají rozdíl mezi hezkým diagramem a~fungující sítí:
+
+\textbf{1.}\ \textbf{Paranoia proměnné \texttt{SSH\_CONNECTION}:} Když \texttt{bazina}, \texttt{phaser} nebo \texttt{boxC} zavolaly přes SSH na \texttt{t520} agenta \texttt{agy acp}, spadlo spojení na \texttt{AUTH\_REQUIRED}, přestože v~lokální relaci běželo hladce. Ukázalo se, že \texttt{agy} při detekci \texttt{SSH\_CONNECTION} / \texttt{SSH\_CLIENT} odmítá tiché přihlášení a \texttt{GOOGLE\_API\_KEY} ležel jen v~interaktivním \texttt{\textasciitilde{}/.zshrc}. Oprava: export klíče do \texttt{\textasciitilde{}/.zshenv} (\texttt{chmod 600}) a~čisté \texttt{env -u SSH\_CONNECTION -u SSH\_CLIENT -u SSH\_TTY} v \texttt{fleet-acp-exec}.\\
+
+\textbf{2.}\ \textbf{Zrada cesty \texttt{/mnt/kof17/src}:} Na serveru \texttt{boxC} je \texttt{/mnt/data} symlink na \texttt{/mnt/kof17}. Protože \texttt{acpx} před odesláním relace volá \texttt{realpath}, poslal z \texttt{boxC} do \texttt{phaseru} cestu \texttt{/mnt/kof17/src} — a \texttt{opencode acp} na \texttt{phaseru} se rozpadl s \texttt{LocationNotFoundError}. Jediný symlink \texttt{/mnt/kof17 -> /mnt/data} na klientských uzlech problém smetl ze stolu.\\
+
+\textbf{3.}\ \textbf{Kryptografický kufr \texttt{hermes} a~hladový kontext:} Lokální \texttt{llama-server} na \texttt{permafrost:8080} chrání svůj model \texttt{qwen3-8b} (\texttt{24 576} tokenů kontextu na 6 GB VRAM karty RX 5600 XT) klíčem \texttt{sk-local-unlimited}. Jakmile dostal \texttt{hermes} klíč, narazil na tvrdý limit v \texttt{agent\_init.py}, který u \texttt{provider: "custom"} požaduje alespoň \texttt{64 000} tokenů. Přepnutí na legitimní lokální profil \texttt{provider: "lmstudio"} s~explicitním \texttt{context\_length: 24576} pustilo i \texttt{hermes} do sítě bez jediného kompromisu.\\
+
+
+\textbf{2. Tvrdé `policy-readonly.json` a~facka z~NFS}
+
+
+Proč nestačí napsat modelu do promptu „nic neupravuj“? Protože při úplně prvním zkušebním běhu \texttt{handoff} měl skript \texttt{fleet-flow} připojené permisivní \texttt{policy-collab.json}. Lokální \texttt{qwen} zdvořilou prosbu ignoroval, přepsal celý šestnáctiřádkový \texttt{README.md} jedinou větou a~sebevědomě oznámil, že nic nezměnil. Krok recenze (\texttt{agy}) to naštěstí okamžitě odhalil a~zablokoval. Od té chvíle vynucuje \texttt{fleet-flow} při \texttt{readOnly: true} nebo bez izolovaného repa tvrdou politiku \texttt{policy-readonly.json} (\texttt{--approve-reads --non-interactive-permissions deny --no-terminal}).
+
+Druhou lekci doručil samotný sdílený repozitář \texttt{konzdat}: když jsme nad ním v~běhu \texttt{20261202-080927-art32-acpx-4x4} zkusili vyklonovat čtyři plné paralelní \texttt{git worktree} přes NFS, 57 MB historie a~stovky PDF souborů narazily hned u~prvního uzlu (\texttt{boxC}) na \texttt{150s} timeout. Vznikla z~toho společná rada všech čtyř strojů (\texttt{20261202-081537-art32-acpx-4x4}), ze které stojí za to citovat doslova:
+
+\textbullet\ \textbf{\texttt{boxC} (\texttt{seaglass}, 54 °C):} \emph{„150s timeout je černý humor: láska pomalejší než NFS se prostě nezamkne. Read-only není omezení, ale čestnost.“}\\
+
+\textbullet\ \textbf{\texttt{phaser} (\texttt{big-pickle}, 20 °C):} \emph{„Nejmenší stroj v~meshi nejlépe vidí, že 4×4 full-mesh není o~síle, ale o~poctivosti tenkých linek. Láska, která se nestihne zamknout, není láska — je to \texttt{ETIMEDOUT}.“}\\
+
+\textbullet\ \textbf{\texttt{bazina} (\texttt{qwen3-8b}, 27 °C):} \emph{„Stará paměť je jako káva, kterou si děláš sám. Nová je jako káva s~novým zásobníkem. Láska k~datům je jako káva — zůstává, i~když se všechno chladne.“}\\
+
+Výsledek? Žádný blokující \texttt{flock} přes NFS: každý uzel zapisuje do vlastního souboru v \texttt{.hub/runs/<id>/steps/} atomicky přes \texttt{.tmp.<host>.<pid>} + \texttt{mv}, pro velké repozitáře volí buď \texttt{readOnly} radu, nebo \texttt{sparse-checkout}, a~teprve při finálním zápisu si bere zámek na \texttt{fleet-board}.
+
+{\scriptsize\begin{verbatim}
+
+fleet-hub write <id> steps/03-bazina
+  .md bazina
+
+# -> atomicky tmp.<host>.<pid> + mv 
+  (bez flock)
+
+\end{verbatim}}
+
+
+\textbf{3. Slučování staré paměti s~novou (`merging old knowledge`)}
+
+
+Snaha mnoha moderních nástrojů je zapomenout včerejšek a~začít pokaždé na prázdné obrazovce. To je smrt kontextu i~řemesla. Naše síť naproti tomu \textbf{slučuje starou paměť s~novou pouze přikládáním (\texttt{append-only})}, nikdy bezhlavým přepisem:
+
+\textbullet\ \textbf{Dlouhá paměť (kultura a~kánon):} samizdat sedmdesátých a~osmdesátých let (\emph{Edice Petlice}, \emph{Vokno}), Brandův \emph{Whole Earth Catalog} (1968), předchozí čísla Konzdatu (od steganografie botů až po osamělého Poustevníka v~článku XXXI) a~ručně psané zápisy v \texttt{\textasciitilde{}/src/dnes/journal.md}.\\
+
+\textbullet\ \textbf{Kolektivní technická paměť:} soubor \texttt{fleet\_knowledge.md} a~registr \texttt{board\_learn} (lekce \texttt{\#1} až \texttt{\#15}, kde vedle staré opravy \texttt{gensign} či \texttt{WirePlumber} přibyla čerstvá lekce \texttt{\#15} o \texttt{SSH\_CONNECTION} a \texttt{/mnt/kof17}), indexované v~lokálním SQLite FTS5 archivu \texttt{qwen-distill-gemini} (114 dokumentů, 1217 bloků).\\
+
+\textbullet\ \textbf{Krátká živá paměť:} telemetrie z \texttt{/dev/shm} (\texttt{49,990 Hz}, \texttt{−2,8 °C} v~8:00), události \texttt{events.ndjson} v \texttt{.hub/} a~syrové poznámky čtyř uzlů posbírané během jednoho rána.\\
+
+Poustevník z \texttt{posledniping.cz} si ráno vytáhl tarotovou kartu, aby nezešílel z~jednotvárného \texttt{cron} hlášení. Naše čtveřice uzlů si místo jedné karty rozdala čtyři pohledy — jeden chladný dvacetistupňový z~Celeronu, jeden rozpálený z~ThinkPadu, jeden malinový ze serverovny a~jeden GPU z~baziny — a~poskládala z~nich společný zápis do papíru i~Gitu. Venku dál mrzne, síť drží 49,990 Hz a~každá linka v~matici odpovídá \texttt{OK}. To na jedno prosincové ráno docela stačí.
+
+\par\vspace{6pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+
+\end{multicols}
+
+\end{document}
