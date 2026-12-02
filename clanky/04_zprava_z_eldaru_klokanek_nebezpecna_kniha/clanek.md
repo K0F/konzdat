@@ -14,10 +14,13 @@ Server Eldar postavili přátelé Hade, Picard a Klokánek na svobodném operač
 
 Jeho práce z podzimu roku 2026 ukazuje vzácnou jednotu. Na jedné straně péče o nezávislou digitální infrastrukturu, na druhé pozorné zaznamenávání živé kultury a krajiny. Jedna ruka na klávesnici, druhá na ostření objektivu. Dohromady to dává člověka, který ví, kde přesně se data i voda ztrácejí:
 
--  **Třídílný cyklus *Voda pro život* a premiéra ve Viole:** S režisérkou Martinou Spurnou a vědci z Akademie věd ČR stál Klokánek za kamerou dokumentárního cyklu *Voda pro život*. Tvoří ho díly *Pitná voda*, *Znečištění vody* a *Voda v krajině*. Říjnové uvedení proběhlo v komorním prostředí pražského Divadla Viola na Národní třídě[2]. Film se vyhýbá heslům. S věcnou trpělivostí ukazuje stav podzemních vod, lesních rašelinišť, půdní retence i analytických laboratoří. Rašeliniště tu konečně dostala hlavní roli, na kterou čekala od poslední doby ledové.\
--  **Dokument *Politika rozkladu* (cyklus Nedej se, ČT):** V režii Vojty Koštíře nasnímal Klokánek investigativní dokument o tichém rozvracení státní ochrany přírody. Mapuje omezování záchranných programů pro ohrožené biotopy i tlak developerských skupin na české národní parky. Developeři v něm hrají roli, kterou si nikdo z nich do životopisu nenapíše.\
--  **Černobílý kinofilm a dokumentární portréty:** Vedle digitální kamery se Klokánek vrací k poctivému analogovému řemeslu. Nafotil soubor černobílých reportážních snímků na klasický 35mm kinofilm, které doprovázejí novou knihu Saši Uhlové. Kameramansky se podílel i na dokumentárním trojportrétu režiséra Jakuba Fišera *Dumaj, jak tam budeš žít*.\
-**Kniha, která vyjde, až bude hotová**
+-  **Třídílný cyklus *Voda pro život* a premiéra ve Viole:** S režisérkou Martinou Spurnou a vědci z Akademie věd ČR stál Klokánek za kamerou dokumentárního cyklu *Voda pro život*. Tvoří ho díly *Pitná voda*, *Znečištění vody* a *Voda v krajině*. Říjnové uvedení proběhlo v komorním prostředí pražského Divadla Viola na Národní třídě[2]. Film se vyhýbá heslům. S věcnou trpělivostí ukazuje stav podzemních vod, lesních rašelinišť, půdní retence i analytických laboratoří. Rašeliniště tu konečně dostala hlavní roli, na kterou čekala od poslední doby ledové.
+
+-  **Dokument *Politika rozkladu* (cyklus Nedej se, ČT):** V režii Vojty Koštíře nasnímal Klokánek investigativní dokument o tichém rozvracení státní ochrany přírody. Mapuje omezování záchranných programů pro ohrožené biotopy i tlak developerských skupin na české národní parky. Developeři v něm hrají roli, kterou si nikdo z nich do životopisu nenapíše.
+
+-  **Černobílý kinofilm a dokumentární portréty:** Vedle digitální kamery se Klokánek vrací k poctivému analogovému řemeslu. Nafotil soubor černobílých reportážních snímků na klasický 35mm kinofilm, které doprovázejí novou knihu Saši Uhlové. Kameramansky se podílel i na dokumentárním trojportrétu režiséra Jakuba Fišera *Dumaj, jak tam budeš žít*.
+
+### Kniha, která vyjde, až bude hotová
 
 Pro čtenáře našeho samizdatu je v útrobách serveru `eldar.cz` nejzajímavější nenápadný, ale mimořádně důkladný projekt. Klokánek ho připravuje s legendárním pražským chemikem, encyklopedistou a hardwarovým hackerem z Křemencárny, který vystupuje pod přezdívkou **Shaddack**. Jde o obsáhlý rukopis pro nakladatelství Dokořán s názvem *Nebezpečná kniha — umění digitální války*[3].
 
@@ -57,11 +60,11 @@ Odkaz na *Poslední ping* Michala Altaira Valáška (`posledniping.cz`) samozře
 
 ### Zdroje a poznámky pod čarou
 
-**[1]** Komunitní server `https://www.eldar.cz` (založen 1999 v Nymburce a Praze správci Hade, Klokánek a Picard): archiv pořadu *Jitro kouzelníků* z Rádia Akropolis, texty Bohuslava Blažka a nezávislé publikační uzly.\
-**[2]** Spurná, Martina (režie) & Šípek, Jan „Klokánek“ (kamera): *Voda pro život* (třídílný dokumentární cyklus ve spolupráci s Akademií věd ČR), premiéra v Divadle Viola, Praha, říjen 2026; Koštíř, Vojta & Šípek, Jan: *Nedej se: Politika rozkladu*, Česká televize 2026.\
-**[3]** Shaddack & Klokánek (Jan Šípek): *Nebezpečná kniha — umění digitální války*. Pracovní archivy a annotace rukopisu pro nakladatelství Dokořán, `https://www.eldar.cz/kniha/` (2010–2026).\
-**[4]** Šípek, Jan (Klokánek): *Podzemní knihovna knihoven (Anna's Archive a záchrana textového dědictví)*. Kulturní čtrnáctideník *A2*, roč. 2026, č. 9.\
-**[5]** W3C Recommendation: *ActivityPub — Decentralized Social Networking Protocol* (2018) a dokumentace svobodných uzlů sítě Fediverse.\
-**[6]** Valášek, Michal Altair: *Poslední ping* (`https://posledniping.cz/`), archiv správcovských fejetonů a IT folkloru.\
+**[1]** Komunitní server `https://www.eldar.cz` (založen 1999 v Nymburce a Praze správci Hade, Klokánek a Picard): archiv pořadu *Jitro kouzelníků* z Rádia Akropolis, texty Bohuslava Blažka a nezávislé publikační uzly.
+**[2]** Spurná, Martina (režie) & Šípek, Jan „Klokánek“ (kamera): *Voda pro život* (třídílný dokumentární cyklus ve spolupráci s Akademií věd ČR), premiéra v Divadle Viola, Praha, říjen 2026; Koštíř, Vojta & Šípek, Jan: *Nedej se: Politika rozkladu*, Česká televize 2026.
+**[3]** Shaddack & Klokánek (Jan Šípek): *Nebezpečná kniha — umění digitální války*. Pracovní archivy a annotace rukopisu pro nakladatelství Dokořán, `https://www.eldar.cz/kniha/` (2010–2026).
+**[4]** Šípek, Jan (Klokánek): *Podzemní knihovna knihoven (Anna's Archive a záchrana textového dědictví)*. Kulturní čtrnáctideník *A2*, roč. 2026, č. 9.
+**[5]** W3C Recommendation: *ActivityPub — Decentralized Social Networking Protocol* (2018) a dokumentace svobodných uzlů sítě Fediverse.
+**[6]** Valášek, Michal Altair: *Poslední ping* (`https://posledniping.cz/`), archiv správcovských fejetonů a IT folkloru.
 
 --τέχνη & kof

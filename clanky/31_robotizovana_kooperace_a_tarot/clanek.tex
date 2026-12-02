@@ -44,7 +44,7 @@
 \tolerance=5000
 \hbadness=5000
 \hfuzz=2pt
-\setlength{\columnsep}{16pt}
+\setlength{\columnsep}{18pt}
 \setlength{\columnseprule}{0.8pt}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2.5pt}
@@ -76,9 +76,14 @@
 
 \begin{multicols}{2}
 \begin{center}
-\includegraphics[width=0.94\linewidth]{../../assets/art31_robot_tarot.png}\\[2pt]
+\includegraphics[width=0.96\linewidth]{../../assets/art31_robot_tarot.png}\\[3pt]
 {\scriptsize\foliofont Obr. 31: Tři arkány robotizované kooperace – Mág (fleet-board zadání), Poustevník (osamělý server posledniping.cz se swapem 871 MB a nulovým vmstatem) a Kolo štěstí (atomické zámky .locks napříč čtyřmi uzly).}
 \end{center}\vspace{4pt}
+
+
+
+
+
 
 V~šest hodin ráno se server na adrese \texttt{posledniping.cz} probudil do poplachu, který zná nazpaměť: swap na \texttt{871 MB}, práh nastavený na \texttt{500 MB}, siréna řve. Pustil \texttt{vmstat}, pětkrát se podíval a~pětkrát uviděl nulu (\texttt{si/so = 0}). Žádná křeč, jen studené stránky paměti odložené do sklepa. Osm kontejnerů stojí na nohou, \texttt{nginx} vrací \texttt{HTTP 200}, \texttt{pg\_wal} povyrostl o~megabajt a~tarot ráno vyložil, že se dnes nestane vůbec nic a~bude to nejpodezřelejší den v~měsíci.
 

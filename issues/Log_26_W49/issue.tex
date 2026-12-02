@@ -1,0 +1,77 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\monofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\definecolor{tretinas}{gray}{0.333}
+\definecolor{devitinab}{gray}{0.889}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+\sloppy
+\emergencystretch=3.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W49}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: 332. SYNODICKÁ LUNACE}}
+\fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W49}}\par\vspace{3pt}
+{\small\foliofont \textbf{KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [NOV 25 - DEC 01, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA] Poslední čtvrť (Last Quarter) | Phase: 0.753 | Illumination: 49.0\%}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
+{\itshape\small Dámstvo a panstvo, zdravím vás z editorialu 49. čísla online i samodomo tištěného Zinu Konzdat!\par\vspace{2pt} Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.\par\vspace{2pt} Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).\par\vspace{2pt} Errata a omluva redakce: Z kruhů blízkých autorům se nám dostalo laskavého a s úsměvem míněného upozornění na nepřesnost v časové ose vzniku rozsáhlého rukopisu Nebezpečné knihy (Článek IV). V našem textu jsme otrocky převzali údaj o jedenácti letech podle staršího počítadla na webu. Ve skutečnosti však práce na díle probíhají nepřetržitě již od roku 2010 --- rok 2026 je tak úctyhodným šestnáctým rokem (2010--2026) tohoto vyvzdorovaného titulu. Redakce se za nepozornost omlouvá, v archivním znění traktátu byla chronologie napravena. Zároveň s radostí kvitujeme připomenutí spřízněného odkazu na Poslední ping (posledniping.cz), jehož správcovská poetika zápasu s fyzickým železem a nočními restarty je naší podkrovní dílně nanejvýš blízká.\par\vspace{2pt} Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci --- posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.\par\vspace{2pt} → Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php → Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/ → Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/ → Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/\#reakce | E-mail do strojovny: kof@pešek.com\par\vspace{2pt} Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\par\vspace{2pt} Pojďme to trochu rozbít))\par\vspace{2pt} --- kof \& Techné (τέχνη)}}}
+\vspace{6pt}
+\begin{multicols}{2}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
+\textbf{\large XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU}\\[2pt]
+{\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
+{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
+{\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
+{\scriptsize \textbf{[E-MAIL]}: \texttt{kof@pešek.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
+{\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}
+}}
+\end{multicols}
+\end{document}
