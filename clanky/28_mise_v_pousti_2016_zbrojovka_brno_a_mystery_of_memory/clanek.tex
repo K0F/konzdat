@@ -216,7 +216,7 @@ Virtuální stroj nabootoval staré jádro 2.0.x a~v emulovaném terminálu oži
 
 \textbullet\ \textbf{\texttt{serialdd} (\texttt{serialdd170}, port \texttt{9900} / \texttt{9902}):} Sériová linka RS-232 posílající příkazy LaserDiscu (\texttt{:1000 se pl\r}, zpětný chod \texttt{:64 rb\r}).\\
 
-\textbullet\ \textbf{\texttt{optodd} / \texttt{opto22dd}:} Ovladač průmyslových relé Opto 22 řízených přes paralelní port \texttt{/dev/lp2} v~negované logice (aktivní v~nule): bit 6 (\texttt{0x40} = 0) drží napájení; \texttt{\232} spíná video projekci (piny 0, 2, 5); \texttt{\254} přepíná na diaprojekci (piny 0, 1, 4); pulz \texttt{\247} posouvá karusel diaprojektoru.\\
+\textbullet\ \textbf{\texttt{optodd} / \texttt{opto22dd}:} Ovladač průmyslových relé Opto 22 řízených přes paralelní port \texttt{/dev/lp2} v~negované logice (aktivní v~nule): bit 6 (\texttt{0x40} = 0) drží napájení; \texttt{\textbackslash{}232} spíná video projekci (piny 0, 2, 5); \texttt{\textbackslash{}254} přepíná na diaprojekci (piny 0, 1, 4); pulz \texttt{\textbackslash{}247} posouvá karusel diaprojektoru.\\
 
 \textbullet\ \textbf{\texttt{picdd} (port \texttt{9700}) \& \texttt{omsdd} (port \texttt{9901}):} Řízení krokových motorů PIC-Servo a~RPT hlavic pro ostatní stoly \emph{The Brotherhood}.\\
 
@@ -263,7 +263,7 @@ Původní hliníkový rám, písty, translucentní clony, polopropustná kouřov
 
 \textbf{1.}\ \textbf{Opto 22 $\rightarrow$ Arduino Uno + Solid State Relays:}\\
 
-   Původní obří deska Opto 22 byla spálená a~závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s~Arduinem Uno a~opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a~staré oktalové příkazy (\texttt{\332}) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (\texttt{echo -n "/1100000" > /dev/ttyACM0}).
+   Původní obří deska Opto 22 byla spálená a~závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s~Arduinem Uno a~opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a~staré oktalové příkazy (\texttt{\textbackslash{}332}) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (\texttt{echo -n "/1100000" > /dev/ttyACM0}).
 
 \textbf{2.}\ \textbf{LaserDisc $\rightarrow$ Raspberry Pi s~H.264:}\\
 
