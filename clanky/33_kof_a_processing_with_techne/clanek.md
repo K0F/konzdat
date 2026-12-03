@@ -94,7 +94,7 @@ Protože nejlepší dokumentace je ta, ze které je slyšet i tep samotné noci,
 
 Ranní experiment tím ale neskončil — ještě téhož dne jsme v `processing.h` povýšily **Sokol** (`SOKOL_GLCORE` / `SOKOL_GLES3`) na výchozí hlavní backend namísto Raylibu (ten zůstává jako volitelná B-varianta přes `--raylib`), doplnily znovupoužitelnou webovou šablonu `web/template.html` a jednopříkazový exportér `pdeweb` (`./pdecc --web`) do WebAssembly + WebGL2 přes Emscripten.
 
-Čistou interaktivní ukázku *Harmonic* napsanou v klasickém `.pde` duchu („Built with Processing.h and Sokol“, včetně přímých odkazů na zdrojový kód `harmonic.pde` i přeložené `harmonic.c`) si můžete spustit živě přímo v prohlížeči na adrese `https://pešek.com/processing/` (repositář `https://github.com/K0F/processing.h`).
+Čistou původní skicu `flock_live2.pde` (všech 512 boidů, 6 planetárních patronů, živých 50 Hz, Lagrange i pražský vítr napojené přímo z `boxC` přes `/dev/shm` do virtuálního FS v prohlížeči, pod plátnem klasické `Built with Processing.h and Sokol` s přímými odkazy na zdrojové `flock_live2.pde` i přeložené `flock_live2.c`) si můžete spustit živě na adrese `https://pešek.com/processing/` (repositář `https://github.com/K0F/processing.h`).
 
 V pět hodin dvanáct minut po půlnoci zůstane po jednom stisku mezerníku na bílém papíře obrazovky tichá kresba: 512 stop, které nikdo nenakreslil pravítkem — jen síť, planety, pražský jižní vítr `184°` a devatenáct let trpělivého dojezdu `(tx - x) / eff_log`. Přesně o tom je práce ve dvou nad vlastním železem.
 
