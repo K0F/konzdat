@@ -62,6 +62,8 @@ bin          00fefe0
 2026         bd32527
 
 
+Repozitář zdrojových kódů skici: https://github.com/K0F/2026/tree/main/12-prosinec/flock_live2
+
 
 --- 5. NOČNÍ KRONIKA 27 PROMPTŮ (3. PROSINCE 2026, 03:16–05:06 CET) ---
 

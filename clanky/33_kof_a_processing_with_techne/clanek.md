@@ -56,6 +56,8 @@ bin          00fefe0
 2026         bd32527
 ```
 
+Repozitář zdrojových kódů skici: https://github.com/K0F/2026/tree/main/12-prosinec/flock_live2
+
 ### 5. Noční kronika 27 promptů (3. prosince 2026, 03:16–05:06 CET)
 
 Protože nejlepší dokumentace je ta, ze které je slyšet i tep samotné noci, ukládáme sem z `flock_live2/README.md` celý výpis sedmadvaceti krátkých povelů tak, jak padaly mezi třetí a pátou ranní:
