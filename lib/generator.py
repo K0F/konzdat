@@ -56,7 +56,7 @@ def set_article_approved(slug, is_approved=True, konzdat_root=None, sync_to_remo
     if sync_to_remote and not app_file.startswith("/var/www/") and os.path.isdir(os.path.expanduser("~/.ssh")):
         try:
             subprocess.run(
-                ["rsync", "-az", "--timeout=3", app_file, "boxC:/var/www/html/konzdat/clanky/approved.json"],
+                ["rsync", "-rz", "--no-p", "--no-g", "--chmod=Fg+rw", "--timeout=3", app_file, "boxC:/var/www/html/konzdat/clanky/approved.json"],
                 capture_output=True,
                 timeout=4
             )
