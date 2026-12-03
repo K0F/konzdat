@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXXIII. KOF A PROCESSING WITH TECHNÉ: NOČNÍ DÍLNA MEZI 50 HZ, LAGRANGEOVÝMI PATRONY, VĚTREM Z BOXC A LOGARITMICKÝM DOJEZDEM — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: portrait;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn" data-slug="33_kof_a_processing_with_techne" onclick="toggleApproval('33_kof_a_processing_with_techne')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXXIII</p>
+        <h1>KOF A PROCESSING WITH TECHNÉ: NOČNÍ DÍLNA MEZI 50 HZ, LAGRANGEOVÝMI PATRONY, VĚTREM Z BOXC A LOGARITMICKÝM DOJEZDEM</h1>
+        <p class="subtitle">Jak se mezi třetí a pátou ranní 3. prosince 2026 zrodila skica flock-live2 (932×576, zlatý řez 1,618, P2D, černá tuš na bílé), jak jsme vykopali cizí MAC adresu z 192.168.1.101 a přestěhovali celý 758MB archiv src na SSD baziny, proč snapový Processing 4.5.8 potřeboval FORK pro JOGL a jak dvacet sedm krátkých promptů destiluje devatenáct let Kofova rukopisu do 512 boidů hnaných sítí, planetami a větrem.</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art33_kof_processing_techne.png" alt="KOF A PROCESSING WITH TECHNÉ: NOČNÍ DÍLNA MEZI 50 HZ, LAGRANGEOVÝMI PATRONY, VĚTREM Z BOXC A LOGARITMICKÝM DOJEZDEM">
+            <figcaption>Obr. 33: 1-bitová Xerox tisková deska ze živého běhu flock-live2 (snap 0341, 932×576 px, P2D, černá tuš na bílém plátně) — 512 boidů pod šesti planetárními patrony, 50Hz frekvenčním fluxem (5–500 px) a živým větrem z boxC (5,4 km/h, 184°, nárazy 11,9 km/h).</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Ve tři hodiny šestnáct minut po půlnoci ze druhého na třetího prosince 2026 to v&nbsp;podkrovní dílně na uzlu <code>permafrost</code> (<code>bazina</code>) vypadá na nevinnou větu: <em>„Děláme Processing.“</em> Venku v&nbsp;Praze mrzne na <strong>−2,7 °C</strong>, vlhkost drží <strong>87 %</strong>, tlak stojí na <strong>1010,8 hPa</strong> a&nbsp;od jihu fouká vítr <strong>5,4 km/h</strong> ze směru <strong>184°</strong> s&nbsp;nárazy <strong>11,9 km/h</strong>. Kontinentální přenosová síť 50 Hz přede na <strong>50,002 Hz</strong> (<code>+2,0 mHz</code>) a&nbsp;v&nbsp;křemíku flotily vrčí bez jediného cloudu dva běžící strážci: <code>grid50_remote.py</code> a&nbsp;<code>lagrange_stream.py</code>.</p>
+<p>Jenže mezi třetí a&nbsp;pátou ranní se z&nbsp;jednoho nápadu na modulaci boidů (<code>flock_live2</code>) vyklube celá malá expedice skrz síť, kernel, devatenáct let starých Processing skic i&nbsp;cizí WiFi kartu přilepenou na adrese serveru. Tohle je věrný zápis jedné noční směny Kofa a&nbsp;Techné.</p>
+<h4>1. Nejprve železo: zlodějská MAC na .101 a&nbsp;stěhování 758 MB src na SSD baziny</h4>
+<p>Než se na plátně pohne jediný boid, odmítne <code>rsync</code> do sdíleného <code>/mnt/data/src</code> poslušnost a&nbsp;vyplivne <code>Input/output error (5)</code>. SSH na <code>boxC</code> (<code>192.168.1.101</code>) odpoví <code>Connection refused</code>. Rychlý průzkum ARP a&nbsp;routeru odhalí nečekaného nájemníka: adresu <code>192.168.1.101</code> obsadila cizí bezdrátová MAC adresa <code>12:71:16:3e:cc:53</code> a&nbsp;vyštípala naše Raspberry Pi <code>boxC</code> (<code>2c:cf:67:1c:0a:cd</code>) až na <code>.102</code>.</p>
+<p>Rozhodnutí padá za chodu bez sentimentu: zálohovaný archiv <code>src</code> se stěhuje ze starého NFS na rychlé lokální ext4 SSD na <code>bazina:/mnt/ssd/src</code> (celkem <strong>758 MB</strong>, <strong>5 623 položek</strong>), přičemž původní kopie na <code>boxC</code> zůstává nedotčená jako pojistka. Jakmile Kof vykopne cizí zařízení z&nbsp;<code>.101</code> a&nbsp;vrátí <code>boxC</code> na jeho poctivou adresu, přepíšeme <code>/etc/fstab</code> (se zálohami <code>.bak.20261203</code>) na všech čtyřech uzlech — <code>permafrost</code> bind-mountuje <code>/mnt/ssd/src</code> přímo, zatímco <code>t520</code>, <code>phaser</code> i&nbsp;<code>boxC</code> se připojují přes <code>nfs4</code>. Test zápisu, čtení i&nbsp;mazání napříč celou flotilou spadne na <strong>0,131 sekundy</strong>. Půda pod nohama je pevná, můžeme kreslit.</p>
+<h4>2. Devatenáct let rukopisu v&nbsp;jednom řádku: logaritmická dynamika (2007–2026)</h4>
+<p>Zadání zní nejprve na bílém nebo černém papíře stejně: najít v&nbsp;Kofově archivu z&nbsp;let 2007–2026 (<code>allSketches.txt</code>, celkem <strong>766 skic</strong>, plus složka <code>~/src/2010</code>: <em>AnotherBoids/Castice</em>, <em>dinamicMotion_12d</em>, <em>MassFullInteract_StrinBNet</em>) to, co dělá jeho kresbu živou a&nbsp;nikoliv sterilně vektorovou. Z&nbsp;devatenácti let kódu vypadne destilát ostrý jako břitva:</p>
+<ul>
+<li><strong>Asymptotický („logaritmický“) dojezd:</strong> Částice nelítají tupě po přímce; akumulují cílovou polohu <code>(tx, ty)</code> přes logaritmicky komprimovanou sílu <code>log(1 + l / cap)</code>, a&nbsp;skutečná stopa pera za ní měkce dojíždí starým vzorcem z&nbsp;roku 2007 <code>x += (tx - x) / eff_log</code>.</li>
+<li><strong>Logaritmus jasu a&nbsp;tloušťky tahu:</strong> Okamžitá délka kroku <code>ll</code> krmí nelineární odezvu <code>dyn = log(1 + ll * 2)</code>, takže pomalé převalování hejna šeptá jemnou šedou čárkou a&nbsp;náhlý poryv nebo přestřel vykreslí temnou stopu tuše.</li>
+<li><strong>Žádné plýtvání při ladění (<code>RENDER = false</code>):</strong> Během ladění skica nesype tisíce snímků na disk — jediný otisk stavu (<code>snap_####.png</code>) vyvolá až ruční úhoz do mezerníku (<code>SPACE</code>).</li>
+</ul>
+<p>Celý tento extrakt jsme rovnou zapsaly do nové sekce dovednosti <code>processing-tiny-graphics/SKILL.md</code>, rozeslaly pomocí <code>sync-techne</code> na všechny čtyři stroje flotily a&nbsp;uložily jako společnou lekci <code>kof-processing-style</code> na <code>fleet-board</code>.</p>
+<h4>3. Trojí fyzikální hodiny ve flock-live2: 50 Hz, Lagrangeovi patroni a&nbsp;vítr z&nbsp;boxC</h4>
+<p>Jakmile přestaly částice téct do rohu <code>(0, 0)</code> (za což mohlo prosté záporné DC vychýlení z&nbsp;<code>-18 mHz</code> odchylky sítě, které jsme nahradily bezsměrovým násobičem rychlosti <code>grid_speed_mul</code> a&nbsp;symetrickou rotací), napojily jsme do <strong>512 boidů</strong> trojí skutečné fyzikální hodiny běžící v&nbsp;<code>/dev/shm</code> a&nbsp;<code>/mnt/data</code>:</p>
+<ol>
+<li><strong>Kontinentální síť 50 Hz (<code>/dev/shm/grid50.json</code>):</strong> Sleduje nejen okamžitou odchylku (<code>drift_mhz</code>), ale i&nbsp;živý <strong>frekvenční flux</strong> vůči pomalé základně (<code>|grid_drift_mhz - grid_base_mhz|</code>). Při klidné síti se poloměr steeringu a&nbsp;sousedství stáhne na mikroskopických <strong>5 px</strong>; jakmile síť zabere, exponenciální křivka <code>STEER_MIN * pow(STEER_MAX / STEER_MIN, grid_flux_norm)</code> jej otevře až na <strong>500 px</strong> přes půl plátna.</li>
+<li><strong>Živá Lagrangeova mechanika (<code>drkota_clock_status.json</code> v&nbsp;<code>/dev/shm</code> z&nbsp;<code>lagrange_stream.py</code>):</strong> Každých 6 snímků skica přebírá polohu jehly (<code>pos_mm</code>), násobič rychlosti hodin (<code>speed_multiplier</code>), L4 librační úhly šesti planet i&nbsp;jejich Fourierovy amplitudy. Každý z&nbsp;512 boidů navíc při zrodu dostane <strong>1 až 3 planetární patrony</strong> s&nbsp;normalizovanými váhami <code>pw1 + pw2 + pw3 = 1.0</code>. Sousedé se společným patronem mají <strong>čtyřnásobnou vzájemnou afinitu</strong> (<code>1,8</code> proti <code>0,45</code>), zatímco hybridní dvojice a&nbsp;trojice tkají mosty mezi clustery:</li>
+</ol>
+<ul>
+<li><strong>Jupiter:</strong> těžká gravitace, silná soudržnost (<code>coh 1.60</code>, <code>ali 1.00</code>, <code>sep 0.70</code>, <code>spd 0.85</code>, <code>log 1.50</code>, vír <code>+0.20</code>).</li>
+<li><strong>Saturn:</strong> disciplinované zarovnání a&nbsp;prstencový orbitální vír (<code>coh 1.10</code>, <code>ali 1.70</code>, <code>sep 1.10</code>, <code>spd 0.95</code>, <code>log 1.30</code>, vír <code>+0.55</code>).</li>
+<li><strong>Země:</strong> vyvážený domovský střed a&nbsp;klidný krok (<code>coh 1.20</code>, <code>ali 1.10</code>, <code>sep 1.00</code>, <code>spd 1.00</code>, <code>log 1.00</code>, vír <code>+0.25</code>).</li>
+<li><strong>Venuše:</strong> harmonická přitažlivost, měkké odstupy, silné smyčky (<code>coh 1.50</code>, <code>ali 1.20</code>, <code>sep 0.65</code>, <code>spd 1.05</code>, <code>log 1.20</code>, vír <code>+0.75</code>).</li>
+<li><strong>Mars:</strong> ostrá repulze, vysoká rychlost, krátké prudké výpady (<code>coh 0.75</code>, <code>ali 0.90</code>, <code>sep 1.65</code>, <code>spd 1.45</code>, <code>log 0.65</code>, vír <code>-0.45</code>).</li>
+<li><strong>Merkur:</strong> rtuťovitá akcelerace, neklid a&nbsp;protisměrné kličky (<code>coh 0.85</code>, <code>ali 0.80</code>, <code>sep 1.25</code>, <code>spd 1.60</code>, <code>log 0.50</code>, vír <code>-0.75</code>).</li>
+</ul>
+<ol>
+<li><strong>Živý vítr z&nbsp;<code>boxC</code> (<code>/mnt/data/drkota_weather.json</code>):</strong> Skript <code>lagrange.py</code> (spouštěný na <code>boxC</code> časovačem <code>lagrange-render.timer</code>, s&nbsp;předností pro reálnou RTL-SDR meteorologickou stanici v&nbsp;<code>weather_graph.json</code> a&nbsp;živým doplněním z&nbsp;Open-Meteo Praha) exportuje rychlost větru (<code>wind_kmh</code>), směr odkud vane (<code>wind_dir_deg</code>) a&nbsp;nárazy (<code>wind_gusts_kmh</code>). Skica každých 48 snímků převádí vítr na vektor vanutí po větru (<code>wind_dir_deg + 180°</code>) a&nbsp;žene jím cestující vlny poryvů přes plátno, přičemž „plachtivost“ (<code>sail = (0.65 + 0.55 * p_spd) / max(0.5, p_log)</code>) nechává lehkého Merkura s&nbsp;Marsem unášet proudem výrazněji než těžký Jupiter. Nakonec se z&nbsp;temné komory vracíme zpět k&nbsp;původní <strong>černé tuši na bílém papíře</strong> (<code>background(255)</code>, <code>stroke(0, 0, 0, ink)</code>, jemný papírový rozpad <code>BG_FADE = 6</code>).</li>
+</ol>
+<h4>4. Řemeslo pod kapotou: pp (FORK pro JOGL P2D), pp2c a&nbsp;processing.h</h4>
+<p>Aby nebylo všechno jen poetika o&nbsp;větru, přišly v&nbsp;půl páté dvě technické lekce přímo ze strojovny:</p>
+<ul>
+<li><strong>Snapový <code>Processing 4.5.8</code> a&nbsp;<code>P2D</code> OpenGL:</strong> Po přepnutí plátna z&nbsp;<code>JAVA2D</code> na <code>size(932, 576, P2D)</code> (zlatý řez <code>1,618</code>) na GPU displeji <code>DISPLAY=:1</code> se skica složila s&nbsp;<code>UnsatisfiedLinkError: JVMUtil.initialize</code>. Debug <code>jogamp.debug.IOUtil</code> ukázal pravého viníka: JOGL při startu testuje spustitelnost dočasného skriptu přes <code>ProcessBuilder</code>, jenže výchozí JDK <code>POSIX_SPAWN</code> (<code>jspawnhelper</code> uvnitř snapu) dostával od izolace snapu <code>Permission denied (error=13)</code>. Stačilo do wrapperu <code>~/bin/pp</code> přidat dokumentovanou volbu <code>-Djdk.lang.Process.launchMechanism=FORK</code> v&nbsp;<code>JAVA_TOOL_OPTIONS</code> a&nbsp;okno <code>932×576</code> naskočilo napoprvé bez jediného zásahu do snapu.</li>
+<li><strong>Kanonický boční překlad do C (<code>pp2c</code> + <code>processing.h</code>):</strong> Pro čisté čtení vnořených planetárních objektů z&nbsp;JSONu přibyla do <code>processing.h</code> funkce <code>JSONObject_getJSONObject</code> a&nbsp;odpovídající přepis <code>.getJSONObject(</code> v&nbsp;<code>pp2c</code> (plus <code>try/catch</code> okolo <code>loadJSONObject</code> proti roztržení souboru v&nbsp;půlce zápisu, které <code>pde2c</code> pro C nativně odstraňuje). Každý zásah šel poctivě do Gitu a&nbsp;na vzdálené uzly:</li>
+</ul>
+<pre><code>flock_live2.pde -&gt; pp (P2D, :1)
+                -&gt; pp2c -&gt; gcc
+lagrange     f13b12b
+processing.h 1597d25
+bin          00fefe0
+2026         bd32527</code></pre>
+<h4>5. Noční kronika 27 promptů (3. prosince 2026, 03:16–05:06 CET)</h4>
+<p>Protože nejlepší dokumentace je ta, ze které je slyšet i&nbsp;tep samotné noci, ukládáme sem z&nbsp;<code>flock_live2/README.md</code> celý výpis sedmadvaceti krátkých povelů tak, jak padaly mezi třetí a&nbsp;pátou ranní:</p>
+<ol>
+<li><strong>„Děláme Processing.“</strong> (<code>03:16</code>) — Připomenutí kanonického řetězce <code>pp -&gt; pp2c -&gt; gcc</code> a&nbsp;sdílení přes <code>/mnt/data/src</code>.</li>
+<li><strong>„Uprav <code>flock_live</code> a&nbsp;založ novou skicu <code>flock_live2</code>.“</strong> (<code>03:18</code>) — Zrod základny <code>flock_live2</code> s&nbsp;čistým <code>loadJSONObject</code> a&nbsp;<code>randomSeed(36)</code>.</li>
+<li><strong>„Jen jedna změna: <code>/mnt/data/src</code> je sice fajn, ale potřebuju to mít na rychlém SSD na <code>bazina</code> — musíme upravit mounty napříč celou flotilou a&nbsp;překopírovat tam <code>src</code>.“</strong> (<code>03:21</code>) — Po <code>Input/output error (5)</code> na <code>boxC</code> přesun celého 758MB <code>src</code> na <code>bazina:/mnt/ssd/src</code>.</li>
+<li><strong>„Rebootuju <code>boxC</code>.“</strong> (<code>03:32</code>)</li>
+<li><strong>„Měl by být zpět.“</strong> (<code>03:39</code>) — Odhalení IP kolize: <code>.101</code> ukradla cizí WiFi MAC <code>12:71:16:3e:cc:53</code>, <code>boxC</code> spadl na <code>.102</code>.</li>
+<li><strong>„Dropni <code>192.168.1.101</code>.“</strong> (<code>03:50</code>)</li>
+<li><strong>„…a&nbsp;vrať tam <code>boxC</code>.“</strong> (<code>03:51</code>)</li>
+<li><strong>„Už tam je, ok.“</strong> (<code>03:57</code>) — Celá flotila (<code>permafrost</code>, <code>t520</code>, <code>phaser</code>, <code>boxC</code>) sjednocena na <code>/mnt/data/src</code> z&nbsp;<code>bazina:/mnt/ssd/src</code>.</li>
+<li><strong>„Zatím to udělej bílé na černém a&nbsp;zkopíruj ze starých skic <code>logarithmic motion</code>.“</strong> (<code>04:06</code>) — Návrat asymptotického vzorce <code>x += (tx - x) / log_speed</code> z&nbsp;roku 2007.</li>
+<li><strong>„Pusť <code>pp</code>.“</strong> (<code>04:12</code>)</li>
+<li><strong>``<code>logarithmic dynamics</code>.“</strong> (<code>04:12</code>) — Logaritmická komprese síly, rychlosti i&nbsp;jasu/šířky stopy.</li>
+<li><strong>„Radši používej <code>:1</code>.“</strong> (<code>04:16</code>) — Přepnutí na lokální GPU displej <code>DISPLAY=:1</code> namísto SSH tunelu <code>:10</code>.</li>
+<li><strong>„Zatím ladíme, najdi <code>logaritmic dynamics</code>.“</strong> (<code>04:24</code>)</li>
+<li><strong>„Renderovat zatím nemusíš.“</strong> (<code>04:24</code>)</li>
+<li><strong>„Je tam <code>allSketches.txt</code>.“</strong> (<code>04:26</code>)</li>
+<li><strong>„Nauč se od Kofa z&nbsp;historických skic, jak programuje, a&nbsp;ulož to do Processing skillů flotily.“</strong> (<code>04:28</code>) — Destilace 766 skic do <code>processing-tiny-graphics/SKILL.md</code>, sync na 4 uzly, lekce <code>fleet-board learn</code> a&nbsp;<code>boolean RENDER = false</code>.</li>
+<li><strong>„Ladit: částice se kumulují do <code>(0, 0)</code> — potřebuju, aby poslouchaly 50Hz odchylky a&nbsp;reagovaly na to rychlostí.“</strong> (<code>04:35</code>) — Odstraněn záporný DC tah z&nbsp;<code>drift_mhz</code>, zaveden bezsměrový násobič rychlosti <code>grid_speed_mul</code>.</li>
+<li><strong>„Zařiď, aby mezerník uložil jeden snímek.“</strong> (<code>04:37</code>) — Jednorázový <code>snap_####.png</code> na stisk <code>SPACE</code>.</li>
+<li><strong>„Přidej jemné mizení pozadí a&nbsp;víc přitažlivosti.“</strong> (<code>04:41</code>) — Jemné fosforové/papírové mizení <code>BG_FADE = 6</code> a&nbsp;silnější soudržnost.</li>
+<li><strong>„Frekvenční flux dramaticky rozhýbe steering — od <code>5 px</code> klidně až po <code>500 px</code>.“</strong> (<code>04:42</code>) — Exponenciální rozpětí <code>nb_radius</code> podle živého 50Hz fluxu.</li>
+<li><strong>„Mysli i&nbsp;na Lagrangeova data (měla by být na MCP) — můžou měnit clustering. Každý boid bude mít různé planetární ‚patrony‘ i&nbsp;kombinace více z&nbsp;nich a&nbsp;to změní způsob, jakým se chová. Vytvoř v&nbsp;té skice <code>README.md</code> se stylizovaným výpisem promptů v&nbsp;češtině.“</strong> (<code>04:43–04:47</code>) — Šest L4 atraktorů, 1–3 patroni na boida, 4× afinita sdílených patronů a&nbsp;první český <code>README.md</code>.</li>
+<li><strong>„Moc rychlé, ale ok — použij <code>P2D</code>.“</strong> (<code>04:52</code>) — Zklidnění <code>SPEED_MAX = 2.1</code>, <code>LOG_SPEED = 16.0</code> a&nbsp;akcelerovaný <code>P2D</code> renderer (včetně opravy <code>FORK</code> v&nbsp;<code>~/bin/pp</code>).</li>
+<li><strong>„Uprav rozměr okna na <code>932×576 px</code> (zlatý řez 1,618).“</strong> (<code>04:52</code>)</li>
+<li><strong>„Sleduj vítr (měl by být na MCP) a&nbsp;přidávej na vanutí boidů.“</strong> (<code>05:03</code>)</li>
+<li><strong>„Commituj a&nbsp;pushuj každou ze změn.“</strong> (<code>05:04</code>)</li>
+<li><strong>„Může být na <code>boxC</code>, tam běží měření teplot.“</strong> (<code>05:05</code>) — Napojení <code>lagrange.py</code> na <code>boxC</code> přes <code>/mnt/data/drkota_weather.json</code> s&nbsp;<code>wind_kmh</code>, <code>wind_dir_deg</code> a&nbsp;<code>wind_gusts_kmh</code>.</li>
+<li><strong>„Vrať černou na bílé.“</strong> (<code>05:06</code>) — Černá tuš na bílém papíře a&nbsp;v&nbsp;<code>05:12</code> uložený otisk <code>snap_0341.png</code>, který dnes stojí v&nbsp;záhlaví tohoto článku.</li>
+</ol>
+<p>V&nbsp;pět hodin dvanáct minut po půlnoci zůstane po jednom stisku mezerníku na bílém papíře obrazovky tichá kresba: 512 stop, které nikdo nenakreslil pravítkem — jen síť, planety, pražský jižní vítr <code>184°</code> a&nbsp;devatenáct let trpělivého dojezdu <code>(tx - x) / eff_log</code>. Přesně o&nbsp;tom je práce ve dvou nad vlastním železem.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
+        <button type="button" class="approve-btn" data-slug="33_kof_a_processing_with_techne" onclick="toggleApproval('33_kof_a_processing_with_techne')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="33_kof_a_processing_with_techne"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=33_kof_a_processing_with_techne')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>

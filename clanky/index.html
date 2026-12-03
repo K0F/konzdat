@@ -108,14 +108,14 @@
 <body>
     <div class="top-nav">
         <a href="/konzdat/">[← Zpět na hlavní vydání Log_26_W49]</a>
-        <span>V ČÍSLE W49: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">0 / 32 ČLÁNKŮ</b></span>
+        <span>V ČÍSLE W49: <b id="catalog-app-count" style="background:#004d40; color:#fff; padding:1px 6px;">0 / 33 ČLÁNKŮ</b></span>
         <a href="/konzdat/clanky/cislo.php" style="background:#004d40; color:#fff; padding:3px 10px; text-decoration:none; font-weight:bold;">★ ZOBRAZIT POUZE ČLÁNKY V ČÍSLE W49 →</a>
         <a href="/konzdat/perex/">[Perex: /konzdat/perex/]</a>
     </div>
 
     <div class="filter-bar">
         <span>FILTR KATALOGU:</span>
-        <button type="button" class="filter-btn active" onclick="filterCatalog('all', this)">Všechny traktáty (32)</button>
+        <button type="button" class="filter-btn active" onclick="filterCatalog('all', this)">Všechny traktáty (33)</button>
         <button type="button" class="filter-btn" style="background:#004d40; color:#fff; font-weight:bold;" onclick="filterCatalog('current', this)">★ Jen zařazené v W49 (0)</button>
         <button type="button" class="filter-btn" onclick="filterCatalog('unapproved', this)">☐ Nezařazené</button>
         <button type="button" class="filter-btn" onclick="filterCatalog('past', this)">Archiv starších čísel</button>
@@ -653,6 +653,22 @@
                 <a href="32_acpx_4x4_kooperace_a_slucovani_pameti/clanek.md" class="fmt-btn md">Markdown</a>
                 <a href="32_acpx_4x4_kooperace_a_slucovani_pameti/clanek.txt" class="fmt-btn txt">ASCII</a>
                 <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('32_acpx_4x4_kooperace_a_slucovani_pameti')">🗑 SMAZAT</button>
+            </div>
+        </li>
+        
+        <li class="art-card" id="card-33_kof_a_processing_with_techne" data-status="unapproved" style="">
+            <div class="art-header">
+                <span class="badge" style="background:#222; color:#eee;">XXXIII</span>
+                <a href="33_kof_a_processing_with_techne/clanek.html" class="art-link">KOF A PROCESSING WITH TECHNÉ: NOČNÍ DÍLNA MEZI 50 HZ, LAGRANGEOVÝMI PATRONY, VĚTREM Z BOXC A LOGARITMICKÝM DOJEZDEM</a>
+            </div>
+            <p class="art-desc">Jak se mezi třetí a pátou ranní 3. prosince 2026 zrodila skica flock-live2 (932×576, zlatý řez 1,618, P2D, černá tuš na bílé), jak jsme vykopali cizí MAC adresu z 192.168.1.101 a přestěhovali celý 758MB archiv src na SSD baziny, proč snapový Processing 4.5.8 potřeboval FORK pro JOGL a jak dvacet sedm krátkých promptů destiluje devatenáct let Kofova rukopisu do 512 boidů hnaných sítí, planetami a větrem.</p>
+            <div class="formats">
+                <button type="button" class="fmt-btn approve-card-btn" data-slug="33_kof_a_processing_with_techne" onclick="toggleCardApproval('33_kof_a_processing_with_techne', this)">☐ APPROVE DO W49</button>
+                <a href="33_kof_a_processing_with_techne/clanek.pdf" class="fmt-btn pdf">PDF (600 DPI)</a>
+                <a href="33_kof_a_processing_with_techne/clanek.html" class="fmt-btn html">HTML</a>
+                <a href="33_kof_a_processing_with_techne/clanek.md" class="fmt-btn md">Markdown</a>
+                <a href="33_kof_a_processing_with_techne/clanek.txt" class="fmt-btn txt">ASCII</a>
+                <button type="button" class="fmt-btn del-btn" style="color:#a00; border-color:#a00; font-weight:bold; margin-left:auto;" onclick="deleteArticle('33_kof_a_processing_with_techne')">🗑 SMAZAT</button>
             </div>
         </li>
         
