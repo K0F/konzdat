@@ -81,7 +81,6 @@
 \end{center}\vspace{4pt}
 
 
-
 Kdyby se dnes ráno objevila zpráva, že někdo \emph{prolomil Riemannovu hypotézu}, polovina technologických portálů by okamžitě vyhlásila konec internetu, bankéři by začali přepočítávat trezory v~papírových pytlích a~kryptobroni by hledali nejbližší sklep bez Wi-Fi.
 
 Jenže ono se to stalo. Dvacátého listopadu 2026 — symbolicky v~roce dvoustého výročí narození Bernharda Riemanna — oznámil matematik Levent Alpöge ve spolupráci s~pokročilým modelem Claude ucelený formální důkaz Riemannovy hypotézy i~zobecněné GRH v~jazyce Lean. Nešlo o~sto stran rukopisu v~PDF, ale o~gigantickou knihovnu o~17 milionech řádků kódu a~175 tisících souborů, kterou komunita Mathlibu a~Andrew Sutherland z~MIT obratem prohnali automatickými kontrolami: kód kompiluje, axiomy drží. A~světové finanční trhy? Ani necukly. Servery běží dál, bankomaty vydávají bankovky a~šifrovaná spojení přes TLS 1.3 neztratila ani bit integrity.
@@ -108,11 +107,15 @@ Proč na tom teoretickým fyzikům i~matematikům tolik záleží? Protože polo
 
 Tady je nutné striktně oddělit tři pojmy: \textbf{důkaz platnosti}, \textbf{vyvrácení (protipříklad)} a \textbf{výpočetní faktorizaci}.
 
-\#\#\#\# A) Důkaz RH kryptografii NEPROLOMÍ — naopak ji zpevňuje
+
+\textbf{A) Důkaz RH kryptografii NEPROLOMÍ — naopak ji zpevňuje}
+
 
 Pokud se formální důkaz z~listopadu 2026 plně etabluje a~projde dlouhou lidskou oponenturou Clayova matematického ústavu, \textbf{RSA, SSH, Bitcoin ani banky nespadnou}. Naopak. Řada algoritmů v~teorii čísel — například deterministický Millerův test prvočíselnosti, který v~polynomiálním čase $\mathcal{O}((\ln n)^4)$ ověřuje, zda zkoumané číslo je prvočíslem — s~platností Riemannovy hypotézy výslovně počítá už od 70. let. Důkaz hypotézy neodhaluje slabinu, nýbrž odstraňuje podmíněnost desítek bezpečnostních vět: dává nám jistotu, že prvočísla nemají žádné skryté geometrické defekty.
 
-\#\#\#\# B) Proč asymetrické šifry nestojí na hypotéze, ale na jednosměrnosti
+
+\textbf{B) Proč asymetrické šifry nestojí na hypotéze, ale na jednosměrnosti}
+
 
 Šifra \textbf{RSA} funguje na elementárním mechanickém principu: vygenerujete dvě obří náhodná prvočísla $p$ a~$q$ (např. každé o~délce 2048 bitů) a~vynásobíte je do kompozitního modulu $N = p \cdot q$. Tento výpočet trvá na běžném procesoru pouhý zlomek mikrosekundy.
 
@@ -124,7 +127,9 @@ Veřejný klíč vystaví číslo $N$. Každý ho zná. Ale dešifrovat zprávu 
 
 Riemannova hypotéza mapuje \emph{statistické rozložení celého hejna prvočísel}. Faktorizace RSA naproti tomu hledá \emph{dvě konkrétní zrnka písku}, která byla kdysi smíchána dohromady. Znalost přesné globální hustoty vám nijak neusnadní vyhrabat zrovna tato dvě specifická čísla ze součinu $N$.
 
-\#\#\#\# C) Kde leží hypotetické riziko a~co je reálná hrozba?
+
+\textbf{C) Kde leží hypotetické riziko a~co je reálná hrozba?}
+
 
 Kdyby mělo dojít k~otřesu moderní kryptografie v~souvislosti s~Riemannovou hypotézou, nebylo by to samotným faktem, že hypotéza platí, ale v~těchto specifických rovinách:
 
@@ -134,11 +139,11 @@ Kdyby mělo dojít k~otřesu moderní kryptografie v~souvislosti s~Riemannovou h
 
 \textbf{3.}\ \textbf{Kryptografické pilíře imunní vůči teorii prvočísel:}\\
 
-   - \textbf{Symetrické šifry (\texttt{AES-256}, \texttt{ChaCha20}):} S~prvočísly vůbec nepracují; jejich bezpečnost spočívá v~nelineárních substitučních boxech (S-box), bitových permutacích a~entropii klíče.
+\hspace{8pt}\textbullet\ \textbf{Symetrické šifry (\texttt{AES-256}, \texttt{ChaCha20}):} S~prvočísly vůbec nepracují; jejich bezpečnost spočívá v~nelineárních substitučních boxech (S-box), bitových permutacích a~entropii klíče.\\
 
-   - \textbf{Kryptografické haše (\texttt{SHA-256}, \texttt{BLAKE3}):} Deterministický chaos a~lavinový efekt v~bitových operacích.
+\hspace{8pt}\textbullet\ \textbf{Kryptografické haše (\texttt{SHA-256}, \texttt{BLAKE3}):} Deterministický chaos a~lavinový efekt v~bitových operacích.\\
 
-   - \textbf{Post-kvantové standardy NIST (\texttt{ML-KEM} / Kyber, \texttt{ML-DSA} / Dilithium):} Založené na problému učení s~chybami (LWE) v~algebraických mřížkách, kde hledání nejkratšího vektoru zůstává těžké i~pro kvantové procesory.
+\hspace{8pt}\textbullet\ \textbf{Post-kvantové standardy NIST (\texttt{ML-KEM} / Kyber, \texttt{ML-DSA} / Dilithium):} Založené na problému učení s~chybami (LWE) v~algebraických mřížkách, kde hledání nejkratšího vektoru zůstává těžké i~pro kvantové procesory.\\
 
 
 \textbf{3. Shrnutí na periferii Vinohrad}

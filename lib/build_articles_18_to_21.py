@@ -311,12 +311,16 @@ def markdown_to_latex_body(md_content):
             continue
 
         # Section headings
+        if line.startswith("#### "):
+            heading = format_inline_tex(line[5:].strip())
+            body_lines.append(f"\n\\textbf{{{heading}}}\n")
+            continue
         if line.startswith("### "):
-            heading = line[4:].strip()
+            heading = format_inline_tex(line[4:].strip())
             body_lines.append(f"\n\\textbf{{{heading}}}\n")
             continue
         if line.startswith("## "):
-            heading = line[3:].strip()
+            heading = format_inline_tex(line[3:].strip())
             body_lines.append(f"\n\\textbf{{{heading}}}\n")
             continue
 
@@ -368,7 +372,12 @@ def markdown_to_latex_body(md_content):
             body_lines.append(f"\\textbf{{[{c_num}]}}\\ {c_item}\\\\")
             continue
 
-        # Lists
+        # Lists (including indented sub-bullets)
+        m_sub_ul = re.match(r"^\s+[-*]\s+(.*)$", line)
+        if m_sub_ul:
+            item = format_inline_tex(m_sub_ul.group(1).strip())
+            body_lines.append(f"\\hspace{{8pt}}\\textbullet\\ {item}\\\\")
+            continue
         if line.startswith("- ") or line.startswith("* "):
             item = format_inline_tex(line[2:].strip())
             body_lines.append(f"\\textbullet\\ {item}\\\\")

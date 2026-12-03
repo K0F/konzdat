@@ -427,7 +427,21 @@ def latex_math_to_html(expr):
     e = e.replace("&", "")
     e = re.sub(r"\\\\\s*", "@@BR@@", e)
     e = re.sub(r"\\text\{([^}]+)\}", lambda m: f"@@UPRIGHT:{m.group(1)}@@", e)
+    e = re.sub(r"\\mathrm\{([^}]+)\}", lambda m: f"@@UPRIGHT:{m.group(1)}@@", e)
+    e = re.sub(r"\\mathbf\{([^}]+)\}", lambda m: f"@@BOLD:{m.group(1)}@@", e)
     e = re.sub(r"\\mathcal\{([A-Za-z])\}", lambda m: f"@@CAL:{m.group(1)}@@", e)
+    e = re.sub(r"\\pmod\{([^}]+)\}", r" (@@UPRIGHT:mod@@ \1)", e)
+    e = re.sub(r"\\pmod\s+([A-Za-z0-9]+)", r" (@@UPRIGHT:mod@@ \1)", e)
+    e = re.sub(r"\\sqrt\{([A-Za-z0-9])\}", r"√\1", e)
+    e = re.sub(r"\\sqrt\{([^}]+)\}", r"√(\1)", e)
+    for fn in ("ln", "log", "sin", "cos", "exp"):
+        e = re.sub(rf"\\{fn}\b", f"@@UPRIGHT:{fn}@@", e)
+    for sym, uni in (
+        (r"\zeta", "ζ"), (r"\pi", "π"), (r"\tau", "τ"), (r"\phi", "φ"),
+        (r"\lambda", "λ"), (r"\omega", "ω"), (r"\alpha", "α"), (r"\beta", "β"),
+        (r"\gamma", "γ"), (r"\sigma", "σ"), (r"\infty", "∞"),
+    ):
+        e = e.replace(sym, uni)
     e = e.replace(r"\mid", " @@MID@@ ")
     e = e.replace(r"\dots", "…").replace(r"\ldots", "…")
     e = e.replace(r"\sim", " ∼ ")
@@ -469,6 +483,7 @@ def latex_math_to_html(expr):
     e = e.replace("@@BR@@", "<br>")
     e = e.replace("@@MID@@", '<span style="padding:0 4px; font-style:normal;">|</span>')
     e = re.sub(r"@@UPRIGHT:([^@]+)@@", r'<span style="font-style:normal;">\1</span>', e)
+    e = re.sub(r"@@BOLD:([^@]+)@@", r'<strong style="font-style:normal;">\1</strong>', e)
     e = re.sub(r"@@CAL:([^@]+)@@", r"<b><i>\1</i></b>", e)
     for idx, val in enumerate(subs):
         e = e.replace(f"@@SUB:{idx}@@", val)
@@ -484,7 +499,21 @@ def latex_math_to_plain(expr):
     e = e.replace("&", "")
     e = re.sub(r"\\\\\s*", " ", e)
     e = re.sub(r"\\text\{([^}]+)\}", r"\1", e)
+    e = re.sub(r"\\mathrm\{([^}]+)\}", r"\1", e)
+    e = re.sub(r"\\mathbf\{([^}]+)\}", r"\1", e)
     e = re.sub(r"\\mathcal\{([A-Za-z])\}", r"\1", e)
+    e = re.sub(r"\\pmod\{([^}]+)\}", r" (mod \1)", e)
+    e = re.sub(r"\\pmod\s+([A-Za-z0-9]+)", r" (mod \1)", e)
+    e = re.sub(r"\\sqrt\{([A-Za-z0-9])\}", r"√\1", e)
+    e = re.sub(r"\\sqrt\{([^}]+)\}", r"√(\1)", e)
+    for fn in ("ln", "log", "sin", "cos", "exp"):
+        e = re.sub(rf"\\{fn}\b", fn, e)
+    for sym, uni in (
+        (r"\zeta", "ζ"), (r"\pi", "π"), (r"\tau", "τ"), (r"\phi", "φ"),
+        (r"\lambda", "λ"), (r"\omega", "ω"), (r"\alpha", "α"), (r"\beta", "β"),
+        (r"\gamma", "γ"), (r"\sigma", "σ"), (r"\infty", "∞"),
+    ):
+        e = e.replace(sym, uni)
     e = e.replace(r"\mid", "|")
     e = e.replace(r"\dots", "…").replace(r"\ldots", "…")
     e = e.replace(r"\sim", "∼")
@@ -492,16 +521,38 @@ def latex_math_to_plain(expr):
     e = e.replace(r"\otimes", "⨂")
     e = e.replace(r"\pm", "±")
     e = e.replace(r"\Delta", "Δ")
+    e = e.replace(r"\le", "≤").replace(r"\leq", "≤")
+    e = e.replace(r"\ge", "≥").replace(r"\geq", "≥")
+    e = e.replace(r"\neq", "≠")
+    e = e.replace(r"\approx", "≈")
+    e = e.replace(r"\cdot", "·")
     e = e.replace(r"\,", " ").replace(r"\;", " ").replace(r"\!", "")
     sub_map = str.maketrans("0123456789+-=()tn", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₜₙ")
+    sup_map = str.maketrans("0123456789+-=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ")
     e = re.sub(r"_\{([^}]+)\}|_([a-zA-Z0-9])", lambda m: (m.group(1) or m.group(2)).translate(sub_map), e)
+    e = re.sub(r"\^\{([^}]+)\}|\^([0-9+\-=()n])", lambda m: (m.group(1) or m.group(2)).translate(sup_map), e)
     e = re.sub(r"\s+", " ", e).strip()
     return e
 
 
 def inline_md_to_html(text):
-    """Converts inline Markdown (**bold**, *italic*, `code`, links) and strips any stray LaTeX."""
+    """Converts inline Markdown (**bold**, *italic*, `code`, $math$, links) and strips any stray LaTeX."""
     t = text.replace("&nbsp;", " ")
+
+    # Protect backtick code spans first so $VARS or LaTeX-like snippets inside code stay intact
+    codes = []
+    def save_code(m):
+        codes.append(m.group(1))
+        return f"@@CODE:{len(codes)-1}@@"
+    t = re.sub(r"`([^`]+)`", save_code, t)
+
+    # Extract inline LaTeX math $...$ before LaTeX cleanup & HTML escaping
+    imaths = []
+    def save_imath(m):
+        imaths.append(f'<span class="math-inline">{latex_math_to_html(m.group(1))}</span>')
+        return f"@@IMATH:{len(imaths)-1}@@"
+    t = re.sub(r"(?<!\\)(?<!\$)\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\$)", save_imath, t)
+
     # Clean lingering LaTeX commands before escaping
     t = re.sub(r"\\textasciitilde(?:\{\})?", "~", t)
     t = re.sub(r"\\textbullet\s*\\?", "• ", t)
@@ -514,7 +565,7 @@ def inline_md_to_html(text):
     t = re.sub(r"\\$", "", t)
     t = html_mod.escape(t, quote=False)
 
-    # Code spans `...` (if it's a URL, wrap in clickable <a>)
+    # Inline backtick literals created by \texttt conversion above
     def code_or_link_repl(m):
         inner = m.group(1)
         if re.match(r"^https?://\S+$", inner):
@@ -522,6 +573,7 @@ def inline_md_to_html(text):
             return f'<a href="{href}" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>{inner}</code></a>'
         return f"<code>{inner}</code>"
     t = re.sub(r"`([^`]+)`", code_or_link_repl, t)
+
     # Bold **...**
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     # Italic *...*
@@ -542,6 +594,18 @@ def inline_md_to_html(text):
     t = re.sub(r"(?<!<strong>)\[(\d{1,2})\](?!</strong>|\()", r'<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[\1]</sup>', t)
     # Czech non-breaking spaces after single-letter prepositions (skip HTML tags)
     t = re.sub(r"(<[^>]+>)|(\b[KkSsVvZzOoUuAaIi])\s+", lambda m: m.group(1) if m.group(1) else f"{m.group(2)}&nbsp;", t)
+
+    # Restore protected code spans and inline math HTML
+    for idx, raw in enumerate(codes):
+        esc = html_mod.escape(raw, quote=False)
+        if re.match(r"^https?://\S+$", esc):
+            href = esc.replace("pešek.com", "xn--peek-h6a.com")
+            rep = f'<a href="{href}" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>{esc}</code></a>'
+        else:
+            rep = f"<code>{esc}</code>"
+        t = t.replace(f"@@CODE:{idx}@@", rep)
+    for idx, m_html in enumerate(imaths):
+        t = t.replace(f"@@IMATH:{idx}@@", m_html)
     return t
 
 
@@ -716,6 +780,7 @@ def markdown_to_txt(md_text):
     s = md_text
     s = re.sub(r"^\*\*\*\s*$", "-" * 76, s, flags=re.MULTILINE)
     s = re.sub(r"\$\$\s*(.*?)\s*\$\$", lambda m: "\n    [ " + latex_math_to_plain(m.group(1)) + " ]\n", s, flags=re.DOTALL)
+    s = re.sub(r"(?<!\\)(?<!\$)\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\$)", lambda m: latex_math_to_plain(m.group(1)), s)
     s = re.sub(r"```[a-zA-Z]*\n(.*?)\n```", lambda m: "\n" + m.group(1) + "\n", s, flags=re.DOTALL)
     s = re.sub(r"^#{2,4}\s+(.*)", lambda m: "\n--- " + m.group(1).upper() + " ---", s, flags=re.MULTILINE)
     s = re.sub(r"\*\*([^*]+)\*\*", r"\1", s)
