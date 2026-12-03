@@ -234,7 +234,7 @@ ARTICLES = [
         "ill": "assets/art33_kof_processing_techne.png",
         "caption": "Obr. 33: 1-bitová Xerox tisková deska ze živého běhu flock-live2 (snap 0341, 932×576 px, P2D, černá tuš na bílém plátně) — 512 boidů pod šesti planetárními patrony, 50Hz frekvenčním fluxem (5–500 px) a živým větrem z boxC (5,4 km/h, 184°, nárazy 11,9 km/h).",
         "date": "3. PROSINCE 2026",
-        "issue": "W49"
+        "issue": "W48"
     }
 ]
 
