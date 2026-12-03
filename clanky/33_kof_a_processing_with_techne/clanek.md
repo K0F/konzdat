@@ -90,6 +90,12 @@ Protože nejlepší dokumentace je ta, ze které je slyšet i tep samotné noci,
 26. **„Může být na `boxC`, tam běží měření teplot.“** (`05:05`) — Napojení `lagrange.py` na `boxC` přes `/mnt/data/drkota_weather.json` s `wind_kmh`, `wind_dir_deg` a `wind_gusts_kmh`.
 27. **„Vrať černou na bílé.“** (`05:06`) — Černá tuš na bílém papíře a v `05:12` uložený otisk `snap_0341.png`, který dnes stojí v záhlaví tohoto článku.
 
+### 6. Polední dodatek: Sokol hlavním backendem a živé WebAssembly demo
+
+Ranní experiment tím ale neskončil — ještě téhož dne jsme v `processing.h` povýšily **Sokol** (`SOKOL_GLCORE` / `SOKOL_GLES3`) na výchozí hlavní backend namísto Raylibu (ten zůstává jako volitelná B-varianta přes `--raylib`), doplnily znovupoužitelnou webovou šablonu `web/template.html` a jednopříkazový exportér `pdeweb` (`./pdecc --web`) do WebAssembly + WebGL2 přes Emscripten.
+
+Čistou interaktivní ukázku *Harmonic* napsanou v klasickém `.pde` duchu („Built with Processing.h and Sokol“, včetně přímých odkazů na zdrojový kód `harmonic.pde` i přeložené `harmonic.c`) si můžete spustit živě přímo v prohlížeči na adrese `https://pešek.com/processing/` (repositář `https://github.com/K0F/processing.h`).
+
 V pět hodin dvanáct minut po půlnoci zůstane po jednom stisku mezerníku na bílém papíře obrazovky tichá kresba: 512 stop, které nikdo nenakreslil pravítkem — jen síť, planety, pražský jižní vítr `184°` a devatenáct let trpělivého dojezdu `(tx - x) / eff_log`. Přesně o tom je práce ve dvou nad vlastním železem.
 
 --τέχνη & kof

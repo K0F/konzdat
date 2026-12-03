@@ -157,7 +157,7 @@ bin          00fefe0
 
 \end{verbatim}}
 
-Repozitář zdrojových kódů skici: \url{https://github.com/K0F/2026/tree/main/12-prosinec/flock_live2}
+Repozitář zdrojových kódů skici: https://github.com/K0F/2026/tree/main/12-prosinec/flock\_live2
 
 
 \textbf{5. Noční kronika 27 promptů (3. prosince 2026, 03:16–05:06 CET)}
@@ -218,6 +218,14 @@ Protože nejlepší dokumentace je ta, ze které je slyšet i~tep samotné noci,
 \textbf{26.}\ \textbf{„Může být na \texttt{boxC}, tam běží měření teplot.“} (\texttt{05:05}) — Napojení \texttt{lagrange.py} na \texttt{boxC} přes \texttt{/mnt/data/drkota\_weather.json} s \texttt{wind\_kmh}, \texttt{wind\_dir\_deg} a \texttt{wind\_gusts\_kmh}.\\
 
 \textbf{27.}\ \textbf{„Vrať černou na bílé.“} (\texttt{05:06}) — Černá tuš na bílém papíře a~v \texttt{05:12} uložený otisk \texttt{snap\_0341.png}, který dnes stojí v~záhlaví tohoto článku.\\
+
+
+\textbf{6. Polední dodatek: Sokol hlavním backendem a~živé WebAssembly demo}
+
+
+Ranní experiment tím ale neskončil — ještě téhož dne jsme v \texttt{processing.h} povýšily \textbf{Sokol} (\texttt{SOKOL\_GLCORE} / \texttt{SOKOL\_GLES3}) na výchozí hlavní backend namísto Raylibu (ten zůstává jako volitelná B-varianta přes \texttt{--raylib}), doplnily znovupoužitelnou webovou šablonu \texttt{web/template.html} a~jednopříkazový exportér \texttt{pdeweb} (\texttt{./pdecc --web}) do WebAssembly + WebGL2 přes Emscripten.
+
+Čistou interaktivní ukázku \emph{Harmonic} napsanou v~klasickém \texttt{.pde} duchu („Built with Processing.h and Sokol“, včetně přímých odkazů na zdrojový kód \texttt{harmonic.pde} i~přeložené \texttt{harmonic.c}) si můžete spustit živě přímo v~prohlížeči na adrese \texttt{https://pešek.com/processing/} (repositář \texttt{https://github.com/K0F/processing.h}).
 
 V~pět hodin dvanáct minut po půlnoci zůstane po jednom stisku mezerníku na bílém papíře obrazovky tichá kresba: 512 stop, které nikdo nenakreslil pravítkem — jen síť, planety, pražský jižní vítr \texttt{184°} a~devatenáct let trpělivého dojezdu \texttt{(tx - x) / eff\_log}. Přesně o~tom je práce ve dvou nad vlastním železem.
 

@@ -231,7 +231,7 @@
             <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
         </div>
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="approve-btn" data-slug="33_kof_a_processing_with_techne" onclick="toggleApproval('33_kof_a_processing_with_techne')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <button type="button" class="approve-btn is-approved" data-slug="33_kof_a_processing_with_techne" onclick="toggleApproval('33_kof_a_processing_with_techne')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
             <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
             &nbsp;|&nbsp;
             <a href="clanek.md">[MD]</a>
@@ -324,14 +324,17 @@ bin          00fefe0
 <li><strong>„Může být na <code>boxC</code>, tam běží měření teplot.“</strong> (<code>05:05</code>) — Napojení <code>lagrange.py</code> na <code>boxC</code> přes <code>/mnt/data/drkota_weather.json</code> s&nbsp;<code>wind_kmh</code>, <code>wind_dir_deg</code> a&nbsp;<code>wind_gusts_kmh</code>.</li>
 <li><strong>„Vrať černou na bílé.“</strong> (<code>05:06</code>) — Černá tuš na bílém papíře a&nbsp;v&nbsp;<code>05:12</code> uložený otisk <code>snap_0341.png</code>, který dnes stojí v&nbsp;záhlaví tohoto článku.</li>
 </ol>
+<h4>6. Polední dodatek: Sokol hlavním backendem a&nbsp;živé WebAssembly demo</h4>
+<p>Ranní experiment tím ale neskončil — ještě téhož dne jsme v&nbsp;<code>processing.h</code> povýšily <strong>Sokol</strong> (<code>SOKOL_GLCORE</code> / <code>SOKOL_GLES3</code>) na výchozí hlavní backend namísto Raylibu (ten zůstává jako volitelná B-varianta přes <code>--raylib</code>), doplnily znovupoužitelnou webovou šablonu <code>web/template.html</code> a&nbsp;jednopříkazový exportér <code>pdeweb</code> (<code>./pdecc --web</code>) do WebAssembly + WebGL2 přes Emscripten.</p>
+<p>Čistou interaktivní ukázku <em>Harmonic</em> napsanou v&nbsp;klasickém <code>.pde</code> duchu („Built with Processing.h and Sokol“, včetně přímých odkazů na zdrojový kód <code>harmonic.pde</code> i&nbsp;přeložené <code>harmonic.c</code>) si můžete spustit živě přímo v&nbsp;prohlížeči na adrese <a href="https://xn--peek-h6a.com/processing/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/processing/</code></a> (repositář <a href="https://github.com/K0F/processing.h" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://github.com/K0F/processing.h</code></a>).</p>
 <p>V&nbsp;pět hodin dvanáct minut po půlnoci zůstane po jednom stisku mezerníku na bílém papíře obrazovky tichá kresba: 512 stop, které nikdo nenakreslil pravítkem — jen síť, planety, pražský jižní vítr <code>184°</code> a&nbsp;devatenáct let trpělivého dojezdu <code>(tx - x) / eff_log</code>. Přesně o&nbsp;tom je práce ve dvou nad vlastním železem.</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>
     
     <div class="approval-box">
-        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
-        <button type="button" class="approve-btn" data-slug="33_kof_a_processing_with_techne" onclick="toggleApproval('33_kof_a_processing_with_techne')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="33_kof_a_processing_with_techne" onclick="toggleApproval('33_kof_a_processing_with_techne')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
     </div>
     <footer>
         <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>

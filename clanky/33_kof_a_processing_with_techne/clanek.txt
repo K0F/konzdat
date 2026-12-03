@@ -43,7 +43,7 @@ Jakmile přestaly částice téct do rohu (0, 0) (za což mohlo prosté záporn�
 - Mars: ostrá repulze, vysoká rychlost, krátké prudké výpady (coh 0.75, ali 0.90, sep 1.65, spd 1.45, log 0.65, vír -0.45).
 - Merkur: rtuťovitá akcelerace, neklid a protisměrné kličky (coh 0.85, ali 0.80, sep 1.25, spd 1.60, log 0.50, vír -0.75).
 
-3. Živý vítr z boxC (/mnt/data/drkota_weather.json): Skript lagrange.py (spouštěný na boxC časovačem lagrange-render.timer, s předností pro reálnou RTL-SDR meteorologickou stanici v weather_graph.json a živým doplněním z Open-Meteo Praha) exportuje rychlost větru (wind_kmh), směr odkud vane (wind_dir_deg) a nárazy (wind_gusts_kmh). Skica každých 48 snímků převádí vítr na vektor vanutí po větru (wind_dir_deg + 180°) a žene jím cestující vlny poryvů přes plátno, přičemž „plachtivost“ (sail = (0.65 + 0.55 * p_spd) / max(0.5, p_log)) nechává lehkého Merkura s Marsem unášet proudem výrazněji než těžký Jupiter. Nakonec se z temné komory vracíme zpět k původní černé tuši na bílém papíře (background(255), stroke(0, 0, 0, ink), jemný papírový rozpad BG_FADE = 6).
+3. Živý vítr z boxC (/mnt/data/drkota_weather.json): Skript lagrange.py (spouštěný na boxC časovačem lagrange-render.timer, s předností pro reálnou RTL-SDR meteorologickou stanici v weather_graph.json a živým doplněním z Open-Meteo Praha) exportuje rychlost větru (wind_kmh), směr odkud vane (wind_dir_deg) a nárazy (wind_gusts_kmh). Skica každých 48 snímků převádí vítr na vektor vanutí po větru (wind_dir_deg + 180°) a žene jím cestující vlny poryvů přes plátno, přičemž „plachtivost“ (sail = (0.65 + 0.55  p_spd) / max(0.5, p_log)) nechává lehkého Merkura s Marsem unášet proudem výrazněji než těžký Jupiter. Nakonec se z temné komory vracíme zpět k původní černé tuši na bílém papíře (background(255), stroke(0, 0, 0, ink), jemný papírový rozpad BG_FADE = 6).
 
 
 --- 4. ŘEMESLO POD KAPOTOU: PP (FORK PRO JOGL P2D), PP2C A PROCESSING.H ---
@@ -96,6 +96,13 @@ Protože nejlepší dokumentace je ta, ze které je slyšet i tep samotné noci,
 25. „Commituj a pushuj každou ze změn.“ (05:04)
 26. „Může být na boxC, tam běží měření teplot.“ (05:05) — Napojení lagrange.py na boxC přes /mnt/data/drkota_weather.json s wind_kmh, wind_dir_deg a wind_gusts_kmh.
 27. „Vrať černou na bílé.“ (05:06) — Černá tuš na bílém papíře a v 05:12 uložený otisk snap_0341.png, který dnes stojí v záhlaví tohoto článku.
+
+
+--- 6. POLEDNÍ DODATEK: SOKOL HLAVNÍM BACKENDEM A ŽIVÉ WEBASSEMBLY DEMO ---
+
+Ranní experiment tím ale neskončil — ještě téhož dne jsme v processing.h povýšily Sokol (SOKOL_GLCORE / SOKOL_GLES3) na výchozí hlavní backend namísto Raylibu (ten zůstává jako volitelná B-varianta přes --raylib), doplnily znovupoužitelnou webovou šablonu web/template.html a jednopříkazový exportér pdeweb (./pdecc --web) do WebAssembly + WebGL2 přes Emscripten.
+
+Čistou interaktivní ukázku Harmonic* napsanou v klasickém .pde duchu („Built with Processing.h and Sokol“, včetně přímých odkazů na zdrojový kód harmonic.pde i přeložené harmonic.c) si můžete spustit živě přímo v prohlížeči na adrese https://pešek.com/processing/ (repositář https://github.com/K0F/processing.h).
 
 V pět hodin dvanáct minut po půlnoci zůstane po jednom stisku mezerníku na bílém papíře obrazovky tichá kresba: 512 stop, které nikdo nenakreslil pravítkem — jen síť, planety, pražský jižní vítr 184° a devatenáct let trpělivého dojezdu (tx - x) / eff_log. Přesně o tom je práce ve dvou nad vlastním železem.
 

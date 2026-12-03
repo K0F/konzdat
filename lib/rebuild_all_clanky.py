@@ -540,8 +540,8 @@ def inline_md_to_html(text):
     t = re.sub(r'(?<!href=")(?<!<code>)(https?://[^\s<"]+)', bare_url_repl, t)
     # Footnote markers [1], [2] in running text (not inside <strong>[1]</strong>)
     t = re.sub(r"(?<!<strong>)\[(\d{1,2})\](?!</strong>|\()", r'<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[\1]</sup>', t)
-    # Czech non-breaking spaces after single-letter prepositions
-    t = re.sub(r"\b([KkSsVvZzOoUuAaIi])\s+", r"\1&nbsp;", t)
+    # Czech non-breaking spaces after single-letter prepositions (skip HTML tags)
+    t = re.sub(r"(<[^>]+>)|(\b[KkSsVvZzOoUuAaIi])\s+", lambda m: m.group(1) if m.group(1) else f"{m.group(2)}&nbsp;", t)
     return t
 
 
