@@ -37,7 +37,7 @@ Když jsme pak v terminálu pomocí nástrojů hexdump -C, file a výpočtu bajt
 Aby totiž vyděračský program dokázal na pomalém plotnovém disku uzamknout desítky tisíc fotografií, dokumentů, zvukových nahrávek a videí během několika málo minut dříve, než si uživatel útoku všimne, nezdržuje se u mnoha variant kompletním šifrováním celých stomegabajtových souborů. Místo toho uplatňuje takzvané parciální šifrování hlavičky (intermittent / header-only encryption)[3]:
 
 
-    [ Fzasažeₙý[0 … L-1] = \underbrace{EAES/RSA\left(F[0 … 4095]\right)}Zašifrovaₙá ₄KB hlavička \Vert \underbrace{F[4096 … L-1]}Neporušeₙá surová daₜa ]
+    [ Fzasažeₙý[0 … L-1] = \underbrace{EAES/RSA≤ft(F[0 … 4095]\right)}Zašifrovaₙá ₄KB hlavička \Vert \underbrace{F[4096 … L-1]}Neporušeₙá surová daₜa ]
 
 
 Program přepíše šifrou pouze prvních 4 096 bajtů (4 KB) na začátku souboru, kde sídlí formátová signatura (magic bytes, např. %PDF-1.5 u dokumentů, RIFF....WAVE u zvuku nebo kontejnerová hlavička u videa), a na konec souboru přilepí vlastní patičku. Běžný prohlížeč ve Windows pak při pokusu o otevření souboru ohlásí, že je soubor poškozený a nečitelný — ačkoli 99 % skutečných obrazových či zvukových dat od offsetu 0x1000 dále leží na plotně disku v původní, nezašifrované podobě!

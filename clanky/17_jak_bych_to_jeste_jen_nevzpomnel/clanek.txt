@@ -20,7 +20,7 @@ Moderní linuxové jádro má pro přežití časových otřesů chytrou pojistk
 Jakmile na živém stroji posuneme CLOCK_REALTIME o pouhou jednu hodinu zpět (Δ t = -3600 s) — nebo jej necháme plynule couvat podle rovnice
 
 
-    [ T(\tau) = T₀ - \alpha \cdot (\tau - \tau₀), ]
+    [ T(τ) = T₀ - α · (τ - τ₀), ]
 
 
 začne se klasický unixový userland drolit na šesti přesně měřitelných místech, která jsme v dnešním nočním auditu zmapovali nástrojem ~/bin/timewarp-audit:
@@ -52,7 +52,7 @@ Představme si nyní, že v takovém palindromatickém Linuxu běží na pozadí
 Když systém kráčí dopředu (\mathrm{d}T/\mathrm{d}\tau = +1), zanechá každá systémová událost — kompilace souboru, zápis do databáze, tik metrické sekundy po 240 ms — na pásce v čase T_i ostrý perkusivní náběh (attack) následovaný exponenciálním dozvukem:
 
 
-    [ A(T) = \mathrm{e}^{-(T - Ti)/\taudecay} \cdot \sin\bigl(2\pi fi (T - Ti)\bigr), \quad T \ge Ti. ]
+    [ A(T) = e⁻⁽T ⁻ Ti⁾/τdecay · sin\bigl(2π fi (T - Ti)\bigr), \quad T ≥ Ti. ]
 
 
 Jakmile se však na vrcholu dekanu (1.00.00 dh36) čas odrazí od zrcadla a začne couvat (\mathrm{d}T/\mathrm{d}\tau = -1), čtecí hlava se rozjede po pásce zprava doleva a prohodí levý a pravý kanál azimutu. Co v tu chvíli slyšíme ve sluchátkách? Dříve než se couvající hodiny přiblíží k okamžiku T_i, kdy v minulosti vznikl soubor, začne se z úplného ticha vynořovat tichý přízračný tón. Exponenciálně sílí (\mathrm{e}^{+(T - T_i)/\tau_{decay}}) jako akustická předtucha (pre-echo) a přesně v mikrosekundě, kdy systém docouvá k časové značce T_i, tento narůstající dozvuk imploduje do ostrého úderu a utichne. Dozvuk zde předchází svou vlastní příčinu — přesně jako v Bachově Račím kánonu (Canon Cancrizans z Hudební obětiny, BWV 1079), kde druhý hlas hraje tutéž melodii od posledního taktu k prvnímu.

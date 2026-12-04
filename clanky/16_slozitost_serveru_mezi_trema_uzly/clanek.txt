@@ -65,7 +65,7 @@ Zároveň jsme zjistili, že nástroj dnes done ukládá do gitu pouze journal.m
 Složitost tohoto uspořádání lze zkusit vyjádřit i formálně. Máme-li N uzlů, z nichž každý drží K kopií dokumentu a každý je dosažitelný A adresami, vzniká přibližně
 
 
-    [ S = N \cdot (K + A) ]
+    [ S = N · (K + A) ]
 
 
 nezávislých míst, kde se může stav rozejít. Pro naši flotilu N=3, K=3 (tři umístění dokumentu) a A=2 (drát a bezdrát), takže S = 3 \cdot (3+2) = 15 míst. Když k tomu připočteme ještě aliasy v ssh config a položky v known_hosts, dostaneme číslo, které roste rychleji, než jsme ochotni kontrolovat ručně.

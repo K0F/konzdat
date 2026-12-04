@@ -14,11 +14,9 @@ Je jedno, jestli na střeše svítí Lidl, Kaufland, Albert, Penny nebo Billa. K
 Česká republika drží v celé Evropské unii jedno nezáviděníhodné prvenství. Více než šedesát procent potravin se v tuzemských supermarketech prodá v takzvaných „akčních slevách“[1]. Sleva se tu tedy stala normálem. Normální cena je naopak výjimka, kterou potkáte asi jako revizora v noční tramvaji.
 
 Zkusme to popsat jazykem zpracování signálu. Vykreslíme-li cenu základních potravin v čase P(t), nedostaneme přímku ani přirozenou sezónní křivku. Dostaneme periodickou pilovou vlnu. Střídá se s fázovým posunem Δ\varphi = \frac{2\pi}{3} mezi třemi hlavními obchodními skupinami: Schwarz Gruppe, Ahold Delhaize a REWE Group[2]. Kdyby to byl zvuk, šlo by o třífázový bzučák. V naší dílně by ho někdo okamžitě nahrál do SuperCollideru.
-
-$$
+\[
 P_i(t) = P_{\text{reálná}} + \Delta P_{\text{kotva}} \cdot \mathbf{1}_{\text{mimo akci}}\!\left(t - i\cdot T_{\text{týden}}\right)
-$$
-
+\]
 Princip hry je prostý. Řetězec nejprve uměle nastaví „běžnou regálovou cenu“ vysoko nad skutečné výrobní a výkupní náklady. Obchodní přirážka často přesahuje sto procent. Za tuto přemrštěnou částku nikdo nemá zboží kupovat. Slouží jako psychologická kotva. Z té uměle vyhnané výšky pak řetězec spustí hlasitou „slevu 35 %“.
 
 ### Divadlo, ve kterém tleskáte vlastní peněžence

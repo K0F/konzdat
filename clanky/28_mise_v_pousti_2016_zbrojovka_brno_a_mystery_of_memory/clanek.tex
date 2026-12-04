@@ -81,7 +81,6 @@
 \end{center}\vspace{4pt}
 
 
-
 Horký, suchý vzduch vanoucí od pohoří Sangre de Cristo v~červenci roku 2016 chutnal po jemném křemičitém prachu a~rozpáleném asfaltu dálnice Cerillos Road. V~plechovém skladišti na Rodeo Road na jižním okraji Santa Fe bylo k~zalknutí. Mezi regály s~harampádím stály desítky dřevěných přepravních beden, na kterých ještě prosvítaly vybledlé nálepky v~japonštině z~tokijského bienále ICC roku 1998.
 
 Uvnitř těch beden ležely rozložené ostatky zbraňových instalací. Žádný katalog, žádný manuál, žádné schémata zapojení. Pouze změť pokroucených hliníkových profilů, zatuhlých pneumatických pístů, zpuchřelých tlakových hadic, spálených reléových desek a~těžkých napájecích transformátorů.
@@ -186,17 +185,23 @@ Vznikla situace, kterou žádná teorie restaurování nezná: \textbf{Autor ži
 
 Rekonstrukce \emph{Friendly Fire} proto nemohla probíhat podle výkresů, protože žádné výkresy neexistovaly. Byla to detektivní koláž z~nesourodých střípků:
 
-\#\#\#\# 1. Steina jako živý lidský kompas
+
+\textbf{1. Steina jako živý lidský kompas}
+
 
 Zatímco Woody v~dílně na Ruffina Street kouřil a~vzpomínal na strojařinu, Steina Vašulková se stala absolutním navigačním centrem. Pořád opakovala: \emph{„I~have nothing to do with it, it's~Woody's~military table!“} Ale byla to ona, kdo přesně věděl, do kterého kouta skladu na Rodeo Road byly před 18 lety zastrčeny krabice s~optikou Kodak Carousel, kde leží brašna s~kabely a~které NTSC DV kazety na Agua Fria obsahují původní video master. Byla lidskou paměťovou kotvou, která držela celou expedici pohromadě.
 
-\#\#\#\# 2. Nález zrezlého pokladu (Disk i386)
+
+\textbf{2. Nález zrezlého pokladu (Disk i386)}
+
 
 Na dně bedny s~vyhořelými napájecími zdroji našel Kryštof původní plotnový pevný disk z~řídicího počítače instalace (Intel i386). Připojil ho přes USB-IDE adaptér k~modernímu notebooku se zatajeným dechem. Plotny se se zaskřípěním roztočily, hlavičky zaklapaly – a~disk se načetl bez jediné vadné stopy!
 
 Okamžitý bitový dump přes \texttt{ddrescue} zachránil kompletní instalaci Linuxu z~přelomu let 1997/1998.
 
-\#\#\#\# 3. Emulace v~QEMU a~síťová architektura UNICOM
+
+\textbf{3. Emulace v~QEMU a~síťová architektura UNICOM}
+
 
 Namísto shánění prehistorické základní desky spustil Kryštof záchranný obraz disku ve virtuálním stroji QEMU přímo na Ruffina Street:
 
@@ -216,13 +221,15 @@ Virtuální stroj nabootoval staré jádro 2.0.x a~v emulovaném terminálu oži
 
 \textbullet\ \textbf{\texttt{serialdd} (\texttt{serialdd170}, port \texttt{9900} / \texttt{9902}):} Sériová linka RS-232 posílající příkazy LaserDiscu (\texttt{:1000 se pl\r}, zpětný chod \texttt{:64 rb\r}).\\
 
-\textbullet\ \textbf{\texttt{optodd} / \texttt{opto22dd}:} Ovladač průmyslových relé Opto 22 řízených přes paralelní port \texttt{/dev/lp2} v~negované logice (aktivní v~nule): bit 6 (\texttt{0x40} = 0) drží napájení; \texttt{\textbackslash{}232} spíná video projekci (piny 0, 2, 5); \texttt{\textbackslash{}254} přepíná na diaprojekci (piny 0, 1, 4); pulz \texttt{\textbackslash{}247} posouvá karusel diaprojektoru.\\
+\textbullet\ \textbf{\texttt{optodd} / \texttt{opto22dd}:} Ovladač průmyslových relé Opto 22 řízených přes paralelní port \texttt{/dev/lp2} v~negované logice (aktivní v~nule): bit 6 (\texttt{0x40} = 0) drží napájení; \texttt{\232} spíná video projekci (piny 0, 2, 5); \texttt{\254} přepíná na diaprojekci (piny 0, 1, 4); pulz \texttt{\247} posouvá karusel diaprojektoru.\\
 
 \textbullet\ \textbf{\texttt{picdd} (port \texttt{9700}) \& \texttt{omsdd} (port \texttt{9901}):} Řízení krokových motorů PIC-Servo a~RPT hlavic pro ostatní stoly \emph{The Brotherhood}.\\
 
 \textbullet\ \textbf{\texttt{actor} (\texttt{actor132.c}, s \texttt{libgdbm}):} Distribuovaní autonomní agenti, kteří na základě MIDI událostí spouštějí akce a~mohou se navzájem dynamicky ukončovat (\texttt{PID kill}), čímž z~diskrétních deterministických pravidel vznikalo překvapivé organické chování.\\
 
-\#\#\#\# 4. Rozetská deska: PITT.TXT z~8. března 1997
+
+\textbf{4. Rozetská deska: PITT.TXT z~8. března 1997}
+
 
 V~podadresáři Minicomu byl objeven textový soubor \texttt{minicom/PITT.TXT} s~datem 8. března 1997. Šlo o~surový komunikační log mezi programem \texttt{actor1} a~LaserDiskem. Byla to \textbf{Rosetská deska instalace}:
 
@@ -263,7 +270,7 @@ Původní hliníkový rám, písty, translucentní clony, polopropustná kouřov
 
 \textbf{1.}\ \textbf{Opto 22 $\rightarrow$ Arduino Uno + Solid State Relays:}\\
 
-   Původní obří deska Opto 22 byla spálená a~závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s~Arduinem Uno a~opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a~staré oktalové příkazy (\texttt{\textbackslash{}332}) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (\texttt{echo -n "/1100000" > /dev/ttyACM0}).
+   Původní obří deska Opto 22 byla spálená a~závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s~Arduinem Uno a~opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a~staré oktalové příkazy (\texttt{\332}) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (\texttt{echo -n "/1100000" > /dev/ttyACM0}).
 
 \textbf{2.}\ \textbf{LaserDisc $\rightarrow$ Raspberry Pi s~H.264:}\\
 

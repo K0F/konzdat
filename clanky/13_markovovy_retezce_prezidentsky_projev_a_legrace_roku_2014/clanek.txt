@@ -75,7 +75,7 @@ Před dvanácti lety jsme program pouštěli na dílnách, na FAMU i večer s p�
 Z této střízlivé perspektivy se podívejme na dnešní velké jazykové modely (LLM) roku 2026. Transformátorové sítě s mechanismem pozornosti (self-attention)[5] jsou architektonicky nesrovnatelně složitější. Základní úloha stroje však zůstala překvapivě totožná: autoregresivní odhad rozdělení pravděpodobnosti následujícího tokenu w_{t+1} vzhledem k předchozí posloupnosti:
 
 
-    [ wₜ₊₁ ∼ P\Theₜa(W | w₁, w₂, …, wₜ) = softmax\left(\frac{\mathbf{h}ₜ \mathbf{W}e^\top}{\tau}\right) ]
+    [ wₜ₊₁ ∼ P\Theₜa(W | w₁, w₂, …, wₜ) = softmax≤ft(\frac{hₜ We^\top}{τ}\right) ]
 
 
 Rozdíl mezi lety 2014 a 2026 je hlavně v měřítku a ve společenské psychologii. Místo tabulky o několika kilobajtech dnes sítě násobí matice s desítkami miliard parametrů \Theta. Spotřebovávají přitom elektrický výkon celých měst. Kostka zůstala, jen se z ní stal kasinový stůl.

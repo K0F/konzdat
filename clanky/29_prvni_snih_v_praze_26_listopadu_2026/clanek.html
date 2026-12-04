@@ -263,7 +263,7 @@
 <p>Naše flotila má vstupů víc. Teploměr, tlakoměr, vlhkost, padesátihertzová síť, lunace, metrický čas a&nbsp;dvě soustředné kružnice na plotru. Generativní pranostika pro jednadvacáté století proto nemůže být jen sentimentální rýmovačka. Musí to být deterministický program, který vezme surová fyzikální data a&nbsp;vrátí neúprosnou větu. Bez cloudu, bez uživatelského konta a&nbsp;bez souhlasu s&nbsp;obchodními podmínkami.</p>
 <h4>Generátor v&nbsp;čistém C a&nbsp;matice folkloru</h4>
 <p>Repozitář <code>~/src/pranostiky</code> obsahuje program <code>pranostiky.c</code> napsaný v&nbsp;čistém C99 <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Nemá žádné externí knihovny, nealokuje dynamickou paměť, nevolá síťové sokety a&nbsp;neukládá historii do skrytých telemetrických databází. Celý jeho vnitřní svět stojí na dialektice dvou textových polí o&nbsp;deseti prvcích: deseti fyzikálních premisách reality a&nbsp;deseti algoritmických reakcích světa kolem nás.</p>
-<p>Kombinatorika je prostá: $10 \times 10 = 100$ možných výroků. Jádrem výpočtu je xorshift64 generátor s&nbsp;64bitovým vnitřním stavem, který pracuje výhradně s&nbsp;celočíselnými bitovými operacemi:</p>
+<p>Kombinatorika je prostá: <span class="math-inline">10  ×  10 = 100</span> možných výroků. Jádrem výpočtu je xorshift64 generátor s&nbsp;64bitovým vnitřním stavem, který pracuje výhradně s&nbsp;celočíselnými bitovými operacemi:</p>
 <pre><code>static uint64_t stav = 0x9e3779b97f4a7c15ULL;
 static uint64_t dalsi(void) {
     uint64_t x = stav;
@@ -274,7 +274,7 @@ static uint64_t dalsi(void) {
     return x * 2685821657736338717ULL;
 }</code></pre>
 <p>Multiplikátor <code>2685821657736338717ULL</code> zaručuje dokonalé promíchání bitů bez periodických pastí. Tím je zajištěno, že tentýž seed dá absolutně identickou větu na ThinkPadu T520 z&nbsp;roku 2011, na uzlu bazina i&nbsp;na vzdáleném serveru boxC. Je to stejná jistota, jakou mívali předkové, když věděli, že po Martinovi přijde Kateřina na ledě a&nbsp;po ní Vánoce na blátě.</p>
-<p>Kompilace je kratší než zafoukání větru: <code>cc -O2 -std=c99 -Wall -Wextra -Werror pranostiky.c -o&nbsp;pranostiky</code>. Přepínač <code>-Werror</code> nekompromisně hlídá, aby se do lidového moudra nedostala syntaktická chyba. Co má být černý humor, musí být aspoň strojově bezvadné.</p>
+<p>Kompilace je kratší než zafoukání větru: <code>cc -O2 -std=c99 -Wall -Wextra -Werror pranostiky.c -o pranostiky</code>. Přepínač <code>-Werror</code> nekompromisně hlídá, aby se do lidového moudra nedostala syntaktická chyba. Co má být černý humor, musí být aspoň strojově bezvadné.</p>
 <h4>Dva seedy: Večerní vločka a&nbsp;ranní mráz</h4>
 <p>Seed kóduje datum a&nbsp;hodinu do jednoho celistvého čísla. Seed <code>26112619</code> odpovídá čtvrtku 26. 11. 2026 v&nbsp;19:00, kdy spadla první vločka. Ranní seed <code>27112610</code> zachycuje pátek 27. 11. v&nbsp;10:00, kdy teplota padla na -1,0 °C:</p>
 <pre><code># Večerní seed první vločky (26. 11. v 19:00):
@@ -305,7 +305,7 @@ static uint64_t dalsi(void) {
 <h4>Zdroje a&nbsp;poznámky pod čarou</h4>
 <ul>
 <li><strong>[1]</strong> Telemetrie MCP <code>get_observatory_telemetry</code>, 27. 11. 2026 09:54:50 CET: -1,0 °C, 998,0 hPa, 89 % RH, síť 50,011 Hz (Δ +11,0 mHz, LOCKED), 3093,0 HCA z&nbsp;19 měřidel, 332. lunace, 90,8 % ubývající Měsíc, razidlo 14.87.09 dh36, formát 105,0 × 64,9 mm (φ = 1,618).</li>
-<li><strong>[2]</strong> <code>~/src/pranostiky/pranostiky.c</code> a&nbsp;<code>Makefile</code>; C99, xorshift64, rozhraní <code>./pranostiky [-n N] [-s&nbsp;SEED]</code>; seed 26112619 odpovídá 26. 11. 2026, 19:00; seed 27112610 odpovídá 27. 11. 2026, 10:00.</li>
+<li><strong>[2]</strong> <code>~/src/pranostiky/pranostiky.c</code> a&nbsp;<code>Makefile</code>; C99, xorshift64, rozhraní <code>./pranostiky [-n N] [-s SEED]</code>; seed 26112619 odpovídá 26. 11. 2026, 19:00; seed 27112610 odpovídá 27. 11. 2026, 10:00.</li>
 <li><strong>[3]</strong> <code>~/src/dnes/journal.md</code>, 23. 11. 2026 12:01: dokončen tisk <code>dh36_paprsky_oneline.svg</code> na V-plotteru Drkota; 25. 11. 21:28 vyřešeno řízení buzení motorů <code>E1</code>/<code>E0</code> na Arduino CNC Shield V3.</li>
 <li><strong>[4]</strong> <code>~/src/processing.h/demos/sokol/dh36-oneline.svg</code>: 1 × <code>&lt;path&gt;</code>, 1 × <code>M</code>, 267 × <code>L</code>, 0 × <code>Z</code>; oprava parsování <code>--half</code> v&nbsp;commitu 196a0d7 na větvi <code>sokol-demo-dh36</code>.</li>
 <li><strong>[5]</strong> Metrický čas dh36 = 1/36 dne; dekan 14, azimut 148,7° (SSE). Měsíční fáze a&nbsp;teplota podle <sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>.</li>

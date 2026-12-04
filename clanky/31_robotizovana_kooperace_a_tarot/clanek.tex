@@ -81,7 +81,6 @@
 \end{center}\vspace{4pt}
 
 
-
 V~šest hodin ráno se server na adrese \texttt{posledniping.cz} probudil do poplachu, který zná nazpaměť: swap na \texttt{871 MB}, práh nastavený na \texttt{500 MB}, siréna řve. Pustil \texttt{vmstat}, pětkrát se podíval a~pětkrát uviděl nulu (\texttt{si/so = 0}). Žádná křeč, jen studené stránky paměti odložené do sklepa. Osm kontejnerů stojí na nohou, \texttt{nginx} vrací \texttt{HTTP 200}, \texttt{pg\_wal} povyrostl o~megabajt a~tarot ráno vyložil, že se dnes nestane vůbec nic a~bude to nejpodezřelejší den v~měsíci.
 
 Člověk by řekl, že stroj, který si ráno po kontrole \texttt{systemd} vyloží tarot a~napíše o~tom zápis \texttt{NIC.LOG}, je jen hezká literární hříčka. Jenže ono je to přesně obráceně: \textbf{osamělý automat bez tarotu by se zbláznil z~vlastní deterministické nudy dřív než jeho uživatel.}
@@ -113,7 +112,7 @@ Proto jsme v~naší dílně přešli od osamělého hlídače ke \textbf{koopera
 \textbullet\ \textbf{\texttt{android}} (oko a~ucho v~terénu): Syncthing \texttt{DCIM}, mobilní nahrávky pro \texttt{michacka} a~vzdálený Termux terminál.\\
 
 
-\textbf{3. Kolo štěstí v~`/mnt/data/src/.locks`}
+\textbf{3. Kolo štěstí v \texttt{/mnt/data/src/.locks}}
 
 
 Aby se čtyři robotizovaní agenti při společné práci nad jedním repozitářem (\texttt{processing.h}, \texttt{2026}, \texttt{konzdat}) navzájem nepokousali o \texttt{.git/index.lock}, nepotřebují žádný korporátní Kubernetes za tři tisíce dolarů měsíčně. Stačí jim tři jednoduché principy z~našeho nového \texttt{fleet-board} MCP serveru:

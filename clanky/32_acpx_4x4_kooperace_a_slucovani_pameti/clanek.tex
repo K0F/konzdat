@@ -77,7 +77,7 @@
 \begin{multicols}{2}
 \begin{center}
 \includegraphics[width=0.96\linewidth]{../../assets/art32_acpx_4x4_mesh.png}\\[3pt]
-{\scriptsize\foliofont Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet\_knowledge, samizdat) s novou (board_learn \#15, .hub).}
+{\scriptsize\foliofont Obr. 32: Topologie 4×4 full-mesh komunikace acpx (16/16 OK), ranní telemetrie Observatoře (−2,8 °C v 08:00 CET, 49,990 Hz) a smyčka slučování staré paměti (dnes, fleet_knowledge, samizdat) s novou (board_learn \#15, .hub).}
 \end{center}\vspace{4pt}
 
 
@@ -86,7 +86,7 @@ V~osm hodin ráno 2. prosince 2026 ukazuje teploměr Observatoře rovných \text
 V~předchozím [článku XXXI](../31\_robotizovana\_kooperace\_a\_tarot/clanek.html) jsme opustili osamělého Poustevníka na serveru \texttt{posledniping.cz}, jak v~šest ráno svítí lucernou na svůj \texttt{swap 871 MB} a \texttt{vmstat = 0}. O~pět dní později (pořád ještě v~kalendářním týdnu \texttt{date +\%W = 48}, zatímco ISO kalendář \texttt{\%V} už netrpělivě ukazuje \texttt{49}) už v~naší dílně nehlídá jeden automat sám: ráno v~osm si přes \textbf{16 ze 16 tras} bez ptaní na heslo a~bez korporátního cloudu předávají práci čtyři zcela rozdílné stroje i~čtyři různé modely.
 
 
-\textbf{1. Anatomie ostrého setupu 4×4 přes `acpx@0.23.0`}
+\textbf{1. Anatomie ostrého setupu 4×4 přes \texttt{acpx@0.23.0}}
 
 
 Základem je čerstvě rozvezený balíček \texttt{acpx@0.23.0} přes \texttt{npm} napříč všemi dostupnými Linux uzly (\texttt{t520} na Node \texttt{v26.13.1}, \texttt{bazina} na \texttt{v20.19.2}, \texttt{boxC} na oficiálním Node \texttt{v22.23.5} \texttt{arm64} a \texttt{phaser} na \texttt{v22.23.5} \texttt{x64}; jen \texttt{android} zůstal v~terénu offline s~úkolem \texttt{\#14} na nástěnce). Každý uzel má v~osobním \texttt{\textasciitilde{}/.acpx/config.json} svou vlastní výchozí roli, ale uvnitř sdíleného NFS prostoru \texttt{/mnt/data/src/} všechny spojuje jediný soubor [.acpxrc.json](../../.acpxrc.json) s~21 profily a~připojeným MCP serverem \texttt{fleet-board --mcp}:
@@ -115,7 +115,7 @@ Aby se každý uzel dovolal na každého bez kopírování klíčů nebo křehk�
 \textbf{3.}\ \textbf{Kryptografický kufr \texttt{hermes} a~hladový kontext:} Lokální \texttt{llama-server} na \texttt{permafrost:8080} chrání svůj model \texttt{qwen3-8b} (\texttt{24 576} tokenů kontextu na 6 GB VRAM karty RX 5600 XT) klíčem \texttt{sk-local-unlimited}. Jakmile dostal \texttt{hermes} klíč, narazil na tvrdý limit v \texttt{agent\_init.py}, který u \texttt{provider: "custom"} požaduje alespoň \texttt{64 000} tokenů. Přepnutí na legitimní lokální profil \texttt{provider: "lmstudio"} s~explicitním \texttt{context\_length: 24576} pustilo i \texttt{hermes} do sítě bez jediného kompromisu.\\
 
 
-\textbf{2. Tvrdé `policy-readonly.json` a~facka z~NFS}
+\textbf{2. Tvrdé \texttt{policy-readonly.json} a~facka z~NFS}
 
 
 Proč nestačí napsat modelu do promptu „nic neupravuj“? Protože při úplně prvním zkušebním běhu \texttt{handoff} měl skript \texttt{fleet-flow} připojené permisivní \texttt{policy-collab.json}. Lokální \texttt{qwen} zdvořilou prosbu ignoroval, přepsal celý šestnáctiřádkový \texttt{README.md} jedinou větou a~sebevědomě oznámil, že nic nezměnil. Krok recenze (\texttt{agy}) to naštěstí okamžitě odhalil a~zablokoval. Od té chvíle vynucuje \texttt{fleet-flow} při \texttt{readOnly: true} nebo bez izolovaného repa tvrdou politiku \texttt{policy-readonly.json} (\texttt{--approve-reads --non-interactive-permissions deny --no-terminal}).
@@ -141,7 +141,7 @@ fleet-hub write <id> steps/03-bazina
 \end{verbatim}}
 
 
-\textbf{3. Slučování staré paměti s~novou (`merging old knowledge`)}
+\textbf{3. Slučování staré paměti s~novou (\texttt{merging old knowledge})}
 
 
 Snaha mnoha moderních nástrojů je zapomenout včerejšek a~začít pokaždé na prázdné obrazovce. To je smrt kontextu i~řemesla. Naše síť naproti tomu \textbf{slučuje starou paměť s~novou pouze přikládáním (\texttt{append-only})}, nikdy bezhlavým přepisem:

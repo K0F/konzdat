@@ -26,11 +26,9 @@ Mnohá z nich, například arabština, perština nebo indické písmo dévanága
 Záludnost je v tom, že lidské oko tyto znaky nezaznamená, kdežto pro stroj jsou to plnohodnotná čísla jako každé jiné písmeno. Představme si, že znak `U+200B` znamená binární nulu (0) a znak `U+200C` binární jedničku (1). K zakódování jednoho bajtu tajné informace pak stačí osm neviditelných značek.
 
 Do obyčejné věty o počasí lze tak mezi slova poschovávat celé věty v binárním kódu. Věta „Zítra bude pod mrakem“ může nést víc informací než celá předpověď. Při přenosu N neviditelných znaků s abecedou o velikosti k nese každý znak \log_2(k) bitů. Při použití šestnácti selektorů variant `U+FE00..U+FE0F` je k=16, takže každý neviditelný znak nese přesně \log_2(16) = 4 bity skryté informace:
-
-$$
+\[
 C_{\text{stego}} = N \cdot \log_2(k)\quad [\text{bitů na odstavec}]
-$$
-
+\]
 Kdysi to byla akademická hříčka kryptografů[3]. Dnes ji masově využívají automatizované skripty, reklamní sítě a velké jazykové modely jako neviditelný vodoznak (*syntactic watermarking*).
 
 Zkopírujete-li z webového rozhraní odstavec do poznámkového bloku, často si s ním přenesete i skrytý identifikátor relace, časovou známku nebo instrukci pro dalšího robota. Stroje si začaly psát poznámky na okraj lidského jazyka. Čtenář ani autor o nich nemají tušení, což je u poznámek na okraji novinka.

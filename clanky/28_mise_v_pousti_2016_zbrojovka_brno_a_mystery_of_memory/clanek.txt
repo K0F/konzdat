@@ -54,8 +54,8 @@ Z tohoto materiálu a myšlenkového zlomu vyrostl v letech 1990 až 1998 monume
 Po desetiletích zkoumání čisté fenomenologie elektronického signálu, scan procesorů Rutt/Etra a odmítání narativního obsahu v rámci televizního rastru (single frame) se Woody po šoku z mediálního obrazu války v Zálivu (1991) obrátil k necentrickému prostoru (non-centric / epistemic space), k vojenské technologii a k tzv. „mužskému psychologickému teritoriu“. Název Bratrstvo nebyl oslavou kamarádství: Woody termínem Brotherhood označoval mužské bratrstvo ve zbrani – traumatické, deformované pouto veteránů, kteří prošli válečným peklem.
 
 Celý cyklus představuje ucelený arzenál kybernetických organismů:
-1. Table 1: Translocations / Rails (1996, SFMOMA): Vyřazený námořní taktický plotr se světelnou mřížkou $17 \times 17$ buněk, XY vozík se 3 kamerami a 20stopá kolejnicová konstrukce s pohyblivými projektory a plátny. Kamera před divákem uhýbá jako plaché zvíře, zatímco projektory na kolejnicích kopírují souřadnice a projíždějí vstříc člověku.
-2. Table 2: Theater of Hybrid Automata (1990, Santa Fe): Vojenská gyroskopická kamerová hlavice RPT (Rotate-Pan-Tilt, původně pro navádění raket), trubková krychle $10 \times 10 \times 10$ stop s kalibračními terči, syntetický hlas, laserdisc a rotující 3D model prostoru.
+1. Table 1: Translocations / Rails (1996, SFMOMA): Vyřazený námořní taktický plotr se světelnou mřížkou 17 × 17 buněk, XY vozík se 3 kamerami a 20stopá kolejnicová konstrukce s pohyblivými projektory a plátny. Kamera před divákem uhýbá jako plaché zvíře, zatímco projektory na kolejnicích kopírují souřadnice a projíždějí vstříc člověku.
+2. Table 2: Theater of Hybrid Automata (1990, Santa Fe): Vojenská gyroskopická kamerová hlavice RPT (Rotate-Pan-Tilt, původně pro navádění raket), trubková krychle 10 × 10 × 10 stop s kalibračními terči, syntetický hlas, laserdisc a rotující 3D model prostoru.
 3. Table 3: Friendly Fire (1994, Ars Electronica): Hliníkový stůl s optickým děličem paprsku, 5 velkých projekčních pláten + 6 malých monitorů, laserdisc, diapozitivy a bicí pad Roland PAD-5.
 4. Table 4: Stealth (1998, NTT ICC Tokio): Kryté sedadlo tanku na kolejnicích, zaměřovač vrtulníku s laserem a rotujícím hranolem, světlocitlivé terče a miniaturní kamery projíždějící uvnitř starého stroje na výrobu křemíkových waferů. Jas obrazu v reálném čase generuje MIDI tóny.
 5. Table 5: Scribe (1998, NTT ICC Tokio): Průmyslový stůl s pneumatickým ramenem a gumovými přísavkami listujícími speciální knihou, kamera s OCR, hlasový syntezátor a světelné pero kreslící na fosforeskující desku, odkud text po chvíli mizí – dokonalá metafora mediální zastaralosti a přepisu kódů.
@@ -139,9 +139,9 @@ Základní etické dogma mediální archeologie, které Kryštof v Santa Fe upla
 
 Původní hliníkový rám, písty, translucentní clony, polopropustná kouřová zrcadla i Kodak Carousel zůstaly netknuté. Zaniklé orgány však musely být resuscitovány:
 
-1. Opto 22 $\rightarrow$ Arduino Uno + Solid State Relays:  
+1. Opto 22 \rightarrow Arduino Uno + Solid State Relays:  
    Původní obří deska Opto 22 byla spálená a závislá na paralelním portu ISA sběrnice. Místní spolupracovník Charles Tuttle navrhl kompaktní desku s Arduinem Uno a opticky oddělenými polovodičovými relé (SSR). Nová deska se vešla do původního šasi, nepálila oblouky a staré oktalové příkazy (\332) nahradila transparentním ASCII protokolem přes USB serial na 115 200 baudech (echo -n "/1100000" > /dev/ttyACM0).
-2. LaserDisc $\rightarrow$ Raspberry Pi s H.264:  
+2. LaserDisc \rightarrow Raspberry Pi s H.264:  
    LaserDisc přehrávač Pioneer byl neopravitelný a analogové disky ztracené. Na kazetě NTSC DV na Agua Fria však ležel původní záznam. Kryštof video digitalizoval, deinterlacoval filtrem yadif do H.264 a nasadil minipočítač Raspberry Pi s přehrávačem omxplayer. Pomocí vlastního démona komunikujícího přes D-Bus dosáhl odezvy seeku pod 80 milisekund – identické s mechanickou hlavou LaserDisku.
 3. Steinino ucho:  
    Když se na Ruffina Street poprvé rozběhla synchronní projekce z Raspberry Pi, stála Steina uprostřed haly, poslouchala a rázně vykřikla: „Stop! Ten industriální drone je moc nahlas! Dialogy operátorů a pilotů jsou utopené. Vytáhněte je do popředí – v těch slovech je celý smysl Friendly Fire!“ Zvuková stopa byla na místě zremasterována. Autentická surová angličtina vojenských posádek dostala absolutní přednost.

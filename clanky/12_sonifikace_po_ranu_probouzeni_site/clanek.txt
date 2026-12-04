@@ -19,7 +19,7 @@ Abychom rozuměli tomu, co po ránu ve sluchátkách posloucháme, musíme si p�
 Kmitočet v evropské propojené soustavě ENTSO-E (od Portugalska až po Polsko a Turecko) je přímým mechanickým odrazem otáček synchronních generátorů. Točí se v parních, jaderných a vodních elektrárnách, které jsou zrovna k síti připojeny. Všechny dohromady tvoří jediný obří setrvačník rozložený přes půl kontinentu. Platí pro něj pohybová rovnice rotujících hmot (swing equation)[2]:
 
 
-    [ \frac{df(t)}{dt} = \frac{f₀}{2 H Scelk} \left( Pvýroba(t) - Pspoₜřeba(t) \right) ]
+    [ \frac{df(t)}{dt} = \frac{f₀}{2 H Scelk} ≤ft( Pvýroba(t) - Pspoₜřeba(t) \right) ]
 
 
 kde f_0 = 50 Hz je jmenovitý kmitočet, H je celková konstanta mechanické setrvačnosti turbín a S_{celk} je celkový instalovaný výkon soustavy.

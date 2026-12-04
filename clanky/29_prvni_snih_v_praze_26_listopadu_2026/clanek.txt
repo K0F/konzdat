@@ -36,7 +36,7 @@ Naše flotila má vstupů víc. Teploměr, tlakoměr, vlhkost, padesátihertzov�
 
 Repozitář ~/src/pranostiky obsahuje program pranostiky.c napsaný v čistém C99 [2]. Nemá žádné externí knihovny, nealokuje dynamickou paměť, nevolá síťové sokety a neukládá historii do skrytých telemetrických databází. Celý jeho vnitřní svět stojí na dialektice dvou textových polí o deseti prvcích: deseti fyzikálních premisách reality a deseti algoritmických reakcích světa kolem nás.
 
-Kombinatorika je prostá: $10 \times 10 = 100$ možných výroků. Jádrem výpočtu je xorshift64 generátor s 64bitovým vnitřním stavem, který pracuje výhradně s celočíselnými bitovými operacemi:
+Kombinatorika je prostá: 10 × 10 = 100 možných výroků. Jádrem výpočtu je xorshift64 generátor s 64bitovým vnitřním stavem, který pracuje výhradně s celočíselnými bitovými operacemi:
 
 
 static uint64_t stav = 0x9e3779b97f4a7c15ULL;

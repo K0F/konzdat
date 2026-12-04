@@ -14,11 +14,9 @@ Pokusíme-li se na tento jev podívat s chladným odstupem člověka, který pra
 Tyto programy, umístěné na serverech přímo v těsném sousedství burzovních ústředen v New Jersey, aby ušetřily několik mikrosekund zpoždění v optickém kabelu, nečtou knihy, nechodí do továren a nepřemýšlejí o skutečné užitné hodnotě lidské práce. Sledují pouze okamžitou odchylku kurzu, sklon derivace ceny v čase a proud klíčových slov ve zpravodajských agenturách.
 
 Jakmile se v takto napjaté soustavě objeví nečekaný politický podnět, spustí se učebnicová **kladná zpětná vazba**:
-
-$$
-\frac{dP(t)}{dt} = -\alpha \cdot V_{\text{algo}}(t) \cdot \max\!\left(0,\, P_{\text{stop}} - P(t)\right)
-$$
-
+\[
+\frac{dP(t)}{dt} = -\alpha \cdot V_{\text{algo}}(t) \cdot \max\!\left(0,  P_{\text{stop}} - P(t)\right)
+\]
 První řada automatů vyhodnotí zvýšenou nejistotu a v milisekundě prodá balík kontraktů, čímž srazí cenu P(t) pod nastavené prahové zarážky (*stop-loss* hladiny P_{stop}) druhé řady automatů. Ty na pokles okamžitě zareagují dalším automatickým výprodejem. V akustice a elektrotechnice tomuto jevu říkáme pískání mikrofonu přiloženého k reproduktoru; na Wall Street se tomu říká „tržní korekce“. V naší dílně to shrnujeme prostou větou: *spekulanti budou spekulovat*. Stroj zde opět neví, co počítá — pouze s rychlostí světla v křemíku násobí nervozitu a chamtivost svých tvůrců.
 
 ### Dvě nesouměřitelné veličiny: Burzovní index a 50,000 Hz

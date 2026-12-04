@@ -250,7 +250,7 @@
             <figcaption>Obr. 21: Architektura Techné Safety MCP Serveru: reverzní proxy Nginx, událostní sběrnice SSE (/mcp/sse), striktní denylist regulárních výrazů a izolovaný kontextový strom.</figcaption>
         </figure>
         <div class="article-body">
-            <p>Když se dnes řekne <em>Model Context Protocol (MCP)</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/mcp</code></a> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
+            <p>Když se dnes řekne <em>Model Context Protocol (MCP)</em><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>, většina vývojářů si představí těžké balíky v&nbsp;Node.js, stovky megabajtů závislostí v&nbsp;adresáři <code>node_modules</code> a&nbsp;složité frameworky, které bez připojení k&nbsp;internetu ani nenastartují. Na serveru <code>boxC</code> na adrese <a href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;"><code>https://pešek.com/mcp</code></a> jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v&nbsp;čistém standardním Pythonu bez jediné externí knihovny.</p>
 <p>Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k&nbsp;našemu kontextovému stromu, prohledávat naše zdrojové kódy v&nbsp;<code>~/src</code>, číst archiv Samizdatu a&nbsp;ověřovat stav flotily, aniž by však kdokoliv mohl v&nbsp;našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.</p>
 <h4>Anatomie dvoukanálového MCP protokolu</h4>
 <p>Specifikace MCP definuje dvě základní vrstvy:</p>
@@ -281,7 +281,7 @@
 <ul>
 <li><strong>[1]</strong> Anthropic: <em>Model Context Protocol (MCP) Specification: Architecture, Transports, and Capabilities Negotiation</em>, modelcontextprotocol.io, 2024–2026.</li>
 <li><strong>[2]</strong> World Wide Web Consortium (W3C): <em>Server-Sent Events (W3C Recommendation)</em> &amp; <em>IETF RFC 9110: HTTP Semantics</em>, 2022.</li>
-<li><strong>[3]</strong> Pešek, Kryštof &amp; Techné: <em>Techné Safety MCP Server: Izolace souborového kontextu a&nbsp;denylist pro Hugging Face Chat na portu 8085 (<a&nbsp;href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/mcp</a>)</em>, archiv Observatoře, listopad 2026.</li>
+<li><strong>[3]</strong> Pešek, Kryštof &amp; Techné: <em>Techné Safety MCP Server: Izolace souborového kontextu a&nbsp;denylist pro Hugging Face Chat na portu 8085 (<a href="https://xn--peek-h6a.com/mcp" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/mcp</a>)</em>, archiv Observatoře, listopad 2026.</li>
 </ul>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>

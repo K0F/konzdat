@@ -24,11 +24,9 @@ Zvýšením přepravní kapacity na 8 milionů tun ropy ročně se české hospo
 
 ### Z čeho se skládá cena jednoho litru a výhled na rok 2027 (EU ETS 2)
 Abychom dokázali střízlivě odhadnout vývoj pro nadcházející rok 2027, rozložme si nejprve koncovou cenu jednoho litru benzínu P_{litr} na její skutečné složky[4]:
-
-$$
+\[
 P_{\text{litr}} = \left( C_{\text{ropa}} + M_{\text{rafinérie}} + M_{\text{doprava+pumpa}} + D_{\text{spotřební}} + E_{\text{ETS2}} \right) \times 1{,}21_{\text{DPH}}
-$$
-
+\]
 Zde si všimněme, jak velkou část ceny tvoří pevné daně státu: spotřební daň u benzínu činí v ČR pevně **12,84 Kč/l**, a na součet ceny paliva i spotřební daně se následně uvaluje ještě 21 % daň z přidané hodnoty (tedy daň z daně).
 
 Do této rovnice navíc vstupuje nová regulační proměnná: evropský systém obchodování s emisními povolenkami pro silniční dopravu a vytápění budov (**EU ETS 2**)[5]. Spalováním jednoho litru automobilového benzínu vzniká chemicky přibližně 2{,}31 kg oxidu uhličitého (CO_2). Při modelové ceně emisní povolenky v pásmu 45 až 60 EUR za tunu CO_2 a kurzu 25{,}20 Kč/EUR vychází přímý příplatek na jeden litr benzínu (včetně 21 % DPH) na **+3,15 až +4,20 Kč/l**.
