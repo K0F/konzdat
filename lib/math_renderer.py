@@ -11,6 +11,7 @@ Konzdat Math Formula Renderer:
 import os
 import re
 import hashlib
+import shutil
 import tempfile
 import subprocess
 import html as html_mod
@@ -62,9 +63,17 @@ $\displaystyle """ + clean_formula + r"""$
         with open(tex_path, "w", encoding="utf-8") as f:
             f.write(tex_doc)
         
-        p1 = subprocess.run(["latex", "-interaction=nonstopmode", "eq.tex"], cwd=tmpdir, capture_output=True)
-        if p1.returncode == 0:
-            p2 = subprocess.run(["dvipng", "-D", "300", "-T", "tight", "-bg", "Transparent", "-o", "eq.png", "eq.dvi"], cwd=tmpdir, capture_output=True)
+        p1 = None
+        if shutil.which("latex") and shutil.which("dvipng"):
+            try:
+                p1 = subprocess.run(["latex", "-interaction=nonstopmode", "eq.tex"], cwd=tmpdir, capture_output=True)
+            except OSError:
+                p1 = None
+        if p1 is not None and p1.returncode == 0:
+            try:
+                p2 = subprocess.run(["dvipng", "-D", "300", "-T", "tight", "-bg", "Transparent", "-o", "eq.png", "eq.dvi"], cwd=tmpdir, capture_output=True)
+            except OSError:
+                p2 = None
             src_png = os.path.join(tmpdir, "eq.png")
             if os.path.exists(src_png) and os.path.getsize(src_png) > 0:
                 im = Image.open(src_png)
@@ -81,9 +90,17 @@ $\displaystyle """ + clean_formula + r"""$
 """
         with open(os.path.join(tmpdir, "eq_xe.tex"), "w", encoding="utf-8") as f:
             f.write(tex_doc_xe)
-        p1_xe = subprocess.run(["xelatex", "-interaction=nonstopmode", "eq_xe.tex"], cwd=tmpdir, capture_output=True)
-        if p1_xe.returncode == 0:
-            subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", "eq_xe.pdf", "eq_out"], cwd=tmpdir, capture_output=True)
+        p1_xe = None
+        if shutil.which("xelatex") and shutil.which("pdftoppm"):
+            try:
+                p1_xe = subprocess.run(["xelatex", "-interaction=nonstopmode", "eq_xe.tex"], cwd=tmpdir, capture_output=True)
+            except OSError:
+                p1_xe = None
+        if p1_xe is not None and p1_xe.returncode == 0:
+            try:
+                subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", "eq_xe.pdf", "eq_out"], cwd=tmpdir, capture_output=True)
+            except OSError:
+                pass
             src_png = os.path.join(tmpdir, "eq_out.png")
             if os.path.exists(src_png) and os.path.getsize(src_png) > 0:
                 im = Image.open(src_png).convert("RGBA")
