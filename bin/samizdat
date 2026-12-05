@@ -35,7 +35,7 @@ def get_next_friday_deadline():
 def cmd_build(args):
     import shutil
     now = datetime.now()
-    issue_input = getattr(args, 'issue', None) or f"W{now.isocalendar()[1]}"
+    issue_input = getattr(args, 'issue', None) or f"W{int(now.strftime("%W"))}"
     log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
     print(f"[*] Compiling Samizdat Issue {log_code} (legacy: {legacy_code}, permalink: {year_code})...")
     
@@ -216,7 +216,7 @@ def cmd_status(args):
 
 def cmd_print(args):
     now = datetime.now()
-    default_week = f"W{now.isocalendar()[1]}"
+    default_week = f"W{int(now.strftime("%W"))}"
     issue_input = getattr(args, 'issue', None) or default_week
     log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
     issues_dir = os.path.join(REPO_ROOT, "issues", log_code)
@@ -268,7 +268,7 @@ def cmd_print(args):
 
 def cmd_weekly(args):
     now = datetime.now()
-    week_id = getattr(args, 'issue', None) or f"W{now.isocalendar()[1]}"
+    week_id = getattr(args, 'issue', None) or f"W{int(now.strftime("%W"))}"
     print("=" * 68)
     print(f"  THE OBSERVATOŘ SAMIZDAT // WEEKLY AUTONOMOUS CYCLE {week_id}")
     print("=" * 68)
@@ -379,7 +379,7 @@ def cmd_finish(args):
 
 def cmd_deploy(args):
     now = datetime.now()
-    issue_input = getattr(args, 'issue', None) or f"W{now.isocalendar()[1]}"
+    issue_input = getattr(args, 'issue', None) or f"W{int(now.strftime("%W"))}"
     log_code, legacy_code, year_code, year, week_num = parse_log_identity(issue_input)
     print(f"[*] Deploying {log_code} to boxC /var/www/html/konzdat...")
     cmd_build(argparse.Namespace(issue=log_code))

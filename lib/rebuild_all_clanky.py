@@ -1066,7 +1066,8 @@ def process_all_articles():
     target_dt = now_dt
     if wday > 5 or (wday == 5 and now_dt.hour >= 16):
         target_dt = now_dt + timedelta(days=7)
-    upcoming_week = target_dt.isocalendar()[1]
+    # POSIX %W, not ISO 8601 %V/isocalendar().
+    upcoming_week = int(target_dt.strftime("%W"))
     upcoming_year = target_dt.year % 100
     upcoming_log = f"Log_{upcoming_year:02d}_W{upcoming_week:02d}"
     upcoming_tag = f"W{upcoming_week}"

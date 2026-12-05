@@ -41,7 +41,8 @@ def get_published_issue_info():
     else:
         pub_dt = now
 
-    week = pub_dt.isocalendar()[1]
+    # POSIX %W, not ISO 8601 %V/isocalendar(): first Monday starts week 01.
+    week = int(pub_dt.strftime("%W"))
     year = pub_dt.year % 100
     return {
         "week": week,

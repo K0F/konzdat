@@ -86,7 +86,7 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
                 dt = datetime.strptime(day, '%Y-%m-%d')
                 match = False
                 if target_week == 48:
-                    if (day >= '2026-11-20' and dt.year == target_year) or dt.isocalendar()[1] == 48:
+                    if (day >= '2026-11-20' and dt.year == target_year) or int(dt.strftime("%W")) == 48:
                         if day == '2026-11-20':
                             filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
                             if filtered_entries:
@@ -97,7 +97,7 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
                         else:
                             match = True
                 elif target_week == 47:
-                    if (day >= '2026-11-13' and dt.year == target_year) or dt.isocalendar()[1] == 47:
+                    if (day >= '2026-11-13' and dt.year == target_year) or int(dt.strftime("%W")) == 47:
                         if day == '2026-11-13':
                             filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
                             if filtered_entries:
@@ -108,7 +108,7 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
                         else:
                             match = True
                 elif target_week == 46:
-                    if (day >= '2026-11-06' and dt.year == target_year) or dt.isocalendar()[1] == 46:
+                    if (day >= '2026-11-06' and dt.year == target_year) or int(dt.strftime("%W")) == 46:
                         if day == '2026-11-06':
                             filtered_entries = [e for e in entries if re.search(r'\[(1[6-9]|2[0-3]):', e)]
                             if filtered_entries:
@@ -118,7 +118,7 @@ def get_dnes_chronicle(dnes_dir, target_week=45, target_year=2026):
                             continue
                         else:
                             match = True
-                elif dt.isocalendar()[1] == target_week and dt.year == target_year:
+                elif int(dt.strftime("%W")) == target_week and dt.year == target_year:
                     match = True
                 
                 if match:
@@ -259,7 +259,7 @@ def parse_log_identity(issue_code=None):
     now = datetime.now()
     if not issue_code:
         year = now.year
-        week = now.isocalendar()[1]
+        week = int(now.strftime("%W"))
     else:
         m = re.search(r"(?:Log_)?(\d{2,4})?_?W?(\d{1,2})", str(issue_code), re.IGNORECASE)
         if m:
@@ -271,7 +271,7 @@ def parse_log_identity(issue_code=None):
             week = int(m.group(2))
         else:
             year = now.year
-            week = now.isocalendar()[1]
+            week = int(now.strftime("%W"))
     log_code = f"Log_{str(year)[-2:]}_W{week:02d}"
     legacy_code = f"W{week}"
     year_code = f"{year}_W{week:02d}"
@@ -423,7 +423,7 @@ def build_issue(issue_code=None):
         "V sobotu 14. listopadu jsme sjednotili všechny historické generace vertikálního V-plotteru Drkota (gomotor, motorizovanaKresba01..05, legacy_2023) do ~/src/gomotor a přesně zkalibrovali kinematiku (10 000 kroků = 52,5 mm, StepsPerMm = 190,4762, rozteč gondoly 45,0 mm). "
         "Odstranili jsme záškuby krokových motorů přímým řízením registrů PORTD a odpojením Timer1 při pohybu, zavedli simultánní buzení serva pera na všech 8 pinech CNC Shieldu V3 (9, 10, 11, 12, 13, 4, 7, A3) a nulování souřadnicového počátku Z0 tlačítkem E-Stop. "
         "Plotr jsme fyzicky přepojili na uzel bazina (/dev/ttyUSB0), nasadili lokálního jazykového subagenta drkota-qwen (Qwen3-8B na portu 8080) a celoflotilový skill tiskni-na-drkote. "
-        "Zároveň jsme na boxC opravili sluchátkový výstup bcm2835 Headphones (odstraněn neplatný ~/.asoundrc, zesíleno z -56 dB na 0 dB / 86 %) a na bazině spustili hudebního démona mpd/mpc nad archivem 7 774 skladeb v /mnt/data/Music.\n\n"
+        "Zároveň jsme na boxC opravili sluchátkový výstup bcm2835 Headphones (odstraněn neplatný ~/.asoundrc, zesíleno z -56 dB na 0 dB / 86 %) a na bazině spustili hudebního démona mpd/mpc nad archivem 7 774 skladeb v /mnt/ssd/Music.\n\n"
         "8. FRAGILNÍ LEHKOST VŠEDNÍHO DNE: ROHLÍK, KÁVA A KALAFUNA\n"
         "Všechna tato neproniknutelná technická hloubka — od nanosekundových časových známek PTP přes shm ring buffery až po jednobitové tenzory v C — by byla pouhou chladnou masturbací rozumu bez lidského rozměru. "
         "Pravý smysl naší práce se ukazuje v křehké poezii obyčejného rána: v křupnutí čerstvého rohlíku koupeného v ranní večerce na periferii Vinohrad, v teple plechového hrnku s kávou postaveného vedle vibrujícího transformátoru, v cinknutí zapadlého šroubku M2.5 mezi podlahová prkna ve tři hodiny v noci a ve vůni kalafuny stoupající z horkého hrotu páječky. "
@@ -482,7 +482,7 @@ def build_issue(issue_code=None):
         "9. PRVNÍ SNÍH 26. LISTOPADU, GENERÁTOR PRANOSTIK A PŘÍMKA 1/2\n"
         "Ve čtvrtek 26. listopadu v 19:00 spadla nad Prahou první vločka — patnáct dní po svatém Martinu. Z této události vyrostl Článek XXIX s deterministickým generátorem pranostik v čistém C99 (xorshift64) a vzápětí i Článek XXX rozebírající dopad hypotetického prolomení Riemannovy hypotézy na kryptografii (RSA vs. Shorův algoritmus a post-kvantové mřížky). Současně jsme opravili navigaci a symlinky všech vydání Log_26_W44 až W48.\n\n"
         "10. SPOLEČNÝ FLEET-BOARD MCP, SDÍLENÝ WORKSPACE /MNT/DATA/SRC A SEMAFORY .LOCKS\n"
-        "Celou flotilu (t520, bazina/permafrost, boxC i android) jsme propojili společným koordinačním boardem ~/bin/fleet-board s nativním MCP serverem a sdíleným NFS workspace /mnt/data/src (processing.h, 2026, konzdat). Uzly si nyní samy rozdávají úkoly (board_add_task / board_claim_task), hlídají si exkluzivní zápis přes atomické zámky v /mnt/data/src/.locks a sdílejí nově získané poznatky napříč celou sítí přes board_learn.\n\n"
+        "Celou flotilu (t520, bazina/permafrost, boxC i android) jsme propojili společným koordinačním boardem ~/bin/fleet-board s nativním MCP serverem a sdíleným NFS workspace /mnt/ssd/src (processing.h, 2026, konzdat). Uzly si nyní samy rozdávají úkoly (board_add_task / board_claim_task), hlídají si exkluzivní zápis přes atomické zámky v /mnt/ssd/src/.locks a sdílejí nově získané poznatky napříč celou sítí přes board_learn.\n\n"
         "11. KŘEHKÁ POEZIE VŠEDNÍHO DNE: HORKÁ KÁVA A CINKNUTÍ ŠROUBKU\n"
         "Všechna tato neproniknutelná věda — od Lagrangeových bodů přes borgesovskou reverzibilitu až po tenzory v C — by zůstala chladným cvičením intelektu bez obyčejného lidského tepla. Síla naší dílny pramení z vůně čerstvého rohlíku z večerky, z kouřící černé kávy v otlučeném plecháčku vedle teplého transformátoru a ze společného smíchu nad tím, že nejhlubší pravdy světa nepotřebují miliardové rozpočty, ale čistou hlavu, svobodné nástroje a přátele u stolu.\n\n"
         "----------------------------------------------------------------------\n"
@@ -564,7 +564,7 @@ def build_issue(issue_code=None):
             "Kalendářní poznámka ze strojovny (date +%W vs. date +%V): Kdo se dnes podíval na hodinky v Linuxu, narazil na půvabnou past mezi dvěma konvencemi počítání týdnů. Příkaz date +%W počítá pondělní týdny od nuly (dny před prvním pondělím roku spadají do týdne 00) — protože 1. leden 2026 připadl na čtvrtek, první pondělí bylo až 5. ledna a 2. prosince 2026 tak stále vychází W48. Naproti tomu ISO 8601 (date +%V a Python isocalendar) čísluje od 01 už první týden se čtyřmi dny v novém roce, a proto už netrpělivě hlásí W49. Redakce se však nenechá popohnat o týden napřed žádným bruselským ISO kalendářem a drží se poctivého POSIXového date +%W: toto číslo zůstává Log_26_W48.\n\n"
             "Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.\n\n"
             "→ Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php\n"
-            "→ Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/\n"
+            "→ Katalog traktátů do čísla: https://pešek.com/konzdat/clanky/\n"
             "→ Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/\n"
             "→ Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/#reakce | E-mail do strojovny: kof@pešek.com\n\n"
             "Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\n\n"
@@ -576,7 +576,7 @@ def build_issue(issue_code=None):
             "Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).\n\n"
             "Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.\n\n"
             "→ Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php\n"
-            "→ Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/\n"
+            "→ Katalog traktátů do čísla: https://pešek.com/konzdat/clanky/\n"
             "→ Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/\n"
             "→ Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/#reakce | E-mail do strojovny: kof@pešek.com\n\n"
             "Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\n\n"
@@ -1259,7 +1259,7 @@ def build_issue(issue_code=None):
                     "title": "[TÝDEN W45] Rekonfigurace NFS automountů a obnova Synergy KVM",
                     "procedure": (
                         "Aktualizován /etc/fstab a exporty napříč flotilou pro novou síť 192.168.1.0/24. "
-                        "Úložiště /mnt/data (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) "
+                        "Úložiště /mnt/ssd (z boxC:/mnt/kof17), /mnt/ssd (1TB NVMe z baziny) i /mnt/seagate (1TB z baziny) "
                         "se automaticky připojují přes systemd.automount. "
                         "Synergy KVM server na t520 plynule obsluhuje obrazovku baziny vlevo i boxC vpravo."
                     )
