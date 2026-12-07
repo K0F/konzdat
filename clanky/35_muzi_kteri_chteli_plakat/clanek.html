@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXXV. MUŽI, KTEŘÍ CHTĚLI PLAKAT — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: portrait;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn is-approved" data-slug="35_muzi_kteri_chteli_plakat" onclick="toggleApproval('35_muzi_kteri_chteli_plakat')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXXV</p>
+        <h1>MUŽI, KTEŘÍ CHTĚLI PLAKAT</h1>
+        <p class="subtitle">Vídeňská ranní groteska o třech ženách, třech mužích a jednom tichém rozpočtu, ze kterého se vytratilo svobodné dílo</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/muzi_kteri_chteli_plakat_wien.png" alt="MUŽI, KTEŘÍ CHTĚLI PLAKAT">
+            <figcaption>Obr. 35: Vídeňská mapa / situace kolem Grauen Haus.</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>V&nbsp;sedm třicet ráno má vídeňská Ringstraße barvu nevylouhovaného čaje a&nbsp;mokrého popela. Po kolejích u&nbsp;parlamentu drnčí červenobílá tramvaj linky D a&nbsp;v&nbsp;kolejových žlabech se leskne rozbředlý déšť. Zatímco muž v&nbsp;promočeném tmavém kabátě míjí průčelí Justizpalastu a&nbsp;zahýbá kolem mlžného Rathausparku na Landesgerichtsstraße číslo 11 — před rozlehlou, šedou budovu zemského trestního soudu, které Vídeň už od dob monarchie neřekne jinak než das Graue Haus —, sedí o&nbsp;tři sta metrů dál, v&nbsp;teplém přítmí Café Landtmann, tři ženy, které by spolu za normálních okolností nečekaly ani na stejné zastávce. Přesto dnes ráno sdílejí jeden mramorový stolek, jednu tequilu se solí a&nbsp;citronem (nutně, bez vyjednávání) a&nbsp;jediné tiché tajemství: ani jedna z&nbsp;nich nikdy nestane před soudem.</p>
+<p>Klára sedí zády ke zrcadlu, v&nbsp;černém pánsky střiženém saku a&nbsp;těžkých kožených botách, s&nbsp;nakrátko ostříhanými vlasy a&nbsp;tenkými stříbrnými prsteny na každém druhém prstu. Na displeji telefonu pod stolem jí právě blikla zpráva od Niny z&nbsp;ateliéru v&nbsp;sedmém obvodu — Už máš ty klíče? — a&nbsp;Klára se nad šálkem hořkého espressa sotva znatelně pousměje. Naproti ní si Helene s&nbsp;dokonalým klidem sundává rukavice z&nbsp;jemné kůzlečí kůže. Pochází z&nbsp;dobrých kruhů z&nbsp;Döblingu, kde dědeček býval ministerským radou, matka dodnes chodí v&nbsp;neděli na mši a&nbsp;na rodinných večeřích se o&nbsp;penězích zásadně nemluví, protože se předpokládá, že zkrátka jsou. Má na sobě světlý kašmírový kabát, perlové náušnice po babičce a&nbsp;na číšníka se nemusí ani podívat, aby přesně věděl, jak horké má přinést mléko k&nbsp;její Melange. A&nbsp;vedle nich, lehce na kraji červeného plyšového boxu, sedí Petra — úplně obyčejná ženská v&nbsp;prošívané bundě z&nbsp;obchodního řetězce, s&nbsp;praktickou kabelkou na klíně, krátkými nenalakovanými nehty a&nbsp;dvěma sáčky cukru, které si pečlivě vysypává do obyčejného prodlouženého kafe. Pracuje na přepážce v&nbsp;pojišťovně na okraji města, operu nesnáší, umělecké ateliéry nechápe a&nbsp;klenotnictví na Kohlmarktu se bojí i&nbsp;zvenčí. Přesto je z&nbsp;těch tří možná nejvytrvalejší.</p>
+<p>V&nbsp;jednací síni v&nbsp;prvním patře Šedého domu zatím bzučí zářivka tónem, který není ani úplně padesát hertzů, ani úplné ticho. Vzduch páchne voskem na parkety, starými radiátory a&nbsp;mokrou vlnou. Na dřevěné lavici obžalovaných sedí Anthony, v&nbsp;digitálních kronikách zapsaný jen dlouhou šifrovanou stopou AC18841E56CCDEE16E93E10E6AB2765BE54277D67F1372921B5B418A6B330D3D3FAFA60B0931. Sedí vzpřímeně, ruce složené na kolenou, a&nbsp;vypadá jako muž, který by chtěl plakat, ale zjistil, že v&nbsp;rakouském soudním protokolu na slzy není kolonka. V&nbsp;úplně poslední řadě pro veřejnost, přikrčení v&nbsp;límcích šedých plášťů, sedí dva mlčící diváci: nenápadný místní Rakušan Lukas a&nbsp;o&nbsp;dvě židle dál Dmitrij. Nemluví spolu, ani se po sobě neohlédnou. Pojí je jen trapná, němá solidarita tří mužů, kteří ze svých životů nechali vytáhnout všechno podstatné a&nbsp;teď raději snesou pohrdání cizích lidí, než aby nahlas vyslovili jediné ženské jméno.</p>
+<p>Státní zástupce rozvazuje tkanice úředních desek a&nbsp;chladným hlasem předčítá první důkaz: blogový příspěvek Year of full time development z&nbsp;patnáctého února 2022 na stránkách qtox.github.io. Obžalovaný v&nbsp;něm oznámil, že díky štědrému dárci odchází ze zaměstnání, aby se celý rok, přinejmenším do konce září, věnoval vývoji šifrovaného komunikátoru qTox. Sliboval uzdravit rozbitou historii zpráv, vymýtit pády programu a&nbsp;naučit přenosy souborů navazovat tam, kde se spojení přetrhlo. Desátého března téhož roku dohodu veřejně potvrdil na blogu projektu i&nbsp;vývojář Daniel.</p>
+<p>Žalobce si myslí, že rozplétá obyčejnou zpronevěru. Netuší, že předčítá účtenku za to nejpodivnější jaro v&nbsp;Anthonyho životě.</p>
+<p>Klára vstoupila do jeho bytu téměř přesně ve chvíli, kdy od dárce dorazily první peníze. Pět let předtím Anthony seděl po nocích u&nbsp;svítícího monitoru, zadarmo napsal pět set šedesát devět commitů, přidal osmdesát osm tisíc tři sta padesát čtyři řádků kódu a&nbsp;podepisoval vydání od v1.15.0 po v1.17.6, zatímco původní zakladatel Martin dávno zmizel a&nbsp;přísný hlídač disciplíny Jakub odešel po svém. Nikdo mu za to nikdy ani nepodal sklenici vody. A&nbsp;pak se objevila Klára — bystrá, ironická, s&nbsp;ostrým smíchem, který dokázal rozbít ticho jeho pokoje během pěti vteřin. Od prvního večera se netajila tím, že muže vlastně nechce; jenže v&nbsp;Anthonyho zoufalé samotě jí stačilo být o&nbsp;půl kroku blíž, než byl kdokoli jiný, opřít mu občas hlavu o&nbsp;rameno v&nbsp;taxíku a&nbsp;říkat mu ty můj dobráku. Když sedmého března 2022 podepsal svým klíčem 2AA8E0DA1B31FB3C drobnou bezpečnostní záplatu pro Windows, byla to poslední noc, kdy v&nbsp;jeho bytě hučel kompilátor.</p>
+<p>Od té chvíle se každý nedopsaný kus kódu měnil v&nbsp;něco, co Klára potřebovala pro svůj skutečný život — pro život, do kterého Anthony nikdy nesměl vstoupit. Platil jí zálohy na velký světlý byt v&nbsp;Neubau, kam se údajně měla „jednou přestěhovat na zkoušku“, platil drahé objektivy, pozdní večeře, lístky do divadla a&nbsp;pronájem ateliéru pro „kamarádku Ninu“, se kterou Klára trávila všechny víkendy. Nebyla hrubá, nikdy nelhala přímo; jen vždycky přesně věděla, jak se na něj podívat, aby znovu zaklapl notebook a&nbsp;vytáhl kartu s&nbsp;tichou, směšnou nadějí, že si jednou koupí alespoň malý kousek její přízně. Když v&nbsp;únoru 2023 přibyl v&nbsp;archivu zoufalý zápis Issue #6676 s&nbsp;otázkou „Still under active development?“, účet už byl prázdný. O&nbsp;týden později si Klára přišla pro poslední tašku, lehce ho políbila na tvář, pochválila mu kabát a&nbsp;odjela taxíkem k&nbsp;Nině do bytu, na jehož podlaze voněl nový olej zaplacený z&nbsp;grantu na šifrovanou komunikaci.</p>
+<p>V&nbsp;soudní síni mezitím obhájce klade na pult tlustý svazek z&nbsp;Gitu a&nbsp;cituje závěrečný zápis v&nbsp;souboru README.md ze šestnáctého února 2025. Tehdy Lukas otočil klíčem v&nbsp;zámku, převedl celý repozitář do režimu jen pro čtení, poslal poslední uživatele k&nbsp;novému forku, rozloučil se lakonickým poděkováním za všechny ty ryby a&nbsp;jména Anthony a&nbsp;Dmitrij postavil hned na první řádek.</p>
+<p>V&nbsp;poslední řadě si Lukas tiskne prsty k&nbsp;sobě a&nbsp;v&nbsp;duchu vidí Helene, jak právě teď v&nbsp;Landtmannu odkládá stříbrnou lžičku na podšálek bez jediného cinknutí. Helene nikdy neudělala scénu. Ženy z&nbsp;dobrých vídeňských domů scény nedělají — stačí jim ten ledový, naprosto zdvořilý údiv, když na rodinném nedělním obědě na okraji Vídeňského lesa někdo zmíní, že její snoubenec „dělá po nocích jakýsi program pro lidi, kteří mu ani neřeknou své jméno“. Stačila jedna tichá poznámka její matky o&nbsp;tom, kolik dnes stojí solidní adresa a&nbsp;jak vypadá muž, který si ve čtyřiceti neváží vlastního času. Helene nikdy nečetla jediný řádek zdrojového kódu, nezajímalo ji šifrování databází ani paralelní výpočty v&nbsp;jazyce C. Ale s&nbsp;chirurgickou trpělivostí své třídy mu roky vštěpovala, že zadarmo pracují jen prosťáčci, až jednoho únorového večera s&nbsp;úlevou zamkl starý repozitář a&nbsp;podepsal smlouvu v&nbsp;soukromé bance na Herrengasse — tak, aby si mohli dovolit letní pronájem u&nbsp;Attersee a&nbsp;aby se za něj v&nbsp;Döblingu už nikdo nemusel červenat.</p>
+<p>A&nbsp;o&nbsp;dvě židle vedle něj sedí Dmitrij a&nbsp;dívá se do špiček svých lehce ochozených bot. Obhájce právě zmiňuje jeho práci — roky úmorného úklidu cizího kódu, rozplétání srostlého grafického rozhraní od samotného jádra, stovky tichých revizí, které nikdo neoslavoval. Soudce se na chvíli podívá do sálu, ale samozřejmě neví, že Dmitrij sedí přímo před ním. A&nbsp;už vůbec netuší nic o&nbsp;Petře.</p>
+<p>Petra nebyla žádná osudová múza ani dáma z&nbsp;lepší společnosti. Nechtěla ateliér v&nbsp;Neubau ani vilu u&nbsp;jezera. Chtěla jen obyčejný, nekonečný, dusivý komfort katalogového štěstí, který stojí úplně stejně jako šampaňské na Grabenu, jen po menších, mnohem častějších splátkách. Každou neděli mu u&nbsp;kuchyňského stolu otvírala letáky z&nbsp;obchodů s&nbsp;nábytkem a&nbsp;poklepávala prstem na novou kuchyňskou linku s&nbsp;ostrůvkem, na sušičku, na nové plovoucí podlahy, na lepší auto na leasing a&nbsp;na deset dní s&nbsp;plnou penzí u&nbsp;moře, protože „kolegyně z&nbsp;kanclu tam jezdí každý rok“. Když v&nbsp;noci seděl u&nbsp;testů a&nbsp;oprav, nestála za ním s&nbsp;ironickým úsměvem jako Klára ani s&nbsp;povzdechem dobře vychované dámy jako Helene — prostě stála ve dveřích ve flanelovém županu s&nbsp;hrnkem čaje a&nbsp;unaveným, neodbytným hlasem se ptala: „A&nbsp;kolik ti za to vlastně dají? Zase nic?“ Chamtivost v&nbsp;prošívané bundě nemá žádné kouzlo, ale má váhu litinového radiátoru. Jednou v&nbsp;úterý Dmitrij jednoduše přestal odpovídat na hlášení chyb, vzal nudnou, dobře placenou zakázku pro místní účetní firmu a&nbsp;o&nbsp;měsíc později už společně vybírali šedé obklady do koupelny.</p>
+<p>„Obžalovaný, máte právo posledního slova,“ přeruší ticho předseda senátu a&nbsp;sundá si brýle.</p>
+<p>Anthony nevstane. Jen zvedne pohled k&nbsp;vysokému oknu, za nímž se nad střechami Josefstadtu pomalu rozpouští ranní mlha. V&nbsp;kapse kabátu cítí tvrdý roh staré účtenky z&nbsp;květinářství, kterou už dva roky nedokáže vyhodit. Ví, že stačí říct pár vět — popsat tenhle malý vídeňský trojúhelník, ve kterém se svobodný software rozpustil na nájem pro dvě zamilované ženy v&nbsp;sedmém obvodu, na dobrý vkus z&nbsp;Döblingu a&nbsp;na novou kuchyňskou linku na předměstí. Zapisovatelka by zrychlila, soudce by se narovnal a&nbsp;celá ta prázdná digitální kauza by konečně dostala lidskou tvář.</p>
+<p>Anthony se ale jen krátce ohlédne do zadní řady. Vidí Lukase, jak sklopí oči ke svému drahému, čerstvě vyžehlenému plášti, a&nbsp;vedle něj Dmitrije, jak si nepřítomně mne klouby prstů. Všichni tři vědí, že o&nbsp;tomhle se před soudem nemluví.</p>
+<p>„Nemám co dodat,“ řekne Anthony tak potichu, že zářivka nad jeho hlavou na zlomek vteřiny vyhraje.</p>
+<p>Senát se vrací z&nbsp;porady s&nbsp;bezchybným středoevropským alibi: řízení se na neurčito přerušuje kvůli předběžné otázce Soudnímu dvoru v&nbsp;Lucemburku, zda přepnutí dobrovolnického repozitáře do režimu jen pro čtení představuje přeshraniční odepření služby. Úřední desky se znovu svazují tkanicí a&nbsp;v&nbsp;archivu zůstává jen otisk 7EB3 39FE 8817 47E7 01B7 D472 EBE3 6E66 A842 9B99.</p>
+<p>Přesně v&nbsp;tu chvíli se na Ringstraße otevírají těžké dveře Café Landtmann. Na mokrý chodník vycházejí tři ženy, zaplatí každá přesně to svoje a&nbsp;na rohu se s&nbsp;krátkým, téměř věcným pokývnutím rozcházejí do tří různých Vídní. Klára si zastrčí ruce do kapes a&nbsp;rychlým krokem míří nahoru k&nbsp;Neubau za Ninou, Helene si přes ruku přehodí hedvábnou šálu a&nbsp;klidně vykročí směrem ke Kohlmarktu a&nbsp;Petra si přidrží kabelku s&nbsp;letákem z&nbsp;hobbymarketu a&nbsp;lehce popoběhne, aby stihla tramvaj linky D. Před žádný soud nikdy nepůjdou. Není k&nbsp;tomu nejmenší důvod — všechno, co si kdy vzaly, jim přece ti tři dali naprosto dobrovolně.</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="35_muzi_kteri_chteli_plakat" onclick="toggleApproval('35_muzi_kteri_chteli_plakat')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="35_muzi_kteri_chteli_plakat"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=35_muzi_kteri_chteli_plakat')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>
