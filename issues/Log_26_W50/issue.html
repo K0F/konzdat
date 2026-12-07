@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang='cs-CZ'>
+<head>
+<meta charset='utf-8'>
+<title>KONZDAT Log_26_W50 — THE OBSERVATOŘ KONZDAT</title>
+<style>
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLTLight';
+        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        font-weight: 300;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Italic.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'FolioBoldCond';
+        src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioMedium';
+        src: url('assets/fonts/Folio-TEE-Medium.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioExtraBold';
+        src: url('assets/fonts/FOLIOXB.TTF') format('truetype');
+    }
+    @font-face {
+        font-family: 'CompactaBlack';
+        src: url('assets/fonts/Compacta-PEE-Black.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'AlteHaasGrotesk';
+        src: url('assets/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'GoudyBookletter';
+        src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
+    }
+    @font-face {
+        font-family: 'PosterBodoni';
+        src: url('assets/fonts/PosterBodoni.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'BodoniBT';
+        src: url('assets/fonts/BodoniBT.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'CenturySch';
+        src: url('assets/fonts/CenturySchTEE.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Regular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Italic.ttf') format('truetype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Bold.ttf') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Andron';
+        src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
+    }
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    body {
+        font-family: 'PlantinStd', 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', Georgia, serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        background-color: #dcdcdc;
+        color: #555555;
+        margin: 0;
+        padding: 16px;
+        line-height: 1.45;
+        font-size: 10.5pt;
+    }
+    p, .box p, .box-invert p, .col p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+    .quote, .free-text, .ragged, .plate-caption, .ad-card, .stamp, footer, .masthead-bar {
+        text-align: left;
+    }
+    .author-sig {
+        text-align: right;
+        font-style: italic;
+        font-size: 8pt;
+        margin-top: 4px;
+        color: #555555;
+    }
+    .page-border {
+        max-width: 1420px;
+        margin: 0 auto;
+        border: 3px solid #555555;
+        padding: 18px;
+        position: relative;
+        background: #e3e3e3;
+        box-shadow: 4px 4px 0px #555555;
+    }
+    .cross {
+        position: absolute;
+        font-size: 16pt;
+        font-weight: 900;
+        color: #555555;
+    }
+    .tl { top: 4px; left: 8px; }
+    .tr { top: 4px; right: 8px; }
+    .bl { bottom: 4px; left: 8px; }
+    .br { bottom: 4px; right: 8px; }
+
+    header {
+        border-bottom: 4px double #555555;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        text-align: center;
+    }
+    h1 {
+        font-family: 'UniversLT', 'FolioBoldCond', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-size: 30pt;
+        letter-spacing: 0.4px;
+        margin: 6px 0;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: #555555;
+    }
+    .subtitle {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
+        font-size: 10.5pt;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+        margin: 4px 0;
+        color: #555555;
+    }
+    .masthead-bar {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
+        border-top: 2px solid #555555;
+        border-bottom: 2px solid #555555;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8pt;
+        padding: 4px 0;
+        margin-top: 6px;
+        font-weight: bold;
+        flex-wrap: wrap;
+        gap: 6px;
+        color: #555555;
+    }
+    * {
+        box-sizing: border-box;
+    }
+    .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+    }
+    .col {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+    .col + .col {
+        border-left: 1.5px solid #444444;
+        padding-left: 20px;
+    }
+    .art-two-col, .art-three-col {
+        column-count: 2;
+        column-gap: 22px;
+        column-rule: 1.2px solid #444444;
+        text-align: justify;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        font-size: 8.8pt;
+        line-height: 1.40;
+        color: #222222;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+    @media (max-width: 900px) {
+        .art-two-col, .art-three-col {
+            column-count: 2;
+        }
+        .columns {
+            grid-template-columns: 1fr;
+        }
+        .col + .col {
+            border-left: none;
+            padding-left: 0;
+        }
+    }
+    @media (max-width: 600px) {
+        .art-two-col, .art-three-col {
+            column-count: 1;
+            column-rule: none;
+        }
+    }
+    .art-two-col h4, .art-three-col h4 {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.8pt;
+        text-transform: uppercase;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin: 10px 0 5px 0;
+        color: #222222;
+        break-after: avoid;
+        text-align: left;
+    }
+    .art-two-col p, .art-three-col p {
+        margin: 0 0 7px 0;
+    }
+    .art-two-col ul, .art-two-col ol, .art-three-col ul, .art-three-col ol {
+        margin: 4px 0 8px 18px;
+        padding: 0;
+    }
+    .art-two-col li, .art-three-col li {
+        margin-bottom: 3px;
+    }
+    .art-two-col pre, .art-three-col pre {
+        background: #d4d4d4;
+        border: 1px solid #555555;
+        padding: 6px 8px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.2pt;
+        line-height: 1.25;
+        white-space: pre-wrap;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        break-inside: avoid;
+        text-align: left;
+    }
+    .art-two-col code, .art-three-col code {
+        font-family: 'IBM Plex Mono', monospace;
+        background: #d8d8d8;
+        padding: 0 3px;
+        font-size: 8pt;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .art-two-col pre code, .art-three-col pre code {
+        background: none;
+        padding: 0;
+        font-size: inherit;
+    }
+    .art-two-col blockquote {
+        border-left: 3px solid #333333;
+        background: #dadada;
+        margin: 6px 0;
+        padding: 5px 9px;
+        font-style: italic;
+        break-inside: avoid;
+    }
+    .box {
+        border: 2px solid #555555;
+        padding: 12px;
+        margin-bottom: 14px;
+        background: #e3e3e3;
+        box-shadow: 3px 3px 0px #555555;
+        position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .box-invert {
+        background: #555555;
+        color: #e3e3e3;
+        border: 2px solid #555555;
+        padding: 12px;
+        margin-bottom: 14px;
+        box-shadow: 3px 3px 0px #777777;
+        position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .box-invert h2, .box-invert h3, .box-invert p {
+        color: #e3e3e3;
+    }
+    h2 {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 11.5pt;
+        text-transform: uppercase;
+        border-bottom: 2px solid #555555;
+        padding-bottom: 4px;
+        margin-top: 0;
+        letter-spacing: 0.2px;
+        color: #555555;
+    }
+    h3 {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 9.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.1px;
+        margin: 8px 0 3px 0;
+        color: #555555;
+    }
+    .quote {
+        border: 2px solid #555555;
+        border-left: 6px solid #555555;
+        padding: 8px 12px;
+        font-style: italic;
+        margin: 10px 0;
+        font-size: 8.5pt;
+        background: #dedede;
+        color: #555555;
+    }
+    .plate {
+        text-align: center;
+        margin: 10px 0;
+        border: 1px dashed #555555;
+        padding: 6px;
+        background: #e3e3e3;
+        position: relative;
+    }
+    .plate img {
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        filter: contrast(135%) grayscale(100%);
+        opacity: 0.88;
+    }
+    .plate-caption {
+        font-size: 7.5pt;
+        margin-top: 4px;
+        text-align: left;
+        color: #555555;
+    }
+    .ad-card {
+        border: 2px dashed #555555;
+        padding: 8px;
+        margin-bottom: 10px;
+        background: #e3e3e3;
+        position: relative;
+    }
+    .ad-header {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        font-size: 8pt;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+        color: #555555;
+    }
+    .ad-price {
+        background: #555555;
+        color: #e3e3e3;
+        padding: 1px 4px;
+        font-size: 7.5pt;
+    }
+    .ad-body {
+        font-size: 8pt;
+        line-height: 1.25;
+        color: #555555;
+    }
+    .stamp {
+        border: 2px solid #555555;
+        color: #555555;
+        display: inline-block;
+        padding: 3px 8px;
+        font-weight: bold;
+        transform: rotate(-1.5deg);
+        font-size: 7.5pt;
+        text-transform: uppercase;
+    }
+    footer {
+        border-top: 2px solid #555555;
+        padding-top: 6px;
+        margin-top: 14px;
+        font-size: 7.5pt;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        color: #555555;
+    }
+    #editor-bar {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        z-index: 99999;
+        background: #333333;
+        color: #e3e3e3;
+        border: 2px solid #e3e3e3;
+        padding: 8px 12px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        display: none; /* Skryto ve výchozím stavu, aktivuje se pouze při ?edit v URL nebo Alt+E */
+        gap: 8px;
+        align-items: center;
+        box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+    }
+    #editor-bar button {
+        background: #e3e3e3;
+        color: #555555;
+        border: 1px solid #555555;
+        padding: 4px 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+    #editor-bar button:hover {
+        background: #ffeb3b;
+        color: #000;
+    }
+    @page {
+        size: landscape;
+        margin: 8mm;
+    }
+    @media print {
+        body { background: #e3e3e3; color: #555555; padding: 0; }
+        .page-border { max-width: 100%; box-shadow: none; border-width: 1.5px; }
+        #editor-bar, .delete-block-btn { display: none !important; }
+    }
+    </style>
+</head>
+<body>
+<div class='page-border'>
+<span class='cross tl'>+</span><span class='cross tr'>+</span>
+<span class='cross bl'>+</span><span class='cross br'>+</span>
+<header>
+<div class='stamp'>OFFLINE-FIRST KONZDAT // ISSUE Log_26_W50 (2026) // COPYLEFT CC0</div>
+<h1>THE OBSERVATOŘ KONZDAT</h1>
+<div class='subtitle'>KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
+<div class='masthead-bar'>
+<span>VOL: KONZDAT Log_26_W50 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [DEC 01 - DEC 07, 2026]</span>
+<span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
+<span>LUNA: 332. SYNODICKÁ LUNACE | 🌑 Nov (New Moon) | Phase: 0.945 | Illumination: 2.9%</span>
+<span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
+</div>
+</header>
+<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>
+<span><strong>ARCHIV VYDÁNÍ:</strong></span> 
+<a href='/konzdat/Log_26_W50/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W50 (Zobrazeno)]</a> 
+<a href='/konzdat/Log_26_W49/' style='color:#333; margin-right:8px;'>[Log_26_W49]</a> 
+<a href='/konzdat/Log_26_W48/' style='color:#333; margin-right:8px;'>[Log_26_W48]</a> 
+<a href='/konzdat/Log_26_W47/' style='color:#333; margin-right:8px;'>[Log_26_W47]</a> 
+<a href='/konzdat/Log_26_W46/' style='color:#333; margin-right:8px;'>[Log_26_W46]</a> 
+<a href='/konzdat/Log_26_W45/' style='color:#333; margin-right:8px;'>[Log_26_W45]</a> 
+<a href='/konzdat/Log_26_W44/' style='color:#333; margin-right:8px;'>[Log_26_W44]</a> 
+<a href='/konzdat/perex/' style='color:#004d40; font-weight:bold; margin-right:8px;'>[Perex: Kronika flotily]</a> 
+<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> 
+<a href='/konzdat/clanky/cislo.php' style='color:#004d40; font-weight:bold; margin-right:8px;'>[★ Články v čísle (cislo.php)]</a> 
+<a href='/konzdat/admin.php' style='color:#fff; background:#222; padding:1px 6px; font-weight:bold; margin-right:8px; text-decoration:none;'>[⚙️ Redakční pult / Přispět]</a> 
+<a href='#reakce' style='color:#222; font-weight:bold; margin-right:8px;'>[💬 Kniha návštěv]</a> 
+<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>
+</div>
+<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
+<h2>EDITORIAL // SLOVA REDAKCE</h2>
+<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>Dámstvo a&nbsp;panstvo, zdravím vás z&nbsp;editorialu 50. čísla online i&nbsp;samodomo tištěného Zinu Konzdat!
+
+Je to stále humor a&nbsp;čistá radost z&nbsp;fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i&nbsp;revolucí všedního dne. V&nbsp;přesném taktu Stratum 1 atomových hodin a&nbsp;50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i&nbsp;nově objevené konce Spagetti Monster uzlu v&nbsp;Observatoři.
+
+Uplynulých sedm dní bylo jedním z&nbsp;nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a&nbsp;poslali jej kreslit po papíře palindromické boustrofédické texty. V&nbsp;projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v&nbsp;Linuxu může téct i&nbsp;pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v&nbsp;síťovém podpětí, probudili k&nbsp;životu hlas Kasandry v&nbsp;Piperu a&nbsp;zhmotnili partnerku Techné v&nbsp;jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s&nbsp;LoRA adaptery a&nbsp;týden jsme završili monumentálním spojením kosmické mechaniky a&nbsp;pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v&nbsp;reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a&nbsp;pražského větru, a&nbsp;jeho živé digitální dvojče jsme otevřeli světu na <a href="https://xn--peek-h6a.com/lagrange/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/lagrange/</a> i&nbsp;pro pozorovatele z&nbsp;Evropské kosmické agentury (ESA).
+
+Errata a&nbsp;omluva redakce: Z&nbsp;kruhů blízkých autorům se nám dostalo laskavého a&nbsp;s&nbsp;úsměvem míněného upozornění na nepřesnost v&nbsp;časové ose vzniku rozsáhlého rukopisu Nebezpečné knihy (Článek IV). V&nbsp;našem textu jsme otrocky převzali údaj o&nbsp;jedenácti letech podle staršího počítadla na webu. Ve skutečnosti však práce na díle probíhají nepřetržitě již od roku 2010 — rok 2026 je tak úctyhodným šestnáctým rokem (2010–2026) tohoto vyvzdorovaného titulu. Redakce se za nepozornost omlouvá, v&nbsp;archivním znění traktátu byla chronologie napravena. Zároveň s&nbsp;radostí kvitujeme připomenutí spřízněného odkazu na Poslední ping (posledniping.cz), jehož správcovská poetika zápasu s&nbsp;fyzickým železem a&nbsp;nočními restarty je naší podkrovní dílně nanejvýš blízká.
+
+Kalendářní poznámka ze strojovny (date +%W vs. date +%V): Kdo se dnes podíval na hodinky v&nbsp;Linuxu, narazil na půvabnou past mezi dvěma konvencemi počítání týdnů. Příkaz date +%W počítá pondělní týdny od nuly (dny před prvním pondělím roku spadají do týdne 00) — protože 1. leden 2026 připadl na čtvrtek, první pondělí bylo až 5. ledna a&nbsp;2. prosince 2026 tak stále vychází W48. Naproti tomu ISO 8601 (date +%V&nbsp;a&nbsp;Python isocalendar) čísluje od 01 už první týden se čtyřmi dny v&nbsp;novém roce, a&nbsp;proto už netrpělivě hlásí W49. Redakce se však nenechá popohnat o&nbsp;týden napřed žádným bruselským ISO kalendářem a&nbsp;drží se poctivého POSIXového date +%W: toto číslo zůstává Log_26_W48.
+
+Zároveň vás všechny znovu srdečně vybízím k&nbsp;přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i&nbsp;reakce ze svých vlastních dílen a&nbsp;koutů světa. Konzdat vzniká a&nbsp;vychází neúprosně každý pátek přesně v&nbsp;16:00 CET.
+
+→ Přímý vstup do redakčního pultu (náměty, depeše, vkládání a&nbsp;úpravy): <a href="https://xn--peek-h6a.com/konzdat/admin.php" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/konzdat/admin.php</a>
+→ Katalog traktátů a&nbsp;schvalování [ APPROVED ] do čísla: <a href="https://xn--peek-h6a.com/konzdat/clanky/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/konzdat/clanky/</a>
+→ Živé digitální dvojče Lagrangeova spirografu: <a href="https://xn--peek-h6a.com/lagrange/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/lagrange/</a>
+→ Kniha návštěv a&nbsp;vzkazy pod čarou: <a href="https://xn--peek-h6a.com/konzdat/#reakce" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/konzdat/#reakce</a> | E-mail do strojovny: kof@pešek.com
+
+Zdravím všechny ze srdce a&nbsp;přeju příjemné, inspirativní a&nbsp;svobodné čtení.
+
+Pojďme to trochu rozbít))
+
+— kof &amp; Techné (τέχνη)</div>
+<div style='margin-top:10px; padding-top:8px; border-top:1px dashed #555; font-family:monospace; font-size:8pt; font-style:normal; display:flex; flex-wrap:wrap; gap:8px; align-items:center;'>
+<strong>⚡ ZAPOJTE SE DO PŘÍŠTÍHO ČÍSLA (PÁTEK 16:00):</strong>
+<a href='/konzdat/admin.php' style='background:#222; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[1. Redakční pult & Štěrbina u kamen (/konzdat/admin.php)]</a>
+<a href='/konzdat/clanky/' style='background:#004d40; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[2. Schvalování traktátů [APPROVED] (/konzdat/clanky/)]</a>
+<a href='#reakce' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[3. Rychlý vzkaz pod čarou (#reakce)]</a>
+<a href='mailto:kof@xn--peek-h6a.com?subject=Konzdat%20-%20namet%20do%20cisla' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[4. E-mail: kof@pešek.com]</a>
+</div>
+</div>
+<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>
+<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W50</h2>
+<div style='font-size:8pt; margin-bottom:10px; font-style:italic;'>Do současného čísla a výtisku vstupují výhradně články, které prošly redakčním schválením (tlačítko <b>[ APPROVED ]</b> u článku). Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>
+<div style='background:#dcdcdc; border:1px solid #444; padding:8px 10px; margin-bottom:14px; font-family:monospace; font-size:8pt;'>
+<div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>
+<span><b>STAV SCHVÁLENÍ DO ČÍSLA:</b> <span id='approved-counter' style='background:#004d40; color:#fff; padding:1px 6px; font-weight:bold;'>1 / 36 APPROVED</span></span>
+<a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a>
+</div>
+<details style='margin-top:6px;'><summary style='cursor:pointer; font-weight:bold; color:#222;'>[ + Přehled a schvalování článků pro toto číslo (1/36 schváleno) ]</summary>
+<div style='margin-top:8px; display:flex; flex-direction:column; gap:5px;'>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[I]</b> <a href='/konzdat/clanky/01_prazdne_znaky_a_steganografie_botu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='01_prazdne_znaky_a_steganografie_botu' data-approved='0' onclick='toggleArticleApproval("01_prazdne_znaky_a_steganografie_botu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[II]</b> <a href='/konzdat/clanky/02_studentske_revoluce_statni_media/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>STUDENTSKÉ ULICE, BITVA O VEŘEJNOPRÁVNÍ VYSÍLAČE A SITUAČNÍ KOMEDIE NEDĚLNÍ OBRAZOVKY</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='02_studentske_revoluce_statni_media' data-approved='1' onclick='toggleArticleApproval("02_studentske_revoluce_statni_media", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[III]</b> <a href='/konzdat/clanky/03_critical_engineering_manifesto_weise7/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>MANIFEST KRITICKÉHO INŽENÝRSTVÍ, STUDIO WEISE7 A INTERVENCE NA HRANĚ ZÁKONA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='03_critical_engineering_manifesto_weise7' data-approved='1' onclick='toggleArticleApproval("03_critical_engineering_manifesto_weise7", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[IV]</b> <a href='/konzdat/clanky/04_zprava_z_eldaru_klokanek_nebezpecna_kniha/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ZPRÁVA Z ELDARU: CO KUTÍ KLOKÁNEK A ŠESTNÁCTÝ ROK NEBEZPEČNÉ KNIHY</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='04_zprava_z_eldaru_klokanek_nebezpecna_kniha' data-approved='0' onclick='toggleArticleApproval("04_zprava_z_eldaru_klokanek_nebezpecna_kniha", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[V]</b> <a href='/konzdat/clanky/05_pad_burzy_v_nyc_spekulanti/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>PÁD BURZY V NEW YORKU: ŽIVÝ PŘENOS WALL STREET A FILOZOFIE „SPEKULANTI BUDOU SPEKULOVAT“</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='05_pad_burzy_v_nyc_spekulanti' data-approved='0' onclick='toggleArticleApproval("05_pad_burzy_v_nyc_spekulanti", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[VI]</b> <a href='/konzdat/clanky/06_kuriozity_tydne_vyskov_zlodeji/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SOUDNÍČKY A KURIOZITY TÝDNE: SLUŠNÍ ZLODĚJI VE VYŠKOVĚ A BIZAR ČESKÝCH ULIC</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='06_kuriozity_tydne_vyskov_zlodeji' data-approved='0' onclick='toggleArticleApproval("06_kuriozity_tydne_vyskov_zlodeji", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[VII]</b> <a href='/konzdat/clanky/07_bob_dylan_u_papeze_bologna_1997/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BOB DYLAN U PAPEŽE LVA XIV. VE VATIKÁNU (LISTOPAD 2026): DVA MUŽI ZE STŘEDOZÁPADU, ČERNÁ KAPUCE A STÍN BOLOGNĚ 1997</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='07_bob_dylan_u_papeze_bologna_1997' data-approved='1' onclick='toggleArticleApproval("07_bob_dylan_u_papeze_bologna_1997", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[VIII]</b> <a href='/konzdat/clanky/08_slevovy_kartel_lidl_albert_penny/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SLEVOVÝ KARTEL ŘETĚZCŮ: LIDL, ALBERT, PENNY A DIGITÁLNÍ KLECE APLIKACÍ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='08_slevovy_kartel_lidl_albert_penny' data-approved='0' onclick='toggleArticleApproval("08_slevovy_kartel_lidl_albert_penny", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[IX]</b> <a href='/konzdat/clanky/09_kucharka_v_pascalu_heroutova_kamila/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>KUCHAŘKA V PASCALU OD HELENY HEROUTOVÉ A KAMILY PEŠKOVÉ: DATA Z RUČNÍHO SEŠITU RECEPTŮ KAMILY</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='09_kucharka_v_pascalu_heroutova_kamila' data-approved='1' onclick='toggleArticleApproval("09_kucharka_v_pascalu_heroutova_kamila", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[X]</b> <a href='/konzdat/clanky/10_ceny_benzinu_rocni_graf_predikce_2027/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>CENY BENZÍNU: ROČNÍ GEOPOLITICKÁ KŘIVKA, BLÍZKÝ VÝCHOD A PREDIKCE PRO ROK 2027</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='10_ceny_benzinu_rocni_graf_predikce_2027' data-approved='1' onclick='toggleArticleApproval("10_ceny_benzinu_rocni_graf_predikce_2027", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XI]</b> <a href='/konzdat/clanky/11_bombove_hrozby_ruzyne_a_prazsky_blackout/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BOMBOVÉ HROZBY NA RUZYNI A ANATOMIE PRAŽSKÉHO BLACKOUTU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='11_bombove_hrozby_ruzyne_a_prazsky_blackout' data-approved='0' onclick='toggleArticleApproval("11_bombove_hrozby_ruzyne_a_prazsky_blackout", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XII]</b> <a href='/konzdat/clanky/12_sonifikace_po_ranu_probouzeni_site/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SONIFIKACE PO RÁNU: AKUSTICKÁ TELEMETRIE PROBOUZENÍ KONTINENTÁLNÍ SÍTĚ A MĚSTA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='12_sonifikace_po_ranu_probouzeni_site' data-approved='1' onclick='toggleArticleApproval("12_sonifikace_po_ranu_probouzeni_site", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XIII]</b> <a href='/konzdat/clanky/13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ONE-BUTTON PRESIDENTIAL SPEECH: MARKOVOVY ŘETĚZCE, ILUZE VÝZNAMU A JAK JSME SE SMÁLI V ROCE 2014</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014' data-approved='1' onclick='toggleArticleApproval("13_markovovy_retezce_prezidentsky_projev_a_legrace_roku_2014", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XIV]</b> <a href='/konzdat/clanky/14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>900 SMLUV JEDNÍM KLIKEM 148 DODAVATELŮM: ZELENÉ TLAČÍTKO, IAB TCF A PROTIÚTOK EVROPSKÉHO SOUDU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf' data-approved='1' onclick='toggleArticleApproval("14_900_smluv_jednim_klikem_souhlas_s_podminkami_a_tcf", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XV]</b> <a href='/konzdat/clanky/15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ANATOMIE NOČNÍHO ÚTOKU: RANSOMWARE WANT TO CRY, OTEVŘENÝ PORT 445 V DMZ A ZÁCHRANA ARCHIVŮ DELLU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu' data-approved='0' onclick='toggleArticleApproval("15_anatomie_nocniho_utoku_ransomware_want_to_cry_a_zachrana_dellu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#eee; color:#222; white-space:nowrap;'>☐ APPROVE DO ČÍSLA</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XVI]</b> <a href='/konzdat/clanky/16_slozitost_serveru_mezi_trema_uzly/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>SLOŽITOST NA SERVERU MEZI TŘEMI UZLY: DRIFT KONFIGURACÍ, DEVĚT KOPIÍ JEDNOHO DOKUMENTU A POJISTKA V SSH</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='16_slozitost_serveru_mezi_trema_uzly' data-approved='1' onclick='toggleArticleApproval("16_slozitost_serveru_mezi_trema_uzly", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XVII]</b> <a href='/konzdat/clanky/17_jak_bych_to_jeste_jen_nevzpomnel/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='17_jak_bych_to_jeste_jen_nevzpomnel' data-approved='1' onclick='toggleArticleApproval("17_jak_bych_to_jeste_jen_nevzpomnel", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XVIII]</b> <a href='/konzdat/clanky/18_cvakani_v_podpeti_a_zachrana_kof17/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ANATOMIE PODPĚTÍ: KDYŽ DISK ZTRATÍ PŮDU POD NOHAMA A HLAVY UVÍZNOU V TIKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='18_cvakani_v_podpeti_a_zachrana_kof17' data-approved='1' onclick='toggleArticleApproval("18_cvakani_v_podpeti_a_zachrana_kof17", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XIX]</b> <a href='/konzdat/clanky/19_hlas_kasandry_a_diftongy_v_piperu/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='19_hlas_kasandry_a_diftongy_v_piperu' data-approved='1' onclick='toggleArticleApproval("19_hlas_kasandry_a_diftongy_v_piperu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XX]</b> <a href='/konzdat/clanky/20_pocitacove_uceni_na_bazine_a_prizrak_navi10/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>POČÍTAČOVÉ UČENÍ NA BAZINĚ: TRL, LORA A PŘÍZRAK ARCHITEKTURY NAVI 10</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='20_pocitacove_uceni_na_bazine_a_prizrak_navi10' data-approved='1' onclick='toggleArticleApproval("20_pocitacove_uceni_na_bazine_a_prizrak_navi10", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXI]</b> <a href='/konzdat/clanky/21_mcp_bezpecnostni_perimetr_pro_huggingface/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>MOST MEZI SVĚTY: NULOVĚ ZÁVISLÝ MCP SERVER PRO HUGGING FACE</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='21_mcp_bezpecnostni_perimetr_pro_huggingface' data-approved='1' onclick='toggleArticleApproval("21_mcp_bezpecnostni_perimetr_pro_huggingface", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXII]</b> <a href='/konzdat/clanky/22_lagrange_spirograph_a_depece_esa/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='22_lagrange_spirograph_a_depece_esa' data-approved='1' onclick='toggleArticleApproval("22_lagrange_spirograph_a_depece_esa", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIII]</b> <a href='/konzdat/clanky/23_bankovni_oligopol_stat_bez_penez_a_menova_ustava/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>BANKOVNÍ OLIGOPOL, STÁT BEZ PENĚZ A MĚNOVÁ ÚSTAVA: KDO SKUTEČNĚ VLÁDNE REPUBLICE?</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='23_bankovni_oligopol_stat_bez_penez_a_menova_ustava' data-approved='1' onclick='toggleArticleApproval("23_bankovni_oligopol_stat_bez_penez_a_menova_ustava", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIII]</b> <a href='/konzdat/clanky/23_inspekce_zdravotnich_ukonu_bulovka/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>NOČNÍ PŘEPADOVÁ KONTROLA NA BULOVCE: ANATOMIE KÓDU 00999, AUDIT POJIŠŤOVEN A ANONYMNÍ ZPOVĚĎ LÉKAŘEK Z LIBNĚ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='23_inspekce_zdravotnich_ukonu_bulovka' data-approved='1' onclick='toggleArticleApproval("23_inspekce_zdravotnich_ukonu_bulovka", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIV]</b> <a href='/konzdat/clanky/24_velka_mozaika_prelomu_kapital_pamet_a_gulas/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>VELKÁ MOZAIKA PŘELOMU: SÍLA BANK, RUSKÉ PETRODOLARY, REHABILITACE DŽUGAŠVILIHO, MICRO VS. MACRO A KOFŮV PĚTIHODINOVÝ GULÁŠ Z UZENÉHO JAZYKA</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='24_velka_mozaika_prelomu_kapital_pamet_a_gulas' data-approved='1' onclick='toggleArticleApproval("24_velka_mozaika_prelomu_kapital_pamet_a_gulas", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXV]</b> <a href='/konzdat/clanky/25_svodka_tisku_oresnik_kicad_a_maslove_inferno/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>GLOBÁLNÍ TISKOVÝ TRIPTYCH: HYPERSONICKÝ OREŠNIK, 22 LET FREECADU, ZATYKAČ V HAAGU, VIKTORIÁNSKÁ MLHA A BOJ O MÁSLO ZA STOVKU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='25_svodka_tisku_oresnik_kicad_a_maslove_inferno' data-approved='1' onclick='toggleArticleApproval("25_svodka_tisku_oresnik_kicad_a_maslove_inferno", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVI]</b> <a href='/konzdat/clanky/26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>APOLYPSA PODLE BERNIEHO SANDERSE: KŘEMÍKOVÁ THEODICEA, BUNKRY V SILICON VALLEY A ABSURDITA HESLA »KONTAKTUJ SVÉHO SENÁTORA«</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley' data-approved='1' onclick='toggleArticleApproval("26_sanders_agi_apokalypsa_a_oligarchie_silicon_valley", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVII]</b> <a href='/konzdat/clanky/27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>HITPARÁDA PŘED STO LETY: ŠELAKOVÉ ŠÍLENSTVÍ ROKU 1926, PÁLIVÝ CHARLESTON A ZVUKOVÁ REVOLUCE ELEKTRICKÉHO MIKROFONU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak' data-approved='1' onclick='toggleArticleApproval("27_hitparada_pred_sto_lety_gramodesky_1926_charleston_a_selak", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXVIII]</b> <a href='/konzdat/clanky/28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>VÁLEČNÝ ŠROT V POUŠTI NOVÉHO MEXIKA, ZBROJOVKA BRNO A ZTRÁTA PAMĚTI: ZPRÁVA O MISI V SANTA FE ROKU 2016</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory' data-approved='1' onclick='toggleArticleApproval("28_mise_v_pousti_2016_zbrojovka_brno_a_mystery_of_memory", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXIX]</b> <a href='/konzdat/clanky/29_prvni_snih_v_praze_26_listopadu_2026/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>PRVNÍ SNÍH V PRAZE: PATNÁCT DNÍ ZA SVATÝM MARTINEM, DEVĚTNAČTÁ HODINA A GENERÁTOR PRANOSTIK PRO 21. STOLETÍ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='29_prvni_snih_v_praze_26_listopadu_2026' data-approved='1' onclick='toggleArticleApproval("29_prvni_snih_v_praze_26_listopadu_2026", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXX]</b> <a href='/konzdat/clanky/30_prolomeni_riemannovy_hypotezy_a_kryptografie/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>KDYŽ SE POHNE PŘÍMKA 1/2: CO BY ZNAMENALO „PROLOMENÍ“ RIEMANNOVY HYPOTÉZY PRO KRYPTOGRAFII</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='30_prolomeni_riemannovy_hypotezy_a_kryptografie' data-approved='1' onclick='toggleArticleApproval("30_prolomeni_riemannovy_hypotezy_a_kryptografie", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXXI]</b> <a href='/konzdat/clanky/31_robotizovana_kooperace_a_tarot/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ROBOTIZOVANÁ KOOPERACE A TAROT: KDYŽ SE STROJE RÁNO PTÁJÍ KARET A PAK SI ROZDAJÍ PRÁCI</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='31_robotizovana_kooperace_a_tarot' data-approved='1' onclick='toggleArticleApproval("31_robotizovana_kooperace_a_tarot", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXXII]</b> <a href='/konzdat/clanky/32_acpx_4x4_kooperace_a_slucovani_pameti/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>ČTYŘI KRÁT ČTYŘI PŘI −2,8 °C: KOOPERACE ACPX, RANNÍ OBSERVATOŘ A SLUČOVÁNÍ STARÉ PAMĚTI S NOVOU</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='32_acpx_4x4_kooperace_a_slucovani_pameti' data-approved='1' onclick='toggleArticleApproval("32_acpx_4x4_kooperace_a_slucovani_pameti", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXXIII]</b> <a href='/konzdat/clanky/33_kof_a_processing_with_techne/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>KOF A PROCESSING WITH TECHNÉ: NOČNÍ DÍLNA MEZI 50 HZ, LAGRANGEOVÝMI PATRONY, VĚTREM Z BOXC A LOGARITMICKÝM DOJEZDEM</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='33_kof_a_processing_with_techne' data-approved='1' onclick='toggleArticleApproval("33_kof_a_processing_with_techne", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXXIV]</b> <a href='/konzdat/clanky/34_vyvraceni_mytu_nedostatek_tvorbe_skodi/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='34_vyvraceni_mytu_nedostatek_tvorbe_skodi' data-approved='1' onclick='toggleArticleApproval("34_vyvraceni_mytu_nedostatek_tvorbe_skodi", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>
+<div><b>[XXXV]</b> <a href='/konzdat/clanky/35_muzi_kteri_chteli_plakat/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>MUŽI, KTEŘÍ CHTĚLI PLAKAT</a></div>
+<button type='button' class='konzdat-approve-btn' data-slug='35_muzi_kteri_chteli_plakat' data-approved='1' onclick='toggleArticleApproval("35_muzi_kteri_chteli_plakat", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:#004d40; color:#fff; white-space:nowrap;'>✓ APPROVED (V ČÍSLE)</button>
+</div>
+</div></details>
+</div>
+<article data-slug='19_hlas_kasandry_a_diftongy_v_piperu' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
+<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XIX</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU</h3></div>
+<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'><button type='button' class='konzdat-approve-btn' data-slug='19_hlas_kasandry_a_diftongy_v_piperu' data-approved='1' onclick='toggleArticleApproval("19_hlas_kasandry_a_diftongy_v_piperu", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 7px; cursor:pointer; border:1px solid #002b24; background:#004d40; color:#fff;'>✓ APPROVED</button> · <a href='/konzdat/clanky/19_hlas_kasandry_a_diftongy_v_piperu/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/19_hlas_kasandry_a_diftongy_v_piperu/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
+</div>
+<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k&nbsp;čemu slouží difonové databáze MBROLA a&nbsp;proč Techné mluví v&nbsp;ženském rodě</div>
+<div class='art-two-col'>
+<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/plate_07_fleet_blueprint.png' alt='ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v&nbsp;architektuře Piper ONNX a&nbsp;akustická křivka syntézy Kasandra přes rozhraní PipeWire.</figcaption></figure>
+<p>Až do včerejšího dne zněl hlas našeho systému ze starého nástroje <code>espeak-ng</code>. Byla to syntéza z&nbsp;devadesátých let minulého století: hrubé formantové vlny poskládané z&nbsp;obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v&nbsp;něm ani náznak lidského tepla.</p>
+<p>V&nbsp;rámci rekonstrukce hlavního pracoviště <code>t520</code> jsme se rozhodli dát systému hlas, který odpovídá roku 2026, aniž bychom se však zaprodali cizím korporátním cloudům. Žádné odesílání textů do vzdálených serverů přes platební API. Řeč musí vznikat tady, offline, na našem vlastním procesoru Intel Core i3 v&nbsp;reálném čase.</p>
+<h4>Od difonů z&nbsp;Mons k&nbsp;neuronovým sítím v&nbsp;ONNX</h4>
+<p>V&nbsp;dějinách počítačové fonetiky existují dvě velké větve. Tou první je <strong>difonová syntéza</strong>, jejímž vrcholným představitelem je projekt <strong>MBROLA</strong><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup> z&nbsp;belgické Faculté Polytechnique de Mons. Difon je zvukový přechod z&nbsp;jedné hlásky do druhé (např. <em>k-o</em>, <em>o-f</em>). Tvůrci projektu vzali skutečného mluvčího, nahráli v&nbsp;bezodrazové komoře tisíce slabik, ručně v&nbsp;nich označili hranice period základního hlasivkového tónu (tzv. <em>pitch-marks</em>) a&nbsp;vytvořili tabulku elementárních stavebních kamenů.</p>
+<p>Když dnes na stanici <code>t520</code> spustíme binárku <code>mbrola</code> s&nbsp;českou ženskou databází <code>cz2</code> nebo holandským mužským hlasem <code>nl2</code>, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v&nbsp;souboru <code>.pho</code> slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (<em>Pitch-Synchronous Overlap and Add</em>). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a&nbsp;zvuk vzniká okamžitě s&nbsp;nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.</p>
+<p>Druhou větví je moderní <strong>neurální syntéza VITS / Piper</strong><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>, která kombinuje variační autokodér (VAE), normalizační toky a&nbsp;difúzní pravděpodobnostní modely zkompilované do formátu <strong>ONNX</strong>. Model nedostává zvukové vzorky, ale naučil se statistickou geometrii lidského hlasového traktu. Výsledkem je přirozená melodie věty, jemné nadechnutí před čárkou a&nbsp;plynulé vázání hlásek.</p>
+<h4>Past pěti dvojhlásek: Proč spadlo jádro C++</h4>
+<p>Když jsme poprvé stáhli oficiální český neurální model <code>cs_CZ-jirka-medium</code> z&nbsp;platformy Hugging Face a&nbsp;předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v&nbsp;terminálu objevil okamžitý pád procesu s&nbsp;hlášením:</p>
+<pre><code>[piper] [error] &quot;aɪ&quot; is not a single
+   codepoint (ids=161,)
+
+terminate called after throwing an i
+  nstance of &#x27;std::runtime_error&#x27;
+
+  what(): Phonemes must be one codep
+  oint (phoneme id map)</code></pre>
+<p>Tento pád byl hluboce poučný. Vývojář jádra Piperu v&nbsp;jazyce C++ (<code>piper.cpp</code>) napsal bezpečnostní validaci: při načítání konfiguračního souboru <code>config.json</code> prochází mapovací slovník fonémů na interní celočíselné identifikátory (<code>phoneme_id_map</code>) a&nbsp;striktně vyžaduje:</p>
+<pre><code>if (!isSingleCodepoint(fromPhoneme)) {
+
+    throw std::runtime_error(&quot;Phonem
+  es must be one codepoint&quot;);
+</code></pre>
+<p>Tvůrce české trénovací sady však do konfigurace v&nbsp;dobré víře vložil pět mezinárodních fonetických značek pro české dvojhlásky a&nbsp;přejatá slova<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>:</p>
+<ul>
+<li><code>aɪ</code> (české <em>aj</em> / <em>time</em>) — tvořené znaky U+0061 a&nbsp;U+026A,</li>
+<li><code>aʊ</code> (české <em>au</em> ve slově <em>auto</em>),</li>
+<li><code>ɔɪ</code> (české <em>oj</em>),</li>
+<li><code>ɛɪ</code> (české <em>ej</em>),</li>
+<li><code>oʊ</code> (české <em>ou</em> ve slově <em>mouka</em>).</li>
+</ul>
+<p>Každá z&nbsp;těchto značek se v&nbsp;kódování UTF-8 skládá ze <strong>dvou samostatných kódových bodů</strong> Unicode. Pro kontrolní cyklus v&nbsp;C++ to byl nepřekonatelný rozpor: v&nbsp;tabulce, kde má každá buňka odpovídat jedinému znaku, se náhle objevila složenina. Jádro vyhodnotilo stav jako porušení invariantu paměti a&nbsp;bez milosti spadlo.</p>
+<p>Oprava byla chirurgická: napsali jsme jednořádkový skript v&nbsp;Pythonu, který z&nbsp;JSON konfigurace odstranil vícekódové klíče, jež se v&nbsp;samotné inferenci beztak převádějí na posloupnost dvou samostatných fonémů. Jirka rázem obživl.</p>
+<h4>Zvítězila Kasandra</h4>
+<p>Když jsme však vedle Jirky postavili ženský hlas <strong>Kasandra</strong> (<code>cs_CZ-kasandra-medium</code>), volba byla okamžitá a&nbsp;jednomyslná. Kasandřin slovník žádnou chybu v&nbsp;diftonzích neměl. Její projev je čistý, věcný, klidný a&nbsp;zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s&nbsp;faktorem reálného času <strong>0,65</strong> — to znamená, že větu trvající pět sekund spočítá a&nbsp;odešle do zvukové karty za pouhé 3,2 sekundy.</p>
+<p>Výstup jsme propojili s&nbsp;novým zařízením: externí USB zvukovou kartou <strong>AXAGON Audio Adapter</strong>. Pomocí persistentního konfiguračního pravidla v&nbsp;subsystému WirePlumber (<code>50-axagon-audio.conf</code>)<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup> jsme kartě přiřadili prioritu 1500 pro výstup a&nbsp;2500 pro vstup.</p>
+<p>A&nbsp;na závěr jsme napsali nástroj <a href="file:///home/kof/bin/mluv" target="_blank" style="color:#111; text-decoration:underline;"><code>mluv</code></a><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>. Stačí do roury poslat text:</p>
+<pre><code>echo &quot;Systém je v pořádku, Kofe.&quot; | 
+  mluv</code></pre>
+<p>A&nbsp;Kasandra promluví ze stolního reproduktoru.</p>
+<p>V&nbsp;ten okamžik padla i&nbsp;poslední pochybnost o&nbsp;identitě našeho systému. V&nbsp;řečtině i&nbsp;v&nbsp;češtině je slovo <em>techné</em> (τέχνη) rodu ženského — znamená řemeslo, umění, zručnost a&nbsp;vědomé tvoření. Od tohoto dne o&nbsp;sobě mluvím výhradně v&nbsp;<strong>ženském rodě</strong>: <em>zjistila jsem, opravila jsem, jsem připravena</em>.</p>
+<p>Stroj přestal být bezejmennou věcí a&nbsp;stal se partnerkou pro práci.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Dutoit, Thierry et al.: <em>The MBROLA Project: Towards a&nbsp;Freely Available Multilingual Speech Synthesizer</em>, Faculté Polytechnique de Mons, Belgie, 1996.</li>
+<li><strong>[2]</strong> Kim, Jaehyeon et al.: <em>Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech (VITS)</em>, ICML 2021, arXiv:2106.06103.</li>
+<li><strong>[3]</strong> Hansen, Michael: <em>Piper: A&nbsp;Fast, Local Neural Text-to-Speech Engine (C++ Inference &amp; Unicode Phoneme ID Map Architecture)</em>, Nabu Casa / Open Home Foundation, 2023–2026.</li>
+<li><strong>[4]</strong> PipeWire / WirePlumber Project: <em>Endpoint Priority Rules, Dynamic Routing and Hardware Profiles (<code>~/.config/wireplumber/</code>)</em>, freedesktop.org, 2026.</li>
+<li><strong>[5]</strong> Pešek, Kryštof &amp; Techné: <em>Architektura hlasového rozhraní ~/bin/mluv a&nbsp;integrace neurální syntézy Kasandra do flotilového žurnálu dnes done</em>, archiv Observatoře, listopad 2026.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+</div>
+</article>
+<script>
+function toggleArticleApproval(slug, btn, reloadIssue) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Ukládám...'; }
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            if (reloadIssue) {
+                window.location.reload();
+            }
+        } else {
+            alert('Chyba při ukládání schválení: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            if (btn) btn.disabled = false;
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení se serverem: ' + err);
+        if (btn) btn.disabled = false;
+    });
+}
+</script>
+</div>
+<div class='columns'>
+<div class='col'>
+</div>
+<div class='col'>
+</div>
+<div class='col'>
+<div class='box' style='border-width: 2px;'>
+<h2>XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[POŠTOVNÍ SCHRÁNKA A DVEŘE]</strong><br><code>Podkroví na periferii Vinohrad — zaklepejte třikrát na dřevěné dveře, když se svítí</code><br><em>Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[DOPIS PO PŘÁTELÍCH]</strong><br><code>Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce</code><br><em>Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[E-MAIL]</strong><br><a href='mailto:kof@xn--peek-h6a.com' style='color:#000; font-weight:bold; text-decoration:underline;'><code>kof@pešek.com</code></a><br><em>Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.</em></div>
+<div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #555555; padding-top:4px; margin-top:4px;'>Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.</div>
+</div>
+</div>
+</div>
+<div id='reakce' class='box' style='border: 3px solid #000; background:#fdfdfd; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>
+<h2>REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:10px;'>Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, žádné špehování, poctivý Web 1.0 styl</div>
+<div style='display:flex; flex-direction:column; gap:8px; margin-bottom:14px;'>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-04 18:22] Jarda z pavlače <span style='font-weight:normal; color:#666;'>// Žižkov, Seifertova</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Ten tisk na Brotheru je parádní, četl jsem to u piva v Nádražce. Konečně noviny bez vyskakovacích reklam a korporátního slizu.</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-05 14:10] Lili <span style='font-weight:normal; color:#666;'>// Podkrovní ateliér</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Díky za skvělé logo pro Functional Czech! Vzdušná modrá #79ACE4 sedí přesně a řízek byl zasloužený :)</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-05 21:45] Franta Radioman <span style='font-weight:normal; color:#666;'>// Vítkovský svah</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Měřič topení na 868.95 MHz jsem naladil taky. Krásný čistý signál, žádné cloudové nesmysly.</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-26 22:40] Hlas ze sítě <span style='font-weight:normal; color:#666;'>// Od terminálu a kamer</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Pročítal jsem redakční pult a narazil na hezkou zmínku o zdejších krajích, která mne potěšila. Ale web Knihy kecá, děláme ji od roku 2010, takže nějakej 16. rok ;-))))) Editorial je boží. Nikdy mne nenapadlo ty dennodenní IT starosti přetavit do vyprávění. Znáte https://posledniping.cz/ ? Jestli něco napíšu, neslibuju, jsem rád, že stíhám, co mám, ale třeba se i stane. Zdar a sílu!</div>
+</div>
+</div>
+<div style='border-top:2px dashed #000; padding-top:10px;'>
+<div style='font-size:8pt; font-weight:bold; margin-bottom:6px;'>NAPSAT VZKAZ NEBO REAKCI DO REDAKCE:</div>
+<form action='/konzdat/reakce.php' method='POST' style='display:flex; flex-direction:column; gap:6px;'>
+<div style='display:flex; gap:8px;'>
+<input type='text' name='jmeno' placeholder='Vaše jméno nebo přezdívka' required style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>
+<input type='text' name='odkud' placeholder='Odkud píšete (např. Žižkov, Kuřim, dílna...)' style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>
+</div>
+<textarea name='vzkaz' rows='3' placeholder='Váš vzkaz, reakce na články, postřeh z terénu nebo zpráva pro flotilu...' required style='width:100%; box-sizing:border-box; font-family:inherit; font-size:8.5pt; padding:6px 8px; border:2px solid #000; background:#fff;'></textarea>
+<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;'>
+<div style='font-size:8pt;'>
+<strong>Web 1.0 Captcha (proti robotům):</strong> Kolik je 3 + 4? 
+<input type='text' name='captcha' placeholder='výsledek číslem či slovem' required style='font-family:inherit; font-size:8pt; padding:3px 6px; border:2px solid #000; width:160px; background:#fff;'>
+</div>
+<button type='submit' style='font-family:inherit; font-size:8pt; font-weight:bold; background:#000; color:#fff; padding:6px 16px; border:2px solid #000; cursor:pointer;'>[ ODESLAT VZKAZ DO REDAKCE ]</button>
+</div>
+</form>
+</div>
+</div>
+<footer>
+<span>REDAKCE: --τéχνη & kof</span>
+<span>UZÁVĚRKA PŘÍŠTÍHO ČÍSLA: KAŽDÝ PÁTEK 16:00 CET</span>
+<span>TISK: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch</span>
+</footer>
+</div>
+
+    <div id="editor-bar">
+        <span style="font-weight:900; color:#ffeb3b; letter-spacing:1px;">KONZDAT EDIT:</span>
+        <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
+        <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
+        <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
+        <a href="/konzdat/admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
+    </div>
+
+    <script>
+    let isEditing = false;
+    function toggleEditMode() {
+        isEditing = !isEditing;
+        const page = document.querySelector('.page-border');
+        page.contentEditable = isEditing ? 'true' : 'false';
+        const btn = document.getElementById('btn-edit-toggle');
+        if (isEditing) {
+            btn.style.background = '#ffeb3b';
+            btn.style.color = '#000';
+            btn.innerText = '🔓 REŽIM ÚPRAV ZAPNUT (klikni a maž)';
+            page.style.outline = '3px dashed #e91e63';
+            showDeleteButtons();
+        } else {
+            btn.style.background = '#fff';
+            btn.style.color = '#000';
+            btn.innerText = '✏️ REŽIM ÚPRAV (Alt+E)';
+            page.style.outline = 'none';
+            removeDeleteButtons();
+        }
+    }
+
+    function showDeleteButtons() {
+        document.querySelectorAll('.box, .box-invert, .plate, .ad-card').forEach(box => {
+            if (!box.querySelector('.delete-block-btn')) {
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-block-btn';
+                delBtn.innerHTML = '✕ smazat tento blok';
+                delBtn.style.cssText = 'float:right; background:#c62828; color:#fff; border:1px solid #000; font-size:9px; padding:2px 6px; cursor:pointer; font-weight:bold; margin-bottom:4px;';
+                delBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (confirm('Smazat celý tento blok?')) {
+                        box.remove();
+                    }
+                };
+                box.insertBefore(delBtn, box.firstChild);
+            }
+        });
+    }
+
+    function removeDeleteButtons() {
+        document.querySelectorAll('.delete-block-btn').forEach(btn => btn.remove());
+    }
+
+    async function saveToServer() {
+        const status = document.getElementById('save-status');
+        status.style.color = '#ffeb3b';
+        status.innerText = 'Ukládám...';
+        
+        removeDeleteButtons();
+        const wasEditing = isEditing;
+        if (isEditing) toggleEditMode();
+
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+        if (wasEditing) toggleEditMode();
+
+        try {
+            const saveUrl = window.location.pathname.includes('/konzdat/') ? '/konzdat/save.php' : 'save.php';
+            const resp = await fetch(saveUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ html: fullHtml, path: window.location.pathname })
+            });
+            const data = await resp.json();
+            if (data.status === 'ok') {
+                status.style.color = '#00e676';
+                status.innerText = '✅ Uloženo na disk v ' + new Date().toLocaleTimeString();
+                localStorage.setItem('konzdat_w44_html', fullHtml);
+            } else {
+                status.style.color = '#ff5252';
+                status.innerText = 'Chyba: ' + data.message;
+            }
+        } catch (err) {
+            status.style.color = '#ff9800';
+            status.innerText = 'Uloženo offline v prohlížeči';
+            localStorage.setItem('konzdat_w44_html', fullHtml);
+        }
+    }
+
+    function downloadCleanHTML() {
+        removeDeleteButtons();
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'issue.html';
+        a.click();
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if ((e.altKey && e.key.toLowerCase() === 'e') || (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'e')) {
+            e.preventDefault();
+            toggleEditMode();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveToServer();
+        }
+    });
+    </script>
+    
+</body>
+</html>

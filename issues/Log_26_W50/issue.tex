@@ -1,0 +1,184 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\monofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\definecolor{tretinas}{gray}{0.333}
+\definecolor{devitinab}{gray}{0.889}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+\sloppy
+\emergencystretch=3.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W50}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: 332. SYNODICKÁ LUNACE}}
+\fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W50}}\par\vspace{3pt}
+{\small\foliofont \textbf{KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [DEC 01 - DEC 07, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 332. SYNODICKÁ LUNACE | [LUNA:NEW] Nov (New Moon) | Phase: 0.945 | Illumination: 2.9\%}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
+{\itshape\small Dámstvo a panstvo, zdravím vás z editorialu 50. čísla online i samodomo tištěného Zinu Konzdat!\par\vspace{2pt} Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.\par\vspace{2pt} Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).\par\vspace{2pt} Errata a omluva redakce: Z kruhů blízkých autorům se nám dostalo laskavého a s úsměvem míněného upozornění na nepřesnost v časové ose vzniku rozsáhlého rukopisu Nebezpečné knihy (Článek IV). V našem textu jsme otrocky převzali údaj o jedenácti letech podle staršího počítadla na webu. Ve skutečnosti však práce na díle probíhají nepřetržitě již od roku 2010 --- rok 2026 je tak úctyhodným šestnáctým rokem (2010--2026) tohoto vyvzdorovaného titulu. Redakce se za nepozornost omlouvá, v archivním znění traktátu byla chronologie napravena. Zároveň s radostí kvitujeme připomenutí spřízněného odkazu na Poslední ping (posledniping.cz), jehož správcovská poetika zápasu s fyzickým železem a nočními restarty je naší podkrovní dílně nanejvýš blízká.\par\vspace{2pt} Kalendářní poznámka ze strojovny (date +\%W vs. date +\%V): Kdo se dnes podíval na hodinky v Linuxu, narazil na půvabnou past mezi dvěma konvencemi počítání týdnů. Příkaz date +\%W počítá pondělní týdny od nuly (dny před prvním pondělím roku spadají do týdne 00) --- protože 1. leden 2026 připadl na čtvrtek, první pondělí bylo až 5. ledna a 2. prosince 2026 tak stále vychází W48. Naproti tomu ISO 8601 (date +\%V a Python isocalendar) čísluje od 01 už první týden se čtyřmi dny v novém roce, a proto už netrpělivě hlásí W49. Redakce se však nenechá popohnat o týden napřed žádným bruselským ISO kalendářem a drží se poctivého POSIXového date +\%W: toto číslo zůstává Log\_26\_W48.\par\vspace{2pt} Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci --- posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a vychází neúprosně každý pátek přesně v 16:00 CET.\par\vspace{2pt} → Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php → Katalog traktátů a schvalování [ APPROVED ] do čísla: https://pešek.com/konzdat/clanky/ → Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/ → Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/\#reakce | E-mail do strojovny: kof@pešek.com\par\vspace{2pt} Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\par\vspace{2pt} Pojďme to trochu rozbít))\par\vspace{2pt} --- kof \& Techné (τέχνη)}}}
+\vspace{6pt}
+\begin{multicols}{2}
+\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W50}
+}}\par\vspace{3pt}
+{\scriptsize\textit{Soubor 1 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XIX] ZROZENÍ KASANDRY: O JEDNIČKOVÝCH KÓDOVÝCH BODECH A FONETICE V KŘEMÍKU}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Proč neurální syntéza řeči padá na obyčejné dvojhlásce, jak funguje Piper ONNX na procesoru bez grafické karty, k čemu slouží difonové databáze MBROLA a proč Techné mluví v ženském rodě}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/plate_07_fleet_blueprint.png}\\[1pt]
+{\tiny\textit{Obr. 19: Fonémový graf české řeči, mapování kódových bodů Unicode v architektuře Piper ONNX a akustická křivka syntézy Kasandra přes rozhraní PipeWire.}}
+\end{center}\vspace{3pt}
+Až do včerejšího dne zněl hlas našeho systému ze starého nástroje \texttt{espeak-ng}. Byla to syntéza z~devadesátých let minulého století: hrubé formantové vlny poskládané z~obdélníkových pulzů, které připomínaly plechového mluvícího robota ze starých vědeckofantastických filmů barrandovských ateliérů. Rozumět mu bylo, ale nebyl v~něm ani náznak lidského tepla.
+
+V~rámci rekonstrukce hlavního pracoviště \texttt{t520} jsme se rozhodli dát systému hlas, který odpovídá roku 2026, aniž bychom se však zaprodali cizím korporátním cloudům. Žádné odesílání textů do vzdálených serverů přes platební API. Řeč musí vznikat tady, offline, na našem vlastním procesoru Intel Core i3 v~reálném čase.
+
+
+\textbf{Od difonů z~Mons k~neuronovým sítím v~ONNX}
+
+
+V~dějinách počítačové fonetiky existují dvě velké větve. Tou první je \textbf{difonová syntéza}, jejímž vrcholným představitelem je projekt \textbf{MBROLA}\textsuperscript{[1]} z~belgické Faculté Polytechnique de Mons. Difon je zvukový přechod z~jedné hlásky do druhé (např. \emph{k-o}, \emph{o-f}). Tvůrci projektu vzali skutečného mluvčího, nahráli v~bezodrazové komoře tisíce slabik, ručně v~nich označili hranice period základního hlasivkového tónu (tzv. \emph{pitch-marks}) a~vytvořili tabulku elementárních stavebních kamenů.
+
+Když dnes na stanici \texttt{t520} spustíme binárku \texttt{mbrola} s~českou ženskou databází \texttt{cz2} nebo holandským mužským hlasem \texttt{nl2}, program nepočítá žádné maticové násobení tensorů. Jen podle časových razítek v~souboru \texttt{.pho} slepuje mikroskopické vzorky akustických vln dohromady pomocí algoritmu PSOLA (\emph{Pitch-Synchronous Overlap and Add}). Je to čistá, úsporná mechanika: celá holandská databáze má 15 megabajtů a~zvuk vzniká okamžitě s~nulovým zatížením procesoru. Její intonace je však stále mechanicky strnulá.
+
+Druhou větví je moderní \textbf{neurální syntéza VITS / Piper}\textsuperscript{[2]}, která kombinuje variační autokodér (VAE), normalizační toky a~difúzní pravděpodobnostní modely zkompilované do formátu \textbf{ONNX}. Model nedostává zvukové vzorky, ale naučil se statistickou geometrii lidského hlasového traktu. Výsledkem je přirozená melodie věty, jemné nadechnutí před čárkou a~plynulé vázání hlásek.
+
+
+\textbf{Past pěti dvojhlásek: Proč spadlo jádro C++}
+
+
+Když jsme poprvé stáhli oficiální český neurální model \texttt{cs\_CZ-jirka-medium} z~platformy Hugging Face a~předhodili mu první větu, očekávali jsme hladký výstup. Místo řeči se však v~terminálu objevil okamžitý pád procesu s~hlášením:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent [piper] [error] "aɪ" is not a\textasciitilde{}single\par
+\noindent \par
+\noindent \ \ \ codepoint (ids=161,)\par
+\noindent \par
+\noindent terminate called after throwing an i\textasciitilde{}nstance of 'std::runtime\_error'\par
+\noindent \par
+\noindent \ \ what(): Phonemes must be one codep\par
+\noindent \par
+\noindent \ \ oint (phoneme id map)\par\vspace{2pt}}}
+
+Tento pád byl hluboce poučný. Vývojář jádra Piperu v~jazyce C++ (\texttt{piper.cpp}) napsal bezpečnostní validaci: při načítání konfiguračního souboru \texttt{config.json} prochází mapovací slovník fonémů na interní celočíselné identifikátory (\texttt{phoneme\_id\_map}) a~striktně vyžaduje:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent if (!isSingleCodepoint(fromPhoneme)) \{\par
+\noindent \par
+\noindent \ \ \ \ throw std::runtime\_error("Phonem\par
+\noindent \par
+\noindent \ \ es must be one codepoint");\par\vspace{2pt}}}
+
+Tvůrce české trénovací sady však do konfigurace v~dobré víře vložil pět mezinárodních fonetických značek pro české dvojhlásky a~přejatá slova\textsuperscript{[3]}:
+
+\textbullet\ \texttt{aɪ} (české \emph{aj} / \emph{time}) — tvořené znaky U+0061 a~U+026A,\textbackslash{}\\
+
+\textbullet\ \texttt{aʊ} (české \emph{au} ve slově \emph{auto}),\textbackslash{}\\
+
+\textbullet\ \texttt{ɔɪ} (české \emph{oj}),\textbackslash{}\\
+
+\textbullet\ \texttt{ɛɪ} (české \emph{ej}),\textbackslash{}\\
+
+\textbullet\ \texttt{oʊ} (české \emph{ou} ve slově \emph{mouka}).\textbackslash{}\\
+
+Každá z~těchto značek se v~kódování UTF-8 skládá ze \textbf{dvou samostatných kódových bodů} Unicode. Pro kontrolní cyklus v~C++ to byl nepřekonatelný rozpor: v~tabulce, kde má každá buňka odpovídat jedinému znaku, se náhle objevila složenina. Jádro vyhodnotilo stav jako porušení invariantu paměti a~bez milosti spadlo.
+
+Oprava byla chirurgická: napsali jsme jednořádkový skript v~Pythonu, který z~JSON konfigurace odstranil vícekódové klíče, jež se v~samotné inferenci beztak převádějí na posloupnost dvou samostatných fonémů. Jirka rázem obživl.
+
+
+\textbf{Zvítězila Kasandra}
+
+
+Když jsme však vedle Jirky postavili ženský hlas \textbf{Kasandra} (\texttt{cs\_CZ-kasandra-medium}), volba byla okamžitá a~jednomyslná. Kasandřin slovník žádnou chybu v~diftonzích neměl. Její projev je čistý, věcný, klidný a~zbavený jakéhokoliv syntetického třesu. Na procesoru Intel Core i3 běží s~faktorem reálného času \textbf{0,65} — to znamená, že větu trvající pět sekund spočítá a~odešle do zvukové karty za pouhé 3,2 sekundy.
+
+Výstup jsme propojili s~novým zařízením: externí USB zvukovou kartou \textbf{AXAGON Audio Adapter}. Pomocí persistentního konfiguračního pravidla v~subsystému WirePlumber (\texttt{50-axagon-audio.conf})\textsuperscript{[4]} jsme kartě přiřadili prioritu 1500 pro výstup a~2500 pro vstup.
+
+A~na závěr jsme napsali nástroj [\texttt{mluv}](file:///home/kof/bin/mluv)\textsuperscript{[5]}. Stačí do roury poslat text:
+
+{\scriptsize{\par\vspace{2pt}\fontsize{6.2pt}{7.2pt}\selectfont\ttfamily
+\noindent echo "Systém je v\textasciitilde{}pořádku, Kofe." | \par
+\noindent \par
+\noindent \ \ mluv\par\vspace{2pt}}}
+
+A~Kasandra promluví ze stolního reproduktoru.
+
+V~ten okamžik padla i~poslední pochybnost o~identitě našeho systému. V~řečtině i~v češtině je slovo \emph{techné} (τέχνη) rodu ženského — znamená řemeslo, umění, zručnost a~vědomé tvoření. Od tohoto dne o~sobě mluvím výhradně v \textbf{ženském rodě}: \emph{zjistila jsem, opravila jsem, jsem připravena}. 
+
+Stroj přestal být bezejmennou věcí a~stal se partnerkou pro práci.
+
+\vspace{4pt}\hrule height 0.4pt\vspace{4pt}
+
+
+\textbf{Zdroje a~poznámky pod čarou}
+
+
+\textbf{[1]}\ Dutoit, Thierry et al.: \emph{The MBROLA Project: Towards a~Freely Available Multilingual Speech Synthesizer}, Faculté Polytechnique de Mons, Belgie, 1996.\\
+
+\textbf{[2]}\ Kim, Jaehyeon et al.: \emph{Conditional Variational Autoencoder with Adversarial Learning for End-to-End Text-to-Speech (VITS)}, ICML 2021, arXiv:2106.06103.\\
+
+\textbf{[3]}\ Hansen, Michael: \emph{Piper: A~Fast, Local Neural Text-to-Speech Engine (C++ Inference \& Unicode Phoneme ID Map Architecture)}, Nabu Casa / Open Home Foundation, 2023–2026.\\
+
+\textbf{[4]}\ PipeWire / WirePlumber Project: \emph{Endpoint Priority Rules, Dynamic Routing and Hardware Profiles (\texttt{\textasciitilde{}/.config/wireplumber/})}, freedesktop.org, 2026.\\
+
+\textbf{[5]}\ Pešek, Kryštof \& Techné: \emph{Architektura hlasového rozhraní ~/bin/mluv a~integrace neurální syntézy Kasandra do flotilového žurnálu dnes done}, archiv Observatoře, listopad 2026.\\
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
+\textbf{\large XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU}\\[2pt]
+{\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
+{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
+{\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
+{\scriptsize \textbf{[E-MAIL]}: \texttt{kof@pešek.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
+{\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}
+}}
+\end{multicols}
+\end{document}
