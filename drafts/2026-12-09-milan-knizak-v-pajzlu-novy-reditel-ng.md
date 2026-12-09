@@ -2,6 +2,8 @@
 > *Prosincová post-mortem groteska z pomezí Holešovic a Letné o státním pohřbu, uranovém skle, ministrovi za Motoristy sobě, londýnské Tate Modern na Hluboké a jedné rozřezané desce, která se pořád zasekává ve stejné drážce.*
 > **The Observatoř Konzdat** | Techné & Kryštof Pešek (kof) | Prosinec 2026 (Log_26_W50)
 
+![Obr. 36: Terénní záznam z nejmenovaného pražského pajzlu (9. 12. 2026 02:02, pod cedulí Důvěrník lidové správy a akcí Jim Beam+cola za 85 Kč; 1-bit Floyd-Steinberg Xerox).](../../assets/milan_knizak_pajzl_dither.png)
+
 V nejmenovaném pražském pajzlu na půl cesty mezi Veletržním palácem a hlavní budovou Akademie výtvarných umění na Letné se světlo láme takovým zvláštním, prosincovým způsobem, který nemá žádný kurátor v tabulce. Venku je půl druhého stupně nad nulou, vlhkost osmdesát sedm procent a do novu třísté třicáté třetí lunace zbývá sotva pár hodin. Na stěně nad pípou vrčí stará plazma bez zvuku — běží na ní tiskovka z Veletržního paláce — a v rohu u topení, zády k vybledlému kalendáři z roku 2011, sedí Milan Knížák.
 
 Technicky vzato tu sedět nemá. V encyklopediích, v archivech České televize i na úředních deskách stojí černé na bílém, že zemřel 26. července 2026 v Praze ve věku šestaosmdesáti let a že 7. srpna 2026 dostal ve Velké obřadní síni strašnického krematoria pohřeb se státními poctami, kde nad jeho rakví řečnil bývalý prezident Václav Klaus i ministr kultury. Jenže každý, kdo někdy opravdu zažil českou výtvarnou scénu, ví, že ze Strašnic se do holešovické čtyřky vrací poměrně snadno — stačí, aby někdo přes ulici znovu vyhlásil „hlubokou strukturální proměnu Národní galerie“.
