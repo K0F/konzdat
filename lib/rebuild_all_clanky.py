@@ -268,6 +268,20 @@ ARTICLE_META = {
         "subtitle": "Vídeňská ranní groteska o třech ženách, třech mužích a jednom tichém rozpočtu, ze kterého se vytratilo svobodné dílo",
         "ill": "assets/muzi_kteri_chteli_plakat_wien.png",
         "caption": "Obr. 35: Vídeňská mapa / situace kolem Grauen Haus."
+    },
+    "36_milan_knizak_v_nejmenovanem_pajzlu_aneb_novy_reditel_ng": {
+        "num": "XXXVI",
+        "title": "(?) FEELS LIKE MILAN KNÍŽÁK SEDÍCÍ PO SMRTI V NEJMENOVANÉM PAJZLU ANEB NOVÝ ŘEDITEL NG",
+        "subtitle": "Prosincová post-mortem groteska z pomezí Holešovic a Letné o státním pohřbu, uranovém skle, ministrovi za Motoristy sobě, londýnské Tate Modern na Hluboké a jedné rozřezané desce, která se pořád zasekává ve stejné drážce.",
+        "ill": "assets/milan_knizak_pajzl_dither.png",
+        "caption": "Obr. 36: Terénní záznam z nejmenovaného pražského pajzlu (9. 12. 2026 02:02, pod cedulí Důvěrník lidové správy a akcí Jim Beam+cola za 85 Kč; 1-bit Floyd-Steinberg Xerox)."
+    },
+    "37_kdyz_umrel_rodina_se_sesla_vaclav_havel_patnact_let": {
+        "num": "XXXVII",
+        "title": "KDYŽ UMŘEL, RODINA SE SEŠLA: PATNÁCT LET ZA MRAMOROVÝM ROHEM („PAN FOTOGRAF“)",
+        "subtitle": "Prosincový nekrolog bez letištního terminálu a bez státního patosu — k patnáctému výročí úmrtí Václava Havla (18. prosince 2011 – 18. prosince 2026), k jedné zarámované fotce v dubu, u níž ho zleva střeží Eva Holubová s Janem Budařem, a k jedné prosté větě, která přebije všechny výroční projevy.",
+        "ill": "assets/vaclav_havel_pan_fotograf_dither.png",
+        "caption": "Obr. 37: „Pan fotograf“ — pohled zpoza mramorového rohu. Zleva ho střeží Eva Holubová a Jan Budař (1-bit Floyd–Steinberg Xerox, dim=900, bright=0.96, contrast=1.35)."
     }
 }
 
