@@ -261,6 +261,13 @@ ARTICLE_META = {
         "subtitle": "Jak se mezi třetí a pátou ranní 3. prosince 2026 zrodila skica flock-live2 (932×576, zlatý řez 1,618, P2D, černá tuš na bílé), jak jsme vykopali cizí MAC adresu z 192.168.1.101 a přestěhovali celý 758MB archiv src na SSD baziny, proč snapový Processing 4.5.8 potřeboval FORK pro JOGL a jak dvacet sedm krátkých promptů destiluje devatenáct let Kofova rukopisu do 512 boidů hnaných sítí, planetami a větrem.",
         "ill": "assets/art33_kof_processing_techne.png",
         "caption": "Obr. 33: 1-bitová Xerox tisková deska ze živého běhu flock-live2 (snap 0341, 932×576 px, P2D, černá tuš na bílém plátně) — 512 boidů pod šesti planetárními patrony, 50Hz frekvenčním fluxem (5–500 px) a živým větrem z boxC (5,4 km/h, 184°, nárazy 11,9 km/h)."
+    },
+    "35_muzi_kteri_chteli_plakat": {
+        "num": "XXXV",
+        "title": "MUŽI, KTEŘÍ CHTĚLI PLAKAT",
+        "subtitle": "Vídeňská ranní groteska o třech ženách, třech mužích a jednom tichém rozpočtu, ze kterého se vytratilo svobodné dílo",
+        "ill": "assets/muzi_kteri_chteli_plakat_wien.png",
+        "caption": "Obr. 35: Vídeňská mapa / situace kolem Grauen Haus."
     }
 }
 
@@ -1066,7 +1073,8 @@ def process_all_articles():
     target_dt = now_dt
     if wday > 5 or (wday == 5 and now_dt.hour >= 16):
         target_dt = now_dt + timedelta(days=7)
-    upcoming_week = target_dt.isocalendar()[1]
+    # POSIX %W, not ISO 8601 %V/isocalendar().
+    upcoming_week = int(target_dt.strftime("%W"))
     upcoming_year = target_dt.year % 100
     upcoming_log = f"Log_{upcoming_year:02d}_W{upcoming_week:02d}"
     upcoming_tag = f"W{upcoming_week}"
@@ -1119,7 +1127,7 @@ def process_all_articles():
                 flags=re.DOTALL
             )
         else:
-            tex_full = re.sub(r"\\begin\{multicols\}\{[23]\}", ill_latex_block, tex_full, count=1)
+            tex_full = re.sub(r"\\begin\{multicols\}\{[23]\}", lambda _: ill_latex_block, tex_full, count=1)
 
         tex_full = tex_full.replace(r"\begin{multicols}{3}", r"\begin{multicols}{2}")
 

@@ -961,6 +961,9 @@ def render_html(issue, output_path):
     if not available_issues:
         available_issues = ["Log_26_W48", "Log_26_W47", "Log_26_W46", "Log_26_W45", "Log_26_W44"]
 
+    # Do not advertise accidental future ISO-week artifacts (e.g. W49) on a W48 reader page.
+    available_issues = [p for p in available_issues if p == cur_code or p < cur_code]
+
     html.append("<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>")
     html.append("<span><strong>ARCHIV VYDÁNÍ:</strong></span> ")
     for past in available_issues:
@@ -983,7 +986,6 @@ def render_html(issue, output_path):
     html.append("<div style='margin-top:10px; padding-top:8px; border-top:1px dashed #555; font-family:monospace; font-size:8pt; font-style:normal; display:flex; flex-wrap:wrap; gap:8px; align-items:center;'>")
     html.append("<strong>⚡ ZAPOJTE SE DO PŘÍŠTÍHO ČÍSLA (PÁTEK 16:00):</strong>")
     html.append("<a href='/konzdat/admin.php' style='background:#222; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[1. Redakční pult & Štěrbina u kamen (/konzdat/admin.php)]</a>")
-    html.append("<a href='/konzdat/clanky/' style='background:#004d40; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[2. Schvalování traktátů [APPROVED] (/konzdat/clanky/)]</a>")
     html.append("<a href='#reakce' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[3. Rychlý vzkaz pod čarou (#reakce)]</a>")
     html.append("<a href='mailto:kof@xn--peek-h6a.com?subject=Konzdat%20-%20namet%20do%20cisla' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[4. E-mail: kof@pešek.com]</a>")
     html.append("</div>")
@@ -1000,34 +1002,12 @@ def render_html(issue, output_path):
     all_meta = issue.get('all_articles_meta') or []
     approved_arts = issue.get('articles') or []
     if approved_arts or all_meta:
-        total_cnt = len(all_meta) if all_meta else len(approved_arts)
-        app_cnt = len(approved_arts)
         html.append("<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>")
         html.append(f"<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA {issue['issue_code']}</h2>")
-        html.append("<div style='font-size:8pt; margin-bottom:10px; font-style:italic;'>Do současného čísla a výtisku vstupují výhradně články, které prošly redakčním schválením (tlačítko <b>[ APPROVED ]</b> u článku). Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>")
-        html.append(f"<div style='background:#dcdcdc; border:1px solid #444; padding:8px 10px; margin-bottom:14px; font-family:monospace; font-size:8pt;'>")
-        html.append(f"<div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;'>")
-        html.append(f"<span><b>STAV SCHVÁLENÍ DO ČÍSLA:</b> <span id='approved-counter' style='background:#004d40; color:#fff; padding:1px 6px; font-weight:bold;'>{app_cnt} / {total_cnt} APPROVED</span></span>")
-        html.append(f"<a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a>")
-        html.append("</div>")
-        if all_meta:
-            open_attr = " open" if app_cnt == 0 else ""
-            html.append(f"<details style='margin-top:6px;'{open_attr}><summary style='cursor:pointer; font-weight:bold; color:#222;'>[ + Přehled a schvalování článků pro toto číslo ({app_cnt}/{total_cnt} schváleno) ]</summary>")
-            html.append("<div style='margin-top:8px; display:flex; flex-direction:column; gap:5px;'>")
-            for m in all_meta:
-                mslug = m.get('slug', '')
-                mapp = bool(m.get('approved', False))
-                btn_bg = "#004d40" if mapp else "#eee"
-                btn_fg = "#fff" if mapp else "#222"
-                btn_txt = "✓ APPROVED (V ČÍSLE)" if mapp else "☐ APPROVE DO ČÍSLA"
-                html.append(f"<div style='display:flex; justify-content:space-between; align-items:center; gap:8px; background:#e8e8e8; border:1px solid #777; padding:4px 8px;'>")
-                html.append(f"<div><b>[{m.get('num', '')}]</b> <a href='/konzdat/clanky/{mslug}/clanek.html' style='color:#111; font-weight:bold; text-decoration:none;'>{m.get('title', '')}</a></div>")
-                html.append(f"<button type='button' class='konzdat-approve-btn' data-slug='{mslug}' data-approved='{'1' if mapp else '0'}' onclick='toggleArticleApproval(\"{mslug}\", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 8px; cursor:pointer; border:1px solid #222; background:{btn_bg}; color:{btn_fg}; white-space:nowrap;'>{btn_txt}</button>")
-                html.append("</div>")
-            html.append("</div></details>")
-        html.append("</div>")
+        html.append("<div style='font-size:8pt; margin-bottom:10px; font-style:italic;'>Do současného čísla a výtisku vstupují články, které prošly redakčním schválením. Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>")
+        html.append("<div style='font-family:monospace; font-size:8pt;'><a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a></div>")
         if not approved_arts:
-            html.append("<div style='background:#f4f4f4; border:1.5px dashed #555; padding:14px; text-align:center; font-size:8.5pt; color:#333;'>Zatím nebyl do současného čísla schválen žádný článek. Otevřete vybraný článek v přehledu výše nebo na <a href='/konzdat/clanky/' style='color:#004d40; font-weight:bold;'>/konzdat/clanky/</a> a stiskněte tlačítko <b>[ APPROVED ]</b>.</div>")
+            html.append("<div style='background:#f4f4f4; border:1.5px dashed #555; padding:14px; text-align:center; font-size:8.5pt; color:#333; margin-top:10px;'>Zatím nebyl do současného čísla zařazen žádný článek.</div>")
         for art in approved_arts:
             slug = art.get('slug', '')
             html.append(f"<article data-slug='{slug}' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>")
@@ -1035,7 +1015,7 @@ def render_html(issue, output_path):
             html.append(f"<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>{art.get('num', '')}</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>{art.get('title', '')}</h3></div>")
             if slug:
                 sim_link = " · <a href='/kucharka/' target='_blank' style='background:#0000aa; color:#ffff55; font-weight:bold; padding:2px 7px; text-decoration:none; border:1px solid #000;'>[💻 ONLINE SIMULÁTOR KUCHAŘKY (CRT)]</a>" if "kucharka" in slug else ""
-                html.append(f"<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'><button type='button' class='konzdat-approve-btn' data-slug='{slug}' data-approved='1' onclick='toggleArticleApproval(\"{slug}\", this, true)' style='font-family:monospace; font-size:7.5pt; font-weight:bold; padding:2px 7px; cursor:pointer; border:1px solid #002b24; background:#004d40; color:#fff;'>✓ APPROVED</button>{sim_link} · <a href='/konzdat/clanky/{slug}/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/{slug}/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>")
+                html.append(f"<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'>{sim_link} · <a href='/konzdat/clanky/{slug}/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/{slug}/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>")
             html.append("</div>")
             if art.get('subtitle'):
                 html.append(f"<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>{inline_md_to_html(art['subtitle'])}</div>")
@@ -1049,31 +1029,6 @@ def render_html(issue, output_path):
             html.append(markdown_to_html(art.get('body', '')))
             html.append("</div>")
             html.append("</article>")
-        html.append("""<script>
-function toggleArticleApproval(slug, btn, reloadIssue) {
-    if (btn) { btn.disabled = true; btn.textContent = 'Ukládám...'; }
-    fetch('/konzdat/approve.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({slug: slug, toggle: true})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-        if (data && data.status === 'ok') {
-            if (reloadIssue) {
-                window.location.reload();
-            }
-        } else {
-            alert('Chyba při ukládání schválení: ' + (data && data.message ? data.message : 'neznámá chyba'));
-            if (btn) btn.disabled = false;
-        }
-    })
-    .catch(function(err) {
-        alert('Chyba spojení se serverem: ' + err);
-        if (btn) btn.disabled = false;
-    });
-}
-</script>""")
         html.append("</div>")
 
     # SOUHRNNÉ FAKTICKÉ INFORMACE O NOVINKÁCH V KONFIGURACÍCH FLOTILY
