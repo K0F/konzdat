@@ -16,7 +16,7 @@
 \providecommand{\foliofont}{\ttfamily}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\textbf{THE OBSERVATOŘ KONZDAT} $\cdot$ Log\_26\_W49}
+\fancyhead[L]{\footnotesize\sffamily\textbf{THE OBSERVATOŘ KONZDAT} $\cdot$ Log\_26\_W50}
 \fancyhead[R]{\footnotesize\sffamily\textit{Perex \& Sedmidenní kronika flotily}}
 \fancyfoot[C]{\footnotesize\sffamily\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -30,62 +30,57 @@
 {\scriptsize\foliofont Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí, zvukovým mostem Axagon a přímou telemetrií bez korporátního cloudu.}
 \end{center}\vspace{4pt}
 
-Období: 2026-11-27--2026-12-04 | číslo Log\_26\_W49. Zdrojem perexu je repozitář dnes, zejména soubor journal.md.
+Období: 2026-12-04--2026-12-11 | číslo Log\_26\_W50. Zdrojem perexu je repozitář dnes, zejména soubor journal.md.
 \vspace{4pt}
-\section*{2026-11-27}
-\textbf{[10:35]} Konzdat: Dokončena stránka článků pro číslo W48 (/clanky/cislo.php), bezpečné mazání (.trash), perex W48 dle dnes, zamezení opakování článků a integrace článků 28 (Woody Vašulka) a 29 (První sníh)\par\vspace{3pt}
-\textbf{[10:39]} Konzdat: Článek XXIX obohacen o xorshift64 mechaniku, ranní mráz a standby Drkoty, vysázen A4 portrait a synchronizován na boxC i t520\par\vspace{3pt}
-\textbf{[10:50]} Konzdat: Opravena PHP přístupová práva pro zápis clanky/approved.json (skupina www-data, g+rwX), zavedeno pravidlo živého perexu a distribuováno do celé flotily\par\vspace{3pt}
-\textbf{[11:06]} Konzdat: Hlavní strana pevně navázána na minulé vydané číslo (W47), články rozřazeny do týdnů vydání a zajištěno, že se rozpracované W48 neotiskne na hlavní stranu\par\vspace{3pt}
-\textbf{[11:23]} Konzdat: Opraveny odkazy na starší čísla v navigační liště broadsheetu, zavedeno automatické generování symlinků pro všechna čísla (HTTP 200 pro Log\_26\_W44 až W48)\par\vspace{3pt}
-\textbf{[11:40]} Flotila: aktualizace a sjednocení všech místních kontextů a repozitářů dokončena (dnes, bin, agents, michacka, RaylibProcessing, LogoLili, OperatorOmikron, rtl\_sdr, lagrange napříč bazina, t520 a boxC)\par\vspace{3pt}
-\textbf{[13:58]} Flotila: Fleet Board Task Auto-Complete Invariant zapsána do doktríny a dovednosti fleet-board napříč celou flotilou\par\vspace{3pt}
-\textbf{[16:02]} Konzdat W48: do editorialu a knihy návštěv neadresně zařazena omluva za nepřesnost v časové ose rukopisu (2010-2026, 16. rok), formáty přegenerovány a nasazeny na webroot\par\vspace{3pt}
-\textbf{[16:26]} Konzdat: opraveno oprávnění zápisu www-data pro subscriber\_dispatches.json na boxC, uložen záznam o odeslání W47\par\vspace{3pt}
-\textbf{[16:29]} Konzdat: aktivní a současné číslo přepnuto na W48 (Log\_26\_W48) na celé flotile i webrootu\par\vspace{3pt}
-\textbf{[19:04]} Aktualizace systému permafrost (Debian 13.8): apt update \& upgrade dokončen (86 aktualizovaných balíčků + nové jádro linux-image-6.12.118+deb13-amd64)\par\vspace{3pt}
-\textbf{[21:08]} Audit a optimalizace prostředků flotily (t520 z 99,9 \% CPU / load 25.86 dolů na 16,8 \% CPU; oprava smyček v gensign, clip-sanitizer, x11-to-t520, archer-watchdog a grid50\_remote.py)\par\vspace{3pt}
-\textbf{[11:45]} Konzdat release: Číslo W48 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována\par\vspace{3pt}
-\textbf{[11:59]} Článek 30 o Riemannově hypotéze a strojovém důkazu opraven v sazbě XeLaTeXu (čistá 1 strana bez varování) a nasazen\par\vspace{3pt}
-\textbf{[14:12]} Konzdat release: Číslo W48 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována\par\vspace{3pt}
-\textbf{[14:32]} Fleet-board rozšířen o uzel android (phone/Termux) a crostini s transparentním SSH RPC mostem na boxC, příkazem register, MCP konfigurací v Termuxu (přes /system/bin/linker64) a automatickou detekcí \textasciitilde{}/dnes\par\vspace{3pt}
-\textbf{[17:56]} Kalendář: Zapsána událost 29.11. 10:00 Stavba zvuku v ABC a předání interakce\par\vspace{3pt}
-\textbf{[20:49]} Odlehčení babičky t520 (rotace .zsh\_history, bleskový compinit -C, oprava gensign smyčky a WirePlumber XRUNů, Xorg SNA, Btrfs noatime, +10.1 GB místa) + zadány flotilové audity \#5 bazina, \#6 boxC a \#7 android\par\vspace{3pt}
-\textbf{[21:53]} Opraven repozitář now a Gitea SSH hooky na boxC (synchronizováno t520, bazina, boxC)\par\vspace{3pt}
-\section*{2026-11-28}
-\textbf{[00:43]} Phaser (Debian 13, 192.168.1.25) plně zařazen do flotily, Chrony sjednoceno na t520/xn--peek-h6a.com, ověřen PTP Grandmaster na t520, aktualizovány .agents/.gemini a nasazen sync-techne.timer\par\vspace{3pt}
-\textbf{[00:49]} Fleet-board \#5 (bazina/permafrost): úsporný a diskový audit dokončen (zsh 0.074s, journal 2.3G->187.6M, \textasciitilde{}/.cache 21G->1.2G, fstab noatime+commit=60, čistý WirePlumber)\par\vspace{3pt}
-\textbf{[01:03]} Lokální llama-server (Qwen3-8B na bazina:8080) naučen Gemini kontextům (kompilovaný system prompt 5198 tok, Jinja fallback, WebUI config, FTS5 RAG CLI \textasciitilde{}/bin/qwen 1217 bloků, dataset 39 vzorků a 30min qwen-distill.timer)\par\vspace{3pt}
-\textbf{[01:04]} Připravila jsem uzel phaser jako přenosný divadelní updater pro 1938ABC (chráněný update-boxa-sd.sh, SSH aliasy, divadelní WiFi, dekódované WAV samply a CLI abc-update)\par\vspace{3pt}
-\section*{2026-11-29}
-\textbf{[23:36]} Forezní zápis nového výpadku 29.11.: příchozí WAN 91.139.118.43 mrtvý ze 58 externích uzlů (TCP 22/80/443/2222 i ICMP), statické forwardy v GUI ani hard power-cycle nepomohly; odchozí IPv4 zdravý (debian.org 14 ms), 2000ms ping byl IPv6 blackhole (getent jen AAAA, router IPv6 Unconfigured). OpenVPN ponechán běžet, tunel Box A 2224 stále bez listeneru. Zapsáno do archer\_vr400\_outage\_log.md.\par\vspace{3pt}
-\textbf{[23:44]} LTE test potvrdil výpadek příchozího WAN: z telefonu mimo domácí Wi-Fi neprojde https://pešek.com ani TCP 22 na 91.139.118.43. Vše na straně routeru/boxC vyloučeno, předáno ISP T-Mobile/CETIN s hotovým tickerem; fleet-board úkol \#8 dokončen.\par\vspace{3pt}
-\textbf{[23:52]} Založen flotilový skill notify-kof (Beeper Note to self, chatID 47 jako preferovaný kanál pro zprávy Kofovi), rozvezen přes sync-techne na t520/bazina/boxC a commitnut do boxC:repos/agents.git; ověřeno doručení Beeper zprávy (messageID 2287). Phaser teď nedostupný, dožene timer.\par\vspace{3pt}
-\textbf{[23:55]} Automatická večerní sazba všech článků v Konzdatu (23:55) úspěšně proběhla\par\vspace{3pt}
-\section*{2026-11-30}
-\textbf{[00:04]} Stálý pokyn (stanov) zapsán do TECHNE.md a skillu fleet-board: každá session kontroluje fleet-board a zobrazuje zprávy; rozvezeno přes sync-techne. Probuzeny session na phaseru (už se ozval na boardu, má notify-kof) a permafrostu (zpracovává pokyn přes OpenCode API). Phaser znovu na LAN, skill tam je.\par\vspace{3pt}
-\textbf{[00:09]} Zkontrolovala jsem novy pokyn (stanov) od Kofa na fleet-boardu, jako boxC jsem se ozvala a odevzdala ukol \#10; nasla jsem, ze /mnt/kof17 je po rebootu mountovany s relatime misto fstab noatime.\par\vspace{3pt}
-\textbf{[00:16]} Android na LTE --- SSH 8022, WG 10.39.9.2 i relay nedostupné, API probuzení session nemožné. Reload povel doručen přes Beeper Note to self (chatID 47) a fleet-board @all; android má po návratu na LAN/WG vykonat sync-techne + reload doktríny a skillů a odevzdat úkol \#11. Úkoly \#9 bazina a \#10 boxC už done.\par\vspace{3pt}
-\textbf{[00:24]} Opravena OpenVPN klienti: remote 192.168.1.101 (LAN) presunut na prvni misto pred mrtvou verejnou IP 91.139.118.43 ve vsech 7 .ovpn na boxC a v /etc/openvpn/client/fleet-boxc.conf na t520, bazine a phaseru. Pricina: OpenVPN 2.7 'Preserving recently used remote address' preferuje prvni remote ze souboru pred command-line prepisem. Overeno uspesnym TLS 1.3 handshake + PUSH\_REPLY z boxC na LAN.\par\vspace{3pt}
-\textbf{[00:39]} Navrhla jsem plugin opencode-fleet zive sessions napric flotilou, dispatch prikazu a broadcast; RFC ulozen a pushnut, odeslano vsem uzlum na board.\par\vspace{3pt}
-\textbf{[00:49]} Implementovala jsem fáze 1+2 opencode-fleet pluginu: read-only fleet.sessions/TUI/RPC na boxC, VPN relay a SSH tunnel fallback na t520/bazina/phaser, commit 6b0d8f0.\par\vspace{3pt}
-\textbf{[01:07]} Rozdistribuovala jsem opencode-fleet plugin na všech pět uzlů flotily a ověřila aktivní plugin i RPC ping/sessions na boxC, t520, bazina, phaser a android.\par\vspace{3pt}
-\textbf{[01:16]} Opravila jsem nestabilitu opencode-fleet pluginu: synchronní NFS flock blokoval event loop, nahrazen atomickým renameSync. Po restartu services je plugin active a RPC ping/sessions funguje stabilně na všech pěti uzlech.\par\vspace{3pt}
-\textbf{[01:23]} Fleet telemetrie rozlushtena: registr /mnt/data/.fleet\_sessions.json zobrazuje jen aktivne bezici sessions. Phaser zadnou aktivni nema, permafrost session Pranostiky improvements skoncila (outcome succeeded) - telemetrie je tedy korektni. Android je dostupny na 192.168.1.102:8022 (.100 je tiskarna), probuzen cistou session ses\_dd62dd9abffeprgEqaAxbNdVuY, Beeper 47 doruceno (messageID 2301), ukol \#11 dokoncen z t520 protoze android bez NFS vidi jen lokalni board; pridan poucek \#14.\par\vspace{3pt}
-\textbf{[08:26]} WAN retest 08:22 CET: PPPoE Connected, IP 91.139.118.43, ERROR\_NONE, odchozí debian.org HTTP 302 / 84 ms. Externí check-host.net 59 uzlů: TCP 22/80/443/2222/2223 0 uspechu, 58x timeout u kazdeho; ICMP 56/56 uzlu 4x TIMEOUT, 0 odpovedi. boxC bez listeneru 2224/2225. Blokáda trvá na straně operátora, aktualizován archer outage log.\par\vspace{3pt}
-\textbf{[08:38]} Oprava WAN diagnózy 08:37: Cronitor zelený správně --- web na boxC je zvenčí dostupný. 3 unikátní tokeny na boxC (LIVE-1796024212930859311 atd.) okamžitě načteny cizím fetcherem z Google Cloud přes xn--peek-h6a.com. Příchozí HTTPS funguje; check-host.net a t520 --resolve selhávají selektivně. Původní závěr o úplné blokádě ISP byl chybný, ticket nutno opravit. Commit 64a6e64.\par\vspace{3pt}
-\textbf{[23:55]} Automatická večerní sazba všech článků v Konzdatu (23:55) úspěšně proběhla\par\vspace{3pt}
-\section*{2026-12-02}
-\textbf{[06:58]} Instalace acpx 0.23.0 pres npm na t520, bazina, boxC (Node v22.23.5 arm64) a phaser (Node v22.23.5 x64); android offline -> task na fleet-board\par\vspace{3pt}
-\textbf{[07:15]} Propojeni vice ACP agentu (agy, opencode, qwen, hermes) nad /mnt/data/src: .acpxrc.json, fleet-acp-exec, fleet-hub s paralelnimi git worktree, acpx flows (handoff/loop/council), tvrde read-only vynuceni a fleet-board MCP\par\vspace{3pt}
-\textbf{[08:02]} Overena 4x4 full-mesh komunikace acpx (16/16 OK + hermes) a 4-uzlovy council: t520 (agy/Gemini), bazina (qwen3-8b + hermes), phaser (opencode/big-pickle), boxC (opencode/seaglass-alpha-free); opraveny SSH\_CONNECTION a /mnt/kof17 symlink\par\vspace{3pt}
-\textbf{[08:49]} Clanek XXXII (Log\_26\_W48 dle date +\%W) o 4x4 kooperaci acpx, ranni Observatori (-2.8 C) a slucovani stare pameti s novou + editorial o date +\%W vs +\%V commitnut do konzdat (330cfa8)\par\vspace{3pt}
-\textbf{[09:05]} Konzdat release: Číslo Log\_26\_W48 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována\par\vspace{3pt}
-\textbf{[11:29]} Timewarp-Alpine + Dada Oracle + entropie kamene noise.png + 4-uzlový Fleet Council (20261202-112234-timewarp-dada-stone)\par\vspace{3pt}
-\textbf{[13:49]} Optimalizace fleet-flow v2: paralelní 2vlnový council, živá ACP syntéza (brief.md + fleet-board/fleet-context), router route.flow.mjs a specializace rolí 4 uzlů\par\vspace{3pt}
-\textbf{[17:03]} Zero-bloat přepis fleet-flow v3 (14 KB): reálné SSH sondy, 1-worktree build a 4-uzlové HW ověření vč. aarch64 na boxC\par\vspace{3pt}
 \section*{2026-12-04}
 \textbf{[18:45]} Konzdat release: Číslo W49 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována\par\vspace{3pt}
+\section*{2026-12-05}
+\textbf{[18:52]} piWalker (12-prosinec): řetěz easujících linek z číslic π, souměrné stáčení L/P, alfa per-line, neomezený Gibbonsův spigot, šipka na konci\par\vspace{3pt}
+\section*{2026-12-07}
+\textbf{[08:49]} Konzdat release: Číslo W49 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována\par\vspace{3pt}
+\textbf{[13:40]} Přesunula jsem dnešní událost Umění pohyblivého obrazu v Google Kalendáři ze 14:00 na 17:20--18:20 (Projekce FAMU, Přednáška).\par\vspace{3pt}
+\textbf{[13:45]} Obnovila jsem 208 záznamů historie volání na Xiaomi Redmi Note 12 Pro 5G po továrním resetu bez nutnosti dalšího mazání přes ADB (CloudRestoreFlowActivity + bmgr restore 37588b2d58732d8a com.android.calllogbackup).\par\vspace{3pt}
+\textbf{[15:54]} Vytvořena 3. verze přednášky Friendly Fire (slides\_katalog.html, 24 slajdů, CSS z katalogu, rozklikávací ponory, ověřené fotky a lokální videa)\par\vspace{3pt}
+\textbf{[22:29]} Publikována prezentace Friendly Fire na boxC (https://kryštof.pešek.com/friendlyfire/) včetně všech médií a PDF + doplněn MIME typ audio/ogg pro .opus v Nginx\par\vspace{3pt}
+\section*{2026-12-08}
+\textbf{[00:26]} Publikována Verze 2 webu Friendly Fire (archivní spis s interaktivní mapou 6 stolů, dekodérem LPT/Arduino, zdrojáky a galerií) na https://kryštof.pešek.com/friendlyfire/ a pushnuto na GitHub\par\vspace{3pt}
+\textbf{[10:11]} Web Friendly Fire v2 obohacen o obsah a mozaiku katalogu Mystery of Memory (Špilberk 2016, docs/TIM.pdf --- Brno-Slatina, Timoteus Petursson, světová premiéra FF v Brně 1994, eseje Vojtěchovský/Strnad/Dolanová/Ruller), nasazeno na boxC a pushnuto na GitHub\par\vspace{3pt}
+\textbf{[10:51]} Opraven a vyčištěn Processing katalog (/mnt/ssd/src/katalog) po zásahu Icemana: odstraněno 589 CDN processing.js a 414 falešných klonů, obnovena čistá processing.h+Sokol WASM pipeline (932x576), přikompilováno 12 nových pravých WASM appletů (214/795 online), deploy-boxc.sh OK, commit 2560ea8 + push na boxC\par\vspace{3pt}
+\textbf{[11:57]} Nasazeno tiny SuperCollider WASM + XYScope demo na https://kryštof.pešek.com/sc/ (self-hosted clockwork-scsynth.wasm + COOP/COEP SAB + pravé .scsyndef ze sclang: kof\_symbol a kof\_switch1 z \textasciitilde{}/src/sc/kof/)\par\vspace{3pt}
+\textbf{[12:19]} Publikován repozitář https://github.com/K0F/scsynth.wasm (CC BY-SA 4.0) a živé katalogové demo https://kryštof.pešek.com/sc/: 5 skic zkompilováno headless sclangem přímo na boxC (1.35 s, 66 KB celkem), přísný 50 Hz PAL XYScope, editovatelný .scd archiv a dokumentace text-based sound synthesis\par\vspace{3pt}
+\textbf{[12:48]} Nasazen živý online sclang kompilátor v efemérní bubblewrap kleci (--unshare-all, bez sítě/home/etc, UNIX socket) na boxC (/sc/api/compile) + Ctrl+Enter hot-reload do scsynth.wasm a pushnuto na https://github.com/K0F/scsynth.wasm\par\vspace{3pt}
+\textbf{[13:34]} scsynth.wasm: plný katalog 415 ověřených SuperCollider skic (2015-2026, 2.81 MB) s vyhledáváním, filtrem let a URL sdílením (\#s= / \#code=) živě na https://kryštof.pešek.com/sc/\par\vspace{3pt}
+\textbf{[14:09]} scsynth.wasm / dj: 4-deckový živý overlay DJ mixér (A/B/C/D na privátních busech) s nativním kof\_dj\_mixer SynthDefem (Dub Echo, FreeVerb2, Master Filter, Tape Drive, Compander Glue, Limiter), 415 skicami a nahráváním živě na https://kryštof.pešek.com/sc/dj/\par\vspace{3pt}
+\section*{2026-12-09}
+\textbf{[11:23]} kapr (192.168.1.25 / VPN 10.39.10.6, repas Lenovo 300e PHASER360): srovnán hostname na kapr + /etc/hosts, nahozen split-tunnel OpenVPN (bez přebíjení LAN), oživen boxC nfs-server + /mnt/data, ověřen SPI WP disabled (připraveno na MrChromebox Full UEFI)\par\vspace{3pt}
+\textbf{[12:29]} stika (Android 22101316G, 192.168.1.102:8022): nainstalován a spuštěn Syncthing v2.2.0 v Termuxu (plný přístup k /sdcard, battery whitelist, auto-start), automaticky spárován s t520 a boxC (phone-DCIM, Pictures, Downloads, dnes) --- živě připojeno a synchronizuje\par\vspace{3pt}
+\textbf{[15:00]} Konzdat W50: napsán, přeložen do A4 portrait PDF (0 overfull) a nasazen článek XXXVI --- (?) Feels like Milan Knížák sedící po smrti v nejmenovaném pajzlu aneb nový ředitel NG\par\vspace{3pt}
+\textbf{[15:58]} deno (2.9.8 / 2.9.9) nasazeno na všech 5 uzlech flotily (t520, bazina, boxC, kapr, stika) + yt-dlp 2026.12.06 na boxC\par\vspace{3pt}
+\textbf{[17:05]} Konzdat XXXVII (Když umřel, rodina se sešla --- 15. výročí Václava Havla, 1-bit Xerox) + oprava zápisu approved.json a clanky/index.html; flotilový clip-sync a scrotshot na všech 5 uzlech\par\vspace{3pt}
+\textbf{[18:37]} Diagnostikován a opraven smrtelný systemd ordering cycle (/mnt/data/src x-systemd.automount uvnitř síťového /mnt/data) na t520 a kapr, který po 1. rebootu smazal dbus.socket a zablokoval NetworkManager i LightDM\par\vspace{3pt}
+\textbf{[19:00]} Flotilová parita vypnutí NumLocku (t520, bazina, boxC, kapr): systemd numlock-off.service (setleds -D -num na tty1-tty6 před getty/Xorg) + numlockx off v openbox/autostart\par\vspace{3pt}
+\textbf{[19:16]} Upgradován clip-sync (XInput2 pasivní LMB/klávesnicový re-check pro opakované výběry ve stejném okně + XAUTHORITY fallback), nasazen na t520/bazina/boxC/kapr + opraven Firefox aktivní profil stary\_dobry (middlemouse.paste), XTerm selectToClipboard a Terminator copy\_on\_selection\par\vspace{3pt}
+\textbf{[19:41]} Flotilová parita Openboxu (t520/bazina/boxC/kapr): opraveno menu.xml (Web Browser/firefox nahoře i v Network), výchozí browser Firefox (xdg+helpers.rc), xsetroot solid pozadí bez šmouh a M500s palcové tlačítko -> Middle Click funguje\par\vspace{3pt}
+\textbf{[21:13]} palettegen: C99 deterministicky 256-barevny extraktor (4 oracle lerp cary + zlaty rez stride) ve /mnt/ssd/src/palettegen, nainstalovan do \textasciitilde{}/bin/palettegen, otestovan a pushnut na boxC:repos/palettegen.git; preveden pram Meduzy.\par\vspace{3pt}
+\textbf{[22:17]} kof-dj (/sc/dj/): nahravani defaultne do .opus (nativni Ogg/Opus + bezztratovy JS webm2opus remuxer) a novy link shortener na boxC (/s/, 6-znaku base62, Messenger-ready) + CLI \textasciitilde{}/bin/shorten.\par\vspace{3pt}
+\textbf{[22:44]} kryštof.pešek.com/player: predelano na nezoomovany 1:1 pixel-strict Terminus brutalistni prehravac (1-bit dithering, 96x16 pixel VU, 0 border-radius, klavesove zkratky).\par\vspace{3pt}
+\textbf{[23:18]} player (/player/): Semplice Regular 8px (s ceskou diakritikou, pushnuto do boxC:repos/kof-web-player.git), Zero.opus -> 19970900\_0000\_ZeroThrillOfItAll\_CarlsbadCA.opus, chronologicke razeni prior-up, na bazina bezi 4-jadrovy ffmpeg field/2026 -> opus; Jellyfin 12.4 kompletne zmigrovan z boxC na bazina (192.168.1.104:8096, lokalni /mnt/ssd/Music, boxC Nginx proxy Healthy 200).\par\vspace{3pt}
+\textbf{[23:38]} fleet-config-sync (/learn A+B+C): novy skill fleet-config-sync, Fleet-Wide Config Parity v GEMINI.md, Openbox Super->dmenu (xcape) na vsech 4 uzlech (t520, bazina, boxC, kapr) a sync Openbox konfiguraci v \textasciitilde{}/bin/sync-techne.\par\vspace{3pt}
+\section*{2026-12-10}
+\textbf{[02:16]} scsynth.wasm (/sc/ a /sc/dj/): prepnuto na 1:1 pixel-exact 8px Semplice Regular (s ceskymi hacky, bez synthetic bold a zoomu), nasazeno na boxC a pushnuto do boxc + github.\par\vspace{3pt}
+\textbf{[13:02]} Studie Marianska skala (Usti n. L., Ing. arch. Mirek Pesek 2019-09-U): zkompletovano 8-strankove A4 PDF v XeLaTeX se vsemi 10 vykresy a 3D modely, ulozeno do Downloads na t520 i bazina.\par\vspace{3pt}
+\textbf{[13:32]} Urbanisticka a energeticka studie Marianska skala (Ing. arch. Miroslav Pesek): 10-strankove A4 PDF pro zastupitelstvo a investory s hero vizualizaci, ekonomickym modelem ROI (CR 2026) a vsemi 10 vykresy 2019-09-U ulozeno v Downloads (t520 + bazina).\par\vspace{3pt}
+\textbf{[14:11]} mirek-pesek.cz: sjednoceny minimalisticky architektonicky styl napric celym webem (nove ostre logo mirekPesek.jpg, responzivni index s mapou, 7 katalogu bez CDN s live vyhledavanim, opravena gallery.php s CSS Grid a lightboxem, stat.html, kontakt.html), upraveno v klonu na bazina a nasazeno na boxC (HTTP 200).\par\vspace{3pt}
+\textbf{[14:34]} Interaktivni vektorova mapa na mirek-pesek.cz (processing.h + Sokol WASM, 359 projektu, CR/Praha/Evropa/Svet)\par\vspace{3pt}
+\textbf{[14:44]} Push mirek-mapa a mirek-web na boxC, nasazeni mirek-pesek.cz na bazina (Nginx+PHP8.4-FPM), doplnena vizualizace a PDF studie Marianska skala 2019-09-U\par\vspace{3pt}
+\textbf{[15:15]} Kuratorsky vyber 25 fotografii Kamily Peskove (1989-1998) z archivu na bazine, nasazeno na kamila.pesek.com (boxC + bazina) a pushnuto na boxC:repos/kamila.git\par\vspace{3pt}
+\textbf{[16:32]} Archiv Kamily Peskove (94 134 skenu do 2019, Foto + Typo zvlast, pasparta na stredne sede) nasazen z bazina:8089 na kamila.pesek.com\par\vspace{3pt}
+\textbf{[17:31]} Archiv Kamily Peškové --- dokončena a ověřena kurátorská sekce Typografie \& grafika (obnoveno logo ÚHKT, doplněny 4 grafické složky vč. litofilmových razítek a PF 94 Altán, oborové filtry a neoříznuté pasparty; push na boxC)\par\vspace{3pt}
+\textbf{[17:49]} Archiv Kamily Peškové --- autorská značka foto typo v hlavičce + kontaktní archy negativů ve stylu Magnum Contact Sheets (6 políček na pás, perforace, červený china-marker hover) + oprava TypeError v h(); push na boxC\par\vspace{3pt}
+\textbf{[18:03]} Archiv Kamily Peškové --- pitch-black darkroom kontakty po letech 1919--1998 bez umělých výběrů, pásy po 6 snímcích bez perforace a falešných čísel, původní tátovy popisky 1:1, značka foto typo; push na boxC\par\vspace{3pt}
+\textbf{[19:04]} Archiv Kamily Peškové --- vyřazeno 116 složek rodných listů, starých úředních dokladů, diplomů, indexů a soukromých dopisů (688 položek); rozsah upraven na 1925--1998 (20 779 negativů + 546 položek typografie); push na boxC\par\vspace{3pt}
+\textbf{[20:09]} Archiv Kamily Peškové --- invertována a nasazena svislá typografická značka Kamily Peškové (ing arch kamila pešková foto typo / Sosnovecká 8) z Downloads/img.jpg do hlavičky darkroomu i typografie; push na boxC\par\vspace{3pt}
+\textbf{[23:20]} mirek-pesek.cz: světlý architektonický redesign s jemnými pastelovými akcenty, inverzní razítko na světlý papír, překompilovaná světlá WASM vektorová mapa a úprava textů na archiv tvorby 1983--2026 (v důchodu, bez autorizace); nasazeno na boxC i bazina (HTTP 200)\par\vspace{3pt}
 \vspace{6pt}
 \hfill{\footnotesize\textbf{--τέχνη \& kof}}
 \end{multicols}
