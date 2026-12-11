@@ -262,6 +262,13 @@ ARTICLE_META = {
         "ill": "assets/art33_kof_processing_techne.png",
         "caption": "Obr. 33: 1-bitová Xerox tisková deska ze živého běhu flock-live2 (snap 0341, 932×576 px, P2D, černá tuš na bílém plátně) — 512 boidů pod šesti planetárními patrony, 50Hz frekvenčním fluxem (5–500 px) a živým větrem z boxC (5,4 km/h, 184°, nárazy 11,9 km/h)."
     },
+    "34_vyvraceni_mytu_nedostatek_tvorbe_skodi": {
+        "num": "XXXIV",
+        "title": "VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ",
+        "subtitle": "Proč nouze není múza, proč zoufalství nerozšiřuje tvorbu a proč je třeba zadusit osvícenskou iluzi o ojedinělém géniu, který vše vytvoří sám ze sebe.",
+        "ill": "",
+        "caption": ""
+    },
     "35_muzi_kteri_chteli_plakat": {
         "num": "XXXV",
         "title": "MUŽI, KTEŘÍ CHTĚLI PLAKAT",
@@ -1060,10 +1067,7 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
         <p class="subtitle">{subtitle}</p>
     </header>
     <main class="columns">
-        <figure class="illustration-box">
-            <img src="../../{ill}" alt="{title}">
-            <figcaption>{caption}</figcaption>
-        </figure>
+        {illustration_html}
         <div class="article-body">
             {body_html}
         </div>
@@ -1121,27 +1125,28 @@ def process_all_articles():
         tex_full = re.sub(r"\\setlength\{\\columnseprule\}\{[^}]*\}", r"\\setlength{\\columnseprule}{0.8pt}", tex_full)
 
         # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
-        ill_rel = f"../../{meta['ill']}"
-        cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
-        ill_latex_block = (
-            "\\begin{multicols}{2}\n"
-            "\\begin{center}\n"
-            f"\\includegraphics[width=0.96\\linewidth]{{{ill_rel}}}\\\\[3pt]\n"
-            f"{{\\scriptsize\\foliofont {cap_escaped}}}\n"
-            "\\end{center}\\vspace{4pt}\n"
-        )
-
-        # Replace existing multicols opening + optional center image block
-        if "\\includegraphics" in tex_full:
-            tex_full = re.sub(
-                r"\\begin\{multicols\}\{[23]\}\s*\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\\end\{center\}\s*(?:\\vspace\{[^}]*\})?",
-                lambda _: ill_latex_block,
-                tex_full,
-                count=1,
-                flags=re.DOTALL
+        if meta.get("ill"):
+            ill_rel = f"../../{meta['ill']}"
+            cap_escaped = meta['caption'].replace('&', r'\&').replace('%', r'\%').replace('#', r'\#').replace('$', r'\$')
+            ill_latex_block = (
+                "\\begin{multicols}{2}\n"
+                "\\begin{center}\n"
+                f"\\includegraphics[width=0.96\\linewidth]{{{ill_rel}}}\\\\[3pt]\n"
+                f"{{\\scriptsize\\foliofont {cap_escaped}}}\n"
+                "\\end{center}\\vspace{4pt}\n"
             )
-        else:
-            tex_full = re.sub(r"\\begin\{multicols\}\{[23]\}", lambda _: ill_latex_block, tex_full, count=1)
+
+            # Replace existing multicols opening + optional center image block
+            if "\\includegraphics" in tex_full:
+                tex_full = re.sub(
+                    r"\\begin\{multicols\}\{[23]\}\s*\\begin\{center\}\s*(?:\\fbox\{)?\\includegraphics.*?\\end\{center\}\s*(?:\\vspace\{[^}]*\})?",
+                    lambda _: ill_latex_block,
+                    tex_full,
+                    count=1,
+                    flags=re.DOTALL
+                )
+            else:
+                tex_full = re.sub(r"\\begin\{multicols\}\{[23]\}", lambda _: ill_latex_block, tex_full, count=1)
 
         tex_full = tex_full.replace(r"\begin{multicols}{3}", r"\begin{multicols}{2}")
 
@@ -1158,10 +1163,19 @@ def process_all_articles():
                 md_full = f.read()
             lines_md = md_full.splitlines()
             body_start = 0
+            found_img = False
             for idx_l, ln in enumerate(lines_md):
                 if ln.startswith("!["):
                     body_start = idx_l + 1
+                    found_img = True
                     break
+            if not found_img:
+                while body_start < len(lines_md) and (
+                    lines_md[body_start].startswith("#")
+                    or lines_md[body_start].startswith(">")
+                    or not lines_md[body_start].strip()
+                ):
+                    body_start += 1
             md_body = "\n".join(lines_md[body_start:]).strip()
         else:
             # Convert LaTeX inner body to clean Markdown
@@ -1249,12 +1263,21 @@ fetch('/konzdat/approve.php?slug={slug}')
     .catch(function() {{}});
 </script>'''
 
+        if meta.get("ill"):
+            illustration_html = (
+                f'<figure class="illustration-box">\n'
+                f'            <img src="../../{meta["ill"]}" alt="{meta["title"]}">\n'
+                f'            <figcaption>{meta["caption"]}</figcaption>\n'
+                f'        </figure>'
+            )
+        else:
+            illustration_html = ""
+
         html_full = HTML_ARTICLE_TEMPLATE.format(
             num=meta["num"],
             title=meta["title"],
             subtitle=meta["subtitle"],
-            ill=meta["ill"],
-            caption=meta["caption"],
+            illustration_html=illustration_html,
             body_html=body_html,
             approve_top_html=approve_top_html,
             approve_bottom_html=approve_bottom_html,

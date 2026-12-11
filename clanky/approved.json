@@ -17,7 +17,7 @@
     "16_slozitost_serveru_mezi_trema_uzly": "Log_26_W46",
     "17_jak_bych_to_jeste_jen_nevzpomnel": "Log_26_W46",
     "18_cvakani_v_podpeti_a_zachrana_kof17": "Log_26_W47",
-    "19_hlas_kasandry_a_diftongy_v_piperu": "Log_26_W50",
+    "19_hlas_kasandry_a_diftongy_v_piperu": false,
     "20_pocitacove_uceni_na_bazine_a_prizrak_navi10": "Log_26_W47",
     "21_mcp_bezpecnostni_perimetr_pro_huggingface": "Log_26_W47",
     "22_lagrange_spirograph_a_depece_esa": "Log_26_W47",
@@ -34,7 +34,5 @@
     "32_acpx_4x4_kooperace_a_slucovani_pameti": "Log_26_W48",
     "33_kof_a_processing_with_techne": "Log_26_W48",
     "34_vyvraceni_mytu_nedostatek_tvorbe_skodi": "Log_26_W49",
-    "35_muzi_kteri_chteli_plakat": "Log_26_W49",
-    "36_milan_knizak_v_nejmenovanem_pajzlu_aneb_novy_reditel_ng": "Log_26_W50",
-    "37_kdyz_umrel_rodina_se_sesla_vaclav_havel_patnact_let": "Log_26_W50"
+    "35_muzi_kteri_chteli_plakat": "Log_26_W49"
 }

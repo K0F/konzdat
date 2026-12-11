@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXXIV. VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: portrait;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn is-approved" data-slug="34_vyvraceni_mytu_nedostatek_tvorbe_skodi" onclick="toggleApproval('34_vyvraceni_mytu_nedostatek_tvorbe_skodi')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXXIV</p>
+        <h1>VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ</h1>
+        <p class="subtitle">Proč nouze není múza, proč zoufalství nerozšiřuje tvorbu a proč je třeba zadusit osvícenskou iluzi o ojedinělém géniu, který vše vytvoří sám ze sebe.</p>
+    </header>
+    <main class="columns">
+        
+        <div class="article-body">
+            <p>Často slýcháme, že umění vzniká z&nbsp;nouze. Že hlad, tlak a&nbsp;nedostatek jsou palivem, bez kterého tvorba vyhasne. Je to romantický obraz — hladový básník v&nbsp;podkroví, génius vykovaný krizí. Jenže jako obecné pravidlo neplatí. Nedostatek tvorbě většinou neprospívá. Škodí jí.</p>
+<h4>1. Tlak vytváří diamanty</h4>
+<p>Tlak někdy vytváří rozhodnutí. Diamanty ale nevznikají z&nbsp;chaosu, nýbrž z&nbsp;velmi konkrétních podmínek. Tvorba je podobná: potřebuje napětí, otázku, tření — ale také čas, klid a&nbsp;základní jistotu. Když člověk řeší, jak zaplatí nájem, kde bude spát nebo zda si může dovolit nemoc, jeho pozornost se nerozšiřuje. Zužuje se. Mozek přepne do režimu přežití.</p>
+<p>Z&nbsp;přežití může vzniknout silná výpověď. Nevzniká z&nbsp;něj ale spolehlivý prostor pro experiment, omyl a&nbsp;návrat. A&nbsp;právě to je pro tvorbu podstatné.</p>
+<h4>2. Když to chceš dost, uděláš to i&nbsp;bez podmínek</h4>
+<p>Tohle je spíš morální soud než popis reality. Touha nestačí tam, kde chybí nástroje, čas, energie nebo přístup. Bez podmínek se netvoří hůř proto, že by tvůrce „nechtěl dost“. Tvoří se hůř proto, že tvorba má materiální náklady: hodiny soustředění, prostor, vybavení, odpočinek, možnost selhat.</p>
+<p>Nedostatek nevylučuje tvořivost. Ztěžuje ale její přeměnu v&nbsp;dílo.</p>
+<h4>3. Pohodlí dělá z&nbsp;lidí měšťáky</h4>
+<p>Pohodlí a&nbsp;jistota nejsou totéž co prázdnota. Základní bezpečí neubere dílu pravdivost; ubere jenom šum, který nutí člověka hasit neustálé havárie. Pohodlí se nevylučuje s&nbsp;duševním bohatstvím. Jistota nevyprázdní vnitřní život — často ho teprve zbaví neustálého hluku nouze, aby se mohl projevit.</p>
+<p>Preference povrchu neznamená nutně vyprázdněnost, ale často je za ni zaměňována. Z&nbsp;této záměny vzniká série podvodů: povrch se odsoudí jako hloupost, nouze se povýší na hloubku a&nbsp;utrpení na důkaz pravosti. Tvůrce, který nemusí každý den bojovat o&nbsp;přežití, nemá méně co říct. Má víc kapacity naslouchat, zkoušet, přepisovat, zahodit a&nbsp;začít znovu.</p>
+<p>Dobré podmínky nevyrábějí automaticky dobré dílo. Ale špatné podmínky spolehlivě plýtvají talentem.</p>
+<h4>4. Zoufalé pozice nevytvářejí lepší díla</h4>
+<p>Nedostatek člověka nežene k&nbsp;lepší tvorbě. Žene ho do zoufalých pozic, kde nic lepšího nevzniká. Do míst, kde se nevolí podle smyslu, ale podle tlaku. Kde se přijímá zakázka, která ubíjí, spolupráce, která ponižuje, nebo kompromis, který už není tvůrčí, jen přežitkový.</p>
+<p>Zoufalství nezpřesňuje vizi. Rozbíjí ji. Místo otázky „co chci říct?“ nastupuje otázka „co musím udělat, abych to přežil?“. A&nbsp;to je jiný režim práce. Může z&nbsp;něj vzejít svědectví o&nbsp;tíži doby, ale jen zřídka svobodná, rozvinutá tvorba.</p>
+<h4>5. Je třeba zadusit ideu 18. století o&nbsp;ojedinělém géniu</h4>
+<p>Mýtus nedostatku drží pohromadě ještě starší představa: idea ojedinělého génia z&nbsp;18. století. Výjimečný jedinec, který ze sebe sám vytvoří velké dílo, bez zázemí, bez společenství, bez viditelné práce druhých. Tahle představa je líbivá, ale škodlivá.</p>
+<p>Zneviditelňuje podmínky tvorby. Připisuje dílo jedné osobě a&nbsp;maže infrastrukturu, která ho nesla: učitele, nástroje, domácnost, pečující práci, přátele, editory, instituce, čas. A&nbsp;když jsou podmínky neviditelné, je pak snadné tvrdit, že na nich nezáleží. Že stačí talent. Že stačí trpět.</p>
+<p>Žádné dílo nevzniká osamoceně. Je to iluze, která chrání mýtus a&nbsp;skrývá práci i&nbsp;podporu kolem.</p>
+<p>Právě proto je potřeba tuhle ideu zadusit. Ne proto, aby zmizela individualita, ale aby se přestala zaměňovat s&nbsp;osamělostí a&nbsp;soběstačností. Tvorba nevzniká ve vakuu. Vzniká ve vztazích, v&nbsp;materiálním světě a&nbsp;v&nbsp;podmínkách, které se dají — a&nbsp;mají — budovat.</p>
+<h4>6. Co nedostatek obvykle opravdu dělá</h4>
+<ul>
+<li><strong>Krátí čas.</strong> Tvorba ustupuje výdělku, administrativě a&nbsp;únavě.</li>
+<li><strong>Oslabuje risk.</strong> Kdo nemá rezervu, nemůže si dovolit experiment, který nevyjde.</li>
+<li><strong>Zvyšuje cenu chyby.</strong> Omyl se mění z&nbsp;učebního kroku v&nbsp;hrozbu.</li>
+<li><strong>Izoluje.</strong> Bez prostředků je těžší sdílet práci, cestovat, spolupracovat, být vidět.</li>
+<li><strong>Vyčerpává tělo.</strong> A&nbsp;vyčerpané tělo není neutrální nástroj — je to hranice myšlení.</li>
+</ul>
+<h4>7. Skutečné palivo tvorby</h4>
+<p>Tvorbu neživí nedostatek samotný. Živí ji potřeba něco vyjádřit a&nbsp;možnost tomu dát tvar. Potřeba může přijít odkudkoli — z&nbsp;bolesti, radosti, hněvu, zvědavosti. Možnost ale vyžaduje podmínky: čas, pozornost, přístup, podporu, klid.</p>
+<p>Když vidíme silná díla vzniklá v&nbsp;těžkých časech, neznamená to, že těžké časy tvorbě pomáhaly. Znamená to, že se někdo dokázal tvořit i&nbsp;navzdory nim. To je rozdíl, který bychom neměli zaměňovat.</p>
+<p>Vzdělanost nespočívá v&nbsp;pohrdání obyčejným životem. Spočívá v&nbsp;tom, že člověk začne cenit obyčejnost: klid, čas, opakování, péči, nespěch. Právě v&nbsp;nich se často ukazuje skutečné bohatství — a&nbsp;právě ony dávají tvorbě prostor vzniknout.</p>
+<p>A&nbsp;možná právě proto má cenu důvěřovat spíš zkušenosti než romantické pozlátko. Kdo toho v&nbsp;životě hodně zkusil na své kůži i&nbsp;na kůži druhých, může posoudit, že něco je blahodárné. (Vypůjčuji si slova bůhvíčího blázna Mojmíra Pukla.) Nejsou to zoufalé pozice ani oslava nedostatku, ale obyčejné podmínky, ve kterých se dá dýchat, myslet a&nbsp;tvořit.</p>
+<p>Nedostatek není múza. Je překážka, která žene člověka do zoufalých pozic — a&nbsp;z&nbsp;nich nevzniká lepší tvorba, jen dražší přežití. Čím méně energie stojí její překonávání, tím víc jí zbývá na práci, která má vlastně vzniknout. A&nbsp;čím dřív opustíme pohádku o&nbsp;ojedinělém géniu, tím snáz začneme budovat podmínky, kde může tvořit víc lidí než jen ti, kteří přežili.</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="34_vyvraceni_mytu_nedostatek_tvorbe_skodi" onclick="toggleApproval('34_vyvraceni_mytu_nedostatek_tvorbe_skodi')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="34_vyvraceni_mytu_nedostatek_tvorbe_skodi"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=34_vyvraceni_mytu_nedostatek_tvorbe_skodi')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>
