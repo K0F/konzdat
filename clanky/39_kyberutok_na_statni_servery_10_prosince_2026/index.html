@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XXXIX. DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026 — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: portrait;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn" data-slug="39_kyberutok_na_statni_servery_10_prosince_2026" onclick="toggleApproval('39_kyberutok_na_statni_servery_10_prosince_2026')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT XXXIX</p>
+        <h1>DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026</h1>
+        <p class="subtitle">Faktická inventura prosincového úderu na infrastrukturu Ministerstva vnitra ČR: proč v pátek zhasly eDoklady, Portál občana, přepážky dokladů i pražské modré zóny, jak do toho zapadá kritická zranitelnost NemesIIS (CVE-2026-142748, CVSS 9.8), co spolehlivě přežilo na papíře a proč se digitální stát nesmí zhroutit kvůli jedné vytažené zástrčce.</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/art39_statni_servery_blackout_2026.png" alt="DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026">
+            <figcaption>Obr. 39: Kaskáda výpadku státní infrastruktury ČR 10.–11. prosince 2026 — preventivní odpojení sítí Ministerstva vnitra, dopad na DIA, magistráty a Finanční správu versus izolované tísňové linky IZS a papírové matriky (1-bit Floyd–Steinberg Xerox).</figcaption>
+        </figure>
+        <div class="article-body">
+            <p>Ve čtvrtek <strong>10. prosince 2026</strong> v&nbsp;podvečer udělala Česká republika v&nbsp;digitálním prostoru jedinou věc, která spolehlivě funguje od roku 1969, když někdo klepe na dveře serverovny páčidlem: vytáhla síťový kabel. Reakce <strong>Ministerstva vnitra ČR</strong> na velmi razantní kybernetický útok byla rychlá a&nbsp;z&nbsp;pohledu ochrany dat pravděpodobně jediná rozumná — v&nbsp;pátek ráno <strong>11. prosince</strong> však zároveň předvedla v&nbsp;přímém přenosu, jak křehká je pavučina propojeného českého e-governmentu.</p>
+<p>Zhasl web vnitra, policie i&nbsp;hasičů. Zhasl <strong>Portál občana</strong>, <strong>Portál veřejné správy</strong> i&nbsp;mobilní aplikace <strong>eDoklady</strong>. Po celé republice se zastavily přepážky pro vydávání občanských průkazů, pasů i&nbsp;řidičáků, zavřela se cizinecká pracoviště a&nbsp;na pražských ulicích přestal fungovat systém zón placeného stání — což byl patrně jediný okamžik celého pátku, kdy řidiči na Vinohradech a&nbsp;Žižkově zvedli oči k&nbsp;nebi a&nbsp;tiše poděkovali neznámému útočníkovi za dočasný moratoriální klid od parkovacích pokut.</p>
+<p>Pojďme si bez paniky, ale s&nbsp;přesností lodního deníku rozložit na stůl ověřená fakta z&nbsp;9. až 11. prosince 2026.</p>
+<h4>Časová osa incidentu (9.–14. prosince 2026)</h4>
+<p>Incident nepřišel z&nbsp;čistého nebe. Odehrál se na konci mimořádně napjatých dvou týdnů v&nbsp;české státní správě:</p>
+<ul>
+<li><strong>Přelom listopadu a&nbsp;prosince 2026:</strong> Krátkodobý výpadek Portálu občana a&nbsp;aplikace eDoklady; na začátku prosince vydává <strong>NÚKIB</strong> mimořádně závažné varování před aktivně zneužívanou kritickou zranitelností v&nbsp;prostředí Microsoft IIS / ASP.NET (<code>CVE-2026-142748</code>, „NemesIIS“).</li>
+<li><strong>Středa 9. prosince 2026:</strong> Ministerstvo vnitra preventivně odstavuje svůj portál formulářů kvůli nově zjištěným zranitelnostem.</li>
+<li><strong>Čtvrtek 10. prosince 2026 (odpoledne a&nbsp;podvečer):</strong> Ministerstvo vnitra detekuje rozsáhlý a&nbsp;velmi razantní kybernetický útok na své servery a&nbsp;síťovou infrastrukturu. Resort včas zasahuje a&nbsp;přistupuje k&nbsp;<strong>plošnému preventivnímu odpojení</strong> propojených systémů a&nbsp;sítí od veřejného internetu. Souběžně zaznamenává dočasná omezení také <strong>Finanční správa</strong> a&nbsp;přihlašování do portálu <strong>MOJE daně</strong>. <strong>Digitální a&nbsp;informační agentura (DIA)</strong> v&nbsp;návaznosti na odpojení sítí vnitra odstavuje klíčové občanské portály.</li>
+<li><strong>Noc ze čtvrtka 10. na pátek 11. prosince:</strong> Technici krizového štábu dostávají zpět do provozu <strong>základní registry</strong>.</li>
+<li><strong>Pátek 11. prosince 2026 (ráno a&nbsp;dopoledne):</strong> Znovu nabíhá <strong>Národní identitní autorita (NIA)</strong> a&nbsp;vybrané úřady postupně obnovují příjem žádostí o&nbsp;doklady, drtivá většina správních evidencí ale zůstává silně omezená. Ministr vnitra <strong>Lubomír Metnar</strong> (ANO) na mimořádné tiskové konferenci potvrzuje, že útok měl razanci srovnatelnou se zásahy proti evropským institucím či státní infrastruktuře v&nbsp;Řecku a&nbsp;Polsku, že <strong>k&nbsp;úniku citlivých dat občanů pravděpodobně nedošlo</strong> a&nbsp;že cílem je plně obnovit většinu agend do <strong>pondělí 14. prosince 2026</strong>.</li>
+</ul>
+<h4>Kaskáda dopadů: co všechno padlo a&nbsp;co zůstalo stát</h4>
+<p>Když se odpojí jádro jednoho ministerstva, ukáže se bez milosti, na čem všem dnes visí běžný provoz země:</p>
+<ol>
+<li><strong>Digitální služby státu (DIA a&nbsp;rezortní portály):</strong> Nedostupný <strong>Portál občana</strong>, <strong>Portál veřejné správy</strong> a&nbsp;aplikace <strong>eDoklady</strong>. Výpadek <strong>Identity občana</strong> a&nbsp;základních registrů ochromil přihlašování i&nbsp;do externích rezortních služeb — mimo jiné do <strong>Portálu dopravy</strong> a&nbsp;do portálu <strong>MOJE daně</strong> (úvodní stránky Finanční správy zůstaly technicky načitatelné, ale elektronické ověření totožnosti do Daňové informační schránky narazilo na zavřenou bránu).</li>
+<li><strong>Úřady, magistráty a&nbsp;cizinecká agenda:</strong> V&nbsp;pátek 11. prosince nebylo možné na úřadech po celé ČR standardně vyřídit <strong>občanské průkazy, cestovní pasy, řidičské průkazy</strong> ani úkony v&nbsp;<strong>evidenci obyvatel</strong>. Uzavřena zůstala i&nbsp;pracoviště <strong>cizinecké agendy (OAMP)</strong>. Část úřadů přešla na nouzový offline režim.</li>
+<li><strong>Weby a&nbsp;interní provoz bezpečnostních složek:</strong> Mimo provoz se ocitly oficiální weby <strong>Ministerstva vnitra, Policie ČR a&nbsp;Hasičského záchranného sboru ČR</strong>. Zásadní dobrá zpráva: <strong>tísňové linky 112, 150 a&nbsp;158 i&nbsp;operační řízení IZS fungovaly zcela bez omezení.</strong> Na ulici se však výpadek přece jen dotkl interních policejních a&nbsp;hasičských systémů — lustrace osob v&nbsp;terénu běžely pomaleji a&nbsp;<strong>bez fotografií</strong>, komplikovaný byl i&nbsp;přístup do rejstříku trestů, datových zpráv či ekonomických a&nbsp;personálních agend.</li>
+<li><strong>Dvě tichá vítězství analogového světa:</strong> Plánované páteční <strong>svatby</strong> se konaly naprosto normálně — úřady sáhly po starém dobrém papíru a&nbsp;údaje zapíšou do registrů dodatečně po obnově. A&nbsp;v&nbsp;Praze přestal účtovat systém zón placeného stání, takže město po dobu výpadku řidiče nepokutovalo.</li>
+</ol>
+<p>Je v&nbsp;tom jemný, téměř čapkovský detail naší doby: policejní hlídka si na pár hodin vyzkoušela práci z&nbsp;roku 1988 bez fotky na displeji, novomanželé zjistili, že platnost slibu naštěstí pořád drží inkoust v&nbsp;matrice spíš než JSON v&nbsp;cloudu, a&nbsp;tísňová linka 158 přežila přesně proto, že není přilepená k&nbsp;veřejnému webovému portálu.</p>
+<h4>Technický kontext: přízrak „NemesIIS“ (CVE-2026-142748, CVSS 9.8)</h4>
+<p>Tady je nutné držet přísnou novinářskou disciplínu a&nbsp;oddělit potvrzená fakta od kontextu: <strong>přesný vektor průniku ze 10. prosince ani jeho původce zatím nebyly oficiálně oznámeny.</strong> Incident vyšetřuje krizový štáb Ministerstva vnitra společně s&nbsp;<strong>NÚKIB</strong>, <strong>Policií ČR (NCTEKK)</strong> a&nbsp;<strong>zpravodajskými službami</strong>. NÚKIB potvrdil úzkou spolupráci s&nbsp;dotčenými resorty, k&nbsp;živému incidentu se však ze zákona podrobněji nevyjadřuje. Ministr Metnar zatím uvedl pouze to, že útok necílil na jeden izolovaný systém.</p>
+<p>Současně je ale zřejmé, v&nbsp;jakém terénu úder přišel. Těsně před incidentem vydal NÚKIB kritické varování před zranitelností přezdívanou <strong>„NemesIIS“ (<code>CVE-2026-142748</code>)</strong> se skóre <strong>CVSS 9.8 (kritická)</strong> v&nbsp;prostředí <strong>Microsoft IIS a&nbsp;ASP.NET</strong>:</p>
+<pre><code>IDENTIFIKÁTOR:  CVE-2026-142748 (&quot;NemesIIS&quot;)  //  CVSS 9.8 (KRITICKÁ)
+KLASIFIKACE:    CWE-94 — vzdálené spuštění kódu (RCE) bez autentizace
+MECHANIKA:      Chyba v procesu dynamické kompilace kódu v ASP.NET;
+                zneužitelná JEDINÝM speciálně upraveným HTTP požadavkem.
+DOTČENÉ VERZE:  Microsoft .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, 4.8.1
+STAV V TERÉNU:  NÚKIB potvrdil aktivní zneužívání + veřejné PoC exploity.
+MITIGACE:       Okamžitá instalace prosincových záplat Microsoftu + kontrola IoC.</code></pre>
+<p>Ať už vyšetřování NCTEKK nakonec potvrdí zneužití <code>CVE-2026-142748</code>, jiného vstupního bodu, nebo kombinovanou operaci, technologická pravda leží na stole nahá: značná část české veřejné správy stále běží na starších a&nbsp;středních vrstvách Windows Server / IIS / .NET Framework vystavených do internetu a&nbsp;zároveň je srostlá do jednoho citlivého nervového uzlu. Když v&nbsp;takové architektuře zahoří podezření na průnik jediným HTTP požadavkem, správci nemají jemný skalpel — mají jen hlavní jistič.</p>
+<h4>Co si z&nbsp;toho odnést do kapsy (a&nbsp;do dalšího desetiletí)</h4>
+<p>Je snadné se z&nbsp;bezpečí teplé klávesnice posmívat úřadům, ale poctivý pohled vidí dvě věci najednou. Zaprvé: krizové týmy, technici, kteří přes noc nahazovali základní registry a&nbsp;NIA, operátoři linek 112/150/158 i&nbsp;matrikářky s&nbsp;propiskou odvedli v&nbsp;tichosti poctivý kus práce a&nbsp;podle dosavadních zpráv ubránili data občanů před únikem.</p>
+<p>Zadruhé je ale 10. prosinec 2026 neúprosným rentgenem architektury celého státu. Digitalizace, která nahradí odolné lokální a&nbsp;oddělené systémy jediným centrálním uzlem, kde pád jedné sítě zastaví pasy, daně, eDoklady i&nbsp;parkování na ulici, není modernizace — je to centralizované <strong>Single Point of Failure</strong> s&nbsp;lepším logem.</p>
+<p>Pro běžného člověka z&nbsp;toho plyne prosté, uzemňující pravidlo, které platí pro počítače i&nbsp;pro stát: nechávejte si v&nbsp;peněžence plastovou občanku i&nbsp;tehdy, když máte v&nbsp;mobilu eDoklady; berte v&nbsp;potaz, že úřední agendy budou dobíhat postupně až do <strong>pondělí 14. prosince 2026</strong>; a&nbsp;nikdy nevěřte nikomu, kdo tvrdí, že papír, lokální záloha a&nbsp;oddělený síťový okruh patří do muzea. Včera večer totiž přesně tyhle tři věci zachránily v&nbsp;Česku páteční svatby i&nbsp;tísňovou linku.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.</div>
+        <button type="button" class="approve-btn" data-slug="39_kyberutok_na_statni_servery_10_prosince_2026" onclick="toggleApproval('39_kyberutok_na_statni_servery_10_prosince_2026')">☐ APPROVE DO SOUČASNÉHO ČÍSLA</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="39_kyberutok_na_statni_servery_10_prosince_2026"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=39_kyberutok_na_statni_servery_10_prosince_2026')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>

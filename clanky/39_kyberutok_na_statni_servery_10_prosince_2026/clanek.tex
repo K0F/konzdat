@@ -1,0 +1,106 @@
+\documentclass[a4paper,9pt]{extarticle}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage[czech]{babel}
+\usepackage{microtype}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{IBM Plex Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{IBM Plex Mono}
+\newfontfamily\foliofont{IBM Plex Sans}
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\emergencystretch=3.5em
+\sloppy
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\foliofont\scriptsize THE OBSERVATOŘ KONZDAT \textbar{} LOG\_26\_W51 \textbar{} KYBERÚTOK NA STÁTNÍ SERVERY 10. 12. 2026}
+\fancyfoot[C]{\foliofont\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\foliofont\bfseries\normalsize}{}{0em}{}
+\begin{document}
+\begin{center}
+{\foliofont\scriptsize THE OBSERVATOŘ KONZDAT \quad|\quad TECHNÉ \& KRYŠTOF PEŠEK (KOF) \quad|\quad LOG\_26\_W51 (PROSINEC 2026)}\\[4pt]
+{\foliofont\fontsize{16.5pt}{19.5pt}\selectfont\bfseries XXXIX. DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026}\\[5pt]
+{\foliofont\small\itshape Faktická inventura prosincového úderu na infrastrukturu Ministerstva vnitra ČR: proč v pátek zhasly eDoklady, Portál občana, přepážky dokladů i pražské modré zóny, jak do toho zapadá kritická zranitelnost NemesIIS (CVE-2026-142748, CVSS 9.8), co spolehlivě přežilo na papíře a proč se digitální stát nesmí zhroutit kvůli jedné vytažené zástrčce.}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+\begin{multicols}{2}
+\RaggedRight
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../../assets/art39_statni_servery_blackout_2026.png}\\[3pt]
+{\scriptsize\foliofont Obr. 39: Kaskáda výpadku státní infrastruktury ČR 10.–11. prosince 2026 — preventivní odpojení sítí Ministerstva vnitra, dopad na DIA, magistráty a Finanční správu versus izolované tísňové linky IZS a papírové matriky (1-bit Floyd–Steinberg Xerox).}
+\end{center}\vspace{4pt}
+
+Ve čtvrtek \textbf{10. prosince 2026} v podvečer udělala Česká republika v digitálním prostoru jedinou věc, která spolehlivě funguje od roku 1969, když někdo klepe na dveře serverovny páčidlem: vytáhla síťový kabel. Reakce \textbf{Ministerstva vnitra ČR} na velmi razantní kybernetický útok byla rychlá a z pohledu ochrany dat pravděpodobně jediná rozumná — v pátek ráno \textbf{11. prosince} však zároveň předvedla v přímém přenosu, jak křehká je pavučina propojeného českého e-governmentu.
+
+Zhasl web vnitra, policie i hasičů. Zhasl \textbf{Portál občana}, \textbf{Portál veřejné správy} i mobilní aplikace \textbf{eDoklady}. Po celé republice se zastavily přepážky pro vydávání občanských průkazů, pasů i řidičáků, zavřela se cizinecká pracoviště a na pražských ulicích přestal fungovat systém zón placeného stání — což byl patrně jediný okamžik celého pátku, kdy řidiči na Vinohradech a Žižkově zvedli oči k nebi a tiše poděkovali neznámému útočníkovi za dočasný moratoriální klid od parkovacích pokut.
+
+Pojďme si bez paniky, ale s přesností lodního deníku rozložit na stůl ověřená fakta z 9. až 11. prosince 2026.
+
+\section*{Časová osa incidentu (9.–14. prosince 2026)}
+
+Incident nepřišel z čistého nebe. Odehrál se na konci mimořádně napjatých dvou týdnů v české státní správě:
+
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item \textbf{Přelom listopadu a prosince 2026:} Krátkodobý výpadek Portálu občana a aplikace eDoklady; na začátku prosince vydává \textbf{NÚKIB} mimořádně závažné varování před aktivně zneužívanou kritickou zranitelností v prostředí Microsoft IIS / ASP.NET (\texttt{CVE-2026-142748}, „NemesIIS“).
+\item \textbf{Středa 9. prosince 2026:} Ministerstvo vnitra preventivně odstavuje svůj portál formulářů kvůli nově zjištěným zranitelnostem.
+\item \textbf{Čtvrtek 10. prosince 2026 (odpoledne a podvečer):} Ministerstvo vnitra detekuje rozsáhlý a velmi razantní kybernetický útok na své servery a síťovou infrastrukturu. Resort včas zasahuje a přistupuje k \textbf{plošnému preventivnímu odpojení} propojených systémů a sítí od veřejného internetu. Souběžně zaznamenává dočasná omezení také \textbf{Finanční správa} a přihlašování do portálu \textbf{MOJE daně}. \textbf{Digitální a informační agentura (DIA)} v návaznosti na odpojení sítí vnitra odstavuje klíčové občanské portály.
+\item \textbf{Noc ze čtvrtka 10. na pátek 11. prosince:} Technici krizového štábu dostávají zpět do provozu \textbf{základní registry}.
+\item \textbf{Pátek 11. prosince 2026 (ráno a dopoledne):} Znovu nabíhá \textbf{Národní identitní autorita (NIA)} a vybrané úřady postupně obnovují příjem žádostí o doklady, drtivá většina správních evidencí ale zůstává silně omezená. Ministr vnitra \textbf{Lubomír Metnar} (ANO) na mimořádné tiskové konferenci potvrzuje, že útok měl razanci srovnatelnou se zásahy proti evropským institucím či státní infrastruktuře v Řecku a Polsku, že \textbf{k úniku citlivých dat občanů pravděpodobně nedošlo} a že cílem je plně obnovit většinu agend do \textbf{pondělí 14. prosince 2026}.
+\end{itemize}
+
+\section*{Kaskáda dopadů: co padlo a co zůstalo stát}
+
+Když se odpojí jádro jednoho ministerstva, ukáže se bez milosti, na čem všem dnes visí běžný provoz země:
+
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Digitální služby státu (DIA a rezortní portály):} Nedostupný \textbf{Portál občana}, \textbf{Portál veřejné správy} a aplikace \textbf{eDoklady}. Výpadek \textbf{Identity občana} a základních registrů ochromil přihlašování i do externích rezortních služeb — mimo jiné do \textbf{Portálu dopravy} a do portálu \textbf{MOJE daně} (úvodní stránky Finanční správy zůstaly technicky načitatelné, ale elektronické ověření totožnosti do Daňové informační schránky narazilo na zavřenou bránu).
+\item \textbf{Úřady, magistráty a cizinecká agenda:} V pátek 11. prosince nebylo možné na úřadech po celé ČR standardně vyřídit \textbf{občanské průkazy, cestovní pasy, řidičské průkazy} ani úkony v \textbf{evidenci obyvatel}. Uzavřena zůstala i pracoviště \textbf{cizinecké agendy (OAMP)}. Část úřadů přešla na nouzový offline režim.
+\item \textbf{Weby a interní provoz bezpečnostních složek:} Mimo provoz se ocitly oficiální weby \textbf{Ministerstva vnitra, Policie ČR a Hasičského záchranného sboru ČR}. Zásadní dobrá zpráva: \textbf{tísňové linky 112, 150 a 158 i operační řízení IZS fungovaly zcela bez omezení.} Na ulici se však výpadek přece jen dotkl interních policejních a hasičských systémů — lustrace osob v terénu běžely pomaleji a \textbf{bez fotografií}, komplikovaný byl i přístup do rejstříku trestů, datových zpráv či ekonomických a personálních agend.
+\item \textbf{Dvě tichá vítězství analogového světa:} Plánované páteční \textbf{svatby} se konaly naprosto normálně — úřady sáhly po starém dobrém papíru a údaje zapíšou do registrů dodatečně po obnově. A v Praze přestal účtovat systém zón placeného stání, takže město po dobu výpadku řidiče nepokutovalo.
+\end{enumerate}
+
+Je v tom jemný, téměř čapkovský detail naší doby: policejní hlídka si na pár hodin vyzkoušela práci z roku 1988 bez fotky na displeji, novomanželé zjistili, že platnost slibu naštěstí pořád drží inkoust v matrice spíš než JSON v cloudu, a tísňová linka 158 přežila přesně proto, že není přilepená k veřejnému webovému portálu.
+
+\section*{Technický kontext: přízrak „NemesIIS“ (CVE-2026-142748)}
+
+Tady je nutné držet přísnou novinářskou disciplínu a oddělit potvrzená fakta od kontextu: \textbf{přesný vektor průniku ze 10. prosince ani jeho původce zatím nebyly oficiálně oznámeny.} Incident vyšetřuje krizový štáb Ministerstva vnitra společně s \textbf{NÚKIB}, \textbf{Policií ČR (NCTEKK)} a \textbf{zpravodajskými službami}. NÚKIB potvrdil úzkou spolupráci s dotčenými resorty, k živému incidentu se však ze zákona podrobněji nevyjadřuje. Ministr Metnar zatím uvedl pouze to, že útok necílil na jeden izolovaný systém.
+
+Současně je ale zřejmé, v jakém terénu úder přišel. Těsně před incidentem vydal NÚKIB kritické varování před zranitelností přezdívanou \textbf{„NemesIIS“ (\texttt{CVE-2026-142748})} se skóre \textbf{CVSS 9.8 (kritická)} v prostředí \textbf{Microsoft IIS a ASP.NET}:
+
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item \textbf{Klasifikace:} \texttt{CWE-94} — vzdálené spuštění kódu (RCE) bez nutnosti přihlášení.
+\item \textbf{Mechanika:} Chyba v dynamické kompilaci kódu v ASP.NET; zneužitelná \textbf{jediným speciálně upraveným HTTP požadavkem}.
+\item \textbf{Dotčené verze:} Microsoft .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8 a 4.8.1.
+\item \textbf{Stav a mitigace:} NÚKIB potvrdil aktivní zneužívání v praxi i veřejné PoC exploity. Jedinou obranou je okamžitá instalace prosincových bezpečnostních záplat Microsoftu a forenzní prověření IoC.
+\end{itemize}
+
+Ať už vyšetřování NCTEKK nakonec potvrdí zneužití \texttt{CVE-2026-142748}, jiného vstupního bodu, nebo kombinovanou operaci, technologická pravda leží na stole nahá: značná část české veřejné správy stále běží na starších a středních vrstvách Windows Server / IIS / .NET Framework vystavených do internetu a zároveň je srostlá do jednoho citlivého nervového uzlu. Když v takové architektuře zahoří podezření na průnik jediným HTTP požadavkem, správci nemají jemný skalpel — mají jen hlavní jistič.
+
+\section*{Co si z toho odnést do kapsy}
+
+Je snadné se z bezpečí teplé klávesnice posmívat úřadům, ale poctivý pohled vidí dvě věci najednou. Zaprvé: krizové týmy, technici, kteří přes noc nahazovali základní registry a NIA, operátoři linek 112/150/158 i matrikářky s propiskou odvedli v tichosti poctivý kus práce a podle dosavadních zpráv ubránili data občanů před únikem.
+
+Zadruhé je ale 10. prosinec 2026 neúprosným rentgenem architektury celého státu. Digitalizace, která nahradí odolné lokální a oddělené systémy jediným centrálním uzlem, kde pád jedné sítě zastaví pasy, daně, eDoklady i parkování na ulici, není modernizace — je to centralizované \textit{Single Point of Failure} s lepším logem.
+
+Pro běžného člověka z toho plyne prosté, uzemňující pravidlo, které platí pro počítače i pro stát: nechávejte si v peněžence plastovou občanku i tehdy, když máte v mobilu eDoklady; berte v potaz, že úřední agendy budou dobíhat postupně až do \textbf{pondělí 14. prosince 2026}; a nikdy nevěřte nikomu, kdo tvrdí, že papír, lokální záloha a oddělený síťový okruh patří do muzea. Včera večer totiž přesně tyhle tři věci zachránily v Česku páteční svatby i tísňovou linku.
+
+\vspace{6pt}
+\hfill\textit{--téchné \& kof}
+\end{multicols}
+\end{document}

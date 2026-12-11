@@ -296,6 +296,13 @@ ARTICLE_META = {
         "subtitle": "Jak z vykutého znělcového kráteru 120 metrů nad Labem udělat čtyřpatrový městský organismus: až 4,1 MWp hexagonální solární střecha nad ZOO, až 200 MWh krušnohorského lithia v podzemí, vakuové setrvačníky držící síťových 50 Hz a návratnost kolem pěti let v kraji, kde se dotace jinak mění v rozhledny a powerpointy.",
         "ill": "assets/marianska_skala_usti_dither.png",
         "caption": "Obr. 38: Vizualizace Mariánské skály nad Labem — hexagonální solární zastřešení rozšíření ZOO (67 325 m²), portál tunelu v ose Mariánského mostu a podzemní energetický uzel ve znělcovém masivu (studie 2019-09-U, Ing. arch. Miroslav Pešek; 1-bit Floyd–Steinberg Xerox)."
+    },
+    "39_kyberutok_na_statni_servery_10_prosince_2026": {
+        "num": "XXXIX",
+        "title": "DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026",
+        "subtitle": "Faktická inventura prosincového úderu na infrastrukturu Ministerstva vnitra ČR: proč v pátek zhasly eDoklady, Portál občana, přepážky dokladů i pražské modré zóny, jak do toho zapadá kritická zranitelnost NemesIIS (CVE-2026-142748, CVSS 9.8), co spolehlivě přežilo na papíře a proč se digitální stát nesmí zhroutit kvůli jedné vytažené zástrčce.",
+        "ill": "assets/art39_statni_servery_blackout_2026.png",
+        "caption": "Obr. 39: Kaskáda výpadku státní infrastruktury ČR 10.–11. prosince 2026 — preventivní odpojení sítí Ministerstva vnitra, dopad na DIA, magistráty a Finanční správu versus izolované tísňové linky IZS a papírové matriky (1-bit Floyd–Steinberg Xerox)."
     }
 }
 
