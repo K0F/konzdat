@@ -289,6 +289,13 @@ ARTICLE_META = {
         "subtitle": "Prosincový nekrolog bez letištního terminálu a bez státního patosu — k patnáctému výročí úmrtí Václava Havla (18. prosince 2011 – 18. prosince 2026), k jedné zarámované fotce v dubu, u níž ho zleva střeží Eva Holubová s Janem Budařem, a k jedné prosté větě, která přebije všechny výroční projevy.",
         "ill": "assets/vaclav_havel_pan_fotograf_dither.png",
         "caption": "Obr. 37: „Pan fotograf“ — pohled zpoza mramorového rohu. Zleva ho střeží Eva Holubová a Jan Budař (1-bit Floyd–Steinberg Xerox, dim=900, bright=0.96, contrast=1.35)."
+    },
+    "38_energeticka_sobestacnost_usti_nad_labem_marianska_skala": {
+        "num": "XXXVIII",
+        "title": "ENERGETICKÁ SOBĚSTAČNOST ÚSTÍ NAD LABEM: LITHIOVÉ KAVERNY, SETRVAČNÍKY A ŽIRAFY V ODPADNÍM TEPLE MARIÁNSKÉ SKÁLY",
+        "subtitle": "Jak z vykutého znělcového kráteru 120 metrů nad Labem udělat čtyřpatrový městský organismus: až 4,1 MWp hexagonální solární střecha nad ZOO, až 200 MWh krušnohorského lithia v podzemí, vakuové setrvačníky držící síťových 50 Hz a návratnost kolem pěti let v kraji, kde se dotace jinak mění v rozhledny a powerpointy.",
+        "ill": "assets/marianska_skala_usti_dither.png",
+        "caption": "Obr. 38: Vizualizace Mariánské skály nad Labem — hexagonální solární zastřešení rozšíření ZOO (67 325 m²), portál tunelu v ose Mariánského mostu a podzemní energetický uzel ve znělcovém masivu (studie 2019-09-U, Ing. arch. Miroslav Pešek; 1-bit Floyd–Steinberg Xerox)."
     }
 }
 

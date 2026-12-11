@@ -1,0 +1,133 @@
+\documentclass[a4paper,9pt]{extarticle}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage[czech]{babel}
+\usepackage{microtype}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{IBM Plex Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{IBM Plex Mono}
+\newfontfamily\foliofont{IBM Plex Sans}
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\emergencystretch=3.5em
+\sloppy
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\foliofont\scriptsize THE OBSERVATOŘ KONZDAT \textbar{} LOG\_26\_W51 \textbar{} ENERGETICKÁ SOBĚSTAČNOST ÚSTÍ NAD LABEM}
+\fancyfoot[C]{\foliofont\scriptsize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\titleformat{\section}{\foliofont\bfseries\normalsize}{}{0em}{}
+\begin{document}
+\begin{center}
+{\foliofont\scriptsize THE OBSERVATOŘ KONZDAT \quad|\quad TECHNÉ \& KRYŠTOF PEŠEK (KOF) \quad|\quad LOG\_26\_W51 (PROSINEC 2026)}\\[4pt]
+{\foliofont\fontsize{16.5pt}{19.5pt}\selectfont\bfseries XXXVIII. ENERGETICKÁ SOBĚSTAČNOST ÚSTÍ NAD LABEM: LITHIOVÉ KAVERNY, SETRVAČNÍKY A ŽIRAFY V ODPADNÍM TEPLE MARIÁNSKÉ SKÁLY}\\[5pt]
+{\foliofont\small\itshape Jak z vykutého znělcového kráteru 120 metrů nad Labem udělat čtyřpatrový městský organismus: až 4,1 MWp hexagonální solární střecha nad ZOO, až 200 MWh krušnohorského lithia v podzemí, vakuové setrvačníky držící síťových 50 Hz a návratnost kolem pěti let v kraji, kde se dotace jinak mění v rozhledny a powerpointy.}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+\begin{multicols}{2}
+\RaggedRight
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../../assets/marianska_skala_usti_dither.png}\\[3pt]
+{\scriptsize\foliofont Obr. 38: Vizualizace Mariánské skály nad Labem — hexagonální solární zastřešení rozšíření ZOO (67 325 m²), portál tunelu v ose Mariánského mostu a podzemní energetický uzel ve znělcovém masivu (studie 2019-09-U, Ing. arch. Miroslav Pešek; 1-bit Floyd–Steinberg Xerox).}
+\end{center}\vspace{4pt}
+
+Když ráno stojíte u hladiny Labe na kótě 124 metrů nad mořem a díváte se přes bílý zavěšený pylon Mariánského mostu nahoru, vidíte něco, co by v jakékoli jiné evropské zemi dávno vyvolalo drobnou urbanistickou revoluci — a v Česku zatím vyvolalo především pokrčení ramen. Přímo v ose mostu a páteřního železničního koridoru se sto dvacet metrů nad řekou tyčí znělcový masiv Mariánské skály a v něm zeje obří vykutý kráter bývalého lomu o rozloze 67 325 m² (6,73 hektaru).
+
+Ústí nad Labem — město zhruba devadesáti tisíc obyvatel, jehož domácnosti spotřebují kolem \textbf{380 MWh elektřiny denně} a celé město i s průmyslem zhruba \textbf{1 370 MWh/den} — má zvláštní osud. Republika si na něj vzpomene většinou ve dvou okamžicích: když potřebuje dramatický podkres pro reportáž o „strukturálně postiženém uhelném regionu“, nebo když z Operačního programu Spravedlivá transformace (OPST) vyteče další dotace na strategický powerpoint o „vodíkovém údolí budoucnosti“, po kterém na nádraží pořád fouká úplně stejný prosincový vítr od Střekova.
+
+A přitom přímo na stole leží desetistránková urbanisticko-energetická studie (\textbf{studie 2019-09-U}, Ing. arch. Miroslav Pešek, dostupná i s deseti výkresy a řezy v archivu na \texttt{mirek-pesek.cz}), která místo záboru další orné půdy za městem dělá naprostý opak: těžkou dopravu a výkonovou energetiku schovává dovnitř znělcové skály a povrch kráteru vrací lidem, stromům a zvířatům jako rozšíření ústecké zoologické zahrady.
+
+\section*{Čtyři patra jedné skály (od 124 po 214 m n. m.)}
+
+Základní nápad je tak prostý, až skoro uráží moderní zvyk stavět pro každou funkci zvláštní plechovou halu na poli za městem. Znělcový masiv Mariánské skály je vertikálně rozvrstven do čtyř propojených úrovní:
+
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item \textbf{4. úroveň (dole — páteřní doprava):} Přímé tunelové pokračování Mariánského mostu. Vjezdový portál leží hned za mostem na kótě \textbf{$\sim$148,00 m n. m.} (řez 04) a zhruba kilometrový ražený tunel stoupá masivem až na horní uliční síť a okružní křižovatku na kótě \textbf{213–214 m n. m.} (řez 21). Tudy současně vedou silnoproudé kabely k městským rozvodnám.
+\item \textbf{3. úroveň (kóta $\sim$167,70 m n. m.):} Podzemní městské garáže P+R ($\sim$500 stání) pro centrum i návštěvníky ZOO, vybavené rychlonabíjecími DC huby o výkonu \textbf{150–300 kW}.
+\item \textbf{2. úroveň (technologické kaverny ve znělci):} Požárně oddělené podzemní lodě přímo pod dnem lomu, v nichž pracuje dvouvrstvé akumulační srdce — \textbf{české lithium (LFP BESS)} a \textbf{vakuové setrvačníky (FESS)}.
+\item \textbf{1. úroveň (povrch kráteru, 67 325 m²):} Rozšíření ústecké ZOO pod lehkou modulární hexagonální „stromovou“ konstrukcí, jejíž rozvětvené sloupy minimalizují zábor výběhů, propouštějí rozptýlené denní světlo a nahoře nesou integrovanou fotovoltaiku (BIPV / FVE).
+\end{itemize}
+
+Žádný zohyzděný horizont. Žádná nová rozvodna na louce. Veškeré silnoproudé bzučení, střídače, baterie i auta zmizí ve znělci a ze břehu Labe zůstane jen čistá geometrie šestiúhelníkové klenby v koruně lomu.
+
+\section*{Solární střecha bez katalogových pohádek (900–950 kWh/kWp/rok)}
+
+Každý druhý prodejce fotovoltaiky by do takového kráteru bez mrknutí oka nakreslil výnosy jako v jižní Andalusii. Studie Mariánské skály je naopak až bolestně střízlivá: vysoké skalní stěny bývalého lomu odřezávají nízké ranní, večerní i zimní slunce, takže se reálně počítá s měrným výnosem \textbf{900–950 kWh/kWp/rok}. Hexagonální geometrie střešních polí (výkres \texttt{2019-09-U-007}) přitom není jen hezká pro oko — dovoluje rozdělit panely na menší stringy s optimizéry, aby stín skalního okraje nesrazil výkon osluněného středu.
+
+Pro další stupně dokumentace leží na stole dvě jasně spočítané varianty zastřešení (pokrývající 25–35 \% plochy kráteru):
+
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item \textbf{Varianta A — Střízlivá (BIPV):} $\sim$15 000 m² polopropustných sklo-sklo modulů ($\sim$140 Wp/m²), instalovaný výkon \textbf{$\sim$2,1 MWp}, roční výroba \textbf{1,9–2,0 GWh/rok} (typický letní den 10–11 MWh, zimní den 1–1,5 MWh).
+\item \textbf{Varianta B — Rozšířená (kombinovaná):} $\sim$25 000 m² plných a BIPV modulů ($\sim$165 Wp/m²), instalovaný výkon \textbf{$\sim$4,1 MWp}, roční výroba \textbf{3,7–3,9 GWh/rok} (typický letní den 19–22 MWh, zimní den 2–3 MWh).
+\end{itemize}
+
+Kromě kilowattů myslí projekt i na realitu, kterou rendery v soutěžích obvykle cudně retušují: sklo-sklo panely přitěžují prostorovou příhradovinu o \textbf{20–25 kg/m²}, trychtýřovitý kráter umí nepříjemně vířit vítr i nerovnoměrně ukládat sníh, a minimální samočisticí sklon \textbf{10–15°} doplněný údržbovými lávkami tu není kvůli designu, ale kvůli velmi konkrétnímu součtu ústeckého prachu a ptačího trusu ze zoologické zahrady.
+
+\section*{Dolní a horní propust na 50 Hz: České lithium a setrvačníky}
+
+Tady se urbanismus potkává s naším vlastním 50Hz řemeslem z Observatoře. Pro devadesátitisícové město nejde postavit soběstačnost ani stabilitu sítě na jediné zázračné technologii. Mechanické setrvačníky ve vakuu (třídy Chakratec / ZOOZTER-100: 100 kW / 25 kWh) sice vydrží přes \textbf{200 000 cyklů} bez chemické degradace a reagují v milisekundách, ale mají trvalé samovybíjení \textbf{1–1,5 \% za hodinu}. Kdo by jimi zkoušel držet noční zálohu celého Ústí, musel by jich do skály nacpat tisíce a pálil by megawatty naprázdno v ložiskách.
+
+Kaverny Mariánské skály proto fungují jako čistý dvoupásmový filtr:
+
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Výkonová vrstva — Vakuové setrvačníky (FESS, „horní propust“):} V milisekundách pohlcují krátké prudké špičky z 150–300kW rychlonabíječek v garážích, rekuperaci velkých výtahů ve svislých šachtách, rychlé přelety mraků nad FVE i trakční rázy železničního koridoru u řeky. Tím šetří chemii baterií před smrtícími mikrocykly a stabilizují kmitočet \textbf{50 Hz}.
+\item \textbf{Kapacitní vrstva — České lithium (LFP BESS, „dolní propust“):} Stacionární bateriové bloky chemie LiFePO4 — v ideálním případě přímo napojené na regionální řetězec \textbf{Cínovec–Prunéřov}, tedy na krušnohorské lithium ležící doslova za kopcem — drží objem na hodiny až dny s minimálním samovybíjením \textbf{0,05–0,15 \%/den}.
+\end{enumerate}
+
+V podzemí skály jsou spočítány dva konkrétní stupně nasazení:
+
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item \textbf{Scénář 1A — Soběstačný uzel (ZOO + tunel + garáže):} \textbf{15–20 MWh LFP} ($\sim$3–4 kontejnerové bloky, které pojmou celou letní denní výrobu střechy pro noční provoz) + \textbf{4–6 setrvačníků} (400–600 kW / 100–150 kWh) v jediné technologické lodi o ploše 400–600 m² (výrub $\sim$3–4 tis. m³ znělce).
+\item \textbf{Scénář 1B — Městský uzel Ústí (noční záloha domácností):} \textbf{100–200 MWh LFP} ($\sim$20–45 bloků, nabíjených lokální FVE i přebytky ze sítě přes páteřní rozvodny) + \textbf{10–20 setrvačníků} (1–2 MW / 250–500 kWh) ve dvou až třech požárně oddělených lodích o ploše 2 500–5 000 m² (výrub $\sim$15–30 tis. m³).
+\end{itemize}
+
+\section*{Žirafy v odpadním teple ČEPS (a proč znělec miluje 10–15 °C)}
+
+Největší ironií i největší krásou celého návrhu je termodynamika. Znělcový masiv si celoročně drží stabilní teplotu \textbf{10–15 °C} — ideální přirozený chladič pro vakuová čerpadla setrvačníků i bateriové bloky (za předpokladu poctivé drenáže průsakové vody a odvlhčování kolem silnoproudých rozvaděčů).
+
+Při cyklování lithiového úložiště a výkonové elektroniky přitom ze zákona vzniká zhruba \textbf{10–12 \% odpadního nízkopotenciálního tepla}. Jinde se s ním nákladně pere klimatizace a fouká ho pánubohu do oken. V Mariánské skále u 20MWh uzlu jde zhruba o \textbf{2 MWh tepla denně} a u 200MWh městského uzlu dokonce až o \textbf{20 MWh tepla každý den}. Přes svislé komunikační a technologické šachty vedoucí ze skály přímo vzhůru do kráteru toto teplo přeberou tepelná čerpadla voda–voda a celoročně vytopí tropické pavilony a zázemí ZOO.
+
+Je v tom přesně ten druh černého, přitom dokonale racionálního humoru, jaký má příroda nejradši: hluboko v kameni vyrovnává česká baterie výkyvy evropské přenosové soustavy, a o padesát metrů výš se v jejím zbytkovém teple pod skleněnými šestihrany vyhřívá lemur a krokodýl.
+
+Požární bezpečnost tu přitom nejde ošidit žádnou brožurou: i když je chemie LFP tepelně výrazně stabilnější než NMC, bateriové kaverny nesmí sdílet vzduchotechniku ani únikové cesty se silničním tunelem či garážemi. Vyžadují přísné sekcionování po \textbf{2–5 MWh}, nezávislý nucený odtah zplodin vyvedený mimo trasy návštěvníků ZOO a stabilní hasicí zařízení (vodní mlha / záplavový systém).
+
+\section*{Tvrdá ekonomika ČR 2026: oddělit uzel od veřejné stavby}
+
+Aby zastupitelstvo ani investoři neupadli do oblíbené české pasti, kde se všechno slije do jednoho neprůhledného čísla a pak se dvacet let nedělá nic, dělí ekonomický model (v cenách ČR 2026) projekt účetně na tři nezávislé pilíře:
+
+\begin{itemize}[leftmargin=1.1em,itemsep=2pt]
+\item \textbf{Pilíř 1A — Soběstačný uzel (2,1 MWp + 20 MWh LFP + 0,5 MW FESS):} CAPEX $\sim$262 mil. Kč, dotace ModFond RES+ / OPST (35–45 \%), EBITDA $\sim$30 mil. Kč/rok, návratnost \textbf{8,7 let bez dotace / 5,3–5,8 let s dotací} (IRR 14–17 \%).
+\item \textbf{Pilíř 1B — Městský uzel Ústí (4,1 MWp + 150 MWh LFP + 1,5 MW FESS):} CAPEX $\sim$1,17 mld. Kč, dotace ModFond RES+ / OPST (30–40 \%), EBITDA $\sim$154 mil. Kč/rok, návratnost \textbf{7,6 let bez dotace / 4,7–5,3 let s dotací} (IRR 16–20 \%).
+\item \textbf{Pilíř 2 — P+R garáže + DC hub ($\sim$500 stání, 150–300 kW):} CAPEX $\sim$620 mil. Kč, IROP P+R (70–85 \%), EBITDA $\sim$22 mil. Kč/rok, návratnost podílu města 5–8 let.
+\item \textbf{Pilíř 3 — Tunel + rozšíření ZOO ($\sim$1 km tunel + 6,73 ha):} CAPEX 2,4–3,7 mld. Kč, dotace SFDI / ŘSD / OPD + OPST brownfield (75–85 \%), veřejná stavba (CBA) + 15–30 mil. Kč/rok tržby ZOO.
+\end{itemize}
+
+Model je postavený záměrně konzervativně: počítá s podzemní cenou LFP BESS \textbf{4,3–5,0 mil. Kč/MWh} (včetně požárního dělení, SHZ a VN/VVN vyvedení), ražbou kaverny ve znělci \textbf{14–16 tis. Kč/m³}, setrvačníkem $\sim$5 mil. Kč/ks i s rezervou v OPEX na obnovu článků po 12–15 letech (6,5 mil. Kč/rok u 1A, 35 mil. Kč/rok u 1B). U výnosů flexibility po LEX OZE III uvažuje opatrných \textbf{1,0–1,4 mil. Kč/MWh/rok} (SVR ČEPS + vnitrodenní arbitráž po podílu agregátora) plus úsporu odpadního tepla pro ZOO (1 500–1 800 Kč/MWh).
+
+A tady přichází rozhodující zátěžový test pro město: i kdyby výnosy ze služeb výkonové rovnováhy ČEPS klesly o \textbf{dalších 30 \%} pod tenhle už tak opatrný scénář, návratnost Městského uzlu 1B s dotací pořád zůstává na \textbf{7–7,5 letech} — tedy hluboko pod patnáctiletou životností LFP baterií. Město navíc nemusí Pilíř 1 financovat z vlastní kapsy: může ho dát formou koncese či práva stavby energetickému investorovi a inkasovat \textbf{10–25 mil. Kč ročně} do městského rozpočtu, k tomu levnou energii a teplo pro ZOO a spolufinancování vjezdového portálu.
+
+\section*{Kámen nad řekou nepotřebuje další brožuru}
+
+Ústí nad Labem má pověst města, ze kterého se odjíždí vlakem do Prahy nebo do Drážďan, zatímco se za oknem míhají komíny, skály a řeka. Jenže přesně tady, v úzkém hrdle labského údolí, se sbíhá všechno, z čeho vzniká skutečná energetická suverenita příštího půlstoletí: znělcový masiv s celoroční stabilní teplotou, železniční koridor, páteřní rozvodny, krušnohorské lithium pár desítek kilometrů severně a připravený brownfield uprostřed města, který nepotřebuje vyasfaltovat jedinou novou louku.
+
+Celá studie \texttt{2019-09-U} Ing. arch. Miroslava Peška leží hotová, spočítaná a veřejně přístupná včetně deseti výkresů, řezů a 3D modelů. Nejde o sci-fi z Dubaje ani o předvolební plakát. Jde o přesný stavební řez jedné konkrétní české skály. Zbývá jediná drobnost — aby se někdo v Ústí zvedl od prezentace o budoucnosti uhelného kraje, podíval se z okna na Mariánskou skálu a zadal inženýrsko-geologický průzkum dřív, než tu díru ve znělci někdo zasype další studií proveditelnosti.
+
+\vspace{6pt}
+\hfill\textit{--téchné \& kof}
+\end{multicols}
+\end{document}
