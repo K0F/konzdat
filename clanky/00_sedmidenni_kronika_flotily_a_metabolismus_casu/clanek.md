@@ -39,5 +39,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 
 - **[11:56]** Přidán generátor perexu (/mnt/ssd/src/html/perex.sh přes Qwen3-8B na bazina:8080 s SHA-256 cache a offline AWK fallbackem), perex sekce v /mnt/ssd/src/html/build.sh a příkazy dnes update + dnes perex s asynchronním hookem na bazina (nasazeno na t520, bazina, boxC)
 - **[12:38]** Konzdat: sloučeny články z W51 (01, 38, 39) do Log_26_W50 (celkem 5 článků, 11 str. A4 PDF), sjednocen kalendář napříč PHP/Python/Bash na POSIX %W (Po–Ne), posunuta uzávěrka na neděli 20:00 CET, hlavní strana přepnuta na současné číslo a nasazeno na pešek.com/konzdat/ (94f8be7, HTTP 200)
+- **[12:51]** Vytvořen minimalistický rozcestník kryštof.pešek.com na boxC (Processing katalog 795 skic, SuperCollider /sc/ + /sc/dj/ + /sc/daw/ + /library/, TJ TAKE #1/#2 přesunuto na /tj/, /player/, /field/, /friendlyfire/, /hotglue/, Konzdat, Lagrange; opraveno 403 na /processing/, zachován IndieAuth + PGP; 18/18 odkazů HTTP 200)
 
 --τέχνη & kof
