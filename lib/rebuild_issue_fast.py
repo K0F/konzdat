@@ -2,10 +2,10 @@
 """
 Fast pure-Python rebuild of issue HTML/MD/TXT/TEX (usable on boxC by approve.php and samizdat CLI).
 
-INVARIANTA HLAVNÍ STRANY:
-Hlavní strana (index.html a odkaz current) VŽDY ukazuje MINULÉ (již vydané) číslo (např. Log_26_W47).
-Články schválené do nadcházejícího čísla (např. Log_26_W48) se tisknou POUZE do draftu tohoto nadcházejícího čísla
-(issues/Log_26_W48/) a na clanky/cislo.php, NIKDY na hlavní stranu, dokud nenastane oficiální uzávěrka/release!
+INVARIANTA HLAVNÍ STRANY & KALENDÁŘE:
+- Jednotný kalendář napříč celou flotilou: POSIX %W (pondělí–neděle, první pondělí roku = W01).
+- Uzávěrka čísla: každou neděli ve 20:00 CET (nové číslo se přirozeně otevírá v pondělí 00:00).
+- Hlavní strana (index.html, current, latest.pdf) VŽDY ukazuje SOUČASNÉ (aktuální) číslo!
 """
 import os
 import sys
@@ -26,20 +26,12 @@ from lib.renderer import render_markdown, render_html, render_ascii, render_late
 
 def get_published_issue_info():
     """
-    Vrátí identitu naposledy vydaného čísla.
-    Uzávěrka čísla je každý pátek v 16:00 CET.
-    Před pátkem 16:00 CET je vydaným číslem PŘEDCHOZÍ týden (např. W47).
-    Aktuální kalendářní týden (W48) je rozpracované/nadcházející číslo.
+    Vrátí identitu SOUČASNÉHO čísla podle jednotného POSIX %W kalendáře (pondělí–neděle).
+    Uzávěrka čísla je každou neděli ve 20:00 CET; hlavní strana vždy zobrazuje současné číslo.
     """
     tz = ZoneInfo("Europe/Prague")
     now = datetime.now(tz)
-    wday = now.isoweekday()  # 1 (Mon) - 7 (Sun)
-    hour = now.hour
-
-    if wday < 5 or (wday == 5 and hour < 16):
-        pub_dt = now - timedelta(days=7)
-    else:
-        pub_dt = now
+    pub_dt = now
 
     # POSIX %W, not ISO 8601 %V/isocalendar(): first Monday starts week 01.
     week = int(pub_dt.strftime("%W"))
@@ -170,6 +162,23 @@ def main():
 
         shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(REPO_ROOT, "index.html"))
         shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(REPO_ROOT, "issue.html"))
+        for root_link, target_name in [
+            ("latest.pdf", f"issues/{log_code}/issue.pdf"),
+            ("issue.pdf", f"issues/{log_code}/issue.pdf"),
+            ("issue.md", f"issues/{log_code}/issue.md"),
+            ("issue.txt", f"issues/{log_code}/issue.txt"),
+        ]:
+            lp = os.path.join(REPO_ROOT, root_link)
+            if os.path.islink(lp):
+                try:
+                    os.unlink(lp)
+                except Exception:
+                    pass
+            if not os.path.exists(lp):
+                try:
+                    os.symlink(target_name, lp)
+                except Exception:
+                    pass
 
     # If running in /home/kof/src/konzdat, sync to /var/www/html/konzdat
     var_www = "/var/www/html/konzdat"
@@ -209,6 +218,23 @@ def main():
 
                 shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(var_www, "index.html"))
                 shutil.copyfile(os.path.join(issues_sub, "issue.html"), os.path.join(var_www, "issue.html"))
+                for root_link, target_name in [
+                    ("latest.pdf", f"issues/{log_code}/issue.pdf"),
+                    ("issue.pdf", f"issues/{log_code}/issue.pdf"),
+                    ("issue.md", f"issues/{log_code}/issue.md"),
+                    ("issue.txt", f"issues/{log_code}/issue.txt"),
+                ]:
+                    lp = os.path.join(var_www, root_link)
+                    if os.path.islink(lp):
+                        try:
+                            os.unlink(lp)
+                        except Exception:
+                            pass
+                    if not os.path.exists(lp):
+                        try:
+                            os.symlink(target_name, lp)
+                        except Exception:
+                            pass
         except Exception:
             pass
 

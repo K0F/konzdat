@@ -12,14 +12,11 @@ if (!is_dir($clanky_dir)) {
 
 function get_upcoming_issue_info() {
     $dt = new DateTime("now", new DateTimeZone("Europe/Prague"));
+    // Jednotný POSIX %W kalendář (pondělí–neděle); uzávěrka každou neděli ve 20:00 CET.
+    // Celý týden Po–Ne patří do jednoho současného čísla; v pondělí 00:00 začíná nové.
+    $z = (int)$dt->format('z');    // 0..365
     $wday = (int)$dt->format('N'); // 1 (Mon) - 7 (Sun)
-    $hour = (int)$dt->format('G');
-    // Uzávěrka čísla je každý pátek v 16:00 CET.
-    // Pokud je pátek po 16:00, sobota nebo neděle, cílíme na příští páteční číslo!
-    if ($wday > 5 || ($wday === 5 && $hour >= 16)) {
-        $dt->modify('+7 days');
-    }
-    $week = (int)$dt->format('W');
+    $week = intdiv($z + 7 - $wday, 7);
     $year = (int)$dt->format('y');
     return [
         'week' => $week,

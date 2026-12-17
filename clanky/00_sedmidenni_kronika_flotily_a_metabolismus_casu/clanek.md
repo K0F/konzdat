@@ -4,104 +4,52 @@
 
 ![Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí, zvukovým mostem Axagon a přímou telemetrií bez korporátního cloudu.](../../assets/plate_07_fleet_blueprint.png)
 
-Období: 2026-12-04–2026-12-11 | číslo Log_26_W50. Zdrojem perexu je repozitář dnes, zejména soubor journal.md.
+Období: 2026-12-14–2026-12-20 | číslo Log_26_W50. Zdrojem perexu je repozitář dnes, zejména soubor journal.md.
 
-### 2026-12-04
+### 2026-12-14
 
-**[18:45]** Konzdat release: Číslo W49 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována
+**[19:08]** Přidána událost do Google Kalendáře: UP schůzka (16. 12. 2026 14:00–14:30, Hartigova)
 
-### 2026-12-05
+### 2026-12-16
 
-**[18:52]** piWalker (12-prosinec): řetěz easujících linek z číslic π, souměrné stáčení L/P, alfa per-line, neomezený Gibbonsův spigot, šipka na konci
+**[03:17]** Vytvořeno C11 repo imageLearning (SIREN 48x48x3 neuronová percepce obrazu, 39.37 dB PSNR za 2.16 s, CLI + Raylib GUI, pushnuto na boxC)
 
-### 2026-12-07
+**[03:58]** Propojeno imageLearning (imlearn-cli stream) s michacka (–neural / –neural-only): kontinuální SIREN paměť dne řízená WAV obálkou, 10204/10204 testů michacka PASS, ověřen 8s split render michacka_day_1min_neural.mp4
 
-**[08:49]** Konzdat release: Číslo W49 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována
+**[04:10]** Přidán SuperCollider NRT generátor (–scsynth, sc_render.h) do michacka: 4-deck kof_dj_mixer nad 636 .scsyndef z scsynth.wasm (zero samples/tj), propojeno s –neural SIREN streamem, 10204/10204 testů + smoke PASS
 
-**[13:40]** Přesunula jsem dnešní událost Umění pohyblivého obrazu v Google Kalendáři ze 14:00 na 17:20–18:20 (Projekce FAMU, Přednáška).
+**[04:16]** Pushnuto na GitHub i boxC: K0F/imageLearning (5b732b6) a K0F/m-cha-ka (9ec02fb, rebasováno nad gram.conf, 10204/10204 testů + smoke OK)
 
-**[13:45]** Obnovila jsem 208 záznamů historie volání na Xiaomi Redmi Note 12 Pro 5G po továrním resetu bez nutnosti dalšího mazání přes ADB (CloudRestoreFlowActivity + bmgr restore 37588b2d58732d8a com.android.calllogbackup).
+**[04:24]** Aktualizován gram o neural abilities: přidán submodul imageLearning (5b732b6), aktualizován submodul michacka (9ec02fb), přidán příkaz gram neural (–scsynth/–live/–morph/–split) a compose –neural, nainstalováno do ~/bin a pushnuto na GitHub i boxC
 
-**[15:54]** Vytvořena 3. verze přednášky Friendly Fire (slides_katalog.html, 24 slajdů, CSS z katalogu, rozklikávací ponory, ověřené fotky a lokální videa)
+**[04:35]** Sjednocen EDL generátor a UNIX metodika v gram: nový modul src/edl.c (lines/csv/mpv/slides + # komentáře + dur/v+dB), příkaz gram edl (gen/info/check/fmt/merge/concat/trim), opraven budget bug v plan.c, podpora –out - / –merge / –dense, 0 warnings, pushnuto na GitHub i boxC
 
-**[22:29]** Publikována prezentace Friendly Fire na boxC (https://kryštof.pešek.com/friendlyfire/) včetně všech médií a PDF + doplněn MIME typ audio/ogg pro .opus v Nginx
+**[04:44]** Nainstalován rsync 3.5.2 do Termuxu na android-termux (192.168.1.102:8022), přeneseno 16 nových souborů (15 fotek + 1 video, 185 MB za 13 s @ 13.7 MB/s) do ~/DCIM a vytvořen wrapper ~/bin/sync-dcim
 
-### 2026-12-08
+**[04:53]** Přidána 5-aktová dramaturgie pro scsynth NRT (–sc-arc arch/surge/plateau/waves/fracture, –sc-palette, leitmotiv + živá automatizace Master FX) a flag –audio-only (-A) do michacka (14afc58) i gram, nainstalováno do ~/bin a pushnuto na GitHub i boxC
 
-**[00:26]** Publikována Verze 2 webu Friendly Fire (archivní spis s interaktivní mapou 6 stolů, dekodérem LPT/Arduino, zdrojáky a galerií) na https://kryštof.pešek.com/friendlyfire/ a pushnuto na GitHub
+**[05:05]** Přidán submodul K0F/waveform do gram (b2c9ee3) a vlajka -AV / –waveform do gram i michacka (a88ccae) pro syntetické FullHD 1920x1080@25 video z audia, nainstalováno ~/bin/waveform, ověřeno E2E přes ffprobe a pushnuto na GitHub i boxC
 
-**[10:11]** Web Friendly Fire v2 obohacen o obsah a mozaiku katalogu Mystery of Memory (Špilberk 2016, docs/TIM.pdf — Brno-Slatina, Timoteus Petursson, světová premiéra FF v Brně 1994, eseje Vojtěchovský/Strnad/Dolanová/Ruller), nasazeno na boxC a pushnuto na GitHub
+**[05:17]** Rozšířen scsynth NRT engine v michacka (691fb7e) a gram na 3–12 souběžně vrstvených synthů s rozdílnou dynamikou (LEAD/BODY/BED/GHOST), delšími překrývajícími se fady a dvoustupňovým masterem Glue Compander -> Shared FreeVerb2 + přirozeným reverb tailem (-14.3 LUFS, LRA 9.0 LU, peak -2.2 dBFS)
 
-**[10:51]** Opraven a vyčištěn Processing katalog (/mnt/ssd/src/katalog) po zásahu Icemana: odstraněno 589 CDN processing.js a 414 falešných klonů, obnovena čistá processing.h+Sokol WASM pipeline (932x576), přikompilováno 12 nových pravých WASM appletů (214/795 online), deploy-boxc.sh OK, commit 2560ea8 + push na boxC
+**[05:33]** Zrychlen FullHD waveform render na živou rouru bez PNG a /dev/shm: waveform –raw2 - (11778b9) + intra-only ultrafast x264 v michacka (f0fc944) i gram (60s 1920x1080@25 za 20.1s na t520, ~5x rychlejší)
 
-**[11:57]** Nasazeno tiny SuperCollider WASM + XYScope demo na https://kryštof.pešek.com/sc/ (self-hosted clockwork-scsynth.wasm + COOP/COEP SAB + pravé .scsyndef ze sclang: kof_symbol a kof_switch1 z ~/src/sc/kof/)
+**[05:42]** Na bazine synchronizován scsynth.wasm + zkompilován gram/michacka/waveform a vyrenderována 15min scsynth skladba (arch, 190 vrstev, až 11 souběžných) + FullHD waveform video /mnt/ssd/renders/sc_15m_bazina_waveform.mp4 (420 MB, 900.1s) za 2m48s (-15.4 LUFS, LRA 9.8 LU, peak -1.7 dBFS)
 
-**[12:19]** Publikován repozitář https://github.com/K0F/scsynth.wasm (CC BY-SA 4.0) a živé katalogové demo https://kryštof.pešek.com/sc/: 5 skic zkompilováno headless sclangem přímo na boxC (1.35 s, 66 KB celkem), přísný 50 Hz PAL XYScope, editovatelný .scd archiv a dokumentace text-based sound synthesis
+**[05:59]** Přidána modulace jasu a gammy podle hlasitosti (RMS+peak obálka na kanál) do waveform (68bb3da), michacka (52baec6) i gram (f497db7) na t520 i bazine; 15min /mnt/ssd/renders/sc_15m_bazina_waveform.mp4 přerenderováno za 1m13s (351 MB, Y=16 v tichu až YMAX=201 ve vrcholech)
 
-**[12:48]** Nasazen živý online sclang kompilátor v efemérní bubblewrap kleci (–unshare-all, bez sítě/home/etc, UNIX socket) na boxC (/sc/api/compile) + Ctrl+Enter hot-reload do scsynth.wasm a pushnuto na https://github.com/K0F/scsynth.wasm
+**[06:28]** Na bazine vyrenderována 60min kompozice s dlouhými přechody 33–66s (michacka 7c71e74, drift/plateau, 188 vrstev, 18s tail) + FullHD 1920x1080@25 waveform (90 000 snímků, 1.4 GB): audio 2m56s (20.4x RT), video 4m19s (13.9x RT), celkem 7m15s (8.3x RT), LRA 13.1 LU, peak -2.7 dBFS -> /mnt/ssd/renders/sc_60m_bazina_waveform.mp4
 
-**[13:34]** scsynth.wasm: plný katalog 415 ověřených SuperCollider skic (2015-2026, 2.81 MB) s vyhledáváním, filtrem let a URL sdílením (#s= / #code=) živě na https://kryštof.pešek.com/sc/
+**[11:20]** Rozšířen ~/src/tj (e5e7098) stejným způsobem jako michacka a gram: –scsynth (3-12 vrstev + long_scale + Glue Compander->Shared Reverb), -AV/–waveform živá roura, –waveform-only, –master space, –long a MAX_TRACKS=128; aktualizovány submoduly v michacka (ed43d17) a gram (438735e), nasazeno ~/bin/tj na t520 i bazina a pushnuto na GitHub i boxC
 
-**[14:09]** scsynth.wasm / dj: 4-deckový živý overlay DJ mixér (A/B/C/D na privátních busech) s nativním kof_dj_mixer SynthDefem (Dub Echo, FreeVerb2, Master Filter, Tape Drive, Compander Glue, Limiter), 415 skicami a nahráváním živě na https://kryštof.pešek.com/sc/dj/
+**[16:54]** Vytvořen prohlížečový multitrack timeline DAW scsynth.wasm/web/daw/ (a18e50d, 9/9 unit testů + nezávislá revize): kusy generátorů jako samply s editovatelným .scd zdrojákem přes ../api/compile, drag fade-in/fade-out, 2stupňový Master FX Glue Compander -> Shared FreeVerb2, XYScope a .opus render; pushnuto na GitHub i boxC a nasazeno na https://kryštof.pešek.com/sc/daw/ (HTTP 200)
 
-### 2026-12-09
+**[17:18]** Vytvořen GitHub repozitář K0F/sc a nainstalován automatický boxC post-receive hook pro inkrementální překlad .scd -> .scsyndef + WASM UGen kontrolu + AUTO-RMS do /sc/, /sc/dj/ a /sc/daw/ (ověřeno E2E s kof_gridchime, 637 synthdefů, HTTP 200)
 
-**[11:23]** kapr (192.168.1.25 / VPN 10.39.10.6, repas Lenovo 300e PHASER360): srovnán hostname na kapr + /etc/hosts, nahozen split-tunnel OpenVPN (bez přebíjení LAN), oživen boxC nfs-server + /mnt/data, ověřen SPI WP disabled (připraveno na MrChromebox Full UEFI)
+**[17:39]** Vylepšena ergonomie DAW (/sc/daw/): viditelné a snadno chytatelné úchyty začátku a konce klipů, živý HUD štítek času, Shift pro jemné tažení bez snapu a touch podpora (84d8493, nasazeno na boxC)
 
-**[12:29]** stika (Android 22101316G, 192.168.1.102:8022): nainstalován a spuštěn Syncthing v2.2.0 v Termuxu (plný přístup k /sdcard, battery whitelist, auto-start), automaticky spárován s t520 a boxC (phone-DCIM, Pictures, Downloads, dnes) — živě připojeno a synchronizuje
+### 2026-12-17
 
-**[15:00]** Konzdat W50: napsán, přeložen do A4 portrait PDF (0 overfull) a nasazen článek XXXVI — (?) Feels like Milan Knížák sedící po smrti v nejmenovaném pajzlu aneb nový ředitel NG
-
-**[15:58]** deno (2.9.8 / 2.9.9) nasazeno na všech 5 uzlech flotily (t520, bazina, boxC, kapr, stika) + yt-dlp 2026.12.06 na boxC
-
-**[17:05]** Konzdat XXXVII (Když umřel, rodina se sešla — 15. výročí Václava Havla, 1-bit Xerox) + oprava zápisu approved.json a clanky/index.html; flotilový clip-sync a scrotshot na všech 5 uzlech
-
-**[18:37]** Diagnostikován a opraven smrtelný systemd ordering cycle (/mnt/data/src x-systemd.automount uvnitř síťového /mnt/data) na t520 a kapr, který po 1. rebootu smazal dbus.socket a zablokoval NetworkManager i LightDM
-
-**[19:00]** Flotilová parita vypnutí NumLocku (t520, bazina, boxC, kapr): systemd numlock-off.service (setleds -D -num na tty1-tty6 před getty/Xorg) + numlockx off v openbox/autostart
-
-**[19:16]** Upgradován clip-sync (XInput2 pasivní LMB/klávesnicový re-check pro opakované výběry ve stejném okně + XAUTHORITY fallback), nasazen na t520/bazina/boxC/kapr + opraven Firefox aktivní profil stary_dobry (middlemouse.paste), XTerm selectToClipboard a Terminator copy_on_selection
-
-**[19:41]** Flotilová parita Openboxu (t520/bazina/boxC/kapr): opraveno menu.xml (Web Browser/firefox nahoře i v Network), výchozí browser Firefox (xdg+helpers.rc), xsetroot solid pozadí bez šmouh a M500s palcové tlačítko -> Middle Click funguje
-
-**[21:13]** palettegen: C99 deterministicky 256-barevny extraktor (4 oracle lerp cary + zlaty rez stride) ve /mnt/ssd/src/palettegen, nainstalovan do ~/bin/palettegen, otestovan a pushnut na boxC:repos/palettegen.git; preveden pram Meduzy.
-
-**[22:17]** kof-dj (/sc/dj/): nahravani defaultne do .opus (nativni Ogg/Opus + bezztratovy JS webm2opus remuxer) a novy link shortener na boxC (/s/, 6-znaku base62, Messenger-ready) + CLI ~/bin/shorten.
-
-**[22:44]** kryštof.pešek.com/player: predelano na nezoomovany 1:1 pixel-strict Terminus brutalistni prehravac (1-bit dithering, 96x16 pixel VU, 0 border-radius, klavesove zkratky).
-
-**[23:18]** player (/player/): Semplice Regular 8px (s ceskou diakritikou, pushnuto do boxC:repos/kof-web-player.git), Zero.opus -> 19970900_0000_ZeroThrillOfItAll_CarlsbadCA.opus, chronologicke razeni prior-up, na bazina bezi 4-jadrovy ffmpeg field/2026 -> opus; Jellyfin 12.4 kompletne zmigrovan z boxC na bazina (192.168.1.104:8096, lokalni /mnt/ssd/Music, boxC Nginx proxy Healthy 200).
-
-**[23:38]** fleet-config-sync (/learn A+B+C): novy skill fleet-config-sync, Fleet-Wide Config Parity v GEMINI.md, Openbox Super->dmenu (xcape) na vsech 4 uzlech (t520, bazina, boxC, kapr) a sync Openbox konfiguraci v ~/bin/sync-techne.
-
-### 2026-12-10
-
-**[02:16]** scsynth.wasm (/sc/ a /sc/dj/): prepnuto na 1:1 pixel-exact 8px Semplice Regular (s ceskymi hacky, bez synthetic bold a zoomu), nasazeno na boxC a pushnuto do boxc + github.
-
-**[13:02]** Studie Marianska skala (Usti n. L., Ing. arch. Mirek Pesek 2019-09-U): zkompletovano 8-strankove A4 PDF v XeLaTeX se vsemi 10 vykresy a 3D modely, ulozeno do Downloads na t520 i bazina.
-
-**[13:32]** Urbanisticka a energeticka studie Marianska skala (Ing. arch. Miroslav Pesek): 10-strankove A4 PDF pro zastupitelstvo a investory s hero vizualizaci, ekonomickym modelem ROI (CR 2026) a vsemi 10 vykresy 2019-09-U ulozeno v Downloads (t520 + bazina).
-
-**[14:11]** mirek-pesek.cz: sjednoceny minimalisticky architektonicky styl napric celym webem (nove ostre logo mirekPesek.jpg, responzivni index s mapou, 7 katalogu bez CDN s live vyhledavanim, opravena gallery.php s CSS Grid a lightboxem, stat.html, kontakt.html), upraveno v klonu na bazina a nasazeno na boxC (HTTP 200).
-
-**[14:34]** Interaktivni vektorova mapa na mirek-pesek.cz (processing.h + Sokol WASM, 359 projektu, CR/Praha/Evropa/Svet)
-
-**[14:44]** Push mirek-mapa a mirek-web na boxC, nasazeni mirek-pesek.cz na bazina (Nginx+PHP8.4-FPM), doplnena vizualizace a PDF studie Marianska skala 2019-09-U
-
-**[15:15]** Kuratorsky vyber 25 fotografii Kamily Peskove (1989-1998) z archivu na bazine, nasazeno na kamila.pesek.com (boxC + bazina) a pushnuto na boxC:repos/kamila.git
-
-**[16:32]** Archiv Kamily Peskove (94 134 skenu do 2019, Foto + Typo zvlast, pasparta na stredne sede) nasazen z bazina:8089 na kamila.pesek.com
-
-**[17:31]** Archiv Kamily Peškové — dokončena a ověřena kurátorská sekce Typografie & grafika (obnoveno logo ÚHKT, doplněny 4 grafické složky vč. litofilmových razítek a PF 94 Altán, oborové filtry a neoříznuté pasparty; push na boxC)
-
-**[17:49]** Archiv Kamily Peškové — autorská značka foto typo v hlavičce + kontaktní archy negativů ve stylu Magnum Contact Sheets (6 políček na pás, perforace, červený china-marker hover) + oprava TypeError v h(); push na boxC
-
-**[18:03]** Archiv Kamily Peškové — pitch-black darkroom kontakty po letech 1919–1998 bez umělých výběrů, pásy po 6 snímcích bez perforace a falešných čísel, původní tátovy popisky 1:1, značka foto typo; push na boxC
-
-**[19:04]** Archiv Kamily Peškové — vyřazeno 116 složek rodných listů, starých úředních dokladů, diplomů, indexů a soukromých dopisů (688 položek); rozsah upraven na 1925–1998 (20 779 negativů + 546 položek typografie); push na boxC
-
-**[20:09]** Archiv Kamily Peškové — invertována a nasazena svislá typografická značka Kamily Peškové (ing arch kamila pešková foto typo / Sosnovecká 8) z Downloads/img.jpg do hlavičky darkroomu i typografie; push na boxC
-
-**[23:20]** mirek-pesek.cz: světlý architektonický redesign s jemnými pastelovými akcenty, inverzní razítko na světlý papír, překompilovaná světlá WASM vektorová mapa a úprava textů na archiv tvorby 1983–2026 (v důchodu, bez autorizace); nasazeno na boxC i bazina (HTTP 200)
+**[11:56]** Přidán generátor perexu (/mnt/ssd/src/html/perex.sh přes Qwen3-8B na bazina:8080 s SHA-256 cache a offline AWK fallbackem), perex sekce v /mnt/ssd/src/html/build.sh a příkazy dnes update + dnes perex s asynchronním hookem na bazina (nasazeno na t520, bazina, boxC)
 
 --τέχνη & kof

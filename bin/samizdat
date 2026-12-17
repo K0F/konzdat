@@ -21,9 +21,9 @@ from lib.renderer import render_markdown, render_html, render_ascii, render_late
 
 def get_next_friday_deadline():
     now = datetime.now()
-    # Friday is weekday 4 (0=Mon, 1=Tue, 2=Wed, 3=Thu, 4=Fri, 5=Sat, 6=Sun)
-    days_until_friday = (4 - now.weekday()) % 7
-    deadline = now.replace(hour=16, minute=0, second=0, microsecond=0) + timedelta(days=days_until_friday)
+    # Sunday is weekday 6 (0=Mon, ..., 6=Sun); cutoff Sunday 20:00 CET
+    days_until_sunday = (6 - now.weekday()) % 7
+    deadline = now.replace(hour=20, minute=0, second=0, microsecond=0) + timedelta(days=days_until_sunday)
     if deadline < now:
         deadline += timedelta(days=7)
     delta = deadline - now
@@ -105,7 +105,7 @@ def cmd_mail(args):
     body_text = (
         f"Depeše ze samizdatové redakce Observatoře ({issue_id} / 2026).\n\n"
         f"V příloze zasíláme čerstvý tiskový arch sestavený pomocí XeLaTeXu a IBM Plex Mono typografie.\n"
-        f"Uzávěrka každého vydání: každý pátek v 16:00 CET.\n"
+        f"Uzávěrka každého vydání: každou neděli ve 20:00 CET.\n"
         f"Licence: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 Universal).\n\n"
         f"--- Redakční rada Observatoře ---\n"
     )
@@ -198,7 +198,7 @@ def cmd_status(args):
     print("  THE OBSERVATOŘ SAMIZDAT // PUBLICATION & FLEET STATUS")
     print("=" * 68)
     print(f"  Current Local Time : {datetime.now().strftime('%Y-%m-%d %H:%M:%S %Z')}")
-    print(f"  Next Release Cutoff: Every Friday 16:00 CET ({deadline.strftime('%Y-%m-%d %H:%M')})")
+    print(f"  Next Release Cutoff: Every Sunday 20:00 CET ({deadline.strftime('%Y-%m-%d %H:%M')})")
     print(f"  Time Remaining     : {remaining}")
     
     # Moonphase (direct call to moonphase script)

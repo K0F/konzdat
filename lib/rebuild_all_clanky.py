@@ -1099,13 +1099,10 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
 
 def process_all_articles():
     import sys
-    from datetime import datetime, timedelta
+    from datetime import datetime
     now_dt = datetime.now()
-    wday = now_dt.isoweekday()
+    # Jednotný POSIX %W kalendář (pondělí–neděle); uzávěrka každou neděli ve 20:00 CET.
     target_dt = now_dt
-    if wday > 5 or (wday == 5 and now_dt.hour >= 16):
-        target_dt = now_dt + timedelta(days=7)
-    # POSIX %W, not ISO 8601 %V/isocalendar().
     upcoming_week = int(target_dt.strftime("%W"))
     upcoming_year = target_dt.year % 100
     upcoming_log = f"Log_{upcoming_year:02d}_W{upcoming_week:02d}"
@@ -1217,7 +1214,7 @@ def process_all_articles():
         else:
             btn_cls = "approve-btn is-approved" if is_approved else "approve-btn"
             btn_label = "✓ APPROVED (V SOUČASNÉM ČÍSLE)" if is_approved else "☐ APPROVE DO SOUČASNÉHO ČÍSLA"
-            status_desc = "Článek je SCHVÁLEN (APPROVED) a zařazen do současného čísla Log_26_W46." if is_approved else "Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla vstoupí až po stisknutí tlačítka APPROVED."
+            status_desc = f"Článek je SCHVÁLEN (APPROVED) a zařazen do čísla {app_val if isinstance(app_val, str) and app_val else upcoming_log}." if is_approved else f"Článek zatím ČEKÁ NA SCHVÁLENÍ — do současného čísla {upcoming_log} vstoupí až po stisknutí tlačítka APPROVED."
             sim_btn_top = '<a href="/kucharka/" target="_blank" style="background:#0000aa; color:#ffff55; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[💻 ONLINE SIMULÁTOR KUCHAŘKY (/kucharka/)]</a>' if "kucharka" in slug else ('<a href="../../assets/palindrome_borges.wav" target="_blank" style="background:#222; color:#fff; padding:2px 8px; border:1px solid #000; font-weight:bold; text-decoration:none;">[🔊 CANON CANCRIZANS WAV (13.3 s, 48 kHz)]</a>' if "17_jak_bych" in slug else "")
             approve_top_html = f'{sim_btn_top}<button type="button" class="{btn_cls}" data-slug="{slug}" onclick="toggleApproval(\'{slug}\')">{btn_label}</button>'
             approve_bottom_html = f'''
@@ -1241,7 +1238,7 @@ function updateApprovalUI(isApproved) {{
     var st = document.getElementById('approval-status-text');
     if (st) {{
         st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
-            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W46</a>.'
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">{upcoming_log}</a>.'
             : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
     }}
 }}

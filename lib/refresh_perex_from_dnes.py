@@ -37,12 +37,19 @@ SIGNATURE = "--τέχνη & kof"
 
 
 def cycle_bounds(issue_code: str | None) -> tuple[date, date, str]:
-    log_code, _legacy, _year_code, year, week_num = parse_log_identity(issue_code or "W49")
-    # Konzdat publishes Friday at 16:00; enclosed cycle is Friday->Friday.
-    # Prefer ISO calendar for selecting actual days, independently of pipeline `%W`.
-    friday = datetime.fromisocalendar(year, week_num, 5).date()
-    start = friday - timedelta(days=7)
-    end = friday
+    default_code = f"W{int(datetime.now().strftime('%W'))}"
+    log_code, _legacy, _year_code, year, week_num = parse_log_identity(issue_code or default_code)
+    # Jednotný POSIX %W cyklus (pondělí -> neděle, uzávěrka každou neděli ve 20:00 CET).
+    jan1 = date(year, 1, 1)
+    # První pondělí roku začíná POSIX týden 01
+    days_to_first_mon = (7 - jan1.weekday()) % 7
+    first_mon = jan1 + timedelta(days=days_to_first_mon)
+    if week_num <= 0:
+        start = jan1
+        end = first_mon - timedelta(days=1) if days_to_first_mon > 0 else jan1 + timedelta(days=6)
+    else:
+        start = first_mon + timedelta(days=(week_num - 1) * 7)
+        end = start + timedelta(days=6)
     return start, end, log_code
 
 
