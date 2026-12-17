@@ -43,5 +43,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[18:01]** Vysázen a vygenerován 2stránkový A4 XeLaTeX PDF životopis Ing. arch. Miroslava Peška (vyučený zedník, FA ČVUT 1983, sňatek 1983 / tři děti / úmrtí manželky 1998, DRUPOS, Atelier Altán 1990–2000, volná noha od 2000, 483 akcí / 111 realizací / 9x 1. místo) a nasazen na https://mirek.pešek.com/zivotopis.pdf (HTTP 200)
 - **[19:02]** Vytvořena neuro-symbolická Logic Layer pro lokální Qwen3-8B na bazina (/mnt/ssd/src/qwen-logic/qwen_logic.py + ~/bin/qwen-logic): doinstalován python3-z3, AST statická brána, AST runtime assert counter, bwrap+rlimit sandbox, Proof Gate s --double-check, 8/8 unit testů a živé E2E testy (Pellova rovnice Z3, SymPy+Fractions, 17^5 mod 97 + faktorizace 2026) PASS
 - **[19:17]** Zapojen qwen-logic do chatu a OpenCode (MCP logic_verify/logic_solve, OpenAI proxy bazina:8081 qwen3-8b-logic/auto, qwen3_techne.jinja --eval, qwen --logic; 9/9 unit + E2E OK)
+- **[19:48]** Kompletni upgrade Qwen3-8B (1-5): llama-server K=q8_0+ngram-mod (33.77 tok/s, 5.42 GiB VRAM), C11 ASan+UBSan & SC/DSP sandbox + --vote + MCP c_verify/dsp_verify, proxy :8081 Auto-RAG+Auto-Logic+SkillCache, llama-coder Q6_K + qwen-switch, LoRA SFT pipeline (121 unikatnich vzorku); 15/15 unit + E2E OK
 
 --τέχνη & kof
