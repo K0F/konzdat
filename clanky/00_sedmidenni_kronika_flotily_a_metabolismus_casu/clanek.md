@@ -44,5 +44,7 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[19:02]** Vytvořena neuro-symbolická Logic Layer pro lokální Qwen3-8B na bazina (/mnt/ssd/src/qwen-logic/qwen_logic.py + ~/bin/qwen-logic): doinstalován python3-z3, AST statická brána, AST runtime assert counter, bwrap+rlimit sandbox, Proof Gate s --double-check, 8/8 unit testů a živé E2E testy (Pellova rovnice Z3, SymPy+Fractions, 17^5 mod 97 + faktorizace 2026) PASS
 - **[19:17]** Zapojen qwen-logic do chatu a OpenCode (MCP logic_verify/logic_solve, OpenAI proxy bazina:8081 qwen3-8b-logic/auto, qwen3_techne.jinja --eval, qwen --logic; 9/9 unit + E2E OK)
 - **[19:48]** Kompletni upgrade Qwen3-8B (1-5): llama-server K=q8_0+ngram-mod (33.77 tok/s, 5.42 GiB VRAM), C11 ASan+UBSan & SC/DSP sandbox + --vote + MCP c_verify/dsp_verify, proxy :8081 Auto-RAG+Auto-Logic+SkillCache, llama-coder Q6_K + qwen-switch, LoRA SFT pipeline (121 unikatnich vzorku); 15/15 unit + E2E OK
+- **[20:41]** Opraven autonomni tool-calling v opencode pro qwen3-8b-auto i qwen2.5-coder (vypnut rusivy Auto-RAG pri tools, pridana agentni direktiva + temp 0.25, llama-coder zvysen na 16k ctx + 65s switch timeout + JSON->OpenAI tool_calls SSE prekladac v proxy :8081; oba modely zive overeny s edit+bash)
+- **[20:59]** Zrychlen Qwen3-8B v opencode z 24-28 tok/s (31-50s/tah) na 41.96 tok/s (3.73s/tah): odstranen ngram-mod, ctx=20480 (5.65 GiB VRAM), --reasoning-budget 384, qwen3-8b-auto no-think fast agent + qwen3-8b-think batch agent, vypnut beeper MCP v opencode.json
 
 --τέχνη & kof
