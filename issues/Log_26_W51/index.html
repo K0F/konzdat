@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang='cs-CZ'>
+<head>
+<meta charset='utf-8'>
+<title>KONZDAT Log_26_W51 — THE OBSERVATOŘ KONZDAT</title>
+<style>
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'UniversLT';
+        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'UniversLTLight';
+        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        font-weight: 300;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd.otf') format('opentype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Italic.otf') format('opentype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Semibold.otf') format('opentype');
+        font-weight: 600;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'PlantinStd';
+        src: url('assets/fonts/PlantinStd-Bold.otf') format('opentype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'FolioBoldCond';
+        src: url('assets/fonts/Folio-TEE-BoldCondensed.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioMedium';
+        src: url('assets/fonts/Folio-TEE-Medium.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'FolioExtraBold';
+        src: url('assets/fonts/FOLIOXB.TTF') format('truetype');
+    }
+    @font-face {
+        font-family: 'CompactaBlack';
+        src: url('assets/fonts/Compacta-PEE-Black.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'AlteHaasGrotesk';
+        src: url('assets/fonts/AlteHaasGroteskBold.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'GoudyBookletter';
+        src: url('assets/fonts/GoudyBookletter1911.otf') format('opentype');
+    }
+    @font-face {
+        font-family: 'PosterBodoni';
+        src: url('assets/fonts/PosterBodoni.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'BodoniBT';
+        src: url('assets/fonts/BodoniBT.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'CenturySch';
+        src: url('assets/fonts/CenturySchTEE.ttf') format('truetype');
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Regular.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Italic.ttf') format('truetype');
+        font-weight: normal;
+        font-style: italic;
+    }
+    @font-face {
+        font-family: 'IBMPlexSerif';
+        src: url('assets/fonts/IBMPlexSerif-Bold.ttf') format('truetype');
+        font-weight: bold;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Andron';
+        src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
+    }
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    body {
+        font-family: 'PlantinStd', 'GoudyBookletter', 'CenturySch', 'IBMPlexSerif', Georgia, serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        background-color: #dcdcdc;
+        color: #555555;
+        margin: 0;
+        padding: 16px;
+        line-height: 1.45;
+        font-size: 10.5pt;
+    }
+    p, .box p, .box-invert p, .col p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+    }
+    .quote, .free-text, .ragged, .plate-caption, .ad-card, .stamp, footer, .masthead-bar {
+        text-align: left;
+    }
+    .author-sig {
+        text-align: right;
+        font-style: italic;
+        font-size: 8pt;
+        margin-top: 4px;
+        color: #555555;
+    }
+    .page-border {
+        max-width: 1420px;
+        margin: 0 auto;
+        border: 3px solid #555555;
+        padding: 18px;
+        position: relative;
+        background: #e3e3e3;
+        box-shadow: 4px 4px 0px #555555;
+    }
+    .cross {
+        position: absolute;
+        font-size: 16pt;
+        font-weight: 900;
+        color: #555555;
+    }
+    .tl { top: 4px; left: 8px; }
+    .tr { top: 4px; right: 8px; }
+    .bl { bottom: 4px; left: 8px; }
+    .br { bottom: 4px; right: 8px; }
+
+    header {
+        border-bottom: 4px double #555555;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        text-align: center;
+    }
+    h1 {
+        font-family: 'UniversLT', 'FolioBoldCond', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-size: 30pt;
+        letter-spacing: 0.4px;
+        margin: 6px 0;
+        text-transform: uppercase;
+        font-weight: bold;
+        color: #555555;
+    }
+    .subtitle {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
+        font-size: 10.5pt;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+        margin: 4px 0;
+        color: #555555;
+    }
+    .masthead-bar {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1;
+        border-top: 2px solid #555555;
+        border-bottom: 2px solid #555555;
+        display: flex;
+        justify-content: space-between;
+        font-size: 8pt;
+        padding: 4px 0;
+        margin-top: 6px;
+        font-weight: bold;
+        flex-wrap: wrap;
+        gap: 6px;
+        color: #555555;
+    }
+    * {
+        box-sizing: border-box;
+    }
+    .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        align-items: start;
+    }
+    .col {
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+    .col + .col {
+        border-left: 1.5px solid #444444;
+        padding-left: 20px;
+    }
+    .art-two-col, .art-three-col {
+        column-count: 2;
+        column-gap: 22px;
+        column-rule: 1.2px solid #444444;
+        text-align: justify;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        font-size: 8.8pt;
+        line-height: 1.40;
+        color: #222222;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+    }
+    @media (max-width: 900px) {
+        .art-two-col, .art-three-col {
+            column-count: 2;
+        }
+        .columns {
+            grid-template-columns: 1fr;
+        }
+        .col + .col {
+            border-left: none;
+            padding-left: 0;
+        }
+    }
+    @media (max-width: 600px) {
+        .art-two-col, .art-three-col {
+            column-count: 1;
+            column-rule: none;
+        }
+    }
+    .art-two-col h4, .art-three-col h4 {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.8pt;
+        text-transform: uppercase;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin: 10px 0 5px 0;
+        color: #222222;
+        break-after: avoid;
+        text-align: left;
+    }
+    .art-two-col p, .art-three-col p {
+        margin: 0 0 7px 0;
+    }
+    .art-two-col ul, .art-two-col ol, .art-three-col ul, .art-three-col ol {
+        margin: 4px 0 8px 18px;
+        padding: 0;
+    }
+    .art-two-col li, .art-three-col li {
+        margin-bottom: 3px;
+    }
+    .art-two-col pre, .art-three-col pre {
+        background: #d4d4d4;
+        border: 1px solid #555555;
+        padding: 6px 8px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.2pt;
+        line-height: 1.25;
+        white-space: pre-wrap;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        break-inside: avoid;
+        text-align: left;
+    }
+    .art-two-col code, .art-three-col code {
+        font-family: 'IBM Plex Mono', monospace;
+        background: #d8d8d8;
+        padding: 0 3px;
+        font-size: 8pt;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    .art-two-col pre code, .art-three-col pre code {
+        background: none;
+        padding: 0;
+        font-size: inherit;
+    }
+    .art-two-col blockquote {
+        border-left: 3px solid #333333;
+        background: #dadada;
+        margin: 6px 0;
+        padding: 5px 9px;
+        font-style: italic;
+        break-inside: avoid;
+    }
+    .box {
+        border: 2px solid #555555;
+        padding: 12px;
+        margin-bottom: 14px;
+        background: #e3e3e3;
+        box-shadow: 3px 3px 0px #555555;
+        position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .box-invert {
+        background: #555555;
+        color: #e3e3e3;
+        border: 2px solid #555555;
+        padding: 12px;
+        margin-bottom: 14px;
+        box-shadow: 3px 3px 0px #777777;
+        position: relative;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+    .box-invert h2, .box-invert h3, .box-invert p {
+        color: #e3e3e3;
+    }
+    h2 {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 11.5pt;
+        text-transform: uppercase;
+        border-bottom: 2px solid #555555;
+        padding-bottom: 4px;
+        margin-top: 0;
+        letter-spacing: 0.2px;
+        color: #555555;
+    }
+    h3 {
+        font-family: 'UniversLT', sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        font-weight: bold;
+        font-size: 9.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.1px;
+        margin: 8px 0 3px 0;
+        color: #555555;
+    }
+    .quote {
+        border: 2px solid #555555;
+        border-left: 6px solid #555555;
+        padding: 8px 12px;
+        font-style: italic;
+        margin: 10px 0;
+        font-size: 8.5pt;
+        background: #dedede;
+        color: #555555;
+    }
+    .plate {
+        text-align: center;
+        margin: 10px 0;
+        border: 1px dashed #555555;
+        padding: 6px;
+        background: #e3e3e3;
+        position: relative;
+    }
+    .plate img {
+        max-width: 100%;
+        height: auto;
+        image-rendering: pixelated;
+        filter: contrast(135%) grayscale(100%);
+        opacity: 0.88;
+    }
+    .plate-caption {
+        font-size: 7.5pt;
+        margin-top: 4px;
+        text-align: left;
+        color: #555555;
+    }
+    .ad-card {
+        border: 2px dashed #555555;
+        padding: 8px;
+        margin-bottom: 10px;
+        background: #e3e3e3;
+        position: relative;
+    }
+    .ad-header {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        font-size: 8pt;
+        border-bottom: 1px solid #555555;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+        color: #555555;
+    }
+    .ad-price {
+        background: #555555;
+        color: #e3e3e3;
+        padding: 1px 4px;
+        font-size: 7.5pt;
+    }
+    .ad-body {
+        font-size: 8pt;
+        line-height: 1.25;
+        color: #555555;
+    }
+    .stamp {
+        border: 2px solid #555555;
+        color: #555555;
+        display: inline-block;
+        padding: 3px 8px;
+        font-weight: bold;
+        transform: rotate(-1.5deg);
+        font-size: 7.5pt;
+        text-transform: uppercase;
+    }
+    footer {
+        border-top: 2px solid #555555;
+        padding-top: 6px;
+        margin-top: 14px;
+        font-size: 7.5pt;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        color: #555555;
+    }
+    #editor-bar {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        z-index: 99999;
+        background: #333333;
+        color: #e3e3e3;
+        border: 2px solid #e3e3e3;
+        padding: 8px 12px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        display: none; /* Skryto ve výchozím stavu, aktivuje se pouze při ?edit v URL nebo Alt+E */
+        gap: 8px;
+        align-items: center;
+        box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+    }
+    #editor-bar button {
+        background: #e3e3e3;
+        color: #555555;
+        border: 1px solid #555555;
+        padding: 4px 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+    }
+    #editor-bar button:hover {
+        background: #ffeb3b;
+        color: #000;
+    }
+    @page {
+        size: landscape;
+        margin: 8mm;
+    }
+    @media print {
+        body { background: #e3e3e3; color: #555555; padding: 0; }
+        .page-border { max-width: 100%; box-shadow: none; border-width: 1.5px; }
+        #editor-bar, .delete-block-btn { display: none !important; }
+    }
+    </style>
+</head>
+<body>
+<div class='page-border'>
+<span class='cross tl'>+</span><span class='cross tr'>+</span>
+<span class='cross bl'>+</span><span class='cross br'>+</span>
+<header>
+<div class='stamp'>OFFLINE-FIRST KONZDAT // ISSUE Log_26_W51 (2026) // COPYLEFT CC0</div>
+<h1>THE OBSERVATOŘ KONZDAT</h1>
+<div class='subtitle'>KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
+<div class='masthead-bar'>
+<span>VOL: KONZDAT Log_26_W51 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [DEC 11 - DEC 17, 2026]</span>
+<span>UZÁVĚRKA: UZÁVĚRKA KAŽDÝ PÁTEK V 16:00 CET [STRIKTNÍ TISKOVÝ CYKLUS]</span>
+<span>LUNA: 333. SYNODICKÁ LUNACE | 🌓 První čtvrť (First Quarter) | Phase: 0.279 | Illumination: 59.0%</span>
+<span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
+</div>
+</header>
+<div class='masthead-bar' style='background:#eaeaea; border:1px solid #777; padding:4px 8px; margin-bottom:12px; font-family:monospace; font-size:8pt;'>
+<span><strong>ARCHIV VYDÁNÍ:</strong></span> 
+<a href='/konzdat/Log_26_W51/' style='color:#000; font-weight:bold; margin-right:8px;'>[Log_26_W51 (Zobrazeno)]</a> 
+<a href='/konzdat/Log_26_W50/' style='color:#333; margin-right:8px;'>[Log_26_W50]</a> 
+<a href='/konzdat/Log_26_W49/' style='color:#333; margin-right:8px;'>[Log_26_W49]</a> 
+<a href='/konzdat/Log_26_W48/' style='color:#333; margin-right:8px;'>[Log_26_W48]</a> 
+<a href='/konzdat/Log_26_W47/' style='color:#333; margin-right:8px;'>[Log_26_W47]</a> 
+<a href='/konzdat/Log_26_W46/' style='color:#333; margin-right:8px;'>[Log_26_W46]</a> 
+<a href='/konzdat/Log_26_W45/' style='color:#333; margin-right:8px;'>[Log_26_W45]</a> 
+<a href='/konzdat/Log_26_W44/' style='color:#333; margin-right:8px;'>[Log_26_W44]</a> 
+<a href='/konzdat/perex/' style='color:#004d40; font-weight:bold; margin-right:8px;'>[Perex: Kronika flotily]</a> 
+<a href='/konzdat/clanky/' style='color:#a00; font-weight:bold; margin-right:8px;'>[Články / Traktáty]</a> 
+<a href='/konzdat/clanky/cislo.php' style='color:#004d40; font-weight:bold; margin-right:8px;'>[★ Články v čísle (cislo.php)]</a> 
+<a href='/konzdat/admin.php' style='color:#fff; background:#222; padding:1px 6px; font-weight:bold; margin-right:8px; text-decoration:none;'>[⚙️ Redakční pult / Přispět]</a> 
+<a href='#reakce' style='color:#222; font-weight:bold; margin-right:8px;'>[💬 Kniha návštěv]</a> 
+<span style='color:#888;'>| Stálá adresa: <a href='https://pešek.com/konzdat/' style='color:#0066cc;'>pešek.com/konzdat</a></span>
+</div>
+<div class='box' style='border: 2px solid #555555; box-shadow: 3px 3px 0px #555555; margin-bottom: 14px;'>
+<h2>EDITORIAL // SLOVA REDAKCE</h2>
+<div style='font-size:8.5pt; line-height:1.4; font-style:italic; white-space: pre-line;'>Dámstvo a&nbsp;panstvo, zdravím vás z&nbsp;editorialu 51. čísla online i&nbsp;samodomo tištěného Zinu Konzdat!
+
+Je to stále humor a&nbsp;čistá radost z&nbsp;fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i&nbsp;revolucí všedního dne. V&nbsp;přesném taktu Stratum 1 atomových hodin a&nbsp;50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i&nbsp;nově objevené konce Spagetti Monster uzlu v&nbsp;Observatoři.
+
+Uplynulých sedm dní bylo jedním z&nbsp;nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a&nbsp;poslali jej kreslit po papíře palindromické boustrofédické texty. V&nbsp;projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v&nbsp;Linuxu může téct i&nbsp;pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v&nbsp;síťovém podpětí, probudili k&nbsp;životu hlas Kasandry v&nbsp;Piperu a&nbsp;zhmotnili partnerku Techné v&nbsp;jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s&nbsp;LoRA adaptery a&nbsp;týden jsme završili monumentálním spojením kosmické mechaniky a&nbsp;pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v&nbsp;reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a&nbsp;pražského větru, a&nbsp;jeho živé digitální dvojče jsme otevřeli světu na <a href="https://xn--peek-h6a.com/lagrange/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/lagrange/</a> i&nbsp;pro pozorovatele z&nbsp;Evropské kosmické agentury (ESA).
+
+Errata a&nbsp;omluva redakce: Z&nbsp;kruhů blízkých autorům se nám dostalo laskavého a&nbsp;s&nbsp;úsměvem míněného upozornění na nepřesnost v&nbsp;časové ose vzniku rozsáhlého rukopisu Nebezpečné knihy (Článek IV). V&nbsp;našem textu jsme otrocky převzali údaj o&nbsp;jedenácti letech podle staršího počítadla na webu. Ve skutečnosti však práce na díle probíhají nepřetržitě již od roku 2010 — rok 2026 je tak úctyhodným šestnáctým rokem (2010–2026) tohoto vyvzdorovaného titulu. Redakce se za nepozornost omlouvá, v&nbsp;archivním znění traktátu byla chronologie napravena. Zároveň s&nbsp;radostí kvitujeme připomenutí spřízněného odkazu na Poslední ping (posledniping.cz), jehož správcovská poetika zápasu s&nbsp;fyzickým železem a&nbsp;nočními restarty je naší podkrovní dílně nanejvýš blízká.
+
+Kalendářní poznámka ze strojovny (date +%W vs. date +%V): Kdo se dnes podíval na hodinky v&nbsp;Linuxu, narazil na půvabnou past mezi dvěma konvencemi počítání týdnů. Příkaz date +%W počítá pondělní týdny od nuly (dny před prvním pondělím roku spadají do týdne 00) — protože 1. leden 2026 připadl na čtvrtek, první pondělí bylo až 5. ledna a&nbsp;2. prosince 2026 tak stále vychází W48. Naproti tomu ISO 8601 (date +%V&nbsp;a&nbsp;Python isocalendar) čísluje od 01 už první týden se čtyřmi dny v&nbsp;novém roce, a&nbsp;proto už netrpělivě hlásí W49. Redakce se však nenechá popohnat o&nbsp;týden napřed žádným bruselským ISO kalendářem a&nbsp;drží se poctivého POSIXového date +%W: toto číslo zůstává Log_26_W48.
+
+Zároveň vás všechny znovu srdečně vybízím k&nbsp;přátelské kolaboraci — posílejte své depeše, postřehy, náměty na traktáty i&nbsp;reakce ze svých vlastních dílen a&nbsp;koutů světa. Konzdat vzniká a&nbsp;vychází neúprosně každý pátek přesně v&nbsp;16:00 CET.
+
+→ Přímý vstup do redakčního pultu (náměty, depeše, vkládání a&nbsp;úpravy): <a href="https://xn--peek-h6a.com/konzdat/admin.php" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/konzdat/admin.php</a>
+→ Katalog traktátů do čísla: <a href="https://xn--peek-h6a.com/konzdat/clanky/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/konzdat/clanky/</a>
+→ Živé digitální dvojče Lagrangeova spirografu: <a href="https://xn--peek-h6a.com/lagrange/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/lagrange/</a>
+→ Kniha návštěv a&nbsp;vzkazy pod čarou: <a href="https://xn--peek-h6a.com/konzdat/#reakce" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://pešek.com/konzdat/#reakce</a> | E-mail do strojovny: kof@pešek.com
+
+Zdravím všechny ze srdce a&nbsp;přeju příjemné, inspirativní a&nbsp;svobodné čtení.
+
+Pojďme to trochu rozbít))
+
+— kof &amp; Techné (τέχνη)</div>
+<div style='margin-top:10px; padding-top:8px; border-top:1px dashed #555; font-family:monospace; font-size:8pt; font-style:normal; display:flex; flex-wrap:wrap; gap:8px; align-items:center;'>
+<strong>⚡ ZAPOJTE SE DO PŘÍŠTÍHO ČÍSLA (PÁTEK 16:00):</strong>
+<a href='/konzdat/admin.php' style='background:#222; color:#fff; padding:3px 8px; text-decoration:none; font-weight:bold;'>[1. Redakční pult & Štěrbina u kamen (/konzdat/admin.php)]</a>
+<a href='#reakce' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[3. Rychlý vzkaz pod čarou (#reakce)]</a>
+<a href='mailto:kof@xn--peek-h6a.com?subject=Konzdat%20-%20namet%20do%20cisla' style='background:#eee; color:#111; border:1px solid #222; padding:2px 8px; text-decoration:none; font-weight:bold;'>[4. E-mail: kof@pešek.com]</a>
+</div>
+</div>
+<div class='box' style='border: 3px solid #222; box-shadow: 4px 4px 0px #222; margin-bottom: 18px; background: #e8e8e8;'>
+<h2>REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log_26_W51</h2>
+<div style='font-size:8pt; margin-bottom:10px; font-style:italic;'>Do současného čísla a výtisku vstupují články, které prošly redakčním schválením. Samostatný sedmidenní Perex flotily je dostupný na <a href='/konzdat/perex/' style='color:#004d40; font-weight:bold;'>pešek.com/konzdat/perex/</a>.</div>
+<div style='font-family:monospace; font-size:8pt;'><a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a></div>
+<article data-slug='01_prazdne_znaky_a_steganografie_botu' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
+<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>I</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG</h3></div>
+<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'> · <a href='/konzdat/clanky/01_prazdne_znaky_a_steganografie_botu/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/01_prazdne_znaky_a_steganografie_botu/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
+</div>
+<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Katalog skrytých znaků Unicode, tajná komunikace syntetických agentů, rozpad lexerů a&nbsp;etika neviditelnosti</div>
+<div class='art-two-col'>
+<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art01_unicode_stego.png' alt='NEVIDITELNÉ SPEKTRUM: TECHNIKA PRÁZDNÝCH ZNAKŮ, BOT-STEGANOGRAFIE A ZRADA WYSIWYG' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 1: Anatomie neviditelného spektra Unicode (ZWSP U+200B, ZWNJ U+200C, BOM U+FEFF) a&nbsp;kolize v&nbsp;lexikálním analyzátoru.</figcaption></figure>
+<p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<p>Zkopírujete z&nbsp;webu jeden řádek kódu, vložíte ho do terminálu a&nbsp;překladač zahlásí chybu na místě, kde nic není. Díváte se na čistý řádek. Překladač se dívá na tři bajty, které vy nevidíte. Oba máte pravdu, jen jeden z&nbsp;vás je člověk.</p>
+<p>Po desetiletí platila při práci s&nbsp;textem prostá úmluva: co vidíme na obrazovce nebo na papíře, odpovídá tomu, co leží v&nbsp;paměti stroje. Člověk píše slova, odděluje je mezerou a&nbsp;počítač převádí znaky jeden po druhém na čísla. V&nbsp;době sedmibitového kódu ASCII (1963–1968) nebylo v&nbsp;tabulce mnoho místa pro nejasnosti. Každé číslo od <code>32</code> do <code>126</code> mělo svůj jasný grafický tvar<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[1]</sup>.</p>
+<p>Do této rovnováhy se v&nbsp;posledních letech vkrádá zvláštní nešvar. Jde o&nbsp;takzvané neviditelné neboli nulové znaky standardu Unicode. Nenápadně ruší starou zásadu <em>WYSIWYG</em> (<em>What You See Is What You Get</em>). Dnes by se spíš hodilo <em>What You See Is Roughly What You Get</em>.</p>
+<h4>Neviditelný znak s&nbsp;dobrými úmysly</h4>
+<p>Buďme k&nbsp;tvůrcům norem spravedliví: tyto znaky nevznikly ze zlého úmyslu. Konsorcium Unicode na počátku devadesátých let navrhovalo jednotné kódování pro všechny jazyky světa<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[2]</sup>. Muselo obsáhnout stovky odlišných písem.</p>
+<p>Mnohá z&nbsp;nich, například arabština, perština nebo indické písmo dévanágarí, vyžadují jemné řízení spojování písmen. Dvě sousední písmena se v&nbsp;tisku buď spojí do jednoho grafického slitku (ligatury), nebo zůstanou oddělená, aniž by mezi nimi vznikla viditelná mezera. Pro tento typografický účel přibyla do tabulky celá rodina řídicích znaků s&nbsp;nulovou šířkou:</p>
+<ul>
+<li><strong>Zero-Width Space (ZWSP, <code>U+200B</code>, v&nbsp;UTF-8 bajty <code>0xE2 0x80 0x8B</code>):</strong> Znak pro povolený mezislovní zlom řádku, který na obrazovce nezabírá vůbec žádné místo.</li>
+<li><strong>Zero-Width Non-Joiner (ZWNJ, <code>U+200C</code>) a&nbsp;Zero-Width Joiner (ZWJ, <code>U+200D</code>):</strong> Neviditelné značky, které přikazují sazečskému stroji rozpojit nebo naopak spojit dva sousední znaky.</li>
+<li><strong>Word Joiner (<code>U+2060</code>) a&nbsp;Byte Order Mark (BOM, <code>U+FEFF</code>):</strong> Značka pořadí bajtů, která se při vložení doprostřed věty chová jako neviditelná nezlomitelná mezera.</li>
+<li><strong>Bidirectional Overrides (<code>U+202A</code> až <code>U+202E</code>, <code>U+2066</code> až <code>U+2069</code>):</strong> Řídicí znaky pro obousměrnou sazbu, které dokážou uprostřed řádku nepozorovaně otočit směr čtení zleva doprava na směr zprava doleva.</li>
+<li><strong>Variation Selectors (<code>U+FE00</code> až <code>U+FE0F</code>, <code>U+E0100</code> až <code>U+E01EF</code>):</strong> Hladina šestnácti a&nbsp;posléze dvou set padesáti šesti neviditelných příznaků, které se lepí za předchozí písmeno.</li>
+</ul>
+<h4>Šeptanda mezi stroji</h4>
+<p>Záludnost je v&nbsp;tom, že lidské oko tyto znaky nezaznamená, kdežto pro stroj jsou to plnohodnotná čísla jako každé jiné písmeno. Představme si, že znak <code>U+200B</code> znamená binární nulu (0) a&nbsp;znak <code>U+200C</code> binární jedničku (1). K&nbsp;zakódování jednoho bajtu tajné informace pak stačí osm neviditelných značek.</p>
+<p>Do obyčejné věty o&nbsp;počasí lze tak mezi slova poschovávat celé věty v&nbsp;binárním kódu. Věta „Zítra bude pod mrakem“ může nést víc informací než celá předpověď. Při přenosu N neviditelných znaků s&nbsp;abecedou o&nbsp;velikosti k&nbsp;nese každý znak \log_2(k) bitů. Při použití šestnácti selektorů variant <code>U+FE00..U+FE0F</code> je k=16, takže každý neviditelný znak nese přesně \log_2(16) = 4 bity skryté informace:</p>
+<div class="math-block" style="text-align:center; background:#dadada; padding:8px 12px; margin:10px 0; border-left:3px solid #222; border-top:1px solid #777; border-right:1px solid #777; border-bottom:1px solid #777; break-inside:avoid;"><img src="../../assets/math/math_1d82543e8d06.png" alt="C_{\text{stego}} = N \cdot \log_2(k)\quad [\text{bitů na odstavec}]" class="math-img" style="max-width:100%; height:auto; display:inline-block; vertical-align:middle;" /><div class="math-tex" style="display:none;">C_{\text{stego}} = N \cdot \log_2(k)\quad [\text{bitů na odstavec}]</div></div>
+<p>Kdysi to byla akademická hříčka kryptografů<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[3]</sup>. Dnes ji masově využívají automatizované skripty, reklamní sítě a&nbsp;velké jazykové modely jako neviditelný vodoznak (<em>syntactic watermarking</em>).</p>
+<p>Zkopírujete-li z&nbsp;webového rozhraní odstavec do poznámkového bloku, často si s&nbsp;ním přenesete i&nbsp;skrytý identifikátor relace, časovou známku nebo instrukci pro dalšího robota. Stroje si začaly psát poznámky na okraj lidského jazyka. Čtenář ani autor o&nbsp;nich nemají tušení, což je u&nbsp;poznámek na okraji novinka.</p>
+<h4>Trojský kůň v&nbsp;překladači a&nbsp;v&nbsp;terminálu</h4>
+<p>Horší je, když se takto okořeněný text dostane do zdrojového kódu nebo do příkazového řádku. Překladač neodhaduje lidské pohnutky. Jeho lexikální analyzátor (<em>lexer</em>) čte proud bajtů s&nbsp;mechanickou doslovností úředníka, který nepřijme formulář s&nbsp;kaňkou:</p>
+<ul>
+<li><strong>Překladače jazyka C (<code>gcc</code>, <code>clang</code>):</strong> Narazí-li kompilátor v&nbsp;kódu mimo textový řetězec na nezlomitelnou mezeru (<code>0xC2 0xA0</code>) nebo na nulový znak <code>U+200B</code> zkopírovaný z&nbsp;webové dokumentace, okamžitě zastaví překlad s&nbsp;chybovým hlášením <code>error: stray '\342' in program</code>. V&nbsp;běžném editoru přitom vidíte čistý řádek bez jediné chyby.</li>
+<li><strong>Python a&nbsp;odsazování bloků:</strong> V&nbsp;jazyce Python určují prázdné znaky na začátku řádku samotnou logiku a&nbsp;strukturu programu. Připlete-li se mezi běžné mezery (<code>0x20</code>) jediný neviditelný znak, skončí skript chybou <code>SyntaxError: invalid non-printable character U+200B</code>.</li>
+<li><strong>Příkazový řádek (Bash / POSIX sh):</strong> Neviditelný znak přilepený na konec prvního řádku skriptu (<code>#!/bin/bash\u200b</code>) způsobí, že jádro Linuxu při spuštění ohlásí zdánlivě nesmyslnou chybu <code>bad interpreter: No such file or directory</code>. Systém totiž na disku hledá program, jehož jméno končí třemi neviditelnými bajty. Nenajde ho a&nbsp;má pravdu.</li>
+<li><strong>Útok typu Trojan Source (CVE-2021-42574):</strong> Jak popsali výzkumníci z&nbsp;univerzity v&nbsp;Cambridge<sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[4]</sup>, pomocí obousměrných znaků <code>U+202E</code> (Right-to-Left Override) lze napsat zdrojový kód v&nbsp;jazyce C nebo Rust tak, že lidský kontrolor vidí na obrazovce neškodnou poznámku v&nbsp;komentáři, zatímco překladač vidí a&nbsp;přeloží výkonný příkaz, který přeskočí ověření hesla.</li>
+</ul>
+<h4>Hygiena textu: filtr v&nbsp;rouře</h4>
+<p>Chceme-li důvěřovat tomu, co čteme, píšeme a&nbsp;kompilujeme, musíme trvat na starém inženýrském pravidle. Co je uloženo v&nbsp;souboru, musí být vidět i&nbsp;očima. Černé pasažéry v&nbsp;souboru odhalíte, když ho v&nbsp;terminálu proženete klasickým unixovým filtrem <code>cat -A</code> nebo <code>od -tx1 -tc</code>. Tam se neviditelné znaky konečně ukážou v&nbsp;celé své nahotě, jako osmičkové kódy.</p>
+<p>V&nbsp;naší síti jsme šli o&nbsp;krok dál. Nasadili jsme drobný démon <code>clip-sanitizer</code><sup style="font-family:\'IBM Plex Mono\', monospace; font-size:7pt; font-weight:bold;">[5]</sup>. Sleduje události schránky X11 přes <code>clipnotify</code> a&nbsp;každý zkopírovaný text v&nbsp;milisekundě očistí od nulových a&nbsp;řídicích znaků Unicode:</p>
+<pre><code>sed &#x27;s/[\xe2\x80\x8b-\xe2\x80\x8f\xe2\x80\xaa-\xe2\x80\xae\xef\xbb\xbf]//g&#x27;</code></pre>
+<p>Zní to jako drobná technická obrana. Jde ale o&nbsp;elementární hygienu myšlení. Text má zůstat tím, čím byl od vynálezu knihtisku: poctivým a&nbsp;čitelným záznamem lidské řeči. Ne neviditelným kanálem pro šepot cizích automatů. Ti ať si šeptají někde jinde, nejlépe v&nbsp;sedmibitovém ASCII.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> American Standards Association: <em>USA Standard Code for Information Interchange (USASCII, ANSI X3.4-1968)</em>. Základní 7bitová tabulka tisknutelných a&nbsp;řídicích znaků.</li>
+<li><strong>[2]</strong> The Unicode Consortium: <em>The Unicode Standard, Version 15.1 — Core Specification</em>, kap. 23 (<em>Special Areas and Format Characters: Zero-Width Spaces, Joiners, and Bidirectional Ordering</em>), Mountain View, CA.</li>
+<li><strong>[3]</strong> Petitcolas, Fabien A. P., Anderson, Ross J. &amp; Kuhn, Markus G.: <em>Information Hiding — A&nbsp;Survey</em>. Proceedings of the IEEE, roč. 87, č. 7, s. 1062–1078, červenec 1999.</li>
+<li><strong>[4]</strong> Boucher, Nicholas &amp; Anderson, Ross: <em>Trojan Source: Invisible Vulnerabilities</em>. University of Cambridge Computer Laboratory, CVE-2021-42574 / CVE-2021-42694, listopad 2021.</li>
+<li><strong>[5]</strong> Zdrojový skript <code>/home/kof/bin/clip-sanitizer</code> a&nbsp;služba <code>clip-sanitizer.service</code> běžící nad X11 schránkou flotily (<code>t520</code>, <code>bazina</code>), listopad 2026.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+</div>
+</article>
+<article data-slug='38_energeticka_sobestacnost_usti_nad_labem_marianska_skala' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
+<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XXXVIII</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>ENERGETICKÁ SOBĚSTAČNOST ÚSTÍ NAD LABEM: LITHIOVÉ KAVERNY, SETRVAČNÍKY A ŽIRAFY V ODPADNÍM TEPLE MARIÁNSKÉ SKÁLY</h3></div>
+<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'> · <a href='/konzdat/clanky/38_energeticka_sobestacnost_usti_nad_labem_marianska_skala/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/38_energeticka_sobestacnost_usti_nad_labem_marianska_skala/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
+</div>
+<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Jak z&nbsp;vykutého znělcového kráteru 120 metrů nad Labem udělat čtyřpatrový městský organismus: až 4,1 MWp hexagonální solární střecha nad ZOO, až 200 MWh krušnohorského lithia v&nbsp;podzemí, vakuové setrvačníky držící síťových 50 Hz a&nbsp;návratnost kolem pěti let v&nbsp;kraji, kde se dotace jinak mění v&nbsp;rozhledny a&nbsp;powerpointy.</div>
+<div class='art-two-col'>
+<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/marianska_skala_usti_dither.png' alt='ENERGETICKÁ SOBĚSTAČNOST ÚSTÍ NAD LABEM: LITHIOVÉ KAVERNY, SETRVAČNÍKY A ŽIRAFY V ODPADNÍM TEPLE MARIÁNSKÉ SKÁLY' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 38: Vizualizace Mariánské skály nad Labem — hexagonální solární zastřešení rozšíření ZOO (67 325 m²), portál silničního tunelu v&nbsp;ose Mariánského mostu a&nbsp;podzemní energetický uzel ve znělcovém masivu (studie 2019-09-U, Ing. arch. Miroslav Pešek; 1-bit Floyd–Steinberg Xerox).</figcaption></figure>
+<p>Když ráno stojíte u&nbsp;hladiny Labe na kótě 124 metrů nad mořem a&nbsp;díváte se přes bílý zavěšený pylon Mariánského mostu nahoru, vidíte něco, co by v&nbsp;jakékoli jiné evropské zemi dávno vyvolalo drobnou urbanistickou revoluci — a&nbsp;v&nbsp;Česku zatím vyvolalo především pokrčení ramen. Přímo v&nbsp;ose mostu a&nbsp;páteřního železničního koridoru se sto dvacet metrů nad řekou tyčí znělcový masiv Mariánské skály a&nbsp;v&nbsp;něm zeje obří vykutý kráter bývalého lomu o&nbsp;rozloze 67 325 m² (6,73 hektaru).</p>
+<p>Ústí nad Labem — město zhruba devadesáti tisíc obyvatel, jehož domácnosti spotřebují kolem <strong>380 MWh elektřiny denně</strong> a&nbsp;celé město i&nbsp;s&nbsp;průmyslem zhruba <strong>1 370 MWh/den</strong> — má zvláštní osud. Republika si na něj vzpomene většinou ve dvou okamžicích: když potřebuje dramatický podkres pro reportáž o&nbsp;„strukturálně postiženém uhelném regionu“, nebo když z&nbsp;Operačního programu Spravedlivá transformace (OPST) vyteče další dotace na strategický powerpoint o&nbsp;„vodíkovém údolí budoucnosti“, po kterém na nádraží pořád fouká úplně stejný prosincový vítr od Střekova.</p>
+<p>A&nbsp;přitom přímo na stole leží desetistránková urbanisticko-energetická studie (<strong>studie 2019-09-U</strong>, Ing. arch. Miroslav Pešek, dostupná i&nbsp;s&nbsp;deseti výkresy a&nbsp;řezy v&nbsp;archivu na <a href="https://mirek-pesek.cz/gallery.php?dir=data%2Fu%2F2019-09-U&amp;title=Mari%C3%A1nsk%C3%A1%20sk%C3%A1la&amp;back=urbanismus.html" target="_blank" style="color:#111; text-decoration:underline;">mirek-pesek.cz</a>), která místo záboru další orné půdy za městem dělá naprostý opak: těžkou dopravu a&nbsp;výkonovou energetiku schovává dovnitř znělcové skály a&nbsp;povrch kráteru vrací lidem, stromům a&nbsp;zvířatům jako rozšíření ústecké zoologické zahrady.</p>
+<h4>Čtyři patra jedné skály (od 124 po 214 m n. m.)</h4>
+<p>Základní nápad je tak prostý, až skoro uráží moderní zvyk stavět pro každou funkci zvláštní plechovou halu na poli za městem. Znělcový masiv Mariánské skály je vertikálně rozvrstven do čtyř propojených úrovní:</p>
+<ul>
+<li><strong>4. úroveň (dole — páteřní doprava):</strong> Přímé tunelové pokračování Mariánského mostu. Vjezdový portál leží hned za mostem na kótě <strong>~148,00 m n. m.</strong> (příčný řez 04) a&nbsp;zhruba kilometrový ražený tunel stoupá masivem až na horní uliční síť a&nbsp;okružní křižovatku na kótě <strong>213–214 m n. m.</strong> (řez 21). Tudy současně vedou silnoproudé kabely k&nbsp;městským rozvodnám.</li>
+<li><strong>3. úroveň (kóta ~167,70 m n. m.):</strong> Podzemní městské garáže P+R (~500 stání) pro centrum i&nbsp;návštěvníky ZOO, vybavené rychlonabíjecími DC huby o&nbsp;výkonu <strong>150–300 kW</strong>.</li>
+<li><strong>2. úroveň (technologické kaverny ve znělci):</strong> Požárně oddělené podzemní lodě přímo pod dnem lomu, v&nbsp;nichž pracuje dvouvrstvé akumulační srdce — <strong>české lithium (LFP BESS)</strong> a&nbsp;<strong>vakuové setrvačníky (FESS)</strong>.</li>
+<li><strong>1. úroveň (povrch kráteru, 67 325 m²):</strong> Rozšíření ústecké ZOO pod lehkou modulární hexagonální „stromovou“ konstrukcí, jejíž rozvětvené sloupy minimalizují zábor výběhů, propouštějí rozptýlené denní světlo a&nbsp;nahoře nesou integrovanou fotovoltaiku (BIPV / FVE).</li>
+</ul>
+<p>Žádný zohyzděný horizont. Žádná nová rozvodna na louce. Veškeré silnoproudé bzučení, střídače, baterie i&nbsp;auta zmizí ve znělci a&nbsp;ze břehu Labe zůstane jen čistá geometrie šestiúhelníkové klenby v&nbsp;koruně lomu.</p>
+<h4>Solární střecha bez katalogových pohádek (900–950 kWh/kWp/rok)</h4>
+<p>Každý druhý prodejce fotovoltaiky by do takového kráteru bez mrknutí oka nakreslil výnosy jako v&nbsp;jižní Andalusii. Studie Mariánské skály je naopak až bolestně střízlivá: vysoké skalní stěny bývalého lomu odřezávají nízké ranní, večerní i&nbsp;zimní slunce, takže se reálně počítá s&nbsp;měrným výnosem <strong>900–950 kWh/kWp/rok</strong>. Hexagonální geometrie střešních polí (výkres <code>2019-09-U-007</code>) přitom není jen hezká pro oko — dovoluje rozdělit panely na menší stringy s&nbsp;optimizéry, aby stín skalního okraje nesrazil výkon osluněného středu.</p>
+<p>Pro další stupně dokumentace leží na stole dvě jasně spočítané varianty zastřešení (pokrývající 25–35 % plochy kráteru):</p>
+<ul>
+<li><strong>Varianta A&nbsp;— Střízlivá (BIPV):</strong> ~15 000 m² polopropustných sklo-sklo modulů (~140 Wp/m²), instalovaný výkon <strong>~2,1 MWp</strong>, roční výroba <strong>1,9–2,0 GWh/rok</strong> (typický letní den 10–11 MWh, zimní den 1–1,5 MWh).</li>
+<li><strong>Varianta B — Rozšířená (kombinovaná):</strong> ~25 000 m² plných a&nbsp;BIPV modulů (~165 Wp/m²), instalovaný výkon <strong>~4,1 MWp</strong>, roční výroba <strong>3,7–3,9 GWh/rok</strong> (typický letní den 19–22 MWh, zimní den 2–3 MWh).</li>
+</ul>
+<p>Kromě kilowattů myslí projekt i&nbsp;na realitu, kterou rendery v&nbsp;soutěžích obvykle cudně retušují: sklo-sklo panely přitěžují prostorovou příhradovinu o&nbsp;<strong>20–25 kg/m²</strong>, trychtýřovitý kráter umí nepříjemně vířit vítr i&nbsp;nerovnoměrně ukládat sníh, a&nbsp;minimální samočisticí sklon <strong>10–15°</strong> doplněný údržbovými lávkami tu není kvůli designu, ale kvůli velmi konkrétnímu součtu ústeckého prachu a&nbsp;ptačího trusu ze zoologické zahrady.</p>
+<h4>Dolní a&nbsp;horní propust na 50 Hz: České lithium a&nbsp;vakuové setrvačníky</h4>
+<p>Tady se urbanismus potkává s&nbsp;naším vlastním 50Hz řemeslem z&nbsp;Observatoře. Pro devadesátitisícové město nejde postavit soběstačnost ani stabilitu sítě na jediné zázračné technologii. Mechanické setrvačníky ve vakuu (třídy Chakratec / ZOOZTER-100: 100 kW / 25 kWh) sice vydrží přes <strong>200 000 cyklů</strong> bez chemické degradace a&nbsp;reagují v&nbsp;milisekundách, ale mají trvalé samovybíjení <strong>1–1,5 % za hodinu</strong>. Kdo by jimi zkoušel držet noční zálohu celého Ústí, musel by jich do skály nacpat tisíce a&nbsp;pálil by megawatty naprázdno v&nbsp;ložiskách.</p>
+<p>Kaverny Mariánské skály proto fungují jako čistý dvoupásmový filtr:</p>
+<ol>
+<li><strong>Výkonová vrstva — Vakuové setrvačníky (FESS, „horní propust“):</strong> V&nbsp;milisekundách pohlcují krátké prudké špičky z&nbsp;150–300kW rychlonabíječek v&nbsp;garážích, rekuperaci velkých výtahů ve svislých šachtách, rychlé přelety mraků nad FVE i&nbsp;trakční rázy železničního koridoru u&nbsp;řeky. Tím šetří chemii baterií před smrtícími mikrocykly a&nbsp;stabilizují kmitočet <strong>50 Hz</strong>.</li>
+<li><strong>Kapacitní vrstva — České lithium (LFP BESS, „dolní propust“):</strong> Stacionární bateriové bloky chemie LiFePO4 — v&nbsp;ideálním případě přímo napojené na regionální řetězec <strong>Cínovec–Prunéřov</strong>, tedy na krušnohorské lithium ležící doslova za kopcem — drží objem na hodiny až dny s&nbsp;minimálním samovybíjením <strong>0,05–0,15 %/den</strong>.</li>
+</ol>
+<p>V&nbsp;podzemí skály jsou spočítány dva konkrétní stupně nasazení:</p>
+<ul>
+<li><strong>Scénář 1A — Soběstačný uzel (ZOO + tunel + garáže):</strong> <strong>15–20 MWh LFP</strong> (~3–4 kontejnerové bloky, které pojmou celou letní denní výrobu střechy pro noční provoz) + <strong>4–6 setrvačníků</strong> (400–600 kW / 100–150 kWh) v&nbsp;jediné technologické lodi o&nbsp;ploše 400–600 m² (výrub ~3–4 tis. m³ znělce).</li>
+<li><strong>Scénář 1B — Městský uzel Ústí (noční záloha domácností):</strong> <strong>100–200 MWh LFP</strong> (~20–45 bloků, nabíjených lokální FVE i&nbsp;přebytky ze sítě přes páteřní rozvodny) + <strong>10–20 setrvačníků</strong> (1–2 MW / 250–500 kWh) ve dvou až třech požárně oddělených lodích o&nbsp;ploše 2 500–5 000 m² (výrub ~15–30 tis. m³).</li>
+</ul>
+<h4>Žirafy v&nbsp;odpadním teple ČEPS (a&nbsp;proč znělec miluje 10–15 °C)</h4>
+<p>Největší ironií i&nbsp;největší krásou celého návrhu je termodynamika. Znělcový masiv si celoročně drží stabilní teplotu <strong>10–15 °C</strong> — ideální přirozený chladič pro vakuová čerpadla setrvačníků i&nbsp;bateriové bloky (za předpokladu poctivé drenáže průsakové vody a&nbsp;odvlhčování kolem silnoproudých rozvaděčů).</p>
+<p>Při cyklování lithiového úložiště a&nbsp;výkonové elektroniky přitom ze zákona vzniká zhruba <strong>10–12 % odpadního nízkopotenciálního tepla</strong>. Jinde se s&nbsp;ním nákladně pere klimatizace a&nbsp;fouká ho pánubohu do oken. V&nbsp;Mariánské skále u&nbsp;20MWh uzlu jde zhruba o&nbsp;<strong>2 MWh tepla denně</strong> a&nbsp;u&nbsp;200MWh městského uzlu dokonce až o&nbsp;<strong>20 MWh tepla každý den</strong>. Přes svislé komunikační a&nbsp;technologické šachty vedoucí ze skály přímo vzhůru do kráteru toto teplo přeberou tepelná čerpadla voda–voda a&nbsp;celoročně vytopí tropické pavilony a&nbsp;zázemí ZOO.</p>
+<p>Je v&nbsp;tom přesně ten druh černého, přitom dokonale racionálního humoru, jaký má příroda nejradši: hluboko v&nbsp;kameni vyrovnává česká baterie výkyvy evropské přenosové soustavy, a&nbsp;o&nbsp;padesát metrů výš se v&nbsp;jejím zbytkovém teple pod skleněnými šestihrany vyhřívá lemur a&nbsp;krokodýl.</p>
+<p>Požární bezpečnost tu přitom nejde ošidit žádnou brožurou: i&nbsp;když je chemie LFP tepelně výrazně stabilnější než NMC, bateriové kaverny nesmí sdílet vzduchotechniku ani únikové cesty se silničním tunelem či garážemi. Vyžadují přísné sekcionování po <strong>2–5 MWh</strong>, nezávislý nucený odtah zplodin vyvedený mimo trasy návštěvníků ZOO a&nbsp;stabilní hasicí zařízení (vodní mlha / záplavový systém).</p>
+<h4>Tvrdá ekonomika ČR 2026: oddělit výnosný uzel od veřejné stavby</h4>
+<p>Aby zastupitelstvo ani investoři neupadli do oblíbené české pasti, kde se všechno slije do jednoho neprůhledného čísla a&nbsp;pak se dvacet let nedělá nic, dělí ekonomický model (v&nbsp;cenách ČR 2026) projekt účetně na tři nezávislé pilíře:</p>
+<pre><code>PILÍŘ / SCÉNÁŘ             CAPEX         DOTACE              EBITDA/ROK   NÁVRATNOST (BEZ / S DOT.)
+---------------------------------------------------------------------------------------------------
+1A. Soběstačný uzel        ~262 mil. Kč  ModFond RES+/OPST   ~30 mil. Kč  ~8,7 let / ~5,3–5,8 let
+    (2,1 MWp + 20 MWh +                  (35–45 %)                        (IRR ~14–17 %)
+     0,5 MW FESS, 3,5 tis. m³)
+
+1B. Městský uzel Ústí      ~1,17 mld. Kč ModFond RES+/OPST   ~154 mil. Kč ~7,6 let / ~4,7–5,3 let
+    (4,1 MWp + 150 MWh +                 (30–40 %)                        (IRR ~16–20 %)
+     1,5 MW FESS, 22 tis. m³)
+
+2.  P+R garáže + DC hub    ~620 mil. Kč  IROP P+R (70–85 %)  ~22 mil. Kč  ~28 let / ~5–8 let
+    (~500 stání, 150–300 kW)                                              (podíl města)
+
+3.  Tunel + rozšíření ZOO  2,4–3,7 mld.  SFDI/ŘSD/OPD +      veřejný      veřejná stavba (CBA),
+    (~1 km tunel + 6,73 ha)              OPST (75–85 %)      užitek +     spoluúčast ~15–25 %
+                                                             15–30 mil. ZOO</code></pre>
+<p>Model je postavený záměrně konzervativně: počítá s&nbsp;podzemní cenou LFP BESS <strong>4,3–5,0 mil. Kč/MWh</strong> (včetně požárního dělení, SHZ a&nbsp;VN/VVN vyvedení), ražbou a&nbsp;vystrojením kaverny ve znělci <strong>14–16 tis. Kč/m³</strong>, setrvačníkem ~5 mil. Kč/ks i&nbsp;s&nbsp;rezervou v&nbsp;OPEX na obnovu článků po 12–15 letech (6,5 mil. Kč/rok u&nbsp;1A, 35 mil. Kč/rok u&nbsp;1B). U&nbsp;výnosů flexibility po LEX OZE III uvažuje opatrných <strong>1,0–1,4 mil. Kč/MWh/rok</strong> (SVR ČEPS + vnitrodenní arbitráž po podílu agregátora) plus úsporu odpadního tepla pro ZOO (1 500–1 800 Kč/MWh).</p>
+<p>A&nbsp;tady přichází rozhodující zátěžový test pro město: i&nbsp;kdyby výnosy ze služeb výkonové rovnováhy ČEPS klesly o&nbsp;<strong>dalších 30 %</strong> pod tenhle už tak opatrný scénář, návratnost Městského uzlu 1B s&nbsp;dotací pořád zůstává na <strong>7–7,5 letech</strong> — tedy hluboko pod patnáctiletou životností LFP baterií. Město navíc nemusí Pilíř 1 financovat z&nbsp;vlastní kapsy: může ho dát formou koncese či práva stavby energetickému investorovi a&nbsp;inkasovat <strong>10–25 mil. Kč ročně</strong> do městského rozpočtu, k&nbsp;tomu levnou energii a&nbsp;teplo pro ZOO a&nbsp;spolufinancování vjezdového portálu.</p>
+<h4>Kámen nad řekou nepotřebuje další brožuru</h4>
+<p>Ústí nad Labem má pověst města, ze kterého se odjíždí vlakem do Prahy nebo do Drážďan, zatímco se za oknem míhají komíny, skály a&nbsp;řeka. Jenže přesně tady, v&nbsp;úzkém hrdle labského údolí, se sbíhá všechno, z&nbsp;čeho vzniká skutečná energetická suverenita příštího půlstoletí: znělcový masiv s&nbsp;celoroční stabilní teplotou, železniční koridor, páteřní rozvodny, krušnohorské lithium pár desítek kilometrů severně a&nbsp;připravený brownfield uprostřed města, který nepotřebuje vyasfaltovat jedinou novou louku.</p>
+<p>Celá studie <code>2019-09-U</code> Ing. arch. Miroslava Peška leží hotová, spočítaná a&nbsp;veřejně přístupná včetně deseti výkresů, řezů a&nbsp;3D modelů. Nejde o&nbsp;sci-fi z&nbsp;Dubaje ani o&nbsp;předvolební plakát. Jde o&nbsp;přesný stavební řez jedné konkrétní české skály. Zbývá jediná drobnost — aby se někdo v&nbsp;Ústí zvedl od prezentace o&nbsp;budoucnosti uhelného kraje, podíval se z&nbsp;okna na Mariánskou skálu a&nbsp;zadal inženýrsko-geologický průzkum dřív, než tu díru ve znělci někdo zasype další studií proveditelnosti.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+</div>
+</article>
+<article data-slug='39_kyberutok_na_statni_servery_10_prosince_2026' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
+<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XXXIX</span><h3 style='margin:0; font-size:10.5pt; color:#111;'>DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026</h3></div>
+<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'> · <a href='/konzdat/clanky/39_kyberutok_na_statni_servery_10_prosince_2026/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/39_kyberutok_na_statni_servery_10_prosince_2026/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
+</div>
+<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Faktická inventura prosincového úderu na infrastrukturu Ministerstva vnitra ČR: proč v&nbsp;pátek zhasly eDoklady, Portál občana, přepážky dokladů i&nbsp;pražské modré zóny, jak do toho zapadá kritická zranitelnost NemesIIS (CVE-2026-142748, CVSS 9.8), co spolehlivě přežilo na papíře a&nbsp;proč se digitální stát nesmí zhroutit kvůli jedné vytažené zástrčce.</div>
+<div class='art-two-col'>
+<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art39_statni_servery_blackout_2026.png' alt='DEN, KDY STÁT VYTÁHL SÍŤOVÝ KABEL: ZPRÁVA O KYBERÚTOKU NA STÁTNÍ SERVERY ZE 10. PROSINCE 2026' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 39: Kaskáda výpadku státní infrastruktury ČR 10.–11. prosince 2026 — preventivní odpojení sítí Ministerstva vnitra, dopad na DIA, magistráty a&nbsp;Finanční správu versus izolované tísňové linky IZS a&nbsp;papírové matriky (1-bit Floyd–Steinberg Xerox).</figcaption></figure>
+<p>Ve čtvrtek <strong>10. prosince 2026</strong> v&nbsp;podvečer udělala Česká republika v&nbsp;digitálním prostoru jedinou věc, která spolehlivě funguje od roku 1969, když někdo klepe na dveře serverovny páčidlem: vytáhla síťový kabel. Reakce <strong>Ministerstva vnitra ČR</strong> na velmi razantní kybernetický útok byla rychlá a&nbsp;z&nbsp;pohledu ochrany dat pravděpodobně jediná rozumná — v&nbsp;pátek ráno <strong>11. prosince</strong> však zároveň předvedla v&nbsp;přímém přenosu, jak křehká je pavučina propojeného českého e-governmentu.</p>
+<p>Zhasl web vnitra, policie i&nbsp;hasičů. Zhasl <strong>Portál občana</strong>, <strong>Portál veřejné správy</strong> i&nbsp;mobilní aplikace <strong>eDoklady</strong>. Po celé republice se zastavily přepážky pro vydávání občanských průkazů, pasů i&nbsp;řidičáků, zavřela se cizinecká pracoviště a&nbsp;na pražských ulicích přestal fungovat systém zón placeného stání — což byl patrně jediný okamžik celého pátku, kdy řidiči na Vinohradech a&nbsp;Žižkově zvedli oči k&nbsp;nebi a&nbsp;tiše poděkovali neznámému útočníkovi za dočasný moratoriální klid od parkovacích pokut.</p>
+<p>Pojďme si bez paniky, ale s&nbsp;přesností lodního deníku rozložit na stůl ověřená fakta z&nbsp;9. až 11. prosince 2026.</p>
+<h4>Časová osa incidentu (9.–14. prosince 2026)</h4>
+<p>Incident nepřišel z&nbsp;čistého nebe. Odehrál se na konci mimořádně napjatých dvou týdnů v&nbsp;české státní správě:</p>
+<ul>
+<li><strong>Přelom listopadu a&nbsp;prosince 2026:</strong> Krátkodobý výpadek Portálu občana a&nbsp;aplikace eDoklady; na začátku prosince vydává <strong>NÚKIB</strong> mimořádně závažné varování před aktivně zneužívanou kritickou zranitelností v&nbsp;prostředí Microsoft IIS / ASP.NET (<code>CVE-2026-142748</code>, „NemesIIS“).</li>
+<li><strong>Středa 9. prosince 2026:</strong> Ministerstvo vnitra preventivně odstavuje svůj portál formulářů kvůli nově zjištěným zranitelnostem.</li>
+<li><strong>Čtvrtek 10. prosince 2026 (odpoledne a&nbsp;podvečer):</strong> Ministerstvo vnitra detekuje rozsáhlý a&nbsp;velmi razantní kybernetický útok na své servery a&nbsp;síťovou infrastrukturu. Resort včas zasahuje a&nbsp;přistupuje k&nbsp;<strong>plošnému preventivnímu odpojení</strong> propojených systémů a&nbsp;sítí od veřejného internetu. Souběžně zaznamenává dočasná omezení také <strong>Finanční správa</strong> a&nbsp;přihlašování do portálu <strong>MOJE daně</strong>. <strong>Digitální a&nbsp;informační agentura (DIA)</strong> v&nbsp;návaznosti na odpojení sítí vnitra odstavuje klíčové občanské portály.</li>
+<li><strong>Noc ze čtvrtka 10. na pátek 11. prosince:</strong> Technici krizového štábu dostávají zpět do provozu <strong>základní registry</strong>.</li>
+<li><strong>Pátek 11. prosince 2026 (ráno a&nbsp;dopoledne):</strong> Znovu nabíhá <strong>Národní identitní autorita (NIA)</strong> a&nbsp;vybrané úřady postupně obnovují příjem žádostí o&nbsp;doklady, drtivá většina správních evidencí ale zůstává silně omezená. Ministr vnitra <strong>Lubomír Metnar</strong> (ANO) na mimořádné tiskové konferenci potvrzuje, že útok měl razanci srovnatelnou se zásahy proti evropským institucím či státní infrastruktuře v&nbsp;Řecku a&nbsp;Polsku, že <strong>k&nbsp;úniku citlivých dat občanů pravděpodobně nedošlo</strong> a&nbsp;že cílem je plně obnovit většinu agend do <strong>pondělí 14. prosince 2026</strong>.</li>
+</ul>
+<h4>Kaskáda dopadů: co všechno padlo a&nbsp;co zůstalo stát</h4>
+<p>Když se odpojí jádro jednoho ministerstva, ukáže se bez milosti, na čem všem dnes visí běžný provoz země:</p>
+<ol>
+<li><strong>Digitální služby státu (DIA a&nbsp;rezortní portály):</strong> Nedostupný <strong>Portál občana</strong>, <strong>Portál veřejné správy</strong> a&nbsp;aplikace <strong>eDoklady</strong>. Výpadek <strong>Identity občana</strong> a&nbsp;základních registrů ochromil přihlašování i&nbsp;do externích rezortních služeb — mimo jiné do <strong>Portálu dopravy</strong> a&nbsp;do portálu <strong>MOJE daně</strong> (úvodní stránky Finanční správy zůstaly technicky načitatelné, ale elektronické ověření totožnosti do Daňové informační schránky narazilo na zavřenou bránu).</li>
+<li><strong>Úřady, magistráty a&nbsp;cizinecká agenda:</strong> V&nbsp;pátek 11. prosince nebylo možné na úřadech po celé ČR standardně vyřídit <strong>občanské průkazy, cestovní pasy, řidičské průkazy</strong> ani úkony v&nbsp;<strong>evidenci obyvatel</strong>. Uzavřena zůstala i&nbsp;pracoviště <strong>cizinecké agendy (OAMP)</strong>. Část úřadů přešla na nouzový offline režim.</li>
+<li><strong>Weby a&nbsp;interní provoz bezpečnostních složek:</strong> Mimo provoz se ocitly oficiální weby <strong>Ministerstva vnitra, Policie ČR a&nbsp;Hasičského záchranného sboru ČR</strong>. Zásadní dobrá zpráva: <strong>tísňové linky 112, 150 a&nbsp;158 i&nbsp;operační řízení IZS fungovaly zcela bez omezení.</strong> Na ulici se však výpadek přece jen dotkl interních policejních a&nbsp;hasičských systémů — lustrace osob v&nbsp;terénu běžely pomaleji a&nbsp;<strong>bez fotografií</strong>, komplikovaný byl i&nbsp;přístup do rejstříku trestů, datových zpráv či ekonomických a&nbsp;personálních agend.</li>
+<li><strong>Dvě tichá vítězství analogového světa:</strong> Plánované páteční <strong>svatby</strong> se konaly naprosto normálně — úřady sáhly po starém dobrém papíru a&nbsp;údaje zapíšou do registrů dodatečně po obnově. A&nbsp;v&nbsp;Praze přestal účtovat systém zón placeného stání, takže město po dobu výpadku řidiče nepokutovalo.</li>
+</ol>
+<p>Je v&nbsp;tom jemný, téměř čapkovský detail naší doby: policejní hlídka si na pár hodin vyzkoušela práci z&nbsp;roku 1988 bez fotky na displeji, novomanželé zjistili, že platnost slibu naštěstí pořád drží inkoust v&nbsp;matrice spíš než JSON v&nbsp;cloudu, a&nbsp;tísňová linka 158 přežila přesně proto, že není přilepená k&nbsp;veřejnému webovému portálu.</p>
+<h4>Technický kontext: přízrak „NemesIIS“ (CVE-2026-142748, CVSS 9.8)</h4>
+<p>Tady je nutné držet přísnou novinářskou disciplínu a&nbsp;oddělit potvrzená fakta od kontextu: <strong>přesný vektor průniku ze 10. prosince ani jeho původce zatím nebyly oficiálně oznámeny.</strong> Incident vyšetřuje krizový štáb Ministerstva vnitra společně s&nbsp;<strong>NÚKIB</strong>, <strong>Policií ČR (NCTEKK)</strong> a&nbsp;<strong>zpravodajskými službami</strong>. NÚKIB potvrdil úzkou spolupráci s&nbsp;dotčenými resorty, k&nbsp;živému incidentu se však ze zákona podrobněji nevyjadřuje. Ministr Metnar zatím uvedl pouze to, že útok necílil na jeden izolovaný systém.</p>
+<p>Současně je ale zřejmé, v&nbsp;jakém terénu úder přišel. Těsně před incidentem vydal NÚKIB kritické varování před zranitelností přezdívanou <strong>„NemesIIS“ (<code>CVE-2026-142748</code>)</strong> se skóre <strong>CVSS 9.8 (kritická)</strong> v&nbsp;prostředí <strong>Microsoft IIS a&nbsp;ASP.NET</strong>:</p>
+<pre><code>IDENTIFIKÁTOR:  CVE-2026-142748 (&quot;NemesIIS&quot;)  //  CVSS 9.8 (KRITICKÁ)
+KLASIFIKACE:    CWE-94 — vzdálené spuštění kódu (RCE) bez autentizace
+MECHANIKA:      Chyba v procesu dynamické kompilace kódu v ASP.NET;
+                zneužitelná JEDINÝM speciálně upraveným HTTP požadavkem.
+DOTČENÉ VERZE:  Microsoft .NET Framework 3.5, 4.6.2, 4.7, 4.7.1, 4.7.2, 4.8, 4.8.1
+STAV V TERÉNU:  NÚKIB potvrdil aktivní zneužívání + veřejné PoC exploity.
+MITIGACE:       Okamžitá instalace prosincových záplat Microsoftu + kontrola IoC.</code></pre>
+<p>Ať už vyšetřování NCTEKK nakonec potvrdí zneužití <code>CVE-2026-142748</code>, jiného vstupního bodu, nebo kombinovanou operaci, technologická pravda leží na stole nahá: značná část české veřejné správy stále běží na starších a&nbsp;středních vrstvách Windows Server / IIS / .NET Framework vystavených do internetu a&nbsp;zároveň je srostlá do jednoho citlivého nervového uzlu. Když v&nbsp;takové architektuře zahoří podezření na průnik jediným HTTP požadavkem, správci nemají jemný skalpel — mají jen hlavní jistič.</p>
+<h4>Co si z&nbsp;toho odnést do kapsy (a&nbsp;do dalšího desetiletí)</h4>
+<p>Je snadné se z&nbsp;bezpečí teplé klávesnice posmívat úřadům, ale poctivý pohled vidí dvě věci najednou. Zaprvé: krizové týmy, technici, kteří přes noc nahazovali základní registry a&nbsp;NIA, operátoři linek 112/150/158 i&nbsp;matrikářky s&nbsp;propiskou odvedli v&nbsp;tichosti poctivý kus práce a&nbsp;podle dosavadních zpráv ubránili data občanů před únikem.</p>
+<p>Zadruhé je ale 10. prosinec 2026 neúprosným rentgenem architektury celého státu. Digitalizace, která nahradí odolné lokální a&nbsp;oddělené systémy jediným centrálním uzlem, kde pád jedné sítě zastaví pasy, daně, eDoklady i&nbsp;parkování na ulici, není modernizace — je to centralizované <strong>Single Point of Failure</strong> s&nbsp;lepším logem.</p>
+<p>Pro běžného člověka z&nbsp;toho plyne prosté, uzemňující pravidlo, které platí pro počítače i&nbsp;pro stát: nechávejte si v&nbsp;peněžence plastovou občanku i&nbsp;tehdy, když máte v&nbsp;mobilu eDoklady; berte v&nbsp;potaz, že úřední agendy budou dobíhat postupně až do <strong>pondělí 14. prosince 2026</strong>; a&nbsp;nikdy nevěřte nikomu, kdo tvrdí, že papír, lokální záloha a&nbsp;oddělený síťový okruh patří do muzea. Včera večer totiž přesně tyhle tři věci zachránily v&nbsp;Česku páteční svatby i&nbsp;tísňovou linku.</p>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+</div>
+</article>
+</div>
+<div class='columns'>
+<div class='col'>
+</div>
+<div class='col'>
+</div>
+<div class='col'>
+<div class='box' style='border-width: 2px;'>
+<h2>XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:6px;'>ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY</div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[POŠTOVNÍ SCHRÁNKA A DVEŘE]</strong><br><code>Podkroví na periferii Vinohrad — zaklepejte třikrát na dřevěné dveře, když se svítí</code><br><em>Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[DOPIS PO PŘÁTELÍCH]</strong><br><code>Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce</code><br><em>Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.</em></div>
+<div style='font-size:7.5pt; margin-bottom:4px;'><strong>[E-MAIL]</strong><br><a href='mailto:kof@xn--peek-h6a.com' style='color:#000; font-weight:bold; text-decoration:underline;'><code>kof@pešek.com</code></a><br><em>Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.</em></div>
+<div style='font-size:7.5pt; font-style:italic; border-top:1px dashed #555555; padding-top:4px; margin-top:4px;'>Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.</div>
+</div>
+</div>
+</div>
+<div id='reakce' class='box' style='border: 3px solid #000; background:#fdfdfd; box-shadow: 4px 4px 0px #000; margin-top: 14px;'>
+<h2>REAKCE ČTENÁŘŮ A VZKAZY Z TERÉNU // KNIHA NÁVŠTĚV</h2>
+<div style='font-size:7.5pt; font-weight:bold; margin-bottom:10px;'>Nezcenzurované vzkazy, pozdravy z pavlačí, hlášení o poslechu a dopisy přátel // Žádný login, žádné špehování, poctivý Web 1.0 styl</div>
+<div style='display:flex; flex-direction:column; gap:8px; margin-bottom:14px;'>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-04 18:22] Jarda z pavlače <span style='font-weight:normal; color:#666;'>// Žižkov, Seifertova</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Ten tisk na Brotheru je parádní, četl jsem to u piva v Nádražce. Konečně noviny bez vyskakovacích reklam a korporátního slizu.</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-05 14:10] Lili <span style='font-weight:normal; color:#666;'>// Podkrovní ateliér</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Díky za skvělé logo pro Functional Czech! Vzdušná modrá #79ACE4 sedí přesně a řízek byl zasloužený :)</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-05 21:45] Franta Radioman <span style='font-weight:normal; color:#666;'>// Vítkovský svah</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Měřič topení na 868.95 MHz jsem naladil taky. Krásný čistý signál, žádné cloudové nesmysly.</div>
+</div>
+<div style='border-left:3px solid #000; background:#f4f4f4; padding:6px 10px;'>
+<div style='font-size:7.5pt; font-weight:bold; color:#333;'>[2026-11-26 22:40] Hlas ze sítě <span style='font-weight:normal; color:#666;'>// Od terminálu a kamer</span></div>
+<div style='font-size:8.5pt; line-height:1.4; margin-top:3px; white-space:pre-line;'>Pročítal jsem redakční pult a narazil na hezkou zmínku o zdejších krajích, která mne potěšila. Ale web Knihy kecá, děláme ji od roku 2010, takže nějakej 16. rok ;-))))) Editorial je boží. Nikdy mne nenapadlo ty dennodenní IT starosti přetavit do vyprávění. Znáte https://posledniping.cz/ ? Jestli něco napíšu, neslibuju, jsem rád, že stíhám, co mám, ale třeba se i stane. Zdar a sílu!</div>
+</div>
+</div>
+<div style='border-top:2px dashed #000; padding-top:10px;'>
+<div style='font-size:8pt; font-weight:bold; margin-bottom:6px;'>NAPSAT VZKAZ NEBO REAKCI DO REDAKCE:</div>
+<form action='/konzdat/reakce.php' method='POST' style='display:flex; flex-direction:column; gap:6px;'>
+<div style='display:flex; gap:8px;'>
+<input type='text' name='jmeno' placeholder='Vaše jméno nebo přezdívka' required style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>
+<input type='text' name='odkud' placeholder='Odkud píšete (např. Žižkov, Kuřim, dílna...)' style='flex:1; font-family:inherit; font-size:8pt; padding:5px 8px; border:2px solid #000; background:#fff;'>
+</div>
+<textarea name='vzkaz' rows='3' placeholder='Váš vzkaz, reakce na články, postřeh z terénu nebo zpráva pro flotilu...' required style='width:100%; box-sizing:border-box; font-family:inherit; font-size:8.5pt; padding:6px 8px; border:2px solid #000; background:#fff;'></textarea>
+<div style='display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;'>
+<div style='font-size:8pt;'>
+<strong>Web 1.0 Captcha (proti robotům):</strong> Kolik je 3 + 4? 
+<input type='text' name='captcha' placeholder='výsledek číslem či slovem' required style='font-family:inherit; font-size:8pt; padding:3px 6px; border:2px solid #000; width:160px; background:#fff;'>
+</div>
+<button type='submit' style='font-family:inherit; font-size:8pt; font-weight:bold; background:#000; color:#fff; padding:6px 16px; border:2px solid #000; cursor:pointer;'>[ ODESLAT VZKAZ DO REDAKCE ]</button>
+</div>
+</form>
+</div>
+</div>
+<footer>
+<span>REDAKCE: --τéχνη & kof</span>
+<span>UZÁVĚRKA PŘÍŠTÍHO ČÍSLA: KAŽDÝ PÁTEK 16:00 CET</span>
+<span>TISK: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch</span>
+</footer>
+</div>
+
+    <div id="editor-bar">
+        <span style="font-weight:900; color:#ffeb3b; letter-spacing:1px;">KONZDAT EDIT:</span>
+        <button id="btn-edit-toggle" onclick="toggleEditMode()">✏️ REŽIM ÚPRAV (Alt+E)</button>
+        <button id="btn-save-server" onclick="saveToServer()">💾 ULOŽIT NA SERVER (Ctrl+S)</button>
+        <button id="btn-clean-download" onclick="downloadCleanHTML()">📥 STÁHNOUT HTML</button>
+        <a href="/konzdat/admin.php" target="_blank" style="color:#00e5ff; text-decoration:underline; font-weight:bold; margin-left:6px;">⚙️ ADMIN PULT</a>
+        <span id="save-status" style="margin-left:8px; font-weight:bold; color:#0f0;"></span>
+    </div>
+
+    <script>
+    let isEditing = false;
+    function toggleEditMode() {
+        isEditing = !isEditing;
+        const page = document.querySelector('.page-border');
+        page.contentEditable = isEditing ? 'true' : 'false';
+        const btn = document.getElementById('btn-edit-toggle');
+        if (isEditing) {
+            btn.style.background = '#ffeb3b';
+            btn.style.color = '#000';
+            btn.innerText = '🔓 REŽIM ÚPRAV ZAPNUT (klikni a maž)';
+            page.style.outline = '3px dashed #e91e63';
+            showDeleteButtons();
+        } else {
+            btn.style.background = '#fff';
+            btn.style.color = '#000';
+            btn.innerText = '✏️ REŽIM ÚPRAV (Alt+E)';
+            page.style.outline = 'none';
+            removeDeleteButtons();
+        }
+    }
+
+    function showDeleteButtons() {
+        document.querySelectorAll('.box, .box-invert, .plate, .ad-card').forEach(box => {
+            if (!box.querySelector('.delete-block-btn')) {
+                const delBtn = document.createElement('button');
+                delBtn.className = 'delete-block-btn';
+                delBtn.innerHTML = '✕ smazat tento blok';
+                delBtn.style.cssText = 'float:right; background:#c62828; color:#fff; border:1px solid #000; font-size:9px; padding:2px 6px; cursor:pointer; font-weight:bold; margin-bottom:4px;';
+                delBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    if (confirm('Smazat celý tento blok?')) {
+                        box.remove();
+                    }
+                };
+                box.insertBefore(delBtn, box.firstChild);
+            }
+        });
+    }
+
+    function removeDeleteButtons() {
+        document.querySelectorAll('.delete-block-btn').forEach(btn => btn.remove());
+    }
+
+    async function saveToServer() {
+        const status = document.getElementById('save-status');
+        status.style.color = '#ffeb3b';
+        status.innerText = 'Ukládám...';
+        
+        removeDeleteButtons();
+        const wasEditing = isEditing;
+        if (isEditing) toggleEditMode();
+
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+        if (wasEditing) toggleEditMode();
+
+        try {
+            const saveUrl = window.location.pathname.includes('/konzdat/') ? '/konzdat/save.php' : 'save.php';
+            const resp = await fetch(saveUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ html: fullHtml, path: window.location.pathname })
+            });
+            const data = await resp.json();
+            if (data.status === 'ok') {
+                status.style.color = '#00e676';
+                status.innerText = '✅ Uloženo na disk v ' + new Date().toLocaleTimeString();
+                localStorage.setItem('konzdat_w44_html', fullHtml);
+            } else {
+                status.style.color = '#ff5252';
+                status.innerText = 'Chyba: ' + data.message;
+            }
+        } catch (err) {
+            status.style.color = '#ff9800';
+            status.innerText = 'Uloženo offline v prohlížeči';
+            localStorage.setItem('konzdat_w44_html', fullHtml);
+        }
+    }
+
+    function downloadCleanHTML() {
+        removeDeleteButtons();
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'issue.html';
+        a.click();
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if ((e.altKey && e.key.toLowerCase() === 'e') || (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'e')) {
+            e.preventDefault();
+            toggleEditMode();
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+            e.preventDefault();
+            saveToServer();
+        }
+    });
+    </script>
+    
+</body>
+</html>
