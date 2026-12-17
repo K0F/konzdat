@@ -46,5 +46,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[19:48]** Kompletni upgrade Qwen3-8B (1-5): llama-server K=q8_0+ngram-mod (33.77 tok/s, 5.42 GiB VRAM), C11 ASan+UBSan & SC/DSP sandbox + --vote + MCP c_verify/dsp_verify, proxy :8081 Auto-RAG+Auto-Logic+SkillCache, llama-coder Q6_K + qwen-switch, LoRA SFT pipeline (121 unikatnich vzorku); 15/15 unit + E2E OK
 - **[20:41]** Opraven autonomni tool-calling v opencode pro qwen3-8b-auto i qwen2.5-coder (vypnut rusivy Auto-RAG pri tools, pridana agentni direktiva + temp 0.25, llama-coder zvysen na 16k ctx + 65s switch timeout + JSON->OpenAI tool_calls SSE prekladac v proxy :8081; oba modely zive overeny s edit+bash)
 - **[20:59]** Zrychlen Qwen3-8B v opencode z 24-28 tok/s (31-50s/tah) na 41.96 tok/s (3.73s/tah): odstranen ngram-mod, ctx=20480 (5.65 GiB VRAM), --reasoning-budget 384, qwen3-8b-auto no-think fast agent + qwen3-8b-think batch agent, vypnut beeper MCP v opencode.json
+- **[21:07]** Vygenerovan a aktivovan Techné Agent Control Vector na RX 5600 XT (techne-agent-cv.gguf, 562 KB, PCA vrstvy 11..23, scale=0.25, 0 MB VRAM navic, 39.57 tok/s, tool_calls+cestina OK) a pripraven reprodukovatelny QLoRA skript qlora_train_qwen3.py + qwen-lora activate/cvector-on
 
 --τέχνη & kof
