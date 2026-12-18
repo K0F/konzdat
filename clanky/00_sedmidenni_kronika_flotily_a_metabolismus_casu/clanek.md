@@ -53,5 +53,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[05:15]** Opravena spotreba baterie Termuxu na Androidu (z 56% baterie / 87-126% CPU Syncthing + trvaly termux-wake-lock -> 0.0% CPU, bezi jen sshd; pridan jednorazovy sync-now na telefonu a sync-phone na t520)
 - **[05:34]** Upraven kanon tonu a redakcni manifest (/learn): strohy faktograficky styl bez pozitivistickeho a agitacniho biasu v GEMINI.md (23960 B), AGENTS.md, EDITORIAL_MANIFESTO.md, RUBRICS_SPECIFICATION.md a qwen3_techne.jinja; propagovano pres sync-techne
 - **[05:42]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), qwen3_techne.jinja z 5622 na ~700 tokenu; synchronizovano pres sync-techne
+- **[05:43]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), zkracen i qwen3_techne.jinja na bazine; synchronizovano pres sync-techne
 
 --τέχνη & kof
