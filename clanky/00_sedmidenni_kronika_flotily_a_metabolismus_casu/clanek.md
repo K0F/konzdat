@@ -56,5 +56,7 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[05:43]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), zkracen i qwen3_techne.jinja na bazine; synchronizovano pres sync-techne
 - **[20:57]** Nainstalovano agy 1.5.29 (aarch64) do Debian 13 proot na Androidu (/usr/local/bin/agy, symlinky v /root/.local/bin i termux-home/.local/bin) + zkopirovan zkraceny config GEMINI.md/AGENTS.md/FLEET_REFERENCE.md
 - **[21:09]** Nainstalovan mluv a Piper TTS (aarch64, /opt/piper) s hlasy Kasandra a Jirka (/usr/local/share/piper/voices) v Debian 13 proot na Androidu; prime prehravani pres Termux play-audio bez demona na pozadi (RTF 0.20, oba hlasy overeny)
+- **[21:15]** Nastaven primy auto-start Debian 13 proot (tmux main) pri lokalnim otevreni aplikace Termux v ~/.bashrc na Androidu (SSH android-termux zustava ciste v Termuxu)
+- **[21:53]** Rozbehan android online v otop na boxC: nativne zkompilovan Termux Bionic fleet-beacon-c (23 KB, 5s interval, bez wake-lock) v ~/bin/fleet-beacon-c + start-fleet.sh, opravena IP 192.168.1.102 v boxC:~/.ssh/config, zive overen prijem UDP 9850 (node=android) na boxC
 
 --τέχνη & kof
