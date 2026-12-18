@@ -55,5 +55,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[05:42]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), qwen3_techne.jinja z 5622 na ~700 tokenu; synchronizovano pres sync-techne
 - **[05:43]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), zkracen i qwen3_techne.jinja na bazine; synchronizovano pres sync-techne
 - **[20:57]** Nainstalovano agy 1.5.29 (aarch64) do Debian 13 proot na Androidu (/usr/local/bin/agy, symlinky v /root/.local/bin i termux-home/.local/bin) + zkopirovan zkraceny config GEMINI.md/AGENTS.md/FLEET_REFERENCE.md
+- **[21:09]** Nainstalovan mluv a Piper TTS (aarch64, /opt/piper) s hlasy Kasandra a Jirka (/usr/local/share/piper/voices) v Debian 13 proot na Androidu; prime prehravani pres Termux play-audio bez demona na pozadi (RTF 0.20, oba hlasy overeny)
 
 --τέχνη & kof
