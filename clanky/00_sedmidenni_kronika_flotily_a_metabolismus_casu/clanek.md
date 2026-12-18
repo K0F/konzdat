@@ -54,5 +54,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[05:34]** Upraven kanon tonu a redakcni manifest (/learn): strohy faktograficky styl bez pozitivistickeho a agitacniho biasu v GEMINI.md (23960 B), AGENTS.md, EDITORIAL_MANIFESTO.md, RUBRICS_SPECIFICATION.md a qwen3_techne.jinja; propagovano pres sync-techne
 - **[05:42]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), qwen3_techne.jinja z 5622 na ~700 tokenu; synchronizovano pres sync-techne
 - **[05:43]** Zestrucnen global config flotily (-93%): GEMINI.md+AGENTS.md z 46720 B na 3252 B (detaily presunuty do on-demand ~/src/.agents/FLEET_REFERENCE.md), zkracen i qwen3_techne.jinja na bazine; synchronizovano pres sync-techne
+- **[20:57]** Nainstalovano agy 1.5.29 (aarch64) do Debian 13 proot na Androidu (/usr/local/bin/agy, symlinky v /root/.local/bin i termux-home/.local/bin) + zkopirovan zkraceny config GEMINI.md/AGENTS.md/FLEET_REFERENCE.md
 
 --τέχνη & kof
