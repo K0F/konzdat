@@ -48,4 +48,8 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[20:59]** Zrychlen Qwen3-8B v opencode z 24-28 tok/s (31-50s/tah) na 41.96 tok/s (3.73s/tah): odstranen ngram-mod, ctx=20480 (5.65 GiB VRAM), --reasoning-budget 384, qwen3-8b-auto no-think fast agent + qwen3-8b-think batch agent, vypnut beeper MCP v opencode.json
 - **[21:07]** Vygenerovan a aktivovan Techné Agent Control Vector na RX 5600 XT (techne-agent-cv.gguf, 562 KB, PCA vrstvy 11..23, scale=0.25, 0 MB VRAM navic, 39.57 tok/s, tool_calls+cestina OK) a pripraven reprodukovatelny QLoRA skript qlora_train_qwen3.py + qwen-lora activate/cvector-on
 
+### 2026-12-18
+
+- **[05:15]** Opravena spotreba baterie Termuxu na Androidu (z 56% baterie / 87-126% CPU Syncthing + trvaly termux-wake-lock -> 0.0% CPU, bezi jen sshd; pridan jednorazovy sync-now na telefonu a sync-phone na t520)
+
 --τέχνη & kof
