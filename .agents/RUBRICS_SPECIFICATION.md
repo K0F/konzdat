@@ -6,7 +6,7 @@ Every regular weekly release of *The Observatoř* must maintain the following ca
 |:---|:---|:---|
 | **MASTHEAD** | Masthead & Metadata | Volume, cycle, deadline (Friday 16:00 CET), license (CC0 1.0 Universal), moonphase string from `moonphase.py`, printer specs, distribution notes. |
 | **PEREX** | 7-Day Fleet & Dnes Chronicle | Comprehensive synthesis of ALL `dnes` milestones recorded over the 7 enclosed days. Continuously synchronized whenever `~/src/dnes` updates. |
-| **I** | Manifesto: Revolutionary Techno-Optimism | Dialectic between impenetrable low-level computing and everyday human warmth. |
+| **I** | Technická poznámka / Stav systému | Strohý popis technické reality, limitů a každodenních dopadů bez techno-optimistické agitace. |
 | **II** | Observatoř Telemetry | 50 Hz continental grid deviation metrics, active SuperCollider synthesis state, tmpfs zero-wear logging. |
 | **III** | Technical Plates (1-bit Xerox) | Floyd-Steinberg dithered photographs with rigorous technical captions. |
 | **IV** | 1918 Lidové noviny & Strike Pamphlets | Čapek-style philosophical feuilletons, 1918 workers' revolutionary pamphlets, court blotters. |

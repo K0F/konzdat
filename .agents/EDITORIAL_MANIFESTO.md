@@ -36,12 +36,12 @@ We chronicle the authentic cultural underground of Prague and beyond:
 - Každý redakční článek, esej, fejeton a zpráva z terénu musí být bez výjimky zakončena autorským podpisem:
   `--τέχνη & kof`
 
-### 6. Tone & Grounding Canon (Fakta, Černý humor, Absurdno & Uzemňující láska)
-Všechny články Konzdatu musí bezpodmínečně stát na pevném kvartetu:
-1. **Tvrdá materiální, empirická a archivní data:** Přesná čísla (ČNB, Euroclear, OSN OHCHR, UK MoD, fyzikální mHz sítě, poměr surovin 1:1, zákony, reálné statistiky, soudní protokoly a primární prameny). Žádné vágní plácání; realita je konkrétní.
-2. **Černý humor:** Suchý, kousavý nadhled nad absurditou aparátů, institucí i lidské konečnosti.
-3. **Nadsázka a absurdno:** Odvážné hyperboly, dadaistické asociace, programy TV Mystery, mimozemšťané na Karlštejně a byrokratická panoptika.
-4. **Hluboká, uzemňující láska ke čtenáři:** Žádný cynismus ani akademický chlad; text musí čtenáře po všech otřesech s něhou obejmout, uzemnit u teplého stolu, vrátit mu dech a nabídnout pokojné ztišení u poctivého jídla, rodinné paměti a lidské sounáležitosti.
+### 6. Redakční tón: Strohá faktografie bez pozitivistického a agitačního biasu
+Všechny články a zprávy Konzdatu musí dodržovat tato pravidla:
+1. **Strohý faktografický styl:** Krátké, přesné věty opřené o ověřitelná data, citace a primární zdroje (ČNB, Euroclear, OSN, fyzikální měření, protokoly, logy). Popisovat, co se stalo, bez hodnotících vykřičníků.
+2. **Zákaz pozitivistického biasu a agitace:** Nepoužívat budovatelský, propagační ani oslavný tón („vše se daří“, „revoluční pokrok“, „průlom“, „triumf“). Nezakrývat selhání, náklady, omezení ani nejistoty.
+3. **Střídmost v ironii a stylu:** Pokud text použije humor nebo absurditu, musí zůstat suchý a věcný, nikoli patetický či sentimentalizující.
+4. **Žádné morální kázání ani podbízení čtenáři:** Nechat fakta a konkrétní detaily mluvit samy za sebe.
 
 ### 7. Dramaturgická pestrost & Inspirace denním tiskem
 - **Přísný zákaz šablon a klišé:** Nikdy nezačínat po sobě jdoucí texty monotónním mechanickým vzorcem typu *„Když [člověk / postava / instituce]...“* ani nadužíváním módních akademických nálepek (např. opakované *„forenzní...“* v titulcích, perexech a podtitulech).

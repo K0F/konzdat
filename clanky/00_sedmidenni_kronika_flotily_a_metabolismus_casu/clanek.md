@@ -51,5 +51,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 ### 2026-12-18
 
 - **[05:15]** Opravena spotreba baterie Termuxu na Androidu (z 56% baterie / 87-126% CPU Syncthing + trvaly termux-wake-lock -> 0.0% CPU, bezi jen sshd; pridan jednorazovy sync-now na telefonu a sync-phone na t520)
+- **[05:34]** Upraven kanon tonu a redakcni manifest (/learn): strohy faktograficky styl bez pozitivistickeho a agitacniho biasu v GEMINI.md (23960 B), AGENTS.md, EDITORIAL_MANIFESTO.md, RUBRICS_SPECIFICATION.md a qwen3_techne.jinja; propagovano pres sync-techne
 
 --τέχνη & kof
