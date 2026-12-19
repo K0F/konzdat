@@ -59,4 +59,8 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[21:15]** Nastaven primy auto-start Debian 13 proot (tmux main) pri lokalnim otevreni aplikace Termux v ~/.bashrc na Androidu (SSH android-termux zustava ciste v Termuxu)
 - **[21:53]** Rozbehan android online v otop na boxC: nativne zkompilovan Termux Bionic fleet-beacon-c (23 KB, 5s interval, bez wake-lock) v ~/bin/fleet-beacon-c + start-fleet.sh, opravena IP 192.168.1.102 v boxC:~/.ssh/config, zive overen prijem UDP 9850 (node=android) na boxC
 
+### 2026-12-19
+
+- **[01:38]** Nakopirovano ~/.oh-my-zsh (15 MB) a ~/.zshrc do android:/root/ (Debian proot), prepnut login shell root na /usr/bin/zsh (zsh 5.9 + agy + mluv overeny); Termux ~/.bashrc a ~/.zshrc zustaly nezmenene
+
 --τέχνη & kof
