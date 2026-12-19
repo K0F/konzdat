@@ -62,5 +62,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 ### 2026-12-19
 
 - **[01:38]** Nakopirovano ~/.oh-my-zsh (15 MB) a ~/.zshrc do android:/root/ (Debian proot), prepnut login shell root na /usr/bin/zsh (zsh 5.9 + agy + mluv overeny); Termux ~/.bashrc a ~/.zshrc zustaly nezmenene
+- **[01:42]** Nakopirovano ~/.vim (15 MB, bez x86_64 binarek) a ~/.vimrc do android:/root/ (Debian 13 proot, VIM 9.1 Huge), doplneno t_Co=256, pojistka pro sclang/alacritty a universal-ctags pro taglist; overen cisty start vim bez chyb pro .c/.md/.scd
 
 --τέχνη & kof
