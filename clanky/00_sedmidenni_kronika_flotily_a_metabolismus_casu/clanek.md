@@ -63,5 +63,8 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 
 - **[01:38]** Nakopirovano ~/.oh-my-zsh (15 MB) a ~/.zshrc do android:/root/ (Debian proot), prepnut login shell root na /usr/bin/zsh (zsh 5.9 + agy + mluv overeny); Termux ~/.bashrc a ~/.zshrc zustaly nezmenene
 - **[01:42]** Nakopirovano ~/.vim (15 MB, bez x86_64 binarek) a ~/.vimrc do android:/root/ (Debian 13 proot, VIM 9.1 Huge), doplneno t_Co=256, pojistka pro sclang/alacritty a universal-ctags pro taglist; overen cisty start vim bez chyb pro .c/.md/.scd
+- **[01:48]** Nastaven vychozi pracovni adresar v Debian proot na /data/data/com.termux/files/home pri zachovani HOME=/root (/root/.zshrc, /root/.tmux.conf, Termux tmux -c); zive overeno
+- **[02:46]** Opraveno bezheslove SSH z Android Debian proot na vsechny 4 lokalni uzly (zkopirovan id_ed25519 do android:/root/.ssh; zive overeno: proot -> t520, bazina, boxC, kapr vse OK)
+- **[02:55]** Vyresen internet na WiFi Androidu (prepnuto na MAC zarizeni cc:42:10:59:7e:e6 -> IP 192.168.1.107, router 192.168.1.1 i debian.org OK), opraven /etc/resolv.conf v Debian proot (192.168.1.1 + CZ.NIC ODVR, HTTPS OK) a srovnana IP .107 v ~/.ssh/config na t520/bazina/boxC
 
 --τέχνη & kof

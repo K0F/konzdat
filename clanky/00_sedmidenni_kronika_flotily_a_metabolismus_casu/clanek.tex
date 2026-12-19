@@ -71,6 +71,9 @@ Období: 2026-12-14--2026-12-20 | číslo Log\_26\_W50. Zdrojem perexu je repozi
 \section*{2026-12-19}
 \textbf{[01:38]} Nakopirovano \textasciitilde{}/.oh-my-zsh (15 MB) a \textasciitilde{}/.zshrc do android:/root/ (Debian proot), prepnut login shell root na /usr/bin/zsh (zsh 5.9 + agy + mluv overeny); Termux \textasciitilde{}/.bashrc a \textasciitilde{}/.zshrc zustaly nezmenene\par\vspace{3pt}
 \textbf{[01:42]} Nakopirovano \textasciitilde{}/.vim (15 MB, bez x86\_64 binarek) a \textasciitilde{}/.vimrc do android:/root/ (Debian 13 proot, VIM 9.1 Huge), doplneno t\_Co=256, pojistka pro sclang/alacritty a universal-ctags pro taglist; overen cisty start vim bez chyb pro .c/.md/.scd\par\vspace{3pt}
+\textbf{[01:48]} Nastaven vychozi pracovni adresar v Debian proot na /data/data/com.termux/files/home pri zachovani HOME=/root (/root/.zshrc, /root/.tmux.conf, Termux tmux -c); zive overeno\par\vspace{3pt}
+\textbf{[02:46]} Opraveno bezheslove SSH z Android Debian proot na vsechny 4 lokalni uzly (zkopirovan id\_ed25519 do android:/root/.ssh; zive overeno: proot -> t520, bazina, boxC, kapr vse OK)\par\vspace{3pt}
+\textbf{[02:55]} Vyresen internet na WiFi Androidu (prepnuto na MAC zarizeni cc:42:10:59:7e:e6 -> IP 192.168.1.107, router 192.168.1.1 i debian.org OK), opraven /etc/resolv.conf v Debian proot (192.168.1.1 + CZ.NIC ODVR, HTTPS OK) a srovnana IP .107 v \textasciitilde{}/.ssh/config na t520/bazina/boxC\par\vspace{3pt}
 \vspace{6pt}
 \hfill{\footnotesize\textbf{--τέχνη \& kof}}
 \end{multicols}
