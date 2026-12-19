@@ -66,5 +66,9 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[01:48]** Nastaven vychozi pracovni adresar v Debian proot na /data/data/com.termux/files/home pri zachovani HOME=/root (/root/.zshrc, /root/.tmux.conf, Termux tmux -c); zive overeno
 - **[02:46]** Opraveno bezheslove SSH z Android Debian proot na vsechny 4 lokalni uzly (zkopirovan id_ed25519 do android:/root/.ssh; zive overeno: proot -> t520, bazina, boxC, kapr vse OK)
 - **[02:55]** Vyresen internet na WiFi Androidu (prepnuto na MAC zarizeni cc:42:10:59:7e:e6 -> IP 192.168.1.107, router 192.168.1.1 i debian.org OK), opraven /etc/resolv.conf v Debian proot (192.168.1.1 + CZ.NIC ODVR, HTTPS OK) a srovnana IP .107 v ~/.ssh/config na t520/bazina/boxC
+- **[02:00]** Android proot: opraveno prehravani mpv pres Termux PulseAudio on-demand (/etc/pulse/client.conf.d/99-termux.conf, /etc/mpv/mpv.conf, /usr/local/bin/mpv) + sjednocen dnes napric vsemi 5 uzly flotily (slouceny 2 zaznamy z kapr 2026-12-05, opraven HEAD a origin na boxC, git ~/src/dnes + CLI dnes na Androidu a kapr)
+- **[03:02]** Android Debian proot: nastavena casova zona Europe/Prague (/etc/localtime, /etc/timezone, dpkg-reconfigure tzdata); overena shoda CET +0100 s Termuxem i t520
+- **[03:09]** Android: nasazen nativni Termux reverzni SSH tunel fleet-tunnel (LAN 192.168.1.101:22 + WAN fallback 91.139.118.43:2222 pro mobilni data, porty boxC:22022->Termux:8022 a boxC:22023->proot:2223, wake-lock proti Doze, wrapper v prootu, boot hook); zive overeno z t520 i boxC
+- **[03:12]** Overen reverzni SSH tunel z Androidu (fleet-tunnel --no-wakelock, 0.0% CPU) na boxC:22022 (Termux android-relay) i boxC:22023 (Debian proot android-tunnel) a doplnen alias android-tunnel do ~/.ssh/config na t520, bazina a boxC (vse 4/4 zive overeno)
 
 --τέχνη & kof
