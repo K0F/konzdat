@@ -70,5 +70,26 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[03:02]** Android Debian proot: nastavena casova zona Europe/Prague (/etc/localtime, /etc/timezone, dpkg-reconfigure tzdata); overena shoda CET +0100 s Termuxem i t520
 - **[03:09]** Android: nasazen nativni Termux reverzni SSH tunel fleet-tunnel (LAN 192.168.1.101:22 + WAN fallback 91.139.118.43:2222 pro mobilni data, porty boxC:22022->Termux:8022 a boxC:22023->proot:2223, wake-lock proti Doze, wrapper v prootu, boot hook); zive overeno z t520 i boxC
 - **[03:12]** Overen reverzni SSH tunel z Androidu (fleet-tunnel --no-wakelock, 0.0% CPU) na boxC:22022 (Termux android-relay) i boxC:22023 (Debian proot android-tunnel) a doplnen alias android-tunnel do ~/.ssh/config na t520, bazina a boxC (vse 4/4 zive overeno)
+- **[03:25]** Oprava vim snippets (supercollider.snippets symlink) a SuperCollider startup.scd + NetProxy/BatLib z t520
+- **[03:38]** Pridan automaticky start debian-sshd (proot :2223 v tmux) do ~/.termux/boot/start-fleet.sh na Androidu; ssh android i ssh android-tunnel overeny
+- **[03:44]** Android proot scvim: zakládá <epoch>_<YYYY>_<MM>_<DD>_W<ISO>_kof<YY>.scd v ~/src/sc/kof/ (stejně jako t520), sjednocen symlink /root/src/sc -> Termux home
+- **[04:07]** src/sc dual pushurl (GitHub + boxC) nastaveno na t520/android/bazina; ověřen post-receive WASM hook na boxC (f1f2dce..00940c4)
+- **[04:27]** Sestaven clockwork-scsynth.wasm s C++ Perlin3 (bazina emsdk 4.0.21, 18/75 ABI shoda) a nasazen na boxC; odblokovány PitchShift/B* filtry/Decimator + shimy DWGReverb->GVerb a NumChannels; kof_harshPerlin publikován (katalog 638)
+- **[04:37]** Překompilován scsynth.wasm archiv: 829 ověřených skic (kof 611, 129 Perlin3, 94 GVerb), změřeno AUTO-RMS, opraven lufs guard v /sc/index.html a nasazeno na boxC
+- **[08:42]** palettegen: přidán nativní C99 přenos palety mezi obrázky (-t/-p, -T clut|rgb, -d bayer8|bayer4|fs|none, -A, -P, JPEG výstup), testy prošly, nainstalováno do ~/bin/palettegen
+- **[08:44]** Vytvořen GitHub repozitář https://github.com/K0F/palettegen a pushnuta větev main (c66f22d, duální pushurl GitHub + boxC)
+- **[09:59]** palettegen: přidán Samizdat Xerox 1-bit dither (-X / -d xerox, -C contrast, -B brightness, 1-bit PNG B&W i duotone z palety), testy prošly, pushnuto na GitHub a boxC
+- **[10:25]** Nainstalován Electrum 4.9.0 (oficiální AppImage, ověřen dvojitým GPG podpisem ThomasV + SomberNight) do /opt/electrum a /usr/local/bin/electrum
+- **[11:04]** ThinkVantage (XF86Launch1) -> scrotshot sjednocen a ověřen napříč celou flotilou (t520, bazina, boxC, kapr, stika) + sync-techne + openbox --reconfigure
+- **[11:50]** Vytvořen C11 repozitář /mnt/ssd/src/broker (Coinmate BTC/CZK paper broker, fixed-point haléře/satoshi, EMA 12/26 + hystereze + kill-switch + CSV replay), zkompilováno a ověřeno (make test + live tick)
+- **[11:58]** boxC: naklonován ~/src/broker, přeložen ARM64 (make test + test-live OK), nainstalován ~/bin/broker a spuštěna služba broker-paper.service (CSV ledger)
+- **[20:03]** broker: replay nad 5422 tiky (8h Coinmate), přidány -E <fast>,<slow> a -H <bps> (d494cb2), nasazeno na boxC s -i 5 -E 144,312 -H 20
+- **[20:09]** broker: backtest na 30d/120d/720d BTC datech, přidán -w CSV warmup, na boxC nasazena optimální 12h/26h EMA strategie (-i 60 -E 720,1560 -H 20 -w)
+
+### 2026-12-20
+
+- **[00:22]** Fleetwide fonty: dmenu Semplice Regular 9pt, systémový font Semplice Regular 8pt (Openbox, GTK2/3/4, xfsettingsd, tint2, qt5ct) nasazeno na t520, bazina, boxC, stika (kapr offline, připraveno v agents.git)
+- **[00:39]** Semplice Regular 6pt (8px 1:1, antialias=false, embolden=false, weight=regular) sjednocen přes fontconfig, GNOME, XFCE, KDE, Qt5/6 a Openbox na t520/bazina/boxC/stika; konzole (Terminus 8) nedotčeny
+- **[02:03]** Fleet RT studio audio: SCHED_FIFO 88/83 + preempt=full + PTP0-Driver + PipeWire NetJACK2 (1 Ardour -> 3 audio systemy, 48kHz/1024, 0 XRUN) + fleet-transportd + fleet-audio CLI
 
 --τέχνη & kof
