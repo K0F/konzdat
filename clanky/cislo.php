@@ -7,12 +7,10 @@ $app_file = $clanky_dir . '/approved.json';
 
 function get_upcoming_issue_info() {
     $dt = new DateTime("now", new DateTimeZone("Europe/Prague"));
-    $wday = (int)$dt->format('N');
-    $hour = (int)$dt->format('G');
-    if ($wday > 5 || ($wday === 5 && $hour >= 16)) {
-        $dt->modify('+7 days');
-    }
-    $week = (int)$dt->format('W');
+    // Jednotný POSIX %W kalendář (pondělí–neděle); uzávěrka každou neděli ve 20:00 CET.
+    $z = (int)$dt->format('z');    // 0..365
+    $wday = (int)$dt->format('N'); // 1 (Mon) - 7 (Sun)
+    $week = intdiv($z + 7 - $wday, 7);
     $year = (int)$dt->format('y');
     return [
         'week' => $week,
@@ -268,9 +266,22 @@ $total_articles = count($articles);
 
     <div class="issue-selector">
         <span>VYBRAT VYDÁNÍ:</span>
-        <a href="?issue=Log_26_W48" class="issue-tab <?php echo $target_issue === 'Log_26_W48' ? 'active' : ''; ?>">Log_26_W48 (Současné)</a>
-        <a href="?issue=Log_26_W47" class="issue-tab <?php echo $target_issue === 'Log_26_W47' ? 'active' : ''; ?>">Log_26_W47 (Archiv)</a>
-        <a href="?issue=Log_26_W46" class="issue-tab <?php echo $target_issue === 'Log_26_W46' ? 'active' : ''; ?>">Log_26_W46 (Archiv)</a>
+        <?php
+        $avail_issues = [$upcoming['log_code']];
+        foreach (glob($dir . '/issues/Log_[0-9][0-9]_W[0-9][0-9]') ?: [] as $id_path) {
+            if (is_dir($id_path)) {
+                $b = basename($id_path);
+                if (!in_array($b, $avail_issues, true) && $b <= $upcoming['log_code']) {
+                    $avail_issues[] = $b;
+                }
+            }
+        }
+        rsort($avail_issues);
+        foreach ($avail_issues as $ic):
+            $lbl = ($ic === $upcoming['log_code']) ? "$ic (Současné)" : "$ic (Archiv)";
+        ?>
+            <a href="?issue=<?php echo urlencode($ic); ?>" class="issue-tab <?php echo $target_issue === $ic ? 'active' : ''; ?>"><?php echo htmlspecialchars($lbl); ?></a>
+        <?php endforeach; ?>
     </div>
 
     <header>

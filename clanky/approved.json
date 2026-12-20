@@ -1,5 +1,5 @@
 {
-    "01_prazdne_znaky_a_steganografie_botu": false,
+    "01_prazdne_znaky_a_steganografie_botu": "Log_26_W50",
     "02_studentske_revoluce_statni_media": "Log_26_W46",
     "03_critical_engineering_manifesto_weise7": "Log_26_W46",
     "04_zprava_z_eldaru_klokanek_nebezpecna_kniha": false,
@@ -33,5 +33,10 @@
     "31_robotizovana_kooperace_a_tarot": "Log_26_W48",
     "32_acpx_4x4_kooperace_a_slucovani_pameti": "Log_26_W48",
     "33_kof_a_processing_with_techne": "Log_26_W48",
-    "34_vyvraceni_mytu_nedostatek_tvorbe_skodi": "Log_26_W49"
+    "34_vyvraceni_mytu_nedostatek_tvorbe_skodi": "Log_26_W49",
+    "35_muzi_kteri_chteli_plakat": "Log_26_W49",
+    "36_milan_knizak_v_nejmenovanem_pajzlu_aneb_novy_reditel_ng": "Log_26_W50",
+    "37_kdyz_umrel_rodina_se_sesla_vaclav_havel_patnact_let": "Log_26_W50",
+    "38_energeticka_sobestacnost_usti_nad_labem_marianska_skala": "Log_26_W50",
+    "39_kyberutok_na_statni_servery_10_prosince_2026": "Log_26_W50"
 }
