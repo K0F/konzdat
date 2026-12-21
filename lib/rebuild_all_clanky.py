@@ -303,6 +303,13 @@ ARTICLE_META = {
         "subtitle": "Faktická inventura prosincového úderu na infrastrukturu Ministerstva vnitra ČR: proč v pátek zhasly eDoklady, Portál občana, přepážky dokladů i pražské modré zóny, jak do toho zapadá kritická zranitelnost NemesIIS (CVE-2026-142748, CVSS 9.8), co spolehlivě přežilo na papíře a proč se digitální stát nesmí zhroutit kvůli jedné vytažené zástrčce.",
         "ill": "assets/art39_statni_servery_blackout_2026.png",
         "caption": "Obr. 39: Kaskáda výpadku státní infrastruktury ČR 10.–11. prosince 2026 — preventivní odpojení sítí Ministerstva vnitra, dopad na DIA, magistráty a Finanční správu versus izolované tísňové linky IZS a papírové matriky (1-bit Floyd–Steinberg Xerox)."
+    },
+    "40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka": {
+        "num": "XL",
+        "title": "FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA",
+        "subtitle": "Vznik přednášky na rozhraní vědomí / probuzení ze snu.",
+        "ill": "assets/bruslarky_xerox_hard.png",
+        "caption": "Obr. 1: Pářící se bruslařky (vodní hmyz)."
     }
 }
 
@@ -820,6 +827,7 @@ def markdown_to_html(md_text):
 def markdown_to_txt(md_text):
     """Converts Markdown body into clean 78-column ASCII text without any MD or LaTeX syntax."""
     s = md_text
+    s = re.sub(r"^>\s?", "", s, flags=re.MULTILINE)
     s = re.sub(r"^\*\*\*\s*$", "-" * 76, s, flags=re.MULTILINE)
     s = re.sub(r"\$\$\s*(.*?)\s*\$\$", lambda m: "\n    [ " + latex_math_to_plain(m.group(1)) + " ]\n", s, flags=re.DOTALL)
     s = re.sub(r"(?<!\\)(?<!\$)\$(?!\s)([^$\n]+?)(?<!\s)\$(?!\$)", lambda m: latex_math_to_plain(m.group(1)), s)
@@ -1076,7 +1084,7 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
         </div>
     </nav>
     <header class="masthead">
-        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W46 // TRAKTÁT {num}</p>
+        <p class="meta">THE OBSERVATOŘ KONZDAT // {issue_code} // TRAKTÁT {num}</p>
         <h1>{title}</h1>
         <p class="subtitle">{subtitle}</p>
     </header>
@@ -1284,10 +1292,12 @@ fetch('/konzdat/approve.php?slug={slug}')
         else:
             illustration_html = ""
 
+        issue_code = (app_val if isinstance(app_val, str) and app_val else upcoming_log).upper()
         html_full = HTML_ARTICLE_TEMPLATE.format(
             num=meta["num"],
             title=meta["title"],
             subtitle=meta["subtitle"],
+            issue_code=issue_code,
             illustration_html=illustration_html,
             body_html=body_html,
             approve_top_html=approve_top_html,

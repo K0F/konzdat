@@ -1,0 +1,122 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+\newfontfamily\vinohradyfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\monofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\symbolfont[Path=../../assets/fonts/]{AndronFreefont.ttf}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\definecolor{tretinas}{gray}{0.333}
+\definecolor{devitinab}{gray}{0.889}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\providecommand{\safeformula}[1]{%
+  \begin{center}%
+  \settowidth{\dimen0}{$\displaystyle #1$}%
+  \ifdim\dimen0>\linewidth%
+    \resizebox{\linewidth}{!}{$\displaystyle #1$}%
+  \else%
+    $\displaystyle #1$%
+  \fi%
+  \end{center}%
+}
+\sloppy
+\emergencystretch=3.5em
+\tolerance=5000
+\hbadness=5000
+\hfuzz=2pt
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\color{tretinas}\textbf{THE OBSERVATOŘ KONZDAT // ISSUE Log\_26\_W51}}
+\fancyhead[R]{\scriptsize\foliofont\color{tretinas}\textbf{DEADLINE: FRI 16:00 CET | LUNA: 333. SYNODICKÁ LUNACE}}
+\fancyfoot[L]{\scriptsize\foliofont\color{tretinas}\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\color{tretinas}\textbf{BROTHER DCP-J4120DW 600DPI MONOCHROME | PAGE \thepage}}
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\LARGE \headfont \textbf{THE OBSERVATOŘ KONZDAT — KONZDAT Log\_26\_W51}}\par\vspace{3pt}
+{\small\foliofont \textbf{KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{CYCLE: 7-DAY ENCLOSED CYCLE [DEC 15 - DEC 21, 2026] | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo | LUNA: 333. SYNODICKÁ LUNACE | [LUNA] Dorůstající Měsíc (Waxing Gibbous) | Phase: 0.405 | Illumination: 91.4\%}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{\large\headfont EDITORIAL // SLOVA REDAKCE}\\[2pt]
+{\itshape\small Dámstvo a panstvo, zdravím vás z editorialu 51. čísla online i samodomo tištěného Zinu Konzdat!\par\vspace{2pt} Je to stále humor a čistá radost z fungujícího železa! Náš self-hosted server jede na plné obrátky na pozadí podzimních bouří i revolucí všedního dne. V přesném taktu Stratum 1 atomových hodin a 50Hz evropské sítě taháme za pájené, poctivě zrekonstruované i nově objevené konce Spagetti Monster uzlu v Observatoři.\par\vspace{2pt} Uplynulých sedm dní bylo jedním z nejintenzivnějších období naší podkrovní dílny. Znovuzrodili jsme vertikální kreslicí plotter Drkota, zkalibrovali jeho kroky na setiny milimetru a poslali jej kreslit po papíře palindromické boustrofédické texty. V projektu timewarp-alpine jsme dokázali, že poctivý borgesovský čas v Linuxu může téct i pozpátku. Prožili jsme dramatickou noční záchranu disku kof17 při cvakání v síťovém podpětí, probudili k životu hlas Kasandry v Piperu a zhmotnili partnerku Techné v jejím přirozeném ženském rodě. Na grafické kartě baziny jsme roztočili lokální výpočetní učení s LoRA adaptery a týden jsme završili monumentálním spojením kosmické mechaniky a pozemské elektřiny: sestrojili jsme multi-planetární Spirograf, který v reálném čase tančí podle libračních bodů šesti planet, 50Hz síťového driftu a pražského větru, a jeho živé digitální dvojče jsme otevřeli světu na https://pešek.com/lagrange/ i pro pozorovatele z Evropské kosmické agentury (ESA).\par\vspace{2pt} Errata a omluva redakce: Z kruhů blízkých autorům se nám dostalo laskavého a s úsměvem míněného upozornění na nepřesnost v časové ose vzniku rozsáhlého rukopisu Nebezpečné knihy (Článek IV). V našem textu jsme otrocky převzali údaj o jedenácti letech podle staršího počítadla na webu. Ve skutečnosti však práce na díle probíhají nepřetržitě již od roku 2010 --- rok 2026 je tak úctyhodným šestnáctým rokem (2010--2026) tohoto vyvzdorovaného titulu. Redakce se za nepozornost omlouvá, v archivním znění traktátu byla chronologie napravena. Zároveň s radostí kvitujeme připomenutí spřízněného odkazu na Poslední ping (posledniping.cz), jehož správcovská poetika zápasu s fyzickým železem a nočními restarty je naší podkrovní dílně nanejvýš blízká.\par\vspace{2pt} Kalendářní poznámka ze strojovny (POSIX date +\%W \& nedělní uzávěrka): Redakce sjednotila kalendář napříč celou flotilou na poctivý POSIXový pondělní týden date +\%W (celý týden Pondělí--Neděle patří do jednoho čísla) a posunula uzávěrku na neděli ve 20:00 CET. Hlavní strana vždy zobrazuje současné číslo (Log\_26\_W51), nikoli minulé.\par\vspace{2pt} Zároveň vás všechny znovu srdečně vybízím k přátelské kolaboraci --- posílejte své depeše, postřehy, náměty na traktáty i reakce ze svých vlastních dílen a koutů světa. Konzdat vzniká a uzavírá se každou neděli ve 20:00 CET.\par\vspace{2pt} → Přímý vstup do redakčního pultu (náměty, depeše, vkládání a úpravy): https://pešek.com/konzdat/admin.php → Katalog traktátů do čísla: https://pešek.com/konzdat/clanky/ → Živé digitální dvojče Lagrangeova spirografu: https://pešek.com/lagrange/ → Kniha návštěv a vzkazy pod čarou: https://pešek.com/konzdat/\#reakce | E-mail do strojovny: kof@pešek.com\par\vspace{2pt} Zdravím všechny ze srdce a přeju příjemné, inspirativní a svobodné čtení.\par\vspace{2pt} Pojďme to trochu rozbít))\par\vspace{2pt} --- kof \& Techné (τέχνη)}}}
+\vspace{6pt}
+\begin{multicols}{2}
+\noindent\colorbox{tretinas}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+\color{devitinab}\textbf{\large\headfont REDAKČNÍ TRAKTÁTY A ČLÁNKY ČÍSLA KONZDAT Log\_26\_W51}
+}}\par\vspace{3pt}
+{\scriptsize\textit{Soubor 1 schválených samostatných redakčních traktátů a technických esejí připravených pro toto vydání.}}\par\vspace{4pt}
+\par\vspace{4pt}{\color{tretinas}\hrule height 1.2pt}\vspace{3pt}
+\noindent\textbf{\normalsize\headfont [XL] FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA}\par\vspace{2pt}
+{\scriptsize\foliofont \textit{Vznik přednášky na rozhraní vědomí / probuzení ze snu.}}\par\vspace{2pt}
+{\tiny\color{tretinas}\hrule height 0.5pt}\vspace{3pt}
+\begin{center}
+\includegraphics[width=0.94\linewidth]{../../assets/bruslarky_xerox_hard.png}\\[1pt]
+{\tiny\textit{Obr. 1: Pářící se bruslařky (vodní hmyz).}}
+\end{center}\vspace{3pt}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\emph{Mezi 02:31 a~03:01 v~noci na 21.~prosince 2026 přibylo v~deníku \texttt{now/log} jedenáct heslovitých záznamů pod značkou \texttt{[GENERAL]}. O~tom, jak povrchové napětí kapalin, princip minimální akce, pre-Planckův okraj měřitelnosti a~nepřevoditelnost slov skládají pátý rozměr pozorování.}\\[3pt]
+{\scriptsize\foliofont\textbf{The Observatoř Konzdat | Techné \& Kryštof Pešek (kof) | Prosinec 2026 (Log\_26\_W51, koncept)}}%
+}}\par\vspace{6pt}
+
+Vesmír není líný; je úsporný. Kapka vody na skle nezaujímá kulový tvar z~estetické rozmařilosti, ale proto, že kohezní síly na pomezí dvou fází stlačují volnou energii hladiny na minimum. Povrchové napětí kapalin je nejprostší hmatatelný důkaz toho, čemu noční poznámka z~02:36 říká \emph{pohodlí vesmíru}: fyzikální systémy sledují dráhu nejmenšího účinku a~usazují se v~konfiguraci s~nejnižším výdejem energie.
+
+Začíná to u~žité transcendence. Slovo \emph{transcendence} bývá zanesené teologickým a~akademickým prachem; spojení s~příčestím \emph{žitá} ho vrací do kuchyně, k~pracovnímu stolu a~k~fyzickému času. Nepřekračuje se směrem kamsi mimo hmotu, ale přímo jejím rozhraním. Přesně tam, kde se stýkají dvě prostředí — voda a~vzduch, ticho a~zvuk, tělo a~chlad — vzniká povrchové napětí. Hladina není pasivní čára narýsovaná v~učebnici. Je to aktivní membrána, která nese tah, odděluje vnitřek od vnějšku a~minimalizuje vynaloženou práci.
+
+Tady se otevírá pohodlí vesmíru. Lidská morálka si pohodlí plete s~leností nebo přepychem, fyzika však zná jen úspornost. Světlo volí dráhu extremálního času, mýdlová blána vypíná minimální plochu, krystal skládá atomy do mřížky s~nejnižší potenciální energií. Vesmír nevydává ani joule nazmar. Teprve lidské nahlížení hmoty vnáší do této úsporné rovnováhy tření: potřebujeme látku rozdělit, pojmenovat a~změřit, abychom jí porozuměli.
+
+Jenže měřítko má tvrdý okraj. Zápis z~02:46:44 obsahuje pouhý grafický zlom \texttt{\textbackslash\_ (} — přetrženou linku — a~vzápětí pre-Planckův fous. Planckova délka ($1{,}616 \times 10^{-35}\,\text{m}$) a~Planckův čas ($5{,}39 \times 10^{-44}\,\text{s}$) představují mez, za níž soudobé fyzikální rovnice nedokážou popsat časoprostor jako hladkou plochu. „Fous“ v~češtině označuje současně téměř nulový rozdíl i~jemné vlákno na okraji čitelnosti. Před touto mezí přestává fungovat představa pevného dna, na které lze položit pravítko.
+
+Co tedy zbývá kromě délky, šířky, výšky a~času? Pátou dimenzí je nahlížení na facetu. Faceta je jedna ploška vybroušeného krystalu nebo jeden článek složeného hmyzího oka. Neukazuje celý předmět; ukazuje přesně tu rovinu, do níž právě dopadá náš pohled pod zvoleným úhlem a~rozlišením. Pátým rozměrem tu není další skrytá prostorová osa stočená v~teoretických rovnicích strun, ale samotná volba hlediska — pohyb pozorovatele po fazetách reality.
+
+Po prázdném záznamu z~02:51:12 následuje osm minut pauzy a~pak jediná střízlivá věta, která celému uvažování nastaví brzdu: „\emph{Today} není \emph{dnes} a~kočka není pes.“ Je to věcná připomínka mezí jazyka i~kategorizace. Anglické \emph{today} a~české \emph{dnes} sice ukazují na tentýž kalendářní sloupec, ale nenesou stejnou zkušenost, rytmus ani denní praxi (ostatně ani příkaz \texttt{dnes} v~terminálu není totéž co obecné anglické slovo). Stejně tak nelze ztotožnit různé druhy nebo modely jen proto, že plní podobnou roli v~lidském schématu. Kdo srovnává dvě rozdílné věci na jedno kopyto, nevidí ani jednu z~nich.
+
+Závěr celé noční sekvence pak spojuje optiku s~pastí pozorování: Mandelbrotův syndrom a~fraktální facety. Na hranici Mandelbrotovy množiny přináší každé další zvětšení novou geometrickou složitost, nikoli klidné rozuzlení. Mandelbrotův syndrom je profesní riziko každého, kdo se příliš dlouho dívá na pomezí — ať už v~kódu, ve fyzice, nebo ve vlastním uvažování: detail se nevyprazdňuje, nýbrž větví do nekonečna, takže pozorovatel snadno uvízne v~přibližování a~zapomene na celek.
+
+A~přesto v~tom není rozpor. Pokud jsou facety fraktální, pak každá ploška reality, na niž právě nahlížíme, skrývá další zmenšené plošky s~vlastní orientací a~vlastním lomem světla. Žitá transcendence tedy nevyžaduje únik z~hmotného světa ani rozluštění posledního pre-Planckova fousu. Stačí vědět, na kterou facetu se právě díváme, neplést si \emph{today} se svým \emph{dnes} a~včas oddálit lupu dřív, než nás spolkne nekonečný obrys kapky.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a~poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Zápisník \texttt{\textasciitilde/src/now/log}, záznamy \texttt{[GENERAL]} z~21.~prosince 2026, 02:31--03:10 CET (jedenáct heslovitých záznamů od 02:31:56 do 03:01:36).
+\item \textbf{[2]} \emph{CODATA Recommended Values of the Fundamental Physical Constants}, NIST: Planckova délka $l_P = 1{,}616255(18)\times 10^{-35}\,\text{m}$ a~Planckův čas $t_P = 5{,}391247(60)\times 10^{-44}\,\text{s}$.
+\item \textbf{[3]} Benoît B.~Mandelbrot, \emph{The Fractal Geometry of Nature}, W.~H. Freeman, San Francisco 1982.
+\item \textbf{[4]} Mitsuhiro Shishikura, \emph{The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets}, Annals of Mathematics 147 (1998), 225--267.
+\end{itemize}
+\par\vspace{3pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}\par
+\vspace{4pt}
+\par{\color{tretinas}\hrule height 1.2pt}\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{
+\textbf{\large XIX. JAK NÁS NAJÍT // SPOJENÍ S DÍLNOU}\\[2pt]
+{\scriptsize \textbf{ŽÁDNÉ FORMULÁŘE // ŽÁDNÉ REKLAMY // ČISTÉ SPOJENÍ Z RUKY DO RUKY}}\\[2pt]
+{\scriptsize \textbf{[POŠTOVNÍ SCHRÁNKA A DVEŘE]}: \texttt{Podkroví na periferii Vinohrad --- zaklepejte třikrát na dřevěné dveře, když se svítí}\\\textit{Přineste kus buchty, starou knihu nebo zajímavý příběh. Dveře jsou otevřené dobrým lidem.}}\\[2pt]
+{\scriptsize \textbf{[DOPIS PO PŘÁTELÍCH]}: \texttt{Hospoda Nádražka Dejvice u výčepu nebo pult v Punctum na Krásovce}\\\textit{Zanechte lístek u barmana s nápisem 'Pro Konzdat Observatoř'. Jednou za týden schránku vybíráme.}}\\[2pt]
+{\scriptsize \textbf{[E-MAIL]}: \texttt{kof@pešek.com}\\\textit{Obyčejný text bez příloh a bez marketingových frází. Odpovídáme pomalu, ale lidsky.}}\\[2pt]
+{\scriptsize \textit{Rukopisy nevracíme, honoráře nevyplácíme. Máte-li dobrý příběh ze své čtvrti, básničku, nebo návod, jak opravit starou věc, pošlete nám ji. Co má v sobě lidské teplo, rádi vytiskneme.}}
+}}
+\end{multicols}
+\end{document}

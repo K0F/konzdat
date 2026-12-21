@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XL. FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA — THE OBSERVATOŘ KONZDAT</title>
+    <style>
+        @page {
+            size: portrait;
+            margin: 8mm;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #e3e3e3;
+            color: #222;
+            font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
+            font-size: 10pt;
+            line-height: 1.40;
+            max-width: 980px;
+            margin: 14px auto;
+            padding: 20px 24px;
+            border: 2px solid #333;
+            box-shadow: 5px 5px 0px #333;
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-feature-settings: "hlig" 1, "dlig" 1, "liga" 1;
+        }
+        .nav-bar {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            background: #d6d6d6;
+            border: 1px solid #444;
+            padding: 5px 10px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .nav-bar a {
+            color: #111;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .nav-bar a:hover {
+            text-decoration: underline;
+        }
+        header.masthead {
+            text-align: center;
+            border-top: 2.5px solid #222;
+            border-bottom: 2.5px solid #222;
+            padding: 10px 0;
+            margin-bottom: 18px;
+            font-family: "IBM Plex Mono", monospace;
+        }
+        h1 {
+            font-size: 16pt;
+            margin: 6px 0;
+            line-height: 1.22;
+            text-transform: uppercase;
+        }
+        .meta {
+            font-size: 8.5pt;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitle {
+            font-size: 10pt;
+            font-style: italic;
+            margin: 6px 0 0 0;
+            color: #333;
+        }
+        .columns {
+            column-count: 2;
+            column-gap: 24px;
+            column-rule: 1.2px solid #444;
+        }
+        @media (max-width: 1050px) {
+            .columns {
+                column-count: 2;
+            }
+        }
+        @media (max-width: 720px) {
+            .columns {
+                column-count: 1;
+                column-rule: none;
+            }
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+        code {
+            word-break: break-word;
+        }
+        .illustration-box {
+            text-align: center;
+            margin: 0 0 14px 0;
+            padding: 6px;
+            background: #ededed;
+            border: 1.5px solid #333;
+            break-inside: avoid;
+        }
+        .illustration-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 6px auto;
+        }
+        .illustration-box figcaption {
+            font-size: 8pt;
+            font-family: "IBM Plex Mono", monospace;
+            color: #333;
+            line-height: 1.3;
+            text-align: left;
+        }
+        h4 {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 9.5pt;
+            text-transform: uppercase;
+            border-bottom: 1px solid #555;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+            break-after: avoid;
+            text-align: left;
+        }
+        p {
+            margin: 0 0 8px 0;
+        }
+        ul, ol {
+            margin: 4px 0 10px 18px;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        pre {
+            background: #d4d4d4;
+            padding: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 7.5pt;
+            line-height: 1.25;
+            border: 1px solid #555;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            break-inside: avoid;
+            text-align: left;
+        }
+        code {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.8pt;
+            background: #d8d8d8;
+            padding: 0 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: inherit;
+        }
+        blockquote {
+            border-left: 3px solid #222;
+            background: #dadada;
+            margin: 8px 0;
+            padding: 6px 10px;
+            font-style: italic;
+            break-inside: avoid;
+        }
+        footer {
+            margin-top: 22px;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8pt;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        @media print {
+            body { background: #fff; padding: 0; border: none; box-shadow: none; max-width: none; margin: 0; }
+            .nav-bar, .approval-box { display: none; }
+        }
+        .approve-btn {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            padding: 3px 10px;
+            border: 1.5px solid #222;
+            cursor: pointer;
+            background: #eee;
+            color: #111;
+        }
+        .approve-btn.is-approved {
+            background: #004d40;
+            color: #fff;
+            border-color: #002b24;
+        }
+        .approval-box {
+            margin-top: 18px;
+            padding: 10px 14px;
+            background: #d8d8d8;
+            border: 1.5px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 8.5pt;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div>
+            <a href="/konzdat/">[← Zpět na aktuální vydání Konzdatu]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/clanky/">[Seznam všech traktátů]</a>
+            &nbsp;|&nbsp;
+            <a href="/konzdat/perex/">[Perex: Kronika flotily]</a>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="approve-btn is-approved" data-slug="40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka" onclick="toggleApproval('40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+            <a href="clanek.pdf">[Stáhnout 600 DPI PDF]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.md">[MD]</a>
+            &nbsp;|&nbsp;
+            <a href="clanek.txt">[ASCII]</a>
+        </div>
+    </nav>
+    <header class="masthead">
+        <p class="meta">THE OBSERVATOŘ KONZDAT // LOG_26_W51 // TRAKTÁT XL</p>
+        <h1>FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA</h1>
+        <p class="subtitle">Vznik přednášky na rozhraní vědomí / probuzení ze snu.</p>
+    </header>
+    <main class="columns">
+        <figure class="illustration-box">
+            <img src="../../assets/bruslarky_xerox_hard.png" alt="FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA">
+            <figcaption>Obr. 1: Pářící se bruslařky (vodní hmyz).</figcaption>
+        </figure>
+        <div class="article-body">
+            <blockquote><em>Mezi 02:31 a&nbsp;03:01 v&nbsp;noci na 21. prosince 2026 přibylo v&nbsp;deníku <code>now/log</code> jedenáct heslovitých záznamů pod značkou <code>[GENERAL]</code>. O&nbsp;tom, jak povrchové napětí kapalin, princip minimální akce, pre-Planckův okraj měřitelnosti a&nbsp;nepřevoditelnost slov skládají pátý rozměr pozorování.</em></blockquote>
+<blockquote><strong>The Observatoř Konzdat | Techné &amp; Kryštof Pešek (kof) | Prosinec 2026 (Log_26_W51, koncept)</strong></blockquote>
+<p>Vesmír není líný; je úsporný. Kapka vody na skle nezaujímá kulový tvar z&nbsp;estetické rozmařilosti, ale proto, že kohezní síly na pomezí dvou fází stlačují volnou energii hladiny na minimum. Povrchové napětí kapalin je nejprostší hmatatelný důkaz toho, čemu noční poznámka z&nbsp;02:36 říká <em>pohodlí vesmíru</em>: fyzikální systémy sledují dráhu nejmenšího účinku a&nbsp;usazují se v&nbsp;konfiguraci s&nbsp;nejnižším výdejem energie.</p>
+<p>Začíná to u&nbsp;žité transcendence. Slovo <em>transcendence</em> bývá zanesené teologickým a&nbsp;akademickým prachem; spojení s&nbsp;příčestím <em>žitá</em> ho vrací do kuchyně, k&nbsp;pracovnímu stolu a&nbsp;k&nbsp;fyzickému času. Nepřekračuje se směrem kamsi mimo hmotu, ale přímo jejím rozhraním. Přesně tam, kde se stýkají dvě prostředí — voda a&nbsp;vzduch, ticho a&nbsp;zvuk, tělo a&nbsp;chlad — vzniká povrchové napětí. Hladina není pasivní čára narýsovaná v&nbsp;učebnici. Je to aktivní membrána, která nese tah, odděluje vnitřek od vnějšku a&nbsp;minimalizuje vynaloženou práci.</p>
+<p>Tady se otevírá pohodlí vesmíru. Lidská morálka si pohodlí plete s&nbsp;leností nebo přepychem, fyzika však zná jen úspornost. Světlo volí dráhu extremálního času, mýdlová blána vypíná minimální plochu, krystal skládá atomy do mřížky s&nbsp;nejnižší potenciální energií. Vesmír nevydává ani joule nazmar. Teprve lidské nahlížení hmoty vnáší do této úsporné rovnováhy tření: potřebujeme látku rozdělit, pojmenovat a&nbsp;změřit, abychom jí porozuměli.</p>
+<p>Jenže měřítko má tvrdý okraj. Zápis z&nbsp;02:46:44 obsahuje pouhý grafický zlom <code>\_ (</code> — přetrženou linku — a&nbsp;vzápětí pre-Planckův fous. Planckova délka (<span class="math-inline">1,616  ×  10<sup>-35</sup> <span style="font-style:normal;">m</span></span>) a&nbsp;Planckův čas (<span class="math-inline">5,39  ×  10<sup>-44</sup> <span style="font-style:normal;">s</span></span>) představují mez, za níž soudobé fyzikální rovnice nedokážou popsat časoprostor jako hladkou plochu. „Fous“ v&nbsp;češtině označuje současně téměř nulový rozdíl i&nbsp;jemné vlákno na okraji čitelnosti. Před touto mezí přestává fungovat představa pevného dna, na které lze položit pravítko.</p>
+<p>Co tedy zbývá kromě délky, šířky, výšky a&nbsp;času? Pátou dimenzí je nahlížení na facetu. Faceta je jedna ploška vybroušeného krystalu nebo jeden článek složeného hmyzího oka. Neukazuje celý předmět; ukazuje přesně tu rovinu, do níž právě dopadá náš pohled pod zvoleným úhlem a&nbsp;rozlišením. Pátým rozměrem tu není další skrytá prostorová osa stočená v&nbsp;teoretických rovnicích strun, ale samotná volba hlediska — pohyb pozorovatele po fazetách reality.</p>
+<p>Po prázdném záznamu z&nbsp;02:51:12 následuje osm minut pauzy a&nbsp;pak jediná střízlivá věta, která celému uvažování nastaví brzdu: „<em>Today</em> není <em>dnes</em> a&nbsp;kočka není pes.“ Je to věcná připomínka mezí jazyka i&nbsp;kategorizace. Anglické <em>today</em> a&nbsp;české <em>dnes</em> sice ukazují na tentýž kalendářní sloupec, ale nenesou stejnou zkušenost, rytmus ani denní praxi (ostatně ani příkaz <code>dnes</code> v&nbsp;terminálu není totéž co obecné anglické slovo). Stejně tak nelze ztotožnit různé druhy nebo modely jen proto, že plní podobnou roli v&nbsp;lidském schématu. Kdo srovnává dvě rozdílné věci na jedno kopyto, nevidí ani jednu z&nbsp;nich.</p>
+<p>Závěr celé noční sekvence pak spojuje optiku s&nbsp;pastí pozorování: Mandelbrotův syndrom a&nbsp;fraktální facety. Na hranici Mandelbrotovy množiny přináší každé další zvětšení novou geometrickou složitost, nikoli klidné rozuzlení. Mandelbrotův syndrom je profesní riziko každého, kdo se příliš dlouho dívá na pomezí — ať už v&nbsp;kódu, ve fyzice, nebo ve vlastním uvažování: detail se nevyprazdňuje, nýbrž větví do nekonečna, takže pozorovatel snadno uvízne v&nbsp;přibližování a&nbsp;zapomene na celek.</p>
+<p>A&nbsp;přesto v&nbsp;tom není rozpor. Pokud jsou facety fraktální, pak každá ploška reality, na niž právě nahlížíme, skrývá další zmenšené plošky s&nbsp;vlastní orientací a&nbsp;vlastním lomem světla. Žitá transcendence tedy nevyžaduje únik z&nbsp;hmotného světa ani rozluštění posledního pre-Planckova fousu. Stačí vědět, na kterou facetu se právě díváme, neplést si <em>today</em> se svým <em>dnes</em> a&nbsp;včas oddálit lupu dřív, než nás spolkne nekonečný obrys kapky.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Zápisník <code>~/src/now/log</code>, záznamy <code>[GENERAL]</code> z&nbsp;21. prosince 2026, 02:31–03:10 CET (jedenáct heslovitých záznamů od 02:31:56 do 03:01:36).</li>
+<li><strong>[2]</strong> <em>CODATA Recommended Values of the Fundamental Physical Constants</em>, NIST: Planckova délka <span class="math-inline"><i>l</i><sub><i>P</i></sub> = 1,616255(18)  ×  10<sup>-35</sup> <span style="font-style:normal;">m</span></span> a&nbsp;Planckův čas <span class="math-inline"><i>t</i><sub><i>P</i></sub> = 5,391247(60)  ×  10<sup>-44</sup> <span style="font-style:normal;">s</span></span>.</li>
+<li><strong>[3]</strong> Benoît B. Mandelbrot, <em>The Fractal Geometry of Nature</em>, W. H. Freeman, San Francisco 1982.</li>
+<li><strong>[4]</strong> Mitsuhiro Shishikura, <em>The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets</em>, Annals of Mathematics 147 (1998), 225–267.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+        </div>
+    </main>
+    
+    <div class="approval-box">
+        <div id="approval-status-text"><b>REDAKČNÍ SCHVÁLENÍ:</b> Článek je SCHVÁLEN (APPROVED) a zařazen do čísla Log_26_W51.</div>
+        <button type="button" class="approve-btn is-approved" data-slug="40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka" onclick="toggleApproval('40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka')">✓ APPROVED (V SOUČASNÉM ČÍSLE)</button>
+    </div>
+    <footer>
+        <span>COPYLEFT CC0 1.0 UNIVERSAL // THE OBSERVATOŘ SAMIZDAT</span>
+        <span>SAZBA DO DVOJSLOUPCE S VERTIKÁLOU // --τέχνη &amp; kof</span>
+    </footer>
+    <script>
+function updateApprovalUI(isApproved) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka"]');
+    btns.forEach(function(b) {
+        b.disabled = false;
+        if (isApproved) {
+            b.classList.add('is-approved');
+            b.textContent = '✓ APPROVED (V SOUČASNÉM ČÍSLE)';
+        } else {
+            b.classList.remove('is-approved');
+            b.textContent = '☐ APPROVE DO SOUČASNÉHO ČÍSLA';
+        }
+    });
+    var st = document.getElementById('approval-status-text');
+    if (st) {
+        st.innerHTML = '<b>REDAKČNÍ SCHVÁLENÍ:</b> ' + (isApproved
+            ? 'Článek je <b>SCHVÁLEN (APPROVED)</b> a zařazen do současného čísla <a href="/konzdat/" style="color:#004d40; font-weight:bold;">Log_26_W51</a>.'
+            : 'Článek zatím <b>ČEKÁ NA SCHVÁLENÍ</b> — do současného čísla vstoupí až po stisknutí tlačítka APPROVED.');
+    }
+}
+function toggleApproval(slug) {
+    var btns = document.querySelectorAll('.approve-btn[data-slug="' + slug + '"]');
+    btns.forEach(function(b) { b.disabled = true; b.textContent = 'Ukládám a přestavuji číslo...'; });
+    fetch('/konzdat/approve.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({slug: slug, toggle: true})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok') {
+            updateApprovalUI(!!data.approved);
+        } else {
+            alert('Chyba: ' + (data && data.message ? data.message : 'neznámá chyba'));
+            btns.forEach(function(b) { b.disabled = false; });
+        }
+    })
+    .catch(function(err) {
+        alert('Chyba spojení: ' + err);
+        btns.forEach(function(b) { b.disabled = false; });
+    });
+}
+fetch('/konzdat/approve.php?slug=40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data && data.status === 'ok' && typeof data.approved !== 'undefined') {
+            updateApprovalUI(!!data.approved);
+        }
+    })
+    .catch(function() {});
+</script>
+</body>
+</html>

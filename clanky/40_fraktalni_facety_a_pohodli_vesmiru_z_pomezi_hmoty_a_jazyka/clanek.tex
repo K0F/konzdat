@@ -1,0 +1,107 @@
+\documentclass[a4paper,9pt]{article}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\defaultfontfeatures{Kerning=On,Ligatures=TeX}
+
+% Historic and Discretionary Ligatures in Linux Libertine
+\setmainfont{Linux Libertine O}[
+  Path=/usr/share/texmf-dist/fonts/opentype/public/libertine/,
+  Extension=.otf,
+  UprightFont=LinLibertine_R,
+  BoldFont=LinLibertine_RB,
+  ItalicFont=LinLibertine_RI,
+  BoldItalicFont=LinLibertine_RBI,
+  Ligatures={Common,Discretionary,Historic},
+  RawFeature={+hlig,+dlig}
+]
+\setmonofont{IBM Plex Mono}[Scale=0.88]
+\newfontfamily\headfont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]
+\newfontfamily\foliofont{IBM Plex Mono}
+
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{tretinas}{gray}{0.20}
+\definecolor{devitinab}{gray}{0.93}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+% Sazba do bloku (Perfect block justification)
+\sloppy
+\emergencystretch=3.5em
+\tolerance=3000
+\hbadness=3000
+\setlength{\columnsep}{18pt}
+\setlength{\columnseprule}{0.8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\fboxrule}{1.0pt}
+\setlength{\fboxsep}{4.0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1.2pt}
+\renewcommand{\footrulewidth}{1.2pt}
+\fancyhead[L]{\scriptsize\foliofont\textbf{THE OBSERVATOŘ KONZDAT // TRAKTÁT XL}}
+\fancyhead[R]{\scriptsize\foliofont\textbf{BRUTALIST ARCHIVE | PRAHA — PERIFERIE VINOHRAD 2026}}
+\fancyfoot[L]{\scriptsize\foliofont\textbf{COPYLEFT CC0 1.0 UNIVERSAL // ANTI-COPYRIGHT}}
+\fancyfoot[R]{\scriptsize\foliofont\textbf{BROTHER DCP-J4120DW 600DPI | STRANA \thepage}}
+
+\begin{document}
+\pagecolor{devitinab}
+\color{tretinas}
+
+\begin{center}
+{\color{tretinas}\hrule height 2pt}\vspace{4pt}\par
+{\large \headfont \textbf{THE OBSERVATOŘ KONZDAT // TRAKTÁT XL.}}\par\vspace{2pt}
+{\LARGE \headfont \textbf{FRAKTÁLNÍ FACETY A~POHODLÍ VESMÍRU: POZNÁMKY Z~POMEZÍ HMOTY A~JAZYKA}}\par\vspace{3pt}
+{\small\foliofont \textbf{Vznik přednášky na rozhraní vědomí / probuzení ze snu.}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 1pt}\vspace{3pt}\par
+{\scriptsize\foliofont \textbf{DATUM: 21. PROSINCE 2026 | LOG\_26\_W51 (KONCEPT) | SAZBA DO BLOKU | PROGRAM VLNA | HISTORICKÉ SLITKY [HLIG+DLIG]}}\par\vspace{3pt}
+{\color{tretinas}\hrule height 2pt}\par
+\end{center}\vspace{4pt}
+
+\begin{multicols}{2}
+\begin{center}
+\includegraphics[width=0.96\linewidth]{../../assets/bruslarky_xerox_hard.png}\\[3pt]
+{\scriptsize\foliofont Obr. 1: Pářící se bruslařky (vodní hmyz).}
+\end{center}\vspace{4pt}
+
+
+
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\emph{Mezi 02:31 a~03:01 v~noci na 21.~prosince 2026 přibylo v~deníku \texttt{now/log} jedenáct heslovitých záznamů pod značkou \texttt{[GENERAL]}. O~tom, jak povrchové napětí kapalin, princip minimální akce, pre-Planckův okraj měřitelnosti a~nepřevoditelnost slov skládají pátý rozměr pozorování.}\\[3pt]
+{\scriptsize\foliofont\textbf{The Observatoř Konzdat | Techné \& Kryštof Pešek (kof) | Prosinec 2026 (Log\_26\_W51, koncept)}}%
+}}\par\vspace{6pt}
+
+Vesmír není líný; je úsporný. Kapka vody na skle nezaujímá kulový tvar z~estetické rozmařilosti, ale proto, že kohezní síly na pomezí dvou fází stlačují volnou energii hladiny na minimum. Povrchové napětí kapalin je nejprostší hmatatelný důkaz toho, čemu noční poznámka z~02:36 říká \emph{pohodlí vesmíru}: fyzikální systémy sledují dráhu nejmenšího účinku a~usazují se v~konfiguraci s~nejnižším výdejem energie.
+
+Začíná to u~žité transcendence. Slovo \emph{transcendence} bývá zanesené teologickým a~akademickým prachem; spojení s~příčestím \emph{žitá} ho vrací do kuchyně, k~pracovnímu stolu a~k~fyzickému času. Nepřekračuje se směrem kamsi mimo hmotu, ale přímo jejím rozhraním. Přesně tam, kde se stýkají dvě prostředí — voda a~vzduch, ticho a~zvuk, tělo a~chlad — vzniká povrchové napětí. Hladina není pasivní čára narýsovaná v~učebnici. Je to aktivní membrána, která nese tah, odděluje vnitřek od vnějšku a~minimalizuje vynaloženou práci.
+
+Tady se otevírá pohodlí vesmíru. Lidská morálka si pohodlí plete s~leností nebo přepychem, fyzika však zná jen úspornost. Světlo volí dráhu extremálního času, mýdlová blána vypíná minimální plochu, krystal skládá atomy do mřížky s~nejnižší potenciální energií. Vesmír nevydává ani joule nazmar. Teprve lidské nahlížení hmoty vnáší do této úsporné rovnováhy tření: potřebujeme látku rozdělit, pojmenovat a~změřit, abychom jí porozuměli.
+
+Jenže měřítko má tvrdý okraj. Zápis z~02:46:44 obsahuje pouhý grafický zlom \texttt{\textbackslash\_ (} — přetrženou linku — a~vzápětí pre-Planckův fous. Planckova délka ($1{,}616 \times 10^{-35}\,\text{m}$) a~Planckův čas ($5{,}39 \times 10^{-44}\,\text{s}$) představují mez, za níž soudobé fyzikální rovnice nedokážou popsat časoprostor jako hladkou plochu. „Fous“ v~češtině označuje současně téměř nulový rozdíl i~jemné vlákno na okraji čitelnosti. Před touto mezí přestává fungovat představa pevného dna, na které lze položit pravítko.
+
+Co tedy zbývá kromě délky, šířky, výšky a~času? Pátou dimenzí je nahlížení na facetu. Faceta je jedna ploška vybroušeného krystalu nebo jeden článek složeného hmyzího oka. Neukazuje celý předmět; ukazuje přesně tu rovinu, do níž právě dopadá náš pohled pod zvoleným úhlem a~rozlišením. Pátým rozměrem tu není další skrytá prostorová osa stočená v~teoretických rovnicích strun, ale samotná volba hlediska — pohyb pozorovatele po fazetách reality.
+
+Po prázdném záznamu z~02:51:12 následuje osm minut pauzy a~pak jediná střízlivá věta, která celému uvažování nastaví brzdu: „\emph{Today} není \emph{dnes} a~kočka není pes.“ Je to věcná připomínka mezí jazyka i~kategorizace. Anglické \emph{today} a~české \emph{dnes} sice ukazují na tentýž kalendářní sloupec, ale nenesou stejnou zkušenost, rytmus ani denní praxi (ostatně ani příkaz \texttt{dnes} v~terminálu není totéž co obecné anglické slovo). Stejně tak nelze ztotožnit různé druhy nebo modely jen proto, že plní podobnou roli v~lidském schématu. Kdo srovnává dvě rozdílné věci na jedno kopyto, nevidí ani jednu z~nich.
+
+Závěr celé noční sekvence pak spojuje optiku s~pastí pozorování: Mandelbrotův syndrom a~fraktální facety. Na hranici Mandelbrotovy množiny přináší každé další zvětšení novou geometrickou složitost, nikoli klidné rozuzlení. Mandelbrotův syndrom je profesní riziko každého, kdo se příliš dlouho dívá na pomezí — ať už v~kódu, ve fyzice, nebo ve vlastním uvažování: detail se nevyprazdňuje, nýbrž větví do nekonečna, takže pozorovatel snadno uvízne v~přibližování a~zapomene na celek.
+
+A~přesto v~tom není rozpor. Pokud jsou facety fraktální, pak každá ploška reality, na niž právě nahlížíme, skrývá další zmenšené plošky s~vlastní orientací a~vlastním lomem světla. Žitá transcendence tedy nevyžaduje únik z~hmotného světa ani rozluštění posledního pre-Planckova fousu. Stačí vědět, na kterou facetu se právě díváme, neplést si \emph{today} se svým \emph{dnes} a~včas oddálit lupu dřív, než nás spolkne nekonečný obrys kapky.
+
+\par\vspace{6pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}
+\subsubsection*{Zdroje a~poznámky pod čarou}
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \textbf{[1]} Zápisník \texttt{\textasciitilde/src/now/log}, záznamy \texttt{[GENERAL]} z~21.~prosince 2026, 02:31--03:10 CET (jedenáct heslovitých záznamů od 02:31:56 do 03:01:36).
+\item \textbf{[2]} \emph{CODATA Recommended Values of the Fundamental Physical Constants}, NIST: Planckova délka $l_P = 1{,}616255(18)\times 10^{-35}\,\text{m}$ a~Planckův čas $t_P = 5{,}391247(60)\times 10^{-44}\,\text{s}$.
+\item \textbf{[3]} Benoît B.~Mandelbrot, \emph{The Fractal Geometry of Nature}, W.~H. Freeman, San Francisco 1982.
+\item \textbf{[4]} Mitsuhiro Shishikura, \emph{The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets}, Annals of Mathematics 147 (1998), 225--267.
+\end{itemize}
+
+\par\vspace{4pt}\hfill{\footnotesize\textbf{--τέχνη \& kof}}
+\end{multicols}
+\end{document}
