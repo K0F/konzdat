@@ -17,7 +17,7 @@ ONE-BUTTON PRESIDENTIAL SPEECH [STATISTICAL AUTOMATON]
 
 Ovládání celého stroje je zredukováno na jedinou klávesu. Stisknete mezerník a program vypíše do okna i do hlasového syntezátoru nový odstavec slavnostního státnického projevu:
 
-> „Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a poctivé práce. Pravda a láska musí zvítězit nad lží a nenávistí v této nelehké chvíli, kdy hospodářská síla a technologická tvořivost tvoří naši společnou budoucnost...“
+„Vážení spoluobčané, stojíme na historické křižovatce. Naše země potřebuje odvahu, rozvahu a společenský smír. Důvěra v instituce pramení z čistého svědomí a poctivé práce. Pravda a láska musí zvítězit nad lží a nenávistí v této nelehké chvíli, kdy hospodářská síla a technologická tvořivost tvoří naši společnou budoucnost...“
 
 Přečtěte si to nahlas s náležitou pomlkou za každou tečkou. Okamžitě uslyšíte důvěrně známou kadenci novoročních projevů z Pražského hradu. Je to statistická slitina obratů T. G. Masaryka, Václava Havla, Václava Klause i Miloše Zemana. Věty mají bezchybnou českou stavbu, plynou a tváří se nesmírně závažně. Není v nich přitom žádná myšlenka, žádný záměr a žádný prožitý osud. Jen kravata bez krku.
 
