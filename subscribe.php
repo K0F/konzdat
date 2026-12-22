@@ -26,8 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $subs = load_subscribers($sub_file);
     $active = array_filter($subs, function($s) { return !empty($s['active']); });
     
-    // Check if admin is requesting full list
-    $isAdmin = isset($_GET['key']) && $_GET['key'] === 'kof';
+    // Full list allowed only from localhost / private LAN / fleet VPN
+    $remote = $_SERVER['REMOTE_ADDR'] ?? '';
+    $isLocal = ($remote === '127.0.0.1' || $remote === '::1' || strpos($remote, '192.168.1.') === 0 || strpos($remote, '10.39.10.') === 0);
+    $isAdmin = $isLocal && isset($_GET['list']) && $_GET['list'] === '1';
     if ($isAdmin) {
         echo json_encode([
             'status' => 'ok',

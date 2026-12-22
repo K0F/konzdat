@@ -10,3 +10,6 @@ kucharka
 .trash/
 clanky/.trash/
 
+subscribers.json
+subscriber_dispatches.json
+**/subscriber_dispatches.json
