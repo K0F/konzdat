@@ -1,45 +1,37 @@
 # PEREX. KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM
 > *Zápis o 332. synodické lunaci, boustrofédickém písmu Drkoty, Borgesově palindromatickém Linuxu, nočním boji o záchranu disku kof17 v podpětí, zrodu hlasu Kasandry v Piperu a zkoušce TRL na grafické kartě baziny*  
-> **The Observatoř Konzdat** | Redakční traktát | Listopad 2026
+> **The Observatoř Konzdat** | Perex z repozitáře dnes | 2026-12-27 (Log_26_W51)
 
-![Obr. 0: Topologie a metabolická matice flotily: pět nezávislých uzlů propojených lokální KVM sběrnicí, sdílenou pamětí, zvukovým mostem Axagon a přímou telemetrií bez korporátního cloudu.](../../assets/plate_07_fleet_blueprint.png)
+![Obr. 0: Topologie a metabolická matice flotily.](../../assets/plate_07_fleet_blueprint.png)
 
-Období: 2026-12-21–2026-12-27 | číslo Log_26_W51. Zdrojem perexu je repozitář dnes, zejména soubor journal.md.
+---
+
+Období: **2026-12-21–2026-12-27** | číslo **Log_26_W51**.
+
+Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepřepisuje shora zpaměti.
 
 ### 2026-12-21
 
-**[03:20]** Vodomerka (Wasserlaufer_bei_der_Paarung_crop.jpg) prevedena palettegen -X na 1-bit Xerox, 3 varianty v ~/Downloads/vodomerka_xerox*.png
-
-**[03:23]** Vysazeno: Konzdat XL (PDF 2 str.) + prednaska facety (slides.pdf/html, speaker_notes.pdf)
-
-**[03:33]** facety: GitHub K0F/facety + dual pushurl, web kryštof.pešek.com/facety/ (serie: Friendly Fire + Fraktalni facety), karta v rozcestniku, deploy hook na boxC
-
-**[07:46]** Ranní poznámky [GENERAL] (now, 02:31–07:46, 18 hesel): zita transcendece, povrchove napeti kapalin, pohodli vesmiru, nahlizeni hmoty, \{}_ (, pre-Planckuv fous, patou dimenzi je nahlizeni na Faceta, Today neni dnes a kocka neni pes., Mandelbroituv syndrom, Fraktalni facety, ohyb svetla, sterbina a intererence, Bohrův usměv, Kofův biject, turbulence::: push a pop, bod zobecnění, Escape velocity, The Overexposeds
+- **[03:20]** Vodomerka (Wasserlaufer_bei_der_Paarung_crop.jpg) prevedena palettegen -X na 1-bit Xerox, 3 varianty v ~/Downloads/vodomerka_xerox*.png
+- **[03:23]** Vysazeno: Konzdat XL (PDF 2 str.) + prednaska facety (slides.pdf/html, speaker_notes.pdf)
+- **[03:33]** facety: GitHub K0F/facety + dual pushurl, web kryštof.pešek.com/facety/ (serie: Friendly Fire + Fraktalni facety), karta v rozcestniku, deploy hook na boxC
+- **[07:46]** Ranní poznámky [GENERAL] (now, 02:31–07:46, 18 hesel): zita transcendece, povrchove napeti kapalin, pohodli vesmiru, nahlizeni hmoty, \_ (, pre-Planckuv fous, patou dimenzi je nahlizeni na Faceta, Today neni dnes a kocka neni pes., Mandelbroituv syndrom, Fraktalni facety, ohyb svetla, sterbina a intererence, Bohrův usměv, Kofův biject, turbulence::: push a pop, bod zobecnění, Escape velocity, The Overexposeds
 
 ### 2026-12-22
 
-**[00:32]** mid-rekonstruktor rozchozen v /mnt/ssd/src/mid-rekonstruktor a ~/bin/mid-rekonstruktor (t520+bazina), SHA256 parita overena, prevedeny 4 vety Pieces de clavecin (506/1642/2006/1057 not) + SC prehravac play_harpsichord.scd
-
-**[01:43]** Vytvořen a nasazen flotilový skill firefox-tabs (~/.agents/skills/firefox-tabs + ~/bin/ff-tabs): zero-dep Python mozLz40 dekodér (byte-exact ověřen proti lz4.block), PID ověření lock symlinků, podpora ~/.mozilla i XDG ~/.config/mozilla/firefox, RED/GREEN test (15->1 příkaz), sync-techne na boxC a t520
-
-**[02:14]** mid-rekonstruktor commit+push (7782a73 na boxC:repos/mid-rekonstruktor.git), napsan C99 MIDI prehravac midplay (harpsi/piano/organ, pw-play –raw, WAV) na t520+bazina + offline piano-roll demo/index.html a Opus ukazky
-
-**[02:34]** mid-rekonstruktor oholen na minimum (376 KB, 4a63de2), nasazen post-receive hookem na kryštof.pešek.com/mid/ (10/10 HTTP 200) + karta a pill MID v rozcestniku
-
-**[03:41]** mid-rekonstruktor publikovan na verejne Gitea (git.pešek.com/kof/mid-rekonstruktor, symlink+post-receive.d) i GitHub (K0F/mid-rekonstruktor, dual pushurl, 03b1e2e); spodni odkazy na kryštof.pešek.com/ i /mid/ prepojeny na Gitea (9/9 HTTP 200)
-
-**[03:49]** mluv prepnut na trismenny provoz 3x8h (06-14 Kasandra, 14-22 eSpeak NG, 22-06 Jirka), commit+push v ~/bin, synchronizovano na bazina + GEMINI.md sync-techne
-
-**[03:58]** Rozdano flotile (t520, bazina, boxC, android): sjednoceny trismenny mluv a43e71c (SHA256 f929759d, Kasandra+Jirka+espeak-ng) a nativne prelozeny midplay + mid-rekonstruktor (x86_64/aarch64); stika/kapr offline
-
-**[09:08]** Obousmerny sync GitHub (K0F) <-> verejna Gitea (git.pešek.com/kof): 141 verejnych repozitaru na Gitea (41 zverejneno, 7 migrovano z boxC:~/repos vcetne facety hooku, 89 importovano z GH, 7 FF GH->Gitea), 2 FF Gitea->GH (lagrange, processing.h) + kucharka/markovspeed na GH; 34 soukromych + 13 holych zapsano do /mnt/ssd/src/boxc_only_repos.md
-
-**[11:39]** k0f.github.io nahostovano na boxC s Ruby 3.1.2 + Jekyll 4.3.1 na https://kryštof.pešek.com/blog/ (1446 HTML stranek, 39.5s, hardlink assets na /mnt/kof17, Ruby plugin prepisujici k0f.github.io/assets -> /blog/assets, nginx try_files, Gitea post-receive.d hook + pill BLOG)
-
-**[18:59]** videoScripts presunuto z /mnt/ssd/Videos/scripts do /mnt/ssd/src/videoScripts, commit ae40b3f (puvodni soubory + README se znamymi WIP bugy), dual-push na verejnou Gitea (git.pešek.com/kof/videoscripts, 142 verejnych) i GitHub (K0F/videoScripts), HTTP 200 overeno
-
-**[22:23]** postgen (da3a516) odhardcodován ({{ site.baseurl }}/assets, multi-remote dual push) a nasazen na t520/bazina/android; k0f.github.io sjednoceno na 0e98a8a + boxC k0f-blog-sync.timer
-
-**[22:32]** Uleva boxC (Gitea RUN_MODE=prod, blokace AI botu 403, telemetry access_log off, katalog-sync presunut na bazina, cisty fstab) + naplanovan nocni offload 94.3 GiB z /mnt/kof17 na /mnt/ssd (2026-12-23 00:15 CET)
+- **[00:32]** mid-rekonstruktor rozchozen v /mnt/ssd/src/mid-rekonstruktor a ~/bin/mid-rekonstruktor (t520+bazina), SHA256 parita overena, prevedeny 4 vety Pieces de clavecin (506/1642/2006/1057 not) + SC prehravac play_harpsichord.scd
+- **[01:43]** Vytvořen a nasazen flotilový skill firefox-tabs (~/.agents/skills/firefox-tabs + ~/bin/ff-tabs): zero-dep Python mozLz40 dekodér (byte-exact ověřen proti lz4.block), PID ověření lock symlinků, podpora ~/.mozilla i XDG ~/.config/mozilla/firefox, RED/GREEN test (15->1 příkaz), sync-techne na boxC a t520
+- **[02:14]** mid-rekonstruktor commit+push (7782a73 na boxC:repos/mid-rekonstruktor.git), napsan C99 MIDI prehravac midplay (harpsi/piano/organ, pw-play --raw, WAV) na t520+bazina + offline piano-roll demo/index.html a Opus ukazky
+- **[02:34]** mid-rekonstruktor oholen na minimum (376 KB, 4a63de2), nasazen post-receive hookem na kryštof.pešek.com/mid/ (10/10 HTTP 200) + karta a pill MID v rozcestniku
+- **[03:41]** mid-rekonstruktor publikovan na verejne Gitea (git.pešek.com/kof/mid-rekonstruktor, symlink+post-receive.d) i GitHub (K0F/mid-rekonstruktor, dual pushurl, 03b1e2e); spodni odkazy na kryštof.pešek.com/ i /mid/ prepojeny na Gitea (9/9 HTTP 200)
+- **[03:49]** mluv prepnut na trismenny provoz 3x8h (06-14 Kasandra, 14-22 eSpeak NG, 22-06 Jirka), commit+push v ~/bin, synchronizovano na bazina + GEMINI.md sync-techne
+- **[03:58]** Rozdano flotile (t520, bazina, boxC, android): sjednoceny trismenny mluv a43e71c (SHA256 f929759d, Kasandra+Jirka+espeak-ng) a nativne prelozeny midplay + mid-rekonstruktor (x86_64/aarch64); stika/kapr offline
+- **[09:08]** Obousmerny sync GitHub (K0F) <-> verejna Gitea (git.pešek.com/kof): 141 verejnych repozitaru na Gitea (41 zverejneno, 7 migrovano z boxC:~/repos vcetne facety hooku, 89 importovano z GH, 7 FF GH->Gitea), 2 FF Gitea->GH (lagrange, processing.h) + kucharka/markovspeed na GH; 34 soukromych + 13 holych zapsano do /mnt/ssd/src/boxc_only_repos.md
+- **[11:39]** k0f.github.io nahostovano na boxC s Ruby 3.1.2 + Jekyll 4.3.1 na https://kryštof.pešek.com/blog/ (1446 HTML stranek, 39.5s, hardlink assets na /mnt/kof17, Ruby plugin prepisujici k0f.github.io/assets -> /blog/assets, nginx try_files, Gitea post-receive.d hook + pill BLOG)
+- **[18:59]** videoScripts presunuto z /mnt/ssd/Videos/scripts do /mnt/ssd/src/videoScripts, commit ae40b3f (puvodni soubory + README se znamymi WIP bugy), dual-push na verejnou Gitea (git.pešek.com/kof/videoscripts, 142 verejnych) i GitHub (K0F/videoScripts), HTTP 200 overeno
+- **[22:23]** postgen (da3a516) odhardcodován ({{ site.baseurl }}/assets, multi-remote dual push) a nasazen na t520/bazina/android; k0f.github.io sjednoceno na 0e98a8a + boxC k0f-blog-sync.timer
+- **[22:32]** Uleva boxC (Gitea RUN_MODE=prod, blokace AI botu 403, telemetry access_log off, katalog-sync presunut na bazina, cisty fstab) + naplanovan nocni offload 94.3 GiB z /mnt/kof17 na /mnt/ssd (2026-12-23 00:15 CET)
+- **[23:10]** Konzdat release: Číslo W51 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována
+- **[23:16]** Konzdat W51 zveřejněn (Gitea+GitHub 64b8a3c, PII vyčištěno, hook 20-rebuild-konzdat); Gitea krystof (22 veřejných rep); 7 rodinných účtů (Gitea + SFTP chroot :2222, Varianta B obousměrný sync, odebráno sudo, ověřeno živě)
 
 --τέχνη & kof
