@@ -106,7 +106,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \setmainfont{IBM Plex Serif}[Scale=0.92]
 \setsansfont{IBM Plex Sans}[Scale=0.90]
 \setmonofont{IBM Plex Mono}[Scale=0.82]
-\newfontfamily\headfont[Path=../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.90]{GoMotorThin.ttf}
+\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.90]{GoMotorThin.ttf}
 
 \usepackage{multicol}
 \setlength{\columnsep}{16pt}

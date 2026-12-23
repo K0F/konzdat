@@ -1163,9 +1163,27 @@ def process_all_articles():
         tex_full = re.sub(r"\\documentclass\[[^\]]*\]\{(extarticle|article)\}", r"\\documentclass[a4paper,9pt]{\1}", tex_full)
         tex_full = re.sub(r"\\setlength\{\\columnsep\}\{[^}]*\}", r"\\setlength{\\columnsep}{18pt}", tex_full)
         tex_full = re.sub(r"\\setlength\{\\columnseprule\}\{[^}]*\}", r"\\setlength{\\columnseprule}{0.8pt}", tex_full)
+        if r"\newfontfamily\headfont" in tex_full:
+            tex_full = re.sub(
+                r"\\newfontfamily\\headfont[^\n]*",
+                r"\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}",
+                tex_full,
+            )
+        else:
+            tex_full = re.sub(
+                r"(\\setsansfont[^\n]*\n)",
+                r"\1\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}\n",
+                tex_full,
+                count=1,
+            )
         tex_full = re.sub(
-            r"\\newfontfamily\\headfont[^\n]*",
-            r"\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}",
+            r"\\titleformat\{\\(sub)?section\}\{\\foliofont\\bfseries\\(large|normalsize|small)\}",
+            r"\\titleformat{\\\1section}{\\headfont\\\2}",
+            tex_full,
+        )
+        tex_full = re.sub(
+            r"\{\\foliofont\\fontsize\{([0-9.]+pt)\}\{([0-9.]+pt)\}\\selectfont\\bfseries",
+            r"{\\headfont\\fontsize{\1}{\2}\\selectfont",
             tex_full,
         )
         tex_full = re.sub(r"\\definecolor\{devitinab\}\{gray\}\{[^}]*\}", r"\\definecolor{devitinab}{gray}{0.90}", tex_full)

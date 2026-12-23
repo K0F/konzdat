@@ -14,6 +14,7 @@
 \defaultfontfeatures{Ligatures=TeX}
 \setmainfont{IBM Plex Serif}
 \setsansfont{IBM Plex Sans}
+\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}
 \newfontfamily\foliofont{IBM Plex Sans}
 \setlength{\columnsep}{18pt}
 \setlength{\columnseprule}{0.8pt}
@@ -24,12 +25,12 @@
 \fancyhead[C]{\foliofont\scriptsize THE OBSERVATOŘ KONZDAT \textbar{} LOG\_26\_W49 \textbar{} VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ}
 \fancyfoot[C]{\foliofont\scriptsize\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
-\titleformat{\section}{\foliofont\bfseries\large}{}{0em}{}
-\titleformat{\subsection}{\foliofont\bfseries\normalsize}{}{0em}{}
+\titleformat{\section}{\headfont\large}{}{0em}{}
+\titleformat{\subsection}{\headfont\normalsize}{}{0em}{}
 \begin{document}
 \begin{center}
 {\foliofont\scriptsize THE OBSERVATOŘ KONZDAT \quad|\quad KOF \quad|\quad LOG\_26\_W49}\\[4pt]
-{\foliofont\fontsize{20pt}{22pt}\selectfont\bfseries XXXIV. VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ}\\[4pt]
+{\headfont\fontsize{18pt}{22pt}\selectfont XXXIV. VYVRÁCENÍ MÝTU: NEDOSTATEK TVORBĚ ŠKODÍ}\\[4pt]
 {\foliofont\small\itshape Proč nouze není múza, proč zoufalství nerozšiřuje tvorbu a proč je třeba zadusit osvícenskou iluzi o ojedinělém géniu, který vše vytvoří sám ze sebe.}
 \end{center}
 \vspace{4pt}
