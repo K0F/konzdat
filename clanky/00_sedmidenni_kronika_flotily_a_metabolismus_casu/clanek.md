@@ -41,5 +41,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[08:25]** Vytvořen 1px tenký čárový pixelový font GoMotor Thin pro 14px (/mnt/ssd/src/gomotor-pixel/dist/GoMotorThin.{ttf,woff2}, 11x13 px, UPM=1400, WOFF2 2640 B, offgrid=0, gray14=0, gray28=0)
 - **[08:37]** Vytvořen 1stránkový tiskový A4 PDF leták (XeLaTeX/TikZ, 26640 B) a interaktivní webové demo fontů GoMotor Thin / Pixel / Semplice CZ na https://kryštof.pešek.com/fonts/ (9/9 HTTP 200), nainstalováno do ~/.fonts
 - **[08:41]** Nainstalovány fonty GoMotor Thin, GoMotor Pixel, GoMotor Pixel SC a opravený Semplice Regular na t520, bazina i boxC (odstíněn starý SEMPRG.TTF, 12/12 fc-match OK) a publikovány repozitáře kof/gomotor-pixel a kof/semplice-cz na boxC Gitea (HTTP 200)
+- **[08:48]** Přestavěna česká diakritika v GoMotor (gen.go, gen_font.py, plot_clanek.py -> GoMotor.ttf v0.2, izotropní Zlatý řez 8:13: háček 63.2°, čárka 58.4° /, čtvercový kroužek 10×10) i v GoMotorThin 14px (3:2 ~ 67.4°), aktualizován leták, web a ~/.fonts napříč flotilou
 
 --τέχνη & kof
