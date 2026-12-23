@@ -43,5 +43,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[08:41]** Nainstalovány fonty GoMotor Thin, GoMotor Pixel, GoMotor Pixel SC a opravený Semplice Regular na t520, bazina i boxC (odstíněn starý SEMPRG.TTF, 12/12 fc-match OK) a publikovány repozitáře kof/gomotor-pixel a kof/semplice-cz na boxC Gitea (HTTP 200)
 - **[08:48]** Přestavěna česká diakritika v GoMotor (gen.go, gen_font.py, plot_clanek.py -> GoMotor.ttf v0.2, izotropní Zlatý řez 8:13: háček 63.2°, čárka 58.4° /, čtvercový kroužek 10×10) i v GoMotorThin 14px (3:2 ~ 67.4°), aktualizován leták, web a ~/.fonts napříč flotilou
 - **[09:00]** Vygenerován a odeslán do tisku (Brother DCP-J4120DW, BRResolution=Best, Mono) kombinovaný 1-bit 600 DPI A4 testovací arch gomotor-dlazdice-a4-600dpi.pdf (nahoře 2×2 zmenšený leták 300 vs 600 DPI, dole 1:1 mikrotisk + schodiště + optické mřížky 1–4 body), publikován na kryštof.pešek.com/fonts/
+- **[09:07]** Přestavěn zkušební A4 arch na striktní 1:1 dot=px (4808×6868 @ 600 DPI = přesný HW buffer Brother DCP-J4120DW, 0 byte diffs / 33M bodů přes psconvertij2), nahoře 2×2 @ 300 DPI vs 4×4 @ 600 DPI nativní mini-letáky bez přepočtu, odesláno jako bit-exact PS s BRBiDir=OFF BRResolution=Best
 
 --τέχνη & kof
