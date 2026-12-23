@@ -4,9 +4,17 @@
     <meta charset="utf-8">
     <title>REDAKČNÍ TRAKTÁTY // THE OBSERVATOŘ KONZDAT</title>
     <style>
+        @font-face {
+            font-family: "GoMotorThin";
+            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         body {
-            background: #e3e3e3;
-            color: #222;
+            background: #e6e6e6;
+            color: #1c1c1c;
             font-family: "IBM Plex Mono", monospace;
             max-width: 940px;
             margin: 0 auto;
@@ -19,7 +27,17 @@
             text-align: center;
             margin-bottom: 20px;
         }
-        h1 { font-size: 19pt; margin: 0 0 6px 0; }
+        h1 {
+            font-family: "GoMotorThin", monospace;
+            font-size: 28px;
+            line-height: 36px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+            margin: 0 0 6px 0;
+            color: #111;
+        }
         .lead { font-size: 9pt; margin: 0; color: #333; }
         .top-nav {
             background: #d4d4d4;
@@ -61,7 +79,7 @@
         }
         ul.art-list { list-style: none; padding: 0; margin: 0; }
         li.art-card {
-            background: #d8d8d8;
+            background: #ededed;
             border: 1px solid #666;
             padding: 14px;
             margin-bottom: 12px;
@@ -70,7 +88,17 @@
         }
         .art-header { display: flex; align-items: baseline; gap: 10px; }
         .badge { font-size: 8.5pt; font-weight: bold; padding: 2px 6px; }
-        a.art-link { color: #111; font-weight: bold; font-size: 10.5pt; text-decoration: none; }
+        a.art-link {
+            font-family: "GoMotorThin", monospace;
+            color: #111;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 20px;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+            text-decoration: none;
+        }
         a.art-link:hover { text-decoration: underline; }
         p.art-desc {
             font-family: "Linux Libertine O", Georgia, serif;

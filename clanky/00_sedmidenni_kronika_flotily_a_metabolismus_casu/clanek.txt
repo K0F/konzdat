@@ -46,4 +46,27 @@ Období: 2026-12-21–2026-12-27 | číslo Log_26_W51. Zdrojem perexu je repozit
 
 [22:32] Uleva boxC (Gitea RUN_MODE=prod, blokace AI botu 403, telemetry access_log off, katalog-sync presunut na bazina, cisty fstab) + naplanovan nocni offload 94.3 GiB z /mnt/kof17 na /mnt/ssd (2026-12-23 00:15 CET)
 
+[23:10] Konzdat release: Číslo W51 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována
+
+[23:16] Konzdat W51 zveřejněn (Gitea+GitHub 64b8a3c, PII vyčištěno, hook 20-rebuild-konzdat); Gitea krystof (22 veřejných rep); 7 rodinných účtů (Gitea + SFTP chroot :2222, Varianta B obousměrný sync, odebráno sudo, ověřeno živě)
+
+
+--- 2026-12-23 ---
+
+[08:09] Opravena česká diakritika v SempliceRegular (ť, Ť, ď, š, Š, Í, ů, Ů na 125-UPM mřížce), přerendrován WOFF2/TTF a nasazen na kryštof.pešek.com (HTTP 200, 14676 B)
+
+[08:21] Vytvořen pixelový překlad Drkotova fontu GoMotor z gen.go (/mnt/ssd/src/gomotor-pixel): GoMotorPixel (unicase 5x7, WOFF2 2188 B) a GoMotorPixelSC (5x7+5x5, WOFF2 2644 B), 0 off-grid, 0 gray8/16, fpgm+prep+gasp proti FreeType autofit
+
+[08:25] Vytvořen 1px tenký čárový pixelový font GoMotor Thin pro 14px (/mnt/ssd/src/gomotor-pixel/dist/GoMotorThin.{ttf,woff2}, 11x13 px, UPM=1400, WOFF2 2640 B, offgrid=0, gray14=0, gray28=0)
+
+[08:37] Vytvořen 1stránkový tiskový A4 PDF leták (XeLaTeX/TikZ, 26640 B) a interaktivní webové demo fontů GoMotor Thin / Pixel / Semplice CZ na https://kryštof.pešek.com/fonts/ (9/9 HTTP 200), nainstalováno do ~/.fonts
+
+[08:41] Nainstalovány fonty GoMotor Thin, GoMotor Pixel, GoMotor Pixel SC a opravený Semplice Regular na t520, bazina i boxC (odstíněn starý SEMPRG.TTF, 12/12 fc-match OK) a publikovány repozitáře kof/gomotor-pixel a kof/semplice-cz na boxC Gitea (HTTP 200)
+
+[08:48] Přestavěna česká diakritika v GoMotor (gen.go, gen_font.py, plot_clanek.py -> GoMotor.ttf v0.2, izotropní Zlatý řez 8:13: háček 63.2°, čárka 58.4° /, čtvercový kroužek 10×10) i v GoMotorThin 14px (3:2 ~ 67.4°), aktualizován leták, web a ~/.fonts napříč flotilou
+
+[09:00] Vygenerován a odeslán do tisku (Brother DCP-J4120DW, BRResolution=Best, Mono) kombinovaný 1-bit 600 DPI A4 testovací arch gomotor-dlazdice-a4-600dpi.pdf (nahoře 2×2 zmenšený leták 300 vs 600 DPI, dole 1:1 mikrotisk + schodiště + optické mřížky 1–4 body), publikován na kryštof.pešek.com/fonts/
+
+[09:07] Přestavěn zkušební A4 arch na striktní 1:1 dot=px (4808×6868 @ 600 DPI = přesný HW buffer Brother DCP-J4120DW, 0 byte diffs / 33M bodů přes psconvertij2), nahoře 2×2 @ 300 DPI vs 4×4 @ 600 DPI nativní mini-letáky bez přepočtu, odesláno jako bit-exact PS s BRBiDir=OFF BRResolution=Best
+
 --τέχνη & kof

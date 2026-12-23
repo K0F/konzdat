@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PEREX. KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM — THE OBSERVATOŘ KONZDAT</title>
     <style>
+        @font-face {
+            font-family: "GoMotorThin";
+            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype"),
+                 url("../../assets/fonts/GoMotorThin.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         @page {
             size: portrait;
             margin: 8mm;
@@ -13,8 +22,8 @@
             box-sizing: border-box;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
+            background-color: #e6e6e6;
+            color: #1c1c1c;
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
             font-size: 10pt;
             line-height: 1.40;
@@ -61,10 +70,16 @@
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
+            font-family: "GoMotorThin", monospace;
+            font-size: 28px;
+            margin: 8px 0;
+            line-height: 36px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
             text-transform: uppercase;
+            color: #111;
         }
         .meta {
             font-size: 8.5pt;
@@ -127,14 +142,20 @@
             text-align: left;
         }
         h4 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
+            font-family: "GoMotorThin", monospace;
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
             text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 3px;
             margin: 12px 0 6px 0;
             break-after: avoid;
             text-align: left;
+            color: #111;
         }
         p {
             margin: 0 0 8px 0;
@@ -269,6 +290,17 @@
 <p><strong>[18:59]</strong> videoScripts presunuto z&nbsp;/mnt/ssd/Videos/scripts do /mnt/ssd/src/videoScripts, commit ae40b3f (puvodni soubory + README se znamymi WIP bugy), dual-push na verejnou Gitea (git.pešek.com/kof/videoscripts, 142 verejnych) i&nbsp;GitHub (K0F/videoScripts), HTTP 200 overeno</p>
 <p><strong>[22:23]</strong> postgen (da3a516) odhardcodován ({{ site.baseurl }}/assets, multi-remote dual push) a&nbsp;nasazen na t520/bazina/android; k0f.github.io sjednoceno na 0e98a8a + boxC k0f-blog-sync.timer</p>
 <p><strong>[22:32]</strong> Uleva boxC (Gitea RUN_MODE=prod, blokace AI botu 403, telemetry access_log off, katalog-sync presunut na bazina, cisty fstab) + naplanovan nocni offload 94.3 GiB z&nbsp;/mnt/kof17 na /mnt/ssd (2026-12-23 00:15 CET)</p>
+<p><strong>[23:10]</strong> Konzdat release: Číslo W51 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována</p>
+<p><strong>[23:16]</strong> Konzdat W51 zveřejněn (Gitea+GitHub 64b8a3c, PII vyčištěno, hook 20-rebuild-konzdat); Gitea krystof (22 veřejných rep); 7 rodinných účtů (Gitea + SFTP chroot :2222, Varianta B obousměrný sync, odebráno sudo, ověřeno živě)</p>
+<h4>2026-12-23</h4>
+<p><strong>[08:09]</strong> Opravena česká diakritika v&nbsp;SempliceRegular (ť, Ť, ď, š, Š, Í, ů, Ů na 125-UPM mřížce), přerendrován WOFF2/TTF a&nbsp;nasazen na kryštof.pešek.com (HTTP 200, 14676 B)</p>
+<p><strong>[08:21]</strong> Vytvořen pixelový překlad Drkotova fontu GoMotor z&nbsp;gen.go (/mnt/ssd/src/gomotor-pixel): GoMotorPixel (unicase 5x7, WOFF2 2188 B) a&nbsp;GoMotorPixelSC (5x7+5x5, WOFF2 2644 B), 0 off-grid, 0 gray8/16, fpgm+prep+gasp proti FreeType autofit</p>
+<p><strong>[08:25]</strong> Vytvořen 1px tenký čárový pixelový font GoMotor Thin pro 14px (/mnt/ssd/src/gomotor-pixel/dist/GoMotorThin.{ttf,woff2}, 11x13 px, UPM=1400, WOFF2 2640 B, offgrid=0, gray14=0, gray28=0)</p>
+<p><strong>[08:37]</strong> Vytvořen 1stránkový tiskový A4 PDF leták (XeLaTeX/TikZ, 26640 B) a&nbsp;interaktivní webové demo fontů GoMotor Thin / Pixel / Semplice CZ na <a href="https://kryštof.xn--peek-h6a.com/fonts/" target="_blank" style="color:#0000aa; font-weight:bold; text-decoration:underline;">https://kryštof.pešek.com/fonts/</a> (9/9 HTTP 200), nainstalováno do ~/.fonts</p>
+<p><strong>[08:41]</strong> Nainstalovány fonty GoMotor Thin, GoMotor Pixel, GoMotor Pixel SC a&nbsp;opravený Semplice Regular na t520, bazina i&nbsp;boxC (odstíněn starý SEMPRG.TTF, 12/12 fc-match OK) a&nbsp;publikovány repozitáře kof/gomotor-pixel a&nbsp;kof/semplice-cz na boxC Gitea (HTTP 200)</p>
+<p><strong>[08:48]</strong> Přestavěna česká diakritika v&nbsp;GoMotor (gen.go, gen_font.py, plot_clanek.py -&gt; GoMotor.ttf v0.2, izotropní Zlatý řez 8:13: háček 63.2°, čárka 58.4° /, čtvercový kroužek 10×10) i&nbsp;v&nbsp;GoMotorThin 14px (3:2 ~ 67.4°), aktualizován leták, web a&nbsp;~/.fonts napříč flotilou</p>
+<p><strong>[09:00]</strong> Vygenerován a&nbsp;odeslán do tisku (Brother DCP-J4120DW, BRResolution=Best, Mono) kombinovaný 1-bit 600 DPI A4 testovací arch gomotor-dlazdice-a4-600dpi.pdf (nahoře 2×2 zmenšený leták 300 vs 600 DPI, dole 1:1 mikrotisk + schodiště + optické mřížky 1–4 body), publikován na kryštof.pešek.com/fonts/</p>
+<p><strong>[09:07]</strong> Přestavěn zkušební A4 arch na striktní 1:1 dot=px (4808×6868 @ 600 DPI = přesný HW buffer Brother DCP-J4120DW, 0 byte diffs / 33M bodů přes psconvertij2), nahoře 2×2 @ 300 DPI vs 4×4 @ 600 DPI nativní mini-letáky bez přepočtu, odesláno jako bit-exact PS s&nbsp;BRBiDir=OFF BRResolution=Best</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>

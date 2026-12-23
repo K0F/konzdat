@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>XXII. LAGRANGEŮV KINETICKÝ SPIROGRAF: MECHANICKÝ TEP SÍTĚ 50 HZ, ATMOSFÉRA A DEPEŠE PRO EVROPSKOU VESMÍRNOU AGENTURU — THE OBSERVATOŘ KONZDAT</title>
     <style>
+        @font-face {
+            font-family: "GoMotorThin";
+            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype"),
+                 url("../../assets/fonts/GoMotorThin.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         @page {
             size: portrait;
             margin: 8mm;
@@ -13,8 +22,8 @@
             box-sizing: border-box;
         }
         body {
-            background-color: #e3e3e3;
-            color: #222;
+            background-color: #e6e6e6;
+            color: #1c1c1c;
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
             font-size: 10pt;
             line-height: 1.40;
@@ -61,10 +70,16 @@
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
+            font-family: "GoMotorThin", monospace;
+            font-size: 28px;
+            margin: 8px 0;
+            line-height: 36px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
             text-transform: uppercase;
+            color: #111;
         }
         .meta {
             font-size: 8.5pt;
@@ -127,14 +142,20 @@
             text-align: left;
         }
         h4 {
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
+            font-family: "GoMotorThin", monospace;
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
             text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 3px;
             margin: 12px 0 6px 0;
             break-after: avoid;
             text-align: left;
+            color: #111;
         }
         p {
             margin: 0 0 8px 0;
