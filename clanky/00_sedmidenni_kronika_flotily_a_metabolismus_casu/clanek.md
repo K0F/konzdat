@@ -34,4 +34,8 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[23:10]** Konzdat release: Číslo W51 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována
 - **[23:16]** Konzdat W51 zveřejněn (Gitea+GitHub 64b8a3c, PII vyčištěno, hook 20-rebuild-konzdat); Gitea krystof (22 veřejných rep); 7 rodinných účtů (Gitea + SFTP chroot :2222, Varianta B obousměrný sync, odebráno sudo, ověřeno živě)
 
+### 2026-12-23
+
+- **[08:09]** Opravena česká diakritika v SempliceRegular (ť, Ť, ď, š, Š, Í, ů, Ů na 125-UPM mřížce), přerendrován WOFF2/TTF a nasazen na kryštof.pešek.com (HTTP 200, 14676 B)
+
 --τέχνη & kof
