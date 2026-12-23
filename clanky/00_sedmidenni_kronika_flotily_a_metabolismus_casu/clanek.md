@@ -38,5 +38,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 
 - **[08:09]** Opravena česká diakritika v SempliceRegular (ť, Ť, ď, š, Š, Í, ů, Ů na 125-UPM mřížce), přerendrován WOFF2/TTF a nasazen na kryštof.pešek.com (HTTP 200, 14676 B)
 - **[08:21]** Vytvořen pixelový překlad Drkotova fontu GoMotor z gen.go (/mnt/ssd/src/gomotor-pixel): GoMotorPixel (unicase 5x7, WOFF2 2188 B) a GoMotorPixelSC (5x7+5x5, WOFF2 2644 B), 0 off-grid, 0 gray8/16, fpgm+prep+gasp proti FreeType autofit
+- **[08:25]** Vytvořen 1px tenký čárový pixelový font GoMotor Thin pro 14px (/mnt/ssd/src/gomotor-pixel/dist/GoMotorThin.{ttf,woff2}, 11x13 px, UPM=1400, WOFF2 2640 B, offgrid=0, gray14=0, gray28=0)
 
 --τέχνη & kof
