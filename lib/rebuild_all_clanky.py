@@ -849,6 +849,15 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{num}. {title} — THE OBSERVATOŘ KONZDAT</title>
     <style>
+        @font-face {{
+            font-family: "GoMotorThin";
+            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype"),
+                 url("../../assets/fonts/GoMotorThin.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }}
         @page {{
             size: portrait;
             margin: 8mm;
@@ -857,8 +866,8 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             box-sizing: border-box;
         }}
         body {{
-            background-color: #e3e3e3;
-            color: #222;
+            background-color: #e6e6e6;
+            color: #1c1c1c;
             font-family: "Linux Libertine O", "Georgia", "Times New Roman", serif;
             font-size: 10pt;
             line-height: 1.40;
@@ -905,10 +914,16 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             font-family: "IBM Plex Mono", monospace;
         }}
         h1 {{
-            font-size: 16pt;
-            margin: 6px 0;
-            line-height: 1.22;
+            font-family: "GoMotorThin", monospace;
+            font-size: 28px;
+            margin: 8px 0;
+            line-height: 36px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
             text-transform: uppercase;
+            color: #111;
         }}
         .meta {{
             font-size: 8.5pt;
@@ -971,14 +986,20 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             text-align: left;
         }}
         h4 {{
-            font-family: "IBM Plex Mono", monospace;
-            font-size: 9.5pt;
+            font-family: "GoMotorThin", monospace;
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
             text-transform: uppercase;
-            border-bottom: 1px solid #555;
-            padding-bottom: 2px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 3px;
             margin: 12px 0 6px 0;
             break-after: avoid;
             text-align: left;
+            color: #111;
         }}
         p {{
             margin: 0 0 8px 0;
@@ -1137,11 +1158,17 @@ def process_all_articles():
         with open(tex_path, "r", encoding="utf-8") as f:
             tex_full = f.read()
 
-        # Update geometry and column layout to portrait and 2 columns
+        # Update geometry, column layout, and GoMotor Thin heading font for all standalone articles
         tex_full = re.sub(r"\\usepackage\[[^\]]*geometry\]\{geometry\}|\\usepackage\{geometry\}", r"\\usepackage[a4paper,top=14mm,bottom=15mm,left=12mm,right=12mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}", tex_full)
         tex_full = re.sub(r"\\documentclass\[[^\]]*\]\{(extarticle|article)\}", r"\\documentclass[a4paper,9pt]{\1}", tex_full)
         tex_full = re.sub(r"\\setlength\{\\columnsep\}\{[^}]*\}", r"\\setlength{\\columnsep}{18pt}", tex_full)
         tex_full = re.sub(r"\\setlength\{\\columnseprule\}\{[^}]*\}", r"\\setlength{\\columnseprule}{0.8pt}", tex_full)
+        tex_full = re.sub(
+            r"\\newfontfamily\\headfont[^\n]*",
+            r"\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}",
+            tex_full,
+        )
+        tex_full = re.sub(r"\\definecolor\{devitinab\}\{gray\}\{[^}]*\}", r"\\definecolor{devitinab}{gray}{0.90}", tex_full)
 
         # Ensure illustration block inside \begin{multicols}{2} uses ../../assets/... and updated caption
         if meta.get("ill"):
@@ -1404,9 +1431,17 @@ fetch('/konzdat/approve.php?slug={slug}')
     <meta charset="utf-8">
     <title>REDAKČNÍ TRAKTÁTY // THE OBSERVATOŘ KONZDAT</title>
     <style>
+        @font-face {{
+            font-family: "GoMotorThin";
+            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }}
         body {{
-            background: #e3e3e3;
-            color: #222;
+            background: #e6e6e6;
+            color: #1c1c1c;
             font-family: "IBM Plex Mono", monospace;
             max-width: 940px;
             margin: 0 auto;
@@ -1419,7 +1454,17 @@ fetch('/konzdat/approve.php?slug={slug}')
             text-align: center;
             margin-bottom: 20px;
         }}
-        h1 {{ font-size: 19pt; margin: 0 0 6px 0; }}
+        h1 {{
+            font-family: "GoMotorThin", monospace;
+            font-size: 28px;
+            line-height: 36px;
+            font-weight: 400;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+            margin: 0 0 6px 0;
+            color: #111;
+        }}
         .lead {{ font-size: 9pt; margin: 0; color: #333; }}
         .top-nav {{
             background: #d4d4d4;
@@ -1461,7 +1506,7 @@ fetch('/konzdat/approve.php?slug={slug}')
         }}
         ul.art-list {{ list-style: none; padding: 0; margin: 0; }}
         li.art-card {{
-            background: #d8d8d8;
+            background: #ededed;
             border: 1px solid #666;
             padding: 14px;
             margin-bottom: 12px;
@@ -1470,7 +1515,17 @@ fetch('/konzdat/approve.php?slug={slug}')
         }}
         .art-header {{ display: flex; align-items: baseline; gap: 10px; }}
         .badge {{ font-size: 8.5pt; font-weight: bold; padding: 2px 6px; }}
-        a.art-link {{ color: #111; font-weight: bold; font-size: 10.5pt; text-decoration: none; }}
+        a.art-link {{
+            font-family: "GoMotorThin", monospace;
+            color: #111;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 20px;
+            font-kerning: none;
+            -webkit-font-smoothing: none;
+            font-smooth: never;
+            text-decoration: none;
+        }}
         a.art-link:hover {{ text-decoration: underline; }}
         p.art-desc {{
             font-family: "Linux Libertine O", Georgia, serif;

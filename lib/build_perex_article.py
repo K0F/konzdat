@@ -106,6 +106,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \setmainfont{IBM Plex Serif}[Scale=0.92]
 \setsansfont{IBM Plex Sans}[Scale=0.90]
 \setmonofont{IBM Plex Mono}[Scale=0.82]
+\newfontfamily\headfont[Path=../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.90]{GoMotorThin.ttf}
 
 \usepackage{multicol}
 \setlength{\columnsep}{16pt}
@@ -116,7 +117,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\titleformat{\section}{\large\bfseries\sffamily\color{cerstvy}}{}{0pt}{}
+\titleformat{\section}{\large\headfont\color{cerstvy}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
 
 \pagestyle{fancy}
@@ -127,7 +128,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \begin{document}
-\noindent{\LARGE\bfseries\sffamily """ + run_vlna_tex(TITLE) + r"""}\\[3pt]
+\noindent{\LARGE\headfont """ + run_vlna_tex(TITLE) + r"""}\\[3pt]
 \noindent{\small\textit{""" + run_vlna_tex(SUBTITLE) + r"""}}\\[6pt]
 \noindent\rule{\linewidth}{1pt}\\[6pt]
 
@@ -173,9 +174,10 @@ HTML_CONTENT = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>""" + TITLE + """ — The Observatoř Konzdat</title>
 <style>
-body { font-family: 'IBM Plex Serif', Georgia, serif; max-width: 960px; margin: 20px auto; padding: 0 15px; color: #111; background: #fafafa; line-height: 1.55; }
-h1 { font-family: 'IBM Plex Sans', sans-serif; font-size: 1.7rem; color: #004d40; border-bottom: 2px solid #004d40; padding-bottom: 5px; }
-h2 { font-family: 'IBM Plex Sans', sans-serif; font-size: 1.15rem; color: #222; margin-top: 1.4rem; border-bottom: 1px dotted #888; padding-bottom: 3px; }
+@font-face { font-family: 'GoMotorThin'; src: url('/konzdat/assets/fonts/GoMotorThin.woff2') format('woff2'), url('/konzdat/assets/fonts/GoMotorThin.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+body { font-family: 'IBM Plex Serif', Georgia, serif; max-width: 960px; margin: 20px auto; padding: 16px 20px; color: #181818; background: #e6e6e6; line-height: 1.55; }
+h1 { font-family: 'GoMotorThin', monospace; font-size: 28px; line-height: 36px; font-weight: 400; font-kerning: none; -webkit-font-smoothing: none; font-smooth: never; color: #111; border-bottom: 2px solid #222; padding-bottom: 5px; }
+h2 { font-family: 'GoMotorThin', monospace; font-size: 14px; line-height: 20px; font-weight: 400; font-kerning: none; -webkit-font-smoothing: none; font-smooth: never; color: #111; margin-top: 1.4rem; border-bottom: 1px dotted #666; padding-bottom: 3px; }
 .subtitle { font-style: italic; color: #444; font-size: 0.95rem; margin-bottom: 12px; }
 .illustration { text-align: center; margin: 15px 0; }
 .illustration img { max-width: 100%; border: 1px solid #111; }

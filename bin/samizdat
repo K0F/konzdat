@@ -244,9 +244,9 @@ def cmd_print(args):
         "High": "Best",
         "Best": "Best"
     }
-    user_quality = getattr(args, 'quality', None) or "Normal"
+    user_quality = getattr(args, 'quality', None) or "Best"
     br_quality = quality_map.get(user_quality, user_quality)
-    quality_opt = f"-o BRResolution={br_quality}"
+    quality_opt = f"-o BRResolution={br_quality} -o BRBiDir=OFF -o print-scaling=none"
     
     duplex_opt = ""
     duplex = getattr(args, 'duplex', None)
