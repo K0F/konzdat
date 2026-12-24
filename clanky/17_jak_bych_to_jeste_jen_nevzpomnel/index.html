@@ -6,11 +6,20 @@
     <title>XVII. JAK BYCH TO JEŠTĚ JEN NEVZPOMNĚL: PALINDROMATICKÝ LINUX, REVERZIBILNÍ PROCESY A BABYLONSKÁ KNIHOVNA V RYTMU 1/36 DNE — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @font-face {
-            font-family: "GoMotorThin";
-            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
-                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype"),
-                 url("../../assets/fonts/GoMotorThin.woff2") format("woff2");
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd.otf") format("opentype"),
+                 url("../../assets/fonts/UniversLTStd.woff2") format("woff2");
             font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd-Bold.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd-Bold.otf") format("opentype"),
+                 url("../../assets/fonts/UniversLTStd-Bold.woff2") format("woff2");
+            font-weight: 700;
             font-style: normal;
             font-display: swap;
         }
@@ -70,14 +79,16 @@
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-family: "GoMotorThin", monospace;
-            font-size: 28px;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 18pt;
             margin: 8px 0;
-            line-height: 36px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            font-kerning: normal;
+            font-feature-settings: "kern" 1, "liga" 1;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
             text-transform: uppercase;
             color: #111;
         }
@@ -142,13 +153,13 @@
             text-align: left;
         }
         h4 {
-            font-family: "GoMotorThin", monospace;
-            font-size: 14px;
-            line-height: 20px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.25;
+            font-weight: 700;
+            letter-spacing: 0.005em;
+            font-kerning: normal;
+            -webkit-font-smoothing: antialiased;
             text-transform: uppercase;
             border-bottom: 1px solid #333;
             padding-bottom: 3px;

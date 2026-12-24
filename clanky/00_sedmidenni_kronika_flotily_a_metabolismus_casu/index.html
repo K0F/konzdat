@@ -6,11 +6,20 @@
     <title>PEREX. KRONIKA SEDMI DNÍ A NÁVRAT HLASU: MEZI PODPĚTÍM, PLOTREM A KŘEMÍKEM — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @font-face {
-            font-family: "GoMotorThin";
-            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
-                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype"),
-                 url("../../assets/fonts/GoMotorThin.woff2") format("woff2");
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd.otf") format("opentype"),
+                 url("../../assets/fonts/UniversLTStd.woff2") format("woff2");
             font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd-Bold.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd-Bold.otf") format("opentype"),
+                 url("../../assets/fonts/UniversLTStd-Bold.woff2") format("woff2");
+            font-weight: 700;
             font-style: normal;
             font-display: swap;
         }
@@ -70,14 +79,16 @@
             font-family: "IBM Plex Mono", monospace;
         }
         h1 {
-            font-family: "GoMotorThin", monospace;
-            font-size: 28px;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 18pt;
             margin: 8px 0;
-            line-height: 36px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            font-kerning: normal;
+            font-feature-settings: "kern" 1, "liga" 1;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
             text-transform: uppercase;
             color: #111;
         }
@@ -142,13 +153,13 @@
             text-align: left;
         }
         h4 {
-            font-family: "GoMotorThin", monospace;
-            font-size: 14px;
-            line-height: 20px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.25;
+            font-weight: 700;
+            letter-spacing: 0.005em;
+            font-kerning: normal;
+            -webkit-font-smoothing: antialiased;
             text-transform: uppercase;
             border-bottom: 1px solid #333;
             padding-bottom: 3px;
@@ -301,6 +312,8 @@
 <p><strong>[08:48]</strong> Přestavěna česká diakritika v&nbsp;GoMotor (gen.go, gen_font.py, plot_clanek.py -&gt; GoMotor.ttf v0.2, izotropní Zlatý řez 8:13: háček 63.2°, čárka 58.4° /, čtvercový kroužek 10×10) i&nbsp;v&nbsp;GoMotorThin 14px (3:2 ~ 67.4°), aktualizován leták, web a&nbsp;~/.fonts napříč flotilou</p>
 <p><strong>[09:00]</strong> Vygenerován a&nbsp;odeslán do tisku (Brother DCP-J4120DW, BRResolution=Best, Mono) kombinovaný 1-bit 600 DPI A4 testovací arch gomotor-dlazdice-a4-600dpi.pdf (nahoře 2×2 zmenšený leták 300 vs 600 DPI, dole 1:1 mikrotisk + schodiště + optické mřížky 1–4 body), publikován na kryštof.pešek.com/fonts/</p>
 <p><strong>[09:07]</strong> Přestavěn zkušební A4 arch na striktní 1:1 dot=px (4808×6868 @ 600 DPI = přesný HW buffer Brother DCP-J4120DW, 0 byte diffs / 33M bodů přes psconvertij2), nahoře 2×2 @ 300 DPI vs 4×4 @ 600 DPI nativní mini-letáky bez přepočtu, odesláno jako bit-exact PS s&nbsp;BRBiDir=OFF BRResolution=Best</p>
+<p><strong>[10:30]</strong> Konzdat release: Číslo W51 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována</p>
+<p><strong>[10:39]</strong> fin-tisk 600 DPI Best/Mono/BiDir=OFF/dot=px default, spoluautorství Kof &amp; Techné v&nbsp;GoMotor/GoMotorThin v1.1 (100/143 glyfů), 43/43 Konzdat PDF s&nbsp;GoMotorThin, weby #e6e6e6 (HTTP 200), sync-techne</p>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
         </div>
     </main>

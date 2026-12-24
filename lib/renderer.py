@@ -432,27 +432,43 @@ def render_html(issue, output_path):
     css = """
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
-        font-weight: normal;
+        src: url('/konzdat/assets/fonts/UniversLTStd.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: 400;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
-        font-weight: normal;
+        src: url('/konzdat/assets/fonts/UniversLTStd-Obl.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Obl.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Obl.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: 400;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
-        font-weight: bold;
+        src: url('/konzdat/assets/fonts/UniversLTStd-Bold.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Bold.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Bold.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: 700;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLTLight';
-        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        src: url('/konzdat/assets/fonts/UniversLTStd-Light.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Light.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Light.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
         font-weight: 300;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'PlantinStd';
@@ -533,15 +549,6 @@ def render_html(issue, output_path):
         font-style: normal;
     }
     @font-face {
-        font-family: 'GoMotorThin';
-        src: url('/konzdat/assets/fonts/GoMotorThin.woff2') format('woff2'),
-             url('/konzdat/assets/fonts/GoMotorThin.ttf') format('truetype'),
-             url('assets/fonts/GoMotorThin.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-    @font-face {
         font-family: 'Andron';
         src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
     }
@@ -605,17 +612,17 @@ def render_html(issue, output_path):
         text-align: center;
     }
     h1 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-size: 28px;
-        line-height: 36px;
-        letter-spacing: 0;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-size: 26pt;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
         margin: 6px 0;
         text-transform: uppercase;
-        font-weight: 400;
+        font-weight: 700;
         color: #111111;
     }
     .subtitle {
@@ -786,32 +793,30 @@ def render_html(issue, output_path):
         color: #e3e3e3;
     }
     h2 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 21px;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        font-weight: 700;
+        font-size: 11.5pt;
+        line-height: 1.25;
         text-transform: uppercase;
         border-bottom: 2px solid #222222;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 0;
+        letter-spacing: 0.01em;
         color: #111111;
     }
     h3 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 20px;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        font-weight: 700;
+        font-size: 9.5pt;
+        line-height: 1.25;
         text-transform: uppercase;
-        letter-spacing: 0;
+        letter-spacing: 0.005em;
         margin: 8px 0 3px 0;
         color: #111111;
     }
@@ -1030,7 +1035,7 @@ def render_html(issue, output_path):
             slug = art.get('slug', '')
             html.append(f"<article data-slug='{slug}' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>")
             html.append("<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>")
-            html.append(f"<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>{art.get('num', '')}</span><h3 style='margin:0; font-family:\"GoMotorThin\", monospace; font-size:14px; line-height:20px; font-weight:400; color:#111;'>{art.get('title', '')}</h3></div>")
+            html.append(f"<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>{art.get('num', '')}</span><h3 style='margin:0; font-family:\"UniversLT\", \"Helvetica Neue\", Helvetica, Arial, sans-serif; font-size:10.5pt; line-height:1.25; font-weight:700; color:#111;'>{art.get('title', '')}</h3></div>")
             if slug:
                 sim_link = " · <a href='/kucharka/' target='_blank' style='background:#0000aa; color:#ffff55; font-weight:bold; padding:2px 7px; text-decoration:none; border:1px solid #000;'>[💻 ONLINE SIMULÁTOR KUCHAŘKY (CRT)]</a>" if "kucharka" in slug else ""
                 html.append(f"<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'>{sim_link} · <a href='/konzdat/clanky/{slug}/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/{slug}/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>")
@@ -1917,7 +1922,7 @@ def render_latex(issue, output_path):
     tex.append(r"\defaultfontfeatures{Kerning=On,Ligatures=TeX}")
     tex.append(r"\setmainfont{IBM Plex Mono}[Scale=0.90,BoldFont={IBM Plex Mono Bold},ItalicFont={IBM Plex Mono Italic},BoldItalicFont={IBM Plex Mono Bold Italic}]")
     tex.append(r"\setmonofont{IBM Plex Mono}[Scale=0.88]")
-    tex.append(r"\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}")
+    tex.append(r"\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={UniversLTStd-Bold.otf},ItalicFont={UniversLTStd-Obl.otf},Scale=0.95]{UniversLTStd.otf}")
 
     tex.append(r"\newfontfamily\compactafont{IBM Plex Mono}[BoldFont={IBM Plex Mono Bold}]")
     tex.append(r"\newfontfamily\foliofont{IBM Plex Mono}")

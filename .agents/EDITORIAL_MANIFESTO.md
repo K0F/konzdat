@@ -63,7 +63,7 @@ Všechny články a zprávy Konzdatu musí dodržovat tato pravidla:
 - Každý redakční traktát musí projít synonymickou obměnou, aby se neopakovala tatáž klíčová slova v sousedních kapitolách a vydáních.
 
 ### 9. Typografie, písmo nadpisů a webové podání
-- **Nadpisy článků a webů:** český 1px čárový pixelový font **`GoMotor Thin`** (spoluautoři **Kof & Techné**, `assets/fonts/GoMotorThin.{ttf,woff2}`, zlatý řez diakritiky `3:2 ~ 67°`, bez fake-bold a bez antialiasingu při `14px` / `28px`).
+- **Nadpisy článků a webů (neviditelný design):** klasický bezpatkový neo-grotesk **`Univers LT Std`** (plně česká sada 30/30 CZ: `assets/fonts/UniversLTStd.{otf,woff2}` 55 Roman, `UniversLTStd-Bold.{otf,woff2}` 65 Bold, `UniversLTStd-Obl.{otf,woff2}` 55 Oblique, `UniversLTStd-Light.{otf,woff2}` 45 Light) — čistý, neutrální, neviditelný design bez ozdobných efektů, s normálním kerningem a antialiasingem. (Pixelový font `GoMotor Thin` spoluautorů Kof & Techné zůstává vyhrazen pro plotr Drkota, vzorníky a specializovanou pixelovou grafiku.)
 - **Webové podání:** výhradně **světlé podání — 90% světlá šedá (`#e6e6e6`)** s tmavým inkoustem (`#181818` / `#111111`), bez automatického přepínání na tmavý motiv.
 - **Finální tisk (`fin-tisk`):** Brother DCP-J4120DW A4, `BRResolution=Best` (600 DPI), `BRMonoColor=Mono`, `BRBiDir=OFF`.
 

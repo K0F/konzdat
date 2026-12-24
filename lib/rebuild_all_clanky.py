@@ -850,11 +850,20 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
     <title>{num}. {title} — THE OBSERVATOŘ KONZDAT</title>
     <style>
         @font-face {{
-            font-family: "GoMotorThin";
-            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
-                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype"),
-                 url("../../assets/fonts/GoMotorThin.woff2") format("woff2");
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd.otf") format("opentype"),
+                 url("../../assets/fonts/UniversLTStd.woff2") format("woff2");
             font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }}
+        @font-face {{
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd-Bold.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd-Bold.otf") format("opentype"),
+                 url("../../assets/fonts/UniversLTStd-Bold.woff2") format("woff2");
+            font-weight: 700;
             font-style: normal;
             font-display: swap;
         }}
@@ -914,14 +923,16 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             font-family: "IBM Plex Mono", monospace;
         }}
         h1 {{
-            font-family: "GoMotorThin", monospace;
-            font-size: 28px;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 18pt;
             margin: 8px 0;
-            line-height: 36px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            font-kerning: normal;
+            font-feature-settings: "kern" 1, "liga" 1;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
             text-transform: uppercase;
             color: #111;
         }}
@@ -986,13 +997,13 @@ HTML_ARTICLE_TEMPLATE = """<!DOCTYPE html>
             text-align: left;
         }}
         h4 {{
-            font-family: "GoMotorThin", monospace;
-            font-size: 14px;
-            line-height: 20px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.25;
+            font-weight: 700;
+            letter-spacing: 0.005em;
+            font-kerning: normal;
+            -webkit-font-smoothing: antialiased;
             text-transform: uppercase;
             border-bottom: 1px solid #333;
             padding-bottom: 3px;
@@ -1166,24 +1177,24 @@ def process_all_articles():
         if r"\newfontfamily\headfont" in tex_full:
             tex_full = re.sub(
                 r"\\newfontfamily\\headfont[^\n]*",
-                r"\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}",
+                r"\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={UniversLTStd-Bold.otf},ItalicFont={UniversLTStd-Obl.otf},Scale=0.95]{UniversLTStd.otf}",
                 tex_full,
             )
         else:
             tex_full = re.sub(
                 r"(\\setsansfont[^\n]*\n)",
-                r"\1\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.88]{GoMotorThin.ttf}\n",
+                r"\1\\newfontfamily\\headfont[Path=../../assets/fonts/,BoldFont={UniversLTStd-Bold.otf},ItalicFont={UniversLTStd-Obl.otf},Scale=0.95]{UniversLTStd.otf}\n",
                 tex_full,
                 count=1,
             )
         tex_full = re.sub(
-            r"\\titleformat\{\\(sub)?section\}\{\\foliofont\\bfseries\\(large|normalsize|small)\}",
-            r"\\titleformat{\\\1section}{\\headfont\\\2}",
+            r"\\titleformat\{\\(sub)?section\}\{\\(?:foliofont|headfont)(?:\\bfseries)?\\(large|normalsize|small)\}",
+            r"\\titleformat{\\\1section}{\\headfont\\bfseries\\\2}",
             tex_full,
         )
         tex_full = re.sub(
-            r"\{\\foliofont\\fontsize\{([0-9.]+pt)\}\{([0-9.]+pt)\}\\selectfont\\bfseries",
-            r"{\\headfont\\fontsize{\1}{\2}\\selectfont",
+            r"\{\\(?:foliofont|headfont)\\fontsize\{([0-9.]+pt)\}\{([0-9.]+pt)\}\\selectfont(?:\\bfseries)?",
+            r"{\\headfont\\fontsize{\1}{\2}\\selectfont\\bfseries",
             tex_full,
         )
         tex_full = re.sub(r"\\definecolor\{devitinab\}\{gray\}\{[^}]*\}", r"\\definecolor{devitinab}{gray}{0.90}", tex_full)
@@ -1450,10 +1461,18 @@ fetch('/konzdat/approve.php?slug={slug}')
     <title>REDAKČNÍ TRAKTÁTY // THE OBSERVATOŘ KONZDAT</title>
     <style>
         @font-face {{
-            font-family: "GoMotorThin";
-            src: url("/konzdat/assets/fonts/GoMotorThin.woff2") format("woff2"),
-                 url("/konzdat/assets/fonts/GoMotorThin.ttf") format("truetype");
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd.otf") format("opentype");
             font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }}
+        @font-face {{
+            font-family: "UniversLT";
+            src: url("/konzdat/assets/fonts/UniversLTStd-Bold.woff2") format("woff2"),
+                 url("/konzdat/assets/fonts/UniversLTStd-Bold.otf") format("opentype");
+            font-weight: 700;
             font-style: normal;
             font-display: swap;
         }}
@@ -1473,13 +1492,13 @@ fetch('/konzdat/approve.php?slug={slug}')
             margin-bottom: 20px;
         }}
         h1 {{
-            font-family: "GoMotorThin", monospace;
-            font-size: 28px;
-            line-height: 36px;
-            font-weight: 400;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 20pt;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            font-kerning: normal;
+            -webkit-font-smoothing: antialiased;
             margin: 0 0 6px 0;
             color: #111;
         }}
@@ -1534,14 +1553,13 @@ fetch('/konzdat/approve.php?slug={slug}')
         .art-header {{ display: flex; align-items: baseline; gap: 10px; }}
         .badge {{ font-size: 8.5pt; font-weight: bold; padding: 2px 6px; }}
         a.art-link {{
-            font-family: "GoMotorThin", monospace;
+            font-family: "UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif;
             color: #111;
-            font-weight: 400;
-            font-size: 14px;
-            line-height: 20px;
-            font-kerning: none;
-            -webkit-font-smoothing: none;
-            font-smooth: never;
+            font-weight: 700;
+            font-size: 11pt;
+            line-height: 1.3;
+            font-kerning: normal;
+            -webkit-font-smoothing: antialiased;
             text-decoration: none;
         }}
         a.art-link:hover {{ text-decoration: underline; }}

@@ -69,4 +69,8 @@ Období: 2026-12-21–2026-12-27 | číslo Log_26_W51. Zdrojem perexu je repozit
 
 [09:07] Přestavěn zkušební A4 arch na striktní 1:1 dot=px (4808×6868 @ 600 DPI = přesný HW buffer Brother DCP-J4120DW, 0 byte diffs / 33M bodů přes psconvertij2), nahoře 2×2 @ 300 DPI vs 4×4 @ 600 DPI nativní mini-letáky bez přepočtu, odesláno jako bit-exact PS s BRBiDir=OFF BRResolution=Best
 
+[10:30] Konzdat release: Číslo W51 publikováno, 600 DPI PDF přeloženo, mluvená Opus kronika vygenerována
+
+[10:39] fin-tisk 600 DPI Best/Mono/BiDir=OFF/dot=px default, spoluautorství Kof & Techné v GoMotor/GoMotorThin v1.1 (100/143 glyfů), 43/43 Konzdat PDF s GoMotorThin, weby #e6e6e6 (HTTP 200), sync-techne
+
 --τέχνη & kof

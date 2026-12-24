@@ -6,27 +6,43 @@
 <style>
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
-        font-weight: normal;
+        src: url('/konzdat/assets/fonts/UniversLTStd.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: 400;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
-        font-weight: normal;
+        src: url('/konzdat/assets/fonts/UniversLTStd-Obl.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Obl.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Obl.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: 400;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
-        font-weight: bold;
+        src: url('/konzdat/assets/fonts/UniversLTStd-Bold.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Bold.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Bold.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: 700;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLTLight';
-        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        src: url('/konzdat/assets/fonts/UniversLTStd-Light.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Light.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Light.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
         font-weight: 300;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'PlantinStd';
@@ -107,15 +123,6 @@
         font-style: normal;
     }
     @font-face {
-        font-family: 'GoMotorThin';
-        src: url('/konzdat/assets/fonts/GoMotorThin.woff2') format('woff2'),
-             url('/konzdat/assets/fonts/GoMotorThin.ttf') format('truetype'),
-             url('assets/fonts/GoMotorThin.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-    @font-face {
         font-family: 'Andron';
         src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
     }
@@ -179,17 +186,17 @@
         text-align: center;
     }
     h1 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-size: 28px;
-        line-height: 36px;
-        letter-spacing: 0;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-size: 26pt;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
         margin: 6px 0;
         text-transform: uppercase;
-        font-weight: 400;
+        font-weight: 700;
         color: #111111;
     }
     .subtitle {
@@ -360,32 +367,30 @@
         color: #e3e3e3;
     }
     h2 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 21px;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        font-weight: 700;
+        font-size: 11.5pt;
+        line-height: 1.25;
         text-transform: uppercase;
         border-bottom: 2px solid #222222;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 0;
+        letter-spacing: 0.01em;
         color: #111111;
     }
     h3 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 20px;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        font-weight: 700;
+        font-size: 9.5pt;
+        line-height: 1.25;
         text-transform: uppercase;
-        letter-spacing: 0;
+        letter-spacing: 0.005em;
         margin: 8px 0 3px 0;
         color: #111111;
     }
@@ -519,9 +524,9 @@
 <div class='subtitle'>KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
 <div class='masthead-bar'>
 <span>VOL: KONZDAT Log_26_W51 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
-<span>CYKLUS: 7-DAY ENCLOSED CYCLE [DEC 17 - DEC 23, 2026]</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [DEC 18 - DEC 24, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDOU NEDĚLI VE 20:00 CET [TÝDENNÍ CYKLUS PO–NE // POSIX %W]</span>
-<span>LUNA: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.479 | Illumination: 99.6%</span>
+<span>LUNA: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.5 | Illumination: 100.0%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -579,7 +584,7 @@ Pojďme to trochu rozbít))
 <div style='font-family:monospace; font-size:8pt;'><a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a></div>
 <article data-slug='40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
 <div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
-<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XL</span><h3 style='margin:0; font-family:"GoMotorThin", monospace; font-size:14px; line-height:20px; font-weight:400; color:#111;'>FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA</h3></div>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XL</span><h3 style='margin:0; font-family:"UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:10.5pt; line-height:1.25; font-weight:700; color:#111;'>FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA</h3></div>
 <div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'> · <a href='/konzdat/clanky/40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
 </div>
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Vznik přednášky na rozhraní vědomí / probuzení ze snu.</div>

@@ -154,7 +154,7 @@ def render_tex(entries: list[dict[str, str]], start: date, end: date, log_code: 
 \setmainfont{{IBM Plex Serif}}[Scale=0.92]
 \setsansfont{{IBM Plex Sans}}[Scale=0.90]
 \setmonofont{{IBM Plex Mono}}[Scale=0.82]
-\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={{GoMotorThin.ttf}},Scale=0.90]{{GoMotorThin.ttf}}
+\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={{UniversLTStd-Bold.otf}},ItalicFont={{UniversLTStd-Obl.otf}},Scale=0.95]{{UniversLTStd.otf}}
 \usepackage{{multicol}}
 \setlength{{\columnsep}}{{18pt}}
 \usepackage{{microtype}}
@@ -164,7 +164,7 @@ def render_tex(entries: list[dict[str, str]], start: date, end: date, log_code: 
 \usepackage{{graphicx}}
 \usepackage{{fancyhdr}}
 \usepackage{{titlesec}}
-\titleformat{{\section}}{{\large\headfont}}{{}}{{0pt}}{{}}
+\titleformat{{\section}}{{\large\headfont\bfseries}}{{}}{{0pt}}{{}}
 \titlespacing*{{\section}}{{0pt}}{{8pt}}{{3pt}}
 \providecommand{{\foliofont}}{{\ttfamily}}
 \pagestyle{{fancy}}
@@ -174,7 +174,7 @@ def render_tex(entries: list[dict[str, str]], start: date, end: date, log_code: 
 \fancyfoot[C]{{\footnotesize\sffamily\thepage}}
 \renewcommand{{\headrulewidth}}{{0.4pt}}
 \begin{{document}}
-\noindent{{\LARGE\headfont {title_tex}}}\\[3pt]
+\noindent{{\LARGE\headfont\bfseries {title_tex}}}\\[3pt]
 \noindent{{\small\textit{{{subtitle_tex}}}}}\\[6pt]
 \noindent\rule{{\linewidth}}{{1pt}}\\[6pt]
 \begin{{multicols}}{{2}}

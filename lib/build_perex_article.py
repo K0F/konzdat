@@ -106,7 +106,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \setmainfont{IBM Plex Serif}[Scale=0.92]
 \setsansfont{IBM Plex Sans}[Scale=0.90]
 \setmonofont{IBM Plex Mono}[Scale=0.82]
-\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={GoMotorThin.ttf},Scale=0.90]{GoMotorThin.ttf}
+\newfontfamily\headfont[Path=../../assets/fonts/,BoldFont={UniversLTStd-Bold.otf},ItalicFont={UniversLTStd-Obl.otf},Scale=0.95]{UniversLTStd.otf}
 
 \usepackage{multicol}
 \setlength{\columnsep}{16pt}
@@ -117,7 +117,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \usepackage{graphicx}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
-\titleformat{\section}{\large\headfont\color{cerstvy}}{}{0pt}{}
+\titleformat{\section}{\large\headfont\bfseries\color{cerstvy}}{}{0pt}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
 
 \pagestyle{fancy}
@@ -128,7 +128,7 @@ TEX_TEMPLATE = r"""\documentclass[a4paper,9pt]{article}
 \renewcommand{\headrulewidth}{0.4pt}
 
 \begin{document}
-\noindent{\LARGE\headfont """ + run_vlna_tex(TITLE) + r"""}\\[3pt]
+\noindent{\LARGE\headfont\bfseries """ + run_vlna_tex(TITLE) + r"""}\\[3pt]
 \noindent{\small\textit{""" + run_vlna_tex(SUBTITLE) + r"""}}\\[6pt]
 \noindent\rule{\linewidth}{1pt}\\[6pt]
 
@@ -174,10 +174,11 @@ HTML_CONTENT = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>""" + TITLE + """ — The Observatoř Konzdat</title>
 <style>
-@font-face { font-family: 'GoMotorThin'; src: url('/konzdat/assets/fonts/GoMotorThin.woff2') format('woff2'), url('/konzdat/assets/fonts/GoMotorThin.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UniversLT'; src: url('/konzdat/assets/fonts/UniversLTStd.woff2') format('woff2'), url('/konzdat/assets/fonts/UniversLTStd.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UniversLT'; src: url('/konzdat/assets/fonts/UniversLTStd-Bold.woff2') format('woff2'), url('/konzdat/assets/fonts/UniversLTStd-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
 body { font-family: 'IBM Plex Serif', Georgia, serif; max-width: 960px; margin: 20px auto; padding: 16px 20px; color: #181818; background: #e6e6e6; line-height: 1.55; }
-h1 { font-family: 'GoMotorThin', monospace; font-size: 28px; line-height: 36px; font-weight: 400; font-kerning: none; -webkit-font-smoothing: none; font-smooth: never; color: #111; border-bottom: 2px solid #222; padding-bottom: 5px; }
-h2 { font-family: 'GoMotorThin', monospace; font-size: 14px; line-height: 20px; font-weight: 400; font-kerning: none; -webkit-font-smoothing: none; font-smooth: never; color: #111; margin-top: 1.4rem; border-bottom: 1px dotted #666; padding-bottom: 3px; }
+h1 { font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.7rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; color: #111; border-bottom: 2px solid #222; padding-bottom: 5px; }
+h2 { font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.1rem; line-height: 1.25; font-weight: 700; color: #111; margin-top: 1.4rem; border-bottom: 1px dotted #666; padding-bottom: 3px; }
 .subtitle { font-style: italic; color: #444; font-size: 0.95rem; margin-bottom: 12px; }
 .illustration { text-align: center; margin: 15px 0; }
 .illustration img { max-width: 100%; border: 1px solid #111; }
