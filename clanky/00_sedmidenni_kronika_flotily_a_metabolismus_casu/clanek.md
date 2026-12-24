@@ -53,5 +53,7 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[01:03]** boxC trvalý permaban robotů (table inet permaban v /etc/nftables.d/permaban.nft + include v /etc/nftables.conf, přežije reboot): 7 /24 podsítí (16.216.94.0/24 Reflectionbot, 57.141.0.0/24 & 57.141.20.0/24 Meta, 74.7.227.0/24 GPTBot, 108.171.195.0/24 & 205.164.33.0/24 Gitea scrapery, 198.15.137.0/24 ExaSearchBot) + CLI boxC:~/bin/permaban s pojistkou proti LAN/VPN; ping debian.org 14.0 ms
 - **[01:19]** GoMotorThin v1.2 (čisté 5x3 45° háčky a 3x3 čárky bez zlomů, gomotor-pixel 88f4b81); nadpisy Konzdatu (43/43 PDF + HTML, konzdat 1f96ff7) i webů kryštof.pešek.com přepnuty na plně český Univers LT Std (neviditelný design, #e6e6e6, HTTP 200)
 - **[05:48]** Uloženo zkalibrované nastavení tisku Brother DCP-J4120DW (600 DPI Best/Mono/BiDir=OFF/dot=px + dot-gain křivka gamma 2.3, CLAHE, black-cap 18%, white-clip 92%, Floyd-Steinberg remap) na t520, bazina, boxC (lpoptions + fin-tisk + sync-techne)
+- **[05:58]** archer-ctl (status/--json) a router-aware archer-watchdog (debian.org -4 -W 5, FAIL_LIMIT 8/18, MIN_UPTIME_GUARD 180s/240s, bufferbloat GW check) sjednoceny na permafrost/boxC/t520; /observator/ na boxC prepnut z localhost na 127.0.0.1:8000 (HTTP 200)
+- **[06:00]** Vydán a publikován Traktát XLI Konzdatu: Poverello bez akreditace (domnělá reinkarnace sv. Františka v Lucce, 800. výročí 1226–2026, IMT/Carilucca, Berlinghieri 1235 1-bit deska, Univers LT Std, konzdat 5c7d456, HTTP 200)
 
 --τέχνη & kof
