@@ -62,5 +62,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[16:51]** In-situ Farina ESS sweep mereni Observatore Sobeslavska 23 (SNR 65.7 dB, R2 0.996, T30 0.50/0.33/0.34/0.36/0.35/0.34/0.29 s, axialni mody 30.0/51.3/115.7/120.8 Hz), publikovano na kryštof.pešek.com/ir/
 - **[17:12]** Vytvoren a overen C99 hard-RT LV2 konvolucni plugin sv_vit_ir.lv2 pro Carlu/Ardour (11 FLAC IR, UPOLS fftw3f, 5.74% CPU pro 13.5 s Sv. Vita), nainstalovano ~/.lv2/ na t520+bazina + carla 2.5.10, push d9daca8
 - **[17:28]** Přednáška III (facety/02_zvuk_a_geometrie_prostoru, 40 min, 20 HTML slajdů s 5 živými zvukovými experimenty, 18str. Beamer PDF Univers LT Std, 1str. A4 tahák) nasazena na kryštof.pešek.com/facety/ (commit e383d59, 11/11 HTTP 200)
+- **[19:37]** 1:1 měřítková vizualizace (půdorys + řezy + 10× lupa + 3D wireframe + vlna 343,8 m/s) a J. J. Ryba: Kyrie (Hej, mistře — 2954 not, G dur, A4=440 Hz + 10× C99 varhany A/B) nasazeny na /ir/, /mid/ a /facety/ (072af4d, 65c2289, 37fb2df, 10/10 HTTP 200)
 
 --τέχνη & kof
