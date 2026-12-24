@@ -55,5 +55,8 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[05:48]** Uloženo zkalibrované nastavení tisku Brother DCP-J4120DW (600 DPI Best/Mono/BiDir=OFF/dot=px + dot-gain křivka gamma 2.3, CLAHE, black-cap 18%, white-clip 92%, Floyd-Steinberg remap) na t520, bazina, boxC (lpoptions + fin-tisk + sync-techne)
 - **[05:58]** archer-ctl (status/--json) a router-aware archer-watchdog (debian.org -4 -W 5, FAIL_LIMIT 8/18, MIN_UPTIME_GUARD 180s/240s, bufferbloat GW check) sjednoceny na permafrost/boxC/t520; /observator/ na boxC prepnut z localhost na 127.0.0.1:8000 (HTTP 200)
 - **[06:00]** Vydán a publikován Traktát XLI Konzdatu: Poverello bez akreditace (domnělá reinkarnace sv. Františka v Lucce, 800. výročí 1226–2026, IMT/Carilucca, Berlinghieri 1235 1-bit deska, Univers LT Std, konzdat 5c7d456, HTTP 200)
+- **[06:31]** Synchronizován Debian proot na stika s flotilou (via home): upgrade sudo 1.9.16p2-3+deb13u9, SHA256 parita GEMINI.md/AGENTS.md/FLEET_REFERENCE.md/.tmux.conf/.ssh/config + 13 skills, aktualizovány dnes (68c9de1), sc (360382c), naklonován now (fb1cbd5), nasazen WAN-safe sync-techne/syncfleet a now
+- **[06:51]** Vytvoren a RED/GREEN overen flotilovy skill dekan-cron (dh36, 36 dekanu/den, 40 min, zero-dep POSIX helper), synchronizovan na permafrost/boxC/t520 a nasazen na boxC crontab pro /home/kof/heartbeat.sh (rc=0, 36/36 verified)
+- **[10:26]** Dokoncena akusticka IR studie Observator Sobeslavska 23 vs. Katedrala sv. Vita (3D BVH raytracer 21 C / 40-60% RH, empiricka terenni reference N=33 z /mnt/data/recordings/field, SC PartConv + A/B dema)
 
 --τέχνη & kof
