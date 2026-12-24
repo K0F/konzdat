@@ -310,6 +310,13 @@ ARTICLE_META = {
         "subtitle": "Vznik přednášky na rozhraní vědomí / probuzení ze snu.",
         "ill": "assets/bruslarky_xerox_hard.png",
         "caption": "Obr. 1: Pářící se bruslařky (vodní hmyz)."
+    },
+    "41_domnela_reinkarnace_sv_frantiska_v_lucce": {
+        "num": "XLI",
+        "title": "POVERELLO BEZ AKREDITACE: O DOMNĚLÉ REINKARNACI SV. FRANTIŠKA Z ASSISI V ITALSKÉ LUCCE",
+        "subtitle": "Ověření zpráv z Toskánska k osmistému výročí Transitu (1226–2026): proč v policejních svodkách ani v diecézních spisech žádný znovuzrozený František nefiguruje, jak se z luccheského kláštera dobrovolné chudoby stala univerzita trhů a technologií pod záštitou bankovní nadace, co na to Berlinghieriho deska z roku 1235 a jak by dnes na Piazza San Francesco dopadl skutečný Giovanni di Bernardone.",
+        "ill": "assets/art41_berlinghieri_lucca_1235.png",
+        "caption": "Obr. 41: Bonaventura Berlinghieri (Lucca), San Francesco e storie della sua vita (1235, tempera na dřevě, 160 × 123 cm, kostel San Francesco v Pescii u Luccy). Nejstarší datovaná desková malba sv. Františka — devět let po jeho smrti (1-bit Floyd–Steinberg Xerox s kompenzací rozpití inkoustu)."
     }
 }
 
