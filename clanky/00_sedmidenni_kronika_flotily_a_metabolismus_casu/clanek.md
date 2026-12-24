@@ -60,5 +60,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[10:26]** Dokoncena akusticka IR studie Observator Sobeslavska 23 vs. Katedrala sv. Vita (3D BVH raytracer 21 C / 40-60% RH, empiricka terenni reference N=33 z /mnt/data/recordings/field, SC PartConv + A/B dema)
 - **[10:41]** Publikovano sv-vit-ir na boxC Gitea (git.pešek.com/kof/sv-vit-ir) a spusten zivy webovy demo komparator kryštof.pešek.com/ir/ napojeny na .mid extrakce cembala z /mid/ (WebAudio ConvolverNode + 12 FLAC IR + C99 A/B poslech)
 - **[16:51]** In-situ Farina ESS sweep mereni Observatore Sobeslavska 23 (SNR 65.7 dB, R2 0.996, T30 0.50/0.33/0.34/0.36/0.35/0.34/0.29 s, axialni mody 30.0/51.3/115.7/120.8 Hz), publikovano na kryštof.pešek.com/ir/
+- **[17:12]** Vytvoren a overen C99 hard-RT LV2 konvolucni plugin sv_vit_ir.lv2 pro Carlu/Ardour (11 FLAC IR, UPOLS fftw3f, 5.74% CPU pro 13.5 s Sv. Vita), nainstalovano ~/.lv2/ na t520+bazina + carla 2.5.10, push d9daca8
 
 --τέχνη & kof
