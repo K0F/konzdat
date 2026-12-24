@@ -317,6 +317,13 @@ ARTICLE_META = {
         "subtitle": "Ověření zpráv z Toskánska k osmistému výročí Transitu (1226–2026): proč v policejních svodkách ani v diecézních spisech žádný znovuzrozený František nefiguruje, jak se z luccheského kláštera dobrovolné chudoby stala univerzita trhů a technologií pod záštitou bankovní nadace, co na to Berlinghieriho deska z roku 1235 a jak by dnes na Piazza San Francesco dopadl skutečný Giovanni di Bernardone.",
         "ill": "assets/art41_berlinghieri_lucca_1235.png",
         "caption": "Obr. 41: Bonaventura Berlinghieri (Lucca), San Francesco e storie della sua vita (1235, tempera na dřevě, 160 × 123 cm, kostel San Francesco v Pescii u Luccy). Nejstarší datovaná desková malba sv. Františka — devět let po jeho smrti (1-bit Floyd–Steinberg Xerox s kompenzací rozpití inkoustu)."
+    },
+    "42_prenos_prostoru_impulzni_odezva_sobeslavska_sv_vit": {
+        "num": "XLII",
+        "title": "PŘENOS PROSTORU: OD BYTU V SOBĚSLAVSKÉ KE KATEDRÁLE SV. VÍTA",
+        "subtitle": "Podrobný popis otevřeného akustického dema (/ir/, /mid/, /sc/dj/, sv_vit_ir.lv2) a systematický rozbor možností i fyzikálních mezí přenosu různých prostorů do zvuku: měření vinohradského bytu (57,3 m³) Farinovým sweepem i z 54 terénních nahrávek, 3D BVH raytracing katedrály sv. Víta (103 000 m³) s vlhkostí ISO 9613-1, proč nelze vlastní místnost jednoduše odečíst a kudy vedou reálné cesty přenosu od katedrál po ocelové desky.",
+        "ill": "assets/art42_prenos_prostoru_ir.png",
+        "caption": "Obr. 42: Měřítkové srovnání 1:1 Katedrály sv. Víta (124 × 60 × 33 m) a Observatoře Soběslavská 23 (5,70 × 3,35 × 3,00 m) v půdorysu, podélném i příčném řezu, 10× lupa bytu 6.35.25 a logaritmická validace doby dozvuku T30/T20 (125–8000 Hz) včetně vlivu vlhkosti vzduchu 40–60 % RH při 21 °C dle ISO 9613-1 (1-bit Floyd–Steinberg Xerox)."
     }
 }
 
