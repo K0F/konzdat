@@ -5,7 +5,7 @@
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║  THE OBSERVATOŘ KONZDAT // ISSUE Log_26_W51 // ENCLOSED 7-DAY CYCLE                       ║
 ║  UZÁVĚRKA: UZÁVĚRKA KAŽDOU NEDĚLI VE 20:00 CET [TÝDENNÍ CYKLUS PO–NE // POS ║
-║  LUNÁRNÍ FÁZE: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.526  ║
+║  LUNÁRNÍ FÁZE: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.527  ║
 ║  LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LID  ║
 ║  CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo    ║
 ╚══════════════════════════════════════════════════════════════════════════════╝

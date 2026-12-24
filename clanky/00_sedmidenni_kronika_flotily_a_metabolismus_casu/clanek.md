@@ -63,5 +63,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[17:12]** Vytvoren a overen C99 hard-RT LV2 konvolucni plugin sv_vit_ir.lv2 pro Carlu/Ardour (11 FLAC IR, UPOLS fftw3f, 5.74% CPU pro 13.5 s Sv. Vita), nainstalovano ~/.lv2/ na t520+bazina + carla 2.5.10, push d9daca8
 - **[17:28]** Přednáška III (facety/02_zvuk_a_geometrie_prostoru, 40 min, 20 HTML slajdů s 5 živými zvukovými experimenty, 18str. Beamer PDF Univers LT Std, 1str. A4 tahák) nasazena na kryštof.pešek.com/facety/ (commit e383d59, 11/11 HTTP 200)
 - **[19:37]** 1:1 měřítková vizualizace (půdorys + řezy + 10× lupa + 3D wireframe + vlna 343,8 m/s) a J. J. Ryba: Kyrie (Hej, mistře — 2954 not, G dur, A4=440 Hz + 10× C99 varhany A/B) nasazeny na /ir/, /mid/ a /facety/ (072af4d, 65c2289, 37fb2df, 10/10 HTTP 200)
+- **[20:21]** scsynth.dj (/sc/dj/) napojen na 11 prostorových FLAC IR filtrů Observatoře a sv. Víta přes dual-slot ConvolverNode (commit c78504f, 12/12 HTTP 200)
 
 --τέχνη & kof
