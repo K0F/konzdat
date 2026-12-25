@@ -6,27 +6,43 @@
 <style>
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd.otf') format('opentype');
-        font-weight: normal;
+        src: url('/konzdat/assets/fonts/UniversLTStd.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd.otf') format('opentype');
+        font-weight: 400;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
-        font-weight: normal;
+        src: url('/konzdat/assets/fonts/UniversLTStd-Obl.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Obl.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Obl.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Obl.otf') format('opentype');
+        font-weight: 400;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLT';
-        src: url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
-        font-weight: bold;
+        src: url('/konzdat/assets/fonts/UniversLTStd-Bold.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Bold.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Bold.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Bold.otf') format('opentype');
+        font-weight: 700;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'UniversLTLight';
-        src: url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
+        src: url('/konzdat/assets/fonts/UniversLTStd-Light.woff2') format('woff2'),
+             url('/konzdat/assets/fonts/UniversLTStd-Light.otf') format('opentype'),
+             url('assets/fonts/UniversLTStd-Light.woff2') format('woff2'),
+             url('assets/fonts/UniversLTStd-Light.otf') format('opentype');
         font-weight: 300;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: 'PlantinStd';
@@ -107,15 +123,6 @@
         font-style: normal;
     }
     @font-face {
-        font-family: 'GoMotorThin';
-        src: url('/konzdat/assets/fonts/GoMotorThin.woff2') format('woff2'),
-             url('/konzdat/assets/fonts/GoMotorThin.ttf') format('truetype'),
-             url('assets/fonts/GoMotorThin.woff2') format('woff2');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-    @font-face {
         font-family: 'Andron';
         src: url('assets/fonts/AndronFreefont.ttf') format('truetype');
     }
@@ -179,17 +186,17 @@
         text-align: center;
     }
     h1 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-size: 28px;
-        line-height: 36px;
-        letter-spacing: 0;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        font-size: 26pt;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
         margin: 6px 0;
         text-transform: uppercase;
-        font-weight: 400;
+        font-weight: 700;
         color: #111111;
     }
     .subtitle {
@@ -360,32 +367,30 @@
         color: #e3e3e3;
     }
     h2 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 21px;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        font-weight: 700;
+        font-size: 11.5pt;
+        line-height: 1.25;
         text-transform: uppercase;
         border-bottom: 2px solid #222222;
         padding-bottom: 4px;
         margin-top: 0;
-        letter-spacing: 0;
+        letter-spacing: 0.01em;
         color: #111111;
     }
     h3 {
-        font-family: 'GoMotorThin', 'UniversLT', monospace;
-        font-kerning: none;
-        font-variant-ligatures: none;
-        -webkit-font-smoothing: none;
-        font-smooth: never;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 20px;
+        font-family: 'UniversLT', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-kerning: normal;
+        font-feature-settings: "kern" 1, "liga" 1;
+        -webkit-font-smoothing: antialiased;
+        font-weight: 700;
+        font-size: 9.5pt;
+        line-height: 1.25;
         text-transform: uppercase;
-        letter-spacing: 0;
+        letter-spacing: 0.005em;
         margin: 8px 0 3px 0;
         color: #111111;
     }
@@ -519,9 +524,9 @@
 <div class='subtitle'>KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ // KRONIKA ŽIVÉHO ČASU A LIDSKÉHO DÍLA</div>
 <div class='masthead-bar'>
 <span>VOL: KONZDAT Log_26_W51 — KRONIKA ŽIVÉHO ČASU A VOLNÝCH NÁSTROJŮ</span>
-<span>CYKLUS: 7-DAY ENCLOSED CYCLE [DEC 17 - DEC 23, 2026]</span>
+<span>CYKLUS: 7-DAY ENCLOSED CYCLE [DEC 19 - DEC 25, 2026]</span>
 <span>UZÁVĚRKA: UZÁVĚRKA KAŽDOU NEDĚLI VE 20:00 CET [TÝDENNÍ CYKLUS PO–NE // POSIX %W]</span>
-<span>LUNA: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.479 | Illumination: 99.6%</span>
+<span>LUNA: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.555 | Illumination: 97.0%</span>
 <span>CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo</span>
 </div>
 </header>
@@ -579,7 +584,7 @@ Pojďme to trochu rozbít))
 <div style='font-family:monospace; font-size:8pt;'><a href='/konzdat/clanky/' style='color:#111; font-weight:bold; text-decoration:underline;'>[Otevřít katalog všech článků (/konzdat/clanky/)]</a></div>
 <article data-slug='40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
 <div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
-<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XL</span><h3 style='margin:0; font-family:"GoMotorThin", monospace; font-size:14px; line-height:20px; font-weight:400; color:#111;'>FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA</h3></div>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XL</span><h3 style='margin:0; font-family:"UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:10.5pt; line-height:1.25; font-weight:700; color:#111;'>FRAKTÁLNÍ FACETY A POHODLÍ VESMÍRU: POZNÁMKY Z POMEZÍ HMOTY A JAZYKA</h3></div>
 <div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'> · <a href='/konzdat/clanky/40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/40_fraktalni_facety_a_pohodli_vesmiru_z_pomezi_hmoty_a_jazyka/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
 </div>
 <div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Vznik přednášky na rozhraní vědomí / probuzení ze snu.</div>
@@ -600,6 +605,65 @@ Pojďme to trochu rozbít))
 <li><strong>[2]</strong> <em>CODATA Recommended Values of the Fundamental Physical Constants</em>, NIST: Planckova délka <span class="math-inline"><i>l</i><sub><i>P</i></sub> = 1,616255(18)  ×  10<sup>-35</sup> <span style="font-style:normal;">m</span></span> a&nbsp;Planckův čas <span class="math-inline"><i>t</i><sub><i>P</i></sub> = 5,391247(60)  ×  10<sup>-44</sup> <span style="font-style:normal;">s</span></span>.</li>
 <li><strong>[3]</strong> Benoît B. Mandelbrot, <em>The Fractal Geometry of Nature</em>, W. H. Freeman, San Francisco 1982.</li>
 <li><strong>[4]</strong> Mitsuhiro Shishikura, <em>The Hausdorff dimension of the boundary of the Mandelbrot set and Julia sets</em>, Annals of Mathematics 147 (1998), 225–267.</li>
+</ul>
+<p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
+</div>
+</article>
+<article data-slug='41_domnela_reinkarnace_sv_frantiska_v_lucce' style='background:#ededed; border:1.5px solid #444; padding:14px 16px; margin-bottom:16px; box-shadow: 3px 3px 0px #777;'>
+<div style='display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid #333; padding-bottom:6px; margin-bottom:8px;'>
+<div style='display:flex; align-items:baseline; gap:8px;'><span style='background:#222; color:#fff; font-size:8.5pt; font-weight:bold; padding:2px 7px;'>XLI</span><h3 style='margin:0; font-family:"UniversLT", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size:10.5pt; line-height:1.25; font-weight:700; color:#111;'>POVERELLO BEZ AKREDITACE: O DOMNĚLÉ REINKARNACI SV. FRANTIŠKA Z ASSISI V ITALSKÉ LUCCE</h3></div>
+<div style='font-size:7.5pt; font-family:monospace; display:flex; align-items:center; gap:6px; flex-wrap:wrap;'> · <a href='/konzdat/clanky/41_domnela_reinkarnace_sv_frantiska_v_lucce/clanek.html' style='color:#111; font-weight:bold; text-decoration:underline;'>[Samostatný článek]</a> · <a href='/konzdat/clanky/41_domnela_reinkarnace_sv_frantiska_v_lucce/clanek.pdf' style='color:#a00; font-weight:bold; text-decoration:underline;'>[600 DPI PDF]</a></div>
+</div>
+<div style='font-size:8.5pt; font-style:italic; color:#333; margin-bottom:10px; border-bottom:1px dashed #777; padding-bottom:6px;'>Ověření zpráv z&nbsp;Toskánska k&nbsp;osmistému výročí Transitu (1226–2026): proč v&nbsp;policejních svodkách ani v&nbsp;diecézních spisech žádný znovuzrozený František nefiguruje, jak se z&nbsp;luccheského kláštera dobrovolné chudoby stala univerzita trhů a&nbsp;technologií pod záštitou bankovní nadace, co na to Berlinghieriho deska z&nbsp;roku 1235 a&nbsp;jak by dnes na Piazza San Francesco dopadl skutečný Giovanni di Bernardone.</div>
+<div class='art-two-col'>
+<figure style='text-align:center; margin:0 0 10px 0; padding:6px; background:#e2e2e2; border:1px solid #444; break-inside:avoid;'><img src='../../assets/art41_berlinghieri_lucca_1235.png' alt='POVERELLO BEZ AKREDITACE: O DOMNĚLÉ REINKARNACI SV. FRANTIŠKA Z ASSISI V ITALSKÉ LUCCE' style='max-width:100%; height:auto; border:1px solid #333; display:block; margin:0 auto 4px auto;' /><figcaption style='font-size:7.2pt; font-style:italic; color:#333; text-align:left; line-height:1.25;'>Obr. 41: Bonaventura Berlinghieri (Lucca), San Francesco e storie della sua vita (1235, tempera na dřevě, 160 × 123 cm, kostel San Francesco v&nbsp;Pescii u&nbsp;Luccy). Nejstarší datovaná desková malba sv. Františka — devět let po jeho smrti (1-bit Floyd–Steinberg Xerox s&nbsp;kompenzací rozpití inkoustu).</figcaption></figure>
+<p>Po obvodu 4,2 kilometru renesančních hradeb italské Luccy běhají v&nbsp;prosinci 2026 běžci s&nbsp;hodinkami na zápěstí, uvnitř kamenného prstence visí plakáty programu <em>Francesco. Ottocento anni dopo</em> a&nbsp;mezi českými i&nbsp;italskými poznámkami na okraji sítí se čas od času vynoří zvláštní zvěst: v&nbsp;Lucce prý dnes žije domnělá reinkarnace svatého Františka z&nbsp;Assisi.</p>
+<p>Kdo nechce prodávat senzaci ani mlhu, začne inventurou primárních zdrojů. Prohlídka toskánského regionálního tisku (<em>La Nazione</em>, <em>Lucca in Diretta</em>, <em>Il Tirreno</em>), oznámení luccheské arcidiecéze (<em>Arcidiocesi di Lucca</em>) i&nbsp;celostátních svodek za roky 2024 až 2026 dává střízlivý, zcela jednoznačný výsledek: <strong>v&nbsp;žádném policejním protokolu, diecézním spisu ani ověřené novinové zprávě z&nbsp;Luccy nefiguruje žádný konkrétní žijící člověk, jehož by místní komunita či instituce vedly jako potvrzeného nebo veřejně proklamovaného znovuzrozeného Františka.</strong></p>
+<p>Tím by mohla běžná agenturní zpráva skončit a&nbsp;jít dál. Jenže právě tady začíná zajímavější část případu. Ona fáma totiž v&nbsp;Lucce na sklonku roku 2026 nevznikla ve vzduchoprázdnu. Narazí na tři zcela hmatatelné, ověřitelné vrstvy — teologickou, institucionální a&nbsp;obrazovou — které dohromady tvoří grotesku ostřejší než jakýkoli pouliční mystik v&nbsp;jutovém hábitu na Piazza dell'Anfiteatro.</p>
+<h4>1. Teologický zkrat: proč by František reinkarnaci odmítl</h4>
+<p>Už samotné spojení „reinkarnace svatého Františka“ obsahuje dvojitý věcný zkrat. Katolická věrouka stěhování duší (<em>metempsychózu</em>) zásadně vylučuje; lidský život je v&nbsp;ní jednorázový, neopakovatelný a&nbsp;směřuje k&nbsp;vzkříšení těla, nikoli k&nbsp;návratu do další pozemské schránky.</p>
+<p>V&nbsp;historickém kontextu počátku 13. století je ten paradox ještě ostřejší. Víra v&nbsp;převtělování tehdy v&nbsp;severní Itálii a&nbsp;jižní Francii patřila k&nbsp;výbavě dualistických <strong>katarů</strong> (albigenských), pro něž byla hmotná příroda a&nbsp;lidské tělo vězením zlého principu. Františkův radikální obrat šel přesně opačným směrem: k&nbsp;plnému <strong>vtělení</strong> (<em>inkarnaci</em>). V&nbsp;<em>Chvalozpěvu stvoření</em> (1225) oslovuje slunce, oheň, vodu i&nbsp;pozemskou smrt jako pokrevní sourozence — nikoli jako kulisu, z&nbsp;níž se duše potřebuje vyvázat sérií dalších životů.</p>
+<p>Že se dnes k&nbsp;Františkovi přesto lepí slovo <em>reinkarnace</em>, má dva prozaické kořeny. Prvním je současný ezoterický a&nbsp;spiritistický synkretismus, který bez rozpaků přišívá východní nauky o&nbsp;minulých životech ke středověkým křesťanským asketům. Druhým je samotná italština kulturních rubrik: o&nbsp;proměnách historických budov se v&nbsp;ní zcela běžně mluví jako o&nbsp;jejich „reinkarnacích“. A&nbsp;v&nbsp;Lucce se jedna taková přeměna opravdu odehrála.</p>
+<h4>2. Skutečné „převtělení“ na Piazza San Francesco: od chudoby k&nbsp;trhům a&nbsp;technologiím</h4>
+<p>Menší bratři se v&nbsp;Lucce usadili už v&nbsp;roce <strong>1228</strong> — pouhé dva roky po Františkově smrti (<em>Transitu</em> 3. října 1226) a&nbsp;v&nbsp;témže roce, kdy ho papež Řehoř IX. svatořečil. Nejdříve zaujali starší kostel <em>Santa Maria Maddalena alla Fratta</em> těsně za tehdejšími hradbami, brzy však vyrostl rozsáhlý jednolodní cihlový kostel a&nbsp;konvent <strong>San Francesco</strong> (apsidové kaple dokončeny kolem roku 1430; uvnitř byli pohřbeni skladatelé Luigi Boccherini a&nbsp;Francesco Geminiani, kondotiér Castruccio Castracani i&nbsp;básník Giovanni Guidiccioni). Celý areál zabírá přibližně <strong>12 000 m²</strong>.</p>
+<p>Po napoleonském rušení klášterů v&nbsp;19. století sloužily budovy jako kasárna a&nbsp;vojenské skladiště; město kostel vykoupilo roku 1901 a&nbsp;v&nbsp;roce 1910 ho znovu otevřelo pro bohoslužby, přilehlá čtvrť ale celé dvacáté století chátrala. Pak přišla proměna, kterou italský tisk nejednou nazval novým životem či „reinkarnací“ celého komplexu:</p>
+<ul>
+<li><strong>Financování a&nbsp;přestavba (dokončeno 2013):</strong> Rozsáhlou rekonstrukci kostela i&nbsp;bývalého žebravého kláštera zaplatila a&nbsp;řídila bankovní nadace <strong>Fondazione Cassa di Risparmio di Lucca</strong>.</li>
+<li><strong>Nový nájemník bývalých cel:</strong> Do křížových chodeb a&nbsp;konventních traktů se nastěhovala prestižní postgraduální univerzita <strong>Scuola IMT Alti Studi Lucca</strong>. Zkratka <strong>IMT</strong> znamená doslova <em><strong>Institutions, Markets, Technologies</strong></em> — tedy <em>Instituce, Trhy, Technologie</em>.</li>
+<li><strong>Osm set let po smrti (2026):</strong> Po celý rok 2026 pořádá táž spořitelní nadace v&nbsp;kostele San Francesco celoroční jubilejní cyklus <strong>„Francesco. Ottocento anni dopo: pensiero, storia, poesia, musica“</strong> (zahájený 21. března 2026 básníkem Valeriem Magrellim). V&nbsp;listopadu 2026 proběhl 13. ročník <em>Conversazioni in San Francesco</em> s&nbsp;filozofy a&nbsp;spisovateli (Massimo Cacciari, Fabio Genovesi, Mariangela Gualtieri, Chiara Mercuri), kde místní tisk citoval i&nbsp;přirovnání mladého Františka k&nbsp;rebelské „rockové hvězdě“. Souběžně běží do začátku roku 2027 výstava <strong>„Vivere il San Francesco“</strong>, která zpřístupnila i&nbsp;běžně uzavřenou kapli Guinigi.</li>
+<li><strong>Assisi v&nbsp;téže sezóně:</strong> Necelých dvě stě kilometrů jihovýchodně v&nbsp;Assisi došlo mezi <strong>22. únorem a&nbsp;22. březnem 2026</strong> k&nbsp;prvnímu dlouhodobému veřejnému vystavení (<em>ostensione</em>) Františkových tělesných ostatků za osm století. Přístup k&nbsp;urně v&nbsp;Dolní bazilice řídil bezplatný digitální rezervační systém.</li>
+</ul>
+<p>Je těžké najít sušší ironii než prostý výčet těchto faktů. Roku 1206 se syn bohatého obchodníka s&nbsp;látkami Giovanni di Pietro di Bernardone na náměstí v&nbsp;Assisi svlékl do naha, aby otci vrátil peníze i&nbsp;šaty a&nbsp;odešel z&nbsp;dosahu účetních knih. O&nbsp;osm set let později sídlí v&nbsp;jeho luccheském klášteře škola trhů a&nbsp;institucí spravovaná bankovní nadací a&nbsp;o&nbsp;dobrovolné chudobě se diskutuje na konferencích s&nbsp;rezervací míst.</p>
+<h4>3. Berlinghieriho deska (1235) a&nbsp;místní paměť stigmat</h4>
+<p>Proč se šeptanda o&nbsp;„návratu Františka“ drží právě Luccy a&nbsp;ne jiného toskánského města, má ještě hlubší vizuální a&nbsp;lokální vrstvu. Necelých dvacet kilometrů východně od Luccy, v&nbsp;kostele San Francesco v&nbsp;<strong>Pescii</strong>, visí vůbec <strong>nejstarší datovaný deskový obraz svatého Františka na světě</strong>. Signoval a&nbsp;datoval jej roku <strong>1235</strong> — pouhých devět let po světcově úmrtí — luccheský mistr <strong>Bonaventura Berlinghieri</strong> (tempera na dřevě, <code>160 × 123 cm</code>; od 2. října do 6. prosince 2026 tvořila tato deska osu pescijské výroční výstavy <em>Santo Francesco – 800 anni di presenza</em>).</p>
+<p>Na Berlinghieriho panelu není žádný uhlazený patron ekologických brožur. V&nbsp;přísné <em>maniera greca</em> z&nbsp;ní vystupuje hubený, přísný asketa s&nbsp;propadlými tvářemi, temnou tonzurou a&nbsp;viditelnými ranami z&nbsp;hory La Verna (17. září 1224), obklopený šesti výjevy včetně kázání ptákům. Kdo tuhle desku převádí do jednobitového rastru pro 600 DPI tisk na obyčejný papír, narazí navíc na drobnou řemeslnou lekci: hrubý kontrast bez kompenzace rozpití inkoustu slije Františkův hnědý hábit do jednolité černé plochy; záhyby hrubé látky se objeví teprve tehdy, když se stíny poctivě otevřou.</p>
+<p>K&nbsp;luccheskému podloží patří i&nbsp;vlastní novodobá tradice tělesných znamení. Přímo v&nbsp;Lucce působila a&nbsp;roku 1903 zemřela <strong>svatá Gemma Galgani</strong> (1878–1903), která v&nbsp;dětství chodila do školky sester Valliniových přímo na <strong>Piazza San Francesco</strong> a&nbsp;od 8. června 1899 týdně zaznamenávala krvácející stigmata. O&nbsp;pár ulic dál v&nbsp;bazilice San Frediano spočívá přirozeně mumifikované tělo patronky města a&nbsp;služebných <strong>svaté Zity</strong> (1218–1272) a&nbsp;v&nbsp;dómu San Martino visí dřevěný krucifix <em>Volto Santo</em>. V&nbsp;prostředí přesyceném ostatky, legendami a&nbsp;jubilejními plakáty stačí jediný zarostlý chodec s&nbsp;chlebem pro holuby u&nbsp;brány Porta Elisa a&nbsp;projekce pracuje sama.</p>
+<h4>4. Zátěžová zkouška roku 2026: vyhláška a&nbsp;paragraf TSO</h4>
+<p>Odložme na chvíli archivy a&nbsp;položme si prostou správněprávní otázku: co by se stalo, kdyby se historický Poverello v&nbsp;prosinci 2026 opravdu objevil na luccheské Via Fillungo — bosý, bez dokladu totožnosti (<em>carta d'identità</em>), rozdávající cizí zboží, přespávající pod loubím a&nbsp;hovořící k&nbsp;rorýsům a&nbsp;holubům?</p>
+<p>V&nbsp;italské debatě o&nbsp;psychiatrii a&nbsp;občanských právech od přijetí *<em>zákona č. 180/1978 (</em>Legge Basaglia<em>)</em><em> se příklad občana, který na náměstí tvrdí </em>„sono San Francesco“<em> a&nbsp;mluví se zvířaty, vrací v&nbsp;textech psychiatrů Basagliovy školy (například Peppeho Dell'Acquy) jako učebnicová hrana mezi tolerovaným podivínstvím a&nbsp;nuceným zdravotním opatřením <strong>TSO</strong> (</em>Trattamento Sanitario Obbligatorio<em>), které v&nbsp;Itálii podepisuje starosta na návrh dvou lékařů. A&nbsp;ještě dřív, než by přišel na řadu lékař, zasáhla by komunální policie podle moderních městských vyhlášek o&nbsp;čistotě a&nbsp;důstojnosti veřejného prostoru (</em>decoro urbano*).</p>
+<pre><code>UKAZATEL        1226–1235           2026
+----------------------------------------------
+Lucca (místo)   klášter za hradbou  kampus IMT
+Správce         řád Menších bratří  Fondazione
+                                    Carilucca
+Portrét         tempera, 160x123cm  1-bit tisk
+                Berlinghieri 1235   / katalog
+Ostatky Assisi  skrytá krypta       ostensione
+                                    s rezervací
+Bosý na náměstí žebravý kazatel     decoro /
+                                    riziko TSO</code></pre>
+<p>Město dnes dokáže uspořádat brilantní přednášku o&nbsp;radikální chudobě za účasti známých filozofů pod zrestaurovaným krovem ze 14. století. Mnohem hůře si však poradí s&nbsp;člověkem, který onu chudobu provozuje na schodech před kostelem bez akreditační visačky a&nbsp;bez předchozí registrace.</p>
+<h4>Co po ověření zůstává</h4>
+<p>V&nbsp;Lucce na konci roku 2026 nežije žádná doložená reinkarnace svatého Františka z&nbsp;Assisi. Žije tam ale něco podstatně čitelnějšího: osm set let starý klášter přestavěný za peníze bankovní nadace na školu trhů a&nbsp;technologií, přísná dřevěná deska z&nbsp;roku 1235 v&nbsp;sousední Pescii, úctyhodný výroční program a&nbsp;vytrvalá lidská potřeba věřit, že kdesi mezi kamennými zdmi pořád ještě někdo chodí mimo účetní rozvahu.</p>
+<p>Pokud z&nbsp;Assisi v&nbsp;prosinci 2026 něco skutečně přežívá, neohlásí se to jako převtělení, nevydá k&nbsp;tomu tiskovou zprávu a&nbsp;nejspíš se to ani nevejde do rezervačního formuláře. Obvykle se to odehraje potichu — všude tam, kde si dva lidé u&nbsp;obyčejného stolu rozdělí teplý chleba nebo kus času a&nbsp;nechtějí za to stvrzenku.</p>
+<hr style="border:none; border-top:1.5px solid #222; margin:14px 0 6px 0;">
+<h4>Zdroje a&nbsp;poznámky pod čarou</h4>
+<ul>
+<li><strong>[1]</strong> Bonaventura Berlinghieri, <em>San Francesco e storie della sua vita</em> (1235), tempera na dřevě, 160 × 123 cm, Chiesa di San Francesco, Pescia (PT); výroční výstava <em>Santo Francesco – 800 anni di presenza</em>, Fondazione POMA Liberatutti, Pescia, 2. 10. – 6. 12. 2026.</li>
+<li><strong>[2]</strong> Fondazione Cassa di Risparmio di Lucca, celoroční program <em>Francesco. Ottocento anni dopo: pensiero, storia, poesia, musica</em> (zahájení 21. 3. 2026), 13. ročník <em>Conversazioni in San Francesco</em> (listopad 2026) a&nbsp;výstava <em>Vivere il San Francesco. Storie di comunità, territori, culture</em> (2026–2027); Scuola IMT Alti Studi Lucca (<em>Institutions, Markets, Technologies</em>), Complesso di San Francesco, Piazza San Francesco, Lucca.</li>
+<li><strong>[3]</strong> Sacro Convento di Assisi / <em>sanfrancescovive.org</em>, první veřejné dlouhodobé vystavení ostatků sv. Františka (<em>ostensione delle spoglie mortali</em>), Dolní bazilika v&nbsp;Assisi, 22. 2. – 22. 3. 2026 (k&nbsp;800. výročí <em>Transitu</em>, 3. 10. 1226).</li>
+<li><strong>[4]</strong> Regionální zpravodajství <em>La Nazione</em> (Lucca), <em>Lucca in Diretta</em>, <em>Il Tirreno</em> a&nbsp;oznámení <em>Arcidiocesi di Lucca</em> (2024–2026) — bez záznamu o&nbsp;jakékoli žijící osobě uplatňující nárok na reinkarnaci sv. Františka.</li>
+<li><strong>[5]</strong> Historické souvislosti k&nbsp;Lucce: <em>Chiesa e Convento di San Francesco</em> (založení 1228, rozšíření do 1430), sv. Gemma Galgani (1878–1903, stigmata od 8. 6. 1899), sv. Zita z&nbsp;Luccy (1218–1272, bazilika San Frediano) a&nbsp;italský zákon č. 180/1978 (<em>Legge Basaglia</em>, institut TSO).</li>
 </ul>
 <p class="signature" style="text-align:right; font-weight:bold; margin-top:12px;">--τέχνη &amp; kof</p>
 </div>

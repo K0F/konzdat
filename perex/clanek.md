@@ -68,4 +68,42 @@ Období: 2026-12-21–2026-12-27 | číslo Log_26_W51. Zdrojem perexu je repozit
 
 **[10:39]** fin-tisk 600 DPI Best/Mono/BiDir=OFF/dot=px default, spoluautorství Kof & Techné v GoMotor/GoMotorThin v1.1 (100/143 glyfů), 43/43 Konzdat PDF s GoMotorThin, weby #e6e6e6 (HTTP 200), sync-techne
 
+### 2026-12-24
+
+**[00:55]** boxC anti-bot kill & Nginx upstream ochrana: nftables drop 4 /24 (108.171.195.0/24, 205.164.33.0/24, 74.7.227.0/24, 16.216.94.0/24) + ss -tK kill živých socketů, /etc/nginx/conf.d/anti-bot-limits.conf (444 pro AI/SEO boty vč. ExaSearchBot/meta-webindexer/Reflectionbot/GoogleOther, 403 pro WAN Gitea /archive/ + /blame/ + /raw/commit/, WAN limit_conn 2/6 + limit_rate 32k/80k, LAN bez limitu); RTT debian.org kleslo z 2400 ms / 100% loss na 14.5 ms
+
+**[01:03]** boxC trvalý permaban robotů (table inet permaban v /etc/nftables.d/permaban.nft + include v /etc/nftables.conf, přežije reboot): 7 /24 podsítí (16.216.94.0/24 Reflectionbot, 57.141.0.0/24 & 57.141.20.0/24 Meta, 74.7.227.0/24 GPTBot, 108.171.195.0/24 & 205.164.33.0/24 Gitea scrapery, 198.15.137.0/24 ExaSearchBot) + CLI boxC:~/bin/permaban s pojistkou proti LAN/VPN; ping debian.org 14.0 ms
+
+**[01:19]** GoMotorThin v1.2 (čisté 5x3 45° háčky a 3x3 čárky bez zlomů, gomotor-pixel 88f4b81); nadpisy Konzdatu (43/43 PDF + HTML, konzdat 1f96ff7) i webů kryštof.pešek.com přepnuty na plně český Univers LT Std (neviditelný design, #e6e6e6, HTTP 200)
+
+**[05:48]** Uloženo zkalibrované nastavení tisku Brother DCP-J4120DW (600 DPI Best/Mono/BiDir=OFF/dot=px + dot-gain křivka gamma 2.3, CLAHE, black-cap 18%, white-clip 92%, Floyd-Steinberg remap) na t520, bazina, boxC (lpoptions + fin-tisk + sync-techne)
+
+**[05:58]** archer-ctl (status/–json) a router-aware archer-watchdog (debian.org -4 -W 5, FAIL_LIMIT 8/18, MIN_UPTIME_GUARD 180s/240s, bufferbloat GW check) sjednoceny na permafrost/boxC/t520; /observator/ na boxC prepnut z localhost na 127.0.0.1:8000 (HTTP 200)
+
+**[06:00]** Vydán a publikován Traktát XLI Konzdatu: Poverello bez akreditace (domnělá reinkarnace sv. Františka v Lucce, 800. výročí 1226–2026, IMT/Carilucca, Berlinghieri 1235 1-bit deska, Univers LT Std, konzdat 5c7d456, HTTP 200)
+
+**[06:31]** Synchronizován Debian proot na stika s flotilou (via home): upgrade sudo 1.9.16p2-3+deb13u9, SHA256 parita GEMINI.md/AGENTS.md/FLEET_REFERENCE.md/.tmux.conf/.ssh/config + 13 skills, aktualizovány dnes (68c9de1), sc (360382c), naklonován now (fb1cbd5), nasazen WAN-safe sync-techne/syncfleet a now
+
+**[06:51]** Vytvoren a RED/GREEN overen flotilovy skill dekan-cron (dh36, 36 dekanu/den, 40 min, zero-dep POSIX helper), synchronizovan na permafrost/boxC/t520 a nasazen na boxC crontab pro /home/kof/heartbeat.sh (rc=0, 36/36 verified)
+
+**[10:26]** Dokoncena akusticka IR studie Observator Sobeslavska 23 vs. Katedrala sv. Vita (3D BVH raytracer 21 C / 40-60% RH, empiricka terenni reference N=33 z /mnt/data/recordings/field, SC PartConv + A/B dema)
+
+**[10:41]** Publikovano sv-vit-ir na boxC Gitea (git.pešek.com/kof/sv-vit-ir) a spusten zivy webovy demo komparator kryštof.pešek.com/ir/ napojeny na .mid extrakce cembala z /mid/ (WebAudio ConvolverNode + 12 FLAC IR + C99 A/B poslech)
+
+**[16:51]** In-situ Farina ESS sweep mereni Observatore Sobeslavska 23 (SNR 65.7 dB, R2 0.996, T30 0.50/0.33/0.34/0.36/0.35/0.34/0.29 s, axialni mody 30.0/51.3/115.7/120.8 Hz), publikovano na kryštof.pešek.com/ir/
+
+**[17:12]** Vytvoren a overen C99 hard-RT LV2 konvolucni plugin sv_vit_ir.lv2 pro Carlu/Ardour (11 FLAC IR, UPOLS fftw3f, 5.74% CPU pro 13.5 s Sv. Vita), nainstalovano ~/.lv2/ na t520+bazina + carla 2.5.10, push d9daca8
+
+**[17:28]** Přednáška III (facety/02_zvuk_a_geometrie_prostoru, 40 min, 20 HTML slajdů s 5 živými zvukovými experimenty, 18str. Beamer PDF Univers LT Std, 1str. A4 tahák) nasazena na kryštof.pešek.com/facety/ (commit e383d59, 11/11 HTTP 200)
+
+**[19:37]** 1:1 měřítková vizualizace (půdorys + řezy + 10× lupa + 3D wireframe + vlna 343,8 m/s) a J. J. Ryba: Kyrie (Hej, mistře — 2954 not, G dur, A4=440 Hz + 10× C99 varhany A/B) nasazeny na /ir/, /mid/ a /facety/ (072af4d, 65c2289, 37fb2df, 10/10 HTTP 200)
+
+**[20:21]** scsynth.dj (/sc/dj/) napojen na 11 prostorových FLAC IR filtrů Observatoře a sv. Víta přes dual-slot ConvolverNode (commit c78504f, 12/12 HTTP 200)
+
+**[21:12]** Traktát XLII v Konzdatu (Přenos prostoru: od bytu v Soběslavské ke katedrále sv. Víta — detailní popis dema + 5 cest a mezí přenosu prostorů, 1-bit deska Obr. 42, 3str. 600 DPI PDF Univers LT Std) publikován na pešek.com/konzdat/ (e58ac19, 7/7 HTTP 200)
+
+**[21:49]** Grand Piano WebAudio syntéza a Pixies (Maxence Cyrin): Where Is My Mind (669 not, 99,6 % E dur, A4=440 Hz + 10× C99 piano A/B) nasazeny na /mid/ a /ir/ (384d7b2, 97407f0, 9/9 HTTP 200)
+
+**[22:05]** Na /ir/ položen nástroj S ke stolu Observatoře (0,92; 1,55 m) s interaktivním tažením S/M, živými paprsky 1. odrazů a 6-cestným LFO modulátorem ozvěn + křížovou zpětnou vazbou stěn (commit 1a25312, HTTP 200)
+
 --τέχνη & kof

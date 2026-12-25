@@ -81,8 +81,6 @@
 \end{center}\vspace{4pt}
 
 
-
-
 Když se dnes řekne \emph{Model Context Protocol (MCP)}\textsuperscript{[1]}, většina vývojářů si představí těžké balíky v~Node.js, stovky megabajtů závislostí v~adresáři \texttt{node\_modules} a~složité frameworky, které bez připojení k~internetu ani nenastartují. Na serveru \texttt{boxC} na adrese \texttt{https://pešek.com/mcp} jsme se proto vydali opačnou cestou: napsali jsme kompletní, specifikaci odpovídající MCP server v~čistém standardním Pythonu bez jediné externí knihovny.
 
 Cíl byl jasný: umožnit externím AI modelům (např. na platformě Hugging Face Chat) přistupovat k~našemu kontextovému stromu, prohledávat naše zdrojové kódy v \texttt{\textasciitilde{}/src}, číst archiv Samizdatu a~ověřovat stav flotily, aniž by však kdokoliv mohl v~našem systému spustit jediný nepovolený příkaz nebo nahlédnout do citlivých zákoutí.
