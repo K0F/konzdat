@@ -76,5 +76,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 ### 2026-12-26
 
 - **[07:51]** Nasazen persistentni nftables DMZ firewall (/etc/nftables.d/dmz-shield.nft, priority +5 za permaban a fail2ban) na boxC: LAN/VPN/Docker povoleno, z WAN otevreny jen TCP 25/80/443/465/587/993/995/1194/1965/2222/2223 a UDP 1194/22222, zbytek DROP (zavreny Samba 445/139, NFS 2049/111, pigpiod 8888, vsftpd 21, 22022/22023)
+- **[08:06]** Nasazeny webove statistiky na boxC (C99 webstats-ingest + SQLite /mnt/kof17/webstats/webstats.db + offline DB-IP Country/ASN + #e6e6e6 dashboard /stats/ s GoMotor Thin + CLI webstats na t520/bazina/boxC + 5min systemd timer + opraveno logovani LAN /telemetry.php a JSON log s $host; backfill 2,68M radku za 14 dni)
 
 --τέχνη & kof
