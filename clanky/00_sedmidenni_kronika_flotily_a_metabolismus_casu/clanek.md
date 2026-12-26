@@ -79,5 +79,6 @@ Zdrojem perexu je `~/src/dnes/journal.md`; stará generated perex verze se nepř
 - **[08:06]** Nasazeny webove statistiky na boxC (C99 webstats-ingest + SQLite /mnt/kof17/webstats/webstats.db + offline DB-IP Country/ASN + #e6e6e6 dashboard /stats/ s GoMotor Thin + CLI webstats na t520/bazina/boxC + 5min systemd timer + opraveno logovani LAN /telemetry.php a JSON log s $host; backfill 2,68M radku za 14 dni)
 - **[08:23]** Pridana offline vektorova SVG mapicka navstevniku (jen lide, bez botu/skeneru/LAN) do boxC /stats/: DB-IP City Lite 2026-12 (city.mmdb, 120 MB), Natural Earth 110m world.json (174 zemi, 119 KB), zoom Svet/Evropa/Stredni Evropa, presne souradnice mest + stinovani zemi + Praha (+) crosshair, zpetny backfill 2,68M radku
 - **[09:05]** Pregenerovan jednostrankovy zivotopis 2026 (CZ i EN, XeLaTeX IBM Plex) s 15 klikacimi Punycode odkazy na kryštof.pešek.com (/sc/, /sc/dj/, /sc/daw/, /ir/, /mid/, /processing/katalog/, /fonts/, /facety/, /field/, /blog/), pešek.com/konzdat/ a git.pešek.com/kof; nasazeno na kryštof.pešek.com/{zivotopis,cv}.pdf (HTTP 200), ~/Documents a push K0F/CV (c6a9eec)
+- **[09:08]** Zpristupneny verejne statistiky /stats/ na pešek.com a kryštof.pešek.com bez hesla; v C99 webstats-ingest.c doplneno maskovani IP adres (/24 a /48) pri exportu do verejneho data.json (HTTP 200 overeno)
 
 --τέχνη & kof
