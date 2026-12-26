@@ -3,7 +3,7 @@
 |  WHOLE EARTH KONZDAT // RADICAL SOFTWARE // AUTONOMOUS CYBERNETICS         |
 +============================================================================+
   UZÁVĚRKA: UZÁVĚRKA KAŽDOU NEDĚLI VE 20:00 CET [TÝDENNÍ CYKLUS PO–NE // POSIX %W]
-  LUNÁRNÍ FÁZE: 333. SYNODICKÁ LUNACE | 🌕 Úplněk (Full Moon) | Phase: 0.555 | Illumination: 97.0%
+  LUNÁRNÍ FÁZE: 333. SYNODICKÁ LUNACE | 🌖 Ubývající Měsíc (Waning Gibbous) | Phase: 0.577 | Illumination: 94.2%
   LICENCE: ALL PUBLIC DOMAIN COPYLEFT (CC0 1.0 UNIVERSAL) // VOLNÉ DÍLO LIDSKÉHO DUCHA | CENA: 0 Kč / Tabulka čokolády na vaření / Kousek kalafuny / Dobré slovo
   TISKÁRNA: Brother DCP-J4120DW — Sazečský stůl a tichý tiskový arch
 ==============================================================================
